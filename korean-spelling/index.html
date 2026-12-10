@@ -713,7 +713,6 @@ function paintDict(){
   $('#btnNext').textContent = (state.idx === lv.sentences.length - 1) ? '처음으로 ↺' : '다음 ›';
   var solvedNow = isSolved(lv.key, state.idx);
   $('#btnCheck').disabled = false;
-  $('#dictInput').focus({ preventScroll: true });
   if(solvedNow){
     $('#dictSay').innerHTML = '✅ 이미 맞힌 문장이에요. 다시 들어 보고 한 번 더 써 보세요.';
   }
@@ -1163,7 +1162,7 @@ $('#btnNext').addEventListener('click', function(){
 });
 
 $('#dictInput').addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){ e.preventDefault(); checkDict(); }
+  if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); checkDict(); }
 });
 
 $('#quizChips').addEventListener('click', function(e){
