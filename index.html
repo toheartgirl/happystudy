@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>고양이 체스</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3f5b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="고양이 체스">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#F2F0FA;
+  --bg-a:#E8E5F6;
+  --bg-b:#F8F6FC;
+  --glow:#8FE4E1;
+  --ink:#232437;
+  --ink-2:#5E6080;
+  --ink-3:#8B8CAA;
+  --line:rgba(86,88,138,.16);
+  --line-2:rgba(86,88,138,.09);
+  --card:rgba(255,255,255,.84);
+  --card-2:rgba(255,255,255,.62);
+  --gray:#7C83BC;
+  --gray-deep:#5A61A0;
+  --gray-soft:#E6E7F5;
+  --cream:#C48A47;
+  --cream-deep:#9B6A2E;
+  --cream-soft:#F8EAD7;
+  --opp:#C48A47;
+  --opp-soft:rgba(196,138,71,.22);
+  --sq-l:#EFEDFA;
+  --sq-d:#C7C5E2;
+  --sq-line:rgba(255,255,255,.55);
+  --last:rgba(90,97,160,.15);
+  --last-ring:rgba(90,97,160,.42);
+  --mark:#4C5182;
+  --danger:#E2586B;
+  --shadow:0 12px 30px rgba(48,48,92,.10);
+  --shadow-s:0 4px 12px rgba(48,48,92,.10);
+  --r:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111119;
+    --bg-a:#171726;
+    --bg-b:#0D0D14;
+    --ink:#EEECF9;
+    --ink-2:#A9AAC6;
+    --ink-3:#75769A;
+    --line:rgba(190,192,240,.14);
+    --line-2:rgba(190,192,240,.08);
+    --card:rgba(38,38,57,.78);
+    --card-2:rgba(46,46,68,.55);
+    --gray:#8E95CC;
+    --gray-deep:#B3B9EA;
+    --gray-soft:#2A2B45;
+    --cream:#DCA45F;
+    --cream-deep:#E8BE8A;
+    --cream-soft:#33291E;
+    --opp:#DCA45F;
+    --opp-soft:rgba(220,164,95,.26);
+    --sq-l:#4A4A6B;
+    --sq-d:#2B2B44;
+    --sq-line:rgba(255,255,255,.12);
+    --last:rgba(200,205,255,.13);
+    --last-ring:rgba(200,205,255,.38);
+    --mark:#E4E4FF;
+    --danger:#FF7A8A;
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    --shadow-s:0 4px 14px rgba(0,0,0,.4);
+  }
+}
+body[data-skin="wood"]{
+  --sq-l:#F6E9CD;
+  --sq-d:#C79A66;
+  --sq-line:rgba(255,255,255,.4);
+  --mark:#4A3418;
+  --last:rgba(120,78,26,.16);
+  --last-ring:rgba(120,78,26,.34);
+}
+@media (prefers-color-scheme: dark){
+  body[data-skin="wood"]{
+    --sq-l:#A7855C;
+    --sq-d:#6B5238;
+    --mark:#FFF6E4;
+    --last:rgba(255,224,170,.20);
+    --last-ring:rgba(255,224,170,.42);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  background:
+    radial-gradient(120% 70% at 50% -10%, var(--bg-a) 0%, rgba(0,0,0,0) 62%),
+    radial-gradient(90% 50% at 100% 100%, var(--gray-soft) 0%, rgba(0,0,0,0) 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background:
+    radial-gradient(60% 30% at 15% 8%, rgba(143,228,225,.16), rgba(0,0,0,0) 70%),
+    radial-gradient(50% 26% at 88% 18%, rgba(178,170,236,.22), rgba(0,0,0,0) 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+  display:grid;
+  gap:12px;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"head" "seats" "oppsel" "board" "status" "ctrl" "modes" "trays" "stats";
+}
+.app > *{min-width:0}
+
+/* ---------- header ---------- */
+.top{
+  grid-area:head;
+  display:flex; align-items:center; gap:10px;
+}
+.crest{
+  width:46px;height:46px;border-radius:50%;
+  object-fit:cover;background:#fff;
+  border:2px solid var(--gray);
+  box-shadow:0 4px 10px rgba(60,60,110,.18);
+  flex:none;
+}
+.titles{min-width:0;flex:1}
+.titles h1{
+  font-family:Jua, Pretendard, sans-serif;
+  font-size:23px; font-weight:400; line-height:1.1;
+  margin:0; letter-spacing:-.2px;
+}
+.titles p{
+  margin:3px 0 0; font-size:11.5px; color:var(--ink-2);
+  display:flex; align-items:center; gap:5px; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.dotv{width:6px;height:6px;border-radius:50%;background:var(--gray);flex:none}
+.dotv.c{background:var(--opp)}
+.hdr-btns{display:flex; gap:7px; flex:none}
+.iconbtn{
+  width:38px;height:38px;border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--card); color:var(--ink);
+  font-size:16px; line-height:1; display:grid; place-items:center;
+  cursor:pointer; transition:transform .12s ease, background .12s ease;
+  -webkit-tap-highlight-color:transparent;
+  font-family:inherit;
+}
+.iconbtn:active{transform:scale(.93)}
+.iconbtn.off{color:var(--ink-3)}
+
+/* ---------- seats ---------- */
+.seats{
+  grid-area:seats;
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.seat{
+  display:flex; align-items:center; gap:8px;
+  padding:8px 9px; border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+  min-width:0;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.seat img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--gray);flex:none}
+.seat.c img{border-color:var(--opp)}
+.seat .meta{min-width:0;flex:1}
+.seat .nm{
+  display:block; font-size:12px; font-weight:700; letter-spacing:-.2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.seat .sb{display:block; font-size:10px; color:var(--ink-3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.seat .pr{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:11px; color:var(--ink-2); flex:none;
+  background:var(--card-2); border-radius:8px; padding:2px 6px;
+  border:1px solid var(--line-2);
+}
+.seat.on{border-color:var(--gray); box-shadow:0 0 0 2px rgba(124,131,188,.22), var(--shadow-s)}
+.seat.c.on{border-color:var(--opp); box-shadow:0 0 0 2px var(--opp-soft), var(--shadow-s)}
+.seat.on::after{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--gray);
+}
+.seat.c.on::after{background:var(--opp)}
+
+/* ---------- 상대 왕국 ---------- */
+.oppsel{grid-area:oppsel; display:grid; gap:5px; min-width:0}
+.ophead{display:flex; align-items:baseline; gap:6px; padding:0 3px; min-width:0}
+.ophead .lb{
+  font-size:10.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.2px;
+  white-space:nowrap;
+}
+.ophead .tip{
+  font-size:9.5px; color:var(--ink-3); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; min-width:0;
+}
+.oprow{
+  display:flex; gap:6px; min-width:0;
+  overflow-x:auto; overflow-y:hidden;
+  padding:2px 2px 5px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.oprow::-webkit-scrollbar{display:none; width:0; height:0}
+.opchip{
+  --kk:var(--k, #C48A47);
+  flex:0 0 auto; scroll-snap-align:start;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:5px 7px 4px; min-width:54px;
+  border-radius:14px; cursor:pointer;
+  border:1px solid var(--line);
+  background:var(--card-2);
+  color:var(--ink-3);
+  font-family:inherit; font-size:9.5px; font-weight:700; letter-spacing:-.3px;
+  line-height:1;
+  transition:transform .12s ease, border-color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opchip:active{transform:scale(.94)}
+.opchip img{
+  width:28px; height:28px; border-radius:50%; object-fit:cover;
+  background:#fff; border:1.5px solid var(--line); opacity:.78;
+  transition:opacity .15s ease, border-color .15s ease;
+}
+.opchip.on{
+  background:var(--card);
+  border-color:var(--kk);
+  color:var(--kk);
+  box-shadow:0 2px 8px rgba(40,40,80,.10);
+}
+.opchip.on img{border-color:var(--kk); opacity:1}
+@media (prefers-color-scheme: dark){
+  .opchip{--kk:var(--kd, #DCA45F)}
+  .opchip.on{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+}
+
+/* ---------- board ---------- */
+.boardbox{
+  grid-area:board;
+  position:relative;
+  border-radius:26px;
+  padding:11px 11px 23px 25px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(143,228,225,.18) inset;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  width:100%;
+  max-width:min(100%, 520px);
+  margin:0 auto;
+}
+.boardbox::before{
+  content:"";
+  position:absolute; inset:0; border-radius:26px; pointer-events:none;
+  background:linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 40%);
+  mix-blend-mode:overlay;
+}
+.board{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  grid-template-rows:repeat(8, 1fr);
+  aspect-ratio:1/1;
+  width:100%;
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 1px var(--sq-line), inset 0 2px 14px rgba(40,40,80,.12);
+  touch-action:manipulation;
+}
+.sq{
+  position:relative;
+  display:grid; place-items:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sq.l{background:var(--sq-l)}
+.sq.d{background:var(--sq-d)}
+.sq.last::before{
+  content:""; position:absolute; inset:0; background:var(--last);
+  pointer-events:none;
+}
+.sq.lastTo::before{
+  background:var(--last);
+  box-shadow:inset 0 0 0 3px var(--last-ring);
+}
+.co-rail{position:absolute; display:grid; pointer-events:none}
+.rank-rail{left:7px; top:11px; bottom:23px; width:15px; grid-template-rows:repeat(8,1fr)}
+.file-rail{left:25px; right:11px; bottom:6px; height:15px; grid-template-columns:repeat(8,1fr)}
+.co-rail span{
+  display:grid; place-items:center; line-height:1;
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:8.5px; color:var(--ink-3); opacity:.85;
+}
+.pc{
+  position:absolute; width:87%; height:87%;
+  border-radius:50%; object-fit:cover;
+  z-index:2;
+  background:#FCFCFF;
+  border:2px solid var(--gray);
+  box-shadow:0 2px 4px rgba(30,30,70,.16), inset 0 0 0 1.5px rgba(255,255,255,.95);
+  transition:transform .13s ease, box-shadow .13s ease;
+  pointer-events:none;
+  user-select:none;
+}
+.pc.c{background:#FFFCF4; border-color:var(--opp)}
+.sq.sel .pc{
+  transform:scale(1.07);
+  box-shadow:0 0 0 2.5px var(--card-top, #fff), 0 0 0 5px var(--gray), 0 6px 14px rgba(30,30,70,.28);
+}
+.sq.sel.c .pc{box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--opp), 0 6px 14px rgba(30,30,70,.28)}
+.sq.chk .pc{
+  box-shadow:0 0 0 2.5px rgba(226,88,107,.95), 0 0 16px rgba(226,88,107,.85), 0 3px 8px rgba(30,30,70,.24);
+  animation:chk 1.15s ease-in-out infinite;
+}
+@keyframes chk{
+  0%,100%{box-shadow:0 0 0 2.5px rgba(226,88,107,.95), 0 0 10px rgba(226,88,107,.55), 0 3px 8px rgba(30,30,70,.24)}
+  50%{box-shadow:0 0 0 3px rgba(226,88,107,1), 0 0 22px rgba(226,88,107,.95), 0 3px 8px rgba(30,30,70,.24)}
+}
+.sq.land .pc{animation:land .3s cubic-bezier(.3,1.5,.6,1)}
+@keyframes land{
+  0%{transform:scale(.86)}
+  60%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+.mk{
+  position:absolute; z-index:3; pointer-events:none;
+  width:26%; height:26%; border-radius:50%;
+  background:var(--mark); opacity:.58;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25);
+}
+.mk.cap{
+  width:94%; height:94%; background:transparent;
+  border:3.5px solid var(--mark); opacity:.8;
+  box-shadow:none;
+}
+.mk.cap::after{
+  content:""; position:absolute; inset:-6px; border-radius:50%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35);
+}
+
+/* ---------- status ---------- */
+.status{
+  grid-area:status;
+  display:flex; align-items:center; gap:9px;
+  padding:9px 12px;
+  border-radius:15px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+}
+.status .turnava{
+  width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff;
+  border:2px solid var(--gray); flex:none;
+}
+.status .turnava.c{border-color:var(--opp)}
+.status .txt{min-width:0; flex:1}
+.status .t1{
+  font-size:12.5px; font-weight:700; letter-spacing:-.2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.status .t2{font-size:10.5px; color:var(--ink-3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.status.warn .t1{color:var(--danger)}
+.status .mv{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:11px; color:var(--ink-2); flex:none;
+  border-left:1px solid var(--line); padding-left:9px;
+}
+.think .t1{color:var(--ink-2)}
+.think .t1::after{content:""; animation:dots 1.2s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* ---------- controls ---------- */
+.ctrl{
+  grid-area:ctrl;
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.btn{
+  font-family:inherit; font-size:13px; font-weight:700; letter-spacing:-.2px;
+  padding:12px 10px; border-radius:15px; cursor:pointer;
+  border:1px solid var(--line);
+  background:var(--card); color:var(--ink);
+  box-shadow:var(--shadow-s);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:transform .12s ease, opacity .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.42}
+.btn.primary{
+  background:linear-gradient(180deg, var(--gray), var(--gray-deep));
+  color:#fff; border-color:transparent;
+  box-shadow:0 8px 20px rgba(90,97,160,.35);
+}
+@media (prefers-color-scheme: dark){
+  .btn.primary{
+    background:linear-gradient(180deg,#6E76B6,#4E5590);
+    box-shadow:0 8px 22px rgba(60,66,140,.5);
+  }
+}
+body.locked{overflow:hidden}
+.btn.ghost{background:var(--card-2)}
+.btn span.ic{font-size:14px; line-height:1}
+
+/* ---------- modes ---------- */
+.modes{grid-area:modes; display:grid; gap:8px}
+.seg{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  padding:4px; border-radius:15px;
+  background:var(--card-2); border:1px solid var(--line);
+}
+.segbtn{
+  font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.2px;
+  padding:9px 6px; border-radius:11px; border:0; cursor:pointer;
+  background:transparent; color:var(--ink-2);
+  transition:background .15s ease, color .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.segbtn.active{
+  background:var(--card); color:var(--ink);
+  box-shadow:0 2px 8px rgba(40,40,80,.12);
+}
+.diffs{display:flex; gap:6px; flex-wrap:wrap}
+.pill{
+  font-family:inherit; font-size:11.5px; font-weight:700; letter-spacing:-.2px;
+  padding:7px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:var(--card-2); color:var(--ink-2);
+  transition:all .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pill.active{
+  background:var(--gray-soft); color:var(--gray-deep);
+  border-color:rgba(124,131,188,.55);
+}
+@media (prefers-color-scheme: dark){
+  .pill.active{background:rgba(142,149,204,.18); color:var(--gray-deep)}
+}
+.hint{font-size:10.5px; color:var(--ink-3); margin:0; padding:0 2px; line-height:1.45}
+
+/* ---------- trays ---------- */
+.trays{
+  grid-area:trays;
+  display:grid; gap:6px;
+  padding:10px 11px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+}
+.trayrow{display:flex; align-items:center; gap:7px; min-height:26px}
+.trayrow .lb{
+  font-size:10.5px; color:var(--ink-3); flex:none;
+  white-space:nowrap;
+}
+.trayrow .toks{display:flex; gap:3px; flex-wrap:wrap; align-items:center; min-width:0}
+.trayrow .toks img{
+  width:22px; height:22px; border-radius:50%; object-fit:cover; background:#fff;
+  border:1.5px solid var(--gray); opacity:.92;
+}
+.trayrow .toks img.c{border-color:var(--opp)}
+.trayrow .none{font-size:10.5px; color:var(--ink-3); opacity:.7}
+
+/* ---------- stats ---------- */
+.stats{
+  grid-area:stats;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:16px;
+  background:var(--card); border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+  font-size:11.5px; color:var(--ink-2);
+}
+.stats .k{font-size:10.5px; color:var(--ink-3); margin-right:auto; white-space:nowrap}
+.stats b{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:13px; font-weight:700; color:var(--ink); margin-left:4px;
+}
+.stats .win b{color:var(--gray-deep)}
+.stats .loss b{color:var(--danger)}
+.stats .item{white-space:nowrap}
+.stats .sep{width:1px;height:14px;background:var(--line)}
+
+/* ---------- overlays ---------- */
+.ovl{
+  position:fixed; inset:0; z-index:50;
+  display:grid; place-items:center;
+  padding:22px;
+  background:rgba(18,18,32,.52);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  animation:fade .2s ease;
+}
+.ovl[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ovlcard{
+  width:100%; max-width:360px;
+  background:var(--bg-b);
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 24px 60px rgba(10,10,30,.42);
+  overflow:hidden;
+  text-align:center;
+  animation:pop .26s cubic-bezier(.2,1.4,.5,1);
+}
+@keyframes pop{from{transform:scale(.92); opacity:0}to{transform:scale(1); opacity:1}}
+.ovlhero{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
+.ovlbody{padding:16px 18px 18px}
+.ovlbody h2{
+  font-family:Jua, Pretendard, sans-serif;
+  font-size:22px; font-weight:400; margin:0 0 6px; letter-spacing:-.2px;
+}
+.ovlbody p{margin:0 0 14px; font-size:12.5px; color:var(--ink-2); line-height:1.6}
+.ovlbody .btn{width:100%; margin-bottom:8px}
+.promoTitle{
+  font-family:Jua, Pretendard, sans-serif;
+  font-size:19px; margin:0 0 4px;
+}
+.promoSub{font-size:11.5px; color:var(--ink-2); margin:0 0 14px}
+.promoGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px}
+.promoOpt{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:7px 4px 6px; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  transition:transform .12s ease, border-color .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.promoOpt:active{transform:scale(.95)}
+.promoOpt img{width:100%; aspect-ratio:1/1; border-radius:50%; object-fit:cover; background:#fff; border:2px solid var(--gray)}
+.promoOpt.c img{border-color:var(--opp)}
+.promoOpt span{font-size:10.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.2px}
+
+/* ---------- 도감 (넓은 화면) ---------- */
+.legend{
+  grid-area:legend;
+  display:none;
+  padding:12px 13px;
+  border-radius:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+}
+.legend h3{
+  font-family:Jua, Pretendard, sans-serif;
+  font-size:14px; font-weight:400; margin:0 0 2px; color:var(--ink);
+}
+.legend .lgsub{font-size:10.5px; color:var(--ink-3); margin:0 0 9px}
+.legend ul{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+.legend li{display:flex; align-items:center; gap:9px; min-width:0}
+.legend li img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid var(--gray);flex:none}
+.legend .lg{min-width:0}
+.legend .lg b{display:block; font-size:11.5px; letter-spacing:-.2px}
+.legend .lg span{display:block; font-size:10.5px; color:var(--ink-3); line-height:1.35; margin-top:1px}
+@media (min-width:760px){ .legend{display:block} }
+
+/* ---------- wide ---------- */
+@media (min-width:760px){
+  .app{
+    max-width:1000px;
+    padding:26px 26px calc(30px + env(safe-area-inset-bottom));
+    grid-template-columns:minmax(0,1.06fr) minmax(300px,.94fr);
+    grid-template-areas:
+      "head head"
+      "oppsel seats"
+      "board status"
+      "board ctrl"
+      "board modes"
+      "board trays"
+      "board stats"
+      "board legend";
+    column-gap:22px;
+    row-gap:12px;
+    align-content:start;
+    align-items:start;
+  }
+  .boardbox{max-width:min(100%, 560px); margin:0}
+  .top{padding-bottom:4px}
+  .titles h1{font-size:27px}
+  .titles p{font-size:12.5px}
+  .seats{grid-template-columns:1fr 1fr}
+  .status{padding:12px 14px}
+  .status .t1{font-size:14px}
+  .status .t2{font-size:11.5px}
+}
+@media (min-width:1024px){
+  .app{max-width:1080px}
+}
+</style>
+</head>
+<body data-skin="holo">
+<div class="app">
+
+  <header class="top">
+    <img class="crest" id="crest" src="pieces/w_king.png" alt="">
+    <div class="titles">
+      <h1>고양이 체스</h1>
+      <p><span class="dotv"></span>먼지 왕국<span style="opacity:.4">vs</span><span class="dotv c"></span><span id="hdrOpp">크림 냥이 왕국</span></p>
+    </div>
+    <div class="hdr-btns">
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      <button class="iconbtn" id="skinBtn" type="button" aria-label="판 색 바꾸기">🎨</button>
+    </div>
+  </header>
+
+  <div class="seats">
+    <div class="seat on" id="seatW">
+      <img src="pieces/w_king.png" alt="">
+      <div class="meta">
+        <span class="nm">먼지 왕국</span>
+        <span class="sb" id="subW">아래쪽 · 내 편</span>
+      </div>
+      <span class="pr" id="capW">0</span>
+    </div>
+    <div class="seat c" id="seatB">
+      <img id="seatBImg" src="pieces/b_king.png" alt="">
+      <div class="meta">
+        <span class="nm" id="seatBNm">크림 냥이 왕국</span>
+        <span class="sb" id="subB">위쪽</span>
+      </div>
+      <span class="pr" id="capB">0</span>
+    </div>
+  </div>
+
+  <section class="oppsel" aria-label="상대 왕국 고르기">
+    <div class="ophead">
+      <span class="lb">상대 왕국</span>
+      <span class="tip" id="opTip">냥이를 골라 맞춰 보세요</span>
+    </div>
+    <div class="oprow" id="opRow" role="radiogroup" aria-label="상대 왕국"></div>
+  </section>
+
+  <div class="boardbox">
+    <div class="co-rail rank-rail" id="rankRail"></div>
+    <div class="co-rail file-rail" id="fileRail"></div>
+    <div class="board" id="board" role="grid" aria-label="체스판"></div>
+  </div>
+
+  <div class="status" id="status">
+    <img class="turnava" id="turnAva" src="pieces/w_king.png" alt="">
+    <div class="txt">
+      <div class="t1" id="st1">먼지 왕국의 차례</div>
+      <div class="t2" id="st2">먼지 킹을 눌러 이동할 칸을 확인하세요</div>
+    </div>
+    <div class="mv" id="mvNum">1수</div>
+  </div>
+
+  <div class="ctrl">
+    <button class="btn" id="undoBtn" type="button"><span class="ic">↩</span>무르기</button>
+    <button class="btn primary" id="newBtn" type="button"><span class="ic">✦</span>새 게임</button>
+  </div>
+
+  <div class="modes">
+    <div class="seg">
+      <button class="segbtn active" type="button" data-mode="ai">AI 대국</button>
+      <button class="segbtn" type="button" data-mode="2p">둘이서 두기</button>
+    </div>
+    <div class="diffs" id="diffs">
+      <button class="pill" type="button" data-diff="easy">아기 냥이</button>
+      <button class="pill active" type="button" data-diff="normal">똑똑 냥이</button>
+      <button class="pill" type="button" data-diff="hard">마스터 냥이</button>
+    </div>
+    <p class="hint" id="modeHint">똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.</p>
+  </div>
+
+  <div class="trays">
+    <div class="trayrow">
+      <span class="lb">먼지가 잡음</span>
+      <div class="toks" id="trayW"><span class="none">아직 없어요</span></div>
+    </div>
+    <div class="trayrow">
+      <span class="lb" id="capLbB">크림이 잡음</span>
+      <div class="toks" id="trayB"><span class="none">아직 없어요</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <span class="k">AI 대국 전적</span>
+    <span class="item win">승<b id="stW">0</b></span>
+    <span class="sep"></span>
+    <span class="item loss">패<b id="stL">0</b></span>
+    <span class="sep"></span>
+    <span class="item">무<b id="stD">0</b></span>
+  </div>
+
+  <section class="legend">
+    <h3>냥이 도감</h3>
+    <p class="lgsub">킹 먼지와 코숏 신하들</p>
+    <ul>
+      <li><img src="pieces/w_king.png" alt=""><div class="lg"><b>킹 먼지</b><span>먼지 왕국의 그레이 킹. 어느 방향으로든 한 칸, 잡히면 끝이에요.</span></div></li>
+      <li><img src="pieces/w_queen.png" alt=""><div class="lg"><b>턱시도 여왕</b><span>가로·세로·대각선, 원하는 만큼.</span></div></li>
+      <li><img src="pieces/w_rook.png" alt=""><div class="lg"><b>고등어 탑</b><span>가로·세로 직선으로 쭉.</span></div></li>
+      <li><img src="pieces/w_bishop.png" alt=""><div class="lg"><b>올블랙 주교</b><span>대각선으로만 움직여요.</span></div></li>
+      <li><img src="pieces/w_knight.png" alt=""><div class="lg"><b>은빛 기사</b><span>L자로 뛰고, 다른 말을 넘어가요.</span></div></li>
+      <li><img src="pieces/w_pawn.png" alt=""><div class="lg"><b>코숏 병사</b><span>앞으로 한 칸(첫 수는 두 칸), 대각선으로 잡아요.</span></div></li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="ovl" id="promoOvl" hidden>
+  <div class="ovlcard">
+    <div class="ovlbody">
+      <h2 class="promoTitle">어떤 냥이로 변신할까요?</h2>
+      <p class="promoSub">병사가 마지막 줄에 닿았어요</p>
+      <div class="promoGrid" id="promoGrid"></div>
+      <button class="btn ghost" id="promoCancel" type="button">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="ovl" id="endOvl" hidden>
+  <div class="ovlcard">
+    <img class="ovlhero" id="endHero" src="pieces/hero.jpg" alt="">
+    <div class="ovlbody">
+      <h2 id="endTitle">체크메이트</h2>
+      <p id="endText">먼지 왕국 승리!</p>
+      <button class="btn primary" id="endNew" type="button">새 게임 시작</button>
+      <button class="btn ghost" id="endClose" type="button">이 판 계속 보기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   고양이 체스 — 엔진 + 화면
+   ===================================================================== */
+/*ENGINE:BEGIN*/
+var OTHER = {w:'b', b:'w'};
+var N_DIRS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+var K_DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var B_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
+var R_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+
+function idx(r,c){ return r*8+c; }
+function inB(r,c){ return r>=0 && r<8 && c>=0 && c<8; }
+
+function freshState(){
+  var b = new Array(64).fill(null);
+  var back = ['r','n','b','q','k','b','n','r'];
+  for (var c=0;c<8;c++){
+    b[idx(0,c)] = {t:back[c], c:'b'};
+    b[idx(1,c)] = {t:'p', c:'b'};
+    b[idx(6,c)] = {t:'p', c:'w'};
+    b[idx(7,c)] = {t:back[c], c:'w'};
+  }
+  return {b:b, turn:'w', cast:{wK:true,wQ:true,bK:true,bQ:true}, ep:-1, half:0, full:1, cap:{w:[],b:[]}};
+}
+
+function copyState(s){
+  return {
+    b:s.b.slice(0), turn:s.turn,
+    cast:{wK:s.cast.wK, wQ:s.cast.wQ, bK:s.cast.bK, bQ:s.cast.bQ},
+    ep:s.ep, half:s.half, full:s.full,
+    cap:{w:s.cap.w.slice(0), b:s.cap.b.slice(0)}
+  };
+}
+
+function isRook(p, col){ return !!p && p.t==='r' && p.c===col; }
+
+function pushPawn(out, from, to, isPromo){
+  if (isPromo){
+    var ps = ['q','r','b','n'];
+    for (var i=0;i<4;i++) out.push({from:from, to:to, promo:ps[i]});
+  } else {
+    out.push({from:from, to:to});
+  }
+}
+
+function genPseudo(s){
+  var out = [], me = s.turn, opp = OTHER[me];
+  for (var sq=0; sq<64; sq++){
+    var p = s.b[sq];
+    if (!p || p.c !== me) continue;
+    var r = (sq/8)|0, c = sq%8;
+    if (p.t === 'p'){
+      var d = (me==='w') ? -1 : 1;
+      var startRow = (me==='w') ? 6 : 1;
+      var promoRow = (me==='w') ? 0 : 7;
+      var r1 = r + d;
+      if (inB(r1,c) && !s.b[idx(r1,c)]){
+        pushPawn(out, sq, idx(r1,c), r1 === promoRow);
+        if (r === startRow){
+          var r2 = r + d*2;
+          if (inB(r2,c) && !s.b[idx(r2,c)]) out.push({from:sq, to:idx(r2,c), dbl:true});
+        }
+      }
+      var capCols = [c-1, c+1];
+      for (var k=0;k<2;k++){
+        var cc = capCols[k];
+        if (!inB(r1,cc)) continue;
+        var t = idx(r1,cc), q = s.b[t];
+        if (q && q.c === opp) pushPawn(out, sq, t, r1 === promoRow);
+        else if (!q && t === s.ep) out.push({from:sq, to:t, epCap:true});
+      }
+    } else if (p.t === 'n'){
+      for (var i=0;i<8;i++){
+        var rr = r + N_DIRS[i][0], c2 = c + N_DIRS[i][1];
+        if (!inB(rr,c2)) continue;
+        var t2 = idx(rr,c2), q2 = s.b[t2];
+        if (!q2 || q2.c === opp) out.push({from:sq, to:t2});
+      }
+    } else if (p.t === 'k'){
+      for (var j=0;j<8;j++){
+        var r3 = r + K_DIRS[j][0], c3 = c + K_DIRS[j][1];
+        if (!inB(r3,c3)) continue;
+        var t3 = idx(r3,c3), q3 = s.b[t3];
+        if (!q3 || q3.c === opp) out.push({from:sq, to:t3});
+      }
+      var home = (me==='w') ? 7 : 0;
+      if (r === home && c === 4 && !isAttacked(s.b, sq, opp)){
+        var kSide = (me==='w') ? s.cast.wK : s.cast.bK;
+        var qSide = (me==='w') ? s.cast.wQ : s.cast.bQ;
+        if (kSide && isRook(s.b[idx(home,7)], me) &&
+            !s.b[idx(home,5)] && !s.b[idx(home,6)] &&
+            !isAttacked(s.b, idx(home,5), opp) && !isAttacked(s.b, idx(home,6), opp)){
+          out.push({from:sq, to:idx(home,6), castle:'K'});
+        }
+        if (qSide && isRook(s.b[idx(home,0)], me) &&
+            !s.b[idx(home,1)] && !s.b[idx(home,2)] && !s.b[idx(home,3)] &&
+            !isAttacked(s.b, idx(home,3), opp) && !isAttacked(s.b, idx(home,2), opp)){
+          out.push({from:sq, to:idx(home,2), castle:'Q'});
+        }
+      }
+    } else {
+      var dirs = (p.t==='b') ? B_DIRS : (p.t==='r') ? R_DIRS : K_DIRS;
+      for (var m=0;m<dirs.length;m++){
+        var dr = dirs[m][0], dc = dirs[m][1];
+        var rr2 = r + dr, cc2 = c + dc;
+        while (inB(rr2,cc2)){
+          var t4 = idx(rr2,cc2), q4 = s.b[t4];
+          if (!q4){ out.push({from:sq, to:t4}); }
+          else {
+            if (q4.c === opp) out.push({from:sq, to:t4});
+            break;
+          }
+          rr2 += dr; cc2 += dc;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function isAttacked(b, sq, by){
+  if (sq < 0) return true;
+  var r = (sq/8)|0, c = sq%8;
+  var pr = (by==='w') ? r+1 : r-1;
+  var pcs = [c-1, c+1];
+  for (var i=0;i<2;i++){
+    var cc = pcs[i];
+    if (inB(pr, cc)){
+      var p = b[idx(pr,cc)];
+      if (p && p.c === by && p.t === 'p') return true;
+    }
+  }
+  for (var n=0;n<8;n++){
+    var rr = r + N_DIRS[n][0], c2 = c + N_DIRS[n][1];
+    if (!inB(rr,c2)) continue;
+    var p2 = b[idx(rr,c2)];
+    if (p2 && p2.c === by && p2.t === 'n') return true;
+  }
+  for (var k=0;k<8;k++){
+    var r3 = r + K_DIRS[k][0], c3 = c + K_DIRS[k][1];
+    if (!inB(r3,c3)) continue;
+    var p3 = b[idx(r3,c3)];
+    if (p3 && p3.c === by && p3.t === 'k') return true;
+  }
+  for (var o=0;o<4;o++){
+    var dr = R_DIRS[o][0], dc = R_DIRS[o][1];
+    var rr4 = r + dr, cc4 = c + dc;
+    while (inB(rr4,cc4)){
+      var q = b[idx(rr4,cc4)];
+      if (q){
+        if (q.c === by && (q.t === 'r' || q.t === 'q')) return true;
+        break;
+      }
+      rr4 += dr; cc4 += dc;
+    }
+  }
+  for (var d=0;d<4;d++){
+    var dr2 = B_DIRS[d][0], dc2 = B_DIRS[d][1];
+    var rr5 = r + dr2, cc5 = c + dc2;
+    while (inB(rr5,cc5)){
+      var q2 = b[idx(rr5,cc5)];
+      if (q2){
+        if (q2.c === by && (q2.t === 'b' || q2.t === 'q')) return true;
+        break;
+      }
+      rr5 += dr2; cc5 += dc2;
+    }
+  }
+  return false;
+}
+
+function applyMove(s, m){
+  var ns = copyState(s);
+  ns.ep = -1;
+  var p = ns.b[m.from];
+  var victim = ns.b[m.to];
+  ns.b[m.to] = p;
+  ns.b[m.from] = null;
+  if (m.epCap){
+    var capSq = m.to + (p.c==='w' ? 8 : -8);
+    victim = ns.b[capSq];
+    ns.b[capSq] = null;
+  }
+  if (m.promo){
+    ns.b[m.to] = {t:m.promo, c:p.c};
+  }
+  if (m.castle){
+    var row = ((m.from/8)|0) * 8;
+    if (m.castle === 'K'){
+      ns.b[row+5] = ns.b[row+7];
+      ns.b[row+7] = null;
+    } else {
+      ns.b[row+3] = ns.b[row+0];
+      ns.b[row+0] = null;
+    }
+  }
+  if (m.dbl) ns.ep = (m.from + m.to) / 2;
+  if (p.t === 'k'){
+    if (p.c === 'w'){ ns.cast.wK = false; ns.cast.wQ = false; }
+    else { ns.cast.bK = false; ns.cast.bQ = false; }
+  }
+  if (p.t === 'r'){
+    if (m.from === 56) ns.cast.wQ = false;
+    else if (m.from === 63) ns.cast.wK = false;
+    else if (m.from === 0) ns.cast.bQ = false;
+    else if (m.from === 7) ns.cast.bK = false;
+  }
+  if (victim && victim.t === 'r'){
+    if (m.to === 56) ns.cast.wQ = false;
+    else if (m.to === 63) ns.cast.wK = false;
+    else if (m.to === 0) ns.cast.bQ = false;
+    else if (m.to === 7) ns.cast.bK = false;
+  }
+  if (victim) ns.cap[p.c].push(victim.t);
+  ns.half = (p.t === 'p' || victim) ? 0 : s.half + 1;
+  if (s.turn === 'b') ns.full = s.full + 1;
+  ns.turn = OTHER[s.turn];
+  return ns;
+}
+
+function kingSq(b, col){
+  for (var i=0;i<64;i++){
+    var p = b[i];
+    if (p && p.t === 'k' && p.c === col) return i;
+  }
+  return -1;
+}
+
+function inCheck(s){
+  return isAttacked(s.b, kingSq(s.b, s.turn), OTHER[s.turn]);
+}
+
+function legalMoves(s){
+  var ps = genPseudo(s), out = [];
+  var me = s.turn, opp = OTHER[me];
+  for (var i=0;i<ps.length;i++){
+    var ns = applyMove(s, ps[i]);
+    if (!isAttacked(ns.b, kingSq(ns.b, me), opp)) out.push(ps[i]);
+  }
+  return out;
+}
+
+function insufficient(s){
+  var list = [];
+  for (var i=0;i<64;i++){
+    var p = s.b[i];
+    if (p && p.t !== 'k') list.push(p);
+  }
+  if (list.length === 0) return true;
+  if (list.length === 1 && (list[0].t === 'b' || list[0].t === 'n')) return true;
+  if (list.length === 2 && list[0].t === 'b' && list[1].t === 'b' && list[0].c !== list[1].c) return true;
+  return false;
+}
+
+function statusOf(s){
+  var lm = legalMoves(s);
+  if (!lm.length) return inCheck(s) ? 'mate' : 'stale';
+  if (insufficient(s)) return 'material';
+  if (s.half >= 100) return 'fifty';
+  return 'play';
+}
+
+/* ---------------------------------------------------------------------
+   탐색 엔진
+   0x88 내부 보드 · 알파베타 + 정적 탐색(QS) · 반복 심화 · 전위표
+   MVV-LVA 정렬 · 킬러/히스토리 · 폰 구조/킹 안전/비숍 페어 평가
+   --------------------------------------------------------------------- */
+var TYPE_CODE = {p:1, n:2, b:3, r:4, q:5, k:6};
+var CODE_TYPE = ['', 'p', 'n', 'b', 'r', 'q', 'k'];
+var PVAL = [0, 100, 320, 335, 500, 950, 0];   /* p n b r q k */
+
+var BB = new Int8Array(128);
+var SIDE = 1, CAST = 0, EPSQ = -1, HALF = 0;
+var WK = -1, BK = -1, HASH = 0, LOCK = 0;
+
+var KN_OFF = [-33, -31, -18, -14, 14, 18, 31, 33];
+var KG_OFF = [-17, -16, -15, -1, 1, 15, 16, 17];
+var BD_OFF = [-17, -15, 15, 17];
+var RD_OFF = [-16, -1, 1, 16];
+
+/* --- zobrist --- */
+var ZP = new Int32Array(13 * 128), ZL = new Int32Array(13 * 128);
+var ZC = new Int32Array(16), ZCL = new Int32Array(16);
+var ZE = new Int32Array(8), ZEL = new Int32Array(8);
+var ZS = 0, ZSL = 0;
+(function(){
+  var seed = 0x13579BDF;
+  function rnd(){
+    seed ^= seed << 13; seed |= 0;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5; seed |= 0;
+    return seed;
+  }
+  var i;
+  for (i = 0; i < ZP.length; i++){ ZP[i] = rnd(); ZL[i] = rnd(); }
+  for (i = 0; i < 16; i++){ ZC[i] = rnd(); ZCL[i] = rnd(); }
+  for (i = 0; i < 8; i++){ ZE[i] = rnd(); ZEL[i] = rnd(); }
+  ZS = rnd(); ZSL = rnd();
+})();
+
+function pcode(p){ return p < 0 ? 6 - p : p; }
+function uiSq(sq){ return ((sq >> 4) << 3) | (sq & 7); }
+function engineSq(i){ return ((i >> 3) << 4) | (i & 7); }
+
+function computeHash(){
+  var h = 0, sq, pc;
+  for (sq = 0; sq < 128; sq++){
+    if (sq & 0x88) continue;
+    pc = BB[sq];
+    if (pc) h ^= ZP[pcode(pc) * 128 + sq];
+  }
+  h ^= ZC[CAST];
+  if (EPSQ >= 0) h ^= ZE[EPSQ & 7];
+  if (SIDE === 1) h ^= ZS;
+  return h;
+}
+function computeLock(){
+  var h = 0, sq, pc;
+  for (sq = 0; sq < 128; sq++){
+    if (sq & 0x88) continue;
+    pc = BB[sq];
+    if (pc) h ^= ZL[pcode(pc) * 128 + sq];
+  }
+  h ^= ZCL[CAST];
+  if (EPSQ >= 0) h ^= ZEL[EPSQ & 7];
+  if (SIDE === 1) h ^= ZSL;
+  return h;
+}
+function hx(pc, sq){
+  if (!pc) return;
+  var k = pcode(pc) * 128 + sq;
+  HASH ^= ZP[k];
+  LOCK ^= ZL[k];
+}
+
+/* --- 상태 → 내부 보드 --- */
+function loadPosition(s){
+  BB.fill(0);
+  WK = -1; BK = -1;
+  var i, p, sq;
+  for (i = 0; i < 64; i++){
+    p = s.b[i];
+    if (!p) continue;
+    sq = engineSq(i);
+    if (p.t === 'k'){ if (p.c === 'w') WK = sq; else BK = sq; }
+    BB[sq] = TYPE_CODE[p.t] * (p.c === 'w' ? 1 : -1);
+  }
+  SIDE = (s.turn === 'w') ? 1 : -1;
+  CAST = (s.cast.wK ? 1 : 0) | (s.cast.wQ ? 2 : 0) | (s.cast.bK ? 4 : 0) | (s.cast.bQ ? 8 : 0);
+  EPSQ = (s.ep >= 0) ? engineSq(s.ep) : -1;
+  HALF = s.half | 0;
+  HASH = computeHash();
+  LOCK = computeLock();
+}
+
+/* --- 이동 생성 --- */
+var ML = [], SC = [];
+(function(){
+  for (var i = 0; i < 96; i++){ ML.push(new Int32Array(256)); SC.push(new Int32Array(256)); }
+})();
+
+function mkmv(from, to, promo, flags){ return from | (to << 7) | (promo << 14) | (flags << 17); }
+
+function genMovesX(ply, tactical){
+  var arr = ML[ply], n = 0;
+  var us = SIDE, sq, pc, t, to, q, d, i, m;
+  for (sq = 0; sq < 128; sq++){
+    if (sq & 0x88) continue;
+    pc = BB[sq];
+    if (!pc || pc * us <= 0) continue;
+    t = pc < 0 ? -pc : pc;
+
+    if (t === 1){
+      var up = -16 * us;
+      var promoRank = (us === 1) ? 0 : 7;
+      var one = sq + up;
+      if (!(one & 0x88) && !BB[one]){
+        if (((one >> 4) & 7) === promoRank){
+          arr[n++] = mkmv(sq, one, 5, 0);
+          if (!tactical){
+            arr[n++] = mkmv(sq, one, 4, 0);
+            arr[n++] = mkmv(sq, one, 3, 0);
+            arr[n++] = mkmv(sq, one, 2, 0);
+          }
+        } else if (!tactical){
+          arr[n++] = mkmv(sq, one, 0, 0);
+          var r0 = (sq >> 4) & 7;
+          if (r0 === (us === 1 ? 6 : 1)){
+            var two = sq + 2 * up;
+            if (!BB[two]) arr[n++] = mkmv(sq, two, 0, 8);
+          }
+        }
+      }
+      for (d = 0; d < 2; d++){
+        var cs = sq + up + (d === 0 ? -1 : 1);
+        if (cs & 0x88) continue;
+        q = BB[cs];
+        if (q && q * us < 0){
+          if (((cs >> 4) & 7) === promoRank){
+            arr[n++] = mkmv(sq, cs, 5, 0);
+            if (!tactical){
+              arr[n++] = mkmv(sq, cs, 4, 0);
+              arr[n++] = mkmv(sq, cs, 3, 0);
+              arr[n++] = mkmv(sq, cs, 2, 0);
+            }
+          } else {
+            arr[n++] = mkmv(sq, cs, 0, 0);
+          }
+        } else if (!q && cs === EPSQ){
+          arr[n++] = mkmv(sq, cs, 0, 4);
+        }
+      }
+    } else if (t === 2){
+      for (i = 0; i < 8; i++){
+        to = sq + KN_OFF[i];
+        if (to & 0x88) continue;
+        q = BB[to];
+        if (q && q * us > 0) continue;
+        if (tactical && !q) continue;
+        arr[n++] = mkmv(sq, to, 0, 0);
+      }
+    } else if (t === 6){
+      for (i = 0; i < 8; i++){
+        to = sq + KG_OFF[i];
+        if (to & 0x88) continue;
+        q = BB[to];
+        if (q && q * us > 0) continue;
+        if (tactical && !q) continue;
+        arr[n++] = mkmv(sq, to, 0, 0);
+      }
+      if (!tactical){
+        var home = (us === 1) ? 116 : 4;
+        if (sq === home && !sqAttacked(sq, -us)){
+          if (us === 1){
+            if ((CAST & 1) && !BB[117] && !BB[118] && BB[119] === 4 &&
+                !sqAttacked(117, -us) && !sqAttacked(118, -us)) arr[n++] = mkmv(116, 118, 0, 1);
+            if ((CAST & 2) && !BB[115] && !BB[114] && !BB[113] && BB[112] === 4 &&
+                !sqAttacked(115, -us) && !sqAttacked(114, -us)) arr[n++] = mkmv(116, 114, 0, 2);
+          } else {
+            if ((CAST & 4) && !BB[5] && !BB[6] && BB[7] === -4 &&
+                !sqAttacked(5, -us) && !sqAttacked(6, -us)) arr[n++] = mkmv(4, 6, 0, 1);
+            if ((CAST & 8) && !BB[3] && !BB[2] && !BB[1] && BB[0] === -4 &&
+                !sqAttacked(3, -us) && !sqAttacked(2, -us)) arr[n++] = mkmv(4, 2, 0, 2);
+          }
+        }
+      }
+    } else {
+      var nd = (t === 5) ? 8 : 4;
+      for (m = 0; m < nd; m++){
+        var off = (t === 5) ? (m < 4 ? BD_OFF[m] : RD_OFF[m - 4]) : (t === 3 ? BD_OFF[m] : RD_OFF[m]);
+        to = sq + off;
+        while (!(to & 0x88)){
+          q = BB[to];
+          if (q){
+            if (q * us < 0) arr[n++] = mkmv(sq, to, 0, 0);
+            break;
+          }
+          if (!tactical) arr[n++] = mkmv(sq, to, 0, 0);
+          to += off;
+        }
+      }
+    }
+  }
+  return n;
+}
+function genMoves(ply){ return genMovesX(ply, false); }
+function genTactical(ply){ return genMovesX(ply, true); }
+
+/* --- 공격 받는 칸 --- */
+function sqAttacked(sq, by){
+  var i, t, p;
+  if (by === 1){
+    t = sq + 15; if (!(t & 0x88) && BB[t] === 1) return true;
+    t = sq + 17; if (!(t & 0x88) && BB[t] === 1) return true;
+  } else {
+    t = sq - 15; if (!(t & 0x88) && BB[t] === -1) return true;
+    t = sq - 17; if (!(t & 0x88) && BB[t] === -1) return true;
+  }
+  var kn = 2 * by, kg = 6 * by, bq = 3 * by, rq = 4 * by, qq = 5 * by;
+  for (i = 0; i < 8; i++){
+    t = sq + KN_OFF[i];
+    if (!(t & 0x88) && BB[t] === kn) return true;
+    t = sq + KG_OFF[i];
+    if (!(t & 0x88) && BB[t] === kg) return true;
+  }
+  for (i = 0; i < 4; i++){
+    t = sq + BD_OFF[i];
+    while (!(t & 0x88)){
+      p = BB[t];
+      if (p){ if (p === bq || p === qq) return true; break; }
+      t += BD_OFF[i];
+    }
+  }
+  for (i = 0; i < 4; i++){
+    t = sq + RD_OFF[i];
+    while (!(t & 0x88)){
+      p = BB[t];
+      if (p){ if (p === rq || p === qq) return true; break; }
+      t += RD_OFF[i];
+    }
+  }
+  return false;
+}
+function inCheckFast(side){
+  var ks = (side === 1) ? WK : BK;
+  if (ks < 0) return false;
+  return sqAttacked(ks, -side);
+}
+
+/* --- 두기 / 되돌리기 --- */
+var SP = 0;
+var uMove = new Int32Array(600), uCast = new Int8Array(600), uEp = new Int16Array(600);
+var uHalf = new Int16Array(600), uHash = new Int32Array(600), uLock = new Int32Array(600);
+var uCap = new Int8Array(600), uCapSq = new Int8Array(600);
+
+function mkMove(mv){
+  var from = mv & 127, to = (mv >> 7) & 127;
+  var promo = (mv >> 14) & 7, flags = mv >> 17;
+  var us = SIDE;
+  var pc = BB[from];
+  var cap = BB[to], capSq = to;
+  if (flags & 4){ capSq = to + 16 * us; cap = BB[capSq]; }
+
+  uMove[SP] = mv; uCast[SP] = CAST; uEp[SP] = EPSQ; uHalf[SP] = HALF;
+  uHash[SP] = HASH; uLock[SP] = LOCK; uCap[SP] = cap; uCapSq[SP] = capSq;
+  SP++;
+
+  HASH ^= ZC[CAST]; LOCK ^= ZCL[CAST];
+  if (EPSQ >= 0){ HASH ^= ZE[EPSQ & 7]; LOCK ^= ZEL[EPSQ & 7]; }
+
+  BB[from] = 0;
+  hx(pc, from);
+  if (cap){ BB[capSq] = 0; hx(cap, capSq); }
+  var npc = promo ? (us * promo) : pc;
+  BB[to] = npc;
+  hx(npc, to);
+
+  if (flags & 3){
+    var rf, rt;
+    if (flags & 1){ rf = to + 1; rt = to - 1; } else { rf = to - 2; rt = to + 1; }
+    var rp = BB[rf];
+    BB[rf] = 0; BB[rt] = rp;
+    hx(rp, rf); hx(rp, rt);
+  }
+
+  if (pc === 6 || pc === -6) CAST &= (us === 1 ? ~3 : ~12);
+  if (from === 0 || to === 0) CAST &= ~8;
+  if (from === 7 || to === 7) CAST &= ~4;
+  if (from === 112 || to === 112) CAST &= ~2;
+  if (from === 119 || to === 119) CAST &= ~1;
+  HASH ^= ZC[CAST]; LOCK ^= ZCL[CAST];
+
+  if (flags & 8){
+    EPSQ = (from + to) >> 1;
+    HASH ^= ZE[EPSQ & 7]; LOCK ^= ZEL[EPSQ & 7];
+  } else {
+    EPSQ = -1;
+  }
+
+  HALF = (pc === 1 || pc === -1 || cap) ? 0 : HALF + 1;
+  if (pc === 6) WK = to; else if (pc === -6) BK = to;
+
+  SIDE = -us;
+  HASH ^= ZS; LOCK ^= ZSL;
+}
+
+function unmkMove(){
+  SP--;
+  var mv = uMove[SP];
+  var from = mv & 127, to = (mv >> 7) & 127;
+  var promo = (mv >> 14) & 7, flags = mv >> 17;
+  var us = -SIDE;
+  SIDE = us;
+  HASH = uHash[SP]; LOCK = uLock[SP];
+  CAST = uCast[SP]; EPSQ = uEp[SP]; HALF = uHalf[SP];
+
+  var pc = BB[to];
+  BB[to] = 0;
+  BB[from] = promo ? us : pc;
+  var capSq = uCapSq[SP];
+  if (uCap[SP]) BB[capSq] = uCap[SP];
+  if (flags & 3){
+    if (flags & 1){ BB[to + 1] = BB[to - 1]; BB[to - 1] = 0; }
+    else { BB[to - 2] = BB[to + 1]; BB[to + 1] = 0; }
+  }
+  var mp = BB[from];
+  if (mp === 6) WK = from; else if (mp === -6) BK = from;
+}
+
+function perft(depth, ply){
+  if (depth === 0) return 1;
+  var arr = ML[ply], n = genMoves(ply), total = 0;
+  for (var i = 0; i < n; i++){
+    var mv = arr[i];
+    mkMove(mv);
+    if (!inCheckFast(-SIDE)) total += perft(depth - 1, ply + 1);
+    unmkMove();
+  }
+  return total;
+}
+
+/* --- 평가 --- */
+var PST_P = [
+   0,  0,  0,  0,  0,  0,  0,  0,
+  50, 50, 50, 50, 50, 50, 50, 50,
+  10, 10, 20, 30, 30, 20, 10, 10,
+   5,  5, 10, 25, 25, 10,  5,  5,
+   0,  0,  0, 20, 20,  0,  0,  0,
+   5, -5,-10,  0,  0,-10, -5,  5,
+   5, 10, 10,-20,-20, 10, 10,  5,
+   0,  0,  0,  0,  0,  0,  0,  0
+];
+var PST_N = [
+ -50,-40,-30,-30,-30,-30,-40,-50,
+ -40,-20,  0,  0,  0,  0,-20,-40,
+ -30,  0, 10, 15, 15, 10,  0,-30,
+ -30,  5, 15, 20, 20, 15,  5,-30,
+ -30,  0, 15, 20, 20, 15,  0,-30,
+ -30,  5, 10, 15, 15, 10,  5,-30,
+ -40,-20,  0,  5,  5,  0,-20,-40,
+ -50,-40,-30,-30,-30,-30,-40,-50
+];
+var PST_B = [
+ -20,-10,-10,-10,-10,-10,-10,-20,
+ -10,  0,  0,  0,  0,  0,  0,-10,
+ -10,  0,  5, 10, 10,  5,  0,-10,
+ -10,  5,  5, 10, 10,  5,  5,-10,
+ -10,  0, 10, 10, 10, 10,  0,-10,
+ -10, 10, 10, 10, 10, 10, 10,-10,
+ -10,  5,  0,  0,  0,  0,  5,-10,
+ -20,-10,-10,-10,-10,-10,-10,-20
+];
+var PST_R = [
+   0,  0,  0,  0,  0,  0,  0,  0,
+   5, 10, 10, 10, 10, 10, 10,  5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+   0,  0,  0,  5,  5,  0,  0,  0
+];
+var PST_Q = [
+ -20,-10,-10, -5, -5,-10,-10,-20,
+ -10,  0,  0,  0,  0,  0,  0,-10,
+ -10,  0,  5,  5,  5,  5,  0,-10,
+  -5,  0,  5,  5,  5,  5,  0, -5,
+   0,  0,  5,  5,  5,  5,  0, -5,
+ -10,  5,  5,  5,  5,  5,  0,-10,
+ -10,  0,  5,  0,  0,  0,  0,-10,
+ -20,-10,-10, -5, -5,-10,-10,-20
+];
+var PST_K = [
+ -30,-40,-40,-50,-50,-40,-40,-30,
+ -30,-40,-40,-50,-50,-40,-40,-30,
+ -30,-40,-40,-50,-50,-40,-40,-30,
+ -30,-40,-40,-50,-50,-40,-40,-30,
+ -20,-30,-30,-40,-40,-30,-30,-20,
+ -10,-20,-20,-20,-20,-20,-20,-10,
+  20, 20,  0,  0,  0,  0, 20, 20,
+  20, 30, 10,  0,  0, 10, 30, 20
+];
+var PST_KE = [
+ -50,-40,-30,-20,-20,-30,-40,-50,
+ -30,-20,-10,  0,  0,-10,-20,-30,
+ -30,-10, 20, 30, 30, 20,-10,-30,
+ -30,-10, 30, 40, 40, 30,-10,-30,
+ -30,-10, 30, 40, 40, 30,-10,-30,
+ -30,-10, 20, 30, 30, 20,-10,-30,
+ -30,-30,  0,  0,  0,  0,-30,-30,
+ -50,-30,-30,-30,-30,-30,-30,-50
+];
+var PASSED = [0, 8, 16, 30, 50, 80, 120];
+
+function kingShield(sign){
+  var ks = (sign === 1) ? WK : BK;
+  if (ks < 0) return 0;
+  var r = (ks >> 4) & 7, c = ks & 7;
+  var dr = (sign === 1) ? -1 : 1;
+  var cnt = 0, d, cc, r1;
+  for (d = -1; d <= 1; d++){
+    cc = c + d;
+    if (cc < 0 || cc > 7) continue;
+    r1 = r + dr;
+    if (r1 >= 0 && r1 < 8 && BB[r1 * 16 + cc] === sign) cnt += 2;
+    else {
+      r1 = r + 2 * dr;
+      if (r1 >= 0 && r1 < 8 && BB[r1 * 16 + cc] === sign) cnt += 1;
+    }
+  }
+  return cnt * 5 - 10;
+}
+
+function evaluate(){
+  var wMin = [8, 8, 8, 8, 8, 8, 8, 8], bMin = [8, 8, 8, 8, 8, 8, 8, 8];
+  var wCnt = [0, 0, 0, 0, 0, 0, 0, 0], bCnt = [0, 0, 0, 0, 0, 0, 0, 0];
+  var nonPawn = 0, wBish = 0, bBish = 0;
+  var sq, pc, t, r, c, i, white, ti, v, rel, passed, own, opp;
+
+  for (sq = 0; sq < 128; sq++){
+    if (sq & 0x88) continue;
+    pc = BB[sq];
+    if (!pc) continue;
+    t = pc < 0 ? -pc : pc;
+    c = sq & 7; r = (sq >> 4) & 7;
+    if (t === 1){
+      if (pc > 0){ if (r < wMin[c]) wMin[c] = r; wCnt[c]++; }
+      else { if (r < bMin[c]) bMin[c] = r; bCnt[c]++; }
+    } else if (t !== 6){
+      nonPawn += PVAL[t];
+      if (t === 3){ if (pc > 0) wBish++; else bBish++; }
+    }
+  }
+  var endgame = (nonPawn <= 2400);
+  var score = 0;
+
+  for (sq = 0; sq < 128; sq++){
+    if (sq & 0x88) continue;
+    pc = BB[sq];
+    if (!pc) continue;
+    white = pc > 0;
+    t = white ? pc : -pc;
+    c = sq & 7; r = (sq >> 4) & 7;
+    ti = white ? (r * 8 + c) : ((7 - r) * 8 + c);
+    v = PVAL[t];
+
+    if (t === 1){
+      v += PST_P[ti];
+      rel = white ? (6 - r) : (r - 1);
+      passed = true;
+      for (i = c - 1; i <= c + 1; i++){
+        if (i < 0 || i > 7) continue;
+        if (white ? (bMin[i] < r) : (wMin[i] < r)){ passed = false; break; }
+      }
+      if (passed && rel >= 1 && rel <= 6) v += PASSED[rel];
+      own = white ? wCnt : bCnt;
+      if (own[c] > 1) v -= 10 * (own[c] - 1);
+      if ((c === 0 || own[c - 1] === 0) && (c === 7 || own[c + 1] === 0)) v -= 12;
+    } else if (t === 6){
+      v = endgame ? PST_KE[ti] : PST_K[ti];
+      if (!endgame) v += kingShield(white ? 1 : -1);
+    } else if (t === 2){
+      v += PST_N[ti];
+    } else if (t === 3){
+      v += PST_B[ti];
+    } else if (t === 4){
+      v += PST_R[ti];
+      own = white ? wCnt : bCnt;
+      opp = white ? bCnt : wCnt;
+      if (own[c] === 0){ v += (opp[c] === 0) ? 14 : 7; }
+    } else {
+      v += PST_Q[ti];
+    }
+    score += white ? v : -v;
+  }
+  if (wBish >= 2) score += 28;
+  if (bBish >= 2) score -= 28;
+  score += (SIDE === 1) ? 6 : -6;
+  return (SIDE === 1) ? score : -score;
+}
+
+/* --- 정렬 --- */
+var killers1 = new Int32Array(96), killers2 = new Int32Array(96);
+var HIST = new Int32Array(16384);
+
+function scoreMoves(ply, n, ttMove, k1, k2){
+  var arr = ML[ply], sc = SC[ply];
+  var i, mv, from, to, promo, flags, vic, s, vi;
+  for (i = 0; i < n; i++){
+    mv = arr[i];
+    if (mv === ttMove){ sc[i] = 1073741824; continue; }
+    from = mv & 127; to = (mv >> 7) & 127;
+    promo = (mv >> 14) & 7; flags = mv >> 17;
+    vic = BB[to];
+    s = 0;
+    if (flags & 4){
+      s = 2000000 + 100 * 16 - 100;
+    } else if (vic){
+      vi = vic < 0 ? -vic : vic;
+      s = 2000000 + PVAL[vi] * 16 - PVAL[BB[from] < 0 ? -BB[from] : BB[from]];
+    } else if (promo){
+      s = 1800000 + PVAL[promo];
+    }
+    if (!s && (flags & 3)) s = 1700000;
+    if (!s){
+      if (mv === k1) s = 1600000;
+      else if (mv === k2) s = 1590000;
+      else s = HIST[from * 128 + to];
+    }
+    sc[i] = s;
+  }
+}
+
+function sortMoves(ply, n){
+  var arr = ML[ply], sc = SC[ply];
+  var i, j, m, s;
+  for (i = 1; i < n; i++){
+    m = arr[i]; s = sc[i]; j = i - 1;
+    while (j >= 0 && sc[j] < s){ arr[j + 1] = arr[j]; sc[j + 1] = sc[j]; j--; }
+    arr[j + 1] = m; sc[j + 1] = s;
+  }
+}
+
+/* --- 전위표 --- */
+var TT = new Map();
+var TT_MAX = 50000;
+
+/* --- 탐색 --- */
+var MATE = 100000, INF = 1000000;
+var NODES = 0, STOP_AT = 0, STOPPED = false;
+var QS_MAX = 6;
+var PATH = new Int32Array(96);
+
+function timeUp(){
+  NODES++;
+  if ((NODES & 511) === 0 && Date.now() >= STOP_AT) STOPPED = true;
+  return STOPPED;
+}
+
+function qsearch(alpha, beta, qd, ply){
+  if (timeUp()) return 0;
+
+  var inChk = inCheckFast(SIDE);
+  var best;
+  if (inChk){
+    best = -INF;
+    if (qd >= QS_MAX + 4) return evaluate();
+  } else {
+    best = evaluate();
+    if (best >= beta) return best;
+    if (best > alpha) alpha = best;
+    if (qd >= QS_MAX) return alpha;
+  }
+
+  var n = inChk ? genMoves(ply) : genTactical(ply);
+  var arr = ML[ply];
+  scoreMoves(ply, n, 0, 0, 0);
+  sortMoves(ply, n);
+
+  var legal = 0, i, mv, to, vic, pv, sc;
+  for (i = 0; i < n; i++){
+    mv = arr[i];
+    to = (mv >> 7) & 127;
+    if (!inChk){
+      vic = BB[to];
+      pv = vic ? PVAL[vic < 0 ? -vic : vic] : 0;
+      if (!((mv >> 14) & 7) && !((mv >> 17) & 4) && best + pv + 180 < alpha) continue;
+    }
+    mkMove(mv);
+    if (inCheckFast(-SIDE)){ unmkMove(); continue; }
+    legal++;
+    sc = -qsearch(-beta, -alpha, qd + 1, ply + 1);
+    unmkMove();
+    if (STOPPED) return 0;
+    if (sc > best){
+      best = sc;
+      if (sc > alpha) alpha = sc;
+      if (alpha >= beta) break;
+    }
+  }
+  if (inChk && legal === 0) return -MATE + ply;
+  return best;
+}
+
+function negamax(depth, alpha, beta, ply){
+  if (timeUp()) return 0;
+
+  PATH[ply] = HASH;
+  var p;
+  for (p = 0; p < ply - 1; p++){ if (PATH[p] === HASH) return 0; }
+
+  if (HALF >= 100) return 0;
+
+  var inChk = inCheckFast(SIDE);
+  if (depth <= 0) return qsearch(alpha, beta, 0, ply);
+  if (inChk && depth === 1 && ply < 40) depth = 2;
+
+  var ttMove = 0;
+  var te = TT.get(HASH);
+  if (te !== undefined && te[0] === LOCK){
+    ttMove = te[4];
+    if (te[1] >= depth){
+      var ts = te[2];
+      if (ts > MATE - 1000) ts -= ply;
+      else if (ts < -MATE + 1000) ts += ply;
+      var tf = te[3];
+      if (tf === 0) return ts;
+      if (tf === 1 && ts >= beta) return ts;
+      if (tf === 2 && ts <= alpha) return ts;
+    }
+  }
+
+  var alphaOrig = alpha;
+  var n = genMoves(ply);
+  var arr = ML[ply];
+  scoreMoves(ply, n, ttMove, killers1[ply], killers2[ply]);
+  sortMoves(ply, n);
+
+  var best = -INF, bestMove = 0, legal = 0;
+  var i, mv, to, quiet, sc;
+  for (i = 0; i < n; i++){
+    mv = arr[i];
+    to = (mv >> 7) & 127;
+    quiet = !(((mv >> 17) & 4) || BB[to] || ((mv >> 14) & 7));
+    mkMove(mv);
+    if (inCheckFast(-SIDE)){ unmkMove(); continue; }
+    legal++;
+    if (legal === 1){
+      sc = -negamax(depth - 1, -beta, -alpha, ply + 1);
+    } else {
+      sc = -negamax(depth - 1, -alpha - 1, -alpha, ply + 1);
+      if (sc > alpha && sc < beta) sc = -negamax(depth - 1, -beta, -alpha, ply + 1);
+    }
+    unmkMove();
+    if (STOPPED) return 0;
+    if (sc > best){
+      best = sc; bestMove = mv;
+      if (sc > alpha){
+        alpha = sc;
+        if (alpha >= beta){
+          if (quiet){
+            if (killers1[ply] !== mv){ killers2[ply] = killers1[ply]; killers1[ply] = mv; }
+            HIST[(mv & 127) * 128 + to] += depth * depth;
+          }
+          break;
+        }
+      }
+    }
+  }
+  if (legal === 0) return inChk ? (-MATE + ply) : 0;
+
+  var stScore = best;
+  if (stScore > MATE - 1000) stScore += ply;
+  else if (stScore < -MATE + 1000) stScore -= ply;
+  var flag = (best <= alphaOrig) ? 2 : (best >= beta ? 1 : 0);
+  if (TT.size >= TT_MAX) TT.clear();
+  TT.set(HASH, [LOCK, depth, stScore, flag, bestMove]);
+  return best;
+}
+
+function orderRoot(moves, scores){
+  var i, j, m, s;
+  for (i = 1; i < moves.length; i++){
+    m = moves[i]; s = scores[i]; j = i - 1;
+    while (j >= 0 && scores[j] < s){ moves[j + 1] = moves[j]; scores[j + 1] = scores[j]; j--; }
+    moves[j + 1] = m; scores[j + 1] = s;
+  }
+}
+
+function matchUiMove(objMoves, mv){
+  var from = uiSq(mv & 127), to = uiSq((mv >> 7) & 127);
+  var promo = (mv >> 14) & 7;
+  var pch = promo ? CODE_TYPE[promo] : '';
+  var i, om;
+  for (i = 0; i < objMoves.length; i++){
+    om = objMoves[i];
+    if (om.from !== from || om.to !== to) continue;
+    if (promo){ if (om.promo === pch) return om; }
+    else if (!om.promo) return om;
+  }
+  return objMoves[0];
+}
+
+/* 첫 수 오프닝 — 즉답 + 매번 다른 시작 */
+var BOOK_REPLIES = {e4: ['c5', 'e5', 'f6', 'c6'], d4: ['f6', 'd5', 'e6'], c4: ['e5', 'f6', 'c5'], f3: ['d5', 'f6', 'c5'], g1: ['e5', 'f6', 'd5', 'c5']};
+var BOOK_SQ = {e7e5: [12, 28], c7c5: [10, 26], g8f6: [6, 21], d7d5: [11, 27], b8c6: [1, 18], e7e6: [12, 20], c7c6: [10, 19]};
+var BOOK_BY_NAME = {e5: 'e7e5', c5: 'c7c5', f6: 'g8f6', d5: 'd7d5', c6: 'c7c6', e6: 'e7e6'};
+
+function bookMove(s, objMoves){
+  if (!(s.full === 1 && s.turn === 'b')) return null;
+  var key = 'g1';
+  if (s.b[36] && s.b[36].t === 'p' && s.b[36].c === 'w') key = 'e4';
+  else if (s.b[35] && s.b[35].t === 'p' && s.b[35].c === 'w') key = 'd4';
+  else if (s.b[34] && s.b[34].t === 'p' && s.b[34].c === 'w') key = 'c4';
+  else if (s.b[45] && s.b[45].t === 'n' && s.b[45].c === 'w') key = 'f3';
+  var list = BOOK_REPLIES[key] || BOOK_REPLIES.g1;
+  var order = list.slice(0);
+  order.sort(function(){ return Math.random() - 0.5; });
+  for (var i = 0; i < order.length; i++){
+    var pair = BOOK_SQ[BOOK_BY_NAME[order[i]]];
+    if (!pair) continue;
+    for (var j = 0; j < objMoves.length; j++){
+      if (objMoves[j].from === pair[0] && objMoves[j].to === pair[1]) return objMoves[j];
+    }
+  }
+  return null;
+}
+
+var LEVEL_TIME = {easy: 140, normal: 320, hard: 1050};
+var LEVEL_DEPTH = {easy: 1, normal: 3, hard: 5};
+
+function pickAIMove(s, level){
+  var objMoves = legalMoves(s);
+  if (!objMoves.length) return null;
+  if (objMoves.length === 1) return objMoves[0];
+
+  var bk = bookMove(s, objMoves);
+  if (bk) return bk;
+
+  loadPosition(s);
+  SP = 0; NODES = 0; STOPPED = false;
+  PATH[0] = HASH;
+  killers1.fill(0); killers2.fill(0); HIST.fill(0);
+  if (TT.size >= TT_MAX) TT.clear();
+
+  var budget = LEVEL_TIME[level] || 320;
+  var maxDepth = LEVEL_DEPTH[level] || 3;
+  STOP_AT = Date.now() + budget;
+
+  var rootMoves = [], rootScores = [];
+  var n0 = genMoves(0), a0 = ML[0], i, mv;
+  for (i = 0; i < n0; i++){
+    mv = a0[i];
+    mkMove(mv);
+    if (!inCheckFast(-SIDE)){ rootMoves.push(mv); rootScores.push(-INF); }
+    unmkMove();
+  }
+  if (!rootMoves.length) return null;
+
+  if (level === 'easy'){
+    for (i = 0; i < rootMoves.length; i++){
+      mkMove(rootMoves[i]);
+      rootScores[i] = -qsearch(-INF, INF, 0, 1);
+      unmkMove();
+      if (STOPPED) break;
+    }
+    if (!STOPPED) orderRoot(rootMoves, rootScores);
+    var pick = 0;
+    if (Math.random() < 0.34 && rootMoves.length > 1){
+      var cands = [];
+      for (var q = 1; q < rootMoves.length && q <= 3; q++){
+        if (rootScores[q] >= rootScores[0] - 130) cands.push(q);
+      }
+      if (cands.length) pick = cands[(Math.random() * cands.length) | 0];
+    }
+    return matchUiMove(objMoves, rootMoves[pick]);
+  }
+
+  var bestMv = rootMoves[0], bestSc = -INF;
+  for (var depth = 1; depth <= maxDepth; depth++){
+    var alpha = -INF, beta = INF;
+    var iterBest = 0, iterBestSc = -INF;
+    var iterScores = new Array(rootMoves.length);
+    var done = true;
+    for (var k = 0; k < rootMoves.length; k++){
+      mv = rootMoves[k];
+      mkMove(mv);
+      var sc;
+      if (k === 0) sc = -negamax(depth - 1, -beta, -alpha, 1);
+      else {
+        sc = -negamax(depth - 1, -alpha - 1, -alpha, 1);
+        if (sc > alpha) sc = -negamax(depth - 1, -beta, -alpha, 1);
+      }
+      unmkMove();
+      if (STOPPED){ done = false; break; }
+      iterScores[k] = sc;
+      if (sc > iterBestSc){ iterBestSc = sc; iterBest = mv; }
+      if (sc > alpha) alpha = sc;
+    }
+    if (!done) break;
+    bestMv = iterBest; bestSc = iterBestSc;
+    orderRoot(rootMoves, iterScores);
+    if (bestSc > MATE - 1000) break;
+    if (Date.now() >= STOP_AT) break;
+  }
+  return matchUiMove(objMoves, bestMv);
+}
+
+function packState(s){
+  var arr = [];
+  for (var i=0;i<64;i++){
+    var p = s.b[i];
+    arr.push(p ? (p.c + p.t) : '');
+  }
+  return {
+    b: arr,
+    t: s.turn,
+    c: (s.cast.wK?1:0) | (s.cast.wQ?2:0) | (s.cast.bK?4:0) | (s.cast.bQ?8:0),
+    e: s.ep, h: s.half, f: s.full,
+    cw: s.cap.w.join(''), cb: s.cap.b.join('')
+  };
+}
+
+function unpackState(o){
+  var b = new Array(64).fill(null);
+  for (var i=0;i<64;i++){
+    var code = o.b[i];
+    if (code && code.length === 2) b[i] = {t:code.charAt(1), c:code.charAt(0)};
+  }
+  return {
+    b: b, turn: o.t,
+    cast: {wK:!!(o.c&1), wQ:!!(o.c&2), bK:!!(o.c&4), bQ:!!(o.c&8)},
+    ep: (typeof o.e === 'number') ? o.e : -1,
+    half: o.h|0, full: o.f|0,
+    cap: {w: o.cw ? o.cw.split('') : [], b: o.cb ? o.cb.split('') : []}
+  };
+}
+/*ENGINE:END*/
+
+/* ---------------------------------------------------------------------
+   화면 상태
+   --------------------------------------------------------------------- */
+var BOARD_IMG = {
+  w: {k:'pieces/w_king.png', q:'pieces/w_queen.png', r:'pieces/w_rook.png', b:'pieces/w_bishop.png', n:'pieces/w_knight.png', p:'pieces/w_pawn.png'}
+};
+var PIECE_NAME = {
+  w: {k:'킹 먼지', q:'턱시도 여왕', r:'고등어 탑', b:'올블랙 주교', n:'은빛 기사', p:'코숏 병사'}
+};
+var NAME_TAIL = {k:'왕', q:'여왕', r:'탑', b:'주교', n:'기사', p:'병사'};
+var TYPE_FILE = {k:'king', q:'queen', r:'rook', b:'bishop', n:'knight', p:'pawn'};
+
+/* 상대 왕국 — 크림 냥이 / 삼색이 / 치즈 / 랙돌 / 아메숏 / 고등어 / 젖소 / 먼치킨 */
+var KINGDOMS = [
+  {id:'cream',    name:'크림 냥이 왕국', short:'크림 냥이', pre:'크림',   subj:'크림 냥이가',   wins:'크림이 잡음',   ring:'#C48A47', ringDark:'#DCA45F', dir:null},
+  {id:'calico',   name:'삼색이 왕국',    short:'삼색이',    pre:'삼색이', subj:'삼색이가',      wins:'삼색이가 잡음', ring:'#D96B52', ringDark:'#F0917B', dir:'calico'},
+  {id:'cheese',   name:'치즈 왕국',      short:'치즈',      pre:'치즈',   subj:'치즈가',        wins:'치즈가 잡음',   ring:'#E0962D', ringDark:'#F3BA63', dir:'cheese'},
+  {id:'ragdoll',  name:'랙돌 왕국',      short:'랙돌',      pre:'랙돌',   subj:'랙돌이',        wins:'랙돌이 잡음',   ring:'#4E8DC7', ringDark:'#8CBAE8', dir:'ragdoll'},
+  {id:'ameshort', name:'아메숏 왕국',    short:'아메숏',    pre:'아메숏', subj:'아메숏이',      wins:'아메숏이 잡음', ring:'#3D9A7E', ringDark:'#6FC8AA', dir:'ameshort'},
+  {id:'mackerel', name:'고등어 왕국',    short:'고등어',    pre:'고등어', subj:'고등어가',      wins:'고등어가 잡음', ring:'#5B7A9D', ringDark:'#93AECE', dir:'mackerel'},
+  {id:'cow',      name:'젖소 왕국',      short:'젖소',      pre:'젖소',   subj:'젖소가',        wins:'젖소가 잡음',   ring:'#6E6578', ringDark:'#ACA2BA', dir:'cow'},
+  {id:'munchkin', name:'먼치킨 왕국',    short:'먼치킨',    pre:'먼치킨', subj:'먼치킨이',      wins:'먼치킨이 잡음', ring:'#C96A8B', ringDark:'#EBA2BC', dir:'munchkin'}
+];
+(function(){
+  for (var i=0;i<KINGDOMS.length;i++){
+    var kd = KINGDOMS[i], map = {};
+    for (var t in TYPE_FILE){
+      map[t] = kd.dir ? ('pieces/' + kd.dir + '_' + TYPE_FILE[t] + '.png')
+                      : ('pieces/b_' + TYPE_FILE[t] + '.png');
+    }
+    kd.pieces = map;
+    kd.king = kd.pre + ' 왕';
+  }
+})();
+
+function kingdomById(id){
+  for (var i=0;i<KINGDOMS.length;i++){ if (KINGDOMS[i].id === id) return KINGDOMS[i]; }
+  return KINGDOMS[0];
+}
+function opp(){ return kingdomById(opponent); }
+function pieceSrc(color, t){ return (color === 'w') ? BOARD_IMG.w[t] : opp().pieces[t]; }
+function pieceLabel(color, t){ return (color === 'w') ? PIECE_NAME.w[t] : (opp().pre + ' ' + NAME_TAIL[t]); }
+function teamName(side){ return (side === 'w') ? '먼지 왕국' : opp().name; }
+function hexTint(hex, a){
+  var h = hex.replace('#','');
+  var r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+function prefersDark(){
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyOppTheme(){
+  var k = opp(), dark = prefersDark(), ring = dark ? k.ringDark : k.ring;
+  var bd = document.body;
+  bd.setAttribute('data-opp', k.id);
+  bd.style.setProperty('--opp', ring);
+  bd.style.setProperty('--opp-soft', hexTint(ring, dark ? .26 : .20));
+}
+function buildOppChips(){
+  var row = document.getElementById('opRow');
+  if (!row) return;
+  row.innerHTML = '';
+  for (var i=0;i<KINGDOMS.length;i++){
+    (function(k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opchip' + (k.id === opponent ? ' on' : '');
+      b.setAttribute('data-op', k.id);
+      b.setAttribute('role','radio');
+      b.setAttribute('aria-checked', k.id === opponent ? 'true' : 'false');
+      b.setAttribute('aria-label', k.name + ' 고르기');
+      b.style.setProperty('--k', k.ring);
+      b.style.setProperty('--kd', k.ringDark);
+      var im = document.createElement('img');
+      im.src = k.pieces.k;
+      im.alt = '';
+      im.setAttribute('loading','lazy');
+      var sp = document.createElement('span');
+      sp.textContent = k.short;
+      b.appendChild(im);
+      b.appendChild(sp);
+      b.addEventListener('click', function(){ selectOpp(k.id); });
+      row.appendChild(b);
+    })(KINGDOMS[i]);
+  }
+}
+function renderOppChips(){
+  var chips = document.querySelectorAll('.opchip');
+  var active = null;
+  for (var i=0;i<chips.length;i++){
+    var on = chips[i].getAttribute('data-op') === opponent;
+    chips[i].className = 'opchip' + (on ? ' on' : '');
+    chips[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on) active = chips[i];
+  }
+  var tip = document.getElementById('opTip');
+  if (tip) tip.textContent = '지금은 ' + opp().name;
+  if (active){
+    var row = document.getElementById('opRow');
+    if (row){
+      var left = active.offsetLeft - row.offsetLeft;
+      var w = active.offsetWidth;
+      if (left < row.scrollLeft) row.scrollLeft = Math.max(0, left - 4);
+      else if (left + w > row.scrollLeft + row.clientWidth) row.scrollLeft = left + w - row.clientWidth + 4;
+    }
+  }
+}
+function selectOpp(id){
+  if (!kingdomById(id) || id === opponent) return;
+  opponent = kingdomById(id).id;
+  lsSet('catchess_opponent', opponent);
+  applyOppTheme();
+  renderOppChips();
+  sfx('tap');
+  render();
+}
+var FILES = ['a','b','c','d','e','f','g','h'];
+
+var st = freshState();
+var hist = [];
+var lastMove = null;
+var sel = -1;
+var selMoves = [];
+var mode = 'ai';
+var diff = 'normal';
+var soundOn = true;
+var skin = 'holo';
+var opponent = 'cream';
+var thinking = false;
+var over = false;
+var gameToken = 0;
+var pendingPromo = null;
+var landSq = -1;
+
+var cells = [];
+var elBoard = document.getElementById('board');
+
+/* ---------- 저장 ---------- */
+function lsGet(k, dflt){
+  try {
+    var v = localStorage.getItem(k);
+    return (v === null) ? dflt : v;
+  } catch(e){ return dflt; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch(e){}
+}
+function readNums(){
+  return {
+    wins: parseInt(lsGet('catchess_wins','0'),10) || 0,
+    losses: parseInt(lsGet('catchess_losses','0'),10) || 0,
+    draws: parseInt(lsGet('catchess_draws','0'),10) || 0
+  };
+}
+function saveGame(){
+  try {
+    var histPack = [];
+    var start = Math.max(0, hist.length - 60);
+    for (var i=start;i<hist.length;i++){
+      histPack.push({s: packState(hist[i].s), l: hist[i].l});
+    }
+    lsSet('catchess_state', JSON.stringify({
+      s: packState(st), last: lastMove, hist: histPack
+    }));
+  } catch(e){}
+}
+
+/* ---------- 소리 ---------- */
+var actx = null;
+function sfx(kind){
+  if (!soundOn) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+  } catch(e){ return; }
+  var t0 = actx.currentTime + 0.005;
+  function tone(freq, at, dur, type, vol){
+    try {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0 + at);
+      g.gain.setValueAtTime(0.0001, t0 + at);
+      g.gain.exponentialRampToValueAtTime(vol || 0.09, t0 + at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0 + at); o.stop(t0 + at + dur + 0.03);
+    } catch(e){}
+  }
+  if (kind === 'move'){ tone(520, 0, 0.09, 'sine', 0.07); }
+  else if (kind === 'tap'){ tone(660, 0, 0.05, 'sine', 0.04); }
+  else if (kind === 'capture'){ tone(330, 0, 0.10, 'triangle', 0.10); tone(190, 0.06, 0.16, 'sine', 0.09); }
+  else if (kind === 'castle'){ tone(440, 0, 0.08, 'sine', 0.07); tone(590, 0.07, 0.12, 'sine', 0.07); }
+  else if (kind === 'promote'){ tone(520, 0, 0.09, 'sine', 0.07); tone(700, 0.07, 0.09, 'sine', 0.07); tone(880, 0.14, 0.16, 'sine', 0.07); }
+  else if (kind === 'check'){ tone(760, 0, 0.11, 'square', 0.05); tone(920, 0.10, 0.14, 'square', 0.045); }
+  else if (kind === 'win'){ tone(523, 0, 0.14, 'sine', 0.09); tone(659, 0.12, 0.14, 'sine', 0.09); tone(784, 0.24, 0.24, 'sine', 0.10); }
+  else if (kind === 'lose'){ tone(392, 0, 0.16, 'sine', 0.08); tone(311, 0.14, 0.18, 'sine', 0.08); tone(233, 0.28, 0.28, 'sine', 0.08); }
+  else if (kind === 'draw'){ tone(440, 0, 0.16, 'sine', 0.07); tone(440, 0.16, 0.22, 'sine', 0.06); }
+}
+
+/* ---------- 판 만들기 ---------- */
+function buildBoard(){
+  elBoard.innerHTML = '';
+  cells = [];
+  for (var r=0;r<8;r++){
+    for (var c=0;c<8;c++){
+      var i = idx(r,c);
+      var sq = document.createElement('div');
+      sq.className = 'sq ' + (((r+c)%2 === 0) ? 'l' : 'd');
+      sq.setAttribute('role','gridcell');
+      sq.setAttribute('data-i', String(i));
+      var img = document.createElement('img');
+      img.className = 'pc';
+      img.alt = '';
+      img.style.display = 'none';
+      sq.appendChild(img);
+      elBoard.appendChild(sq);
+      cells.push({el:sq, img:img});
+    }
+  }
+  var rankRail = document.getElementById('rankRail');
+  var fileRail = document.getElementById('fileRail');
+  rankRail.innerHTML = '';
+  fileRail.innerHTML = '';
+  for (var rk=0;rk<8;rk++){
+    var rs = document.createElement('span');
+    rs.textContent = String(8-rk);
+    rankRail.appendChild(rs);
+  }
+  for (var fl=0;fl<8;fl++){
+    var fs = document.createElement('span');
+    fs.textContent = FILES[fl];
+    fileRail.appendChild(fs);
+  }
+  elBoard.addEventListener('click', onBoardClick);
+}
+
+function onBoardClick(ev){
+  var t = ev.target;
+  while (t && t !== elBoard && !t.getAttribute){
+    t = t.parentNode;
+  }
+  if (!t || t === elBoard) return;
+  var si = t.getAttribute('data-i');
+  if (si === null && t.parentNode) si = t.parentNode.getAttribute('data-i');
+  if (si === null) return;
+  onCell(parseInt(si,10));
+}
+
+/* ---------- 그리기 ---------- */
+function pieceAt(i){ return st.b[i]; }
+
+function render(){
+  var kingSqW = kingSq(st.b, 'w');
+  var kingSqB = kingSq(st.b, 'b');
+  var dangerW = (st.turn === 'w') && isAttacked(st.b, kingSqW, 'b');
+  var dangerB = (st.turn === 'b') && isAttacked(st.b, kingSqB, 'w');
+
+  for (var i=0;i<64;i++){
+    var cell = cells[i], p = st.b[i];
+    var cls = 'sq ' + ((((i/8)|0) + (i%8))%2 === 0 ? 'l' : 'd');
+    if (lastMove && i === lastMove.from) cls += ' last';
+    if (lastMove && i === lastMove.to) cls += ' last lastTo';
+    if (i === sel) cls += ' sel' + (p && p.c === 'b' ? ' c' : '');
+    if (i === landSq) cls += ' land';
+    if (dangerW && i === kingSqW) cls += ' chk';
+    if (dangerB && i === kingSqB) cls += ' chk';
+
+    cell.el.className = cls;
+    if (p){
+      var src = pieceSrc(p.c, p.t);
+      if (cell.img.getAttribute('src') !== src) cell.img.setAttribute('src', src);
+      cell.img.style.display = '';
+      cell.img.className = 'pc' + (p.c === 'b' ? ' c' : '');
+      cell.img.alt = pieceLabel(p.c, p.t);
+    } else {
+      cell.img.style.display = 'none';
+    }
+
+    var old = cell.el.querySelector('.mk');
+    if (old) old.parentNode.removeChild(old);
+    var mv = null;
+    for (var k=0;k<selMoves.length;k++){
+      if (selMoves[k].to === i){ mv = selMoves[k]; break; }
+    }
+    if (mv){
+      var mark = document.createElement('span');
+      mark.className = 'mk' + (p ? ' cap' : '');
+      cell.el.appendChild(mark);
+    }
+  }
+  landSq = -1;
+
+  renderSeats();
+  renderStatus();
+  renderTrays();
+  renderStats();
+  renderModes();
+  document.getElementById('undoBtn').disabled = (hist.length === 0);
+}
+
+function renderSeats(){
+  var sw = document.getElementById('seatW'), sb = document.getElementById('seatB');
+  var k = opp();
+  var wOn = (st.turn === 'w'), bOn = (st.turn === 'b');
+  sw.className = 'seat' + (wOn ? ' on' : '');
+  sb.className = 'seat c' + (bOn ? ' on' : '');
+  document.getElementById('capW').textContent = String(st.cap.w.length);
+  document.getElementById('capB').textContent = String(st.cap.b.length);
+  document.getElementById('subW').textContent = (mode === 'ai') ? '아래쪽 · 내 편' : '아래쪽 · 먼저 둬요';
+  document.getElementById('subB').textContent = (mode === 'ai') ? ('위쪽 · ' + k.short) : '위쪽 · 나중에 둬요';
+  var bImg = document.getElementById('seatBImg');
+  if (bImg.getAttribute('src') !== k.pieces.k) bImg.setAttribute('src', k.pieces.k);
+  bImg.alt = k.king;
+  document.getElementById('seatBNm').textContent = k.name;
+  document.getElementById('hdrOpp').textContent = k.name;
+  document.getElementById('capLbB').textContent = k.wins;
+}
+
+function renderStatus(){
+  var el = document.getElementById('status');
+  var t1 = document.getElementById('st1'), t2 = document.getElementById('st2');
+  var ava = document.getElementById('turnAva');
+  var mv = document.getElementById('mvNum');
+  var k = opp();
+  var side = st.turn;
+  ava.src = pieceSrc(side, 'k');
+  ava.className = 'turnava' + (side === 'b' ? ' c' : '');
+  mv.textContent = Math.max(1, Math.ceil((hist.length+1)/2)) + '수';
+  el.className = 'status';
+
+  if (thinking){
+    el.className = 'status think';
+    t1.textContent = k.subj + ' 생각 중';
+    t2.textContent = '잠깐만 기다려 주세요';
+    return;
+  }
+  var chk = inCheck(st);
+  if (chk){
+    el.className = 'status warn';
+    t1.textContent = '체크! ' + (side === 'w' ? '킹 먼지가' : k.king + '이') + ' 위협받고 있어요';
+    t2.textContent = '왕을 꼭 지켜 주세요';
+    return;
+  }
+  if (mode === 'ai'){
+    t1.textContent = (side === 'w') ? '먼지 왕국 차례예요' : k.name + ' 차례';
+    t2.textContent = (side === 'w') ? '먼지 킹을 눌러 이동하세요' : k.subj + ' 두는 중';
+  } else {
+    t1.textContent = teamName(side) + ' 차례';
+    t2.textContent = (side === 'w') ? '아래쪽 냥이를 움직이세요' : '위쪽 냥이를 움직이세요';
+  }
+}
+
+function renderTrays(){
+  var tw = document.getElementById('trayW'), tb = document.getElementById('trayB');
+  tw.innerHTML = ''; tb.innerHTML = '';
+  var listW = st.cap.w, listB = st.cap.b;
+  if (!listW.length){
+    var n1 = document.createElement('span'); n1.className = 'none'; n1.textContent = '아직 없어요';
+    tw.appendChild(n1);
+  } else {
+    for (var i=0;i<listW.length;i++){
+      var im1 = document.createElement('img');
+      im1.src = pieceSrc('b', listW[i]);
+      im1.className = 'c';
+      im1.alt = '';
+      tw.appendChild(im1);
+    }
+  }
+  if (!listB.length){
+    var n2 = document.createElement('span'); n2.className = 'none'; n2.textContent = '아직 없어요';
+    tb.appendChild(n2);
+  } else {
+    for (var j=0;j<listB.length;j++){
+      var im2 = document.createElement('img');
+      im2.src = BOARD_IMG.w[listB[j]];
+      im2.alt = '';
+      tb.appendChild(im2);
+    }
+  }
+}
+
+function renderStats(){
+  var n = readNums();
+  document.getElementById('stW').textContent = String(n.wins);
+  document.getElementById('stL').textContent = String(n.losses);
+  document.getElementById('stD').textContent = String(n.draws);
+}
+
+function renderModes(){
+  var segs = document.querySelectorAll('.segbtn');
+  for (var i=0;i<segs.length;i++){
+    segs[i].className = 'segbtn' + (segs[i].getAttribute('data-mode') === mode ? ' active' : '');
+  }
+  var pills = document.querySelectorAll('.pill');
+  for (var j=0;j<pills.length;j++){
+    pills[j].className = 'pill' + (pills[j].getAttribute('data-diff') === diff ? ' active' : '');
+  }
+  document.getElementById('diffs').style.display = (mode === 'ai') ? '' : 'none';
+  var hint = document.getElementById('modeHint');
+  if (mode === '2p'){
+    hint.textContent = '한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.';
+  } else if (diff === 'easy'){
+    hint.textContent = '아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.';
+  } else if (diff === 'hard'){
+    hint.textContent = '마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.';
+  } else {
+    hint.textContent = '똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.';
+  }
+  var sbtn = document.getElementById('soundBtn');
+  sbtn.textContent = soundOn ? '🔊' : '🔇';
+  sbtn.className = 'iconbtn' + (soundOn ? '' : ' off');
+  document.getElementById('skinBtn').textContent = (skin === 'wood') ? '🪵' : '🎨';
+}
+
+/* ---------- 두기 ---------- */
+function mySide(){ return (mode === 'ai') ? 'w' : st.turn; }
+
+function onCell(i){
+  if (over || thinking) return;
+  if (pendingPromo) return;
+  var p = st.b[i];
+  var side = mySide();
+
+  if (sel >= 0){
+    for (var z=0;z<selMoves.length;z++){
+      if (selMoves[z].to === i){ makeUserMove(selMoves[z]); return; }
+    }
+    if (p && p.c === side && side === st.turn){
+      sel = i;
+      selMoves = legalMoves(st).filter(function(m){ return m.from === i; });
+      sfx('tap');
+      render();
+      return;
+    }
+    sel = -1; selMoves = [];
+    render();
+    return;
+  }
+  if (p && p.c === side && side === st.turn){
+    sel = i;
+    selMoves = legalMoves(st).filter(function(m){ return m.from === i; });
+    sfx('tap');
+    render();
+  }
+}
+
+function makeUserMove(mv){
+  if (mv.promo){
+    pendingPromo = mv;
+    openPromo(mv);
+    return;
+  }
+  commitMove(mv);
+}
+
+function commitMove(mv){
+  hist.push({s: st, l: lastMove});
+  if (hist.length > 400) hist.shift();
+  var victim = st.b[mv.to];
+  st = applyMove(st, mv);
+  lastMove = {from: mv.from, to: mv.to};
+  landSq = mv.to;
+  sel = -1; selMoves = [];
+
+  if (mv.castle) sfx('castle');
+  else if (mv.promo) sfx('promote');
+  else if (victim || mv.epCap) sfx('capture');
+  else sfx('move');
+
+  render();
+  saveGame();
+
+  var res = statusOf(st);
+  if (res !== 'play'){ endGame(res, true); return; }
+  if (inCheck(st)) sfx('check');
+  if (mode === 'ai' && st.turn === 'b') scheduleAI();
+}
+
+function scheduleAI(){
+  thinking = true;
+  render();
+  var tok = ++gameToken;
+  var delay = (diff === 'easy') ? 220 : (diff === 'hard') ? 260 : 220;
+  setTimeout(function(){
+    if (tok !== gameToken || over || mode !== 'ai' || st.turn !== 'b'){
+      thinking = false; render(); return;
+    }
+    var mv = null;
+    try { mv = pickAIMove(st, diff); } catch(e){ mv = null; }
+    thinking = false;
+    if (!mv){
+      var res = statusOf(st);
+      if (res !== 'play') endGame(res, true); else render();
+      return;
+    }
+    if (!mv.promo && st.b[mv.from] && st.b[mv.from].t === 'p' &&
+        (((mv.to/8)|0) === 0)){
+      mv.promo = 'q';
+    }
+    commitMove(mv);
+  }, delay);
+}
+
+/* ---------- 승격 선택 ---------- */
+function syncLock(){
+  var open = !document.getElementById('promoOvl').hidden || !document.getElementById('endOvl').hidden;
+  if (open) document.body.classList.add('locked');
+  else document.body.classList.remove('locked');
+}
+
+function openPromo(mv){
+  var color = st.b[mv.from].c;
+  var grid = document.getElementById('promoGrid');
+  grid.innerHTML = '';
+  var opts = [['q','여왕'],['r','탑'],['b','주교'],['n','기사']];
+  for (var i=0;i<opts.length;i++){
+    (function(code, label){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'promoOpt' + (color === 'b' ? ' c' : '');
+      var im = document.createElement('img');
+      im.src = pieceSrc(color, code);
+      im.alt = label;
+      var sp = document.createElement('span');
+      sp.textContent = label;
+      b.appendChild(im); b.appendChild(sp);
+      b.addEventListener('click', function(){
+        document.getElementById('promoOvl').hidden = true;
+        var m = {from:pendingPromo.from, to:pendingPromo.to, promo:code};
+        pendingPromo = null;
+        commitMove(m);
+      });
+      grid.appendChild(b);
+    })(opts[i][0], opts[i][1]);
+  }
+  document.getElementById('promoOvl').hidden = false;
+  syncLock();
+}
+
+document.getElementById('promoCancel').addEventListener('click', function(){
+  document.getElementById('promoOvl').hidden = true;
+  pendingPromo = null;
+  sel = -1; selMoves = [];
+  render();
+  syncLock();
+});
+
+/* ---------- 끝 ---------- */
+function endGame(result, count){
+  over = true;
+  var title = '무승부', text = '', sound = 'draw';
+  if (result === 'mate'){
+    var winner = OTHER[st.turn];
+    title = '체크메이트!';
+    text = teamName(winner) + ' 승리! ' + (winner === 'w' ? '먼지 킹의 완승이에요.' : opp().king + '이 이번 판을 가져갔어요.');
+    sound = (winner === 'w') ? 'win' : 'lose';
+    if (count && mode === 'ai'){
+      var n = readNums();
+      if (winner === 'w'){ n.wins++; lsSet('catchess_wins', String(n.wins)); }
+      else { n.losses++; lsSet('catchess_losses', String(n.losses)); }
+    }
+  } else if (result === 'stale'){
+    title = '스테일메이트';
+    text = '둘 수 있는 수가 없어요. 무승부로 끝났어요.';
+    if (count && mode === 'ai'){ var n2 = readNums(); n2.draws++; lsSet('catchess_draws', String(n2.draws)); }
+  } else if (result === 'material'){
+    title = '무승부';
+    text = '남은 말로는 승부를 낼 수 없어요. 무승부예요.';
+    if (count && mode === 'ai'){ var n3 = readNums(); n3.draws++; lsSet('catchess_draws', String(n3.draws)); }
+  } else if (result === 'fifty'){
+    title = '무승부';
+    text = '50수가 지나 무승부가 되었어요.';
+    if (count && mode === 'ai'){ var n4 = readNums(); n4.draws++; lsSet('catchess_draws', String(n4.draws)); }
+  }
+  sfx(sound);
+  document.getElementById('endTitle').textContent = title;
+  document.getElementById('endText').textContent = text;
+  document.getElementById('endOvl').hidden = false;
+  syncLock();
+  render();
+  saveGame();
+}
+
+document.getElementById('endClose').addEventListener('click', function(){
+  document.getElementById('endOvl').hidden = true;
+  syncLock();
+});
+document.getElementById('endNew').addEventListener('click', function(){
+  document.getElementById('endOvl').hidden = true;
+  newGame();
+});
+
+/* ---------- 새 게임 / 무르기 ---------- */
+function newGame(){
+  gameToken++;
+  st = freshState();
+  hist = [];
+  lastMove = null;
+  sel = -1; selMoves = [];
+  thinking = false;
+  over = false;
+  pendingPromo = null;
+  landSq = -1;
+  document.getElementById('promoOvl').hidden = true;
+  sfx('move');
+  render();
+  saveGame();
+  syncLock();
+}
+
+function undo(){
+  if (pendingPromo) return;
+  if (!hist.length) return;
+  gameToken++;
+  thinking = false;
+  over = false;
+  var steps = 1;
+  if (mode === 'ai'){
+    if (st.turn === 'w' && hist.length >= 2) steps = 2;
+  }
+  for (var i=0;i<steps;i++){
+    if (!hist.length) break;
+    var prev = hist.pop();
+    st = prev.s;
+    lastMove = prev.l;
+  }
+  sel = -1; selMoves = [];
+  document.getElementById('endOvl').hidden = true;
+  render();
+  saveGame();
+  if (mode === 'ai' && st.turn === 'b') scheduleAI();
+}
+
+/* ---------- 버튼 ---------- */
+document.getElementById('undoBtn').addEventListener('click', undo);
+document.getElementById('newBtn').addEventListener('click', newGame);
+
+document.getElementById('soundBtn').addEventListener('click', function(){
+  soundOn = !soundOn;
+  lsSet('catchess_sound', soundOn ? '1' : '0');
+  renderModes();
+  if (soundOn) sfx('tap');
+});
+
+document.getElementById('skinBtn').addEventListener('click', function(){
+  skin = (skin === 'holo') ? 'wood' : 'holo';
+  document.body.setAttribute('data-skin', skin);
+  lsSet('catchess_theme', skin);
+  sfx('tap');
+  renderModes();
+});
+
+var segBtns = document.querySelectorAll('.segbtn');
+for (var si=0; si<segBtns.length; si++){
+  segBtns[si].addEventListener('click', function(){
+    var m = this.getAttribute('data-mode');
+    if (m === mode) return;
+    mode = m;
+    lsSet('catchess_mode', mode);
+    sel = -1; selMoves = [];
+    gameToken++;
+    thinking = false;
+    sfx('tap');
+    render();
+    if (mode === 'ai' && st.turn === 'b' && !over) scheduleAI();
+  });
+}
+
+var pillBtns = document.querySelectorAll('.pill');
+for (var pi=0; pi<pillBtns.length; pi++){
+  pillBtns[pi].addEventListener('click', function(){
+    diff = this.getAttribute('data-diff');
+    lsSet('catchess_diff', diff);
+    sfx('tap');
+    renderModes();
+  });
+}
+
+/* ---------- 시작 ---------- */
+function restore(){
+  var saved = lsGet('catchess_state', null);
+  if (saved){
+    try {
+      var o = JSON.parse(saved);
+      if (o && o.s && o.s.b && o.s.b.length === 64){
+        st = unpackState(o.s);
+        lastMove = o.last || null;
+        hist = [];
+        if (o.hist && o.hist.length){
+          for (var i=0;i<o.hist.length;i++){
+            hist.push({s: unpackState(o.hist[i].s), l: o.hist[i].l || null});
+          }
+        }
+      }
+    } catch(e){}
+  }
+  var m = lsGet('catchess_mode', null);
+  if (m === 'ai' || m === '2p') mode = m;
+  var d = lsGet('catchess_diff', null);
+  if (d === 'easy' || d === 'normal' || d === 'hard') diff = d;
+  var s2 = lsGet('catchess_sound', null);
+  if (s2 === '0') soundOn = false;
+  if (s2 === '1') soundOn = true;
+  var th = lsGet('catchess_theme', null);
+  if (th === 'wood' || th === 'holo') skin = th;
+  var op = lsGet('catchess_opponent', null);
+  if (op && kingdomById(op).id === op) opponent = op;
+  document.body.setAttribute('data-skin', skin);
+  document.documentElement.setAttribute('data-wide', '');
+}
+
+restore();
+buildBoard();
+buildOppChips();
+applyOppTheme();
+renderOppChips();
+render();
+
+(function watchScheme(){
+  if (!window.matchMedia) return;
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var fn = function(){ applyOppTheme(); };
+    if (mq.addEventListener) mq.addEventListener('change', fn);
+    else if (mq.addListener) mq.addListener(fn);
+  } catch(e){}
+})();
+
+(function boot(){
+  var res = statusOf(st);
+  if (res !== 'play'){
+    endGame(res, false);
+  } else if (mode === 'ai' && st.turn === 'b'){
+    scheduleAI();
+  }
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
