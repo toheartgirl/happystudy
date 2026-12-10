@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v1';
+const CACHE = 'math-racing-v2';
 const ASSETS = [
   BASE,
   BASE + 'index.html',
@@ -54,7 +54,10 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.indexOf(BASE) !== 0) return;
 
   // 페이지 이동: 네트워크 우선(2.5초), 실패하면 캐시
+  // (앱 페이지에만 적용 — tester.html 같은 다른 문서를 index.html 로 덮어쓰지 않도록)
   if (req.mode === 'navigate') {
+    const isAppPage = (url.pathname === BASE || url.pathname === BASE + 'index.html');
+    if (!isAppPage) return;
     event.respondWith(new Promise((resolve) => {
       let settled = false;
       const fallback = () => {
