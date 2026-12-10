@@ -1386,6 +1386,10 @@ function setLang(l){
 /* 차·색·음악 이름 — EN이면 영어 이름, KR이면 한글 이름 */
 function carName(c){ return c?(isKR()?(c.ko||c.label):c.label):''; }
 function colorName(cl){ return cl?(isKR()?cl.label:(cl.en||cl.label)):''; }
+function gatesWord(n){ return n===1?'gate':'gates'; }
+function nGatesTxt(n){ return isKR()?(n+' 게이트'):(n+' '+gatesWord(n)); }
+/* TIME 60s 결과 요약: 영어는 1 gate / N gates 로 수를 맞춘다 */
+function clearedTxt(n){ return isKR()?(n+'게이트 돌파! · 60초 타임어택'):(n+' '+gatesWord(n)+' cleared! · 60s Time Attack'); }
 function recCountHtml(n){ return isKR()?('<b>'+n+'</b>개 기록'):('<b>'+n+'</b> '+(n===1?'record':'records')); }
 function bgmLabel(id){ var s=BGM_STYLES[id]; if(!s) return id; return isKR()?s.label:(s.en||s.label); }
 function sceneName(p){ return p?(isKR()?(p.ko||p.name):(p.en||p.name)):''; }
@@ -6805,9 +6809,9 @@ function showResultTime60(){
   var wrongs=S.finalWrongs||0;
   var cut=Math.round((S.timeCut||0)*10)/10;
   $('#rFlag').textContent='TIME 60s';
-  $('#rTitle').textContent='🏁 '+passed+' GATES!';
-  $('#rNet').innerHTML=passed+'<small>GATES</small>';
-  $('#rNetLab').textContent=tf('res_t60_net_lab',passed);
+  $('#rTitle').textContent='🏁 '+passed+(isKR()?' GATES!':(' '+gatesWord(passed).toUpperCase()+'!'));
+  $('#rNet').innerHTML=passed+'<small>'+(isKR()?'GATES':gatesWord(passed).toUpperCase())+'</small>';
+  $('#rNetLab').textContent=clearedTxt(passed);
   $('#rLab1').textContent=T('res_t60_lab_gates');
   $('#rElapsed').textContent=tf('res_t60_gates',passed);
   $('#rLab2').textContent=T('res_t60_lab_pen');
@@ -6939,7 +6943,7 @@ function renderBoard(){
     var medal=(i===0?'🥇':(i===1?'🥈':(i===2?'🥉':'')));
     html+='<div class="mrow'+(r._k===S.lastRec?' me':'')+'">'
       + '<div class="mrank'+(i<3?' g'+(i+1):'')+'">'+(medal||(i+1))+'</div>'
-      + '<div class="mtime">'+(t60?tf('n_gates',(r.passed||0)):fmtT(r.net))+'</div>'
+      + '<div class="mtime">'+(t60?nGatesTxt((r.passed||0)):fmtT(r.net))+'</div>'
       + '<div class="mdate">'+esc(dateLabel(r.date))+(t60?tf('n_mistakes',(r.wrongs||0)):'')+(r._k===S.lastRec?('<em>'+esc(T('just_now'))+'</em>'):'')+'</div>'
       + '</div>';
   }
@@ -7292,7 +7296,7 @@ function refreshBest(){
   el.classList.remove('hide');
   if(CFG.course==='time60'){
     same.sort(time60Order);
-    el.innerHTML='🏆 <b>'+esc(tf('best_gates',(same[0].passed||0)))+'</b>';
+    el.innerHTML='🏆 <b>'+esc(nGatesTxt((same[0].passed||0)))+'</b>';
     return;
   }
   same=same.filter(function(r){ return typeof r.net==='number'; });
