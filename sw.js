@@ -1,8 +1,14 @@
 /* 고양이 체스 — service worker (cache-first, network fallback) */
-const CACHE = 'cat-chess-v4';
+const CACHE = 'cat-chess-v5';
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
+  './pieces/king.webp',
+  './pieces/queen.webp',
+  './pieces/rook.webp',
+  './pieces/bishop.webp',
+  './pieces/knight.webp',
+  './pieces/pawn.webp',
 ];
 
 self.addEventListener('install', (event) => {

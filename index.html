@@ -130,17 +130,14 @@ body::before{
 [hidden]{display:none !important}
 button{font-family:inherit}
 
-/* ---------- 기물 SVG ---------- */
-svg.pc{display:block;overflow:visible}
-.pc{--ink:#2A2438; --blush:#E9A6B4; --nose:#E77F97;}
-.pc.w{--fur:var(--wfur);--fur2:var(--wfur2);--pat:var(--wpat);--pat2:var(--wpat2);--collar:var(--wcollar)}
-.pc.b{--fur:var(--kfur);--fur2:var(--kfur2);--pat:var(--kpat);--pat2:var(--kpat2);--collar:var(--kcollar)}
-.pc[data-t="k"]{--acc:#F2B01E;--acc2:#C4830B}
-.pc[data-t="q"]{--acc:#E75C8B;--acc2:#B93A66}
-.pc[data-t="r"]{--acc:#74849E;--acc2:#4E5C73}
-.pc[data-t="b"]{--acc:#9B7BD4;--acc2:#6E52A6}
-.pc[data-t="n"]{--acc:#3FA98A;--acc2:#277D64}
-.pc[data-t="p"]{--acc:#C99555;--acc2:#A0723A}
+/* ---------- 기물 (웹툰 셀화풍 256px WebP) ---------- */
+.pc{
+  display:block; object-fit:contain; object-position:50% 100%;
+  -webkit-user-select:none; user-select:none; pointer-events:none;
+  filter:drop-shadow(0 1.5px 1.5px rgba(24,20,40,.26));
+}
+/* 상대 왕국은 왕국 색으로 물들여 내 편(흰 바탕 원화)과 한눈에 구분 */
+.pc.b{filter:var(--kf, brightness(1)) drop-shadow(0 1.5px 1.5px rgba(24,20,40,.26))}
 
 /* ---------- 공통 버튼 ---------- */
 .btn{
@@ -186,7 +183,7 @@ svg.pc{display:block;overflow:visible}
   border:2px solid var(--gray); display:grid; place-items:center;
   box-shadow:0 4px 10px rgba(60,60,110,.16);
 }
-.brand .crest svg{width:40px;height:40px}
+.brand .crest .pc{width:40px;height:40px}
 .brand h1{
   font-family:Jua, Pretendard, sans-serif; font-weight:400;
   font-size:23px; line-height:1.05; margin:0; letter-spacing:-.2px;
@@ -207,7 +204,7 @@ svg.pc{display:block;overflow:visible}
   border:2px solid var(--gray);
 }
 .mt.c .pic{border-color:var(--opp); background:radial-gradient(circle at 50% 60%, #fff, var(--cream-soft))}
-.mt .pic svg{width:29px;height:29px}
+.mt .pic .pc{width:29px;height:29px}
 .mt .nm{font-size:11.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .mt .sb{font-size:9.5px; color:var(--ink-3); margin-top:1px}
 .vs{font-size:10px; font-weight:700; color:var(--ink-3); letter-spacing:.5px; flex:none}
@@ -225,7 +222,7 @@ svg.pc{display:block;overflow:visible}
   -webkit-tap-highlight-color:transparent; transition:transform .12s ease, border-color .15s ease, background .15s ease;
 }
 .kcard:active{transform:scale(.95)}
-.kcard svg{width:38px;height:38px}
+.kcard .pc{width:38px;height:38px}
 .kcard .kn{font-size:10px; font-weight:700; letter-spacing:-.3px; line-height:1.1; text-align:center}
 .kcard.on{background:var(--card); border-color:var(--opp); color:var(--ink); box-shadow:0 3px 10px var(--opp-soft), 0 0 0 2px var(--opp-soft)}
 .kcard .tick{position:absolute; top:-5px; right:-3px; width:15px; height:15px; border-radius:50%; background:var(--opp); color:#fff; font-size:9px; display:none; place-items:center}
@@ -292,7 +289,7 @@ svg.pc{display:block;overflow:visible}
   border:2px solid var(--gray); display:grid; place-items:center;
 }
 .avatar.c{border-color:var(--opp); background:radial-gradient(circle at 50% 60%, #fff, var(--cream-soft))}
-.avatar svg{width:26px;height:26px}
+.avatar .pc{width:26px;height:26px}
 .htxt{flex:1; min-width:0}
 .htxt .t1{font-size:12.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .htxt .t2{font-size:10px; color:var(--ink-3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -327,9 +324,8 @@ svg.pc{display:block;overflow:visible}
 .sq.last::before{content:""; position:absolute; inset:0; background:var(--last); pointer-events:none}
 .sq.lastTo::before{background:var(--last); box-shadow:inset 0 0 0 3px var(--last-ring)}
 .sq .pc{
-  position:absolute; left:2%; top:1%; width:96%; height:96%;
-  z-index:2; pointer-events:none; user-select:none;
-  filter:drop-shadow(0 1.5px 1.5px rgba(24,20,40,.3));
+  position:absolute; left:1%; top:0.5%; width:98%; height:98%;
+  z-index:2;
   transition:transform .13s ease;
 }
 .sq.sel .pc{transform:scale(1.07)}
@@ -340,13 +336,14 @@ svg.pc{display:block;overflow:visible}
 .sq.land .pc{animation:land .3s cubic-bezier(.3,1.5,.6,1)}
 @keyframes land{0%{transform:scale(.88)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .bdg{
-  position:absolute; right:1px; bottom:1px; z-index:3; pointer-events:none;
+  position:absolute; right:2px; bottom:1px; z-index:3; pointer-events:none;
   font-family:"JetBrains Mono", ui-monospace, monospace;
-  font-size:8.5px; font-weight:700; line-height:1;
-  padding:2px 2.5px; border-radius:4px; color:#fff;
-  background:rgba(76,81,130,.72); letter-spacing:0;
+  font-size:8px; font-weight:700; line-height:1;
+  padding:1px 1px; border-radius:3px; color:var(--ink-2);
+  background:transparent; letter-spacing:0; opacity:.5;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
 }
-.sq.b .bdg{background:var(--opp)}
+.sq.b .bdg{color:var(--opp); opacity:.62; text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .mk{
   position:absolute; z-index:4; pointer-events:none;
   width:26%; height:26%; border-radius:50%;
@@ -372,17 +369,36 @@ svg.pc{display:block;overflow:visible}
 .seatrow.on{border-color:var(--gray); box-shadow:0 0 0 2px rgba(124,131,188,.2)}
 .seatrow.opp.on{border-color:var(--opp); box-shadow:0 0 0 2px var(--opp-soft)}
 .seatrow .avatar{width:26px;height:26px}
-.seatrow .avatar svg{width:22px;height:22px}
+.seatrow .avatar .pc{width:22px;height:22px}
 .sinfo{flex:1; min-width:0}
 .snm{font-size:11px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .cap{display:flex; align-items:center; min-height:20px; margin-top:0; overflow:hidden}
-.cap svg{width:20px; height:20px; margin-left:-3px; flex:none; filter:drop-shadow(0 1px .5px rgba(24,20,40,.22))}
-.cap svg:first-child{margin-left:0}
+.cap .pc{width:20px; height:20px; margin-left:-3px; flex:none}
+.cap .pc:first-child{margin-left:0}
 .cap .none{font-size:9.5px; color:var(--ink-3); opacity:.7}
 .scnt{
   flex:none; font-family:"JetBrains Mono", ui-monospace, monospace; font-size:10.5px; color:var(--ink-2);
   background:var(--card-2); border:1px solid var(--line-2); border-radius:8px; padding:2px 6px;
 }
+/* ---------- 체스 시계 ---------- */
+.clk{
+  flex:none; display:flex; align-items:center; justify-content:center;
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:13px; font-weight:700; letter-spacing:-.4px; line-height:1;
+  min-width:50px; padding:5px 7px; border-radius:9px;
+  background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+  transition:background .16s ease, color .16s ease, border-color .16s ease;
+}
+.seatrow.on .clk{background:var(--gray-soft); border-color:rgba(124,131,188,.45); color:var(--gray-deep)}
+.seatrow.opp.on .clk{background:var(--opp-soft); border-color:var(--opp); color:var(--opp)}
+.clk.low{background:#E2586B; border-color:#E2586B; color:#fff; animation:clkp .9s ease-in-out infinite}
+@keyframes clkp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* 시간 제한 고르기 */
+.tmrow{display:flex; align-items:center; gap:7px; margin-top:8px}
+.tmlabel{font-size:10.5px; color:var(--ink-3); font-weight:700; flex:none}
+.tmgrid{display:flex; gap:5px; flex:1; min-width:0}
+.tmgrid .pill{flex:1; text-align:center; padding:7px 4px; font-size:11px}
 .gbtns{order:3; flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px}
 .infocard{display:none}
 @media (min-width:760px){
@@ -411,9 +427,10 @@ svg.pc{display:block;overflow:visible}
   .hud .htxt .t2{font-size:11.5px}
   .seatrow{padding:9px 11px}
   .seatrow .avatar{width:34px;height:34px}
-  .seatrow .avatar svg{width:29px;height:29px}
+  .seatrow .avatar .pc{width:29px;height:29px}
+  .clk{font-size:15px; min-width:60px; padding:6px 9px}
   .snm{font-size:13px}
-  .cap svg{width:21px; height:21px}
+  .cap .pc{width:21px; height:21px}
   .gbtns .btn{padding:14px 6px; font-size:13px}
   .boardbox{padding:7px; border-radius:22px}
 }
@@ -445,13 +462,13 @@ svg.pc{display:block;overflow:visible}
   padding:12px 0 4px;
   background:radial-gradient(80% 90% at 50% 100%, var(--gray-soft), rgba(0,0,0,0) 70%);
 }
-.ovlbanner svg{width:62px;height:62px}
+.ovlbanner .pc{width:62px;height:62px}
 .promoGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px}
 .promoOpt{
   background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px 2px 5px; cursor:pointer;
   display:flex; flex-direction:column; align-items:center; gap:2px; -webkit-tap-highlight-color:transparent;
 }
-.promoOpt svg{width:44px;height:44px}
+.promoOpt .pc{width:44px;height:44px}
 .promoOpt span{font-size:10.5px; font-weight:700; color:var(--ink-2)}
 .promoOpt:active{transform:scale(.95)}
 
@@ -459,8 +476,8 @@ svg.pc{display:block;overflow:visible}
 .lglist{display:grid; gap:7px; text-align:left; margin-bottom:12px}
 .lgrow{display:flex; align-items:center; gap:8px; padding:6px 7px; border-radius:12px; background:var(--card-2); border:1px solid var(--line-2)}
 .lgrow .pics{display:flex; align-items:flex-end; gap:0; flex:none}
-.lgrow .pics svg{width:36px;height:36px}
-.lgrow .pics svg+svg{width:32px;height:32px;margin-left:-8px}
+.lgrow .pics .pc{width:36px;height:36px}
+.lgrow .pics .pc+.pc{width:32px;height:32px;margin-left:-8px}
 .lgrow .tx{min-width:0}
 .lgrow b{display:block; font-size:11.5px; letter-spacing:-.2px}
 .lgrow b i{font-style:normal; color:var(--ink-3); font-weight:600; font-size:10.5px; margin-left:3px}
@@ -478,99 +495,10 @@ svg.pc{display:block;overflow:visible}
 </head>
 <body data-skin="holo" data-opp="cream">
 
-<svg id="pieceDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><symbol id="p-k" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <rect x="22" y="85" width="56" height="9" rx="4.5" fill="var(--acc)"/>
-  <rect x="27" y="78" width="46" height="8" rx="3.5" fill="var(--acc2)"/>
-  <path d="M29 85 C29 64 37 55 50 55 C63 55 71 64 71 85 Z" fill="var(--fur)"/>
-  <ellipse cx="50" cy="78" rx="10" ry="6" fill="var(--fur2)" opacity=".62" stroke="none"/>
-  <path d="M32 30 L30 16 L39 23 L50 11 L61 23 L70 16 L68 30 Z" fill="var(--acc)"/>
-  <path d="M32 27 L68 27" stroke="var(--acc2)" stroke-width="2.2"/>
-  <path d="M50 4 L50 10 M46.8 6.4 L53.2 6.4" stroke="var(--acc2)" stroke-width="2.8"/>
-  <circle cx="30" cy="16" r="2.2" fill="var(--acc2)"/>
-  <circle cx="70" cy="16" r="2.2" fill="var(--acc2)"/>
-  <path d="M34 20 L29 4 L48 13 Z" fill="var(--fur)"/><path d="M66 20 L71 4 L52 13 Z" fill="var(--pat)"/><path d="M38.5 16.5 L36 8 L44 13 Z" fill="var(--blush)" stroke="none" opacity=".8"/><path d="M61.5 16.5 L64 8 L56 13 Z" fill="var(--blush)" stroke="none" opacity=".55"/>
-  <ellipse cx="50" cy="40" rx="19" ry="16.5" fill="var(--fur)"/>
-  <path d="M39.5 29 C41.5 23.6 57.5 22.6 60.5 30 C58.5 34.4 42.5 35.4 39.5 29 Z" fill="var(--pat)" opacity=".9" stroke="none"/>
-  <path d="M31 58 C37 65.5 63 65.5 69 58" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <circle cx="50" cy="75" r="4.4" fill="var(--acc)"/>
-  <ellipse cx="43" cy="40" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="40" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="38.7" r="1" fill="#fff"/><circle cx="58" cy="38.7" r="1" fill="#fff"/><ellipse cx="37" cy="46.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="46.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 44.4 L52.3 44.4 L50 47 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 48.8 Q47.5 51 50 48.8 Q52.5 51 54.8 48.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol><symbol id="p-q" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M24 83 L76 83 L76 87 Q70 96 63 87 Q56.5 96 50 87 Q43.5 96 37 87 Q30 96 24 87 Z" fill="var(--acc)"/>
-  <path d="M28 84 C28 65 37 56 50 56 C63 56 72 65 72 84 Z" fill="var(--fur)"/>
-  <ellipse cx="50" cy="77" rx="10" ry="6" fill="var(--fur2)" opacity=".62" stroke="none"/>
-  <path d="M35 25 C36 16 41 21 44 15 C46 11 54 11 56 15 C59 21 64 16 65 25 Z" fill="var(--acc)"/>
-  <path d="M35 22.5 L65 22.5" stroke="var(--acc2)" stroke-width="1.8"/>
-  <circle cx="35" cy="15" r="2.6" fill="var(--acc2)"/>
-  <circle cx="50" cy="9.5" r="2.8" fill="var(--acc2)"/>
-  <circle cx="65" cy="15" r="2.6" fill="var(--acc2)"/>
-  <path d="M34 20 L29 4 L48 13 Z" fill="var(--fur)"/><path d="M66 20 L71 4 L52 13 Z" fill="var(--pat)"/><path d="M38.5 16.5 L36 8 L44 13 Z" fill="var(--blush)" stroke="none" opacity=".8"/><path d="M61.5 16.5 L64 8 L56 13 Z" fill="var(--blush)" stroke="none" opacity=".55"/>
-  <ellipse cx="50" cy="40" rx="19" ry="16.5" fill="var(--fur)"/>
-  <path d="M39.5 29 C41.5 23.6 57.5 22.6 60.5 30 C58.5 34.4 42.5 35.4 39.5 29 Z" fill="var(--pat)" opacity=".9" stroke="none"/>
-  <path d="M31 58 C37 65.5 63 65.5 69 58" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <path d="M50 66 L54.5 71 L50 76 L45.5 71 Z" fill="var(--acc)" stroke-width="2"/>
-  <ellipse cx="43" cy="40" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="40" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="38.7" r="1" fill="#fff"/><circle cx="58" cy="38.7" r="1" fill="#fff"/><ellipse cx="37" cy="46.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="46.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 44.4 L52.3 44.4 L50 47 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 48.8 Q47.5 51 50 48.8 Q52.5 51 54.8 48.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol><symbol id="p-r" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <rect x="28" y="84" width="44" height="7" rx="2" fill="var(--acc2)"/>
-  <rect x="21" y="90" width="58" height="6" rx="2" fill="var(--acc)"/>
-  <path d="M31 84 L31 60 Q31 55 36 55 L64 55 Q69 55 69 60 L69 84 Z" fill="var(--fur)"/>
-  <path d="M28 32 L28 14 L36 14 L36 8 L44 8 L44 14 L56 14 L56 8 L64 8 L64 14 L72 14 L72 32 Z" fill="var(--acc)"/>
-  <path d="M32 26 L68 26" stroke="var(--acc2)" stroke-width="2"/>
-  <ellipse cx="50" cy="44" rx="17.5" ry="14.5" fill="var(--fur)"/>
-  <path d="M43 38 C45 34 54 33 57 39 C55 42 46 43 43 38 Z" fill="var(--pat)" opacity=".9" stroke="none"/>
-  <path d="M31 52 C37 59.5 63 59.5 69 52" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <path d="M34 66 L66 66 M34 74 L66 74" stroke="var(--fur2)" stroke-width="2.6" stroke-linecap="round"/>
-  <ellipse cx="43" cy="43" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="43" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="41.7" r="1" fill="#fff"/><circle cx="58" cy="41.7" r="1" fill="#fff"/><ellipse cx="37" cy="49.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="49.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 47.4 L52.3 47.4 L50 50 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 51.8 Q47.5 54 50 51.8 Q52.5 54 54.8 51.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol><symbol id="p-b" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="50" cy="91" rx="21" ry="5.4" fill="var(--acc)"/>
-  <ellipse cx="50" cy="85" rx="13" ry="4" fill="var(--acc2)"/>
-  <path d="M33 85 C33 71 35 61 39 54 L61 54 C65 61 67 71 67 85 Z" fill="var(--fur)"/>
-  <ellipse cx="50" cy="79" rx="8" ry="5" fill="var(--fur2)" opacity=".62" stroke="none"/>
-  <path d="M50 6 C59 13 64 22 64 32 L36 32 C36 22 41 13 50 6 Z" fill="var(--acc)"/>
-  <path d="M50 1 L50 7 M46.5 4 L53.5 4" stroke="var(--acc2)" stroke-width="2.6"/>
-  <rect x="33" y="31" width="34" height="6" rx="3" fill="var(--acc2)"/>
-  <path d="M34 20 L29 4 L48 13 Z" fill="var(--fur)"/><path d="M66 20 L71 4 L52 13 Z" fill="var(--pat)"/><path d="M38.5 16.5 L36 8 L44 13 Z" fill="var(--blush)" stroke="none" opacity=".8"/><path d="M61.5 16.5 L64 8 L56 13 Z" fill="var(--blush)" stroke="none" opacity=".55"/>
-  <ellipse cx="50" cy="46" rx="18" ry="15.5" fill="var(--fur)"/>
-  <path d="M42 36 C44 32 55 31 58 37 C56 40 45 41 42 36 Z" fill="var(--pat)" opacity=".9" stroke="none"/>
-  <path d="M31 56 C37 63.5 63 63.5 69 56" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <path d="M50 63 L50 76 M44 69 L56 69" stroke="var(--acc)" stroke-width="2.8"/>
-  <ellipse cx="43" cy="46" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="46" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="44.7" r="1" fill="#fff"/><circle cx="58" cy="44.7" r="1" fill="#fff"/><ellipse cx="37" cy="52.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="52.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 50.4 L52.3 50.4 L50 53 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 54.8 Q47.5 57 50 54.8 Q52.5 57 54.8 54.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol><symbol id="p-n" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M27 91 Q27 82 35 82 L65 82 Q73 82 73 91 Z" fill="var(--acc)"/>
-  <path d="M29 84 C29 65 37 56 50 56 C63 56 71 65 71 84 Z" fill="var(--fur)"/>
-  <ellipse cx="50" cy="78" rx="10" ry="6" fill="var(--fur2)" opacity=".62" stroke="none"/>
-  <path d="M52 24 C56 16 62 11 70 9 C63 14 59 19 57 26 Z" fill="var(--acc)"/>
-  <path d="M56 28 C62 22 70 19 78 19 C70 23 65 27 62 32 Z" fill="var(--acc2)"/>
-  <path d="M33 33 C33 23 40 17 50 16 C60 17 67 23 67 33 L67 36 Q59 32 50 32 Q41 32 33 36 Z" fill="var(--acc)"/>
-  <path d="M32 33 L30 46 L37 46 L38.5 35 Z" fill="var(--acc)"/>
-  <path d="M68 33 L70 46 L63 46 L61.5 35 Z" fill="var(--acc)"/>
-  <path d="M36 31 L64 31" stroke="var(--acc2)" stroke-width="1.9"/>
-  <ellipse cx="50" cy="45" rx="17.5" ry="14.5" fill="var(--fur)"/>
-  <ellipse cx="50" cy="33" rx="8" ry="3.4" fill="var(--pat)" opacity=".85" stroke="none"/>
-  <path d="M31 54 C37 61.5 63 61.5 69 54" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <path d="M42 67 a8 8 0 0 0 16 0" fill="none" stroke="var(--acc)" stroke-width="3.2"/>
-  <path d="M42 67 L42 62 M58 67 L58 62" stroke="var(--acc)" stroke-width="3.2"/>
-  <ellipse cx="43" cy="45" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="45" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="43.7" r="1" fill="#fff"/><circle cx="58" cy="43.7" r="1" fill="#fff"/><ellipse cx="37" cy="51.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="51.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 49.4 L52.3 49.4 L50 52 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 53.8 Q47.5 56 50 53.8 Q52.5 56 54.8 53.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol><symbol id="p-p" viewBox="0 0 100 100"><g transform="translate(50 0) scale(1.28 1) translate(-50 0)">
-<g stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="50" cy="90" rx="17" ry="5.6" fill="var(--acc)"/>
-  <path d="M33 88 C33 75 40 66 50 66 C60 66 67 75 67 88 Z" fill="var(--fur)"/>
-  <ellipse cx="50" cy="79" rx="8.5" ry="5.5" fill="var(--fur2)" opacity=".62" stroke="none"/>
-  <path d="M34 20 L29 4 L48 13 Z" fill="var(--fur)"/><path d="M66 20 L71 4 L52 13 Z" fill="var(--pat)"/><path d="M38.5 16.5 L36 8 L44 13 Z" fill="var(--blush)" stroke="none" opacity=".8"/><path d="M61.5 16.5 L64 8 L56 13 Z" fill="var(--blush)" stroke="none" opacity=".55"/>
-  <ellipse cx="50" cy="42" rx="20" ry="18" fill="var(--fur)"/>
-  <path d="M39.5 31 C41.5 25.6 57.5 24.6 60.5 32 C58.5 36.4 42.5 37.4 39.5 31 Z" fill="var(--pat)" opacity=".9" stroke="none"/>
-  <path d="M31 64 C37 71.5 63 71.5 69 64" fill="none" stroke="var(--collar)" stroke-width="5.4" stroke-linecap="round"/>
-  <ellipse cx="43" cy="42" rx="2.8" ry="3.1" fill="var(--ink)"/><ellipse cx="57" cy="42" rx="2.8" ry="3.1" fill="var(--ink)"/><circle cx="44" cy="40.7" r="1" fill="#fff"/><circle cx="58" cy="40.7" r="1" fill="#fff"/><ellipse cx="37" cy="48.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><ellipse cx="63" cy="48.5" rx="3.2" ry="2.2" fill="var(--blush)" opacity=".65" stroke="none"/><path d="M47.7 46.4 L52.3 46.4 L50 49 Z" fill="var(--nose)" stroke="none"/><path d="M45.2 50.8 Q47.5 53 50 50.8 Q52.5 53 54.8 50.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-</g></g></symbol></defs></svg>
-
 <!-- ==================== 설정 화면 ==================== -->
 <main class="setup" id="setup">
   <header class="brand">
-    <div class="crest"><svg class="pc w" data-t="k" viewBox="0 0 100 100"><use href="#p-k"/></svg></div>
+    <div class="crest"><img class="pc w" data-t="k" src="pieces/king.webp" alt="" aria-hidden="true"></div>
     <div>
       <h1>고양이 체스</h1>
       <p>8개 왕국 냥이와 두는 체스</p>
@@ -581,7 +509,7 @@ svg.pc{display:block;overflow:visible}
 
   <div class="matchup">
     <div class="mt">
-      <div class="pic"><svg class="pc w" data-t="k" viewBox="0 0 100 100"><use href="#p-k"/></svg></div>
+      <div class="pic"><img class="pc w" data-t="k" src="pieces/king.webp" alt="" aria-hidden="true"></div>
       <div>
         <div class="nm">먼지 왕국</div>
         <div class="sb">내 편 · 아래쪽</div>
@@ -589,7 +517,7 @@ svg.pc{display:block;overflow:visible}
     </div>
     <span class="vs">VS</span>
     <div class="mt c">
-      <div class="pic"><svg class="pc b" data-t="k" viewBox="0 0 100 100"><use href="#p-k"/></svg></div>
+      <div class="pic"><img class="pc b" data-t="k" src="pieces/king.webp" alt="" aria-hidden="true"></div>
       <div>
         <div class="nm" id="mtNm">크림 냥이</div>
         <div class="sb" id="mtSb">상대</div>
@@ -612,6 +540,15 @@ svg.pc{display:block;overflow:visible}
       <button class="pill" type="button" data-diff="easy">아기 냥이</button>
       <button class="pill active" type="button" data-diff="normal">똑똑 냥이</button>
       <button class="pill" type="button" data-diff="hard">마스터 냥이</button>
+    </div>
+    <div class="tmrow">
+      <span class="tmlabel">⏱ 시간</span>
+      <div class="tmgrid" id="timers" role="radiogroup" aria-label="한 사람당 시간 제한">
+        <button class="pill active" type="button" data-tm="none">없음</button>
+        <button class="pill" type="button" data-tm="3">3분</button>
+        <button class="pill" type="button" data-tm="5">5분</button>
+        <button class="pill" type="button" data-tm="10">10분</button>
+      </div>
     </div>
     <p class="hint" id="modeHint">똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.</p>
   </section>
@@ -645,22 +582,24 @@ svg.pc{display:block;overflow:visible}
 <main class="gamewrap" id="game" hidden>
   <div class="wrap" id="wrap">
     <div class="seatrow opp" id="seatOpp">
-      <div class="avatar c" id="oppAva"><svg class="pc b" data-t="k" viewBox="0 0 100 100"><use href="#p-k"/></svg></div>
+      <div class="avatar c" id="oppAva"><img class="pc b" data-t="k" src="pieces/king.webp" alt="" aria-hidden="true"></div>
       <div class="sinfo">
         <div class="snm" id="oppNm">크림 냥이 왕국</div>
         <div class="cap" id="trayB"><span class="none">잡은 말 없음</span></div>
       </div>
+      <div class="clk" id="clkB" hidden>05:00</div>
       <div class="scnt" id="cntB">0</div>
     </div>
     <div class="boardbox">
       <div class="board" id="board" role="grid" aria-label="체스판"></div>
     </div>
     <div class="seatrow mine" id="seatMe">
-      <div class="avatar"><svg class="pc w" data-t="k" viewBox="0 0 100 100"><use href="#p-k"/></svg></div>
+      <div class="avatar"><img class="pc w" data-t="k" src="pieces/king.webp" alt="" aria-hidden="true"></div>
       <div class="sinfo">
         <div class="snm">먼지 왕국</div>
         <div class="cap" id="trayW"><span class="none">잡은 말 없음</span></div>
       </div>
+      <div class="clk" id="clkW" hidden>05:00</div>
       <div class="scnt" id="cntW">0</div>
     </div>
   </div>
@@ -675,6 +614,7 @@ svg.pc{display:block;overflow:visible}
     </div>
     <div class="infocard">
       <div class="irow"><span>대국</span><b id="infoMode">AI 대국</b></div>
+      <div class="irow"><span>시간</span><b id="infoClock">없음</b></div>
       <div class="irow"><span>상대</span><b id="infoOpp">크림 냥이 왕국</b></div>
       <div class="irow"><span>전적</span><b id="infoRec">0승 0패 0무</b></div>
     </div>
@@ -1871,23 +1811,19 @@ var KINGDOMS = [
   {id:'cow',      name:'젖소 왕국',      short:'젖소',      pre:'젖소',   subj:'젖소가',        wins:'젖소가 잡음'},
   {id:'munchkin', name:'먼치킨 왕국',    short:'먼치킨',    pre:'먼치킨', subj:'먼치킨이',      wins:'먼치킨이 잡음'}
 ];
-var KPAL = {
-  cream:    ['#F6E6C8','#E4CDA4','#EFD9AE','#EFD9AE','#C48A47'],
-  calico:   ['#F7EFE2','#E3D3BE','#3A3440','#E08A4B','#D96B52'],
-  cheese:   ['#F2C886','#DCA85F','#C08334','#D9A05A','#E0962D'],
-  ragdoll:  ['#F6EDE2','#E2D3C4','#6B5A54','#7E6A62','#4E8DC7'],
-  ameshort: ['#D6DAE2','#B3B9C6','#8E96A6','#A6ACBA','#3D9A7E'],
-  mackerel: ['#AFBECD','#8C9DAF','#63748A','#78899E','#5B7A9D'],
-  cow:      ['#F5F5F8','#DCDDE4','#2F2F3A','#2F2F3A','#6E6578'],
-  munchkin: ['#F0D3C6','#DBB3A3','#C99A88','#D6AA9A','#C96A8B']
+/* 왕국별 기물 틴트 — 흰 바탕 원화를 CSS 필터로 왕국 색에 물들인다 */
+var KFILT = {
+  cream:    'brightness(.68) sepia(1) saturate(1.45) hue-rotate(-5deg) brightness(1.02)',
+  calico:   'brightness(.82) sepia(.95) saturate(1.75) hue-rotate(-30deg) brightness(1.12) contrast(1.04)',
+  cheese:   'brightness(.86) sepia(1) saturate(2.35) hue-rotate(10deg) brightness(1.16) contrast(1.04)',
+  ragdoll:  'brightness(.80) sepia(.90) saturate(1.55) hue-rotate(165deg) brightness(1.28) contrast(1.04)',
+  ameshort: 'brightness(.75) sepia(.85) saturate(1.45) hue-rotate(115deg) brightness(1.22) contrast(1.04)',
+  mackerel: 'brightness(.62) sepia(.80) saturate(1.25) hue-rotate(190deg) brightness(1.16) contrast(1.06)',
+  cow:      'brightness(.90) saturate(.06) brightness(.96) contrast(1.05)',
+  munchkin: 'brightness(.84) sepia(.90) saturate(1.70) hue-rotate(-58deg) brightness(1.20) contrast(1.04)'
 };
-function applyKingdomVars(svg, id){
-  var kp = KPAL[id] || KPAL.cream;
-  svg.style.setProperty('--fur', kp[0]);
-  svg.style.setProperty('--fur2', kp[1]);
-  svg.style.setProperty('--pat', kp[2]);
-  svg.style.setProperty('--pat2', kp[3]);
-  svg.style.setProperty('--collar', kp[4]);
+function applyKingdomVars(el, id){
+  el.style.setProperty('--kf', KFILT[id] || KFILT.cream);
 }
 (function(){ for (var i=0;i<KINGDOMS.length;i++) KINGDOMS[i].king = KINGDOMS[i].pre + ' 왕'; })();
 function kingdomById(id){
@@ -1916,6 +1852,9 @@ var gameToken = 0;
 var pendingPromo = null;
 var landSq = -1;
 var inGame = false;
+var timerPick = 'none';          /* 'none' | '3' | '5' | '10' (한 사람당 분) */
+var clock = {w:0, b:0};          /* 남은 초 */
+var clockLast = 0;
 
 var cells = [];
 var elBoard = document.getElementById('board');
@@ -1926,6 +1865,50 @@ function lsGet(k, dflt){
   try { var v = localStorage.getItem(k); return (v === null) ? dflt : v; } catch(e){ return dflt; }
 }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+/* ---------- 체스 시계 ---------- */
+function timerSecs(){ return timerPick === 'none' ? 0 : (parseInt(timerPick, 10) || 0) * 60; }
+function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+function fmtClock(sec){
+  if (sec < 0) sec = 0;
+  var m = Math.floor(sec / 60), r = Math.floor(sec % 60);
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+function resetClocks(){
+  var v = timerSecs();
+  clock.w = v; clock.b = v;
+  clockLast = nowMs();
+  renderClocks();
+}
+function renderClocks(){
+  var cw = document.getElementById('clkW'), cb = document.getElementById('clkB');
+  var ic = document.getElementById('infoClock');
+  if (!cw || !cb) return;
+  var on = (timerPick !== 'none');
+  cw.hidden = !on; cb.hidden = !on;
+  if (ic) ic.textContent = on ? (timerPick + '분') : '없음';
+  if (!on) return;
+  cw.textContent = fmtClock(clock.w);
+  cb.textContent = fmtClock(clock.b);
+  cw.className = 'clk' + ((st.turn === 'w' && !over) ? ' on' : '') + (clock.w <= 20 ? ' low' : '');
+  cb.className = 'clk' + ((st.turn === 'b' && !over) ? ' on' : '') + (clock.b <= 20 ? ' low' : '');
+}
+function tickClock(){
+  var now = nowMs();
+  var dt = (now - clockLast) / 1000;
+  clockLast = now;
+  if (timerPick === 'none' || !inGame || over || pendingPromo) return;
+  if (dt <= 0) return;
+  if (dt > 1.5) dt = 1.5;           /* 탭이 백그라운드였을 때 한꺼번에 깎이지 않게 */
+  clock[st.turn] -= dt;
+  if (clock[st.turn] <= 0){
+    clock[st.turn] = 0;
+    renderClocks();
+    endGame('timeout', true);
+    return;
+  }
+  renderClocks();
+}
 function readNums(){
   return {
     wins: parseInt(lsGet('catchess_wins','0'),10) || 0,
@@ -1939,7 +1922,8 @@ function saveGame(){
     var start = Math.max(0, hist.length - 60);
     for (var i=start;i<hist.length;i++) histPack.push({s: packState(hist[i].s), l: hist[i].l});
     lsSet('catchess_state', JSON.stringify({s: packState(st), last: lastMove, hist: histPack,
-                                            op: opponent, md: mode, df: diff, fl: flip ? 1 : 0}));
+                                            op: opponent, md: mode, df: diff, fl: flip ? 1 : 0,
+                                            tm: timerPick, cw: Math.round(clock.w), cb: Math.round(clock.b)}));
   } catch(e){}
 }
 
@@ -1977,19 +1961,21 @@ function sfx(kind){
   else if (kind === 'draw'){ tone(440, 0, 0.16, 'sine', 0.07); tone(440, 0.16, 0.22, 'sine', 0.06); }
 }
 
-/* ---------- SVG 만들기 도우미 ---------- */
+/* ---------- 기물 이미지 도우미 ---------- */
+var PIECE_SRC = {
+  k:'pieces/king.webp', q:'pieces/queen.webp', r:'pieces/rook.webp',
+  b:'pieces/bishop.webp', n:'pieces/knight.webp', p:'pieces/pawn.webp'
+};
 function mkPc(t, color, size, cls){
-  var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 100 100');
-  svg.setAttribute('class','pc ' + color + (cls ? ' ' + cls : ''));
-  svg.setAttribute('data-t', t);
-  svg.setAttribute('aria-hidden','true');
-  if (size){ svg.setAttribute('width', size); svg.setAttribute('height', size); }
-  var u = document.createElementNS('http://www.w3.org/2000/svg','use');
-  u.setAttribute('href', '#p-' + t);
-  u.setAttributeNS(XLINK, 'xlink:href', '#p-' + t);
-  svg.appendChild(u);
-  return svg;
+  var img = document.createElement('img');
+  img.className = 'pc ' + color + (cls ? ' ' + cls : '');
+  img.setAttribute('data-t', t);
+  img.setAttribute('src', PIECE_SRC[t] || PIECE_SRC.p);
+  img.setAttribute('alt', '');
+  img.setAttribute('aria-hidden', 'true');
+  img.setAttribute('draggable', 'false');
+  if (size){ img.style.width = size + 'px'; img.style.height = size + 'px'; }
+  return img;
 }
 
 /* ---------- 판 만들기 ---------- */
@@ -2016,7 +2002,7 @@ function buildBoard(){
       sq.appendChild(bdg);
       sq.appendChild(mk);
       elBoard.appendChild(sq);
-      cells.push({el:sq, svg:svg, use:svg.firstChild, bdg:bdg, mk:mk, t:'', c:''});
+      cells.push({el:sq, svg:svg, bdg:bdg, mk:mk, t:'', c:''});
     }
   }
   elBoard.addEventListener('click', onBoardClick);
@@ -2111,6 +2097,10 @@ function refreshSetup(){
     pills[m].className = 'pill' + (pills[m].getAttribute('data-diff') === diff ? ' active' : '');
   }
   document.getElementById('diffs').style.display = (mode === 'ai') ? '' : 'none';
+  var tms = document.querySelectorAll('#timers .pill');
+  for (var q=0;q<tms.length;q++){
+    tms[q].className = 'pill' + (tms[q].getAttribute('data-tm') === timerPick ? ' active' : '');
+  }
   var hint = document.getElementById('modeHint');
   if (mode === '2p'){
     hint.textContent = '한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.';
@@ -2152,6 +2142,7 @@ function selectOpp(id){
 }
 function applyOppTheme(){
   document.body.setAttribute('data-opp', opponent);
+  document.documentElement.style.setProperty('--kf', KFILT[opponent] || KFILT.cream);
 }
 function hasSavedGame(){
   var saved = lsGet('catchess_state', null);
@@ -2190,8 +2181,7 @@ function renderBoard(){
 
     if (p){
       if (cell.t !== p.t){
-        cell.use.setAttribute('href', '#p-' + p.t);
-        cell.use.setAttributeNS(XLINK, 'xlink:href', '#p-' + p.t);
+        cell.svg.src = PIECE_SRC[p.t] || PIECE_SRC.p;
         cell.t = p.t;
       }
       if (cell.c !== p.c){
@@ -2263,7 +2253,6 @@ function renderSeats(){
   document.getElementById('cntB').textContent = String(listB.length);
   var k = opp();
   var bImg = document.getElementById('oppAva');
-  var useEl = bImg.querySelector('use');
   if (bImg.getAttribute('data-op') !== opponent){
     bImg.setAttribute('data-op', opponent);
     bImg.setAttribute('title', k.name);
@@ -2289,6 +2278,7 @@ function renderGame(){
   renderInfo();
   renderHud();
   renderSeats();
+  renderClocks();
   document.getElementById('undoBtn').disabled = (hist.length === 0);
   document.getElementById('resignBtn').disabled = over;
 }
@@ -2426,6 +2416,18 @@ function endGame(result, count){
     title = '무승부';
     text = '남은 말로는 승부를 낼 수 없어요. 무승부예요.';
     if (count && mode === 'ai'){ var n3 = readNums(); n3.draws++; lsSet('catchess_draws', String(n3.draws)); }
+  } else if (result === 'timeout'){
+    winner = OTHER[st.turn];
+    title = '시간 초과!';
+    text = (winner === 'w')
+      ? opp().name + '의 시간이 먼저 다 됐어요. 먼지 왕국 승리!'
+      : '내 시간이 먼저 다 됐어요. ' + teamName('b') + ' 승리!';
+    sound = (winner === 'w') ? 'win' : 'lose';
+    if (count && mode === 'ai'){
+      var nt = readNums();
+      if (winner === 'w'){ nt.wins++; lsSet('catchess_wins', String(nt.wins)); }
+      else { nt.losses++; lsSet('catchess_losses', String(nt.losses)); }
+    }
   } else if (result === 'fifty'){
     title = '무승부';
     text = '50수가 지나 무승부가 되었어요.';
@@ -2457,6 +2459,7 @@ function newGame(){
   landSq = -1;
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
+  resetClocks();
   sfx('move');
   renderGame();
   saveGame();
@@ -2503,6 +2506,8 @@ function resumeGame(){
     if (o.op && kingdomById(o.op).id === o.op) opponent = o.op;
     if (o.md === 'ai' || o.md === '2p') mode = o.md;
     if (o.df === 'easy' || o.df === 'normal' || o.df === 'hard') diff = o.df;
+    if (o.tm === 'none' || o.tm === '3' || o.tm === '5' || o.tm === '10') timerPick = o.tm;
+    if (typeof o.cw === 'number' && typeof o.cb === 'number'){ clock.w = o.cw; clock.b = o.cb; }
     if (!o.fl && o.fl !== 0) flip = flip;
   } catch(e){ return; }
   lsSet('catchess_opponent', opponent);
@@ -2511,6 +2516,8 @@ function resumeGame(){
   applyOppTheme();
   refreshSetup();
   over = false; thinking = false; sel = -1; selMoves = []; pendingPromo = null;
+  if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
+  clockLast = nowMs();
   showScreen('game');
   renderGame();
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
@@ -2608,6 +2615,18 @@ for (var pi=0; pi<pillBtns.length; pi++){
   });
 }
 
+var tmBtns = document.querySelectorAll('#timers .pill');
+for (var ti=0; ti<tmBtns.length; ti++){
+  tmBtns[ti].addEventListener('click', function(){
+    var v = this.getAttribute('data-tm');
+    if (v === timerPick) return;
+    timerPick = v;
+    lsSet('catchess_timer', timerPick);
+    sfx('tap');
+    refreshSetup();
+  });
+}
+
 /* ---------- 도감 ---------- */
 var LG_ORDER = ['k','q','r','b','n','p'];
 function buildLegend(){
@@ -2669,12 +2688,16 @@ function restore(){
   if (fl === '1') flip = true;
   var op = lsGet('catchess_opponent', null);
   if (op && kingdomById(op).id === op) opponent = op;
+  var tp = lsGet('catchess_timer', null);
+  if (tp === 'none' || tp === '3' || tp === '5' || tp === '10') timerPick = tp;
   document.body.setAttribute('data-skin', skin);
   document.documentElement.setAttribute('data-wide', '');
 }
 
 restore();
 applyOppTheme();
+resetClocks();
+setInterval(tickClock, 250);
 buildBoard();
 buildKingdomCards();
 refreshSetup();
