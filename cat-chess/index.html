@@ -216,6 +216,12 @@ button{font-family:inherit}
 }
 .hvs b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:12px; font-weight:700; color:var(--ink-2); letter-spacing:.4px}
 .htip{margin:-2px 0 0; text-align:center; font-size:9.5px; color:var(--ink-3)}
+.hstrip{
+  position:absolute; left:0; right:0; bottom:8px; z-index:1;
+  display:flex; justify-content:center; align-items:flex-end; gap:8px;
+  opacity:.42; pointer-events:none;
+}
+.hstrip img{width:23px; height:23px}
 
 .hbtn{
   display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:18px;
@@ -798,6 +804,7 @@ button{font-family:inherit}
       <div class="hnm" id="heroOppNm">삼색이 왕국</div>
       <div class="hsub">상대</div>
     </div>
+    <div class="hstrip" id="heroStrip" aria-hidden="true"></div>
   </section>
   <p class="htip">대진을 누르면 냥이를 바꿀 수 있어요</p>
 
@@ -2632,6 +2639,13 @@ function refreshHome(){
   if (elD) elD.textContent = String(n.draws);
   var rb = document.getElementById('homeResume');
   if (rb) rb.hidden = !hasSavedGame();
+  var strip = document.getElementById('heroStrip');
+  if (strip && strip.getAttribute('data-b') !== playerBreed){
+    strip.setAttribute('data-b', playerBreed);
+    strip.innerHTML = '';
+    var order = ['p','n','b','r','q','k'];
+    for (var si=0; si<order.length; si++) strip.appendChild(mkPc(order[si], meColor()));
+  }
   syncBgmBtns();
 }
 function shuffleQuote(){
