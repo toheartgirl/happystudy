@@ -424,6 +424,13 @@ h1 em{
 .chips.lv .chip{padding:6px 13px}
 .chips.lv .chip small{display:inline;margin-left:4px}
 .chips.bgm .chip{font-size:12px;padding:6px 10px}
+.chips.grid2,.chips.grid3,.chips.grid4{display:grid;gap:6px}
+.chips.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips.grid2>.chip,.chips.grid3>.chip,.chips.grid4>.chip{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px;letter-spacing:.2px}
+.chips.grid3>.chip{font-size:13px;font-weight:800}
+.chips.grid4>.chip{padding:12px 2px;font-size:17px;font-weight:800;letter-spacing:.4px}
 .sw{display:flex;flex-wrap:wrap;gap:10px;padding:2px}
 .sw button{width:33px;height:33px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:transform .12s,outline-color .12s;outline:2px solid transparent;outline-offset:2px;position:relative}
 .sw button.on{outline-color:#fff;transform:scale(1.08);border-color:rgba(0,0,0,.3)}
@@ -855,7 +862,7 @@ h1 em{
     </div>
 
     <button type="button" class="setupChip" id="setupChip" aria-label="코스 · 문제 선택 열기">
-      <span class="gi">🏁</span><b class="cn">COURSE</b><i>·</i><b id="setupKind">덧셈</b><i>·</i><span id="setupLevel">중</span><i>·</i><span id="setupSpeed">보통</span><i>·</i><span id="setupCourse">100문</span><i class="cv">▾</i>
+      <span class="gi">🏁</span><b class="cn">COURSE</b><i>·</i><b id="setupKind">+</b><i>·</i><span id="setupLevel">Normal</span><i>·</i><span id="setupSpeed">Normal</span><i>·</i><span id="setupCourse">HALF</span><i class="cv">▾</i>
     </button>
 
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span>RACE START</button>
@@ -909,13 +916,13 @@ h1 em{
     <div class="shBody">
       <section class="pane on" id="paneOpt">
         <div class="lab">코스 길이</div>
-        <div class="chips lv" id="courseChips"></div>
+        <div class="chips lv grid2" id="courseChips"></div>
         <div class="lab">문제 종류</div>
-        <div class="chips" id="kindChips"></div>
+        <div class="chips grid4" id="kindChips"></div>
         <div class="lab">문제 수준</div>
-        <div class="chips lv" id="levelChips"></div>
-        <div class="lab">문제 속도 <small id="speedHint" style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8"></small></div>
-        <div class="chips lv" id="speedChips"></div>
+        <div class="chips lv grid3" id="levelChips"></div>
+        <div class="lab">문제 속도</div>
+        <div class="chips lv grid3" id="speedChips"></div>
         <p class="rule mini"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
       </section>
     </div>
@@ -1248,9 +1255,9 @@ function nextColorLocked(){
   return null;
 }
 var SPEEDS={
-  low:  { id:'low',  label:'느림', name:'느림', sub:'천천히 계산', seg:3.5, gap:56, accel:1.09, hint:'게이트당 약 16초 · 천천히 계산' },
-  mid:  { id:'mid',  label:'보통', name:'보통', sub:'기본 페이스', seg:5.0, gap:54, accel:1.56, hint:'게이트당 약 11초 · 기본 페이스' },
-  high: { id:'high', label:'빠름', name:'빠름', sub:'스피디',       seg:8.0, gap:56, accel:2.50, hint:'게이트당 약 7초 · 스피디' }
+  low:  { id:'low',  label:'Slow',   name:'Slow',   seg:3.5, gap:56, accel:1.09 },
+  mid:  { id:'mid',  label:'Normal', name:'Normal', seg:5.0, gap:54, accel:1.56 },
+  high: { id:'high', label:'Fast',   name:'Fast',   seg:8.0, gap:56, accel:2.50 }
 };
 var KMH=45;
 function carOf(id){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===id) return CAR_TYPES[i]; return CAR_TYPES[0]; }
@@ -1272,20 +1279,21 @@ var PG=(function(){
   function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
   function rat(n,d){ d=(d==null?1:d); if(d<0){ n=-n; d=-d; } var g=gcd(n,d)||1; return { n:n/g, d:d/g }; }
 
+  /* label = 칩·요약·기록에 보이는 표시용 기호(영문/기호 통일), name = 화면 낭독용 한글 이름 */
   var KINDS=[
-    { id:'add',  label:'덧셈' },
-    { id:'sub',  label:'뺄셈' },
-    { id:'mix',  label:'덧뺄셈 랜덤' },
-    { id:'mul',  label:'곱셈' },
-    { id:'div',  label:'나눗셈' },
-    { id:'mdiv', label:'곱나눗셈 랜덤' },
-    { id:'frac', label:'분수' },
-    { id:'all',  label:'전체 랜덤' }
+    { id:'add',  label:'+',   name:'덧셈' },
+    { id:'sub',  label:'−',   name:'뺄셈' },
+    { id:'mix',  label:'+ −', name:'덧뺄셈 랜덤' },
+    { id:'mul',  label:'×',   name:'곱셈' },
+    { id:'div',  label:'÷',   name:'나눗셈' },
+    { id:'mdiv', label:'× ÷', name:'곱나눗셈 랜덤' },
+    { id:'frac', label:'a/b', name:'분수' },
+    { id:'all',  label:'ALL', name:'전체 랜덤' }
   ];
   var LEVELS=[
-    { id:'low',    label:'쉬움',   sub:'한 자리' },
-    { id:'mid',    label:'보통',   sub:'두 자리' },
-    { id:'high',   label:'어려움', sub:'세 자리' }
+    { id:'low',    label:'Easy' },
+    { id:'mid',    label:'Normal' },
+    { id:'high',   label:'Hard' }
   ];
   var LVI={ low:1, mid:2, high:3 };
 
@@ -1602,10 +1610,11 @@ var PG=(function(){
     return out;
   }
   function ratHTML(r){ return toHTML(r.d===1?[T(r.n)]:[FR(r.n,r.d)]); }
-  function kindLabel(id){ if(id==='paren') return '전체 랜덤'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
-  function levelLabel(id){ if(id==='master') return '어려움'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
+  function kindLabel(id){ if(id==='paren') return 'ALL'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
+  function kindName(id){ if(id==='paren') return '전체 랜덤'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].name||KINDS[i].label; return id; }
+  function levelLabel(id){ if(id==='master') return 'Hard'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
 
-  return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, levelLabel:levelLabel,
+  return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, kindName:kindName, levelLabel:levelLabel,
            KINDS:KINDS, LEVELS:LEVELS, rat:rat, eq:eq, _gen:{ add:gAdd,sub:gSub,mix:gMix,mul:gMul,div:gDiv,mdiv:gMDiv,frac:gFrac } };
 })();
 
@@ -5592,13 +5601,13 @@ function drawPlayerCar(t){
 /* ================================================================
    게임 진행
    ================================================================ */
-/* 코스 길이: 50(하프) / 100(풀) — 50문제 한 판 = 완주 1회, 100문제 한 판 = 완주 2회 */
+/* 코스 길이: 50(HALF) / 100(FULL) — 50문제 한 판 = 완주 1회, 100문제 한 판 = 완주 2회 */
 var COURSES=[
-  { id:'50',  main:'하프코스', sub:'50문항' },
-  { id:'100', main:'풀코스',   sub:'100문항' }
+  { id:'50',  main:'HALF', sub:'50' },
+  { id:'100', main:'FULL', sub:'100' }
 ];
 function gateTotal(){ return (CFG.course==='50')?50:100; }
-function courseLabel(id){ return (id==='50')?'50문':'100문'; }
+function courseLabel(id){ return (id==='50')?'HALF':'FULL'; }
 function courseCredit(){ return (CFG.course==='50')?1:2; }
 
 function buildGates(){
@@ -6293,7 +6302,7 @@ function renderBoard(){
   var head='';
   head+='<span class="ci">'+esc(PG.kindLabel(CFG.kind))+'</span>';
   head+='<span class="ci">'+esc(PG.levelLabel(CFG.level))+'</span>';
-  head+='<span class="ci">'+esc(speedOf(CFG.speed).name)+' 속도</span>';
+  head+='<span class="ci">'+esc(speedOf(CFG.speed).name)+'</span>';
   head+='<span class="ci">'+esc(courseLabel(CFG.course))+'</span>';
   head+='<span class="ccount"><b>'+cur.length+'</b>개 기록</span>';
   $('#curCond').innerHTML=head;
@@ -6347,7 +6356,7 @@ function openReview(){
   var head=$('#reviewHead');
   if(head){
     head.innerHTML=v
-      ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name)+' 속도')
+      ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name))
       : '저장된 레이스 기록이 아직 없어요';
   }
   var box=$('#homeRevList');
@@ -6440,13 +6449,15 @@ function buildHome(){
   var kc=$('#kindChips'); kc.innerHTML='';
   for(var k=0;k<PG.KINDS.length;k++){
     (function(kd){
-      kc.appendChild(chip(kd.label,CFG.kind===kd.id,function(){ CFG.kind=kd.id; saveCfg('kind'); buildHome(); }));
+      var kb=chip(kd.label,CFG.kind===kd.id,function(){ CFG.kind=kd.id; saveCfg('kind'); buildHome(); });
+      kb.setAttribute('aria-label',kd.name||kd.label);
+      kc.appendChild(kb);
     })(PG.KINDS[k]);
   }
   var lc=$('#levelChips'); lc.innerHTML='';
   for(var l=0;l<PG.LEVELS.length;l++){
     (function(lv){
-      lc.appendChild(chip(lv.label,CFG.level===lv.id,function(){ CFG.level=lv.id; saveCfg('level'); buildHome(); },lv.sub));
+      lc.appendChild(chip(lv.label,CFG.level===lv.id,function(){ CFG.level=lv.id; saveCfg('level'); buildHome(); }));
     })(PG.LEVELS[l]);
   }
   var sc=$('#speedChips'); sc.innerHTML='';
@@ -6454,10 +6465,9 @@ function buildHome(){
   for(var m=0;m<order.length;m++){
     (function(id){
       var sp=SPEEDS[id];
-      sc.appendChild(chip(sp.label,CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); },sp.sub));
+      sc.appendChild(chip(sp.label,CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); }));
     })(order[m]);
   }
-  $('#speedHint').textContent=speedOf(CFG.speed).hint;
   var csc=$('#courseChips'); csc.innerHTML='';
   for(var q=0;q<COURSES.length;q++){
     (function(co){
@@ -6506,7 +6516,7 @@ function buildHome(){
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
   if(sk) sk.textContent=PG.kindLabel(CFG.kind);
   if(sl) sl.textContent=PG.levelLabel(CFG.level);
-  if(ss) ss.textContent=speedOf(CFG.speed).name+' 속도';
+  if(ss) ss.textContent=speedOf(CFG.speed).name;
   if(scs) scs.textContent=courseLabel(CFG.course);
   sizeShowcase();
 
