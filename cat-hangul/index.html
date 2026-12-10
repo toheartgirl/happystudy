@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>Cat Hangul · Learn Korean</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -421,149 +422,187 @@
   .rrow .rq i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
   .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px;cursor:pointer}
 
-  /* ---------------- home lobby ---------------- */
-  #view-home{padding-top:4px}
-
-  /* hero banner */
-  .hero{
-    position:relative;margin:0 0 11px;overflow:hidden;
-    border-radius:24px;border:1px solid var(--line);background:var(--card);
-    box-shadow:0 20px 44px -30px rgba(88,58,28,.62), 0 2px 8px -6px rgba(88,58,28,.2);
-  }
-  .hero-media{position:relative;height:176px;overflow:hidden;background:#F4E3CB}
-  @media (min-width:400px){
-    .hero-media{height:auto;aspect-ratio:1280/680}
-  }
-  .hero-art{
-    position:absolute;inset:0;width:100%;height:100%;
-    object-fit:cover;object-position:74% 46%;
-    animation:heroIn .85s cubic-bezier(.22,.8,.32,1) both;
-  }
-  @keyframes heroIn{from{transform:scale(1.05);opacity:.4}to{transform:none;opacity:1}}
-  .hero-scrim{
-    position:absolute;inset:0;pointer-events:none;
+  /* ---------------- Tier 1: title screen + Tier 2 lobby ---------------- */
+  body.splashing{overflow:hidden}
+  /* ================= Tier 1 splash ================= */
+  .splash{position:fixed;left:0;right:0;top:50px;bottom:0;z-index:70;overflow:hidden;background:#2A1A12;
+    display:flex;flex-direction:column;transition:opacity .38s ease,transform .38s ease}
+  .splash.out{opacity:0;transform:scale(1.02);pointer-events:none}
+  .splash-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+    animation:spArt 1.5s cubic-bezier(.22,.8,.32,1) both}
+  @keyframes spArt{from{transform:scale(1.07);opacity:.45}to{transform:none;opacity:1}}
+  .splash-scrim{position:absolute;inset:0;pointer-events:none;
     background:
-      linear-gradient(99deg, rgba(253,248,239,.97) 0%, rgba(253,248,239,.94) 30%, rgba(253,248,239,.66) 54%, rgba(253,248,239,0) 76%),
-      linear-gradient(0deg, rgba(186,124,74,.10), rgba(186,124,74,0) 38%);
-  }
-  .hero-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 13px 13px;min-width:0}
-  .hero-top{display:flex;align-items:center;gap:8px;min-width:0}
-  .hero-kicker{
-    flex:1;min-width:0;font-size:8.5px;font-weight:800;letter-spacing:.17em;
-    text-transform:uppercase;color:#9C6A4A;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .hero .langtoggle{
-    flex:none;gap:1px;padding:2px;border-radius:999px;
-    background:rgba(255,253,248,.8);border:1px solid rgba(140,110,80,.18);
-    box-shadow:0 3px 8px -6px rgba(90,60,30,.75);
-  }
-  .hero .langtoggle button{font-size:10px;padding:4px 9px;color:#8C7A64}
-  .hero .langtoggle button.on{background:#2B2420;color:#FFF6EE;box-shadow:0 1px 3px rgba(43,36,32,.35)}
-  .hero-title{
-    margin:auto 0 0;max-width:46%;font-family:var(--display);font-weight:400;
-    font-size:33px;line-height:.99;letter-spacing:-.025em;color:#241C16;
-    text-shadow:0 1px 0 rgba(255,255,255,.4);
-  }
-  .hero-title span,.hero-title em{display:block}
-  .hero-title em{font-style:normal;color:#C9452B}
-  .hero-sub{
-    margin:7px 0 0;max-width:45%;
-    font-size:11.5px;line-height:1.42;font-weight:700;color:#6B5A46;
-    word-break:keep-all;overflow-wrap:anywhere;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  }
-  .hero-cta{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    width:calc(100% - 22px);margin:11px;
-    padding:13px 14px;border:0;border-radius:14px;cursor:pointer;
-    font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;
-    color:#FFF7F0;
-    background:linear-gradient(180deg,#E4654A 0%,#C8462B 100%);
-    box-shadow:0 12px 22px -14px rgba(190,66,40,.95), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.10);
-    transition:transform .13s ease, filter .13s ease, box-shadow .13s ease;
-  }
-  .hero-cta span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hero-cta .arr{flex:none;transition:transform .16s ease}
-  .hero-cta:active{transform:translateY(1px) scale(.992);filter:brightness(.96);
-    box-shadow:0 6px 12px -10px rgba(190,66,40,1), inset 0 1px 0 rgba(255,255,255,.22)}
-  .hero-cta:active .arr{transform:translateX(3px)}
-  .hero-cta:focus-visible{outline:2px solid var(--persimmon);outline-offset:2px}
-  @media (prefers-color-scheme: dark){
-    .hero{border-color:#3B2F25}
-    .hero-media{background:#2A1F17}
-    .hero .langtoggle{background:rgba(255,251,244,.82);border-color:rgba(140,110,80,.22)}
-    .hero-cta{background:linear-gradient(180deg,#FF9877 0%,#F4704F 100%);color:#2C1409;
-      box-shadow:0 12px 22px -14px rgba(255,122,87,.75), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.08)}
-  }
+      linear-gradient(180deg, rgba(32,16,7,.84) 0%, rgba(32,16,7,.72) 14%, rgba(32,16,7,.52) 30%, rgba(32,16,7,.26) 44%, rgba(32,16,7,.08) 54%, rgba(32,16,7,0) 62%,
+        rgba(32,16,7,0) 64%, rgba(32,16,7,.58) 76%, rgba(31,15,7,.90) 86%, #1C0E05 96%, #1C0E05 100%),
+      radial-gradient(120% 28% at 50% 103%, rgba(255,152,60,.30), transparent 72%)}
+  .splash-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
+    padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
+  .sp-head{margin-top:15px;flex:none}
+  .sp-gap{flex:1;min-height:6px}
+  .sp-top{display:flex;align-items:center;gap:8px}
+  .sp-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;
+    background:rgba(30,15,7,.40);border:1px solid rgba(255,220,180,.30);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 rgba(255,235,210,.22)}
+  .sp-mark svg{width:17px;height:17px;fill:#FFDDBA}
+  .sp-top .langtoggle{margin-left:auto;background:rgba(30,15,7,.36);border-color:rgba(255,220,180,.28)}
+  .sp-top .langtoggle button{color:#F0D3B4}
+  .sp-top .langtoggle button.on{background:#FFF3E2;color:#2B1409;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .sp-bot{display:flex;flex-direction:column;flex:none}
+  .sp-kick{margin:0 0 9px;font-size:9.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#FFC98A;
+    text-shadow:0 1px 8px rgba(60,20,0,.6)}
+  .sp-title{margin:0;font-family:var(--display);font-weight:400;font-size:48px;line-height:.95;letter-spacing:-.028em;
+    color:#FFF7EC;text-shadow:0 2px 0 rgba(70,30,8,.22), 0 14px 30px rgba(35,12,0,.55)}
+  .sp-title span,.sp-title em{display:block}
+  .sp-title em{font-style:normal;color:#FFCD77}
+  .sp-sub{margin:0 0 16px;max-width:320px;font-size:11.5px;line-height:1.5;font-weight:700;
+    color:rgba(255,240,224,.94);word-break:keep-all;text-shadow:0 1px 3px rgba(38,14,2,.75), 0 2px 14px rgba(38,14,2,.55)}
+  .sp-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;
+    margin-top:0;border:0;border-radius:19px;cursor:pointer;overflow:hidden;
+    font-family:var(--display);font-size:18px;color:#4A2400;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#FFEBBE 0%,#FFC258 46%,#F0920C 100%);
+    box-shadow:0 0 30px rgba(255,168,58,.55), 0 6px 0 #B96D05, 0 16px 26px -10px rgba(120,60,10,.6), inset 0 2px 0 rgba(255,255,255,.75);
+    transition:transform .14s ease,box-shadow .14s ease}
+  .sp-cta::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+  .sp-cta .arr{position:relative;width:17px;height:17px;transition:transform .16s ease}
+  .sp-cta:active{transform:translateY(3px);box-shadow:0 0 20px rgba(255,168,58,.45), 0 3px 0 #B96D05, 0 10px 16px -10px rgba(120,60,10,.6), inset 0 2px 0 rgba(255,255,255,.7)}
+  .sp-cta:active .arr{transform:translateX(3px)}
+  .sp-note{margin:11px 0 0;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;
+    color:rgba(255,232,208,.72)}
 
-  /* progress strip */
-  .prog{
-    display:flex;margin:0 0 10px;padding:8px 2px 7px;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    box-shadow:0 12px 26px -24px rgba(88,58,28,.6);
-  }
-  .prog-cell{position:relative;flex:1;min-width:0;text-align:center;padding:0 3px}
-  .prog-cell + .prog-cell::before{
-    content:"";position:absolute;left:0;top:16%;bottom:16%;border-left:1px solid var(--line-2);
-  }
-  .prog-cell span{
-    display:block;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px;
-  }
-  .prog-cell b{
-    display:flex;align-items:baseline;justify-content:center;gap:0;
-    font-family:var(--display);font-weight:400;font-size:19px;line-height:1.25;
-    letter-spacing:-.01em;color:var(--ink);
-  }
-  .prog-cell b i{font-style:normal;font-family:var(--sans);font-size:9.5px;font-weight:800;color:var(--ink-3);margin-left:.5px}
+  /* ================= Tier 2 lobby ================= */
+  .lobby{padding:0 0 4px}
+  .lobby-hero{position:relative;margin:0 -14px;height:clamp(204px, calc(100dvh - 439px), 320px);overflow:hidden;background:#F4E0C6}
+  .lh-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;
+    animation:lhIn .9s cubic-bezier(.22,.8,.32,1) both}
+  @keyframes lhIn{from{transform:scale(1.05);opacity:.5}to{transform:none;opacity:1}}
+  .lh-scrim{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(255,249,240,.94) 0%, rgba(255,248,236,.82) 16%, rgba(255,247,234,.30) 36%, rgba(255,247,234,0) 54%, rgba(255,246,232,0) 86%, rgba(255,247,236,.75) 97%, #FFF9F0 100%),
+      radial-gradient(86% 44% at 92% 26%, rgba(255,206,140,.26), transparent 72%)}
+  .lh-in{position:absolute;left:16px;right:16px;top:11px;display:flex;flex-direction:column;min-width:0}
+  .lh-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .lh-kick{flex:1;min-width:0;font-size:8px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#B0723F;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lh-top .langtoggle{background:rgba(255,253,248,.78);border-color:rgba(150,110,70,.22);box-shadow:0 3px 8px -6px rgba(90,60,30,.7);backdrop-filter:blur(6px)}
+  .lh-top .langtoggle button{font-size:10px;padding:4px 9px;color:#8C7A64}
+  .lh-top .langtoggle button.on{background:#2B2420;color:#FFF6EE}
+  .lh-title{margin:9px 0 0;max-width:70%;font-family:var(--display);font-weight:400;font-size:27px;line-height:1.04;
+    letter-spacing:-.025em;color:#3B2415;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+  .lh-title span,.lh-title em{display:block}
+  .lh-title em{font-style:normal;color:#CC4529}
+  .lh-sub{margin:8px 0 0;max-width:66%;font-size:10.5px;line-height:1.45;font-weight:700;color:#7B6250;word-break:keep-all}
 
-  /* feature cards */
-  .modes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;min-width:0}
-  .mode{
-    --mc:var(--persimmon);--mc-soft:var(--persimmon-soft);--mc-line:#F2CBBE;
-    position:relative;display:flex;flex-direction:column;align-items:flex-start;
-    appearance:none;text-align:left;font-family:inherit;color:var(--ink);
-    padding:10px 12px 11px;border-radius:18px;min-width:0;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);
-    box-shadow:0 14px 28px -26px rgba(88,58,28,.78), 0 1px 2px -1px rgba(88,58,28,.12);
-    transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease;
-  }
-  .mode.m2{--mc:var(--mint);--mc-soft:var(--mint-soft);--mc-line:var(--mint-line)}
-  .mode.m3{--mc:#B9821F;--mc-soft:var(--butter-soft);--mc-line:var(--butter-line)}
-  .mode.m4{--mc:var(--plum);--mc-soft:var(--plum-soft);--mc-line:var(--plum-line)}
+  /* floating stats */
+  .stats{position:relative;z-index:3;display:flex;gap:7px;margin:-24px 0 10px}
+  .stat{flex:1;min-width:0;height:48px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.95);border:1px solid #F1D9BE;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 12px 22px -14px rgba(150,100,60,.65), inset 0 1px 0 #fff}
+  .stat b{display:flex;align-items:baseline;gap:2px;font-family:var(--display);font-weight:400;font-size:16px;line-height:1;color:#43301F}
+  .stat b .ic{width:13px;height:13px;fill:currentColor;flex:none;align-self:center;margin-right:2px}
+  .stat b .syl{font-size:14px;line-height:1}
+  .stat b i{font-style:normal;font-family:var(--sans);font-size:9px;font-weight:800;color:#B09679}
+  .stat .s-lb{margin-top:4px;font-size:8.5px;font-weight:800;letter-spacing:.02em;color:#AC8E74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.hot b{color:#F0522F}
+  .stat.leaf b{color:#0C8A62}
+  .stat.gem b{color:#6A57E6}
+
+  /* bento */
+  .bento{display:flex;flex-direction:column;gap:8px}
+  .brow{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+  .bcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:0 12px;
+    border:0;border-radius:19px;text-align:left;font-family:inherit;color:#fff;cursor:pointer;min-width:0;
+    box-shadow:0 10px 20px -12px rgba(140,70,30,.75), inset 0 1.5px 0 rgba(255,255,255,.30);
+    transition:transform .14s ease,box-shadow .14s ease,filter .14s ease}
+  .bcard.wide{height:62px}
+  .brow .bcard{height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 9px}
+  .bcard::after{content:"";position:absolute;right:-16px;bottom:-38px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.26),transparent 66%);pointer-events:none}
+  .bcard .wm{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:84px;line-height:1;
+    color:#fff;opacity:.13;pointer-events:none}
+  .brow .bcard .wm{font-size:54px;top:auto;bottom:-16px;right:-6px;transform:none;opacity:.11}
+  .bcard .seal{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    font-family:var(--display);font-size:20px;color:#fff;
+    background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.10));
+    border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 3px 8px rgba(0,0,0,.18)}
+  .brow .bcard .seal{width:24px;height:24px;border-radius:8px;font-size:13px;margin-bottom:4px}
+  .bcard .bt{position:relative;min-width:0;flex:1}
+  .bcard .bt b{display:block;font-family:var(--display);font-weight:400;font-size:15px;line-height:1.15;letter-spacing:-.01em;word-break:keep-all}
+  .bcard .bt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.84);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brow .bcard .bt{width:100%;flex:none}
+  .brow .bcard .bt b{font-size:13px;padding-right:2px}
+  .brow .bcard .bt i{font-size:9px;padding-right:0}
+  .bcard .go{flex:none;width:23px;height:23px;border-radius:50%;background:rgba(0,0,0,.17);
+    display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.30)}
+  .bcard .go svg{width:10px;height:10px}
+  .brow .bcard .go{position:absolute;right:7px;top:7px;width:19px;height:19px}
+  .bcard:active{transform:scale(.982);filter:brightness(.98)}
+  .bcard:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+  .coral{background:linear-gradient(150deg,#FF8064 0%,#F4543A 54%,#D93A22 100%)}
+  .jade{background:linear-gradient(150deg,#35D3A0 0%,#12A97C 56%,#07805F 100%)}
+  .gold{background:linear-gradient(150deg,#FFC752 0%,#F09819 56%,#C46E06 100%)}
+  .ink2{background:linear-gradient(150deg,#7E7BF7 0%,#5348DA 56%,#382CB8 100%)}
+  .speed{position:relative;display:flex;align-items:center;gap:2px;flex:none}
+  .speed i{display:block;width:10px;height:3px;border-radius:2px;background:#fff;opacity:.5}
+  .speed i:nth-child(2){width:16px;opacity:.75}
+  .speed i:nth-child(3){width:22px;opacity:.95}
+
+  /* play cta */
+  .lobby-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:52px;
+    margin-top:10px;border:0;border-radius:18px;cursor:pointer;overflow:hidden;
+    font-family:var(--display);font-size:16.5px;color:#4A2400;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#FFE9B8 0%,#FFC258 44%,#F49B12 100%);
+    box-shadow:0 0 26px rgba(255,172,60,.5), 0 5px 0 #B96D05, 0 14px 22px -12px rgba(140,80,15,.7), inset 0 2px 0 rgba(255,255,255,.75);
+    transition:transform .14s ease,box-shadow .14s ease}
+  .lobby-cta::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;
+    background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+  .lobby-cta .orb{position:relative;flex:none;width:25px;height:25px;border-radius:50%;background:#4A2400;display:grid;place-items:center}
+  .lobby-cta .orb svg{width:10px;height:10px;margin-left:1px;fill:#FFC258}
+  .lobby-cta .arr{position:relative;width:15px;height:15px;transition:transform .16s ease}
+  .lobby-cta .hint{position:relative;font-family:var(--sans);font-size:9.5px;font-weight:800;color:#8A4E00;opacity:.85;letter-spacing:.02em}
+  .lobby-cta:active{transform:translateY(2px);box-shadow:0 0 18px rgba(255,172,60,.45), 0 2px 0 #B96D05, 0 8px 14px -10px rgba(140,80,15,.7), inset 0 2px 0 rgba(255,255,255,.65)}
+  .lobby-cta:active .arr{transform:translateX(3px)}
+
   @media (prefers-color-scheme: dark){
-    .mode{--mc-line:#4A2B22}
-    .mode.m3{--mc:#F5CE72}
+    .lh-art{filter:brightness(.9) saturate(1.02)}
+    .lh-scrim{background:
+      linear-gradient(180deg, rgba(23,19,16,.95) 0%, rgba(23,19,16,.90) 20%, rgba(23,19,16,.82) 36%, rgba(23,19,16,.60) 52%, rgba(23,19,16,.18) 64%, rgba(23,19,16,0) 72%,
+        rgba(23,19,16,.50) 88%, rgba(23,19,16,.94) 98%, #171310 100%),
+      radial-gradient(86% 44% at 92% 26%, rgba(255,180,110,.14), transparent 72%)}
+    .lh-title{color:#FCF2E5;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+    .lh-title em{color:#FF9C74}
+    .lh-kick{color:#FFB98A}
+    .lh-sub{color:#E4D3C0;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+    .lh-kick{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+    .lh-top .langtoggle{background:rgba(30,20,14,.6);border-color:rgba(255,210,170,.22)}
+    .lh-top .langtoggle button{color:#C6AE97}
+    .lh-top .langtoggle button.on{background:#F7EFE3;color:#2B1A10}
+    .stat{background:rgba(38,27,20,.92);border-color:#4A382A;box-shadow:0 12px 22px -14px #000, inset 0 1px 0 rgba(255,240,220,.12)}
+    .stat b{color:#F7EFE3}
+    .stat b i{color:#9C8770}
+    .stat .s-lb{color:#B39C85}
+    .bcard{box-shadow:0 10px 20px -12px #000, inset 0 1.5px 0 rgba(255,255,255,.22)}
   }
-  .mode:active{transform:scale(.975);box-shadow:0 8px 16px -16px rgba(88,58,28,.85), 0 1px 2px -1px rgba(88,58,28,.16)}
-  .mode:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
-  .mode .m-ic{
-    width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
-    margin-bottom:8px;background:var(--mc-soft);border:1px solid var(--mc-line);color:var(--mc);
+  @media (max-height:660px){
+    .lh-sub{display:none}
+    .lh-kick{display:none}
+    .lh-title{margin-top:6px;font-size:22px}
+    .lobby-hero{height:clamp(150px, calc(100dvh - 418px), 260px)}
+    .stat{height:44px}
+    .bcard.wide{height:56px}
+    .brow .bcard{height:60px}
+    .lobby-cta{height:48px;margin-top:8px}
+    .brow .bcard .seal{width:20px;height:20px;border-radius:7px;font-size:11px;margin-bottom:2px}
+    .brow .bcard .bt b{font-size:11.5px}
+    .brow .bcard .bt i{font-size:8.5px}
   }
-  .mode .m-ic svg{width:22px;height:22px;display:block}
-  .mode .f{fill:currentColor;opacity:.2}
-  .mode b{font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.2;letter-spacing:-.01em;word-break:keep-all;padding-right:8px}
-  .mode .m-sub{
-    margin-top:auto;padding:4px 12px 0 0;font-size:10.5px;font-weight:700;line-height:1.34;
-    color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;
-  }
-  .mode .m-go{position:absolute;right:11px;top:15px;width:13px;height:13px;color:var(--mc);opacity:.42}
-  .home-tip{
-    display:flex;align-items:center;justify-content:center;gap:5px;
-    margin:8px 0 0;font-size:10px;font-weight:700;color:var(--ink-2);text-align:center;
-  }
-  .home-tip svg{width:12px;height:12px;flex:none;color:var(--persimmon);opacity:.8}
   @media (max-width:349px){
-    .hero-media{height:166px}
-    .hero-title{font-size:28px}
-    .hero .langtoggle button{padding:4px 7px;font-size:9.5px}
-    .mode b{font-size:13.5px}
-    .mode .m-ic{width:36px;height:36px;border-radius:11px}
-    .mode .m-ic svg{width:20px;height:20px}
+    .lh-title{font-size:24px}
+    .sp-title{font-size:46px}
+    .brow .bcard .bt b{font-size:11.5px}
   }
-
   /* ---------------- sticky mini syllable (blocks, when the card scrolls away) ---------------- */
   .minisyl{
     position:fixed;left:50%;top:58px;z-index:52;
@@ -653,6 +692,36 @@
   </div>
 </div>
 
+<!-- ============ Tier 1 · title screen ============ -->
+<div class="splash" id="titleScreen">
+  <img class="splash-art" src="hangul-room.webp" alt="" width="1024" height="1536" decoding="async" fetchpriority="high">
+  <div class="splash-scrim" aria-hidden="true"></div>
+  <div class="splash-in">
+    <div class="sp-top">
+      <span class="sp-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><ellipse cx="7.4" cy="8.4" rx="2" ry="2.5"/><ellipse cx="12" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="16.6" cy="8.4" rx="2" ry="2.5"/><path d="M12 11.6c3.3 0 5.9 2.2 5.9 4.9 0 1.8-1.5 2.9-3.5 2.9-.9 0-1.6-.3-2.4-.3s-1.5.3-2.4.3c-2 0-3.5-1.1-3.5-2.9 0-2.7 2.6-4.9 5.9-4.9z"/></svg>
+      </span>
+      <div class="langtoggle" role="group" aria-label="Interface language">
+        <button type="button" class="langbtn on" data-lang="en">EN</button>
+        <button type="button" class="langbtn" data-lang="ko">한</button>
+      </div>
+    </div>
+    <div class="sp-head">
+      <p class="sp-kick" data-i18n="splashKick">가 · 나 · 다 · First steps in Hangul</p>
+      <h1 class="sp-title"><span>Cat</span> <em>Hangul</em></h1>
+    </div>
+    <div class="sp-gap"></div>
+    <div class="sp-bot">
+      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Munji the cat — 24 letters, five minutes a day.</p>
+      <button type="button" class="sp-cta" id="spStart">
+        <span data-i18n="splashStart">Start Learning</span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="sp-note" data-i18n="splashNote">Blocks · Tracing · K-Life · Quiz</p>
+    </div>
+  </div>
+</div>
+
 <div class="app">
 
   <header class="appbar">
@@ -675,114 +744,97 @@
   <main>
     <!-- ================= HOME ================= -->
     <section class="view" id="view-home" aria-label="Home">
-      <div class="hero">
-        <div class="hero-media">
-          <img class="hero-art" src="munji-hero.webp" alt="" width="1280" height="680" decoding="async" fetchpriority="high">
-          <div class="hero-scrim" aria-hidden="true"></div>
-          <div class="hero-in">
-            <div class="hero-top">
-              <span class="hero-kicker" data-i18n="homeKicker">Your Hangul den</span>
+      <div class="lobby">
+        <div class="lobby-hero">
+          <img class="lh-art" src="hangul-room.webp" alt="" width="1024" height="1536" decoding="async" fetchpriority="high">
+          <div class="lh-scrim" aria-hidden="true"></div>
+          <div class="lh-in">
+            <div class="lh-top">
+              <span class="lh-kick" data-i18n="homeKicker">Your Hangul den</span>
               <div class="langtoggle" role="group" aria-label="Interface language">
                 <button type="button" class="langbtn on" data-lang="en">EN</button>
                 <button type="button" class="langbtn" data-lang="ko">한</button>
               </div>
             </div>
-            <h1 class="hero-title"><span>Cat</span> <em>Hangul</em></h1>
-            <p class="hero-sub" id="homeBubble">Good to see you, meow! Shall we learn a few letters?</p>
+            <h1 class="lh-title"><span data-i18n="homeTitle1">Learn Hangul</span> <em data-i18n="homeTitle2">with Munji</em></h1>
+            <p class="lh-sub" data-i18n="homeSub">Small steps, warm paws — pick a room to begin.</p>
           </div>
         </div>
-        <button class="hero-cta" type="button" id="heroCta">
+
+        <div class="stats" role="group" aria-label="Your progress">
+          <div class="stat gem">
+            <b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.47l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg><span id="hpScore">–</span></b>
+            <span class="s-lb" data-i18n="progScore">Best score</span>
+          </div>
+          <div class="stat hot">
+            <b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.1 2.2c2.9 3.7 4.9 6.6 4.9 9.6a6 6 0 0 1-12 0c0-2 1-3.8 2.3-5.5.3 1.5 1 2.3 1.9 2.7-.7-2.6-.1-4.9 2.9-6.8z"/><path d="M12 21.9a3.6 3.6 0 0 1-3.6-3.6c0-1.9 1.6-3.2 2.6-4.6.4.9 1 1.5 1.7 1.9-.2-1.3.2-2.4 1-3.3 1 1.9 1.9 3.9 1.9 6a3.6 3.6 0 0 1-3.6 3.6z" fill="#FFF6EA" opacity=".92"/></svg><span id="hpStreak">–</span></b>
+            <span class="s-lb" data-i18n="progStreak">Streak</span>
+          </div>
+          <div class="stat leaf">
+            <b><span class="syl">가</span><span id="hpChars">0</span><i>/24</i></b>
+            <span class="s-lb" data-i18n="progChars">Letters</span>
+          </div>
+        </div>
+
+        <div class="bento">
+          <button type="button" class="bcard wide coral" data-mode="blocks">
+            <span class="wm" aria-hidden="true">가</span>
+            <span class="seal" aria-hidden="true">가</span>
+            <span class="bt"><b data-i18n="mBlocks">Hangul Block Lab</b><i data-i18n="mBlocksSub">Build every syllable</i></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="brow">
+            <button type="button" class="bcard jade" data-mode="write">
+              <span class="wm" aria-hidden="true">나</span>
+              <span class="seal" aria-hidden="true">나</span>
+              <span class="bt"><b data-i18n="mWrite">Finger Tracing</b><i data-i18n="mWriteSub">Trace all 24 letters</i></span>
+              <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <button type="button" class="bcard gold" data-mode="phrases">
+              <span class="wm" aria-hidden="true">다</span>
+              <span class="seal" aria-hidden="true">다</span>
+              <span class="bt"><b data-i18n="mPhrases">K-Life Phrases</b><i data-i18n="mPhrasesSub">Polite &amp; casual, 30 pairs</i></span>
+              <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </div>
+          <button type="button" class="bcard wide ink2" data-mode="quiz">
+            <span class="wm" aria-hidden="true">라</span>
+            <span class="seal" aria-hidden="true">라</span>
+            <span class="bt"><b data-i18n="mQuiz">Sound &amp; Word Quiz</b><i data-i18n="mQuizSub">Ten quick questions</i></span>
+            <span class="speed" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+
+        <button type="button" class="lobby-cta" id="heroCta">
+          <span class="orb"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2l8 4.8-8 4.8z"/></svg></span>
           <span data-i18n="ctaStart">Start today's Hangul</span>
-          <svg class="arr" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hint" id="ctaHint">0 / 24</span>
         </button>
       </div>
-
-      <div class="prog" role="group" aria-label="Your progress">
-        <div class="prog-cell"><span data-i18n="progScore">Best score</span><b id="hpScore">–</b></div>
-        <div class="prog-cell"><span data-i18n="progStreak">Streak</span><b id="hpStreak">–</b></div>
-        <div class="prog-cell"><span data-i18n="progChars">Letters</span><b id="hpChars">0<i>/24</i></b></div>
-      </div>
-
-      <div class="modes">
-        <button type="button" class="mode m1" data-mode="blocks">
-          <span class="m-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect class="f" x="3.3" y="12.7" width="8" height="8" rx="1.9" fill="currentColor"/>
-              <rect x="3.3" y="12.7" width="8" height="8" rx="1.9" stroke="currentColor" stroke-width="1.7"/>
-              <rect class="f" x="12.7" y="3.3" width="8" height="8" rx="1.9" fill="currentColor"/>
-              <rect x="12.7" y="3.3" width="8" height="8" rx="1.9" stroke="currentColor" stroke-width="1.7"/>
-              <path d="M12.7 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
-            </svg>
-          </span>
-          <b data-i18n="mBlocks">Hangul Block Lab</b>
-          <span class="m-sub" data-i18n="mBlocksSub">Build every syllable</span>
-          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <button type="button" class="mode m2" data-mode="write">
-          <span class="m-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path class="f" d="M4.3 19.7l1.1-3.9L16.6 4.6a2.1 2.1 0 0 1 3 3L8.4 18.6l-4.1 1.1z" fill="currentColor"/>
-              <path d="M4.3 19.7l1.1-3.9L16.6 4.6a2.1 2.1 0 0 1 3 3L8.4 18.6l-4.1 1.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M14.8 6.4l2.8 2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M3.2 21.4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
-            </svg>
-          </span>
-          <b data-i18n="mWrite">Finger Tracing</b>
-          <span class="m-sub" data-i18n="mWriteSub">Trace all 24 letters</span>
-          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <button type="button" class="mode m3" data-mode="phrases">
-          <span class="m-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path class="f" d="M5.7 4.3h12.6a2.7 2.7 0 0 1 2.7 2.7v7.4a2.7 2.7 0 0 1-2.7 2.7h-6.4L7 20.7v-3.6H5.7A2.7 2.7 0 0 1 3 14.4V7a2.7 2.7 0 0 1 2.7-2.7z" fill="currentColor"/>
-              <path d="M5.7 4.3h12.6a2.7 2.7 0 0 1 2.7 2.7v7.4a2.7 2.7 0 0 1-2.7 2.7h-6.4L7 20.7v-3.6H5.7A2.7 2.7 0 0 1 3 14.4V7a2.7 2.7 0 0 1 2.7-2.7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M8.4 10.4h.01M12 10.4h.01M15.6 10.4h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <b data-i18n="mPhrases">K-Life Phrases</b>
-          <span class="m-sub" data-i18n="mPhrasesSub">Polite &amp; casual, 30 pairs</span>
-          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <button type="button" class="mode m4" data-mode="quiz">
-          <span class="m-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path class="f" d="M4.1 9.5h3.2l5.2-4.3v13.6l-5.2-4.3H4.1z" fill="currentColor"/>
-              <path d="M4.1 9.5h3.2l5.2-4.3v13.6l-5.2-4.3H4.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M15.7 9.1a4.1 4.1 0 0 1 0 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M18.4 6.4a7.9 7.9 0 0 1 0 11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
-            </svg>
-          </span>
-          <b data-i18n="mQuiz">Sound &amp; Word Quiz</b>
-          <span class="m-sub" data-i18n="mQuizSub">Ten quick questions</span>
-          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <p class="home-tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.4" cy="8.4" rx="2" ry="2.5"/><ellipse cx="12" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="16.6" cy="8.4" rx="2" ry="2.5"/><path d="M12 11.6c3.3 0 5.9 2.2 5.9 4.9 0 1.8-1.5 2.9-3.5 2.9-.9 0-1.6-.3-2.4-.3s-1.5.3-2.4.3c-2 0-3.5-1.1-3.5-2.9 0-2.7 2.6-4.9 5.9-4.9z"/></svg><span data-i18n="homeTip">Tap a room — Munji pads along with you.</span></p>
     </section>
 
     <!-- ================= BLOCKS ================= -->
     <section class="view" id="view-blocks" aria-label="Syllable blocks" hidden>
       <div class="stage card">
-        <div class="sylbox">
+        <div class="sylbox notranslate" translate="no">
           <div class="syl" id="sylBig">가</div>
         </div>
-        <div class="romline">
+        <div class="romline notranslate" translate="no">
           <span class="rom" id="romanBig">ga</span>
           <button class="speakbtn" type="button" id="speakSyl"><span class="sp">🔊</span><span data-i18n="hearIt">Hear it</span></button>
         </div>
-        <div class="eq" id="eqRow">
+        <div class="eq notranslate" id="eqRow" translate="no">
           <div class="t" id="eqIni"><b>ㄱ</b><i data-i18n="first">first</i></div>
           <span class="op">+</span>
           <div class="t" id="eqMed"><b>ㅏ</b><i data-i18n="vowel">vowel</i></div>
           <span class="op">+</span>
           <div class="t none" id="eqFin"><b>—</b><i data-i18n="final">final</i></div>
         </div>
-        <p class="soundline" id="soundLine"><b data-i18n="soundLabel">S O U N D</b><span id="soundText">g + a → ga</span></p>
+        <p class="soundline notranslate" id="soundLine" translate="no"><b data-i18n="soundLabel">S O U N D</b><span id="soundText">g + a → ga</span></p>
         <p class="tipline" id="tipText">g — soft, between English g and k · 'a' as in father</p>
-        <div class="word" id="wordCard">
+        <div class="word notranslate" id="wordCard" translate="no">
           <div class="wtx">
             <b id="wordText">가다</b>
             <em><span id="wordRom">gada</span> · <span id="wordMean">to go</span></em>
@@ -904,7 +956,7 @@
   </div>
 </nav>
 
-<div class="minisyl" id="miniSyl" role="status" aria-label="Current syllable"><b id="miniSylText">가</b><span id="miniSylRom">ga</span><span class="ms-ic">🔊</span></div>
+<div class="minisyl notranslate" id="miniSyl" role="status" aria-label="Current syllable" translate="no"><b id="miniSylText">가</b><span id="miniSylRom">ga</span><span class="ms-ic">🔊</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -938,6 +990,10 @@
       homeSub: 'Small steps, warm paws — pick a room to begin.',
       homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Munji pads along with you.',
+      splashKick: '가 · 나 · 다 · First steps in Hangul',
+      splashSub: 'Learn Hangul with Munji the cat — 24 letters, five minutes a day.',
+      splashStart: 'Start Learning',
+      splashNote: 'Blocks · Tracing · K-Life · Quiz',
       ctaStart: "Start today's Hangul",
       progScore: 'Best score', progStreak: 'Streak', progChars: 'Letters', charUnit: 'letters',
       mBlocks: 'Hangul Block Lab', mBlocksSub: 'Build every syllable',
@@ -986,6 +1042,10 @@
       homeSub: '한 칸씩 천천히 — 들어갈 방을 골라요.',
       homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 먼지가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 먼지도 따라와요.',
+      splashKick: '가 · 나 · 다 · 한글 첫걸음',
+      splashSub: '고양이 먼지와 함께 — 하루 5분이면 24자 충분해요.',
+      splashStart: '학습 시작하기',
+      splashNote: '블록 · 따라쓰기 · K생활 · 퀴즈',
       ctaStart: '오늘의 한글 시작',
       progScore: '최고 점수', progStreak: '연속', progChars: '익힌 글자', charUnit: '자',
       mBlocks: '한글 블록 연구소', mBlocksSub: '자음 · 모음 · 받침',
@@ -1331,11 +1391,26 @@
   $$('.tabbar button').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
   });
-  $$('.mode').forEach(function (b) {
+  $$('[data-mode]').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
   });
   var heroCta = $('#heroCta');
   if (heroCta) heroCta.addEventListener('click', function () { setTab('blocks'); });
+
+  /* Tier 1 — the title screen opens first; Start drops into the lobby. */
+  var titleScreen = $('#titleScreen');
+  var spStart = $('#spStart');
+  function startFromTitle() {
+    if (!titleScreen || titleScreen.classList.contains('out')) return;
+    titleScreen.classList.add('out');
+    document.body.classList.remove('splashing');
+    window.setTimeout(function () {
+      titleScreen.hidden = true;
+      titleScreen.style.display = 'none';
+    }, 430);
+  }
+  if (titleScreen) document.body.classList.add('splashing');
+  if (spStart) spStart.addEventListener('click', startFromTitle);
 
   /* =========================================================
      Tab 1 — Blocks (syllable builder)
@@ -1797,13 +1872,13 @@
   function renderHome() {
     if (!$('#hpScore')) return;
     var sc = bestScore();
-    $('#hpScore').innerHTML = sc ? sc + '<i>/10</i>' : '–';
+    $('#hpScore').textContent = sc ? String(sc) : '–';
     var st = bestStreak();
-    $('#hpStreak').innerHTML = st ? String(st) : '–';
+    $('#hpStreak').textContent = st ? String(st) : '–';
     var pc = practicedList().length;
-    $('#hpChars').innerHTML = pc + '<i>/24</i>';
-    var lines = t('homeBubble');
-    if (lines && lines.length) $('#homeBubble').textContent = pick(lines);
+    $('#hpChars').textContent = String(pc);
+    var hint = $('#ctaHint');
+    if (hint) hint.textContent = pc + ' / 24';
   }
 
   function iniIdx(s) { return Math.floor(codeOf(s) / 588); }
