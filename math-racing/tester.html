@@ -83,6 +83,15 @@ body[data-screen="race"] #hudTop{display:flex}
 .cchip.on{color:#fff;border-color:rgba(255,201,60,.6);background:linear-gradient(180deg,rgba(255,110,60,.9),rgba(190,30,80,.9))}
 .cchip.on.bonus{background:linear-gradient(180deg,rgba(38,231,255,.85),rgba(30,90,220,.9));border-color:rgba(120,240,255,.6)}
 .cchip.pop{transform:scale(1.14)}
+/* ---------- TIME 60s 보너스 모드 ---------- */
+body.t60 .gbar{display:none}
+body.t60 #hBonus{display:none}
+#timeBox.urgent{border-color:rgba(255,166,60,.82);background:rgba(58,25,6,.72)}
+#timeBox.urgent b{color:#ffc861}
+#timeBox.crit{border-color:rgba(255,66,102,.9);background:rgba(62,7,22,.8)}
+#timeBox.crit b{color:#ff6f8e}
+#timeBox.urgent b,#timeBox.crit b{animation:t60pulse .62s ease-in-out infinite}
+@keyframes t60pulse{0%,100%{opacity:1}50%{opacity:.5}}
 #sceneRow{
   display:flex;gap:6px;align-items:center;margin-top:4px;pointer-events:none;
   font-size:10px;font-weight:800;color:#eae4ff;letter-spacing:-.2px;
@@ -513,6 +522,9 @@ h1 em{
 .rrow b{font-family:'JetBrains Mono',monospace;font-size:13px}
 .rrow b.up{color:#6dffbf}
 .rankLine{margin:10px 0 0;font-size:13px;font-weight:800;color:#ffe066}
+.rnet small{font-size:16px;font-weight:800;letter-spacing:2px;margin-left:8px;vertical-align:7px}
+.rNote{display:none;margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.1px;line-height:1.5;color:#b6acd4}
+.rNote.on{display:block}
 
 /* ---------- 결과: 틀린 문제 복습 ---------- */
 .rev{margin:11px 0 2px;border-radius:14px;overflow:hidden;text-align:left;
@@ -823,7 +835,7 @@ h1 em{
 
 <div id="hudTop" aria-live="off">
   <div id="topHud">
-    <div class="hudBox"><span class="hl">TIME</span><b id="hTime">0:00.0</b></div>
+    <div class="hudBox" id="timeBox"><span class="hl">TIME</span><b id="hTime">0:00.0</b></div>
     <div class="hudBox mid"><span class="hl">GATE</span><b id="hGate">1<i>/100</i></b><i class="gbar"><em id="hFill"></em></i></div>
     <div class="hudBox"><span class="hl">SPEED</span><b id="hSpd">0<i>km/h</i></b></div>
   </div>
@@ -951,14 +963,14 @@ h1 em{
     <div class="shBody">
       <section class="pane on" id="paneOpt">
         <div class="lab">코스 길이</div>
-        <div class="chips lv grid2" id="courseChips"></div>
+        <div class="chips lv grid3" id="courseChips"></div>
         <div class="lab">문제 종류</div>
         <div class="chips grid4" id="kindChips"></div>
         <div class="lab">문제 수준</div>
         <div class="chips lv grid3" id="levelChips"></div>
         <div class="lab">문제 속도</div>
         <div class="chips lv grid3" id="speedChips"></div>
-        <p class="rule mini"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
+        <p class="rule mini" id="setupRule"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
       </section>
     </div>
   </div>
@@ -1016,20 +1028,21 @@ h1 em{
 
 <div id="result" class="screen">
   <div class="rcard">
-    <div class="rflag">FINISH LINE</div>
+    <div class="rflag" id="rFlag">FINISH LINE</div>
     <div class="rNewRec" id="rNewRec">🏆 NEW RECORD!</div>
-    <div class="rtitle">🏁 결승선 통과!</div>
+    <div class="rtitle" id="rTitle">🏁 결승선 통과!</div>
     <div class="rnet" id="rNet">0:00.0</div>
-    <div class="rnetLab">최종 기록 (주행 + 오답 − 콤보 보너스)</div>
+    <div class="rnetLab" id="rNetLab">최종 기록 (주행 + 오답 − 콤보 보너스)</div>
     <div class="rrows">
-      <div class="rrow"><span>주행 시간</span><b id="rElapsed">0:00.0</b></div>
-      <div class="rrow"><span>오답 패널티</span><b id="rPen" style="color:#ff8fa8">0회 · +0초</b></div>
-      <div class="rrow"><span>콤보 보너스</span><b id="rBonus" class="up">−0초</b></div>
+      <div class="rrow"><span id="rLab1">주행 시간</span><b id="rElapsed">0:00.0</b></div>
+      <div class="rrow"><span id="rLab2">오답 패널티</span><b id="rPen" style="color:#ff8fa8">0회 · +0초</b></div>
+      <div class="rrow" id="rRowBonus"><span>콤보 보너스</span><b id="rBonus" class="up">−0초</b></div>
       <div class="rrow"><span>최고 연속 정답</span><b id="rCombo">0</b></div>
       <div class="rrow"><span>게이트 정지</span><b id="rStops">0회</b></div>
     </div>
     <div class="rankLine" id="rRank"></div>
     <div class="rUnlock" id="rUnlock"></div>
+    <div class="rNote" id="rNote"></div>
     <div class="rev" id="rev">
       <button class="revBtn" id="revToggle" aria-expanded="true">
         <span id="revTitle">틀린 문제 다시 보기</span><span class="rvN" id="revN">0</span><i>▲</i>
@@ -1157,6 +1170,7 @@ function seedStatsFromRecords(){
   var total=0, best=0, perfect=0, i, credits=0;
   for(i=0;i<recs.length;i++){
     var r=recs[i];
+    if(r.course==='time60'||typeof r.net!=='number') continue;   /* 보너스 모드 기록은 해금에 영향 없음 */
     total+=((r.gates||100)===50?50:100);        /* 완주한 판 = 푼 게이트 수 */
     credits+=((r.gates||100)===50?1:2);          /* 50문 1판 = 1회, 100문 1판 = 2회 */
     if((r.combo||0)>best) best=r.combo||0;
@@ -5671,27 +5685,50 @@ function drawPlayerCar(t){
 /* ================================================================
    게임 진행
    ================================================================ */
-/* 코스 길이: 50(HALF) / 100(FULL) — 50문제 한 판 = 완주 1회, 100문제 한 판 = 완주 2회 */
+/* 코스 길이: 50(HALF) / 100(FULL) — 50문제 한 판 = 완주 1회, 100문제 한 판 = 완주 2회
+   TIME 60s: 1분 동안 끝없이 이어지는 게이트를 최대한 많이 통과하는 보너스 모드(해금 없음) */
 var COURSES=[
-  { id:'50',  main:'HALF', sub:'50' },
-  { id:'100', main:'FULL', sub:'100' }
+  { id:'50',     main:'HALF', sub:'50'  },
+  { id:'100',    main:'FULL', sub:'100' },
+  { id:'time60', main:'TIME', sub:'60s' }
 ];
+var TIME60_LIMIT=60.0;    /* 1분 타임어택 */
+var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 */
 function gateTotal(){ var tr=window.__TESTER; if(tr&&tr.gateCount) return tr.gateCount; return (CFG.course==='50')?50:100; }
-function courseLabel(id){ return (id==='50')?'HALF':'FULL'; }
-function courseCredit(){ return (CFG.course==='50')?1:2; }
+function isTime60(){ return CFG.course==='time60'; }
+function courseLabel(id){ return (id==='50')?'HALF':(id==='time60'?'TIME 60s':'FULL'); }
+function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
+function gateSeg(i){ return Math.round(SPEED.gap+6+(i-1)*SPEED.gap); }
+
+/* 타임어택용: 다음 게이트를 만들어 뒤에 붙인다 — 60초 동안 게이트가 끊기지 않는다 */
+function addGates(n){
+  var made=0;
+  for(var k=0;k<(n||TIME60_BATCH);k++){
+    var i=S.gates.length+1, gseg=gateSeg(i);
+    if(gseg>TRACK_SEGS-140) break;      /* 트랙 끝을 넘지 않는 선까지만 */
+    S.gates.push({ g:i, seg:gseg, z:gseg*SEG, problem:PG.make(CFG.kind,CFG.level),
+                   solved:false, passed:false, attempts:0, blocked:false });
+    made++;
+  }
+  return made;
+}
 
 function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
+  S.holdBack=Math.round(SPEED.seg*2.6*SEG);   /* 정지 지점: 게이트 약 2.6초 앞 */
+  if(isTime60()){
+    addGates(TIME60_BATCH);
+    S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
+    return;
+  }
   var TOT=gateTotal();
-  var lead=SPEED.gap+6;
   for(var i=1;i<=TOT;i++){
-    var gseg=Math.round(lead+(i-1)*SPEED.gap);
+    var gseg=gateSeg(i);
     S.gates.push({ g:i, seg:gseg, z:gseg*SEG, problem:PG.make(CFG.kind,CFG.level),
                    solved:false, passed:false, attempts:0, blocked:false });
   }
   S.finishSeg=S.gates[TOT-1].seg+10;
-  S.holdBack=Math.round(SPEED.seg*2.6*SEG);   /* 정지 지점: 게이트 약 2.6초 앞 */
 }
 
 function startRace(){
@@ -5699,6 +5736,7 @@ function startRace(){
   buildGates();
   buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
   S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.combo=0; S.bestCombo=0; S.stops=0;
+  S.timeLeft=isTime60()?TIME60_LIMIT:0; S.timeCut=0; S.passed=0; S.finalGates=0; S.finalTimeLeft=0;
   S.stopFlag=false; S.lastRec=null; S.lastHud=0; S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
@@ -5708,6 +5746,12 @@ function startRace(){
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
   hideGateTip(false);
   S.tut=!tutSeen();
+  document.body.classList.toggle('t60',isTime60());
+  var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
+  var gtt=$('#gateTip .gtTxt');
+  if(gtt) gtt.innerHTML=isTime60()
+    ? '⏱️ 1분 안에 최대한 많이! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>−1초</b>)'
+    : '🏁 더 빠르게 완주! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>+1초</b>)';
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
   S.carSnap=[];
@@ -5796,6 +5840,10 @@ function answerTap(idx){
     var bn=$('#qBanner');
     if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
     S.qIdx++;                 /* ★ 즉시 다음 문제로 */
+    if(isTime60()){
+      S.passed=(S.passed||0)+1;                                   /* 게이트 1개 돌파 */
+      if(S.qIdx>S.gates.length-4) addGates(TIME60_BATCH);          /* 남은 게이트를 계속 채운다 */
+    }
     if(S.qIdx>=S.gates.length){ celebrateFinish(); }
     else {
       warpToNextGate(S.qIdx); /* ★ 다음 게이트 앞까지 터보 대시 */
@@ -5806,7 +5854,15 @@ function answerTap(idx){
     g.attempts++;
     S.combo=0;
     S.wrongs++;
-    S.pen+=1;
+    if(isTime60()){
+      /* 타임어택: 틀리면 남은 시간에서 1초를 깎는다(0초 아래로는 내려가지 않음) */
+      var cut=Math.min(1,Math.max(0,S.timeLeft||0));
+      S.timeLeft=Math.max(0,(S.timeLeft||0)-1);
+      S.timeCut=(S.timeCut||0)+cut;
+      flt('−1.0초','red',0);
+    } else {
+      S.pen+=1;
+    }
     logWrong(g,idx);
     wordMiss();
     P.speed*=0.32; P.brake=true;
@@ -5834,7 +5890,7 @@ function logWrong(g,idx){
 function checkCombo(){
   var b=COMBO_BONUS[S.combo];
   if(b){
-    S.bonus+=b;
+    if(!isTime60()) S.bonus+=b;      /* 타임어택은 시간이 줄어드는 모드 — 콤보 초 보너스 없음 */
     var cbo=S.combo;
     celebrateCombo(cbo,b);
     var chip=$('#hBonus');
@@ -6030,7 +6086,7 @@ function checkPass(){
     Snd.whoosh();
     updateHud(true);
   }
-  if(S.pIdx>=S.gates.length && S.phase==='run') finishRace();
+  if(!isTime60() && S.pIdx>=S.gates.length && S.phase==='run') finishRace();
 }
 
 /* 100번째 정답 순간: 타이머 즉시 정지 + 결승선 터보 대시 + 폭죽 + 박수 함성 */
@@ -6042,9 +6098,17 @@ function celebrateFinish(){
   S.finalPen=S.pen;
   S.finalWrongs=S.wrongs;
   S.finalCombo=S.bestCombo;
+  S.finalGates=S.passed||0;
+  S.finalTimeLeft=isTime60()?S.timeLeft:0;
   S.finishT=0;
   S.celebrate=0.95;
   S.warpD=0; S.warpD0=0;
+  if(isTime60()){
+    /* 타임어택은 정해진 결승선이 없다 — 종료하는 순간 차 바로 앞에 결승선을 세운다 */
+    var fs=clamp(Math.floor(P.z/SEG)+26,10,TRACK_SEGS-30);
+    if(fs*SEG<=P.z) fs=Math.min(TRACK_SEGS-10,Math.floor(P.z/SEG)+2);
+    S.finishSeg=fs;
+  }
   var goal=S.finishSeg*SEG+420;
   S.boostRate=Math.max((goal-P.z)/0.95, SPEED.seg*SEG*2.2);
   P.speed=Math.min(S.boostRate/SEG, SPEED.seg*7);
@@ -6058,6 +6122,8 @@ function celebrateFinish(){
   var bn=$('#qBanner');
   if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
   updateHud(true);
+  /* 결승 연출 동안에는 다음 문제 대신 FINISH 패널 — 타임어택은 다음 게이트가 남아 있어도 같이 비운다 */
+  S.qIdx=S.gates.length;
   showProblem();
 }
 
@@ -6099,7 +6165,13 @@ function update(dt){
     }
     return;
   }
-  if(S.phase==='run') S.elapsed+=dt;
+  if(S.phase==='run'){
+    S.elapsed+=dt;
+    if(isTime60()){
+      S.timeLeft=Math.max(0,(S.timeLeft||0)-dt);   /* 60.0 → 0.0 카운트다운 */
+      if(S.timeLeft<=0) celebrateFinish();         /* 시간 종료 → 결승 연출 */
+    }
+  }
   if(S.phase==='finish'){
     S.finishT=(S.finishT||0)+dt;
     var bkx=sceneIdxAt(clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-1));
@@ -6175,10 +6247,21 @@ function updateHud(force){
   var now=performance.now();
   if(!force && now-S.lastHud<70) return;
   S.lastHud=now;
-  $('#hTime').textContent=fmtT(S.phase==='finish'||S.phase==='done' ? (S.finalElapsed+(S.finalPen||0)) : S.elapsed+S.pen);
-  var tot=(S.gates&&S.gates.length)||gateTotal();
-  $('#hGate').innerHTML=Math.min(tot,(S.qIdx||0)+1)+'<i>/'+tot+'</i>';
-  $('#hFill').style.width=((S.pIdx||0)/tot*100)+'%';
+  if(isTime60()){
+    var tl=(S.phase==='finish'||S.phase==='done')?(S.finalTimeLeft||0):(S.timeLeft||0);
+    $('#hTime').textContent=fmtT(tl);
+    $('#hGate').textContent=String(S.passed||0);          /* GATE {passed} — 끝없이 이어지는 게이트 */
+    var tb=$('#timeBox');
+    if(tb){
+      tb.classList.toggle('urgent',S.phase==='run'&&tl<=10);
+      tb.classList.toggle('crit',S.phase==='run'&&tl<=5);
+    }
+  } else {
+    $('#hTime').textContent=fmtT(S.phase==='finish'||S.phase==='done' ? (S.finalElapsed+(S.finalPen||0)) : S.elapsed+S.pen);
+    var tot=(S.gates&&S.gates.length)||gateTotal();
+    $('#hGate').innerHTML=Math.min(tot,(S.qIdx||0)+1)+'<i>/'+tot+'</i>';
+    $('#hFill').style.width=((S.pIdx||0)/tot*100)+'%';
+  }
   $('#hSpd').innerHTML=Math.round(P.speed*KMH)+'<i>km/h</i>';
   var cc=$('#hCombo');
   cc.textContent='연속 '+S.combo;
@@ -6202,7 +6285,8 @@ function loadRecords(){
       if(!k||k.indexOf(REC)!==0) continue;
       try{
         var r=JSON.parse(localStorage.getItem(k));
-        if(r && typeof r.net==='number' && isFinite(r.net)){ r._k=k; out.push(r); }
+        var t60=!!(r&&r.course==='time60'&&typeof r.passed==='number'&&isFinite(r.passed));
+        if(r && ((typeof r.net==='number' && isFinite(r.net)) || t60)){ r._k=k; out.push(r); }
       }catch(e){}
     }
   }catch(e){}
@@ -6217,11 +6301,31 @@ function modeLabel(r){
   var sp=speedOf(r.speed);
   return PG.kindLabel(r.kind)+' · '+PG.levelLabel(r.level)+' · '+sp.label+' · '+courseLabel(r.course||'100');
 }
+/* TIME 60s 순위: 게이트 많은 순 → 실수 적은 순 → 먼저 세운 기록 순 */
+function time60Order(a,b){
+  var ga=a.passed||0, gb=b.passed||0;
+  if(gb!==ga) return gb-ga;
+  var wa=a.wrongs||0, wb=b.wrongs||0;
+  if(wa!==wb) return wa-wb;
+  return (a.date||0)-(b.date||0);
+}
 function dateLabel(ts){
   try{
     var d=new Date(ts);
     return (d.getMonth()+1)+'/'+d.getDate()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());
   }catch(e){ return ''; }
+}
+
+/* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
+function resetResultCard(){
+  var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
+  set('rFlag','FINISH LINE');
+  set('rTitle','🏁 결승선 통과!');
+  set('rNetLab','최종 기록 (주행 + 오답 − 콤보 보너스)');
+  set('rLab1','주행 시간');
+  set('rLab2','오답 패널티');
+  var rb=$('#rRowBonus'); if(rb) rb.style.display='';
+  var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
 }
 
 function showResult(){
@@ -6230,6 +6334,9 @@ function showResult(){
   hideGateTip(false);
   document.body.setAttribute('data-screen','result');
   bgmStop(); Snd.engine(0,false);
+  var tb=$('#timeBox'); if(tb) tb.classList.remove('urgent','crit');
+  resetResultCard();
+  if(isTime60()) return showResultTime60();
   var elapsed=S.finalElapsed||S.elapsed;
   var bonus=S.finalBonus||0;
   var pen=S.finalPen||0;
@@ -6257,9 +6364,9 @@ function showResult(){
   if((S.finalWrongs||0)===0) addStat('perfect',1);
   renderTitleChips();
   var all=loadRecords();
-  var same=all.filter(function(r){ return r.kind===rec.kind&&r.level===rec.level&&r.speed===rec.speed; });
+  var same=all.filter(function(r){ return typeof r.net==='number'&&r.kind===rec.kind&&r.level===rec.level&&r.speed===rec.speed; });
   same.sort(function(a,b){ return a.net-b.net; });
-  var allSorted=all.slice().sort(function(a,b){ return a.net-b.net; });
+  var allSorted=all.filter(function(r){ return typeof r.net==='number'; }).sort(function(a,b){ return a.net-b.net; });
   var myAll=allSorted.findIndex(function(r){ return r._k===key; })+1;
   var line='';
   if(same.length<=1) line='🎉 이 모드 첫 기록! 다시 달려 순위를 올려보세요';
@@ -6275,6 +6382,52 @@ function showResult(){
 
 /* 칭호 표시는 화면에서 뺐다(홈·차고·결과 모두) — 계산용 상태만 남겨 둔다 */
 function renderTitleChips(){}
+
+/* ---------- 결과: TIME 60s (게이트 돌파 수가 기록) ---------- */
+function showResultTime60(){
+  var passed=S.finalGates||0;
+  var wrongs=S.finalWrongs||0;
+  var cut=Math.round((S.timeCut||0)*10)/10;
+  $('#rFlag').textContent='TIME 60s';
+  $('#rTitle').textContent='🏁 '+passed+' GATES!';
+  $('#rNet').innerHTML=passed+'<small>GATES</small>';
+  $('#rNetLab').textContent=passed+'게이트 돌파! · 60초 타임어택';
+  $('#rLab1').textContent='게이트 돌파';
+  $('#rElapsed').textContent=passed+'개';
+  $('#rLab2').textContent='오답 · 시간 감소';
+  $('#rPen').textContent=wrongs? wrongs+'회 · −'+cut+'초' : '0회 · 0초';
+  $('#rRowBonus').style.display='none';
+  $('#rCombo').textContent=(S.bestCombo||0)+'연속';
+  $('#rStops').textContent=(S.stops||0)+'회';
+
+  var rec={ passed:passed, wrongs:wrongs, combo:S.bestCombo||0, stops:S.stops||0, secs:TIME60_LIMIT,
+            kind:CFG.kind, level:CFG.level, speed:CFG.speed, car:CFG.car, color:CFG.color,
+            date:Date.now(), course:'time60' };
+  var key=saveRecord(rec);
+  S.lastRec=key;
+  saveLastReview();
+  /* 보너스 모드 — 크레딧·해금 없음(차/색상 오픈은 HALF·FULL에서) */
+  setStatMax('combo',S.bestCombo||0);
+  renderTitleChips();
+
+  var mine=loadRecords().filter(function(r){
+    return r.course==='time60' && r.kind===rec.kind && r.level===rec.level && r.speed===rec.speed;
+  });
+  var prevBest=0;
+  for(var i=0;i<mine.length;i++) if(mine[i]._k!==key && (mine[i].passed||0)>prevBest) prevBest=mine[i].passed||0;
+  mine.sort(time60Order);
+  var rank=mine.findIndex(function(r){ return r._k===key; })+1;
+  $('#rRank').textContent=mine.length<=1
+    ? '🎉 이 모드 첫 기록! 더 많이 돌파해 순위를 올려보세요'
+    : '같은 모드 '+rank+'위 / '+mine.length+'개 기록';
+  var nrb=$('#rNewRec');
+  if(nrb) nrb.classList.toggle('on', mine.length>1 && passed>prevBest);
+  var un=$('#rUnlock'); if(un){ un.classList.remove('on'); un.innerHTML=''; }
+  var note=$('#rNote');
+  if(note){ note.textContent='보너스 모드 · 차/색상 오픈은 HALF·FULL에서!'; note.classList.add('on'); }
+  renderReview();
+  refreshBest();
+}
 function renderUnlocks(){
   var el=$('#rUnlock');
   if(!el) return;
@@ -6346,10 +6499,11 @@ function closeAllSheets(){
 /* ---------- 순위: 선택한 모드의 순위 · 기록 · 날짜만 ---------- */
 function renderBoard(){
   var all=loadRecords();
+  var t60=(CFG.course==='time60');
   var cur=all.filter(function(r){
     return r.kind===CFG.kind && r.level===CFG.level && r.speed===CFG.speed && (r.course||'100')===CFG.course;
   });
-  cur.sort(function(a,b){ return a.net-b.net; });
+  cur.sort(t60?time60Order:function(a,b){ return a.net-b.net; });
 
   var head='';
   head+='<span class="ci">'+esc(PG.kindLabel(CFG.kind))+'</span>';
@@ -6369,11 +6523,12 @@ function renderBoard(){
     var medal=(i===0?'🥇':(i===1?'🥈':(i===2?'🥉':'')));
     html+='<div class="mrow'+(r._k===S.lastRec?' me':'')+'">'
       + '<div class="mrank'+(i<3?' g'+(i+1):'')+'">'+(medal||(i+1))+'</div>'
-      + '<div class="mtime">'+fmtT(r.net)+'</div>'
-      + '<div class="mdate">'+esc(dateLabel(r.date))+(r._k===S.lastRec?'<em>방금 기록</em>':'')+'</div>'
+      + '<div class="mtime">'+(t60?((r.passed||0)+' 게이트'):fmtT(r.net))+'</div>'
+      + '<div class="mdate">'+esc(dateLabel(r.date))+(t60?(' · 실수 '+(r.wrongs||0)):'')+(r._k===S.lastRec?'<em>방금 기록</em>':'')+'</div>'
       + '</div>';
   }
   if(cur.length>n) html+='<p class="note">순위는 상위 '+n+'개까지 보여줘요 · 총 '+cur.length+'개 기록</p>';
+  if(t60) html+='<p class="note">게이트를 많이 돌파한 순서 · 같으면 실수가 적은 기록이 앞서요.</p>';
   html+='<p class="note">모드를 바꾸려면 홈의 COURSE 칩을 눌러 주세요.</p>';
   box.innerHTML=html;
 }
@@ -6388,7 +6543,7 @@ var LASTREV='race.lastWrong';
 function saveLastReview(){
   try{
     localStorage.setItem(LASTREV, JSON.stringify({
-      date:Date.now(), kind:CFG.kind, level:CFG.level, speed:CFG.speed,
+      date:Date.now(), kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course,
       items:(S.wrongLog||[]).map(function(r){
         return { g:r.g, expr:r.expr, pick:r.pick, ans:r.ans, tries:r.tries };
       })
@@ -6408,7 +6563,7 @@ function openReview(){
   var head=$('#reviewHead');
   if(head){
     head.innerHTML=v
-      ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name))
+      ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name)+(v.course?(' · '+esc(courseLabel(v.course))):''))
       : '저장된 레이스 기록이 아직 없어요';
   }
   var box=$('#homeRevList');
@@ -6587,6 +6742,10 @@ function buildHome(){
   if(sl) sl.textContent=PG.levelLabel(CFG.level);
   if(ss) ss.textContent=speedOf(CFG.speed).name;
   if(scs) scs.textContent=courseLabel(CFG.course);
+  var ru=$('#setupRule');
+  if(ru) ru.innerHTML=isTime60()
+    ? '<b>TIME 60s</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (HALF·FULL에서 해금)'
+    : '<b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회';
   sizeShowcase();
 
   var st=$('#sfxTog');
@@ -6714,8 +6873,15 @@ function refreshBest(){
   var all=loadRecords();
   var same=all.filter(function(r){ return r.kind===CFG.kind&&r.level===CFG.level&&r.speed===CFG.speed&&(r.course||'100')===CFG.course; });
   if(!same.length){ el.classList.add('hide'); return; }
-  same.sort(function(a,b){ return a.net-b.net; });
   el.classList.remove('hide');
+  if(CFG.course==='time60'){
+    same.sort(time60Order);
+    el.innerHTML='🏆 <b>'+(same[0].passed||0)+' 게이트</b>';
+    return;
+  }
+  same=same.filter(function(r){ return typeof r.net==='number'; });
+  if(!same.length){ el.classList.add('hide'); return; }
+  same.sort(function(a,b){ return a.net-b.net; });
   el.innerHTML='🏆 <b>'+fmtT(same[0].net)+'</b>';
 }
 
@@ -7291,6 +7457,8 @@ function goHome(){
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
+  document.body.classList.remove('t60');
+  var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   $('#pause').classList.remove('on');
   clearBanner(); clearConfetti();
   bgmStop(); Snd.engine(0,false);
@@ -7474,7 +7642,7 @@ function init(){
   if(!okKind) CFG.kind='add';
   if(!okLv) CFG.level='mid';
   if(!okSp) CFG.speed='mid';
-  if(CFG.course!=='50'&&CFG.course!=='100') CFG.course='50';
+  if(CFG.course!=='50'&&CFG.course!=='100'&&CFG.course!=='time60') CFG.course='50';
   if(!okSt) CFG.style='exciting';
   if(CFG.sfx!=='0') CFG.sfx='1';
   if(CFG.bgm!=='0') CFG.bgm='1';
@@ -7549,7 +7717,7 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
     frontGate:function(){ for(var i=S.pIdx;i<S.gates.length;i++){ var g2=S.gates[i]; if(g2.passed) continue; if(g2.shatter) continue; return g2.g; } return null; },
     biomes:function(){ return PRESETS.map(function(b){ return { id:b.id, n:b.i+1, label:b.name, icon:b.icon, fam:b.fam, pal:b.pal, weather:b.weather }; }); },
     presetCount:function(){ return PRESETS.length; },
@@ -7654,6 +7822,9 @@ function init(){
     },
     hap:function(){ return { patterns:HAP_PATTERNS, labels:HAP_INFO }; },
     test:selfTest,
+    setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60') return false; CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
+    setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
+    records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
     cfg:function(){ return CFG; }
   };
 
