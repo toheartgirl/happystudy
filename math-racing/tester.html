@@ -384,6 +384,10 @@ h1 em{
 .chip:active{transform:scale(.96)}
 .chip.on{color:#fff;border-color:transparent;background:linear-gradient(180deg,#ff3d90,#c01066);box-shadow:0 5px 16px rgba(255,46,126,.35)}
 .chip small{display:block;font-size:9px;font-weight:600;opacity:.7;margin-top:1px}
+.chip.course{display:inline-flex;align-items:baseline;gap:6px;padding:9px 14px}
+.chip.course strong{font-size:15px;font-weight:800;letter-spacing:-.3px}
+.chip.course small{display:inline;font-size:10.5px;font-weight:700;opacity:.72;margin:0;letter-spacing:0}
+.chip.course.on small{opacity:.92}
 .chip.lock{opacity:.6;border-style:dashed;color:#c7bcd8}
 .chip.lock small{color:#ffb3cd;opacity:.95}
 .chip.special{background:linear-gradient(135deg,rgba(255,201,60,.20),rgba(255,46,126,.10));border-color:rgba(255,201,60,.55);color:#ffe9c2}
@@ -476,6 +480,8 @@ h1 em{
 .ghost:active{transform:translateY(2px)}
 .ghost.sm{padding:8px 12px;font-size:12px;border-radius:11px}
 .rule{margin:10px 2px 0;font-size:11px;line-height:1.65;color:#8f86ab}
+.rule.mini{margin:9px 2px 1px;font-size:10px;line-height:1.5;color:#847b9f;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+.rule.mini b{color:#b6acd4;font-weight:800}
 .rule b{color:#d9cff2}
 
 /* ---------- result ---------- */
@@ -600,9 +606,19 @@ h1 em{
   background:radial-gradient(120% 72% at 50% 0%,#30114c 0%,#170a28 45%,#07040f 100%);
 }
 .lobby{
-  width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:9px;
+  position:relative;width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:9px;
   min-height:100%;padding:calc(8px + env(safe-area-inset-top)) 15px calc(12px + env(safe-area-inset-bottom));
 }
+/* --- 홈 우상단 소리 · 진동 톱니바퀴 --- */
+.homeGear{
+  position:absolute;right:15px;top:calc(6px + env(safe-area-inset-top));z-index:3;
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  border-radius:12px;font-size:19px;line-height:1;color:#fff;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .08s,background .15s;
+}
+.homeGear:active{transform:scale(.93);background:rgba(255,255,255,.17)}
 .lbTop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0 0}
 .lbKicker{
   font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;letter-spacing:3.2px;
@@ -665,11 +681,12 @@ h1 em{
 
 /* --- 설정 요약 --- */
 .setupChip{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 14px;min-height:46px;border-radius:14px;
-  font-size:15px;font-weight:800;letter-spacing:-.3px;color:#e9e1ff;
+  display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:12px 8px;min-height:46px;border-radius:14px;
+  font-size:clamp(11.5px,3.55vw,14px);font-weight:800;letter-spacing:-.4px;color:#e9e1ff;white-space:nowrap;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);
 }
 .setupChip b{color:#fff;font-weight:800}
+.setupChip b.cn{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12.5px;letter-spacing:1.3px;color:#ff9ec4;font-weight:700}
 .setupChip i{font-style:normal;color:#8f86ae;font-weight:700}
 .setupChip .gi{font-size:18px;line-height:1}
 .setupChip .cv{font-size:10px;color:#b9b0d4}
@@ -842,6 +859,7 @@ h1 em{
 
 <div id="home" class="screen">
   <div class="lobby">
+    <button type="button" class="homeGear" id="homeGear" aria-label="소리 · 진동 설정">⚙️</button>
     <header class="lbTop">
       <div class="lbKicker">수학 연산 드릴 레이싱</div>
       <h1 class="lbTitle">Math Drill<br>Racing <em>100</em></h1>
@@ -857,8 +875,8 @@ h1 em{
       <div class="carTag" id="carTag">스포츠카 · 핑크</div>
     </div>
 
-    <button type="button" class="setupChip" id="setupChip" aria-label="레이스 설정 열기">
-      <span class="gi">⚙️</span><b id="setupKind">덧셈</b><i>·</i><span id="setupLevel">중</span><i>·</i><span id="setupSpeed">보통</span><i>·</i><span id="setupCourse">100문</span><i class="cv">▾</i>
+    <button type="button" class="setupChip" id="setupChip" aria-label="코스 · 문제 선택 열기">
+      <span class="gi">🏁</span><b class="cn">COURSE</b><i>·</i><b id="setupKind">덧셈</b><i>·</i><span id="setupLevel">중</span><i>·</i><span id="setupSpeed">보통</span><i>·</i><span id="setupCourse">100문</span><i class="cv">▾</i>
     </button>
 
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span>RACE START</button>
@@ -901,12 +919,12 @@ h1 em{
   </div>
 </div>
 
-<div class="sheet" id="setupSheet" role="dialog" aria-modal="true" aria-label="레이스 설정" aria-hidden="true">
+<div class="sheet" id="setupSheet" role="dialog" aria-modal="true" aria-label="코스 · 문제 선택" aria-hidden="true">
   <div class="sheetBg" data-close="setupSheet"></div>
   <div class="sheetCard">
     <div class="sheetGrip"></div>
     <div class="shHead">
-      <h3>⚙️ 레이스 설정</h3>
+      <h3>🏁 COURSE</h3>
       <button type="button" class="shX" id="setupClose" aria-label="닫기">✕</button>
     </div>
     <div class="shBody">
@@ -919,14 +937,27 @@ h1 em{
         <div class="chips lv" id="levelChips"></div>
         <div class="lab">문제 속도 <small id="speedHint" style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8"></small></div>
         <div class="chips lv" id="speedChips"></div>
-        <div class="lab">소리 · 진동</div>
+        <p class="rule mini"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="soundSheet" role="dialog" aria-modal="true" aria-label="소리 · 진동 설정" aria-hidden="true">
+  <div class="sheetBg" data-close="soundSheet"></div>
+  <div class="sheetCard">
+    <div class="sheetGrip"></div>
+    <div class="shHead">
+      <h3>⚙️ 소리 · 진동 설정</h3>
+      <button type="button" class="shX" id="soundClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="shBody">
+      <section class="pane on" id="paneSound">
         <div class="togRow"><span>효과음 (박수·함성)</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
         <div class="togRow"><span>배경음악</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
+        <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
         <div class="togRow"><span>진동 세기</span><span class="seg" id="hapSeg" role="group" aria-label="진동 세기"><button type="button" data-p="off" aria-pressed="false">꺼짐</button><button type="button" data-p="normal" aria-pressed="true">보통</button><button type="button" data-p="strong" aria-pressed="false">강</button></span></div>
         <div class="togRow"><span>진동 테스트 <small>패턴을 바로 느껴보기</small></span><button class="ghost sm" id="hapTestBtn">열기</button></div>
-        <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
-        <p class="rule"><b>콤보 보너스</b> · 5연속 −5초 / 10연속 −10초 / 20연속 −20초 / 50연속 −30초 / 80연속 −60초 / 100연속 −100초</p>
-        <p class="rule"><b>일시정지</b> · 10·20·30… 콤보마다 ⏸ +1 (일시정지 중엔 문제를 가려요)</p>
       </section>
     </div>
   </div>
@@ -1056,7 +1087,7 @@ function hapNoteMsg(){
 
 /* ---------- settings ---------- */
 var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower' };
-var CFG={ car:'truck', color:'pink', kind:'add', level:'mid', speed:'mid', course:'100', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
+var CFG={ car:'truck', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -1238,9 +1269,9 @@ function nextColorLocked(){
   return null;
 }
 var SPEEDS={
-  low:  { id:'low',  label:'하', name:'여유', seg:3.5, gap:56, accel:1.09, hint:'게이트당 약 16초 · 천천히 계산' },
-  mid:  { id:'mid',  label:'중', name:'보통', seg:5.0, gap:54, accel:1.56, hint:'게이트당 약 11초 · 기본 페이스' },
-  high: { id:'high', label:'상', name:'고속', seg:8.0, gap:56, accel:2.50, hint:'게이트당 약 7초 · 스피디' }
+  low:  { id:'low',  label:'느림', name:'느림', sub:'천천히 계산', seg:3.5, gap:56, accel:1.09, hint:'게이트당 약 16초 · 천천히 계산' },
+  mid:  { id:'mid',  label:'보통', name:'보통', sub:'기본 페이스', seg:5.0, gap:54, accel:1.56, hint:'게이트당 약 11초 · 기본 페이스' },
+  high: { id:'high', label:'빠름', name:'빠름', sub:'스피디',       seg:8.0, gap:56, accel:2.50, hint:'게이트당 약 7초 · 스피디' }
 };
 var KMH=45;
 function carOf(id){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===id) return CAR_TYPES[i]; return CAR_TYPES[0]; }
@@ -1273,9 +1304,9 @@ var PG=(function(){
     { id:'all',  label:'전체 랜덤' }
   ];
   var LEVELS=[
-    { id:'low',    label:'저',     sub:'한 자리' },
-    { id:'mid',    label:'중',     sub:'두 자리' },
-    { id:'high',   label:'고',     sub:'세 자리' }
+    { id:'low',    label:'쉬움',   sub:'한 자리' },
+    { id:'mid',    label:'보통',   sub:'두 자리' },
+    { id:'high',   label:'어려움', sub:'세 자리' }
   ];
   var LVI={ low:1, mid:2, high:3 };
 
@@ -1593,7 +1624,7 @@ var PG=(function(){
   }
   function ratHTML(r){ return toHTML(r.d===1?[T(r.n)]:[FR(r.n,r.d)]); }
   function kindLabel(id){ if(id==='paren') return '전체 랜덤'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
-  function levelLabel(id){ if(id==='master') return '고'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
+  function levelLabel(id){ if(id==='master') return '어려움'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
 
   return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, levelLabel:levelLabel,
            KINDS:KINDS, LEVELS:LEVELS, rat:rat, eq:eq, _gen:{ add:gAdd,sub:gSub,mix:gMix,mul:gMul,div:gDiv,mdiv:gMDiv,frac:gFrac } };
@@ -5584,8 +5615,8 @@ function drawPlayerCar(t){
    ================================================================ */
 /* 코스 길이: 50(하프) / 100(풀) — 50문제 한 판 = 완주 1회, 100문제 한 판 = 완주 2회 */
 var COURSES=[
-  { id:'50',  label:'50 문제', sub:'하프' },
-  { id:'100', label:'100 문제', sub:'풀' }
+  { id:'50',  main:'하프코스', sub:'50문항' },
+  { id:'100', main:'풀코스',   sub:'100문항' }
 ];
 function gateTotal(){ var tr=window.__TESTER; if(tr&&tr.gateCount) return tr.gateCount; return (CFG.course==='50')?50:100; }
 function courseLabel(id){ return (id==='50')?'50문':'100문'; }
@@ -6268,7 +6299,7 @@ function closeSheet(id){
   el.setAttribute('aria-hidden','true');
 }
 function closeAllSheets(){
-  closeSheet('garageSheet'); closeSheet('setupSheet'); closeSheet('boardSheet'); closeSheet('reviewSheet');
+  closeSheet('garageSheet'); closeSheet('setupSheet'); closeSheet('soundSheet'); closeSheet('boardSheet'); closeSheet('reviewSheet');
 }
 
 /* ---------- 순위: 선택한 모드의 순위 · 기록 · 날짜만 ---------- */
@@ -6302,7 +6333,7 @@ function renderBoard(){
       + '</div>';
   }
   if(cur.length>n) html+='<p class="note">순위는 상위 '+n+'개까지 보여줘요 · 총 '+cur.length+'개 기록</p>';
-  html+='<p class="note">모드를 바꾸려면 홈의 설정 칩(⚙️ 코스 · 문제 · 수준 · 속도)을 눌러 주세요.</p>';
+  html+='<p class="note">모드를 바꾸려면 홈의 COURSE 칩을 눌러 주세요.</p>';
   box.innerHTML=html;
 }
 function openBoard(){
@@ -6367,6 +6398,10 @@ function openGarage(){
 function openSetup(){
   openSheet('setupSheet');
   var body=$('#setupSheet .shBody'); if(body) body.scrollTop=0;
+}
+function openSound(){
+  openSheet('soundSheet');
+  var body=$('#soundSheet .shBody'); if(body) body.scrollTop=0;
 }
 
 /* ================================================================
@@ -6439,16 +6474,23 @@ function buildHome(){
   for(var m=0;m<order.length;m++){
     (function(id){
       var sp=SPEEDS[id];
-      sc.appendChild(chip(sp.label,CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); },sp.name));
+      sc.appendChild(chip(sp.label,CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); },sp.sub));
     })(order[m]);
   }
   $('#speedHint').textContent=speedOf(CFG.speed).hint;
   var csc=$('#courseChips'); csc.innerHTML='';
   for(var q=0;q<COURSES.length;q++){
     (function(co){
-      csc.appendChild(chip(co.label,CFG.course===co.id,function(){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='chip course'+(CFG.course===co.id?' on':'');
+      b.innerHTML='<strong>'+esc(co.main)+'</strong><small>'+esc(co.sub)+'</small>';
+      b.setAttribute('aria-label',co.main+' '+co.sub);
+      b.setAttribute('aria-pressed',CFG.course===co.id?'true':'false');
+      b.addEventListener('click',function(){
         CFG.course=co.id; saveCfg('course'); buildHome(); renderBoard(); refreshBest();
-      },co.sub));
+      },false);
+      csc.appendChild(b);
     })(COURSES[q]);
   }
 
@@ -6484,7 +6526,7 @@ function buildHome(){
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
   if(sk) sk.textContent=PG.kindLabel(CFG.kind);
   if(sl) sl.textContent=PG.levelLabel(CFG.level);
-  if(ss) ss.textContent=speedOf(CFG.speed).name;
+  if(ss) ss.textContent=speedOf(CFG.speed).name+' 속도';
   if(scs) scs.textContent=courseLabel(CFG.course);
   sizeShowcase();
 
@@ -7357,7 +7399,7 @@ function init(){
   if(!okKind) CFG.kind='add';
   if(!okLv) CFG.level='mid';
   if(!okSp) CFG.speed='mid';
-  if(CFG.course!=='50'&&CFG.course!=='100') CFG.course='100';
+  if(CFG.course!=='50'&&CFG.course!=='100') CFG.course='50';
   if(!okSt) CFG.style='exciting';
   if(CFG.sfx!=='0') CFG.sfx='1';
   if(CFG.bgm!=='0') CFG.bgm='1';
@@ -7374,6 +7416,8 @@ function init(){
   $('#startBtn').addEventListener('click',function(){ Snd.ensure(); startRace(); },false);
   $('#garageBtn').addEventListener('click',function(){ Snd.ensure(); openGarage(); },false);
   $('#setupChip').addEventListener('click',function(){ Snd.ensure(); openSetup(); },false);
+  $('#homeGear').addEventListener('click',function(){ Snd.ensure(); openSound(); },false);
+  $('#soundClose').addEventListener('click',function(){ closeSheet('soundSheet'); },false);
   $('#boardBtn').addEventListener('click',function(){ Snd.ensure(); showBoard(); },false);
   $('#reviewBtn').addEventListener('click',function(){ Snd.ensure(); openReview(); },false);
   $('#garageClose').addEventListener('click',function(){ closeSheet('garageSheet'); },false);
