@@ -130,8 +130,48 @@ body[data-skin="wood"]{
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
+
+/* ============================================================
+   상단 50px 제목 · 광고 자리 (#ad-title-slot)
+   나중에 AdMob 배너가 이 50px 에 그대로 들어가도 레이아웃이 밀리지 않게
+   높이 50px 고정 · flex-shrink:0 으로 화면 맨 위에 따로 둔다.
+   ============================================================ */
+#ad-title-slot{
+  position:fixed; top:0; left:0; right:0; z-index:45;
+  height:50px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:0 12px;
+  background:linear-gradient(180deg, rgba(255,255,255,.80) 0%, rgba(246,244,255,.58) 100%);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);
+  backdrop-filter:blur(12px) saturate(1.15);
+  border-bottom:1px solid var(--line-2);
+  box-shadow:0 6px 18px rgba(48,48,92,.07), inset 0 -1px 0 rgba(255,255,255,.5);
+  color:var(--ink-2);
+  font-family:Jua, Pretendard, sans-serif;
+  letter-spacing:-.3px;
+  overflow:hidden;
+}
+#ad-title-slot .atpaw{font-size:15px; line-height:1; flex:none}
+#ad-title-slot .attx{font-size:13.5px; line-height:1; white-space:nowrap}
+#ad-title-slot .atsp{
+  font-size:10px; line-height:1; flex:none; color:var(--cream);
+  opacity:.9; transform:translateY(-2px);
+}
+#ad-title-slot::before{
+  content:""; position:absolute; left:50%; top:50%; width:210px; height:50px;
+  transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
+  background:radial-gradient(60% 120% at 50% 50%, rgba(143,228,225,.20), rgba(0,0,0,0) 70%);
+}
+@media (prefers-color-scheme: dark){
+  #ad-title-slot{
+    background:linear-gradient(180deg, rgba(38,38,57,.92) 0%, rgba(24,24,38,.72) 100%);
+    box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 -1px 0 rgba(255,255,255,.06);
+  }
+  #ad-title-slot::before{background:radial-gradient(60% 120% at 50% 50%, rgba(143,228,225,.14), rgba(0,0,0,0) 70%)}
+}
 body{
   min-height:100dvh;
+  padding-top:50px;   /* #ad-title-slot 이 차지하는 높이 */
   background:
     radial-gradient(120% 70% at 50% -10%, var(--bg-a) 0%, rgba(0,0,0,0) 62%),
     radial-gradient(90% 50% at 100% 100%, var(--gray-soft) 0%, rgba(0,0,0,0) 60%),
@@ -194,7 +234,7 @@ button{font-family:inherit}
    ============================================================ */
 .home{
   position:relative; z-index:1;
-  max-width:560px; margin:0 auto; min-height:100dvh;
+  max-width:560px; margin:0 auto; min-height:calc(100dvh - 50px);
   padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
   display:flex; flex-direction:column; gap:8px;
 }
@@ -424,7 +464,7 @@ button{font-family:inherit}
 .gamewrap{
   position:fixed; inset:0; z-index:2;
   display:flex; flex-direction:column; gap:5px;
-  padding:calc(5px + env(safe-area-inset-top)) 5px calc(5px + env(safe-area-inset-bottom));
+  padding:calc(55px + env(safe-area-inset-top)) 5px calc(5px + env(safe-area-inset-bottom));
   overflow:hidden;
 }
 .side{display:contents}
@@ -453,10 +493,21 @@ button{font-family:inherit}
   display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px;
 }
 .boardbox{
-  position:relative; border-radius:18px; padding:5px;
+  position:relative; border-radius:18px; padding:5px 5px 17px 17px;
   background:var(--card); border:1px solid var(--line);
   box-shadow:var(--shadow), 0 0 0 1px rgba(143,228,225,.16) inset;
 }
+/* 판 좌표 — 판 바깥 아랫줄에 파일(a-h), 왼쪽줄에 렝크(1-8). 뒤집히면 순서도 뒤집힌다 */
+.cofile, .corank{
+  position:absolute; pointer-events:none;
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:8px; font-weight:700; line-height:1; color:var(--ink-3); opacity:.78;
+}
+.cofile{left:17px; right:5px; bottom:3px; height:11px; display:grid; grid-template-columns:repeat(8,1fr); align-items:center; text-align:center}
+.corank{top:5px; bottom:17px; left:3px; width:11px; display:grid; grid-template-rows:repeat(8,1fr); align-items:center; justify-items:center}
+.cofile span, .corank span{display:block}
+body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
+@media (prefers-color-scheme: dark){ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#F3E2C4} }
 /* ---------- CHECK! 배지 ---------- */
 .chkbadge{
   position:absolute; left:50%; top:8px; z-index:9;
@@ -476,7 +527,7 @@ button{font-family:inherit}
 
 /* ---------- 체크메이트 냥! 배너 (판 위로 잠깐) ---------- */
 .mateflash{
-  position:fixed; left:50%; z-index:70; top:calc(env(safe-area-inset-top, 0px) + 74px);
+  position:fixed; left:50%; z-index:70; top:calc(env(safe-area-inset-top, 0px) + 100px);
   transform:translateX(-50%) scale(.7); opacity:0; pointer-events:none;
   width:max-content; max-width:calc(100vw - 20px); text-align:center;
   font-family:"Jua", Pretendard, sans-serif; font-weight:400;
@@ -491,6 +542,27 @@ button{font-family:inherit}
   box-shadow:0 14px 34px rgba(40,28,110,.45), inset 0 0 0 3px rgba(245,183,79,.55);
   text-shadow:0 1px 2px rgba(20,10,60,.5);
 }
+/* 시작 선공 배너 — 판 위로 잠깐 */
+.startflash{
+  position:fixed; left:50%; z-index:69; top:calc(env(safe-area-inset-top, 0px) + 98px);
+  transform:translateX(-50%) translateY(-12px) scale(.82); opacity:0; pointer-events:none;
+  width:max-content; max-width:calc(100vw - 24px); text-align:center;
+  font-family:"Jua", Pretendard, sans-serif; font-weight:400;
+  font-size:16.5px; line-height:1.2; letter-spacing:-.4px;
+  padding:11px 16px 10px; border-radius:16px;
+  color:#3A2A08; background:linear-gradient(180deg,#FFF6D2 0%,#FFD166 100%);
+  box-shadow:0 12px 30px rgba(120,80,0,.34), inset 0 0 0 2.5px rgba(255,255,255,.72);
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+.startflash.on{animation:startcall 2.6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes startcall{
+  0%{opacity:0; transform:translateX(-50%) translateY(-14px) scale(.8)}
+  9%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.06)}
+  16%{transform:translateX(-50%) translateY(0) scale(1)}
+  82%{opacity:1; transform:translateX(-50%) translateY(0) scale(1)}
+  100%{opacity:0; transform:translateX(-50%) translateY(-8px) scale(.97)}
+}
+@media (prefers-reduced-motion: reduce){ .startflash.on{animation:none; opacity:1} }
 .mateflash.on{animation:matecall 2.6s cubic-bezier(.2,.9,.3,1) both}
 @keyframes matecall{
   0%{opacity:0; transform:translateX(-50%) translateY(-16px) scale(.72)}
@@ -612,14 +684,7 @@ button{font-family:inherit}
   box-shadow:0 0 0 1px rgba(255,255,255,.3);
 }
 .mk.cap{width:92%; height:92%; background:transparent; border:3.5px solid var(--mark); opacity:.85; box-shadow:none}
-.co{
-  position:absolute; z-index:3; pointer-events:none;
-  font-family:"JetBrains Mono", ui-monospace, monospace;
-  font-size:8px; color:var(--ink-3); opacity:.75;
-}
-.co.f{right:2px; bottom:0}
-.co.r{left:1px; bottom:0}
-
+/* 판 좌표는 판 바깥 .cofile/.corank 가 맡는다 */
 .seatrow{
   flex:none; display:flex; align-items:center; gap:7px;
   width:var(--bw, 100%); max-width:100%;
@@ -627,12 +692,41 @@ button{font-family:inherit}
   background:var(--card); border:1px solid var(--line);
   transition:box-shadow .18s ease, border-color .18s ease;
 }
-.seatrow.on{border-color:var(--gray); box-shadow:0 0 0 2px rgba(124,131,188,.2)}
-.seatrow.opp.on{border-color:var(--opp); box-shadow:0 0 0 2px var(--opp-soft)}
+.seatrow.on{border-color:var(--gray); animation:turnpulse 1.6s ease-in-out infinite}
+.seatrow.opp.on{border-color:var(--opp); animation:turnpulseOpp 1.6s ease-in-out infinite}
+@keyframes turnpulse{
+  0%,100%{box-shadow:0 0 0 2px rgba(124,131,188,.26), 0 0 10px rgba(124,131,188,.16)}
+  50%{box-shadow:0 0 0 3px rgba(124,131,188,.55), 0 0 18px rgba(124,131,188,.44)}
+}
+@keyframes turnpulseOpp{
+  0%,100%{box-shadow:0 0 0 2px var(--opp-soft), 0 0 10px var(--opp-soft)}
+  50%{box-shadow:0 0 0 3px rgba(196,138,71,.6), 0 0 18px rgba(196,138,71,.45)}
+}
+@media (prefers-reduced-motion: reduce){
+  .seatrow.on, .seatrow.opp.on{animation:none; box-shadow:0 0 0 2.5px var(--gray)}
+  .seatrow.opp.on{box-shadow:0 0 0 2.5px var(--opp)}
+}
 .seatrow .avatar{width:26px;height:26px}
 .seatrow .avatar .pc{width:22px;height:22px}
 .sinfo{flex:1; min-width:0}
-.snm{font-size:11px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.snm{display:flex; align-items:center; gap:5px; min-width:0; font-size:11px; font-weight:700; letter-spacing:-.2px}
+.snm .nm{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* 선공(♔) / 후공(♚) 이름표 배지 */
+.rolebdg{
+  flex:none; display:inline-flex; align-items:center; gap:2px;
+  font-size:9px; font-weight:800; letter-spacing:-.1px; line-height:1;
+  padding:3px 6px 3px 5px; border-radius:999px; white-space:nowrap;
+}
+.rolebdg.kw{
+  color:#2B2B38; background:linear-gradient(180deg,#FFFFFF 0%,#E7E7F3 100%);
+  box-shadow:inset 0 0 0 1px rgba(56,56,88,.26), 0 1px 2px rgba(40,40,70,.18);
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.rolebdg.kb{
+  color:#FFF6E8; background:linear-gradient(180deg,#4E4E5C 0%,#22222B 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.28);
+  text-shadow:0 1px 1px rgba(0,0,0,.5);
+}
 .cap{display:flex; align-items:center; min-height:20px; margin-top:0; overflow:hidden}
 .cap .pc{width:20px; height:20px; margin-left:-3px; flex:none}
 .cap .pc:first-child{margin-left:0}
@@ -660,6 +754,11 @@ button{font-family:inherit}
 .tmlabel{font-size:10.5px; color:var(--ink-3); font-weight:700; flex:none}
 .tmgrid{display:flex; gap:5px; flex:1; min-width:0}
 .tmgrid .pill{flex:1; text-align:center; padding:7px 4px; font-size:11px}
+/* 선공(♔/♚) 고르기 */
+.firstrow{display:flex; align-items:center; gap:7px; margin-top:8px}
+.firstgrid{display:flex; gap:5px; flex:1; min-width:0}
+.firstgrid .pill{flex:1; text-align:center; padding:7px 4px; font-size:10.5px; white-space:nowrap}
+.firstnote{font-size:10px; color:var(--ink-3); margin:6px 2px 0; line-height:1.45}
 .gbtns{order:3; flex:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px}
 .infocard{display:none}
 @media (min-width:760px){
@@ -678,7 +777,7 @@ button{font-family:inherit}
 @media (min-width:760px){
   .gamewrap{
     display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-rows:100%;
-    align-items:stretch; gap:22px; padding:22px;
+    align-items:stretch; gap:22px; padding:calc(50px + 22px) 22px 22px;
   }
   .wrap{order:0; grid-column:1}
   .side{grid-column:2}
@@ -693,7 +792,9 @@ button{font-family:inherit}
   .snm{font-size:13px}
   .cap .pc{width:21px; height:21px}
   .gbtns .btn{padding:14px 6px; font-size:13px}
-  .boardbox{padding:7px; border-radius:22px}
+  .boardbox{padding:7px 7px 19px 19px; border-radius:22px}
+  .cofile{left:19px; right:7px; bottom:4px; height:11px}
+  .corank{top:7px; bottom:19px; left:4px; width:11px}
 }
 @media (min-width:1024px){ .gamewrap{grid-template-columns:minmax(0,1fr) 340px} }
 @media (min-width:760px){ .setup{max-width:620px; gap:11px} .cta{max-width:620px} }
@@ -938,6 +1039,14 @@ button{font-family:inherit}
 </head>
 <body data-skin="holo" data-opp="cream">
 
+<!-- 상단 50px 제목 · 광고 자리 — 홈·설정·대국 화면 모두 위에 고정 -->
+<div id="ad-title-slot" role="banner" aria-label="고양이 체스 · 광고 자리">
+  <span class="atpaw" aria-hidden="true">🐾</span>
+  <span class="attx">고양이 체스</span>
+  <span class="atsp" aria-hidden="true">✦</span>
+</div>
+
+
 <!-- ==================== 홈 (로비) ==================== -->
 <main class="home" id="home">
   <header class="hmhead">
@@ -1015,7 +1124,7 @@ button{font-family:inherit}
       <div class="pic"><img class="pc w" id="mtMeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
       <div>
         <div class="nm" id="mtMeNm">먼지 왕국</div>
-        <div class="sb">내 편 · 아래쪽</div>
+        <div class="sb" id="mtMeSb">내 편 · 아래쪽 · ♔ 선공</div>
       </div>
     </div>
     <span class="vs">VS</span>
@@ -1059,6 +1168,15 @@ button{font-family:inherit}
         <button class="pill" type="button" data-tm="10">10분</button>
       </div>
     </div>
+    <div class="firstrow">
+      <span class="tmlabel">♔ 선공</span>
+      <div class="firstgrid" id="firsts" role="radiogroup" aria-label="선공 고르기">
+        <button class="pill active" type="button" data-first="me">♔ 내가 먼저</button>
+        <button class="pill" type="button" data-first="opp">♚ AI 먼저</button>
+        <button class="pill" type="button" data-first="random">🎲 랜덤</button>
+      </div>
+    </div>
+    <p class="firstnote" id="firstNote">선공(♔)이 먼저 두고, 내 냥이는 늘 아래쪽에서 봐요.</p>
     <p class="hint" id="modeHint">똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.</p>
   </section>
 
@@ -1120,7 +1238,7 @@ button{font-family:inherit}
     <div class="seatrow opp" id="seatOpp">
       <div class="avatar c" id="oppAva"><img class="pc b" id="oppKing" data-t="k" src="pieces/calico/king.webp" alt="" aria-hidden="true"></div>
       <div class="sinfo">
-        <div class="snm" id="oppNm">삼색이 왕국</div>
+        <div class="snm"><span class="nm" id="oppNm">삼색이 왕국</span><span class="rolebdg kb" id="oppRole">♚ 후공</span></div>
         <div class="cap" id="trayOpp"><span class="none">잡은 말 없음</span></div>
       </div>
       <div class="clk" id="clkOpp" hidden>05:00</div>
@@ -1128,12 +1246,14 @@ button{font-family:inherit}
     </div>
     <div class="boardbox">
       <div class="board" id="board" role="grid" aria-label="체스판"></div>
+      <div class="cofile" id="coFile" aria-hidden="true"></div>
+      <div class="corank" id="coRank" aria-hidden="true"></div>
       <div class="chkbadge" id="chkBadge" aria-hidden="true">CHECK!</div>
     </div>
     <div class="seatrow mine" id="seatMe">
       <div class="avatar" id="meAva"><img class="pc w" id="meKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
       <div class="sinfo">
-        <div class="snm" id="meNm">먼지 왕국</div>
+        <div class="snm"><span class="nm" id="meNm">먼지 왕국</span><span class="rolebdg kw" id="meRole">♔ 선공</span></div>
         <div class="cap" id="trayMe"><span class="none">잡은 말 없음</span></div>
       </div>
       <div class="clk" id="clkMe" hidden>05:00</div>
@@ -1179,6 +1299,7 @@ button{font-family:inherit}
 </div>
 
 <div class="mateflash" id="mateFlash" aria-hidden="true"></div>
+<div class="startflash" id="startFlash" aria-hidden="true"></div>
 <div class="ovl" id="endOvl" hidden>
   <div class="fxwrap" id="fxWrap" hidden><canvas id="fxCanvas"></canvas></div>
   <div class="ovlcard">
@@ -2431,6 +2552,22 @@ var bgmOn = true;
 var moveSfxStyle = 'wood';        /* 'wood' | 'cat' — 기물 이동 소리 */
 var screen = 'home';              /* 'home' | 'setup' | 'game' */
 var seat = 'w';                  /* 친구 대전에서 내 쪽 */
+var myColor = 'w';               /* AI·2인 대전에서 내(아래쪽) 편 */
+/* 선공 고르기 — 모드마다 따로 기억한다. me = 내가(아래쪽이) 먼저, opp = 상대가 먼저, random */
+var FIRST = { ai:'me', '2p':'me', friend:'random' };
+function firstVal(){ return FIRST[mode] || 'me'; }
+function setFirstVal(v){
+  if (v !== 'me' && v !== 'opp' && v !== 'random') return;
+  FIRST[mode] = v;
+  lsSet('catchess_first_' + mode, v);
+}
+/* 이번 판에서 내가 둘 색 */
+function resolveMyColor(){
+  var f = firstVal();
+  return (f === 'opp' || (f === 'random' && Math.random() < 0.5)) ? 'b' : 'w';
+}
+/* 설정 화면 미리보기용 (랜덤은 일단 내가 선공으로 보여 준다) */
+function previewSide(){ return (firstVal() === 'opp') ? 'b' : 'w'; }
 
 /* ---------- 온라인 친구 대전 상태 ---------- */
 var NET = {
@@ -2445,18 +2582,22 @@ var NET = {
   pending: null,
   transport: null,        /* 'api' (피클 백엔드) | 'peer' (WebRTC P2P) */
   breeds: null,
-  joinTimer: 0
+  joinTimer: 0,
+  isHost: false,          /* 내가 방을 만든 쪽인가 */
+  hostSide: 'w',          /* 방장이 둘 색 — 다시 대국하면 뒤바뀐다 */
+  hostBreed: null,
+  guestBreed: null
 };
 
 var cells = [];
 var elBoard = document.getElementById('board');
 
 /* ---------- 편/품종 도우미 ---------- */
-function meColor(){ return (mode === 'friend') ? seat : 'w'; }
+function meColor(){ return (mode === 'friend') ? seat : myColor; }
 function opColor(){ return OTHER[meColor()]; }
 function breedFor(col){
   if (mode === 'friend' && NET.room && NET.room.breeds && NET.room.breeds[col]) return NET.room.breeds[col];
-  return (col === 'w') ? playerBreed : opponent;
+  return (col === meColor()) ? playerBreed : opponent;
 }
 function oppBreedId(){ return breedById(breedFor(opColor())).id; }
 function opp(){ return breedById(breedFor(opColor())); }
@@ -2536,6 +2677,7 @@ function saveGame(){
     for (var i=start;i<hist.length;i++) histPack.push({s: packState(hist[i].s), l: hist[i].l});
     lsSet('catchess_state', JSON.stringify({s: packState(st), last: lastMove, hist: histPack,
                                             op: opponent, pb: playerBreed, md: mode, df: diff, fl: flip ? 1 : 0,
+                                            mc: myColor,
                                             tm: timerPick, cw: Math.round(clock.w), cb: Math.round(clock.b)}));
   } catch(e){}
 }
@@ -2762,12 +2904,12 @@ function fitBoard(){
   var so = document.getElementById('seatOpp'), sm = document.getElementById('seatMe');
   var seatsH = (so ? so.offsetHeight : 0) + (sm ? sm.offsetHeight : 0) + 12;
   var availH = wrap.clientHeight - seatsH;
-  var pad = 12;   /* boardbox padding(5*2) + border(1*2) */
+  var pad = 24;   /* boardbox padding(5+17) + border(1*2) — 좌표 여백 포함 */
   var s = Math.floor(Math.min(wrap.clientWidth, availH) - pad);
   if (!isFinite(s) || s < 120) s = Math.min(320, wrap.clientWidth - pad);
   elBoard.style.width = s + 'px';
   elBoard.style.height = s + 'px';
-  document.documentElement.style.setProperty('--bw', (s + 12) + 'px');
+  document.documentElement.style.setProperty('--bw', (s + pad) + 'px');
   document.documentElement.style.setProperty('--sqpx', (s / 8).toFixed(2) + 'px');
 }
 window.addEventListener('resize', function(){ fitBoard(); placeBubble(); });
@@ -2863,10 +3005,16 @@ function applyOppTheme(){ applyTeamArt(); }
 /* ---------- 설정 화면 그리기 ---------- */
 function refreshSetup(){
   var opB = breedById(oppBreedId());
+  var pv = previewSide();
+  var pvWhite = (pv === 'w');
+  var isRand = (mode === 'friend' && firstVal() === 'random');
   document.getElementById('mtMeNm').textContent = breedById(playerBreed).name;
   document.getElementById('mtNm').textContent = (mode === 'friend' && NET.code) ? ('친구 · ' + opB.short) : opB.name;
-  document.getElementById('mtSb').textContent = (mode === 'ai') ? '상대 · 위쪽'
-    : (mode === 'friend' ? '친구 쪽' : '위쪽 · 나중에 둬요');
+  document.getElementById('mtMeSb').textContent = (mode === 'friend' ? '내 편 · ' : (mode === '2p' ? '아래쪽 · ' : '내 편 · 아래쪽 · '))
+    + (isRand ? '🎲 선공 랜덤' : (pvWhite ? '♔ 선공' : '♚ 후공'));
+  document.getElementById('mtSb').textContent = (mode === 'ai') ? ('상대 · 위쪽 ' + (pvWhite ? '♚ 후공' : '♔ 선공'))
+    : (mode === 'friend' ? (isRand ? '친구 쪽 · 🎲 랜덤' : ('친구 쪽 · ' + (pvWhite ? '♚ 후공' : '♔ 선공')))
+    : ('위쪽 · ' + (pvWhite ? '♚ 후공' : '♔ 선공')));
   var cards = document.querySelectorAll('.kcard');
   for (var i=0;i<cards.length;i++){
     var grid = cards[i].parentNode;
@@ -2889,6 +3037,27 @@ function refreshSetup(){
   var tms = document.querySelectorAll('#timers .pill');
   for (var q=0;q<tms.length;q++){
     tms[q].className = 'pill' + (tms[q].getAttribute('data-tm') === timerPick ? ' active' : '');
+  }
+  /* 선공 고르기 — 모드에 따라 이름이 달라진다 */
+  var fv = firstVal();
+  var FRL = {
+    me: (mode === 'friend') ? '♔ 방장 먼저' : (mode === '2p' ? '♔ 아래쪽 먼저' : '♔ 내가 먼저'),
+    opp: (mode === 'friend') ? '♚ 친구 먼저' : (mode === '2p' ? '♚ 위쪽 먼저' : '♚ AI 먼저')
+  };
+  var fbs = document.querySelectorAll('#firsts .pill');
+  for (var fi=0; fi<fbs.length; fi++){
+    var key = fbs[fi].getAttribute('data-first');
+    var lb = FRL[key] || '🎲 랜덤';
+    if (fbs[fi].textContent !== lb) fbs[fi].textContent = lb;
+    fbs[fi].className = 'pill' + (key === fv ? ' active' : '');
+    fbs[fi].setAttribute('aria-checked', key === fv ? 'true' : 'false');
+  }
+  var fn = document.getElementById('firstNote');
+  if (fn){
+    fn.textContent = (mode === 'friend')
+      ? '방장이 정한 선공(♔)으로 시작해요. 다시 대국하면 선후공이 서로 바뀌어요.'
+      : (mode === '2p' ? '선공(♔)이 먼저 두고, 아래쪽 냥이가 늘 화면 아래에서 봐요.'
+      : '선공(♔)이 먼저 두고, 내 냥이는 늘 화면 아래에서 봐요.');
   }
   var hint = document.getElementById('modeHint');
   if (mode === 'friend'){
@@ -3336,6 +3505,9 @@ function chatterOnce(){
 }
 function say(text, hold){
   if (!bubbleOn || mode !== 'ai' || !inGame || !text) return;
+  /* 시작 선공 배너가 떠 있는 동안은 말풍선을 겹치지 않게 */
+  var sf = document.getElementById('startFlash');
+  if (sf && sf.classList.contains('on')) return;
   var el = document.getElementById('bubble'), tx = document.getElementById('bubbleTx');
   if (!el || !tx) return;
   tx.textContent = text;
@@ -3401,6 +3573,26 @@ function onMoveLine(mover, captured, givesCheck, res){
   }
 }
 
+/* ---------- 판 좌표 (a-h / 1-8) ---------- */
+function renderCoords(){
+  var fEl = document.getElementById('coFile'), rEl = document.getElementById('coRank');
+  if (!fEl || !rEl) return;
+  var key = flip ? 'b' : 'w';
+  if (fEl.getAttribute('data-flip') === key) return;
+  fEl.setAttribute('data-flip', key);
+  fEl.innerHTML = ''; rEl.innerHTML = '';
+  for (var c=0;c<8;c++){
+    var fs = document.createElement('span');
+    fs.textContent = 'abcdefgh'.charAt(flip ? 7 - c : c);
+    fEl.appendChild(fs);
+  }
+  for (var r=0;r<8;r++){
+    var rs = document.createElement('span');
+    rs.textContent = String(flip ? r + 1 : 8 - r);
+    rEl.appendChild(rs);
+  }
+}
+
 /* =====================================================================
    판 그리기
    ===================================================================== */
@@ -3412,6 +3604,7 @@ function renderBoard(){
   var selSet = {};
   for (var k2=0;k2<selMoves.length;k2++) selSet[selMoves[k2].to] = selMoves[k2];
   var me = meColor();
+  renderCoords();
 
   for (var i=0;i<64;i++){
     var cell = cells[i], p = st.b[i];
@@ -3487,6 +3680,7 @@ function flashMate(text, win){
   if (!mateFlashEl) return;
   mateFlashEl.textContent = text;
   mateFlashEl.className = 'mateflash' + (win ? '' : ' lose');
+  placeFlashTop(mateFlashEl);
   void mateFlashEl.offsetWidth;
   mateFlashEl.classList.add('on');
   clearTimeout(mateTimer);
@@ -3495,6 +3689,46 @@ function flashMate(text, win){
 function hideMateFlash(){
   clearTimeout(mateTimer);
   if (mateFlashEl) mateFlashEl.classList.remove('on');
+}
+
+/* ---------- 시작 선공 배너 ---------- */
+var startFlashEl = null, startTimer = 0;
+function startBannerText(){
+  var me = meColor();
+  if (mode === '2p') return (me === 'w') ? '🐾 아래쪽(♔) 선공! 먼저 두세요' : '🐾 위쪽(♔) 선공! 먼저 둡니다';
+  return (me === 'w') ? '🐾 내가 선공(♔)! 먼저 두세요' : '🐾 상대가 선공(♔)! 먼저 둡니다';
+}
+/* 배너 자리 — 위 hud 와 상대 명패 사이가 비면 그 틈에, 아니면 상대 명패 아래에 */
+function placeFlashTop(el){
+  var seat = document.getElementById('seatOpp');
+  var hud = document.getElementById('hud');
+  var top = 98;
+  if (seat){
+    var sr = seat.getBoundingClientRect();
+    var hr = hud ? hud.getBoundingClientRect() : null;
+    if (sr.height > 0){
+      if (hr && hr.height > 0 && (sr.top - hr.bottom) >= 44) top = Math.round(hr.bottom + 7);
+      else top = Math.round(sr.bottom + 6);
+    }
+  }
+  if (top < 60) top = 60;
+  el.style.top = top + 'px';
+}
+function flashStart(){
+  if (!startFlashEl) startFlashEl = document.getElementById('startFlash');
+  if (!startFlashEl) return;
+  hideBubble();
+  startFlashEl.textContent = startBannerText();
+  placeFlashTop(startFlashEl);
+  startFlashEl.classList.remove('on');
+  void startFlashEl.offsetWidth;
+  startFlashEl.classList.add('on');
+  clearTimeout(startTimer);
+  startTimer = setTimeout(function(){ startFlashEl.classList.remove('on'); }, 2700);
+}
+function hideStartFlash(){
+  clearTimeout(startTimer);
+  if (startFlashEl) startFlashEl.classList.remove('on');
 }
 
 function renderHud(){
@@ -3528,8 +3762,14 @@ function renderHud(){
     return;
   }
   if (mode === 'ai'){
-    t1.textContent = (st.turn === 'w') ? (breedById(breedFor('w')).pre + ' 왕국 차례예요') : (breedById(breedFor('b')).name + ' 차례');
-    t2.textContent = (st.turn === 'w') ? '내 냥이를 눌러 이동하세요' : breedById(breedFor('b')).subj + ' 두는 중';
+    var me2 = meColor(), op2 = opColor();
+    if (st.turn === me2){
+      t1.textContent = '내 차례예요';
+      t2.textContent = '내 냥이를 눌러 이동하세요';
+    } else {
+      t1.textContent = breedById(breedFor(op2)).name + ' 차례';
+      t2.textContent = breedById(breedFor(op2)).subj + ' 두는 중';
+    }
   } else {
     t1.textContent = breedById(breedFor(st.turn)).name + ' 차례';
     t2.textContent = '번갈아 한 수씩 두세요';
@@ -3550,6 +3790,15 @@ function fillTray(id, list, pieceColor){
   for (var i=0;i<list.length;i++) box.appendChild(mkPc(list[i], pieceColor));
 }
 
+function roleBadge(el, col){
+  if (!el) return;
+  var white = (col === 'w');
+  var txt = white ? '♔ 선공' : '♚ 후공';
+  if (el.textContent !== txt) el.textContent = txt;
+  var cls = 'rolebdg ' + (white ? 'kw' : 'kb');
+  if (el.className !== cls) el.className = cls;
+  el.setAttribute('aria-label', white ? '백색 기물 · 선공' : '흑색 기물 · 후공');
+}
 function renderSeats(){
   var me = meColor(), op = OTHER[me];
   var meB = breedById(breedFor(me)), opB = breedById(breedFor(op));
@@ -3561,11 +3810,12 @@ function renderSeats(){
   setInk(document.getElementById('oppKing'), opB.id, 'k');
   document.getElementById('meNm').textContent = meB.name;
   document.getElementById('oppNm').textContent = (mode === 'friend') ? ('친구 · ' + opB.short) : opB.name;
+  roleBadge(document.getElementById('meRole'), me);
+  roleBadge(document.getElementById('oppRole'), op);
   document.getElementById('meAva').style.borderColor = 'var(--team-me)';
   document.getElementById('oppAva').style.borderColor = 'var(--team-opp)';
-  var meOn = (st.turn === me), opOn = (st.turn === op);
-  document.getElementById('seatMe').className = 'seatrow mine' + ((meOn && !thinking) ? ' on' : '');
-  document.getElementById('seatOpp').className = 'seatrow opp' + ((opOn && !thinking) ? ' on' : '');
+  document.getElementById('seatMe').className = 'seatrow mine' + ((st.turn === me && !over) ? ' on' : '');
+  document.getElementById('seatOpp').className = 'seatrow opp' + ((st.turn === op && !over) ? ' on' : '');
 }
 
 function renderInfo(){
@@ -3595,7 +3845,7 @@ function renderGame(){
 function mySide(){
   if (mode === 'friend') return seat;
   if (mode === '2p') return st.turn;
-  return 'w';
+  return myColor;
 }
 
 function onCell(i){
@@ -3652,7 +3902,7 @@ function commitMove(mv, fromNet){
   var checked = inCheck(st);
   if (res !== 'play'){ endGame(res, !fromNet); return; }
   if (checked){ sfx('check'); flashCheck(); setTimeout(function(){ meow(560); }, 190); }
-  if (!fromNet && mode === 'ai' && st.turn === 'b') scheduleAI();
+  if (!fromNet && mode === 'ai' && st.turn === opColor()) scheduleAI();
   onMoveLine(mover, captured, checked, res);
 }
 
@@ -3662,7 +3912,7 @@ function scheduleAI(){
   var tok = ++gameToken;
   var delay = 220;
   setTimeout(function(){
-    if (tok !== gameToken || over || mode !== 'ai' || st.turn !== 'b' || !inGame){
+    if (tok !== gameToken || over || mode !== 'ai' || st.turn !== opColor() || !inGame){
       thinking = false; renderGame(); return;
     }
     var mv = null;
@@ -3673,7 +3923,8 @@ function scheduleAI(){
       if (res !== 'play') endGame(res, true); else renderGame();
       return;
     }
-    if (!mv.promo && st.b[mv.from] && st.b[mv.from].t === 'p' && (((mv.to/8)|0) === 0)) mv.promo = 'q';
+    var promoRow = (st.turn === 'w') ? 0 : 7;
+    if (!mv.promo && st.b[mv.from] && st.b[mv.from].t === 'p' && (((mv.to/8)|0) === promoRow)) mv.promo = 'q';
     commitMove(mv);
   }, delay);
 }
@@ -3719,11 +3970,11 @@ function endGame(result, count, winOverride){
     catLine = pick(winner === meColor() ? SIT.mateLose : SIT.mateWin);
     if (count && mode === 'ai'){
       var n = readNums();
-      if (winner === 'w'){ n.wins++; lsSet('catchess_wins', String(n.wins)); }
+      if (winner === meColor()){ n.wins++; lsSet('catchess_wins', String(n.wins)); }
       else { n.losses++; lsSet('catchess_losses', String(n.losses)); }
     }
   } else if (result === 'resign'){
-    winner = winOverride || ((mode === 'friend') ? opColor() : 'b');
+    winner = winOverride || ((mode === '2p') ? OTHER[st.turn] : opColor());
     var mine = (mode === 'friend') ? !!count : true;
     title = (mode === 'friend' && !count) ? '친구가 기권했어요' : '기권했어요';
     text = (mode === 'friend')
@@ -3746,7 +3997,7 @@ function endGame(result, count, winOverride){
     catLine = pick(winner === meColor() ? SIT.mateLose : SIT.mateWin);
     if (count && mode === 'ai'){
       var nt = readNums();
-      if (winner === 'w'){ nt.wins++; lsSet('catchess_wins', String(nt.wins)); }
+      if (winner === meColor()){ nt.wins++; lsSet('catchess_wins', String(nt.wins)); }
       else { nt.losses++; lsSet('catchess_losses', String(nt.losses)); }
     }
   } else if (result === 'stale'){
@@ -3809,6 +4060,10 @@ function endGame(result, count, winOverride){
 function newGame(){
   if (mode === 'friend'){ netRematch(); return; }
   gameToken++;
+  if (mode === 'ai' || mode === '2p'){
+    myColor = resolveMyColor();
+    flip = (myColor === 'b');
+  }
   st = freshState();
   hist = [];
   lastMove = null;
@@ -3826,6 +4081,7 @@ function newGame(){
   sfx(moveSfxStyle === 'cat' ? 'tap' : 'move');
   renderGame();
   saveGame();
+  flashStart();
 }
 
 function undo(){
@@ -3834,7 +4090,7 @@ function undo(){
   thinking = false;
   over = false;
   var steps = 1;
-  if (mode === 'ai' && st.turn === 'w' && hist.length >= 2) steps = 2;
+  if (mode === 'ai' && st.turn === meColor() && hist.length >= 2) steps = 2;
   for (var i=0;i<steps;i++){
     if (!hist.length) break;
     var prev = hist.pop();
@@ -3847,18 +4103,19 @@ function undo(){
   renderGame();
   if (inCheck(st) && !over) flashCheck();
   saveGame();
-  if (mode === 'ai' && st.turn === 'b') scheduleAI();
+  if (mode === 'ai' && st.turn === opColor()) scheduleAI();
 }
 
 /* ---------- 시작 / 이어서 ---------- */
 function startGame(){
   newGame();
   showScreen('game');
+  flashStart();
   meow(620);
-  if (mode === 'ai' && st.turn === 'b') scheduleAI();
+  if (mode === 'ai' && st.turn === opColor()) scheduleAI();
   if (mode === 'ai'){
     var tok = gameToken;
-    setTimeout(function(){ if (tok === gameToken && inGame && !over) say(pick(SIT.start), 5600); }, 600);
+    setTimeout(function(){ if (tok === gameToken && inGame && !over) say(pick(SIT.start), 5600); }, 2800);
   }
 }
 
@@ -3877,6 +4134,7 @@ function resumeGame(){
     if (o.op && BREED_IDS[o.op]) opponent = o.op;
     if (o.pb && BREED_IDS[o.pb]) playerBreed = o.pb;
     if (o.md === 'ai' || o.md === '2p') mode = o.md;
+    if (o.mc === 'w' || o.mc === 'b') myColor = o.mc;
     if (o.df === 'easy' || o.df === 'normal' || o.df === 'hard') diff = o.df;
     if (o.tm === 'none' || o.tm === '3' || o.tm === '5' || o.tm === '10') timerPick = o.tm;
     if (typeof o.cw === 'number' && typeof o.cb === 'number'){ clock.w = o.cw; clock.b = o.cb; }
@@ -3888,12 +4146,13 @@ function resumeGame(){
   applyTeamArt();
   refreshSetup();
   over = false; thinking = false; sel = -1; selMoves = []; pendingPromo = null;
+  if (mode !== 'friend') flip = (myColor === 'b');
   if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
   clockLast = nowMs();
   showScreen('game');
   renderGame();
   if (inCheck(st)) flashCheck();
-  if (mode === 'ai' && st.turn === 'b') scheduleAI();
+  if (mode === 'ai' && st.turn === opColor()) scheduleAI();
 }
 
 function leaveToSetup(){
@@ -3994,7 +4253,18 @@ function peerSend(obj){
 function peerNewCode(){
   return String(Math.floor(1000 + Math.random() * 9000));
 }
-function peerCreate(tries){
+/* 방장이 둘 색 — 설정의 선공 선택대로 */
+function netResolveHostSide(){
+  var f = firstVal();
+  return (f === 'opp' || (f === 'random' && Math.random() < 0.5)) ? 'b' : 'w';
+}
+function netBreedsFor(hs){
+  var m = {};
+  m[hs] = playerBreed;
+  m[OTHER[hs]] = opponent;
+  return m;
+}
+function peerCreate(tries, forcedSide){
   tries = tries || 0;
   if (NET.busy) return;
   NET.busy = true;
@@ -4011,11 +4281,16 @@ function peerCreate(tries){
     try { peerObj = new Peer(id, {debug: 0}); }
     catch(e){ NET.busy = false; netMsg('방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.', true); return; }
     peerObj.on('open', function(){
+      var hs = (forcedSide === 'w' || forcedSide === 'b') ? forcedSide : netResolveHostSide();
+      NET.isHost = true;
       NET.transport = 'peer';
       NET.code = code;
-      NET.seat = 'w';
-      NET.breeds = {w: playerBreed, b: opponent};
-      NET.room = {code: code, status: 'waiting', breeds: NET.breeds, moves: [], side: 'w'};
+      NET.hostSide = hs;
+      NET.seat = hs;
+      NET.hostBreed = playerBreed;
+      NET.guestBreed = opponent;
+      NET.breeds = netBreedsFor(hs);
+      NET.room = {code: code, status: 'waiting', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
       NET.movesApplied = 0;
       NET.busy = false;
       netMsg('');
@@ -4029,7 +4304,7 @@ function peerCreate(tries){
     peerObj.on('error', function(err){
       NET.busy = false;
       var type = err && err.type;
-      if (type === 'unavailable-id' && tries < 4){ peerCreate(tries + 1); return; }
+      if (type === 'unavailable-id' && tries < 4){ peerCreate(tries + 1, forcedSide); return; }
       if (type === 'network' || type === 'server-error' || type === 'socket-error'){
         netMsg('온라인 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', true);
       } else if (type !== 'peer-unavailable'){
@@ -4054,6 +4329,7 @@ function peerJoin(code, tries){
     try { peerObj = new Peer(null, {debug: 0}); }
     catch(e){ NET.busy = false; netMsg('연결하지 못했어요. 잠시 뒤 다시 해 보세요.', true); return; }
     peerObj.on('open', function(){
+      NET.isHost = false;
       NET.seat = 'b';
       NET.transport = 'peer';
       try { peerConn = peerObj.connect(PEER_PREFIX + code, {reliable: true}); }
@@ -4089,10 +4365,11 @@ function peerWire(){
   var conn = peerConn;
   if (!conn) return;
   var hostBegin = function(){
-    if (NET.seat !== 'w' || !NET.code) return;
+    if (!NET.isHost || !NET.code) return;
     if (NET.room && NET.room.status === 'playing') return;
-    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: 'w'};
-    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds});
+    var hs = NET.hostSide || 'w';
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
+    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs});
     enterNetGame();
   };
   conn.on('open', hostBegin);
@@ -4119,9 +4396,11 @@ function peerOnData(msg){
     NET.peerCodeWrong = false;
     NET.code = msg.code || NET.code;
     NET.transport = 'peer';
-    NET.seat = 'b';
+    NET.isHost = false;
+    NET.hostSide = (msg.hostSide === 'b') ? 'b' : 'w';
+    NET.seat = OTHER[NET.hostSide];
     NET.breeds = msg.breeds || null;
-    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: 'b'};
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: NET.seat, hostSide: NET.hostSide};
     NET.movesApplied = 0;
     NET.busy = false;
     netMsg('');
@@ -4141,7 +4420,24 @@ function peerOnData(msg){
     return;
   }
   if (msg.t === 'rematch'){
-    if (NET.code){ enterNetGame(); }
+    if (NET.code){
+      if (msg.hostSide === 'w' || msg.hostSide === 'b') NET.hostSide = msg.hostSide;
+      if (msg.breeds) NET.breeds = msg.breeds;
+      if (!NET.isHost){
+        NET.seat = OTHER[NET.hostSide];
+        if (NET.room){
+          NET.room.hostSide = NET.hostSide;
+          NET.room.breeds = NET.breeds || NET.room.breeds;
+          NET.room.side = NET.seat;
+          NET.room.status = 'playing';
+        }
+      }
+      enterNetGame();
+    }
+    return;
+  }
+  if (msg.t === 'rematchReq'){
+    if (NET.isHost && NET.code) hostRematch();
     return;
   }
   if (msg.t === 'bye'){
@@ -4181,17 +4477,27 @@ function renderFriendPanel(){
     document.getElementById('netCancel').textContent = (st2 === 'over') ? '새 방 만들기' : '방 나가기';
   }
 }
-function netCreate(){
+function netCreate(forceSide){
   if (NET.busy) return;
-  if (NET.transport === 'peer'){ peerCreate(); return; }
+  var hs = (forceSide === 'w' || forceSide === 'b') ? forceSide : netResolveHostSide();
+  if (NET.transport === 'peer'){ peerCreate(0, hs); return; }
   NET.busy = true;
   netMsg('');
-  netPost('api/room/create', {wBreed: playerBreed, bBreed: opponent})
+  netPost('api/room/create', {hostSide: hs,
+      wBreed: (hs === 'w') ? playerBreed : opponent,
+      bBreed: (hs === 'b') ? playerBreed : opponent})
     .then(function(j){
       if (!j || !j.ok || !j.code) throw new Error((j && j.error) || 'fail');
+      var realHs = (j.room && (j.room.hostSide === 'w' || j.room.hostSide === 'b')) ? j.room.hostSide
+        : ((j.side === 'w' || j.side === 'b') ? j.side : hs);
       NET.code = j.code;
-      NET.seat = j.side || 'w';
-      NET.room = j.room || null;
+      NET.isHost = true;
+      NET.hostSide = realHs;
+      NET.seat = j.side || realHs;
+      NET.hostBreed = playerBreed;
+      NET.guestBreed = opponent;
+      NET.room = j.room || {code: j.code, status: 'waiting', breeds: netBreedsFor(realHs), moves: [], side: NET.seat, hostSide: realHs};
+      NET.breeds = NET.room.breeds || netBreedsFor(realHs);
       NET.movesApplied = 0;
       enterNetGame();
     })
@@ -4211,7 +4517,10 @@ function netJoin(){
       if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
       NET.code = code;
       NET.seat = j.side || 'b';
+      NET.isHost = false;
       NET.room = j.room || null;
+      NET.hostSide = (NET.room && NET.room.hostSide === 'b') ? 'b' : ((NET.seat === 'b') ? 'w' : 'b');
+      NET.breeds = (NET.room && NET.room.breeds) || null;
       NET.movesApplied = 0;
       enterNetGame();
     })
@@ -4233,6 +4542,7 @@ function netLeave(silent){
     NET.room = null;
     NET.movesApplied = 0;
     NET.seat = 'w';
+    NET.isHost = false;
     NET.breeds = null;
     NET.busy = false;
     if (!silent) refreshSetup();
@@ -4245,20 +4555,60 @@ function netLeave(silent){
   NET.room = null;
   NET.movesApplied = 0;
   NET.seat = 'w';
+  NET.isHost = false;
+  NET.breeds = null;
   if (!silent) refreshSetup();
 }
 function netRematch(){
   if (NET.transport === 'peer'){
     if (!NET.code){ peerCreate(); return; }
-    peerSend({t: 'rematch'});
-    enterNetGame();
+    if (!NET.isHost){
+      /* 손님은 청하기만 하고, 방장이 선후공을 바꿔 알려 준다 */
+      peerSend({t: 'rematchReq'});
+      netMsg('친구에게 다시 대국을 청했어요. 잠시만 기다려 주세요.');
+      return;
+    }
+    hostRematch();
     return;
   }
   var old = NET.code;
-  stopNetPoll();
-  if (old) netPost('api/room/leave', {code: old}).catch(function(){});
-  NET.code = null; NET.room = null; NET.movesApplied = 0;
-  netCreate();
+  if (!old){ netCreate(); return; }
+  if (!NET.isHost){
+    netMsg('방장이 다시 대국을 시작하면 선후공이 바뀌어 이어서 둘 수 있어요.');
+    return;
+  }
+  netMsg('다시 대국을 준비하는 중이에요...');
+  netPost('api/room/rematch', {code: old})
+    .then(function(j){
+      if (!j || !j.ok || !j.room) throw new Error((j && j.error) || 'fail');
+      applyRoom(j.room);
+      enterNetGame();
+    })
+    .catch(function(){
+      netMsg('다시 대국을 시작하지 못했어요. 방을 새로 만들어 주세요.', true);
+    });
+}
+/* 방장: 다시 대국 — ♔ ↔ ♚ 를 바꿔 손님에게 알린다 */
+function hostRematch(){
+  if (!NET.code) return;
+  var hs = OTHER[NET.hostSide || 'w'];
+  NET.hostSide = hs;
+  NET.seat = hs;
+  var hb = NET.hostBreed || playerBreed;
+  var gb = NET.guestBreed || opponent;
+  NET.hostBreed = hb;
+  NET.guestBreed = gb;
+  NET.breeds = {};
+  NET.breeds[hs] = hb;
+  NET.breeds[OTHER[hs]] = gb;
+  if (NET.room){
+    NET.room.breeds = NET.breeds;
+    NET.room.hostSide = hs;
+    NET.room.side = hs;
+    NET.room.status = 'playing';
+  }
+  peerSend({t: 'rematch', hostSide: hs, breeds: NET.breeds});
+  enterNetGame();
 }
 function enterNetGame(){
   gameToken++;
@@ -4283,6 +4633,7 @@ function enterNetGame(){
   document.getElementById('endOvl').hidden = true;
   showScreen('game');
   renderGame();
+  flashStart();
   if (NET.transport === 'peer'){ netMsg(''); return; }
   startNetPoll();
   netSync();
@@ -4352,9 +4703,28 @@ function applyRoom(room){
   var prevStatus = NET.room ? NET.room.status : null;
   NET.room = room;
   if (room.side) NET.seat = room.side;
+  seat = NET.seat || seat;
   if (room.breeds){
     if (room.breeds.w) playerBreed = room.breeds[seat] || playerBreed;
     opponent = room.breeds[OTHER[seat]] || opponent;
+  }
+  if (prevStatus === 'over' && room.status === 'playing'){
+    /* 방장이 다시 대국을 시작했다 — 선후공이 바뀐 새 판 */
+    rebuildFromRoom(room);
+    flip = (seat === 'b');
+    over = false;
+    thinking = false;
+    pendingPromo = null;
+    document.getElementById('endOvl').hidden = true;
+    document.getElementById('promoOvl').hidden = true;
+    fxStop();
+    hideCheckBadge();
+    hideMateFlash();
+    resetClocks();
+    clockLast = nowMs();
+    renderGame();
+    flashStart();
+    return;
   }
   if (NET.movesApplied > room.moves.length){
     rebuildFromRoom(room);
@@ -4520,6 +4890,16 @@ for (var ti=0; ti<tmBtns.length; ti++){
     if (v === timerPick) return;
     timerPick = v;
     lsSet('catchess_timer', timerPick);
+    sfx('tap');
+    refreshSetup();
+  });
+}
+var firstBtns = document.querySelectorAll('#firsts .pill');
+for (var fbi=0; fbi<firstBtns.length; fbi++){
+  firstBtns[fbi].addEventListener('click', function(){
+    var v = this.getAttribute('data-first');
+    if (v === firstVal()) return;
+    setFirstVal(v);
     sfx('tap');
     refreshSetup();
   });
@@ -4707,7 +5087,7 @@ var CHESS_RULES = [
     p:'상대 킹을 공격하면 그게 바로 \'체크!\'예요. 체크를 받으면 킹을 피하거나, 공격하는 말을 잡거나, 사이를 막는 수만 둘 수 있어요. 도망갈 곳도 없고 막을 수도 없으면 \'체크메이트!\' 로 판이 끝나고 그때 이기는 거예요.',
     x:'내 킹 칸이 빨갱게 빛나고 빨간 테두리가 콩콩 뛰면, 지금 내 킹이 위험하다는 뜻!' },
   { i:'🔄', t:'차례와 기물 잡기',
-    p:'한 번에 한 수씩, 번갈아서 둬요. 아래쪽(내 편)이 먼저 시작해요. 내 기물이 움직일 수 있는 칸에 상대 기물이 있으면 그 칸으로 가서 잡을 수 있어요.',
+    p:'한 번에 한 수씩, 번갈아서 둬요. 이름표 옆에 백 기물(♔)이 붙은 선공이 먼저 시작해요. 대국 전에 내가 먼저·상대 먼저·랜덤을 고를 수 있어요!',
     x:'내 기물이 있는 칸으로는 갈 수 없어요. 그리고 한 번 눌러 보면 갈 수 있는 칸만 동그랗게 보여요!' },
   { i:'🏰', t:'캐슬링 — 킹을 지키는 특수 이동',
     p:'킹과 룩이 둘 다 한 번도 움직이지 않았고 그 사이가 비어 있으면, 한 수에 킹을 룩 쪽으로 2칸 보내고 룩을 킹 너머로 옮겨요. 한 번에 킹을 안전한 곳으로 피신시키는 거예요.',
@@ -4915,6 +5295,12 @@ function restore(){
   if (bub === '0') bubbleOn = false;
   var tp = lsGet('catchess_timer', null);
   if (tp === 'none' || tp === '3' || tp === '5' || tp === '10') timerPick = tp;
+  var f1 = lsGet('catchess_first_ai', null);
+  if (f1 === 'me' || f1 === 'opp' || f1 === 'random') FIRST.ai = f1;
+  var f2 = lsGet('catchess_first_2p', null);
+  if (f2 === 'me' || f2 === 'opp' || f2 === 'random') FIRST['2p'] = f2;
+  var f3 = lsGet('catchess_first_friend', null);
+  if (f3 === 'me' || f3 === 'opp' || f3 === 'random') FIRST.friend = f3;
   var bg = lsGet('catchess_bgm', null);
   if (bg === '0') bgmOn = false;
   if (bg === '1') bgmOn = true;
@@ -4961,6 +5347,12 @@ window.__diag = function(){
     mode: mode,
     playerBreed: playerBreed,
     opponent: opponent,
+    myColor: meColor(),
+    flip: flip,
+    first: firstVal(),
+    seat: seat,
+    roleMe: (function(){ var e = document.getElementById('meRole'); return e ? e.textContent : ''; })(),
+    roleOpp: (function(){ var e = document.getElementById('oppRole'); return e ? e.textContent : ''; })(),
     breeds: BREEDS.length,
     boardBreeds: (function(){ var o={}; for (var i=0;i<64;i++){ if (st.b[i]) o[breedFor(st.b[i].c)] = 1; } return Object.keys(o); })(),
     lines: GEN_A.length * GEN_B.length * GEN_C.length + LINE_GIVEN.length + CHATTER.length,
