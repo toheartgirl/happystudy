@@ -1,9 +1,10 @@
 /* 한글 맞춤법 · 받아쓰기 — service worker
    범위: /happystudy/korean-spelling/
    · 페이지(index.html)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
-   · data.js·아이콘·매니페스트는 캐시 우선 + 뒤에서 갱신. */
+   · data.js·아이콘·매니페스트는 캐시를 바로 주고, 뒤에서 새 파일로 갱신합니다
+     (문장·문제를 고쳐 올려도 다음에 열 때 새 내용이 됩니다). */
 const BASE = '/happystudy/korean-spelling/';
-const CACHE = 'korean-spelling-v1';
+const CACHE = 'korean-spelling-v2';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
@@ -70,17 +71,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 그 밖의 같은 출처 파일: 캐시 우선, 없으면 받아서 캐시
+  // 그 밖의 같은 출처 파일: 캐시 먼저 주고, 뒤에서 갱신
   event.respondWith(
     caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
+      const net = fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => caches.match(BASE + 'index.html'));
+      }).catch(() => hit || caches.match(BASE + 'index.html'));
+      return hit || net;
     })
   );
 });
