@@ -416,9 +416,246 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 .rres-btns{display:grid;gap:7px}
 .rres-btns .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 
+/* ============================================================
+   🏠 홈 로비 — 공책 표지. 노란 종이 히어로 · 도톰 버튼 · 색깔 방 카드
+   ============================================================ */
+.hero{
+  position:relative;margin:0 0 10px;overflow:hidden;border-radius:24px;
+  border:1.5px solid #EFD0A8;border-bottom:5px solid #E2B078;
+  background:
+    radial-gradient(115% 82% at 92% 4%, rgba(255,224,170,.95) 0%, rgba(255,224,170,0) 62%),
+    linear-gradient(165deg,#FFF9EE 0%,#FFF0D7 58%,#FFE5C6 100%);
+  box-shadow:0 16px 30px -22px rgba(150,90,40,.62),0 1px 2px -1px rgba(150,90,40,.16);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.42;
+  background-image:radial-gradient(rgba(176,132,78,.22) 1px,transparent 1.3px);
+  background-size:9px 9px;
+}
+.hero-body{
+  position:relative;z-index:1;display:flex;align-items:flex-start;gap:4px;
+  padding:13px 12px 1px;min-height:132px;
+}
+.hero-txt{position:relative;z-index:2;flex:1;min-width:0;padding-top:2px}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  padding:3px 8px 3px 7px;border-radius:999px;
+  background:rgba(255,253,246,.92);border:1px solid #EFD8B2;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset;
+  font-size:9px;font-weight:800;letter-spacing:.05em;color:#9A6A3C;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-kicker svg{flex:none;width:10px;height:10px;color:#E8A03C}
+.hero-title{
+  margin:9px 0 0;font-family:var(--title);font-weight:400;
+  font-size:27px;line-height:1.06;letter-spacing:-.035em;color:#3B2C1D;word-break:keep-all;
+}
+.hero-title span{display:block}
+.hero-title em{display:inline-block;position:relative;z-index:0;font-style:normal;color:#C4453A}
+.hero-title em::after{
+  content:'';position:absolute;z-index:-1;left:-3px;right:-6px;bottom:3px;height:10px;
+  border-radius:4px;background:rgba(244,186,88,.55);transform:rotate(-.7deg);
+}
+.hero-sub{
+  margin:8px 0 0;max-width:190px;font-size:11.5px;line-height:1.45;font-weight:700;
+  color:#7A6047;letter-spacing:-.01em;word-break:keep-all;
+}
+.hero-art{position:relative;z-index:1;flex:none;width:102px;height:112px;margin:-9px -6px 0 0}
+.hero-art svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-cta{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;
+  width:calc(100% - 24px);margin:2px 12px 12px;padding:10px 13px;
+  border:0;border-radius:15px;cursor:pointer;font-family:inherit;
+  font-size:14px;font-weight:800;letter-spacing:-.02em;color:#FFF8F0;
+  background:linear-gradient(180deg,#E05A4B 0%,#CB4436 55%,#BE3A2D 100%);
+  box-shadow:0 4px 0 #9C2C22, 0 12px 20px -14px rgba(160,50,40,.85), inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .11s ease, box-shadow .11s ease, filter .11s ease;
+}
+.hero-cta span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-cta .arr{
+  flex:none;width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:3px;transition:transform .16s ease;
+}
+.hero-cta:active{
+  transform:translateY(4px);filter:brightness(.97);
+  box-shadow:0 0 0 #9C2C22, 0 4px 10px -8px rgba(160,50,40,1), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.hero-cta:active .arr{transform:translateX(3px)}
+.hero-cta:focus-visible{outline:2px solid #9C2C22;outline-offset:2px}
+
+/* 기록 띠 */
+.prog{
+  display:flex;margin:0 0 11px;padding:7px 2px 7px;
+  background:linear-gradient(180deg,#FFFCF3,#FBF3E1);
+  border:1.5px solid #EADCC0;border-bottom:4px solid #E3D1AF;border-radius:16px;
+  box-shadow:0 10px 20px -20px rgba(120,80,40,.6);
+}
+.prog-cell{position:relative;flex:1;min-width:0;text-align:center;padding:0 3px}
+.prog-cell + .prog-cell::before{content:'';position:absolute;left:0;top:18%;bottom:18%;border-left:1px dashed #E3D5B9}
+.prog-cell>span{
+  display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:1px;
+  font-size:9px;font-weight:800;letter-spacing:.03em;color:#8C7A5E;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.prog-cell>span::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;background:var(--dotc,#C4453A)}
+.prog-cell.p1{--dotc:#D9564A}
+.prog-cell.p2{--dotc:#D9A33C}
+.prog-cell.p3{--dotc:#4C9A75}
+.prog-cell b{
+  display:flex;align-items:baseline;justify-content:center;font-family:var(--title);font-weight:400;
+  font-size:20px;line-height:1.15;letter-spacing:-.01em;color:#3B2C1D;font-variant-numeric:tabular-nums;
+}
+.prog-cell b i{font-style:normal;font-family:var(--sans);font-size:9.5px;font-weight:800;color:#9C8A6C;margin-left:1px}
+.prog-cell b.none{color:#C0B49C}
+
+/* 구역 머리 */
+.home-sec{display:flex;align-items:center;gap:8px;margin:0 2px 7px}
+.home-sec b{flex:none;font-family:var(--title);font-size:13px;font-weight:400;letter-spacing:-.01em;color:#6B5A46}
+.home-sec i{flex:1;height:1px;border-radius:2px;background:repeating-linear-gradient(90deg,#E4D6BC 0 4px,transparent 4px 8px)}
+
+/* 방 카드 — 색깔 · 도톰 눌림 */
+.modes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;min-width:0}
+.mode{
+  --mc:#B03A2E;--m-bg1:#FFF2EC;--m-bg2:#FFE1D6;--m-line:#F3C4B5;--m-edge:#E59E8A;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  appearance:none;text-align:left;font-family:inherit;
+  padding:9px 11px 10px;border-radius:18px;min-width:0;cursor:pointer;
+  background:linear-gradient(180deg,var(--m-bg1),var(--m-bg2));
+  border:1.5px solid var(--m-line);border-bottom:5px solid var(--m-edge);
+  box-shadow:0 8px 14px -14px rgba(120,60,40,.75);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.mode.m2{--mc:#96651A;--m-bg1:#FFF8E5;--m-bg2:#FCE9BE;--m-line:#EBD49E;--m-edge:#D9B964}
+.mode.m3{--mc:#22684A;--m-bg1:#EFF8F2;--m-bg2:#DBEFE2;--m-line:#BEDAC8;--m-edge:#96C5A9}
+.mode.m4{--mc:#335F8C;--m-bg1:#EFF4FB;--m-bg2:#DEE9F6;--m-line:#C5D5E8;--m-edge:#A0B9D4}
+.mode:active{transform:translateY(4px);box-shadow:0 1px 4px -4px rgba(120,60,40,.7)}
+.mode:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
+.mode .m-ic{
+  width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;
+  margin-bottom:8px;color:var(--mc);
+  background:rgba(255,255,255,.86);border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 2px 3px -2px rgba(120,60,40,.35), inset 0 1px 0 #fff;
+}
+.mode .m-ic svg{width:23px;height:23px;display:block}
+.mode .m-ic .f{fill:currentColor;opacity:.18}
+.mode b{font-family:var(--title);font-weight:400;font-size:15px;line-height:1.2;letter-spacing:-.02em;color:var(--mc);word-break:keep-all;padding-right:2px}
+.mode .m-sub{margin-top:4px;padding:0 6px 0 0;font-size:10.5px;font-weight:700;line-height:1.34;color:#7A6450;word-break:keep-all;overflow-wrap:anywhere}
+.mode .m-num{
+  position:absolute;right:9px;top:11px;
+  font-size:9px;font-weight:800;letter-spacing:-.01em;color:var(--mc);
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+  border-radius:999px;padding:2px 7px;box-shadow:0 1px 2px -1px rgba(120,60,40,.28);
+}
+
+/* 오답노트 바로가기 */
+.quick{
+  display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:9px 11px;
+  border-radius:16px;border:1.5px solid #F3C4B5;border-bottom:4px solid #E59E8A;
+  background:linear-gradient(180deg,#FFF3EE,#FFE4DA);
+  font-family:inherit;text-align:left;cursor:pointer;color:#3B2C1D;
+  box-shadow:0 8px 14px -16px rgba(120,60,40,.8);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.quick:active{transform:translateY(3px);box-shadow:0 1px 3px -3px rgba(120,60,40,.8)}
+.quick:focus-visible{outline:2px solid #B03A2E;outline-offset:2px}
+.quick .q-ic{
+  width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;color:#B03A2E;
+  background:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 2px 3px -2px rgba(120,60,40,.3), inset 0 1px 0 #fff;
+}
+.quick .q-ic svg{width:19px;height:19px;display:block}
+.quick .q-ic .f{fill:currentColor;opacity:.18}
+.quick .q-tx{min-width:0;flex:1}
+.quick .q-tx b{display:block;font-family:var(--title);font-weight:400;font-size:14px;letter-spacing:-.02em;color:#B03A2E}
+.quick .q-tx span{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:#7A6450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick .q-n{
+  flex:none;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:#fff;background:#C4453A;border-radius:999px;
+  font-variant-numeric:tabular-nums;box-shadow:0 2px 0 #9C2C22;
+}
+.quick .q-n[hidden]{display:none}
+.quick .q-go{
+  flex:none;font-size:10px;font-weight:800;letter-spacing:-.01em;color:#B03A2E;
+  background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);border-radius:999px;
+  padding:4px 8px;box-shadow:0 1px 2px -1px rgba(120,60,40,.25);
+}
+.home-tip{display:flex;align-items:flex-start;justify-content:center;gap:5px;margin:11px 4px 0;font-size:10.5px;line-height:1.5;font-weight:700;color:#9C8A6C;letter-spacing:-.01em;text-align:center}
+.home-tip svg{width:12px;height:12px;flex:none;margin-top:2px;color:#C4453A;opacity:.75}
+
+@media (max-width:349px){
+  .hero-body{padding:12px 10px 2px;min-height:126px}
+  .hero-title{font-size:24px}
+  .hero-art{width:90px;height:99px;margin:-6px -5px 0 0}
+  .hero-sub{font-size:11px;max-width:148px}
+  .hero-cta{font-size:12.5px;padding:10px 11px;margin:2px 10px 11px;width:calc(100% - 20px)}
+  .mode b{font-size:13.5px}
+  .mode .m-ic{width:38px;height:38px;border-radius:12px}
+  .mode .m-ic svg{width:21px;height:21px}
+  .mode .m-num{padding:2px 6px;font-size:8.5px}
+  .prog-cell b{font-size:18px}
+}
+
+/* 다크 모드 — 노을빛 종이 */
+@media (prefers-color-scheme:dark){
+  .hero{
+    border-color:#4B3A26;border-bottom-color:#5E4A31;
+    background:
+      radial-gradient(115% 82% at 92% 4%, rgba(255,196,120,.17) 0%, rgba(255,196,120,0) 60%),
+      linear-gradient(165deg,#2A2119 0%,#241C15 58%,#201A13 100%);
+    box-shadow:0 16px 30px -20px rgba(0,0,0,.9);
+  }
+  .hero::before{opacity:.3;background-image:radial-gradient(rgba(255,214,160,.22) 1px,transparent 1.3px)}
+  .hero-kicker{background:rgba(255,243,225,.10);border-color:rgba(255,215,160,.22);color:#E7C99A;box-shadow:none}
+  .hero-kicker svg{color:#F0BE6E}
+  .hero-title{color:#F7EFDD}
+  .hero-title em{color:#FF9A87}
+  .hero-title em::after{background:rgba(232,160,60,.30)}
+  .hero-sub{color:#C9BBA3}
+  .hero-cta{
+    color:#2B0F0B;background:linear-gradient(180deg,#F7A08C 0%,#EC8372 55%,#E5766A 100%);
+    box-shadow:0 4px 0 #A94A3E, 0 12px 20px -14px rgba(229,118,106,.7), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .hero-cta .arr{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.5)}
+  .hero-cta:active{box-shadow:0 0 0 #A94A3E, 0 4px 10px -8px rgba(229,118,106,.8), inset 0 1px 0 rgba(255,255,255,.4)}
+  .prog{
+    background:linear-gradient(180deg,#241F17,#1E1A13);
+    border-color:#3C3325;border-bottom-color:#4A3E2C;
+  }
+  .prog-cell + .prog-cell::before{border-left-color:#3B3225}
+  .prog-cell>span{color:#A99A82}
+  .prog-cell b{color:#F3EBD9}
+  .prog-cell b i{color:#A2937C}
+  .prog-cell b.none{color:#6E6353}
+  .home-sec b{color:#C9BBA3}
+  .home-sec i{background:repeating-linear-gradient(90deg,#3B3327 0 4px,transparent 4px 8px)}
+  .mode{
+    --m-bg1:rgba(229,118,106,.17);--m-bg2:rgba(229,118,106,.08);
+    --m-line:rgba(229,118,106,.28);--m-edge:rgba(229,118,106,.46);--mc:#F29A8C;
+    box-shadow:0 8px 14px -14px rgba(0,0,0,.9);
+  }
+  .mode.m2{--m-bg1:rgba(221,178,104,.17);--m-bg2:rgba(221,178,104,.07);--m-line:rgba(221,178,104,.28);--m-edge:rgba(221,178,104,.44);--mc:#F3CA84}
+  .mode.m3{--m-bg1:rgba(140,199,165,.17);--m-bg2:rgba(140,199,165,.07);--m-line:rgba(140,199,165,.28);--m-edge:rgba(140,199,165,.44);--mc:#A8DABC}
+  .mode.m4{--m-bg1:rgba(143,182,223,.17);--m-bg2:rgba(143,182,223,.07);--m-line:rgba(143,182,223,.26);--m-edge:rgba(143,182,223,.42);--mc:#B9D4F0}
+  .mode .m-ic{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .mode .m-sub{color:#C4BAA7}
+  .mode .m-num{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);box-shadow:none}
+  .quick{
+    background:linear-gradient(180deg,rgba(229,118,106,.17),rgba(229,118,106,.08));
+    border-color:rgba(229,118,106,.28);border-bottom-color:rgba(229,118,106,.46);
+  }
+  .quick .q-ic{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.10);color:#F29A8C;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .quick .q-tx b{color:#F29A8C}
+  .quick .q-tx span{color:#C4BAA7}
+  .quick .q-n{color:#2B0F0B;background:#F29A8C;box-shadow:0 2px 0 #A94A3E}
+  .quick .q-go{color:#F29A8C;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);box-shadow:none}
+  .home-tip{color:#A2937C}
+  .home-tip svg{color:#F29A8C}
+}
+
 /* ---------- 하단 탭 ---------- */
 .tabs{
-  position:relative;z-index:3;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  position:relative;z-index:3;flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
   background:var(--tabs);border-top:1px solid var(--line);
   padding:5px 6px calc(5px + env(safe-area-inset-bottom));
   padding-left:calc(6px + env(safe-area-inset-left));
@@ -426,12 +663,16 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 }
 .tab{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
-  background:transparent;border:0;font-family:inherit;font-size:10.5px;font-weight:750;letter-spacing:-.03em;
-  color:var(--ink-3);padding:7px 2px 5px;border-radius:12px;cursor:pointer;min-width:0;
+  background:transparent;border:0;font-family:inherit;font-size:10px;font-weight:750;letter-spacing:-.04em;
+  color:var(--ink-3);padding:6px 1px 5px;border-radius:12px;cursor:pointer;min-width:0;
 }
-.tab .ico{font-size:18px;line-height:1;filter:saturate(.85);transition:transform .16s}
+.tab>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab .ico{display:grid;place-items:center;height:19px;line-height:1;color:var(--ink-3);transition:transform .16s,color .16s}
+.tab .ico svg{width:19px;height:19px;display:block}
+.tab .ico .f{fill:currentColor;opacity:.16}
 .tab[aria-selected="true"]{color:var(--ink);background:var(--paper-2)}
-.tab[aria-selected="true"] .ico{transform:translateY(-1px) scale(1.06);filter:saturate(1.15)}
+.tab[aria-selected="true"] .ico{color:var(--ink);transform:translateY(-1px) scale(1.06)}
+@media (max-width:349px){ .tab{font-size:9.5px} .tab .ico{height:18px} .tab .ico svg{width:18px;height:18px} }
 .tab .n{
   position:absolute;top:2px;left:calc(50% + 6px);min-width:15px;height:15px;padding:0 4px;
   border-radius:8px;background:var(--red);color:#fff;font-size:9.5px;font-weight:800;
@@ -467,8 +708,143 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 <main class="stage" id="stage">
   <div class="wrap">
 
+    <!-- ── 🏠 홈 (기본 화면) ── -->
+    <section class="screen" id="sc-home" data-screen="home" aria-label="홈">
+
+      <div class="hero">
+        <div class="hero-body">
+          <div class="hero-txt">
+            <span class="hero-kicker">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.6 6.2 6.7.5-5.1 4.4 1.6 6.6L12 16.6 6.2 20.1l1.6-6.6L2.7 9.1l6.7-.5z"/></svg>
+              받아쓰기 공책 · 초1~6
+            </span>
+            <h1 class="hero-title"><span>한글 맞춤법</span><em>받아쓰기</em></h1>
+            <p class="hero-sub">듣고 쓰고, 빨간 펜으로 고쳐요.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 120 132" fill="none">
+              <ellipse cx="58" cy="121" rx="31" ry="5" fill="#C68B4A" opacity=".18"/>
+              <path d="M17 23.6l1.7 4.3 4.3 1.7-4.3 1.7L17 35.6l-1.7-4.3L11 29.6l4.3-1.7z" fill="#F2B44E" opacity=".85"/>
+              <path d="M106 99.4l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#E7A34A" opacity=".7"/>
+              <circle cx="111" cy="20" r="2.4" fill="#E7A34A" opacity=".5"/>
+              <circle cx="13" cy="86" r="2" fill="#C4453A" opacity=".3"/>
+              <g transform="rotate(-5 58 68)">
+                <rect x="24" y="24" width="66" height="84" rx="13" fill="#FFFDF6" stroke="#E6D3B2" stroke-width="1.8"/>
+                <path d="M31 36h52" stroke="#E98674" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+                <circle cx="47" cy="52" r="3.6" fill="#3A332A"/>
+                <circle cx="48.4" cy="50.6" r="1.1" fill="#FFFDF6"/>
+                <circle cx="68" cy="52" r="3.6" fill="#3A332A"/>
+                <circle cx="69.4" cy="50.6" r="1.1" fill="#FFFDF6"/>
+                <path d="M53 62.5q5.5 5.5 11 0" stroke="#3A332A" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="39" cy="60" rx="3.7" ry="2.4" fill="#F4A092" opacity=".6"/>
+                <ellipse cx="76" cy="60" rx="3.7" ry="2.4" fill="#F4A092" opacity=".6"/>
+                <path d="M36 77h44" stroke="#C6D8EA" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M46 96l5 5.6L62 88.5" stroke="#C4453A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="rotate(30 96 52)">
+                <rect x="90.6" y="17" width="10.4" height="7" rx="2.6" fill="#D9C49C"/>
+                <rect x="90.6" y="22.4" width="10.4" height="35.6" rx="1.6" fill="#F0C157"/>
+                <path d="M90.6 27.6h10.4" stroke="#FFF7E4" stroke-width="1.3" opacity=".7"/>
+                <path d="M90.6 58h10.4l-5.2 10.4z" fill="#FCF0D8" stroke="#E2C99C" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M94 63.8l1.8 4.6 1.8-4.6z" fill="#4A4038"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <button type="button" class="hero-cta" id="homeCta">
+          <span>오늘의 받아쓰기 시작</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="prog" role="group" aria-label="학습 기록">
+        <div class="prog-cell p1"><span>받아쓰기</span><b id="hpDict">0<i>/60</i></b></div>
+        <div class="prog-cell p2"><span>최고 레이싱</span><b id="hpBest">—</b></div>
+        <div class="prog-cell p3"><span>오답노트</span><b id="hpWrong">0<i>개</i></b></div>
+      </div>
+
+      <div class="home-sec"><b>오늘은 무엇을 해 볼까요</b><i></i></div>
+
+      <div class="modes">
+        <button type="button" class="mode m1" data-home-go="dictation">
+          <span class="m-num">60문장</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.6 14.6v-2.7a7.4 7.4 0 0 1 14.8 0v2.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <rect class="f" x="2.9" y="13" width="4.4" height="7" rx="2.2" fill="currentColor"/>
+              <rect x="2.9" y="13" width="4.4" height="7" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+              <rect class="f" x="16.7" y="13" width="4.4" height="7" rx="2.2" fill="currentColor"/>
+              <rect x="16.7" y="13" width="4.4" height="7" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <b>받아쓰기</b>
+          <span class="m-sub">초1~6 · 소리로 듣고 쓰기</span>
+        </button>
+
+        <button type="button" class="mode m2" data-home-go="race">
+          <span class="m-num">20게이트</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.3 3.2v17.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="f" d="M6.3 3.9h11.4v7.8H6.3z" fill="currentColor"/>
+              <path d="M6.3 3.9h11.4v7.8H6.3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M6.3 3.9h5.7v3.9H6.3zM12 7.8h5.7v3.9H12z" fill="currentColor" opacity=".55"/>
+            </svg>
+          </span>
+          <b>스피드 레이싱</b>
+          <span class="m-sub">맞춤법 타임어택</span>
+        </button>
+
+        <button type="button" class="mode m3" data-home-go="quiz">
+          <span class="m-num">80문항</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path class="f" d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" fill="currentColor"/>
+              <path d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M14.9 6.5l2.6 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M3.2 21.3h5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+            </svg>
+          </span>
+          <b>맞춤법 퀴즈</b>
+          <span class="m-sub">헷갈리는 어휘 · 띄어쓰기</span>
+        </button>
+
+        <button type="button" class="mode m4" data-home-go="rules">
+          <span class="m-num">20개</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path class="f" d="M12 6.4C9.6 4.6 6.4 4.3 3.4 5v13.2c3-.7 6.2-.4 8.6 1.4 2.4-1.8 5.6-2.1 8.6-1.4V5c-3-.7-6.2-.4-8.6 1.4z" fill="currentColor"/>
+              <path d="M12 6.4C9.6 4.6 6.4 4.3 3.4 5v13.2c3-.7 6.2-.4 8.6 1.4 2.4-1.8 5.6-2.1 8.6-1.4V5c-3-.7-6.2-.4-8.6 1.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M12 6.4v13.2" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
+            </svg>
+          </span>
+          <b>핵심 공식집</b>
+          <span class="m-sub">맞춤법 20개 정리</span>
+        </button>
+      </div>
+
+      <button type="button" class="quick" data-home-go="wrong" aria-label="오답노트 열기">
+        <span class="q-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path class="f" d="M5.4 3.6h9L19 8.2v12.2H5.4z" fill="currentColor"/>
+            <path d="M5.4 3.6h9L19 8.2v12.2H5.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M14.2 3.6v4.6H19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.4 13.4c1.4-1.6 2.2 1.4 3.6-.2s2.2 1.4 3.6-.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="q-tx"><b>오답노트</b><span>틀린 문장 · 문제를 다시 풀어 봐요</span></span>
+        <span class="q-n" id="hqWrong">0</span>
+        <span class="q-go">다시 풀기</span>
+      </button>
+
+      <p class="home-tip">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5l1-3.6L16.5 4.4a2 2 0 0 1 2.9 2.9L7.9 18.8l-3.9.7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>틀린 문장은 빨간 펜으로 표시되고 오답노트에 모여요.</span>
+      </p>
+    </section>
+
     <!-- ── 받아쓰기 ── -->
-    <section class="screen" id="sc-dictation" data-screen="dictation" aria-label="받아쓰기">
+    <section class="screen" id="sc-dictation" data-screen="dictation" aria-label="받아쓰기" hidden>
       <div class="chips" id="levelChips" role="group" aria-label="받아쓰기 단계"></div>
       <div class="meter-row">
         <div class="meter" aria-hidden="true"><i id="dictMeter"></i></div>
@@ -544,17 +920,20 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 </main>
 
 <nav class="tabs" role="tablist" aria-label="화면">
-  <button type="button" class="tab" role="tab" data-tab="dictation" aria-selected="true">
-    <span class="ico" aria-hidden="true">🎧</span><span>받아쓰기</span>
+  <button type="button" class="tab" role="tab" data-tab="home" aria-selected="true">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" fill="currentColor"/><path d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.7 20.9v-5.3h4.6v5.3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span>홈</span>
+  </button>
+  <button type="button" class="tab" role="tab" data-tab="dictation" aria-selected="false">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.9 14.4v-2.6a7.1 7.1 0 0 1 14.2 0v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect class="f" x="3.1" y="13" width="4.2" height="6.8" rx="2.1" fill="currentColor"/><rect x="3.1" y="13" width="4.2" height="6.8" rx="2.1" stroke="currentColor" stroke-width="1.6"/><rect class="f" x="16.7" y="13" width="4.2" height="6.8" rx="2.1" fill="currentColor"/><rect x="16.7" y="13" width="4.2" height="6.8" rx="2.1" stroke="currentColor" stroke-width="1.6"/></svg></span><span>받아쓰기</span>
   </button>
   <button type="button" class="tab" role="tab" data-tab="quiz" aria-selected="false">
-    <span class="ico" aria-hidden="true">✏️</span><span>맞춤법 퀴즈</span>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" fill="currentColor"/><path d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.9 6.5l2.6 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>맞춤법 퀴즈</span>
   </button>
   <button type="button" class="tab" role="tab" data-tab="rules" aria-selected="false">
-    <span class="ico" aria-hidden="true">📖</span><span>공식집</span>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M12 6.4C9.6 4.6 6.4 4.3 3.4 5v13.2c3-.7 6.2-.4 8.6 1.4 2.4-1.8 5.6-2.1 8.6-1.4V5c-3-.7-6.2-.4-8.6 1.4z" fill="currentColor"/><path d="M12 6.4C9.6 4.6 6.4 4.3 3.4 5v13.2c3-.7 6.2-.4 8.6 1.4 2.4-1.8 5.6-2.1 8.6-1.4V5c-3-.7-6.2-.4-8.6 1.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.4v13.2" stroke="currentColor" stroke-width="1.4" opacity=".45"/></svg></span><span>공식집</span>
   </button>
   <button type="button" class="tab" role="tab" data-tab="wrong" aria-selected="false">
-    <span class="ico" aria-hidden="true">📝</span><span>오답노트</span>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M5.4 3.6h9L19 8.2v12.2H5.4z" fill="currentColor"/><path d="M5.4 3.6h9L19 8.2v12.2H5.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 3.6v4.6H19" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 13.6c1.4-1.6 2.2 1.4 3.6-.2s2.2 1.4 3.6-.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>오답노트</span>
     <span class="n" id="tabWrongN" hidden>0</span>
   </button>
 </nav>
@@ -622,7 +1001,7 @@ function today(){
 
 /* ===================== 상태 ===================== */
 var state = {
-  tab: 'dictation',
+  tab: 'home',
   level: 0,
   idx: 0,
   checked: false,
@@ -670,6 +1049,55 @@ function paintWrongBadge(){
   b.hidden = n === 0;
   var c = $('#wrongCount');
   if(c) c.textContent = n ? '· ' + n + '개' : '';
+}
+
+/* ===================== 홈 ===================== */
+function dictSolvedCount(){
+  var n = 0;
+  DICT.levels.forEach(function(lv){
+    for(var i = 0; i < lv.sentences.length; i++){ if(isSolved(lv.key, i)) n++; }
+  });
+  return n;
+}
+function dictTotalCount(){
+  return DICT.levels.reduce(function(n, lv){ return n + lv.sentences.length; }, 0);
+}
+function bestRaceTime(){
+  var best = 0;
+  QUIZ.cats.forEach(function(c){
+    var t = Number(KV.get('ks:race:best:' + c.key, 0)) || 0;
+    if(t > 0 && (!best || t < best)) best = t;
+  });
+  var all = Number(KV.get('ks:race:best:all', 0)) || 0;
+  if(all > 0 && (!best || all < best)) best = all;
+  return best;
+}
+function paintHome(){
+  var done = dictSolvedCount(), total = dictTotalCount();
+  var d = $('#hpDict');
+  if(d) d.innerHTML = done + '<i>/' + total + '</i>';
+  var b = $('#hpBest'), best = bestRaceTime();
+  if(b){
+    if(best > 0){ b.classList.remove('none'); b.innerHTML = best.toFixed(1) + '<i>초</i>'; }
+    else { b.classList.add('none'); b.textContent = '—'; }
+  }
+  var n = wrongKeys().length, w = $('#hpWrong');
+  if(w) w.innerHTML = n + '<i>개</i>';
+  var q = $('#hqWrong');
+  if(q){ q.textContent = n > 99 ? '99+' : String(n); q.hidden = n === 0; }
+}
+function startToday(){
+  var lv = 0, si = 0, found = false;
+  for(var li = 0; li < DICT.levels.length && !found; li++){
+    var l = DICT.levels[li];
+    for(var i = 0; i < l.sentences.length; i++){
+      if(!isSolved(l.key, i)){ lv = li; si = i; found = true; break; }
+    }
+  }
+  state.level = lv;
+  state.idx = si;
+  switchTab('dictation');
+  paintDict();
 }
 
 /* ===================== 음성 ===================== */
@@ -1958,6 +2386,7 @@ function switchTab(name){
   state.tab = name;
   $$('.tab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
   $$('.screen').forEach(function(s){ s.hidden = s.getAttribute('data-screen') !== name; });
+  if(name === 'home') paintHome();
   if(name === 'rules') paintRules();
   if(name === 'wrong') paintWrong();
   if(name === 'quiz') paintQuiz();
@@ -2051,12 +2480,26 @@ $$('.tab').forEach(function(b){
   b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
 });
 
+$('#sc-home').addEventListener('click', function(e){
+  if(e.target.closest('#homeCta')){ startToday(); return; }
+  var go = e.target.closest('[data-home-go]');
+  if(!go) return;
+  var k = go.getAttribute('data-home-go');
+  if(k === 'dictation'){ switchTab('dictation'); }
+  else if(k === 'race'){ setQuizMode('race'); switchTab('quiz'); }
+  else if(k === 'quiz'){ setQuizMode('normal'); switchTab('quiz'); }
+  else if(k === 'rules'){ switchTab('rules'); }
+  else if(k === 'wrong'){ switchTab('wrong'); }
+  $('#stage').scrollTop = 0;
+});
+
 /* ===================== 시작 ===================== */
 renderLevelChips();
 paintDict();
 paintQuizChips();
 paintWrongBadge();
 paintRules();
+paintHome();
 rInit();
 
 /* 검증용 훅 — window.__KSRACE_DEBUG__ 를 켰을 때만 열린다(사용자에게는 없음) */
