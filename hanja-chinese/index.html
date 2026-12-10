@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>한자·사자성어·중국어</title>
-<meta name="description" content="8급~5급 한자 100자와 사자성어 50개를 번체·간체·병음·중국어 발음까지 한 장에서 익히는 학습장.">
+<meta name="description" content="8급~5급 한자 100자와 사자성어 50개, 당시 10편을 번체·간체·병음·중국어 발음까지 한 장에서 익히는 학습장.">
 <meta name="theme-color" content="#231C12" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14110C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -549,6 +549,109 @@ body.sheet-open #stage{overflow:hidden}
 .isheet-mean{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
 .isheet-ex{margin:8px 0 0;padding-left:9px;border-left:2px solid var(--joo-soft);font-size:12.5px;line-height:1.6;color:var(--ink-3)}
 
+/* ---------- 🏠 홈 로비 ---------- */
+#page-home{padding-bottom:2px}
+.hero{
+  position:relative;overflow:hidden;margin:2px 0 11px;padding:15px 15px 10px;
+  border-radius:16px;border:1px solid var(--line);
+  background:
+    radial-gradient(125% 95% at 100% 0%, rgba(178,58,44,.10), rgba(178,58,44,0) 62%),
+    linear-gradient(180deg,var(--card),var(--card-2));
+  box-shadow:var(--shadow), inset 0 0 0 1px rgba(178,58,44,.05);
+}
+.hero-top{display:flex;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.hero-copy{flex:1;min-width:0}
+.hero-seal{
+  flex:none;width:52px;height:52px;border-radius:7px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#C4483A,#9C2E22);color:#FBEFD8;
+  font-family:var(--hanja);font-size:28px;line-height:1;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.26), 0 5px 12px -6px rgba(120,30,20,.7);
+  transform:rotate(2.5deg);
+}
+.hero-eyebrow{margin:0;font-family:var(--hanja);font-size:10.5px;letter-spacing:.15em;color:var(--joo);font-weight:600;line-height:1.2}
+.hero h1{margin:3px 0 0;font-family:var(--serif);font-size:19.5px;line-height:1.24;letter-spacing:-.035em;font-weight:700}
+.hero-sub{margin:5px 0 0;font-size:11px;color:var(--ink-3);letter-spacing:-.01em}
+.hero-prog{margin-top:12px;position:relative;z-index:1}
+.hp-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.hp-top span{font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.hp-top b{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hp-top b span{font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:0}
+.hp-bar{height:6px;border-radius:99px;background:rgba(139,126,104,.22);overflow:hidden}
+.hp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--joo),#D4603F);transition:width .4s ease}
+.hero-stats{display:flex;align-items:stretch;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2);position:relative;z-index:1}
+.hero-stats > div{flex:1;min-width:0;text-align:center;padding:0 4px}
+.hero-stats > div + div{border-left:1px solid var(--line-2)}
+.hero-stats b{display:block;font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats span{display:block;margin-top:1px;font-size:9.5px;color:var(--ink-3);letter-spacing:0}
+
+.modes{display:flex;flex-direction:column;gap:8px}
+.mcard{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:10px 13px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.mcard:active{transform:scale(.985)}
+.mcard .mi{
+  flex:none;width:41px;height:41px;border-radius:11px;display:grid;place-items:center;
+  font-family:var(--hanja);font-size:21px;line-height:1;color:#FDF3E0;background:var(--joo);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24), 0 3px 8px -5px rgba(60,30,10,.65);
+}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+.mcard .mt span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.4}
+.mcard .go{flex:none;color:var(--ink-3);font-size:16px;line-height:1;opacity:.65}
+.mcard.jade .mi{background:linear-gradient(160deg,#4C7C66,#35594A)}
+.mcard.gold .mi{background:linear-gradient(160deg,#AC8B36,#86681F)}
+.mcard.ink .mi{background:linear-gradient(160deg,#3A3025,#201A12);color:#F6EAD3}
+@media (prefers-color-scheme: dark){
+  .mcard.ink .mi{background:linear-gradient(160deg,#F1E5CB,#CDBA93);color:#241C12;
+    box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.10), 0 3px 8px -5px rgba(0,0,0,.8)}
+}
+.mcard.wine .mi{background:linear-gradient(160deg,#A33A2C,#7E2318)}
+.lobby-foot{margin:8px 0 0;text-align:center;font-size:10px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- 🎋 당시 10선 ---------- */
+.backbtn{
+  flex:none;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);font-size:17px;line-height:1;display:grid;place-items:center;
+}
+.plist{display:flex;flex-direction:column;gap:12px}
+.pcard{
+  position:relative;overflow:hidden;padding:14px 14px 12px;border-radius:15px;
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card-2));
+  box-shadow:var(--shadow);
+}
+.pcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--joo),rgba(178,58,44,0))}
+.phead{display:flex;align-items:flex-start;gap:9px}
+.phead .pt{min-width:0;flex:1}
+.phead .tt{display:block;font-family:var(--hanja);font-size:19px;font-weight:500;letter-spacing:.06em;line-height:1.25}
+.phead .tk{display:block;margin-top:2px;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2)}
+.spk.recite{padding:6px 9px;font-size:11px;font-weight:700;background:var(--joo-soft);border-color:rgba(178,58,44,.35);color:var(--joo);white-space:nowrap}
+.pmeta{margin:6px 0 0;font-size:10px;color:var(--ink-3);letter-spacing:.01em}
+.pmeta b{color:var(--joo);font-weight:700}
+.verses{margin:10px 0 0;border-radius:11px;overflow:hidden;border:1px solid var(--line-2);background:var(--card)}
+.verse{display:block;width:100%;text-align:left;padding:6px 10px 7px;background:transparent}
+.verse:nth-child(even){background:rgba(139,126,104,.055)}
+.verse:active{background:var(--joo-soft)}
+.verse .vt{display:block;font-family:var(--hanja);font-size:16px;letter-spacing:.09em;line-height:1.35;color:var(--ink)}
+.verse .vl{display:flex;align-items:baseline;gap:7px;margin-top:1px;flex-wrap:wrap}
+.verse .vd{font-family:var(--serif);font-size:11px;color:var(--joo-ink);font-weight:700;letter-spacing:0}
+.verse .vz{font-family:var(--hanja);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.verse .vp{font-size:10px;color:var(--jade);letter-spacing:0}
+.pmean{margin:11px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.pmean b{display:inline-block;margin-right:5px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--paper);background:var(--joo);padding:1px 6px;border-radius:4px;vertical-align:1.5px}
+.papp{margin:7px 0 0;padding-left:9px;border-left:2px solid var(--line);font-size:11px;line-height:1.6;color:var(--ink-3);letter-spacing:-.01em}
+.papp b{display:inline-block;margin-right:5px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);background:rgba(139,126,104,.18);padding:1px 6px;border-radius:4px;vertical-align:1.5px}
+
+/* ---------- 사자성어 · 중국 실제 표현 ---------- */
+.izh{margin-top:9px;padding:8px 9px 8px;border-radius:10px;border:1px solid rgba(63,107,87,.30);background:var(--jade-soft)}
+.izh-top{display:flex;align-items:center;gap:7px;min-width:0}
+.izh .zw2{flex:none;font-family:var(--hanja);font-size:16px;letter-spacing:.06em;line-height:1.2;color:var(--ink)}
+.izh .zp2{min-width:0;font-size:10.5px;color:var(--jade);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.izh .spk{margin-left:auto;padding:4px 8px;font-size:10.5px;background:var(--card)}
+.izh-n{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+
 /* ---------- 🏎️ 스피드 레이싱 ---------- */
 /* ============================================================
    🏎️ 스피드 레이싱 — 20게이트 타임어택
@@ -620,10 +723,12 @@ body.sheet-open #stage{overflow:hidden}
 .rq-top{display:flex;align-items:center;gap:6px;margin-bottom:1px}
 .rq-ask{flex:1;min-width:0;font-size:11px;font-weight:750;color:var(--ink-3);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rq-no{flex:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--joo)}
-.rq-body{display:flex;align-items:center;justify-content:center;min-height:32px;overflow:hidden}
-.rq-body .g{font-family:var(--hanja);font-size:38px;line-height:1.12;font-weight:500;letter-spacing:.06em;color:var(--ink)}
-.rq-body .t{font-family:var(--serif);font-size:15px;line-height:1.45;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-align:center;word-break:keep-all}
-.rq-body .t.long{font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.5;color:var(--ink-2)}
+.rq-body{display:flex;align-items:center;justify-content:center;min-height:48px;padding:2px 0 3px;overflow:hidden}
+.rq-body .g{font-family:var(--hanja);font-size:40px;line-height:1.1;font-weight:600;letter-spacing:.05em;color:var(--ink)}
+.rq-body .g.multi{font-size:33px;letter-spacing:.03em}
+.rq-body .t{font-family:var(--serif);font-size:28px;line-height:1.28;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-align:center;word-break:keep-all}
+.rq-body .t.mid{font-size:21px;line-height:1.38;font-weight:750}
+.rq-body .t.long{font-family:var(--sans);font-size:18.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:var(--ink)}
 
 /* 정답/오답/페널티 플래시 */
 #raceFx{position:absolute;left:0;right:0;top:34%;z-index:5;display:flex;justify-content:center;pointer-events:none}
@@ -696,6 +801,10 @@ body.sheet-open #stage{overflow:hidden}
 .ropt.glyph{justify-content:center;gap:8px;min-height:60px}
 .ropt.glyph .v{flex:none;font-family:var(--hanja);font-size:30px;font-weight:500;letter-spacing:.04em;line-height:1.1}
 .ropt.glyph .sub{flex:none}
+#raceOpts.wide{grid-template-columns:1fr}
+.ropt.glyph.wide{justify-content:flex-start;min-height:50px;padding:5px 10px}
+.ropt.glyph.wide .v{font-size:26px;letter-spacing:.02em}
+.ropt.glyph.wide .sub{margin-left:auto;font-size:11px}
 .ropt.long{min-height:42px;padding:4px 8px}
 .ropt.long .v{font-size:11.5px;font-weight:600;line-height:1.32}
 #raceOpts.long .ropt .k{width:17px;height:17px;font-size:9px}
@@ -804,8 +913,60 @@ body.sheet-open #stage{overflow:hidden}
 <div id="app">
   <main id="stage">
 
+    <!-- ========== 0. 홈 로비 ========== -->
+    <section class="page on" id="page-home" aria-label="홈">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">漢字 · 四字成語 · 中國語</p>
+            <h1>한자 · 사자성어 · 중국어</h1>
+            <p class="hero-sub">8급부터 5급까지 100자, 하루 10분</p>
+          </div>
+          <span class="hero-seal" aria-hidden="true">漢</span>
+        </div>
+        <div class="hero-prog">
+          <div class="hp-top"><span>익힌 한자</span><b id="homeLearned">0<span>/100</span></b></div>
+          <div class="hp-bar"><i id="homeBar"></i></div>
+        </div>
+        <div class="hero-stats">
+          <div><b id="homeStars">0</b><span>즐겨찾기</span></div>
+          <div><b id="homeWrong">0</b><span>오답노트</span></div>
+          <div><b id="homeRace">—</b><span>최고 레이싱</span></div>
+        </div>
+      </div>
+
+      <div class="modes" id="homeModes">
+        <button class="mcard" data-go="hanja">
+          <span class="mi" aria-hidden="true">漢</span>
+          <span class="mt"><b>한자 100자</b><span>8~5급 · 번체·간체·병음·발음</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="mcard jade" data-go="idiom">
+          <span class="mi" aria-hidden="true">四</span>
+          <span class="mt"><b>사자성어 50</b><span>성어 · 중국 실제 표현 · 발음</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="mcard gold" data-go="poem">
+          <span class="mi" aria-hidden="true">唐</span>
+          <span class="mt"><b>한시 낭송</b><span>당시 10선 · 병음 · 낭송 듣기</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="mcard ink" data-go="race">
+          <span class="mi" aria-hidden="true">車</span>
+          <span class="mt"><b>스피드 레이싱</b><span>20게이트 타임어택 복습</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="mcard wine" data-go="quiz">
+          <span class="mi" aria-hidden="true">問</span>
+          <span class="mt"><b>퀴즈 &amp; 오답노트</b><span id="homeQSub">10문제 한 판 · 틀린 문제 모아 풀기</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <p class="lobby-foot">한자 100자 · 사자성어 50 · 당시 10편 · 모두 🔊 발음</p>
+    </section>
+
     <!-- ========== 1. 한자 ========== -->
-    <section class="page on" id="page-hanja" aria-label="한자">
+    <section class="page" id="page-hanja" aria-label="한자">
       <div class="tabhead">
         <span class="seal" aria-hidden="true">漢</span>
         <div class="thtext">
@@ -965,10 +1126,26 @@ body.sheet-open #stage{overflow:hidden}
       </div>
     </section>
 
+    <!-- ========== 5. 당시 10선 ========== -->
+    <section class="page" id="page-poem" aria-label="당시 10선">
+      <div class="tabhead">
+        <button class="backbtn" id="poemBack" aria-label="홈으로">‹</button>
+        <span class="seal" aria-hidden="true">唐</span>
+        <div class="thtext">
+          <h2>당시 10선</h2>
+          <p>唐의 명시 · 번체·독음·간체·병음 · 🔊 낭송</p>
+        </div>
+      </div>
+      <div class="plist" id="pList"></div>
+    </section>
+
   </main>
 
   <nav id="tabs" role="tablist" aria-label="화면 선택">
-    <button class="tab on" data-tab="hanja" role="tab" aria-selected="true">
+    <button class="tab on" data-tab="home" role="tab" aria-selected="true">
+      <span class="ti" aria-hidden="true">家</span><span class="tl">홈</span>
+    </button>
+    <button class="tab" data-tab="hanja" role="tab" aria-selected="false">
       <span class="ti" aria-hidden="true">漢</span><span class="tl">한자</span>
     </button>
     <button class="tab" data-tab="idiom" role="tab" aria-selected="false">
@@ -1068,8 +1245,8 @@ if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]
 'use strict';
 
 /* ================= 데이터 ================= */
-const DATA = {"hanja":[{"trad":"一","simp":"一","hun":"한","eum":"일","grade":"8급","radical":"一","radicalKo":"한일","strokes":1,"pinyin":"yī","krWords":["일일(一日)","일생(一生)","일월(一月)"],"zhWords":[{"w":"一定","py":"yīdìng","mean":"반드시"},{"w":"一个","py":"yīgè","mean":"하나"}]},{"trad":"二","simp":"二","hun":"두","eum":"이","grade":"8급","radical":"二","radicalKo":"두이","strokes":2,"pinyin":"èr","krWords":["이월(二月)","이중(二重)","이인(二人)"],"zhWords":[{"w":"二月","py":"èryuè","mean":"이월"},{"w":"二十","py":"èrshí","mean":"스물"}]},{"trad":"三","simp":"三","hun":"석","eum":"삼","grade":"8급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"sān","krWords":["삼월(三月)","삼인(三人)","삼각(三角)"],"zhWords":[{"w":"三月","py":"sānyuè","mean":"삼월"},{"w":"三十","py":"sānshí","mean":"서른"}]},{"trad":"四","simp":"四","hun":"넉","eum":"사","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":5,"pinyin":"sì","krWords":["사계절(四季節)","사방(四方)","사월(四月)"],"zhWords":[{"w":"四季","py":"sìjì","mean":"사계절"},{"w":"四十","py":"sìshí","mean":"마흔"}]},{"trad":"五","simp":"五","hun":"다섯","eum":"오","grade":"8급","radical":"二","radicalKo":"두이","strokes":4,"pinyin":"wǔ","krWords":["오월(五月)","오색(五色)","오십(五十)"],"zhWords":[{"w":"五月","py":"wǔyuè","mean":"오월"},{"w":"五十","py":"wǔshí","mean":"쉰"}]},{"trad":"六","simp":"六","hun":"여섯","eum":"육","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":4,"pinyin":"liù","krWords":["육월(六月)","육감(六感)","육십(六十)"],"zhWords":[{"w":"六月","py":"liùyuè","mean":"유월"},{"w":"六十","py":"liùshí","mean":"예순"}]},{"trad":"七","simp":"七","hun":"일곱","eum":"칠","grade":"8급","radical":"一","radicalKo":"한일","strokes":2,"pinyin":"qī","krWords":["칠월(七月)","칠색(七色)","칠십(七十)"],"zhWords":[{"w":"七月","py":"qīyuè","mean":"칠월"},{"w":"七十","py":"qīshí","mean":"일흔"}]},{"trad":"八","simp":"八","hun":"여덟","eum":"팔","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":2,"pinyin":"bā","krWords":["팔월(八月)","팔방(八方)","팔십(八十)"],"zhWords":[{"w":"八月","py":"bāyuè","mean":"팔월"},{"w":"八十","py":"bāshí","mean":"여든"}]},{"trad":"九","simp":"九","hun":"아홉","eum":"구","grade":"8급","radical":"乙","radicalKo":"새을","strokes":2,"pinyin":"jiǔ","krWords":["구월(九月)","구십(九十)","구년(九年)"],"zhWords":[{"w":"九月","py":"jiǔyuè","mean":"구월"},{"w":"九十","py":"jiǔshí","mean":"아흔"}]},{"trad":"十","simp":"十","hun":"열","eum":"십","grade":"8급","radical":"十","radicalKo":"열십","strokes":2,"pinyin":"shí","krWords":["십년(十年)","십월(十月)","십분(十分)"],"zhWords":[{"w":"十月","py":"shíyuè","mean":"시월"},{"w":"十分","py":"shífēn","mean":"충분히"}]},{"trad":"年","simp":"年","hun":"해","eum":"년","grade":"8급","radical":"干","radicalKo":"방패간","strokes":6,"pinyin":"nián","krWords":["작년(昨年)","신년(新年)","연말(年末)"],"zhWords":[{"w":"今年","py":"jīnnián","mean":"올해"},{"w":"去年","py":"qùnián","mean":"작년"}]},{"trad":"月","simp":"月","hun":"달","eum":"월","grade":"8급","radical":"月","radicalKo":"달월","strokes":4,"pinyin":"yuè","krWords":["월요일(月曜日)","정월(正月)","월급(月給)"],"zhWords":[{"w":"月亮","py":"yuèliang","mean":"달"},{"w":"一月","py":"yīyuè","mean":"일월"}]},{"trad":"日","simp":"日","hun":"날","eum":"일","grade":"8급","radical":"日","radicalKo":"날일","strokes":4,"pinyin":"rì","krWords":["일요일(日曜日)","생일(生日)","일기(日記)"],"zhWords":[{"w":"日本","py":"Rìběn","mean":"일본"},{"w":"生日","py":"shēngrì","mean":"생일"}]},{"trad":"大","simp":"大","hun":"큰","eum":"대","grade":"8급","radical":"大","radicalKo":"큰대","strokes":3,"pinyin":"dà","krWords":["대문(大門)","대학(大學)","대왕(大王)"],"zhWords":[{"w":"大学","py":"dàxué","mean":"대학"},{"w":"大人","py":"dàren","mean":"어른"}]},{"trad":"小","simp":"小","hun":"작을","eum":"소","grade":"8급","radical":"小","radicalKo":"작을소","strokes":3,"pinyin":"xiǎo","krWords":["소학(小學)","소인(小人)","소수(小數)"],"zhWords":[{"w":"小学","py":"xiǎoxué","mean":"초등학교"},{"w":"小心","py":"xiǎoxīn","mean":"조심하다"}]},{"trad":"中","simp":"中","hun":"가운데","eum":"중","grade":"8급","radical":"丨","radicalKo":"뚫을곤","strokes":4,"pinyin":"zhōng","krWords":["중국(中國)","중간(中間)","중심(中心)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"中心","py":"zhōngxīn","mean":"중심"}]},{"trad":"山","simp":"山","hun":"뫼","eum":"산","grade":"8급","radical":"山","radicalKo":"뫼산","strokes":3,"pinyin":"shān","krWords":["등산(登山)","산맥(山脈)","산수(山水)"],"zhWords":[{"w":"山水","py":"shānshuǐ","mean":"산수(풍경)"},{"w":"高山","py":"gāoshān","mean":"높은 산"}]},{"trad":"水","simp":"水","hun":"물","eum":"수","grade":"8급","radical":"水","radicalKo":"물수","strokes":4,"pinyin":"shuǐ","krWords":["수요일(水曜日)","홍수(洪水)","수영(水泳)"],"zhWords":[{"w":"水果","py":"shuǐguǒ","mean":"과일"},{"w":"开水","py":"kāishuǐ","mean":"끓인 물"}]},{"trad":"木","simp":"木","hun":"나무","eum":"목","grade":"8급","radical":"木","radicalKo":"나무목","strokes":4,"pinyin":"mù","krWords":["목요일(木曜日)","수목(樹木)","목재(木材)"],"zhWords":[{"w":"木头","py":"mùtou","mean":"나무(재목)"},{"w":"树木","py":"shùmù","mean":"수목"}]},{"trad":"學","simp":"学","hun":"배울","eum":"학","grade":"8급","radical":"子","radicalKo":"아들자","strokes":16,"pinyin":"xué","krWords":["학교(學校)","학생(學生)","수학(數學)"],"zhWords":[{"w":"学习","py":"xuéxí","mean":"공부하다"},{"w":"学生","py":"xuésheng","mean":"학생"}]},{"trad":"國","simp":"国","hun":"나라","eum":"국","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":11,"pinyin":"guó","krWords":["국가(國家)","한국(韓國)","외국(外國)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"国家","py":"guójiā","mean":"국가"}]},{"trad":"東","simp":"东","hun":"동녘","eum":"동","grade":"8급","radical":"木","radicalKo":"나무목","strokes":8,"pinyin":"dōng","krWords":["동방(東方)","동해(東海)","동양(東洋)"],"zhWords":[{"w":"东边","py":"dōngbian","mean":"동쪽"},{"w":"东西","py":"dōngxi","mean":"물건"}]},{"trad":"門","simp":"门","hun":"문","eum":"문","grade":"8급","radical":"門","radicalKo":"문문","strokes":8,"pinyin":"mén","krWords":["대문(大門)","출입문(出入門)","전문(專門)"],"zhWords":[{"w":"大门","py":"dàmén","mean":"대문"},{"w":"门口","py":"ménkǒu","mean":"문 어귀"}]},{"trad":"長","simp":"长","hun":"길","eum":"장","grade":"8급","radical":"長","radicalKo":"길장","strokes":8,"pinyin":"cháng · zhǎng","krWords":["장기(長期)","성장(成長)","교장(校長)"],"zhWords":[{"w":"很长","py":"hěn cháng","mean":"아주 길다"},{"w":"校长","py":"xiàozhǎng","mean":"교장"}]},{"trad":"韓","simp":"韩","hun":"나라","eum":"한","grade":"8급","radical":"韋","radicalKo":"가죽위","strokes":17,"pinyin":"hán","krWords":["한국(韓國)","한반도(韓半島)","대한(大韓)"],"zhWords":[{"w":"韩国","py":"Hánguó","mean":"한국"},{"w":"韩语","py":"Hányǔ","mean":"한국어"}]},{"trad":"時","simp":"时","hun":"때","eum":"시","grade":"7급","radical":"日","radicalKo":"날일","strokes":10,"pinyin":"shí","krWords":["시간(時間)","시대(時代)","시계(時計)"],"zhWords":[{"w":"时候","py":"shíhou","mean":"때"},{"w":"小时","py":"xiǎoshí","mean":"시간"}]},{"trad":"車","simp":"车","hun":"수레","eum":"차","grade":"7급","radical":"車","radicalKo":"수레차","strokes":7,"pinyin":"chē","krWords":["자동차(自動車)","기차(汽車)","주차(駐車)"],"zhWords":[{"w":"汽车","py":"qìchē","mean":"자동차"},{"w":"火车","py":"huǒchē","mean":"기차"}]},{"trad":"氣","simp":"气","hun":"기운","eum":"기","grade":"7급","radical":"气","radicalKo":"기운기","strokes":10,"pinyin":"qì","krWords":["공기(空氣)","기분(氣分)","인기(人氣)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"生气","py":"shēngqì","mean":"화나다"}]},{"trad":"記","simp":"记","hun":"기록할","eum":"기","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":10,"pinyin":"jì","krWords":["기록(記錄)","일기(日記)","기억(記憶)"],"zhWords":[{"w":"记得","py":"jìde","mean":"기억하다"},{"w":"日记","py":"rìjì","mean":"일기"}]},{"trad":"來","simp":"来","hun":"올","eum":"래","grade":"7급","radical":"人","radicalKo":"사람인","strokes":8,"pinyin":"lái","krWords":["미래(未來)","본래(本來)","왕래(往來)"],"zhWords":[{"w":"回来","py":"huílái","mean":"돌아오다"},{"w":"原来","py":"yuánlái","mean":"원래"}]},{"trad":"問","simp":"问","hun":"물을","eum":"문","grade":"7급","radical":"口","radicalKo":"입구","strokes":11,"pinyin":"wèn","krWords":["질문(質問)","문제(問題)","문답(問答)"],"zhWords":[{"w":"问题","py":"wèntí","mean":"문제"},{"w":"请问","py":"qǐngwèn","mean":"실례지만"}]},{"trad":"語","simp":"语","hun":"말씀","eum":"어","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":14,"pinyin":"yǔ","krWords":["언어(言語)","어학(語學)","국어(國語)"],"zhWords":[{"w":"语言","py":"yǔyán","mean":"언어"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"動","simp":"动","hun":"움직일","eum":"동","grade":"7급","radical":"力","radicalKo":"힘력","strokes":11,"pinyin":"dòng","krWords":["운동(運動)","활동(活動)","감동(感動)"],"zhWords":[{"w":"运动","py":"yùndòng","mean":"운동"},{"w":"动物","py":"dòngwù","mean":"동물"}]},{"trad":"電","simp":"电","hun":"번개","eum":"전","grade":"7급","radical":"雨","radicalKo":"비우","strokes":13,"pinyin":"diàn","krWords":["전화(電話)","전기(電氣)","발전(發電)"],"zhWords":[{"w":"电话","py":"diànhuà","mean":"전화"},{"w":"电脑","py":"diànnǎo","mean":"컴퓨터"}]},{"trad":"農","simp":"农","hun":"농사","eum":"농","grade":"7급","radical":"辰","radicalKo":"별진","strokes":13,"pinyin":"nóng","krWords":["농업(農業)","농민(農民)","농촌(農村)"],"zhWords":[{"w":"农民","py":"nóngmín","mean":"농민"},{"w":"农业","py":"nóngyè","mean":"농업"}]},{"trad":"場","simp":"场","hun":"마당","eum":"장","grade":"7급","radical":"土","radicalKo":"흙토","strokes":12,"pinyin":"chǎng","krWords":["시장(市場)","운동장(運動場)","장소(場所)"],"zhWords":[{"w":"机场","py":"jīchǎng","mean":"공항"},{"w":"广场","py":"guǎngchǎng","mean":"광장"}]},{"trad":"漢","simp":"汉","hun":"한수","eum":"한","grade":"7급","radical":"水","radicalKo":"물수","strokes":14,"pinyin":"hàn","krWords":["한자(漢字)","한강(漢江)","한문(漢文)"],"zhWords":[{"w":"汉字","py":"Hànzì","mean":"한자"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"話","simp":"话","hun":"말씀","eum":"화","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":13,"pinyin":"huà","krWords":["회화(會話)","전화(電話)","대화(對話)"],"zhWords":[{"w":"说话","py":"shuōhuà","mean":"말하다"},{"w":"电话","py":"diànhuà","mean":"전화"}]},{"trad":"天","simp":"天","hun":"하늘","eum":"천","grade":"7급","radical":"大","radicalKo":"큰대","strokes":4,"pinyin":"tiān","krWords":["천국(天國)","천재(天才)","천지(天地)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"今天","py":"jīntiān","mean":"오늘"}]},{"trad":"上","simp":"上","hun":"윗","eum":"상","grade":"7급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"shàng","krWords":["상하(上下)","지상(地上)","상급(上級)"],"zhWords":[{"w":"上面","py":"shàngmiàn","mean":"위쪽"},{"w":"早上","py":"zǎoshang","mean":"아침"}]},{"trad":"下","simp":"下","hun":"아래","eum":"하","grade":"7급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"xià","krWords":["하반기(下半期)","지하(地下)","하급(下級)"],"zhWords":[{"w":"下面","py":"xiàmiàn","mean":"아래쪽"},{"w":"下课","py":"xiàkè","mean":"수업이 끝나다"}]},{"trad":"空","simp":"空","hun":"빌","eum":"공","grade":"7급","radical":"穴","radicalKo":"구멍혈","strokes":8,"pinyin":"kōng","krWords":["공기(空氣)","공항(空港)","공간(空間)"],"zhWords":[{"w":"空气","py":"kōngqì","mean":"공기"},{"w":"天空","py":"tiānkōng","mean":"하늘"}]},{"trad":"名","simp":"名","hun":"이름","eum":"명","grade":"7급","radical":"口","radicalKo":"입구","strokes":6,"pinyin":"míng","krWords":["성명(姓名)","명사(名詞)","유명(有名)"],"zhWords":[{"w":"名字","py":"míngzi","mean":"이름"},{"w":"有名","py":"yǒumíng","mean":"유명하다"}]},{"trad":"力","simp":"力","hun":"힘","eum":"력","grade":"7급","radical":"力","radicalKo":"힘력","strokes":2,"pinyin":"lì","krWords":["노력(努力)","체력(體力)","능력(能力)"],"zhWords":[{"w":"努力","py":"nǔlì","mean":"노력하다"},{"w":"力气","py":"lìqi","mean":"힘"}]},{"trad":"方","simp":"方","hun":"모","eum":"방","grade":"7급","radical":"方","radicalKo":"모방","strokes":4,"pinyin":"fāng","krWords":["방향(方向)","방면(方面)","지방(地方)"],"zhWords":[{"w":"方向","py":"fāngxiàng","mean":"방향"},{"w":"地方","py":"dìfang","mean":"곳"}]},{"trad":"物","simp":"物","hun":"물건","eum":"물","grade":"7급","radical":"牛","radicalKo":"소우","strokes":8,"pinyin":"wù","krWords":["물건(物件)","동물(動物)","인물(人物)"],"zhWords":[{"w":"动物","py":"dòngwù","mean":"동물"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"事","simp":"事","hun":"일","eum":"사","grade":"7급","radical":"亅","radicalKo":"갈고리궐","strokes":8,"pinyin":"shì","krWords":["사건(事件)","사업(事業)","사정(事情)"],"zhWords":[{"w":"事情","py":"shìqing","mean":"일"},{"w":"故事","py":"gùshi","mean":"이야기"}]},{"trad":"市","simp":"市","hun":"저자","eum":"시","grade":"7급","radical":"巾","radicalKo":"수건건","strokes":5,"pinyin":"shì","krWords":["시장(市場)","도시(都市)","시민(市民)"],"zhWords":[{"w":"城市","py":"chéngshì","mean":"도시"},{"w":"市场","py":"shìchǎng","mean":"시장"}]},{"trad":"食","simp":"食","hun":"먹을","eum":"식","grade":"7급","radical":"食","radicalKo":"밥식","strokes":9,"pinyin":"shí","krWords":["식사(食事)","음식(飮食)","식당(食堂)"],"zhWords":[{"w":"吃饭","py":"chīfàn","mean":"밥을 먹다"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"安","simp":"安","hun":"편안","eum":"안","grade":"7급","radical":"宀","radicalKo":"갓머리","strokes":6,"pinyin":"ān","krWords":["안전(安全)","안심(安心)","평안(平安)"],"zhWords":[{"w":"安全","py":"ānquán","mean":"안전"},{"w":"安心","py":"ānxīn","mean":"안심"}]},{"trad":"開","simp":"开","hun":"열","eum":"개","grade":"6급","radical":"門","radicalKo":"문문","strokes":12,"pinyin":"kāi","krWords":["개학(開學)","공개(公開)","개발(開發)"],"zhWords":[{"w":"打开","py":"dǎkāi","mean":"열다"},{"w":"开始","py":"kāishǐ","mean":"시작하다"}]},{"trad":"感","simp":"感","hun":"느낄","eum":"감","grade":"6급","radical":"心","radicalKo":"마음심","strokes":13,"pinyin":"gǎn","krWords":["감동(感動)","감정(感情)","감사(感謝)"],"zhWords":[{"w":"感谢","py":"gǎnxiè","mean":"감사하다"},{"w":"感觉","py":"gǎnjué","mean":"느낌"}]},{"trad":"計","simp":"计","hun":"셀","eum":"계","grade":"6급","radical":"言","radicalKo":"말씀언","strokes":9,"pinyin":"jì","krWords":["계산(計算)","계획(計劃)","설계(設計)"],"zhWords":[{"w":"计划","py":"jìhuà","mean":"계획"},{"w":"计算","py":"jìsuàn","mean":"계산"}]},{"trad":"高","simp":"高","hun":"높을","eum":"고","grade":"6급","radical":"高","radicalKo":"높을고","strokes":10,"pinyin":"gāo","krWords":["고도(高度)","최고(最高)","고등(高等)"],"zhWords":[{"w":"高兴","py":"gāoxìng","mean":"기쁘다"},{"w":"高中","py":"gāozhōng","mean":"고등학교"}]},{"trad":"共","simp":"共","hun":"함께","eum":"공","grade":"6급","radical":"八","radicalKo":"여덟팔","strokes":6,"pinyin":"gòng","krWords":["공동(共同)","공유(共有)","공화(共和)"],"zhWords":[{"w":"共同","py":"gòngtóng","mean":"공동"},{"w":"公共","py":"gōnggòng","mean":"공공"}]},{"trad":"書","simp":"书","hun":"글","eum":"서","grade":"6급","radical":"曰","radicalKo":"가로왈","strokes":10,"pinyin":"shū","krWords":["서재(書齋)","도서(圖書)","서점(書店)"],"zhWords":[{"w":"书店","py":"shūdiàn","mean":"서점"},{"w":"看书","py":"kànshū","mean":"책을 보다"}]},{"trad":"讀","simp":"读","hun":"읽을","eum":"독","grade":"6급","radical":"言","radicalKo":"말씀언","strokes":22,"pinyin":"dú","krWords":["독서(讀書)","낭독(朗讀)","구독(購讀)"],"zhWords":[{"w":"读书","py":"dúshū","mean":"책을 읽다"},{"w":"朗读","py":"lǎngdú","mean":"소리 내어 읽다"}]},{"trad":"聞","simp":"闻","hun":"들을","eum":"문","grade":"6급","radical":"耳","radicalKo":"귀이","strokes":14,"pinyin":"wén","krWords":["신문(新聞)","견문(見聞)","풍문(風聞)"],"zhWords":[{"w":"新闻","py":"xīnwén","mean":"뉴스"},{"w":"闻名","py":"wénmíng","mean":"유명하다"}]},{"trad":"多","simp":"多","hun":"많을","eum":"다","grade":"6급","radical":"夕","radicalKo":"저녁석","strokes":6,"pinyin":"duō","krWords":["다수(多數)","과다(過多)","다량(多量)"],"zhWords":[{"w":"很多","py":"hěnduō","mean":"많다"},{"w":"多少","py":"duōshao","mean":"얼마"}]},{"trad":"近","simp":"近","hun":"가까울","eum":"근","grade":"6급","radical":"辵","radicalKo":"책받침","strokes":8,"pinyin":"jìn","krWords":["근처(近處)","최근(最近)","접근(接近)"],"zhWords":[{"w":"附近","py":"fùjìn","mean":"근처"},{"w":"最近","py":"zuìjìn","mean":"최근"}]},{"trad":"對","simp":"对","hun":"대할","eum":"대","grade":"6급","radical":"寸","radicalKo":"마디촌","strokes":14,"pinyin":"duì","krWords":["대답(對答)","반대(反對)","대상(對象)"],"zhWords":[{"w":"对","py":"duì","mean":"맞다"},{"w":"对面","py":"duìmiàn","mean":"맞은편"}]},{"trad":"藥","simp":"药","hun":"약","eum":"약","grade":"6급","radical":"艸","radicalKo":"초두머리","strokes":19,"pinyin":"yào","krWords":["약국(藥局)","의약(醫藥)","약효(藥效)"],"zhWords":[{"w":"药","py":"yào","mean":"약"},{"w":"药店","py":"yàodiàn","mean":"약국"}]},{"trad":"陽","simp":"阳","hun":"볕","eum":"양","grade":"6급","radical":"阜","radicalKo":"좌부변","strokes":12,"pinyin":"yáng","krWords":["태양(太陽)","양지(陽地)","음양(陰陽)"],"zhWords":[{"w":"太阳","py":"tàiyáng","mean":"해"},{"w":"阳光","py":"yángguāng","mean":"햇빛"}]},{"trad":"業","simp":"业","hun":"업","eum":"업","grade":"6급","radical":"木","radicalKo":"나무목","strokes":13,"pinyin":"yè","krWords":["산업(産業)","직업(職業)","학업(學業)"],"zhWords":[{"w":"作业","py":"zuòyè","mean":"숙제"},{"w":"毕业","py":"bìyè","mean":"졸업"}]},{"trad":"銀","simp":"银","hun":"은","eum":"은","grade":"6급","radical":"金","radicalKo":"쇠금","strokes":14,"pinyin":"yín","krWords":["은행(銀行)","은화(銀貨)","수은(水銀)"],"zhWords":[{"w":"银行","py":"yínháng","mean":"은행"},{"w":"银子","py":"yínzi","mean":"은"}]},{"trad":"醫","simp":"医","hun":"의원","eum":"의","grade":"6급","radical":"酉","radicalKo":"닭유","strokes":18,"pinyin":"yī","krWords":["의사(醫師)","의학(醫學)","의원(醫院)"],"zhWords":[{"w":"医生","py":"yīshēng","mean":"의사"},{"w":"医院","py":"yīyuàn","mean":"병원"}]},{"trad":"戰","simp":"战","hun":"싸울","eum":"전","grade":"6급","radical":"戈","radicalKo":"창과","strokes":16,"pinyin":"zhàn","krWords":["전쟁(戰爭)","전투(戰鬪)","도전(挑戰)"],"zhWords":[{"w":"战争","py":"zhànzhēng","mean":"전쟁"},{"w":"挑战","py":"tiǎozhàn","mean":"도전"}]},{"trad":"會","simp":"会","hun":"모일","eum":"회","grade":"6급","radical":"曰","radicalKo":"가로왈","strokes":13,"pinyin":"huì","krWords":["회의(會議)","사회(社會)","기회(機會)"],"zhWords":[{"w":"会议","py":"huìyì","mean":"회의"},{"w":"学会","py":"xuéhuì","mean":"배워 익히다"}]},{"trad":"風","simp":"风","hun":"바람","eum":"풍","grade":"6급","radical":"風","radicalKo":"바람풍","strokes":9,"pinyin":"fēng","krWords":["풍경(風景)","강풍(強風)","풍속(風俗)"],"zhWords":[{"w":"风","py":"fēng","mean":"바람"},{"w":"风景","py":"fēngjǐng","mean":"풍경"}]},{"trad":"病","simp":"病","hun":"병","eum":"병","grade":"6급","radical":"疒","radicalKo":"병질엄","strokes":10,"pinyin":"bìng","krWords":["병원(病院)","질병(疾病)","병세(病勢)"],"zhWords":[{"w":"生病","py":"shēngbìng","mean":"병이 나다"},{"w":"病人","py":"bìngrén","mean":"환자"}]},{"trad":"死","simp":"死","hun":"죽을","eum":"사","grade":"6급","radical":"歹","radicalKo":"죽을사변","strokes":6,"pinyin":"sǐ","krWords":["사망(死亡)","사수(死守)","생사(生死)"],"zhWords":[{"w":"死","py":"sǐ","mean":"죽다"},{"w":"生死","py":"shēngsǐ","mean":"생사"}]},{"trad":"石","simp":"石","hun":"돌","eum":"석","grade":"6급","radical":"石","radicalKo":"돌석","strokes":5,"pinyin":"shí","krWords":["석유(石油)","보석(寶石)","석공(石工)"],"zhWords":[{"w":"石头","py":"shítou","mean":"돌"},{"w":"石油","py":"shíyóu","mean":"석유"}]},{"trad":"始","simp":"始","hun":"비로소","eum":"시","grade":"6급","radical":"女","radicalKo":"계집녀","strokes":8,"pinyin":"shǐ","krWords":["시작(始作)","시조(始祖)","원시(原始)"],"zhWords":[{"w":"开始","py":"kāishǐ","mean":"시작하다"},{"w":"始终","py":"shǐzhōng","mean":"시종일관"}]},{"trad":"式","simp":"式","hun":"법","eum":"식","grade":"6급","radical":"弋","radicalKo":"주살익","strokes":6,"pinyin":"shì","krWords":["방식(方式)","형식(形式)","공식(公式)"],"zhWords":[{"w":"方式","py":"fāngshì","mean":"방식"},{"w":"公式","py":"gōngshì","mean":"공식"}]},{"trad":"頭","simp":"头","hun":"머리","eum":"두","grade":"6급","radical":"頁","radicalKo":"머리혈","strokes":16,"pinyin":"tóu","krWords":["두통(頭痛)","선두(先頭)","두뇌(頭腦)"],"zhWords":[{"w":"头发","py":"tóufa","mean":"머리카락"},{"w":"开头","py":"kāitóu","mean":"시작 부분"}]},{"trad":"價","simp":"价","hun":"값","eum":"가","grade":"5급","radical":"人","radicalKo":"사람인","strokes":15,"pinyin":"jià","krWords":["가격(價格)","평가(評價)","가치(價値)"],"zhWords":[{"w":"价格","py":"jiàgé","mean":"가격"},{"w":"价钱","py":"jiàqian","mean":"값"}]},{"trad":"馬","simp":"马","hun":"말","eum":"마","grade":"5급","radical":"馬","radicalKo":"말마","strokes":10,"pinyin":"mǎ","krWords":["마차(馬車)","경마(競馬)","목마(木馬)"],"zhWords":[{"w":"马上","py":"mǎshàng","mean":"곧"},{"w":"骑马","py":"qímǎ","mean":"말을 타다"}]},{"trad":"魚","simp":"鱼","hun":"물고기","eum":"어","grade":"5급","radical":"魚","radicalKo":"물고기어","strokes":11,"pinyin":"yú","krWords":["어류(魚類)","인어(人魚)","금어(金魚)"],"zhWords":[{"w":"金鱼","py":"jīnyú","mean":"금붕어"},{"w":"鱼肉","py":"yúròu","mean":"생선 살"}]},{"trad":"見","simp":"见","hun":"볼","eum":"견","grade":"5급","radical":"見","radicalKo":"볼견","strokes":7,"pinyin":"jiàn","krWords":["견문(見聞)","의견(意見)","발견(發見)"],"zhWords":[{"w":"看见","py":"kànjiàn","mean":"보다"},{"w":"意见","py":"yìjiàn","mean":"의견"}]},{"trad":"過","simp":"过","hun":"지날","eum":"과","grade":"5급","radical":"辵","radicalKo":"책받침","strokes":13,"pinyin":"guò","krWords":["과거(過去)","통과(通過)","과속(過速)"],"zhWords":[{"w":"过去","py":"guòqù","mean":"과거"},{"w":"经过","py":"jīngguò","mean":"지나가다"}]},{"trad":"相","simp":"相","hun":"서로","eum":"상","grade":"5급","radical":"目","radicalKo":"눈목","strokes":9,"pinyin":"xiāng · xiàng","krWords":["상대(相對)","상담(相談)","이상(異常)"],"zhWords":[{"w":"相同","py":"xiāngtóng","mean":"같다"},{"w":"互相","py":"hùxiāng","mean":"서로"}]},{"trad":"熱","simp":"热","hun":"더울","eum":"열","grade":"5급","radical":"火","radicalKo":"불화","strokes":15,"pinyin":"rè","krWords":["열기(熱氣)","열정(熱情)","발열(發熱)"],"zhWords":[{"w":"热","py":"rè","mean":"덥다"},{"w":"热情","py":"rèqíng","mean":"열정"}]},{"trad":"品","simp":"品","hun":"물건","eum":"품","grade":"5급","radical":"口","radicalKo":"입구","strokes":9,"pinyin":"pǐn","krWords":["상품(商品)","물품(物品)","식품(食品)"],"zhWords":[{"w":"商品","py":"shāngpǐn","mean":"상품"},{"w":"产品","py":"chǎnpǐn","mean":"제품"}]},{"trad":"變","simp":"变","hun":"변할","eum":"변","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":23,"pinyin":"biàn","krWords":["변화(變化)","변경(變更)","변신(變身)"],"zhWords":[{"w":"变化","py":"biànhuà","mean":"변화"},{"w":"变成","py":"biànchéng","mean":"변하다"}]},{"trad":"節","simp":"节","hun":"마디","eum":"절","grade":"5급","radical":"竹","radicalKo":"대죽","strokes":15,"pinyin":"jié","krWords":["계절(季節)","절약(節約)","명절(名節)"],"zhWords":[{"w":"节日","py":"jiérì","mean":"명절"},{"w":"季节","py":"jìjié","mean":"계절"}]},{"trad":"雲","simp":"云","hun":"구름","eum":"운","grade":"5급","radical":"雨","radicalKo":"비우","strokes":12,"pinyin":"yún","krWords":["운무(雲霧)","풍운(風雲)","성운(星雲)"],"zhWords":[{"w":"白云","py":"báiyún","mean":"흰 구름"},{"w":"云彩","py":"yúncai","mean":"구름"}]},{"trad":"鐵","simp":"铁","hun":"쇠","eum":"철","grade":"5급","radical":"金","radicalKo":"쇠금","strokes":21,"pinyin":"tiě","krWords":["철도(鐵道)","지하철(地下鐵)","철광(鐵鑛)"],"zhWords":[{"w":"地铁","py":"dìtiě","mean":"지하철"},{"w":"铁路","py":"tiělù","mean":"철도"}]},{"trad":"買","simp":"买","hun":"살","eum":"매","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":12,"pinyin":"mǎi","krWords":["買入(매입)","購買(구매)","賣買(매매)"],"zhWords":[{"w":"买东西","py":"mǎi dōngxi","mean":"물건을 사다"},{"w":"买书","py":"mǎi shū","mean":"책을 사다"}]},{"trad":"賣","simp":"卖","hun":"팔","eum":"매","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":15,"pinyin":"mài","krWords":["賣出(매출)","販賣(판매)","賣店(매점)"],"zhWords":[{"w":"卖","py":"mài","mean":"팔다"},{"w":"卖完","py":"mài wán","mean":"다 팔리다"}]},{"trad":"無","simp":"无","hun":"없을","eum":"무","grade":"5급","radical":"火","radicalKo":"불화","strokes":12,"pinyin":"wú","krWords":["無料(무료)","無心(무심)","無限(무한)"],"zhWords":[{"w":"没有","py":"méiyǒu","mean":"없다"},{"w":"无用","py":"wúyòng","mean":"쓸모없다"}]},{"trad":"費","simp":"费","hun":"쓸","eum":"비","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":12,"pinyin":"fèi","krWords":["費用(비용)","學費(학비)","消費(소비)"],"zhWords":[{"w":"学费","py":"xuéfèi","mean":"학비"},{"w":"免费","py":"miǎnfèi","mean":"무료"}]},{"trad":"實","simp":"实","hun":"열매","eum":"실","grade":"5급","radical":"宀","radicalKo":"갓머리","strokes":14,"pinyin":"shí","krWords":["實力(실력)","現實(현실)","實驗(실험)"],"zhWords":[{"w":"实在","py":"shízài","mean":"정말"},{"w":"实力","py":"shílì","mean":"실력"}]},{"trad":"關","simp":"关","hun":"관계할","eum":"관","grade":"5급","radical":"門","radicalKo":"문문","strokes":19,"pinyin":"guān","krWords":["關係(관계)","關心(관심)","關門(관문)"],"zhWords":[{"w":"关系","py":"guānxi","mean":"관계"},{"w":"关门","py":"guānmén","mean":"문을 닫다"}]},{"trad":"觀","simp":"观","hun":"볼","eum":"관","grade":"5급","radical":"見","radicalKo":"볼견","strokes":25,"pinyin":"guān","krWords":["觀察(관찰)","觀光(관광)","觀念(관념)"],"zhWords":[{"w":"参观","py":"cānguān","mean":"참관하다"},{"w":"观点","py":"guāndiǎn","mean":"관점"}]},{"trad":"選","simp":"选","hun":"가릴","eum":"선","grade":"5급","radical":"辵","radicalKo":"책받침","strokes":16,"pinyin":"xuǎn","krWords":["選擇(선택)","選擧(선거)","選手(선수)"],"zhWords":[{"w":"选择","py":"xuǎnzé","mean":"선택하다"},{"w":"选手","py":"xuǎnshǒu","mean":"선수"}]},{"trad":"說","simp":"说","hun":"말씀","eum":"설","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":14,"pinyin":"shuō","krWords":["說明(설명)","小說(소설)","學說(학설)"],"zhWords":[{"w":"说话","py":"shuōhuà","mean":"말하다"},{"w":"说明","py":"shuōmíng","mean":"설명하다"}]},{"trad":"課","simp":"课","hun":"공부할","eum":"과","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":15,"pinyin":"kè","krWords":["課業(과업)","功課(공과)","課外(과외)"],"zhWords":[{"w":"上课","py":"shàngkè","mean":"수업하다"},{"w":"课本","py":"kèběn","mean":"교과서"}]},{"trad":"當","simp":"当","hun":"마땅","eum":"당","grade":"5급","radical":"田","radicalKo":"밭전","strokes":13,"pinyin":"dāng","krWords":["當時(당시)","當然(당연)","當番(당번)"],"zhWords":[{"w":"当然","py":"dāngrán","mean":"당연히"},{"w":"当天","py":"dāngtiān","mean":"그날"}]},{"trad":"獨","simp":"独","hun":"홀로","eum":"독","grade":"5급","radical":"犬","radicalKo":"개견","strokes":16,"pinyin":"dú","krWords":["獨立(독립)","獨特(독특)","獨島(독도)"],"zhWords":[{"w":"单独","py":"dāndú","mean":"단독으로"},{"w":"独立","py":"dúlì","mean":"독립"}]},{"trad":"筆","simp":"笔","hun":"붓","eum":"필","grade":"5급","radical":"竹","radicalKo":"대죽","strokes":12,"pinyin":"bǐ","krWords":["筆記(필기)","鉛筆(연필)","筆者(필자)"],"zhWords":[{"w":"铅笔","py":"qiānbǐ","mean":"연필"},{"w":"笔记","py":"bǐjì","mean":"필기"}]}],"idioms":[{"trad":"一石二鳥","simp":"一石二鸟","reading":"일석이조","pinyin":"yī shí èr niǎo","meaning":"돌 하나로 새 두 마리를 잡는다는 뜻. 한 번의 일로 두 가지 이득을 봄.","example":"버스로 가면 시간도 아끼고 돈도 아끼니 일석이조네.","category":"지혜·교훈"},{"trad":"塞翁之馬","simp":"塞翁之马","reading":"새옹지마","pinyin":"sài wēng zhī mǎ","meaning":"변방 노인의 말 이야기. 좋고 나쁜 일은 당장 알 수 없고 서로 바뀔 수 있음.","example":"시험에 떨어졌지만 새옹지마라고, 그 덕에 더 좋은 길을 찾았어.","category":"지혜·교훈"},{"trad":"自業自得","simp":"自业自得","reading":"자업자득","pinyin":"zì yè zì dé","meaning":"자기가 저지른 일의 결과를 자기가 받음.","example":"늦잠을 자고 지각한 건 자업자득이지.","category":"지혜·교훈"},{"trad":"因果應報","simp":"因果应报","reading":"인과응보","pinyin":"yīn guǒ yìng bào","meaning":"원인과 결과가 반드시 서로 맞게 돌아온다는 뜻.","example":"착한 일을 하면 좋은 일이 돌아오는 게 인과응보야.","category":"지혜·교훈"},{"trad":"他山之石","simp":"他山之石","reading":"타산지석","pinyin":"tā shān zhī shí","meaning":"다른 산의 돌도 나를 갈고닦는 데 쓸 수 있음. 남의 잘못이나 경험도 내게 도움이 됨.","example":"옆 반 친구의 실수를 보며 타산지석으로 삼았어.","category":"지혜·교훈"},{"trad":"溫故知新","simp":"温故知新","reading":"온고지신","pinyin":"wēn gù zhī xīn","meaning":"옛것을 익혀 새것을 앎.","example":"작년 문제집을 다시 풀며 온고지신을 실천했어.","category":"지혜·교훈"},{"trad":"青出於藍","simp":"青出于蓝","reading":"청출어람","pinyin":"qīng chū yú lán","meaning":"쪽빛이 남빛보다 더 푸르다는 뜻. 제자가 스승보다 나음.","example":"제자가 스승보다 나은 청출어람의 사례야.","category":"지혜·교훈"},{"trad":"過猶不及","simp":"过犹不及","reading":"과유불급","pinyin":"guò yóu bù jí","meaning":"지나친 것은 모자란 것과 같음.","example":"공부도 과유불급이라, 너무 몰아치면 몸부터 상해.","category":"지혜·교훈"},{"trad":"知足常樂","simp":"知足常乐","reading":"지족상락","pinyin":"zhī zú cháng lè","meaning":"만족할 줄 알면 늘 즐거움.","example":"가진 것에 감사하면 지족상락이라, 마음이 편해져.","category":"지혜·교훈"},{"trad":"亡羊補牢","simp":"亡羊补牢","reading":"망양보뢰","pinyin":"wáng yáng bǔ láo","meaning":"양을 잃고 나서 우리를 고침. 늦었지만 지금이라도 대비함.","example":"이번 시험은 망쳤지만 망양보뢰로 오답노트를 만들자.","category":"지혜·교훈"},{"trad":"一舉兩得","simp":"一举两得","reading":"일거양득","pinyin":"yī jǔ liǎng dé","meaning":"한 가지 일로 두 가지 이득을 봄.","example":"자전거로 통학하면 운동도 되고 교통비도 아끼니 일거양득이야.","category":"지혜·교훈"},{"trad":"愚公移山","simp":"愚公移山","reading":"우공이산","pinyin":"yú gōng yí shān","meaning":"우공이 산을 옮겼다는 뜻. 꾸준히 하면 못 할 일이 없음.","example":"매일 한 자씩 외우면 우공이산처럼 100자가 다 외워져.","category":"노력·끈기"},{"trad":"水滴石穿","simp":"水滴石穿","reading":"수적석천","pinyin":"shuǐ dī shí chuān","meaning":"물방울이 돌을 뚫음. 작은 노력도 계속하면 큰일을 이룸.","example":"하루 10분씩이라도 수적석천이라고 늘겠지.","category":"노력·끈기"},{"trad":"大器晚成","simp":"大器晚成","reading":"대기만성","pinyin":"dà qì wǎn chéng","meaning":"큰 그릇은 늦게 이루어짐. 늦게라도 크게 이룸.","example":"늦게 피는 꽃도 있으니 대기만성일 수 있어.","category":"노력·끈기"},{"trad":"千辛萬苦","simp":"千辛万苦","reading":"천신만고","pinyin":"qiān xīn wàn kǔ","meaning":"온갖 어려움과 고생.","example":"천신만고 끝에 대회에서 상을 받았어.","category":"노력·끈기"},{"trad":"苦盡甘來","simp":"苦尽甘来","reading":"고진감래","pinyin":"kǔ jìn gān lái","meaning":"고생 끝에 즐거움이 옴.","example":"시험 기간이 끝나면 고진감래, 마음껏 놀자.","category":"노력·끈기"},{"trad":"切磋琢磨","simp":"切磋琢磨","reading":"절차탁마","pinyin":"qiē cuō zhuó mó","meaning":"옥을 갈고닦듯 서로 배우고 닦음.","example":"친구와 문제를 서로 설명하며 절차탁마했어.","category":"노력·끈기"},{"trad":"百折不屈","simp":"百折不屈","reading":"백절불굴","pinyin":"bǎi zhé bù qū","meaning":"백 번 꺾여도 굽히지 않음.","example":"넘어져도 다시 일어나는 백절불굴의 마음이 필요해.","category":"노력·끈기"},{"trad":"始終一貫","simp":"始终一贯","reading":"시종일관","pinyin":"shǐ zhōng yī guàn","meaning":"처음부터 끝까지 한결같음.","example":"처음 마음먹은 대로 시종일관 공부했구나.","category":"노력·끈기"},{"trad":"有始有終","simp":"有始有终","reading":"유시유종","pinyin":"yǒu shǐ yǒu zhōng","meaning":"시작한 일은 끝까지 마무리함.","example":"숙제도 유시유종으로 끝까지 해 보자.","category":"노력·끈기"},{"trad":"自强不息","simp":"自强不息","reading":"자강불식","pinyin":"zì qiáng bù xī","meaning":"스스로 힘써 쉬지 않음.","example":"매일 조금씩 자강불식으로 나아가면 돼.","category":"노력·끈기"},{"trad":"螢雪之功","simp":"萤雪之功","reading":"형설지공","pinyin":"yíng xuě zhī gōng","meaning":"반딧불과 눈빛으로 공부해 이룬 공. 어려움 속에서도 쌓은 노력.","example":"형설지공의 마음으로 어려운 문제도 포기하지 않았어.","category":"노력·끈기"},{"trad":"手不釋卷","simp":"手不释卷","reading":"수불석권","pinyin":"shǒu bù shì juàn","meaning":"손에서 책을 놓지 않음. 늘 책을 읽고 공부함.","example":"그는 수불석권이라 할 만큼 책을 달고 살아.","category":"노력·끈기"},{"trad":"管鮑之交","simp":"管鲍之交","reading":"관포지교","pinyin":"guǎn bào zhī jiāo","meaning":"관중과 포숙의 우정. 서로를 깊이 이해하는 친구 사이.","example":"어려울 때 힘이 되어 준 그 친구가 관포지교 같은 사이지.","category":"인간관계"},{"trad":"伯牙絶絃","simp":"伯牙绝弦","reading":"백아절현","pinyin":"bó yá jué xián","meaning":"백아가 거문고 줄을 끊었다는 뜻. 참된 벗을 잃은 슬픔.","example":"좋은 친구를 잃은 마음이 백아절현 같았어.","category":"인간관계"},{"trad":"莫逆之友","simp":"莫逆之友","reading":"막역지우","pinyin":"mò nì zhī yǒu","meaning":"거스르는 데가 없는 아주 가까운 친구.","example":"우리는 막역지우로 지내는 단짝이야.","category":"인간관계"},{"trad":"竹馬故友","simp":"竹马故友","reading":"죽마고우","pinyin":"zhú mǎ gù yǒu","meaning":"대나무 말을 타고 놀던 어릴 적 친구.","example":"초등학교 때부터 함께한 죽마고우야.","category":"인간관계"},{"trad":"水魚之交","simp":"水鱼之交","reading":"수어지교","pinyin":"shuǐ yú zhī jiāo","meaning":"물과 물고기처럼 떨어질 수 없는 사이.","example":"둘은 수어지교처럼 늘 붙어 다녀.","category":"인간관계"},{"trad":"同苦同樂","simp":"同苦同乐","reading":"동고동락","pinyin":"tóng kǔ tóng lè","meaning":"괴로움도 즐거움도 함께함.","example":"가족은 동고동락하는 사이잖아.","category":"인간관계"},{"trad":"以心傳心","simp":"以心传心","reading":"이심전심","pinyin":"yǐ xīn chuán xīn","meaning":"말 없이 마음으로 마음을 전함.","example":"둘은 눈빛만 봐도 이심전심으로 통했어.","category":"인간관계"},{"trad":"肝膽相照","simp":"肝胆相照","reading":"간담상조","pinyin":"gān dǎn xiāng zhào","meaning":"간과 쓸개를 내보일 만큼 속마음을 터놓는 사이.","example":"간담상조로 지내 온 친구라 무슨 말이든 해.","category":"인간관계"},{"trad":"雪中送炭","simp":"雪中送炭","reading":"설중송탄","pinyin":"xuě zhōng sòng tàn","meaning":"눈 내리는 추위에 숯을 보냄. 어려울 때 도움을 줌.","example":"힘들 때 도와준 이웃이 설중송탄 같았어.","category":"인간관계"},{"trad":"錦上添花","simp":"锦上添花","reading":"금상첨화","pinyin":"jǐn shàng tiān huā","meaning":"비단 위에 꽃을 더함. 좋은 일에 좋은 일이 더해짐.","example":"합격 소식에 축하 파티까지, 금상첨화네.","category":"인간관계"},{"trad":"一諾千金","simp":"一诺千金","reading":"일낙천금","pinyin":"yī nuò qiān jīn","meaning":"한 번 한 약속이 천금처럼 무거움.","example":"약속을 꼭 지키는 그 친구는 일낙천금이야.","category":"인간관계"},{"trad":"結草報恩","simp":"结草报恩","reading":"결초보은","pinyin":"jié cǎo bào ēn","meaning":"풀을 묶어 은혜를 갚음. 은혜를 잊지 않고 갚음.","example":"도움을 받으면 꼭 결초보은하고 싶어.","category":"인간관계"},{"trad":"刮目相對","simp":"刮目相对","reading":"과목상대","pinyin":"guā mù xiāng duì","meaning":"눈을 비비고 다시 봄. 발전한 사람을 새롭게 평가함.","example":"한 달 만에 실력이 늘어 친구들이 과목상대했어.","category":"인간관계"},{"trad":"東奔西走","simp":"东奔西走","reading":"동분서주","pinyin":"dōng bēn xī zǒu","meaning":"이리저리 바쁘게 뛰어다님.","example":"시험 준비로 동분서주하다 보니 하루가 금방 가.","category":"상황·비유"},{"trad":"四面楚歌","simp":"四面楚歌","reading":"사면초가","pinyin":"sì miàn chǔ gē","meaning":"사방에서 초나라 노래가 들려옴. 도와주는 이 없이 사방이 적.","example":"도와주는 사람 하나 없이 사면초가가 됐어.","category":"상황·비유"},{"trad":"一觸即發","simp":"一触即发","reading":"일촉즉발","pinyin":"yī chù jí fā","meaning":"한 번 닿으면 곧 터질 듯한 긴장된 상태.","example":"둘 사이가 일촉즉발이라 말리느라 힘들었어.","category":"상황·비유"},{"trad":"有名無實","simp":"有名无实","reading":"유명무실","pinyin":"yǒu míng wú shí","meaning":"이름만 있고 실제 내용이나 실력은 없음.","example":"광고만 요란하고 실속은 유명무실이었어.","category":"상황·비유"},{"trad":"暗中摸索","simp":"暗中摸索","reading":"암중모색","pinyin":"àn zhōng mō suǒ","meaning":"어둠 속에서 더듬어 찾음. 실마리 없이 헤맴.","example":"답을 몰라 한참 암중모색했어.","category":"상황·비유"},{"trad":"隔岸觀火","simp":"隔岸观火","reading":"격안관화","pinyin":"gé àn guān huǒ","meaning":"강 건너에서 불 보듯, 남의 일을 멀리서 봄.","example":"친구가 다투는데 격안관화만 하지 말고 말려 줘.","category":"상황·비유"},{"trad":"走馬看山","simp":"走马看山","reading":"주마간산","pinyin":"zǒu mǎ kàn shān","meaning":"말을 달리며 산을 봄. 대충 흘겨봄.","example":"설명을 주마간산으로 훑기만 하면 안 돼.","category":"상황·비유"},{"trad":"畫蛇添足","simp":"画蛇添足","reading":"화사첨족","pinyin":"huà shé tiān zú","meaning":"뱀에 다리를 그려 넣음. 쓸데없는 짓으로 일을 그르침.","example":"잘 된 답안을 고치다가 화사첨족으로 틀렸어.","category":"상황·비유"},{"trad":"朝三暮四","simp":"朝三暮四","reading":"조삼모사","pinyin":"zhāo sān mù sì","meaning":"아침에 세 개, 저녁에 네 개. 잔꾀를 부려 속임.","example":"조삼모사 같은 말에 속으면 안 돼.","category":"상황·비유"},{"trad":"自繩自縛","simp":"自绳自缚","reading":"자승자박","pinyin":"zì shéng zì fù","meaning":"자기 줄로 자기를 묶음. 스스로 어려움을 만듦.","example":"괜한 걱정으로 자승자박하지 마.","category":"상황·비유"},{"trad":"雪上加霜","simp":"雪上加霜","reading":"설상가상","pinyin":"xuě shàng jiā shuāng","meaning":"눈 위에 서리. 어려운 일이 겹침.","example":"지갑을 잃은 데다 비까지 와서 설상가상이야.","category":"상황·비유"},{"trad":"東問西答","simp":"东问西答","reading":"동문서답","pinyin":"dōng wèn xī dá","meaning":"묻는 것과 상관없는 엉뚱한 대답.","example":"정신이 없어서 동문서답을 했네.","category":"상황·비유"},{"trad":"牛耳讀經","simp":"牛耳读经","reading":"우이독경","pinyin":"niú ěr dú jīng","meaning":"소 귀에 경 읽기. 아무리 가르쳐도 알아듣지 못함.","example":"아무리 설명해도 우이독경일 때가 있어.","category":"상황·비유"},{"trad":"三人成虎","simp":"三人成虎","reading":"삼인성호","pinyin":"sān rén chéng hǔ","meaning":"세 사람이 호랑이를 말하면 호랑이가 있다고 믿게 됨. 거짓도 되풀이되면 사실처럼 됨.","example":"말이 퍼지고 퍼져 삼인성호가 되면 큰일이야.","category":"상황·비유"}],"grades":["8급","7급","6급","5급"],"cats":["지혜·교훈","노력·끈기","인간관계","상황·비유"]};
-const HANJA = DATA.hanja, IDIOMS = DATA.idioms, GRADES = DATA.grades, CATS = DATA.cats;
+const DATA = {"hanja":[{"trad":"一","simp":"一","hun":"한","eum":"일","grade":"8급","radical":"一","radicalKo":"한일","strokes":1,"pinyin":"yī","krWords":["일일(一日)","일생(一生)","일월(一月)"],"zhWords":[{"w":"一定","py":"yīdìng","mean":"반드시"},{"w":"一个","py":"yīgè","mean":"하나"}]},{"trad":"二","simp":"二","hun":"두","eum":"이","grade":"8급","radical":"二","radicalKo":"두이","strokes":2,"pinyin":"èr","krWords":["이월(二月)","이중(二重)","이인(二人)"],"zhWords":[{"w":"二月","py":"èryuè","mean":"이월"},{"w":"二十","py":"èrshí","mean":"스물"}]},{"trad":"三","simp":"三","hun":"석","eum":"삼","grade":"8급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"sān","krWords":["삼월(三月)","삼인(三人)","삼각(三角)"],"zhWords":[{"w":"三月","py":"sānyuè","mean":"삼월"},{"w":"三十","py":"sānshí","mean":"서른"}]},{"trad":"四","simp":"四","hun":"넉","eum":"사","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":5,"pinyin":"sì","krWords":["사계절(四季節)","사방(四方)","사월(四月)"],"zhWords":[{"w":"四季","py":"sìjì","mean":"사계절"},{"w":"四十","py":"sìshí","mean":"마흔"}]},{"trad":"五","simp":"五","hun":"다섯","eum":"오","grade":"8급","radical":"二","radicalKo":"두이","strokes":4,"pinyin":"wǔ","krWords":["오월(五月)","오색(五色)","오십(五十)"],"zhWords":[{"w":"五月","py":"wǔyuè","mean":"오월"},{"w":"五十","py":"wǔshí","mean":"쉰"}]},{"trad":"六","simp":"六","hun":"여섯","eum":"육","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":4,"pinyin":"liù","krWords":["육월(六月)","육감(六感)","육십(六十)"],"zhWords":[{"w":"六月","py":"liùyuè","mean":"유월"},{"w":"六十","py":"liùshí","mean":"예순"}]},{"trad":"七","simp":"七","hun":"일곱","eum":"칠","grade":"8급","radical":"一","radicalKo":"한일","strokes":2,"pinyin":"qī","krWords":["칠월(七月)","칠색(七色)","칠십(七十)"],"zhWords":[{"w":"七月","py":"qīyuè","mean":"칠월"},{"w":"七十","py":"qīshí","mean":"일흔"}]},{"trad":"八","simp":"八","hun":"여덟","eum":"팔","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":2,"pinyin":"bā","krWords":["팔월(八月)","팔방(八方)","팔십(八十)"],"zhWords":[{"w":"八月","py":"bāyuè","mean":"팔월"},{"w":"八十","py":"bāshí","mean":"여든"}]},{"trad":"九","simp":"九","hun":"아홉","eum":"구","grade":"8급","radical":"乙","radicalKo":"새을","strokes":2,"pinyin":"jiǔ","krWords":["구월(九月)","구십(九十)","구년(九年)"],"zhWords":[{"w":"九月","py":"jiǔyuè","mean":"구월"},{"w":"九十","py":"jiǔshí","mean":"아흔"}]},{"trad":"十","simp":"十","hun":"열","eum":"십","grade":"8급","radical":"十","radicalKo":"열십","strokes":2,"pinyin":"shí","krWords":["십년(十年)","십월(十月)","십분(十分)"],"zhWords":[{"w":"十月","py":"shíyuè","mean":"시월"},{"w":"十分","py":"shífēn","mean":"충분히"}]},{"trad":"年","simp":"年","hun":"해","eum":"년","grade":"8급","radical":"干","radicalKo":"방패간","strokes":6,"pinyin":"nián","krWords":["작년(昨年)","신년(新年)","연말(年末)"],"zhWords":[{"w":"今年","py":"jīnnián","mean":"올해"},{"w":"去年","py":"qùnián","mean":"작년"}]},{"trad":"月","simp":"月","hun":"달","eum":"월","grade":"8급","radical":"月","radicalKo":"달월","strokes":4,"pinyin":"yuè","krWords":["월요일(月曜日)","정월(正月)","월급(月給)"],"zhWords":[{"w":"月亮","py":"yuèliang","mean":"달"},{"w":"一月","py":"yīyuè","mean":"일월"}]},{"trad":"日","simp":"日","hun":"날","eum":"일","grade":"8급","radical":"日","radicalKo":"날일","strokes":4,"pinyin":"rì","krWords":["일요일(日曜日)","생일(生日)","일기(日記)"],"zhWords":[{"w":"日本","py":"Rìběn","mean":"일본"},{"w":"生日","py":"shēngrì","mean":"생일"}]},{"trad":"大","simp":"大","hun":"큰","eum":"대","grade":"8급","radical":"大","radicalKo":"큰대","strokes":3,"pinyin":"dà","krWords":["대문(大門)","대학(大學)","대왕(大王)"],"zhWords":[{"w":"大学","py":"dàxué","mean":"대학"},{"w":"大人","py":"dàren","mean":"어른"}]},{"trad":"小","simp":"小","hun":"작을","eum":"소","grade":"8급","radical":"小","radicalKo":"작을소","strokes":3,"pinyin":"xiǎo","krWords":["소학(小學)","소인(小人)","소수(小數)"],"zhWords":[{"w":"小学","py":"xiǎoxué","mean":"초등학교"},{"w":"小心","py":"xiǎoxīn","mean":"조심하다"}]},{"trad":"中","simp":"中","hun":"가운데","eum":"중","grade":"8급","radical":"丨","radicalKo":"뚫을곤","strokes":4,"pinyin":"zhōng","krWords":["중국(中國)","중간(中間)","중심(中心)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"中心","py":"zhōngxīn","mean":"중심"}]},{"trad":"山","simp":"山","hun":"뫼","eum":"산","grade":"8급","radical":"山","radicalKo":"뫼산","strokes":3,"pinyin":"shān","krWords":["등산(登山)","산맥(山脈)","산수(山水)"],"zhWords":[{"w":"山水","py":"shānshuǐ","mean":"산수(풍경)"},{"w":"高山","py":"gāoshān","mean":"높은 산"}]},{"trad":"水","simp":"水","hun":"물","eum":"수","grade":"8급","radical":"水","radicalKo":"물수","strokes":4,"pinyin":"shuǐ","krWords":["수요일(水曜日)","홍수(洪水)","수영(水泳)"],"zhWords":[{"w":"水果","py":"shuǐguǒ","mean":"과일"},{"w":"开水","py":"kāishuǐ","mean":"끓인 물"}]},{"trad":"木","simp":"木","hun":"나무","eum":"목","grade":"8급","radical":"木","radicalKo":"나무목","strokes":4,"pinyin":"mù","krWords":["목요일(木曜日)","수목(樹木)","목재(木材)"],"zhWords":[{"w":"木头","py":"mùtou","mean":"나무(재목)"},{"w":"树木","py":"shùmù","mean":"수목"}]},{"trad":"學","simp":"学","hun":"배울","eum":"학","grade":"8급","radical":"子","radicalKo":"아들자","strokes":16,"pinyin":"xué","krWords":["학교(學校)","학생(學生)","수학(數學)"],"zhWords":[{"w":"学习","py":"xuéxí","mean":"공부하다"},{"w":"学生","py":"xuésheng","mean":"학생"}]},{"trad":"國","simp":"国","hun":"나라","eum":"국","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":11,"pinyin":"guó","krWords":["국가(國家)","한국(韓國)","외국(外國)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"国家","py":"guójiā","mean":"국가"}]},{"trad":"東","simp":"东","hun":"동녘","eum":"동","grade":"8급","radical":"木","radicalKo":"나무목","strokes":8,"pinyin":"dōng","krWords":["동방(東方)","동해(東海)","동양(東洋)"],"zhWords":[{"w":"东边","py":"dōngbian","mean":"동쪽"},{"w":"东西","py":"dōngxi","mean":"물건"}]},{"trad":"門","simp":"门","hun":"문","eum":"문","grade":"8급","radical":"門","radicalKo":"문문","strokes":8,"pinyin":"mén","krWords":["대문(大門)","출입문(出入門)","전문(專門)"],"zhWords":[{"w":"大门","py":"dàmén","mean":"대문"},{"w":"门口","py":"ménkǒu","mean":"문 어귀"}]},{"trad":"長","simp":"长","hun":"길","eum":"장","grade":"8급","radical":"長","radicalKo":"길장","strokes":8,"pinyin":"cháng · zhǎng","krWords":["장기(長期)","성장(成長)","교장(校長)"],"zhWords":[{"w":"很长","py":"hěn cháng","mean":"아주 길다"},{"w":"校长","py":"xiàozhǎng","mean":"교장"}]},{"trad":"韓","simp":"韩","hun":"나라","eum":"한","grade":"8급","radical":"韋","radicalKo":"가죽위","strokes":17,"pinyin":"hán","krWords":["한국(韓國)","한반도(韓半島)","대한(大韓)"],"zhWords":[{"w":"韩国","py":"Hánguó","mean":"한국"},{"w":"韩语","py":"Hányǔ","mean":"한국어"}]},{"trad":"時","simp":"时","hun":"때","eum":"시","grade":"7급","radical":"日","radicalKo":"날일","strokes":10,"pinyin":"shí","krWords":["시간(時間)","시대(時代)","시계(時計)"],"zhWords":[{"w":"时候","py":"shíhou","mean":"때"},{"w":"小时","py":"xiǎoshí","mean":"시간"}]},{"trad":"車","simp":"车","hun":"수레","eum":"차","grade":"7급","radical":"車","radicalKo":"수레차","strokes":7,"pinyin":"chē","krWords":["자동차(自動車)","기차(汽車)","주차(駐車)"],"zhWords":[{"w":"汽车","py":"qìchē","mean":"자동차"},{"w":"火车","py":"huǒchē","mean":"기차"}]},{"trad":"氣","simp":"气","hun":"기운","eum":"기","grade":"7급","radical":"气","radicalKo":"기운기","strokes":10,"pinyin":"qì","krWords":["공기(空氣)","기분(氣分)","인기(人氣)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"生气","py":"shēngqì","mean":"화나다"}]},{"trad":"記","simp":"记","hun":"기록할","eum":"기","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":10,"pinyin":"jì","krWords":["기록(記錄)","일기(日記)","기억(記憶)"],"zhWords":[{"w":"记得","py":"jìde","mean":"기억하다"},{"w":"日记","py":"rìjì","mean":"일기"}]},{"trad":"來","simp":"来","hun":"올","eum":"래","grade":"7급","radical":"人","radicalKo":"사람인","strokes":8,"pinyin":"lái","krWords":["미래(未來)","본래(本來)","왕래(往來)"],"zhWords":[{"w":"回来","py":"huílái","mean":"돌아오다"},{"w":"原来","py":"yuánlái","mean":"원래"}]},{"trad":"問","simp":"问","hun":"물을","eum":"문","grade":"7급","radical":"口","radicalKo":"입구","strokes":11,"pinyin":"wèn","krWords":["질문(質問)","문제(問題)","문답(問答)"],"zhWords":[{"w":"问题","py":"wèntí","mean":"문제"},{"w":"请问","py":"qǐngwèn","mean":"실례지만"}]},{"trad":"語","simp":"语","hun":"말씀","eum":"어","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":14,"pinyin":"yǔ","krWords":["언어(言語)","어학(語學)","국어(國語)"],"zhWords":[{"w":"语言","py":"yǔyán","mean":"언어"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"動","simp":"动","hun":"움직일","eum":"동","grade":"7급","radical":"力","radicalKo":"힘력","strokes":11,"pinyin":"dòng","krWords":["운동(運動)","활동(活動)","감동(感動)"],"zhWords":[{"w":"运动","py":"yùndòng","mean":"운동"},{"w":"动物","py":"dòngwù","mean":"동물"}]},{"trad":"電","simp":"电","hun":"번개","eum":"전","grade":"7급","radical":"雨","radicalKo":"비우","strokes":13,"pinyin":"diàn","krWords":["전화(電話)","전기(電氣)","발전(發電)"],"zhWords":[{"w":"电话","py":"diànhuà","mean":"전화"},{"w":"电脑","py":"diànnǎo","mean":"컴퓨터"}]},{"trad":"農","simp":"农","hun":"농사","eum":"농","grade":"7급","radical":"辰","radicalKo":"별진","strokes":13,"pinyin":"nóng","krWords":["농업(農業)","농민(農民)","농촌(農村)"],"zhWords":[{"w":"农民","py":"nóngmín","mean":"농민"},{"w":"农业","py":"nóngyè","mean":"농업"}]},{"trad":"場","simp":"场","hun":"마당","eum":"장","grade":"7급","radical":"土","radicalKo":"흙토","strokes":12,"pinyin":"chǎng","krWords":["시장(市場)","운동장(運動場)","장소(場所)"],"zhWords":[{"w":"机场","py":"jīchǎng","mean":"공항"},{"w":"广场","py":"guǎngchǎng","mean":"광장"}]},{"trad":"漢","simp":"汉","hun":"한수","eum":"한","grade":"7급","radical":"水","radicalKo":"물수","strokes":14,"pinyin":"hàn","krWords":["한자(漢字)","한강(漢江)","한문(漢文)"],"zhWords":[{"w":"汉字","py":"Hànzì","mean":"한자"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"話","simp":"话","hun":"말씀","eum":"화","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":13,"pinyin":"huà","krWords":["회화(會話)","전화(電話)","대화(對話)"],"zhWords":[{"w":"说话","py":"shuōhuà","mean":"말하다"},{"w":"电话","py":"diànhuà","mean":"전화"}]},{"trad":"天","simp":"天","hun":"하늘","eum":"천","grade":"7급","radical":"大","radicalKo":"큰대","strokes":4,"pinyin":"tiān","krWords":["천국(天國)","천재(天才)","천지(天地)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"今天","py":"jīntiān","mean":"오늘"}]},{"trad":"上","simp":"上","hun":"윗","eum":"상","grade":"7급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"shàng","krWords":["상하(上下)","지상(地上)","상급(上級)"],"zhWords":[{"w":"上面","py":"shàngmiàn","mean":"위쪽"},{"w":"早上","py":"zǎoshang","mean":"아침"}]},{"trad":"下","simp":"下","hun":"아래","eum":"하","grade":"7급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"xià","krWords":["하반기(下半期)","지하(地下)","하급(下級)"],"zhWords":[{"w":"下面","py":"xiàmiàn","mean":"아래쪽"},{"w":"下课","py":"xiàkè","mean":"수업이 끝나다"}]},{"trad":"空","simp":"空","hun":"빌","eum":"공","grade":"7급","radical":"穴","radicalKo":"구멍혈","strokes":8,"pinyin":"kōng","krWords":["공기(空氣)","공항(空港)","공간(空間)"],"zhWords":[{"w":"空气","py":"kōngqì","mean":"공기"},{"w":"天空","py":"tiānkōng","mean":"하늘"}]},{"trad":"名","simp":"名","hun":"이름","eum":"명","grade":"7급","radical":"口","radicalKo":"입구","strokes":6,"pinyin":"míng","krWords":["성명(姓名)","명사(名詞)","유명(有名)"],"zhWords":[{"w":"名字","py":"míngzi","mean":"이름"},{"w":"有名","py":"yǒumíng","mean":"유명하다"}]},{"trad":"力","simp":"力","hun":"힘","eum":"력","grade":"7급","radical":"力","radicalKo":"힘력","strokes":2,"pinyin":"lì","krWords":["노력(努力)","체력(體力)","능력(能力)"],"zhWords":[{"w":"努力","py":"nǔlì","mean":"노력하다"},{"w":"力气","py":"lìqi","mean":"힘"}]},{"trad":"方","simp":"方","hun":"모","eum":"방","grade":"7급","radical":"方","radicalKo":"모방","strokes":4,"pinyin":"fāng","krWords":["방향(方向)","방면(方面)","지방(地方)"],"zhWords":[{"w":"方向","py":"fāngxiàng","mean":"방향"},{"w":"地方","py":"dìfang","mean":"곳"}]},{"trad":"物","simp":"物","hun":"물건","eum":"물","grade":"7급","radical":"牛","radicalKo":"소우","strokes":8,"pinyin":"wù","krWords":["물건(物件)","동물(動物)","인물(人物)"],"zhWords":[{"w":"动物","py":"dòngwù","mean":"동물"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"事","simp":"事","hun":"일","eum":"사","grade":"7급","radical":"亅","radicalKo":"갈고리궐","strokes":8,"pinyin":"shì","krWords":["사건(事件)","사업(事業)","사정(事情)"],"zhWords":[{"w":"事情","py":"shìqing","mean":"일"},{"w":"故事","py":"gùshi","mean":"이야기"}]},{"trad":"市","simp":"市","hun":"저자","eum":"시","grade":"7급","radical":"巾","radicalKo":"수건건","strokes":5,"pinyin":"shì","krWords":["시장(市場)","도시(都市)","시민(市民)"],"zhWords":[{"w":"城市","py":"chéngshì","mean":"도시"},{"w":"市场","py":"shìchǎng","mean":"시장"}]},{"trad":"食","simp":"食","hun":"먹을","eum":"식","grade":"7급","radical":"食","radicalKo":"밥식","strokes":9,"pinyin":"shí","krWords":["식사(食事)","음식(飮食)","식당(食堂)"],"zhWords":[{"w":"吃饭","py":"chīfàn","mean":"밥을 먹다"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"安","simp":"安","hun":"편안","eum":"안","grade":"7급","radical":"宀","radicalKo":"갓머리","strokes":6,"pinyin":"ān","krWords":["안전(安全)","안심(安心)","평안(平安)"],"zhWords":[{"w":"安全","py":"ānquán","mean":"안전"},{"w":"安心","py":"ānxīn","mean":"안심"}]},{"trad":"開","simp":"开","hun":"열","eum":"개","grade":"6급","radical":"門","radicalKo":"문문","strokes":12,"pinyin":"kāi","krWords":["개학(開學)","공개(公開)","개발(開發)"],"zhWords":[{"w":"打开","py":"dǎkāi","mean":"열다"},{"w":"开始","py":"kāishǐ","mean":"시작하다"}]},{"trad":"感","simp":"感","hun":"느낄","eum":"감","grade":"6급","radical":"心","radicalKo":"마음심","strokes":13,"pinyin":"gǎn","krWords":["감동(感動)","감정(感情)","감사(感謝)"],"zhWords":[{"w":"感谢","py":"gǎnxiè","mean":"감사하다"},{"w":"感觉","py":"gǎnjué","mean":"느낌"}]},{"trad":"計","simp":"计","hun":"셀","eum":"계","grade":"6급","radical":"言","radicalKo":"말씀언","strokes":9,"pinyin":"jì","krWords":["계산(計算)","계획(計劃)","설계(設計)"],"zhWords":[{"w":"计划","py":"jìhuà","mean":"계획"},{"w":"计算","py":"jìsuàn","mean":"계산"}]},{"trad":"高","simp":"高","hun":"높을","eum":"고","grade":"6급","radical":"高","radicalKo":"높을고","strokes":10,"pinyin":"gāo","krWords":["고도(高度)","최고(最高)","고등(高等)"],"zhWords":[{"w":"高兴","py":"gāoxìng","mean":"기쁘다"},{"w":"高中","py":"gāozhōng","mean":"고등학교"}]},{"trad":"共","simp":"共","hun":"함께","eum":"공","grade":"6급","radical":"八","radicalKo":"여덟팔","strokes":6,"pinyin":"gòng","krWords":["공동(共同)","공유(共有)","공화(共和)"],"zhWords":[{"w":"共同","py":"gòngtóng","mean":"공동"},{"w":"公共","py":"gōnggòng","mean":"공공"}]},{"trad":"書","simp":"书","hun":"글","eum":"서","grade":"6급","radical":"曰","radicalKo":"가로왈","strokes":10,"pinyin":"shū","krWords":["서재(書齋)","도서(圖書)","서점(書店)"],"zhWords":[{"w":"书店","py":"shūdiàn","mean":"서점"},{"w":"看书","py":"kànshū","mean":"책을 보다"}]},{"trad":"讀","simp":"读","hun":"읽을","eum":"독","grade":"6급","radical":"言","radicalKo":"말씀언","strokes":22,"pinyin":"dú","krWords":["독서(讀書)","낭독(朗讀)","구독(購讀)"],"zhWords":[{"w":"读书","py":"dúshū","mean":"책을 읽다"},{"w":"朗读","py":"lǎngdú","mean":"소리 내어 읽다"}]},{"trad":"聞","simp":"闻","hun":"들을","eum":"문","grade":"6급","radical":"耳","radicalKo":"귀이","strokes":14,"pinyin":"wén","krWords":["신문(新聞)","견문(見聞)","풍문(風聞)"],"zhWords":[{"w":"新闻","py":"xīnwén","mean":"뉴스"},{"w":"闻名","py":"wénmíng","mean":"유명하다"}]},{"trad":"多","simp":"多","hun":"많을","eum":"다","grade":"6급","radical":"夕","radicalKo":"저녁석","strokes":6,"pinyin":"duō","krWords":["다수(多數)","과다(過多)","다량(多量)"],"zhWords":[{"w":"很多","py":"hěnduō","mean":"많다"},{"w":"多少","py":"duōshao","mean":"얼마"}]},{"trad":"近","simp":"近","hun":"가까울","eum":"근","grade":"6급","radical":"辵","radicalKo":"책받침","strokes":8,"pinyin":"jìn","krWords":["근처(近處)","최근(最近)","접근(接近)"],"zhWords":[{"w":"附近","py":"fùjìn","mean":"근처"},{"w":"最近","py":"zuìjìn","mean":"최근"}]},{"trad":"對","simp":"对","hun":"대할","eum":"대","grade":"6급","radical":"寸","radicalKo":"마디촌","strokes":14,"pinyin":"duì","krWords":["대답(對答)","반대(反對)","대상(對象)"],"zhWords":[{"w":"对","py":"duì","mean":"맞다"},{"w":"对面","py":"duìmiàn","mean":"맞은편"}]},{"trad":"藥","simp":"药","hun":"약","eum":"약","grade":"6급","radical":"艸","radicalKo":"초두머리","strokes":19,"pinyin":"yào","krWords":["약국(藥局)","의약(醫藥)","약효(藥效)"],"zhWords":[{"w":"药","py":"yào","mean":"약"},{"w":"药店","py":"yàodiàn","mean":"약국"}]},{"trad":"陽","simp":"阳","hun":"볕","eum":"양","grade":"6급","radical":"阜","radicalKo":"좌부변","strokes":12,"pinyin":"yáng","krWords":["태양(太陽)","양지(陽地)","음양(陰陽)"],"zhWords":[{"w":"太阳","py":"tàiyáng","mean":"해"},{"w":"阳光","py":"yángguāng","mean":"햇빛"}]},{"trad":"業","simp":"业","hun":"업","eum":"업","grade":"6급","radical":"木","radicalKo":"나무목","strokes":13,"pinyin":"yè","krWords":["산업(産業)","직업(職業)","학업(學業)"],"zhWords":[{"w":"作业","py":"zuòyè","mean":"숙제"},{"w":"毕业","py":"bìyè","mean":"졸업"}]},{"trad":"銀","simp":"银","hun":"은","eum":"은","grade":"6급","radical":"金","radicalKo":"쇠금","strokes":14,"pinyin":"yín","krWords":["은행(銀行)","은화(銀貨)","수은(水銀)"],"zhWords":[{"w":"银行","py":"yínháng","mean":"은행"},{"w":"银子","py":"yínzi","mean":"은"}]},{"trad":"醫","simp":"医","hun":"의원","eum":"의","grade":"6급","radical":"酉","radicalKo":"닭유","strokes":18,"pinyin":"yī","krWords":["의사(醫師)","의학(醫學)","의원(醫院)"],"zhWords":[{"w":"医生","py":"yīshēng","mean":"의사"},{"w":"医院","py":"yīyuàn","mean":"병원"}]},{"trad":"戰","simp":"战","hun":"싸울","eum":"전","grade":"6급","radical":"戈","radicalKo":"창과","strokes":16,"pinyin":"zhàn","krWords":["전쟁(戰爭)","전투(戰鬪)","도전(挑戰)"],"zhWords":[{"w":"战争","py":"zhànzhēng","mean":"전쟁"},{"w":"挑战","py":"tiǎozhàn","mean":"도전"}]},{"trad":"會","simp":"会","hun":"모일","eum":"회","grade":"6급","radical":"曰","radicalKo":"가로왈","strokes":13,"pinyin":"huì","krWords":["회의(會議)","사회(社會)","기회(機會)"],"zhWords":[{"w":"会议","py":"huìyì","mean":"회의"},{"w":"学会","py":"xuéhuì","mean":"배워 익히다"}]},{"trad":"風","simp":"风","hun":"바람","eum":"풍","grade":"6급","radical":"風","radicalKo":"바람풍","strokes":9,"pinyin":"fēng","krWords":["풍경(風景)","강풍(強風)","풍속(風俗)"],"zhWords":[{"w":"风","py":"fēng","mean":"바람"},{"w":"风景","py":"fēngjǐng","mean":"풍경"}]},{"trad":"病","simp":"病","hun":"병","eum":"병","grade":"6급","radical":"疒","radicalKo":"병질엄","strokes":10,"pinyin":"bìng","krWords":["병원(病院)","질병(疾病)","병세(病勢)"],"zhWords":[{"w":"生病","py":"shēngbìng","mean":"병이 나다"},{"w":"病人","py":"bìngrén","mean":"환자"}]},{"trad":"死","simp":"死","hun":"죽을","eum":"사","grade":"6급","radical":"歹","radicalKo":"죽을사변","strokes":6,"pinyin":"sǐ","krWords":["사망(死亡)","사수(死守)","생사(生死)"],"zhWords":[{"w":"死","py":"sǐ","mean":"죽다"},{"w":"生死","py":"shēngsǐ","mean":"생사"}]},{"trad":"石","simp":"石","hun":"돌","eum":"석","grade":"6급","radical":"石","radicalKo":"돌석","strokes":5,"pinyin":"shí","krWords":["석유(石油)","보석(寶石)","석공(石工)"],"zhWords":[{"w":"石头","py":"shítou","mean":"돌"},{"w":"石油","py":"shíyóu","mean":"석유"}]},{"trad":"始","simp":"始","hun":"비로소","eum":"시","grade":"6급","radical":"女","radicalKo":"계집녀","strokes":8,"pinyin":"shǐ","krWords":["시작(始作)","시조(始祖)","원시(原始)"],"zhWords":[{"w":"开始","py":"kāishǐ","mean":"시작하다"},{"w":"始终","py":"shǐzhōng","mean":"시종일관"}]},{"trad":"式","simp":"式","hun":"법","eum":"식","grade":"6급","radical":"弋","radicalKo":"주살익","strokes":6,"pinyin":"shì","krWords":["방식(方式)","형식(形式)","공식(公式)"],"zhWords":[{"w":"方式","py":"fāngshì","mean":"방식"},{"w":"公式","py":"gōngshì","mean":"공식"}]},{"trad":"頭","simp":"头","hun":"머리","eum":"두","grade":"6급","radical":"頁","radicalKo":"머리혈","strokes":16,"pinyin":"tóu","krWords":["두통(頭痛)","선두(先頭)","두뇌(頭腦)"],"zhWords":[{"w":"头发","py":"tóufa","mean":"머리카락"},{"w":"开头","py":"kāitóu","mean":"시작 부분"}]},{"trad":"價","simp":"价","hun":"값","eum":"가","grade":"5급","radical":"人","radicalKo":"사람인","strokes":15,"pinyin":"jià","krWords":["가격(價格)","평가(評價)","가치(價値)"],"zhWords":[{"w":"价格","py":"jiàgé","mean":"가격"},{"w":"价钱","py":"jiàqian","mean":"값"}]},{"trad":"馬","simp":"马","hun":"말","eum":"마","grade":"5급","radical":"馬","radicalKo":"말마","strokes":10,"pinyin":"mǎ","krWords":["마차(馬車)","경마(競馬)","목마(木馬)"],"zhWords":[{"w":"马上","py":"mǎshàng","mean":"곧"},{"w":"骑马","py":"qímǎ","mean":"말을 타다"}]},{"trad":"魚","simp":"鱼","hun":"물고기","eum":"어","grade":"5급","radical":"魚","radicalKo":"물고기어","strokes":11,"pinyin":"yú","krWords":["어류(魚類)","인어(人魚)","금어(金魚)"],"zhWords":[{"w":"金鱼","py":"jīnyú","mean":"금붕어"},{"w":"鱼肉","py":"yúròu","mean":"생선 살"}]},{"trad":"見","simp":"见","hun":"볼","eum":"견","grade":"5급","radical":"見","radicalKo":"볼견","strokes":7,"pinyin":"jiàn","krWords":["견문(見聞)","의견(意見)","발견(發見)"],"zhWords":[{"w":"看见","py":"kànjiàn","mean":"보다"},{"w":"意见","py":"yìjiàn","mean":"의견"}]},{"trad":"過","simp":"过","hun":"지날","eum":"과","grade":"5급","radical":"辵","radicalKo":"책받침","strokes":13,"pinyin":"guò","krWords":["과거(過去)","통과(通過)","과속(過速)"],"zhWords":[{"w":"过去","py":"guòqù","mean":"과거"},{"w":"经过","py":"jīngguò","mean":"지나가다"}]},{"trad":"相","simp":"相","hun":"서로","eum":"상","grade":"5급","radical":"目","radicalKo":"눈목","strokes":9,"pinyin":"xiāng · xiàng","krWords":["상대(相對)","상담(相談)","이상(異常)"],"zhWords":[{"w":"相同","py":"xiāngtóng","mean":"같다"},{"w":"互相","py":"hùxiāng","mean":"서로"}]},{"trad":"熱","simp":"热","hun":"더울","eum":"열","grade":"5급","radical":"火","radicalKo":"불화","strokes":15,"pinyin":"rè","krWords":["열기(熱氣)","열정(熱情)","발열(發熱)"],"zhWords":[{"w":"热","py":"rè","mean":"덥다"},{"w":"热情","py":"rèqíng","mean":"열정"}]},{"trad":"品","simp":"品","hun":"물건","eum":"품","grade":"5급","radical":"口","radicalKo":"입구","strokes":9,"pinyin":"pǐn","krWords":["상품(商品)","물품(物品)","식품(食品)"],"zhWords":[{"w":"商品","py":"shāngpǐn","mean":"상품"},{"w":"产品","py":"chǎnpǐn","mean":"제품"}]},{"trad":"變","simp":"变","hun":"변할","eum":"변","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":23,"pinyin":"biàn","krWords":["변화(變化)","변경(變更)","변신(變身)"],"zhWords":[{"w":"变化","py":"biànhuà","mean":"변화"},{"w":"变成","py":"biànchéng","mean":"변하다"}]},{"trad":"節","simp":"节","hun":"마디","eum":"절","grade":"5급","radical":"竹","radicalKo":"대죽","strokes":15,"pinyin":"jié","krWords":["계절(季節)","절약(節約)","명절(名節)"],"zhWords":[{"w":"节日","py":"jiérì","mean":"명절"},{"w":"季节","py":"jìjié","mean":"계절"}]},{"trad":"雲","simp":"云","hun":"구름","eum":"운","grade":"5급","radical":"雨","radicalKo":"비우","strokes":12,"pinyin":"yún","krWords":["운무(雲霧)","풍운(風雲)","성운(星雲)"],"zhWords":[{"w":"白云","py":"báiyún","mean":"흰 구름"},{"w":"云彩","py":"yúncai","mean":"구름"}]},{"trad":"鐵","simp":"铁","hun":"쇠","eum":"철","grade":"5급","radical":"金","radicalKo":"쇠금","strokes":21,"pinyin":"tiě","krWords":["철도(鐵道)","지하철(地下鐵)","철광(鐵鑛)"],"zhWords":[{"w":"地铁","py":"dìtiě","mean":"지하철"},{"w":"铁路","py":"tiělù","mean":"철도"}]},{"trad":"買","simp":"买","hun":"살","eum":"매","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":12,"pinyin":"mǎi","krWords":["買入(매입)","購買(구매)","賣買(매매)"],"zhWords":[{"w":"买东西","py":"mǎi dōngxi","mean":"물건을 사다"},{"w":"买书","py":"mǎi shū","mean":"책을 사다"}]},{"trad":"賣","simp":"卖","hun":"팔","eum":"매","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":15,"pinyin":"mài","krWords":["賣出(매출)","販賣(판매)","賣店(매점)"],"zhWords":[{"w":"卖","py":"mài","mean":"팔다"},{"w":"卖完","py":"mài wán","mean":"다 팔리다"}]},{"trad":"無","simp":"无","hun":"없을","eum":"무","grade":"5급","radical":"火","radicalKo":"불화","strokes":12,"pinyin":"wú","krWords":["無料(무료)","無心(무심)","無限(무한)"],"zhWords":[{"w":"没有","py":"méiyǒu","mean":"없다"},{"w":"无用","py":"wúyòng","mean":"쓸모없다"}]},{"trad":"費","simp":"费","hun":"쓸","eum":"비","grade":"5급","radical":"貝","radicalKo":"조개패","strokes":12,"pinyin":"fèi","krWords":["費用(비용)","學費(학비)","消費(소비)"],"zhWords":[{"w":"学费","py":"xuéfèi","mean":"학비"},{"w":"免费","py":"miǎnfèi","mean":"무료"}]},{"trad":"實","simp":"实","hun":"열매","eum":"실","grade":"5급","radical":"宀","radicalKo":"갓머리","strokes":14,"pinyin":"shí","krWords":["實力(실력)","現實(현실)","實驗(실험)"],"zhWords":[{"w":"实在","py":"shízài","mean":"정말"},{"w":"实力","py":"shílì","mean":"실력"}]},{"trad":"關","simp":"关","hun":"관계할","eum":"관","grade":"5급","radical":"門","radicalKo":"문문","strokes":19,"pinyin":"guān","krWords":["關係(관계)","關心(관심)","關門(관문)"],"zhWords":[{"w":"关系","py":"guānxi","mean":"관계"},{"w":"关门","py":"guānmén","mean":"문을 닫다"}]},{"trad":"觀","simp":"观","hun":"볼","eum":"관","grade":"5급","radical":"見","radicalKo":"볼견","strokes":25,"pinyin":"guān","krWords":["觀察(관찰)","觀光(관광)","觀念(관념)"],"zhWords":[{"w":"参观","py":"cānguān","mean":"참관하다"},{"w":"观点","py":"guāndiǎn","mean":"관점"}]},{"trad":"選","simp":"选","hun":"가릴","eum":"선","grade":"5급","radical":"辵","radicalKo":"책받침","strokes":16,"pinyin":"xuǎn","krWords":["選擇(선택)","選擧(선거)","選手(선수)"],"zhWords":[{"w":"选择","py":"xuǎnzé","mean":"선택하다"},{"w":"选手","py":"xuǎnshǒu","mean":"선수"}]},{"trad":"說","simp":"说","hun":"말씀","eum":"설","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":14,"pinyin":"shuō","krWords":["說明(설명)","小說(소설)","學說(학설)"],"zhWords":[{"w":"说话","py":"shuōhuà","mean":"말하다"},{"w":"说明","py":"shuōmíng","mean":"설명하다"}]},{"trad":"課","simp":"课","hun":"공부할","eum":"과","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":15,"pinyin":"kè","krWords":["課業(과업)","功課(공과)","課外(과외)"],"zhWords":[{"w":"上课","py":"shàngkè","mean":"수업하다"},{"w":"课本","py":"kèběn","mean":"교과서"}]},{"trad":"當","simp":"当","hun":"마땅","eum":"당","grade":"5급","radical":"田","radicalKo":"밭전","strokes":13,"pinyin":"dāng","krWords":["當時(당시)","當然(당연)","當番(당번)"],"zhWords":[{"w":"当然","py":"dāngrán","mean":"당연히"},{"w":"当天","py":"dāngtiān","mean":"그날"}]},{"trad":"獨","simp":"独","hun":"홀로","eum":"독","grade":"5급","radical":"犬","radicalKo":"개견","strokes":16,"pinyin":"dú","krWords":["獨立(독립)","獨特(독특)","獨島(독도)"],"zhWords":[{"w":"单独","py":"dāndú","mean":"단독으로"},{"w":"独立","py":"dúlì","mean":"독립"}]},{"trad":"筆","simp":"笔","hun":"붓","eum":"필","grade":"5급","radical":"竹","radicalKo":"대죽","strokes":12,"pinyin":"bǐ","krWords":["筆記(필기)","鉛筆(연필)","筆者(필자)"],"zhWords":[{"w":"铅笔","py":"qiānbǐ","mean":"연필"},{"w":"笔记","py":"bǐjì","mean":"필기"}]}],"idioms":[{"trad":"一石二鳥","simp":"一石二鸟","reading":"일석이조","pinyin":"yī shí èr niǎo","meaning":"돌 하나로 새 두 마리를 잡는다는 뜻. 한 번의 일로 두 가지 이득을 봄.","example":"버스로 가면 시간도 아끼고 돈도 아끼니 일석이조네.","category":"지혜·교훈","zhAlt":null},{"trad":"塞翁之馬","simp":"塞翁之马","reading":"새옹지마","pinyin":"sài wēng zhī mǎ","meaning":"변방 노인의 말 이야기. 좋고 나쁜 일은 당장 알 수 없고 서로 바뀔 수 있음.","example":"시험에 떨어졌지만 새옹지마라고, 그 덕에 더 좋은 길을 찾았어.","category":"지혜·교훈","zhAlt":null},{"trad":"自業自得","simp":"自业自得","reading":"자업자득","pinyin":"zì yè zì dé","meaning":"자기가 저지른 일의 결과를 자기가 받음.","example":"늦잠을 자고 지각한 건 자업자득이지.","category":"지혜·교훈","zhAlt":null},{"trad":"因果應報","simp":"因果应报","reading":"인과응보","pinyin":"yīn guǒ yìng bào","meaning":"원인과 결과가 반드시 서로 맞게 돌아온다는 뜻.","example":"착한 일을 하면 좋은 일이 돌아오는 게 인과응보야.","category":"지혜·교훈","zhAlt":null},{"trad":"他山之石","simp":"他山之石","reading":"타산지석","pinyin":"tā shān zhī shí","meaning":"다른 산의 돌도 나를 갈고닦는 데 쓸 수 있음. 남의 잘못이나 경험도 내게 도움이 됨.","example":"옆 반 친구의 실수를 보며 타산지석으로 삼았어.","category":"지혜·교훈","zhAlt":null},{"trad":"溫故知新","simp":"温故知新","reading":"온고지신","pinyin":"wēn gù zhī xīn","meaning":"옛것을 익혀 새것을 앎.","example":"작년 문제집을 다시 풀며 온고지신을 실천했어.","category":"지혜·교훈","zhAlt":null},{"trad":"青出於藍","simp":"青出于蓝","reading":"청출어람","pinyin":"qīng chū yú lán","meaning":"쪽빛이 남빛보다 더 푸르다는 뜻. 제자가 스승보다 나음.","example":"제자가 스승보다 나은 청출어람의 사례야.","category":"지혜·교훈","zhAlt":null},{"trad":"過猶不及","simp":"过犹不及","reading":"과유불급","pinyin":"guò yóu bù jí","meaning":"지나친 것은 모자란 것과 같음.","example":"공부도 과유불급이라, 너무 몰아치면 몸부터 상해.","category":"지혜·교훈","zhAlt":null},{"trad":"知足常樂","simp":"知足常乐","reading":"지족상락","pinyin":"zhī zú cháng lè","meaning":"만족할 줄 알면 늘 즐거움.","example":"가진 것에 감사하면 지족상락이라, 마음이 편해져.","category":"지혜·교훈","zhAlt":null},{"trad":"亡羊補牢","simp":"亡羊补牢","reading":"망양보뢰","pinyin":"wáng yáng bǔ láo","meaning":"양을 잃고 나서 우리를 고침. 늦었지만 지금이라도 대비함.","example":"이번 시험은 망쳤지만 망양보뢰로 오답노트를 만들자.","category":"지혜·교훈","zhAlt":null},{"trad":"一舉兩得","simp":"一举两得","reading":"일거양득","pinyin":"yī jǔ liǎng dé","meaning":"한 가지 일로 두 가지 이득을 봄.","example":"자전거로 통학하면 운동도 되고 교통비도 아끼니 일거양득이야.","category":"지혜·교훈","zhAlt":null},{"trad":"愚公移山","simp":"愚公移山","reading":"우공이산","pinyin":"yú gōng yí shān","meaning":"우공이 산을 옮겼다는 뜻. 꾸준히 하면 못 할 일이 없음.","example":"매일 한 자씩 외우면 우공이산처럼 100자가 다 외워져.","category":"노력·끈기","zhAlt":null},{"trad":"水滴石穿","simp":"水滴石穿","reading":"수적석천","pinyin":"shuǐ dī shí chuān","meaning":"물방울이 돌을 뚫음. 작은 노력도 계속하면 큰일을 이룸.","example":"하루 10분씩이라도 수적석천이라고 늘겠지.","category":"노력·끈기","zhAlt":null},{"trad":"大器晚成","simp":"大器晚成","reading":"대기만성","pinyin":"dà qì wǎn chéng","meaning":"큰 그릇은 늦게 이루어짐. 늦게라도 크게 이룸.","example":"늦게 피는 꽃도 있으니 대기만성일 수 있어.","category":"노력·끈기","zhAlt":null},{"trad":"千辛萬苦","simp":"千辛万苦","reading":"천신만고","pinyin":"qiān xīn wàn kǔ","meaning":"온갖 어려움과 고생.","example":"천신만고 끝에 대회에서 상을 받았어.","category":"노력·끈기","zhAlt":null},{"trad":"苦盡甘來","simp":"苦尽甘来","reading":"고진감래","pinyin":"kǔ jìn gān lái","meaning":"고생 끝에 즐거움이 옴.","example":"시험 기간이 끝나면 고진감래, 마음껏 놀자.","category":"노력·끈기","zhAlt":null},{"trad":"切磋琢磨","simp":"切磋琢磨","reading":"절차탁마","pinyin":"qiē cuō zhuó mó","meaning":"옥을 갈고닦듯 서로 배우고 닦음.","example":"친구와 문제를 서로 설명하며 절차탁마했어.","category":"노력·끈기","zhAlt":null},{"trad":"百折不屈","simp":"百折不屈","reading":"백절불굴","pinyin":"bǎi zhé bù qū","meaning":"백 번 꺾여도 굽히지 않음.","example":"넘어져도 다시 일어나는 백절불굴의 마음이 필요해.","category":"노력·끈기","zhAlt":null},{"trad":"始終一貫","simp":"始终一贯","reading":"시종일관","pinyin":"shǐ zhōng yī guàn","meaning":"처음부터 끝까지 한결같음.","example":"처음 마음먹은 대로 시종일관 공부했구나.","category":"노력·끈기","zhAlt":null},{"trad":"有始有終","simp":"有始有终","reading":"유시유종","pinyin":"yǒu shǐ yǒu zhōng","meaning":"시작한 일은 끝까지 마무리함.","example":"숙제도 유시유종으로 끝까지 해 보자.","category":"노력·끈기","zhAlt":null},{"trad":"自强不息","simp":"自强不息","reading":"자강불식","pinyin":"zì qiáng bù xī","meaning":"스스로 힘써 쉬지 않음.","example":"매일 조금씩 자강불식으로 나아가면 돼.","category":"노력·끈기","zhAlt":null},{"trad":"螢雪之功","simp":"萤雪之功","reading":"형설지공","pinyin":"yíng xuě zhī gōng","meaning":"반딧불과 눈빛으로 공부해 이룬 공. 어려움 속에서도 쌓은 노력.","example":"형설지공의 마음으로 어려운 문제도 포기하지 않았어.","category":"노력·끈기","zhAlt":null},{"trad":"手不釋卷","simp":"手不释卷","reading":"수불석권","pinyin":"shǒu bù shì juàn","meaning":"손에서 책을 놓지 않음. 늘 책을 읽고 공부함.","example":"그는 수불석권이라 할 만큼 책을 달고 살아.","category":"노력·끈기","zhAlt":null},{"trad":"管鮑之交","simp":"管鲍之交","reading":"관포지교","pinyin":"guǎn bào zhī jiāo","meaning":"관중과 포숙의 우정. 서로를 깊이 이해하는 친구 사이.","example":"어려울 때 힘이 되어 준 그 친구가 관포지교 같은 사이지.","category":"인간관계","zhAlt":null},{"trad":"伯牙絶絃","simp":"伯牙绝弦","reading":"백아절현","pinyin":"bó yá jué xián","meaning":"백아가 거문고 줄을 끊었다는 뜻. 참된 벗을 잃은 슬픔.","example":"좋은 친구를 잃은 마음이 백아절현 같았어.","category":"인간관계","zhAlt":null},{"trad":"莫逆之友","simp":"莫逆之友","reading":"막역지우","pinyin":"mò nì zhī yǒu","meaning":"거스르는 데가 없는 아주 가까운 친구.","example":"우리는 막역지우로 지내는 단짝이야.","category":"인간관계","zhAlt":null},{"trad":"竹馬故友","simp":"竹马故友","reading":"죽마고우","pinyin":"zhú mǎ gù yǒu","meaning":"대나무 말을 타고 놀던 어릴 적 친구.","example":"초등학교 때부터 함께한 죽마고우야.","category":"인간관계","zhAlt":null},{"trad":"水魚之交","simp":"水鱼之交","reading":"수어지교","pinyin":"shuǐ yú zhī jiāo","meaning":"물과 물고기처럼 떨어질 수 없는 사이.","example":"둘은 수어지교처럼 늘 붙어 다녀.","category":"인간관계","zhAlt":null},{"trad":"同苦同樂","simp":"同苦同乐","reading":"동고동락","pinyin":"tóng kǔ tóng lè","meaning":"괴로움도 즐거움도 함께함.","example":"가족은 동고동락하는 사이잖아.","category":"인간관계","zhAlt":null},{"trad":"以心傳心","simp":"以心传心","reading":"이심전심","pinyin":"yǐ xīn chuán xīn","meaning":"말 없이 마음으로 마음을 전함.","example":"둘은 눈빛만 봐도 이심전심으로 통했어.","category":"인간관계","zhAlt":null},{"trad":"肝膽相照","simp":"肝胆相照","reading":"간담상조","pinyin":"gān dǎn xiāng zhào","meaning":"간과 쓸개를 내보일 만큼 속마음을 터놓는 사이.","example":"간담상조로 지내 온 친구라 무슨 말이든 해.","category":"인간관계","zhAlt":null},{"trad":"雪中送炭","simp":"雪中送炭","reading":"설중송탄","pinyin":"xuě zhōng sòng tàn","meaning":"눈 내리는 추위에 숯을 보냄. 어려울 때 도움을 줌.","example":"힘들 때 도와준 이웃이 설중송탄 같았어.","category":"인간관계","zhAlt":null},{"trad":"錦上添花","simp":"锦上添花","reading":"금상첨화","pinyin":"jǐn shàng tiān huā","meaning":"비단 위에 꽃을 더함. 좋은 일에 좋은 일이 더해짐.","example":"합격 소식에 축하 파티까지, 금상첨화네.","category":"인간관계","zhAlt":null},{"trad":"一諾千金","simp":"一诺千金","reading":"일낙천금","pinyin":"yī nuò qiān jīn","meaning":"한 번 한 약속이 천금처럼 무거움.","example":"약속을 꼭 지키는 그 친구는 일낙천금이야.","category":"인간관계","zhAlt":null},{"trad":"結草報恩","simp":"结草报恩","reading":"결초보은","pinyin":"jié cǎo bào ēn","meaning":"풀을 묶어 은혜를 갚음. 은혜를 잊지 않고 갚음.","example":"도움을 받으면 꼭 결초보은하고 싶어.","category":"인간관계","zhAlt":null},{"trad":"刮目相對","simp":"刮目相对","reading":"괄목상대","pinyin":"guā mù xiāng duì","meaning":"눈을 비비고 다시 봄. 발전한 사람을 새롭게 평가함.","example":"한 달 만에 실력이 늘어 친구들이 괄목상대했어.","category":"인간관계","zhAlt":null},{"trad":"東奔西走","simp":"东奔西走","reading":"동분서주","pinyin":"dōng bēn xī zǒu","meaning":"이리저리 바쁘게 뛰어다님.","example":"시험 준비로 동분서주하다 보니 하루가 금방 가.","category":"상황·비유","zhAlt":null},{"trad":"四面楚歌","simp":"四面楚歌","reading":"사면초가","pinyin":"sì miàn chǔ gē","meaning":"사방에서 초나라 노래가 들려옴. 도와주는 이 없이 사방이 적.","example":"도와주는 사람 하나 없이 사면초가가 됐어.","category":"상황·비유","zhAlt":null},{"trad":"一觸即發","simp":"一触即发","reading":"일촉즉발","pinyin":"yī chù jí fā","meaning":"한 번 닿으면 곧 터질 듯한 긴장된 상태.","example":"둘 사이가 일촉즉발이라 말리느라 힘들었어.","category":"상황·비유","zhAlt":null},{"trad":"有名無實","simp":"有名无实","reading":"유명무실","pinyin":"yǒu míng wú shí","meaning":"이름만 있고 실제 내용이나 실력은 없음.","example":"광고만 요란하고 실속은 유명무실이었어.","category":"상황·비유","zhAlt":null},{"trad":"暗中摸索","simp":"暗中摸索","reading":"암중모색","pinyin":"àn zhōng mō suǒ","meaning":"어둠 속에서 더듬어 찾음. 실마리 없이 헤맴.","example":"답을 몰라 한참 암중모색했어.","category":"상황·비유","zhAlt":null},{"trad":"隔岸觀火","simp":"隔岸观火","reading":"격안관화","pinyin":"gé àn guān huǒ","meaning":"강 건너에서 불 보듯, 남의 일을 멀리서 봄.","example":"친구가 다투는데 격안관화만 하지 말고 말려 줘.","category":"상황·비유","zhAlt":null},{"trad":"走馬看山","simp":"走马看山","reading":"주마간산","pinyin":"zǒu mǎ kàn shān","meaning":"말을 달리며 산을 봄. 대충 흘겨봄.","example":"설명을 주마간산으로 훑기만 하면 안 돼.","category":"상황·비유","zhAlt":{"simp":"走马看花","py":"zǒu mǎ kàn huā","note":"중국에선 ‘말 달리며 꽃 구경’을 써요"}},{"trad":"畫蛇添足","simp":"画蛇添足","reading":"화사첨족","pinyin":"huà shé tiān zú","meaning":"뱀에 다리를 그려 넣음. 쓸데없는 짓으로 일을 그르침.","example":"잘 된 답안을 고치다가 화사첨족으로 틀렸어.","category":"상황·비유","zhAlt":null},{"trad":"朝三暮四","simp":"朝三暮四","reading":"조삼모사","pinyin":"zhāo sān mù sì","meaning":"아침에 세 개, 저녁에 네 개. 잔꾀를 부려 속임.","example":"조삼모사 같은 말에 속으면 안 돼.","category":"상황·비유","zhAlt":null},{"trad":"自繩自縛","simp":"自绳自缚","reading":"자승자박","pinyin":"zì shéng zì fù","meaning":"자기 줄로 자기를 묶음. 스스로 어려움을 만듦.","example":"괜한 걱정으로 자승자박하지 마.","category":"상황·비유","zhAlt":null},{"trad":"雪上加霜","simp":"雪上加霜","reading":"설상가상","pinyin":"xuě shàng jiā shuāng","meaning":"눈 위에 서리. 어려운 일이 겹침.","example":"지갑을 잃은 데다 비까지 와서 설상가상이야.","category":"상황·비유","zhAlt":null},{"trad":"東問西答","simp":"东问西答","reading":"동문서답","pinyin":"dōng wèn xī dá","meaning":"묻는 것과 상관없는 엉뚱한 대답.","example":"정신이 없어서 동문서답을 했네.","category":"상황·비유","zhAlt":{"simp":"答非所问","py":"dá fēi suǒ wèn","note":"중국에선 ‘묻지 않은 걸 답함’을 써요"}},{"trad":"牛耳讀經","simp":"牛耳读经","reading":"우이독경","pinyin":"niú ěr dú jīng","meaning":"소 귀에 경 읽기. 아무리 가르쳐도 알아듣지 못함.","example":"아무리 설명해도 우이독경일 때가 있어.","category":"상황·비유","zhAlt":{"simp":"对牛弹琴","py":"duì niú tán qín","note":"중국에선 ‘소 앞에서 거문고 타기’를 써요"}},{"trad":"三人成虎","simp":"三人成虎","reading":"삼인성호","pinyin":"sān rén chéng hǔ","meaning":"세 사람이 호랑이를 말하면 호랑이가 있다고 믿게 됨. 거짓도 되풀이되면 사실처럼 됨.","example":"말이 퍼지고 퍼져 삼인성호가 되면 큰일이야.","category":"상황·비유","zhAlt":null}],"poems":[{"title":"靜夜思","titleKr":"정야사","poet":"이백","poetHanja":"李白","dynasty":"唐","form":"5언 절구","lines":[{"trad":"床前明月光","simp":"床前明月光","dok":"상전명월광","py":"chuáng qián míng yuè guāng"},{"trad":"疑是地上霜","simp":"疑是地上霜","dok":"의시지상상","py":"yí shì dì shàng shuāng"},{"trad":"舉頭望明月","simp":"举头望明月","dok":"거두망명월","py":"jǔ tóu wàng míng yuè"},{"trad":"低頭思故鄉","simp":"低头思故乡","dok":"저두사고향","py":"dī tóu sī gù xiāng"}],"meaning":"침상 앞에 밝은 달빛이 내려와, 땅 위의 서리인가 의심했네. 고개를 들어 달을 보고, 고개를 숙여 고향을 그리워한다.","app":"중국 어린이가 가장 먼저 외우는 시예요. 달 한 조각만으로 고향 생각을 다 담아낸, 말이 적을수록 더 깊은 시입니다."},{"title":"春曉","titleKr":"춘효","poet":"맹호연","poetHanja":"孟浩然","dynasty":"唐","form":"5언 절구","lines":[{"trad":"春眠不覺曉","simp":"春眠不觉晓","dok":"춘면불각효","py":"chūn mián bù jué xiǎo"},{"trad":"處處聞啼鳥","simp":"处处闻啼鸟","dok":"처처문제조","py":"chù chù wén tí niǎo"},{"trad":"夜來風雨聲","simp":"夜来风雨声","dok":"야래풍우성","py":"yè lái fēng yǔ shēng"},{"trad":"花落知多少","simp":"花落知多少","dok":"화락지다소","py":"huā luò zhī duō shǎo"}],"meaning":"봄잠에 깊이 들어 날이 밝은 줄 몰랐는데, 곳곳에서 새 우는 소리가 들린다. 밤새 바람과 비 소리가 있었으니, 꽃이 얼마나 떨어졌을까.","app":"봄날 아침의 게으름과 꽃잎에 대한 아쉬움을 한 줄에 다 담았어요. ‘不覺曉(불각효)’ 세 글자로 봄잠의 달콤함을 끝내는 솜씨가 멋집니다."},{"title":"登鸛雀樓","titleKr":"등관작루","poet":"왕지환","poetHanja":"王之渙","dynasty":"唐","form":"5언 절구","lines":[{"trad":"白日依山盡","simp":"白日依山尽","dok":"백일의산진","py":"bái rì yī shān jìn"},{"trad":"黃河入海流","simp":"黄河入海流","dok":"황하입해류","py":"huáng hé rù hǎi liú"},{"trad":"欲窮千里目","simp":"欲穷千里目","dok":"욕궁천리목","py":"yù qióng qiān lǐ mù"},{"trad":"更上一層樓","simp":"更上一层楼","dok":"갱상일층루","py":"gèng shàng yī céng lóu"}],"meaning":"지는 해가 산에 기대어 진하고, 황하는 바다로 흘러간다. 천 리를 다 보려면, 한 층 더 올라가야 한다.","app":"‘더 높이 올라가라’는 뜻이 시 한 수에 그대로 살아 있어요. 공부할 때 마음에 새기기 좋은 구절입니다."},{"title":"絕句","titleKr":"절구","poet":"두보","poetHanja":"杜甫","dynasty":"唐","form":"7언 절구","lines":[{"trad":"兩個黃鸝鳴翠柳","simp":"两个黄鹂鸣翠柳","dok":"양개황리명취류","py":"liǎng gè huáng lí míng cuì liǔ"},{"trad":"一行白鷺上青天","simp":"一行白鹭上青天","dok":"일행백로상청천","py":"yī háng bái lù shàng qīng tiān"},{"trad":"窗含西嶺千秋雪","simp":"窗含西岭千秋雪","dok":"창함서령천추설","py":"chuāng hán xī lǐng qiān qiū xuě"},{"trad":"門泊東吳萬里船","simp":"门泊东吴万里船","dok":"문박동오만리선","py":"mén bó dōng wú wàn lǐ chuán"}],"meaning":"푸른 버들에 꾀꼬리 두 마리가 울고, 흰 백로 한 줄이 푸른 하늘로 오른다. 창에는 서쪽 산의 천 년 눈이 담기고, 문 앞엔 만 리를 온 배가 머문다.","app":"색을 그대로 칠해 놓은 듯한 시예요. 노랑·초록·흰색·푸른색이 한 화면에 겹쳐 그림 한 장을 보는 느낌입니다."},{"title":"江雪","titleKr":"강설","poet":"유종원","poetHanja":"柳宗元","dynasty":"唐","form":"5언 절구","lines":[{"trad":"千山鳥飛絕","simp":"千山鸟飞绝","dok":"천산조비절","py":"qiān shān niǎo fēi jué"},{"trad":"萬徑人蹤滅","simp":"万径人踪灭","dok":"만경인종멸","py":"wàn jìng rén zōng miè"},{"trad":"孤舟蓑笠翁","simp":"孤舟蓑笠翁","dok":"고주사의옹","py":"gū zhōu suō lì wēng"},{"trad":"獨釣寒江雪","simp":"独钓寒江雪","dok":"독조한강설","py":"dú diào hán jiāng xuě"}],"meaning":"천 산에 새 한 마리 날지 않고, 만 갈래 길에 사람 발자국도 없다. 외론 배에 도롱이삿갓 노인이 홀로 눈 내리는 찬 강에서 낚시한다.","app":"‘孤(외로울 고)’ 한 글자가 시 전체를 지배해요. 아무도 없는 눈 풍경 속에 홀로 앉은 사람의 고요함이 느껴집니다."},{"title":"草","titleKr":"초","poet":"백거이","poetHanja":"白居易","dynasty":"唐","form":"5언 절구","lines":[{"trad":"離離原上草","simp":"离离原上草","dok":"이리원상초","py":"lí lí yuán shàng cǎo"},{"trad":"一歲一枯榮","simp":"一岁一枯荣","dok":"일세일고영","py":"yī suì yī kū róng"},{"trad":"野火燒不盡","simp":"野火烧不尽","dok":"야화소부진","py":"yě huǒ shāo bù jìn"},{"trad":"春風吹又生","simp":"春风吹又生","dok":"춘풍취우생","py":"chūn fēng chuī yòu shēng"}],"meaning":"들판에 무성한 풀은 해마다 한 번 시들고 한 번 무성해진다. 들불이 태워도 다 태우지 못하니, 봄바람이 불면 다시 돋아난다.","app":"‘野火燒不盡, 春風吹又生’은 중국에서 끈기의 대명사처럼 쓰이는 구절이에요. 시험 준비에 지칠 때 떠올려 볼 만합니다."},{"title":"鹿柴","titleKr":"녹시","poet":"왕유","poetHanja":"王維","dynasty":"唐","form":"5언 절구","lines":[{"trad":"空山不見人","simp":"空山不见人","dok":"공산불견인","py":"kōng shān bù jiàn rén"},{"trad":"但聞人語響","simp":"但闻人语响","dok":"단문인어향","py":"dàn wén rén yǔ xiǎng"},{"trad":"返景入深林","simp":"返景入深林","dok":"반영입심림","py":"fǎn jǐng rù shēn lín"},{"trad":"復照青苔上","simp":"复照青苔上","dok":"부조청태상","py":"fù zhào qīng tái shàng"}],"meaning":"빈 산에 사람은 보이지 않는데, 이따금 사람 말소리만 들려온다. 돌아오는 저녁 햇살이 깊은 숲으로 비쳐, 푸른 이끼 위를 다시 비춘다.","app":"보이지 않는 사람의 목소리와 이끼 위의 햇살만으로 산의 고요를 그렸어요. 그림과 시가 하나 된 왕유의 대표작입니다."},{"title":"尋隱者不遇","titleKr":"심은자불우","poet":"가도","poetHanja":"賈島","dynasty":"唐","form":"5언 절구","lines":[{"trad":"松下問童子","simp":"松下问童子","dok":"송하문동자","py":"sōng xià wèn tóng zǐ"},{"trad":"言師採藥去","simp":"言师采药去","dok":"언사채약거","py":"yán shī cǎi yào qù"},{"trad":"只在此山中","simp":"只在此山中","dok":"지재차산중","py":"zhǐ zài cǐ shān zhōng"},{"trad":"雲深不知處","simp":"云深不知处","dok":"운심부지처","py":"yún shēn bù zhī chù"}],"meaning":"소나무 아래에서 동자에게 물었더니, 스승은 약초를 캐러 갔다 한다. 이 산 속에 있는 건 분명한데, 구름이 깊어 어디인지 모른다.","app":"만나지 못했는데도 스승의 은둔이 더 그려지는 시예요. ‘雲深不知處’ 다섯 글자가 여운을 남깁니다."},{"title":"早發白帝城","titleKr":"조발백제성","poet":"이백","poetHanja":"李白","dynasty":"唐","form":"7언 절구","lines":[{"trad":"朝辭白帝彩雲間","simp":"朝辞白帝彩云间","dok":"조사백제채운간","py":"zhāo cí bái dì cǎi yún jiān"},{"trad":"千里江陵一日還","simp":"千里江陵一日还","dok":"천리강릉일일환","py":"qiān lǐ jiāng líng yī rì huán"},{"trad":"兩岸猿聲啼不住","simp":"两岸猿声啼不住","dok":"양안원성제부주","py":"liǎng àn yuán shēng tí bù zhù"},{"trad":"輕舟已過萬重山","simp":"轻舟已过万重山","dok":"경주이과만중산","py":"qīng zhōu yǐ guò wàn chóng shān"}],"meaning":"아침에 채운에 싸인 백제성을 떠나, 천 리 강릉을 하루 만에 돌아온다. 양쪽 기슭 원숭이 울음이 그치기 전에, 가벼운 배는 벌써 만 겹 산을 지났다.","app":"배가 빠르게 달리는 속도가 글자마다 살아 있어요. 이백 특유의 시원한 기운을 그대로 느낄 수 있는 시입니다."},{"title":"清明","titleKr":"청명","poet":"두목","poetHanja":"杜牧","dynasty":"唐","form":"7언 절구","lines":[{"trad":"清明時節雨紛紛","simp":"清明时节雨纷纷","dok":"청명시절우분분","py":"qīng míng shí jié yǔ fēn fēn"},{"trad":"路上行人欲斷魂","simp":"路上行人欲断魂","dok":"노상행인욕단혼","py":"lù shàng xíng rén yù duàn hún"},{"trad":"借問酒家何處有","simp":"借问酒家何处有","dok":"차문주가하처유","py":"jiè wèn jiǔ jiā hé chù yǒu"},{"trad":"牧童遙指杏花村","simp":"牧童遥指杏花村","dok":"목동요지행화촌","py":"mù tóng yáo zhǐ xìng huā cūn"}],"meaning":"청명 무렵 빗줄기가 흩날려, 길 가는 나그네 마음이 애끊는다. 술집이 어디 있느냐고 묻자, 목동이 멀리 살구꽃 마을을 가리킨다.","app":"비·나그네·술집·목동·살구꽃이 한 폭의 그림처럼 이어져요. 청명(4월 5일 무렵) 풍경을 떠올리며 읽으면 좋습니다."}],"grades":["8급","7급","6급","5급"],"cats":["지혜·교훈","노력·끈기","인간관계","상황·비유"]};
+const HANJA = DATA.hanja, IDIOMS = DATA.idioms, POEMS = DATA.poems || [], GRADES = DATA.grades, CATS = DATA.cats;
 const ALL = '전체';
 
 /* ================= 도우미 ================= */
@@ -1126,6 +1303,32 @@ const TTS = {
       this.warned = true;
       toast('이 기기에는 중국어 음성(zh-CN)이 없어요 — 병음을 함께 봐 주세요.');
     }
+  },
+  /* 시 한 수 낭송 — 줄마다 따로 읽어 자연스러운 쉼을 만든다 */
+  speakLines(lines, btn, py){
+    const arr = (lines || []).filter((t) => t);
+    if (!arr.length) return;
+    if (!('speechSynthesis' in window)) {
+      toast('이 기기에서는 중국어 낭송을 재생할 수 없어요. 병음' + (py ? ' (' + py + ')' : '') + '을 보고 따라 읽어 보세요.');
+      return;
+    }
+    this.pick();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const stop = () => { if (btn) btn.classList.remove('speaking'); };
+    arr.forEach((text, i) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.8;
+      if (this.zh) u.voice = this.zh;
+      if (i === 0) u.onstart = () => { if (btn) btn.classList.add('speaking'); };
+      if (i === arr.length - 1) { u.onend = stop; u.onerror = stop; }
+      try { speechSynthesis.speak(u); } catch (e) { stop(); }
+    });
+    setTimeout(stop, 6000 + arr.length * 1400);
+    if (!this.zh && !this.warned) {
+      this.warned = true;
+      toast('이 기기에는 중국어 음성(zh-CN)이 없어요 — 병음을 함께 봐 주세요.');
+    }
   }
 };
 if ('speechSynthesis' in window) {
@@ -1152,13 +1355,16 @@ document.addEventListener('click', (e) => {
 });
 
 /* ================= 화면 상태 ================= */
-const St = { tab: 'hanja', grade: ALL, cat: ALL, starOnly: false, q: '', iq: '', sheetList: [], sheetIdx: -1 };
+const St = { tab: 'home', grade: ALL, cat: ALL, starOnly: false, q: '', iq: '', sheetList: [], sheetIdx: -1 };
 
 /* ================= 탭 ================= */
+/* 당시 화면은 홈에서 들어가는 하위 화면 — 탭은 홈이 켜진 채로 둔다 */
+const TAB_OF = { poem: 'home' };
 function setTab(name){
   St.tab = name;
+  const onTab = TAB_OF[name] || name;
   $$('.tab').forEach((b) => {
-    const on = b.dataset.tab === name;
+    const on = b.dataset.tab === onTab;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
@@ -1166,8 +1372,54 @@ function setTab(name){
   $('#stage').scrollTop = 0;
   if (name === 'wrong') renderWrong();
   if (name === 'idiom') renderIdioms();
+  if (name === 'home') renderHome();
+  if (name === 'poem') renderPoems();
 }
 $$('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+/* ================= 0) 🏠 홈 로비 ================= */
+function bestRaceMs(){
+  let best = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if (!k || k.indexOf('hj.race.best.') !== 0) continue;
+      const v = store.get(k, 0);
+      if (v && (!best || v < best)) best = v;
+    }
+  } catch (e) {}
+  return best;
+}
+function renderHome(){
+  const n = learnedCount();
+  $('#homeLearned').innerHTML = n + '<span>/100</span>';
+  $('#homeBar').style.width = Math.min(100, n) + '%';
+  $('#homeStars').textContent = starCount();
+  const wn = wrongList().length;
+  $('#homeWrong').textContent = wn;
+  $('#homeQSub').textContent = wn ? ('10문제 한 판 · 오답 ' + wn + '개 다시 풀기') : '10문제 한 판 · 틀린 문제 모아 풀기';
+  const b = bestRaceMs();
+  $('#homeRace').textContent = b ? fmtMs(b) : '—';
+}
+$('#homeModes').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  const go = b.dataset.go;
+  if (go === 'poem'){ setTab('poem'); return; }
+  if (go === 'race'){
+    setTab('quiz');
+    selectMode('race');
+    showPanel('setup');
+    return;
+  }
+  if (go === 'quiz'){
+    setTab('quiz');
+    if (!Q.running) showPanel('setup');
+    return;
+  }
+  setTab(go);
+});
+$('#poemBack').addEventListener('click', () => setTab('home'));
 
 /* ================= 1) 한자 ================= */
 function renderHChips(){
@@ -1332,7 +1584,8 @@ function renderIdioms(){
   const list = IDIOMS.filter((i) => {
     if (St.cat !== ALL && i.category !== St.cat) return false;
     if (!q) return true;
-    return norm(i.trad + ' ' + i.simp + ' ' + i.reading + ' ' + i.pinyin + ' ' + i.meaning + ' ' + i.example).indexOf(q) !== -1;
+    return norm(i.trad + ' ' + i.simp + ' ' + i.reading + ' ' + i.pinyin + ' ' + i.meaning + ' ' + i.example +
+      (i.zhAlt ? ' ' + i.zhAlt.simp + ' ' + i.zhAlt.py + ' ' + i.zhAlt.note : '')).indexOf(q) !== -1;
   });
   $('#iList').innerHTML = list.map((i) =>
     '<article class="icard">' +
@@ -1345,6 +1598,14 @@ function renderIdioms(){
       '<div class="iread"><span class="r">' + esc(i.reading) + '</span><span class="p">' + esc(i.pinyin) + '</span><span class="cat">' + esc(i.category) + '</span></div>' +
       '<p class="imean">' + esc(i.meaning) + '</p>' +
       '<p class="iex"><b>예</b> ' + esc(i.example) + '</p>' +
+      (i.zhAlt
+        ? '<div class="izh">' +
+            '<div class="izh-top"><span class="zw2">' + esc(i.zhAlt.simp) + '</span>' +
+              '<span class="zp2">' + esc(i.zhAlt.py) + '</span>' +
+              '<button class="spk" data-tts="' + esc(i.zhAlt.simp) + '" data-py="' + esc(i.zhAlt.py) + '" aria-label="' + esc(i.zhAlt.simp) + ' 중국어 발음 듣기">🔊 중국어</button></div>' +
+            '<p class="izh-n">' + esc(i.zhAlt.note) + '</p>' +
+          '</div>'
+        : '') +
     '</article>'
   ).join('');
   $('#iEmpty').hidden = list.length > 0;
@@ -1364,6 +1625,42 @@ $('#iClear').addEventListener('click', () => {
   St.iq = ''; $('#iSearch').value = '';
   $('#iSearchWrap').classList.remove('has');
   renderIdioms(); $('#iSearch').focus();
+});
+
+/* ================= 5) 🎋 당시 10선 ================= */
+function renderPoems(){
+  const wrap = $('#pList');
+  if (!wrap || wrap.dataset.done === '1') return;
+  wrap.dataset.done = '1';
+  wrap.innerHTML = POEMS.map((p, pi) =>
+    '<article class="pcard">' +
+      '<div class="phead">' +
+        '<div class="pt"><span class="tt">' + esc(p.title) + '</span><span class="tk">' + esc(p.titleKr) + '</span></div>' +
+        '<button class="spk recite" data-recite="' + pi + '" aria-label="' + esc(p.titleKr) + ' 전체 낭송 듣기">🔊 전체 낭송</button>' +
+      '</div>' +
+      '<p class="pmeta"><b>' + esc(p.dynasty) + '</b> · ' + esc(p.poetHanja) + ' ' + esc(p.poet) + ' · ' + esc(p.form) + '</p>' +
+      '<div class="verses">' +
+        p.lines.map((l) =>
+          '<button class="verse" data-tts="' + esc(l.simp) + '" data-py="' + esc(l.py) + '" aria-label="' + esc(l.dok) + ' 낭송 듣기">' +
+            '<span class="vt">' + esc(l.trad) + '</span>' +
+            '<span class="vl"><span class="vd">' + esc(l.dok) + '</span>' +
+              '<span class="vz">' + esc(l.simp) + '</span>' +
+              '<span class="vp">' + esc(l.py) + '</span></span>' +
+          '</button>'
+        ).join('') +
+      '</div>' +
+      '<p class="pmean"><b>뜻</b>' + esc(p.meaning) + '</p>' +
+      '<p class="papp"><b>감상</b>' + esc(p.app) + '</p>' +
+    '</article>'
+  ).join('');
+}
+if ($('#pList')) $('#pList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-recite]');
+  if (!b) return;
+  e.preventDefault();
+  const p = POEMS[parseInt(b.dataset.recite, 10)];
+  if (!p) return;
+  TTS.speakLines(p.lines.map((l) => l.simp), b, p.lines.map((l) => l.py).join(' · '));
 });
 
 /* ================= 3) 퀴즈 ================= */
@@ -1918,18 +2215,19 @@ function showRacePrompt(){
   }
   $('#raceAsk').textContent = q.ask;
   $('#raceQNo').textContent = 'GATE ' + (Rt.qi + 1);
-  const long = q.promptKind !== 'glyph' && String(q.prompt).length > 24;
+  const plen = String(q.prompt).length;
   $('#racePrompt').innerHTML = q.promptKind === 'glyph'
-    ? '<span class="g">' + esc(q.prompt) + '</span>'
-    : '<span class="t' + (long ? ' long' : '') + '">' + esc(q.prompt) + '</span>';
+    ? '<span class="g' + (plen > 1 ? ' multi' : '') + '">' + esc(q.prompt) + '</span>'
+    : '<span class="t' + (plen > 24 ? ' long' : (plen > 10 ? ' mid' : '')) + '">' + esc(q.prompt) + '</span>';
 }
 function renderRaceOpts(){
   const q = Rt.qs[Rt.qi], el = $('#raceOpts');
   if (!q){ el.innerHTML = ''; el.className = ''; return; }
   const long = q.options.some((o) => !o.glyph && String(o.label).length > 20);
-  el.className = long ? 'long' : '';
+  const wide = q.options.some((o) => o.glyph && String(o.label).length >= 3);
+  el.className = long ? 'long' : (wide ? 'wide' : '');
   el.innerHTML = q.options.map((o, i) =>
-    '<button class="ropt' + (o.glyph ? ' glyph' : '') + (long ? ' long' : '') + '" data-ropt="' + i + '">' +
+    '<button class="ropt' + (o.glyph ? ' glyph' : '') + (long ? ' long' : '') + ((wide && o.glyph) ? ' wide' : '') + '" data-ropt="' + i + '">' +
       '<span class="k">' + RACE_KEYS[i] + '</span>' +
       '<span class="v">' + esc(o.label) + '</span>' +
       (o.sub ? '<span class="sub">' + esc(o.sub) + '</span>' : '') +
@@ -2225,27 +2523,39 @@ function raceSky(ctx, now, HZ){
   g.addColorStop(1, pal.sky2);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, HZ + 2);
-  /* 해 — 주홍 도장 */
+  /* 해 — 글자 없는 주홍 햇살 (배경에 한자를 그리면 문제로 오해한다) */
   const sx = W * 0.74, sy = HZ - H * 0.18, sr = Math.max(9, Math.min(H * 0.065, W * 0.075));
   ctx.save();
-  ctx.globalAlpha = 0.94;
+  const halo = ctx.createRadialGradient(sx, sy, sr * 0.5, sx, sy, sr * 4.2);
+  halo.addColorStop(0, 'rgba(178,58,44,.15)');
+  halo.addColorStop(1, 'rgba(178,58,44,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(sx - sr * 4.4, sy - sr * 4.4, sr * 8.8, sr * 8.8);
+  ctx.globalAlpha = 0.90;
   ctx.fillStyle = pal.sun;
-  ctx.translate(sx, sy);
-  ctx.rotate(-0.06);
-  raceRoundRect(ctx, -sr, -sr, sr * 2, sr * 2, sr * 0.17);
-  ctx.fill();
-  ctx.globalAlpha = 0.86;
+  ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill();
+  ctx.globalAlpha = 0.20;
   ctx.fillStyle = pal.sunIn;
-  ctx.font = '500 ' + Math.round(sr * 1.0) + 'px Hahmlet, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('日', 0, sr * 0.04);
+  ctx.beginPath(); ctx.arc(sx - sr * 0.16, sy - sr * 0.16, sr * 0.54, 0, 7); ctx.fill();
   ctx.restore();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   raceRidge(ctx, HZ, H * 0.105, 0.0055, 0.6, pal.ridge1, 0.85);
   raceRidge(ctx, HZ, H * 0.075, 0.0092, 2.3, pal.ridge2, 0.92);
   raceRidge(ctx, HZ, H * 0.048, 0.0155, 4.2, pal.ridge3, 1);
+  /* 구름 — 글자 없이 담담한 획만 */
+  ctx.save();
+  ctx.fillStyle = pal.ink2;
+  for (let ci = 0; ci < 3; ci++){
+    const cw2 = W * (0.15 + ci * 0.04);
+    const x = ((now * (0.005 + ci * 0.002) + ci * 143) % (W + cw2 * 2.4)) - cw2 * 1.2;
+    const y = HZ - H * (0.315 + ci * 0.045);
+    ctx.globalAlpha = 0.055 + ci * 0.010;
+    ctx.beginPath(); ctx.ellipse(x, y, cw2, cw2 * 0.15, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x - cw2 * 0.34, y - cw2 * 0.10, cw2 * 0.48, cw2 * 0.13, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + cw2 * 0.30, y - cw2 * 0.12, cw2 * 0.40, cw2 * 0.12, 0, 0, 7); ctx.fill();
+  }
+  ctx.restore();
   /* 새 */
   ctx.strokeStyle = pal.ink2;
   ctx.lineWidth = 1;
@@ -2278,6 +2588,41 @@ function raceLantern(ctx, x, y, unit, pal){
     ctx.fill();
     ctx.globalAlpha = 1;
   }
+}
+/* 게이트 배너에 실제 문제 글자를 1~2줄로 맞춰 그린다 (장식 한자 0) */
+const BANNER_FONT = '"Hahmlet","Pretendard",system-ui,sans-serif';
+function bannerFont(fs){ return '700 ' + fs.toFixed(1) + 'px ' + BANNER_FONT; }
+function bannerWrap(ctx, text, maxW){
+  const t = String(text == null ? '' : text).trim();
+  if (!t) return [];
+  const units = t.indexOf(' ') >= 0 ? t.split(/(\s+)/).filter((x) => x !== '') : Array.from(t);
+  const lines = [];
+  let line = '';
+  for (let i = 0; i < units.length; i++){
+    const u = units[i];
+    const cand = line + u;
+    if (line && ctx.measureText(cand).width > maxW){
+      lines.push(line.trim());
+      line = /^\s+$/.test(u) ? '' : u;
+    } else {
+      line = cand;
+    }
+  }
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+function bannerFit(ctx, text, maxW, maxH, maxLines){
+  let fs = maxH / (maxLines * 1.16);
+  let lines = [];
+  for (let i = 0; i < 18; i++){
+    ctx.font = bannerFont(fs);
+    lines = bannerWrap(ctx, text, maxW);
+    if (lines.length && lines.length <= maxLines) return { lines: lines, fs: fs };
+    fs *= 0.86;
+    if (fs < 5) break;
+  }
+  ctx.font = bannerFont(fs);
+  return { lines: lines.slice(0, maxLines), fs: Math.max(5, fs) };
 }
 function raceGate(ctx, G, s, HZ){
   const W = RC.W, H = RC.H, pal = RC.pal.base;
@@ -2334,23 +2679,25 @@ function raceGate(ctx, G, s, HZ){
     ctx.strokeStyle = pal.gate;
     ctx.lineWidth = Math.max(1, bh * 0.06);
     ctx.strokeRect(cx - bw, by, bw * 2, bh);
-    if (bw > 24){
+    if (bw > 22){
       const q = Rt.qs[G.n - 1];
-      let ch = '?';
-      if (q){
-        if (q.promptKind === 'glyph' && String(q.prompt).length === 1) ch = q.prompt;
-        else if (q.mode === 'idiom') ch = '四';
-        else if (String(q.id).indexOf(':trans') >= 0) ch = '繁';
-        else ch = '問';
+      const txt = q ? String(q.prompt == null ? '' : q.prompt) : '';
+      if (txt){
+        const key = Math.round(bw / 6);
+        if (!G._bt || G._bt.k !== key || G._bt.t !== txt){
+          G._bt = bannerFit(ctx, txt, bw * 1.62, bh * 0.80, 2);
+          G._bt.k = key; G._bt.t = txt;
+        }
+        const fs = G._bt.fs, lh = fs * 1.14, n = G._bt.lines.length;
+        const y0 = by + bh / 2 - (n - 1) * lh / 2;
+        ctx.fillStyle = pal.ink;
+        ctx.font = bannerFont(fs);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < n; i++) ctx.fillText(G._bt.lines[i], cx, y0 + i * lh);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
       }
-      const fs = Math.min(bh * 0.80, bw * 1.2);
-      ctx.fillStyle = pal.ink;
-      ctx.font = '500 ' + Math.round(fs) + 'px Hahmlet, serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(ch, cx, by + bh * 0.53);
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'alphabetic';
     }
   }
   /* 게이트 번호 도장 */
@@ -2499,15 +2846,13 @@ function raceCar(ctx, now){
   raceRoundRect(ctx, x - cw * 0.20, top + chh * 0.10, cw * 0.30, chh * 0.07, 2 * sc); ctx.fill();
   ctx.globalAlpha = 1;
   /* 번호판 */
+  /* 번호판 — 글자 없이 */
   ctx.fillStyle = pal.paper;
   raceRoundRect(ctx, x - cw * 0.095, top + chh * 0.62, cw * 0.19, chh * 0.19, 1.5 * sc); ctx.fill();
   ctx.fillStyle = pal.ink;
-  ctx.font = '600 ' + Math.round(8 * sc) + 'px Hahmlet, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('走', x, top + chh * 0.715);
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
+  ctx.globalAlpha = 0.45;
+  raceRoundRect(ctx, x - cw * 0.06, top + chh * 0.705, cw * 0.12, Math.max(1, 1.6 * sc), 1 * sc); ctx.fill();
+  ctx.globalAlpha = 1;
   /* 테일램프 */
   ctx.fillStyle = '#FFD9A8';
   ctx.shadowColor = 'rgba(255,160,90,.95)';
@@ -2825,6 +3170,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
+renderHome();
 renderHChips();
 renderGrid();
 renderIChips();
@@ -2844,6 +3190,8 @@ window.__hanjaApp = {
   state: St,
   counts: () => ({ hanja: HANJA.length, idioms: IDIOMS.length, learned: learnedCount(), stars: starCount(), wrong: wrongList().length }),
   quiz: Q,
+  poems: POEMS,
+  renderHome, renderPoems, bestRaceMs,
   startRound, makeQuestion, openHanja, sheetClose, setTab,
   ttsHasZh: () => !!TTS.zh,
   filterHanja: filteredHanja,
