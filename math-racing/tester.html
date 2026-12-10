@@ -289,30 +289,24 @@ body[data-screen="race"] #wordHit.on{display:flex}
   100%{opacity:0;transform:skewX(-6deg) scale(1.16) translateY(-8px)}
 }
 
-/* ---------- 첫 레이스 튜토리얼 카드 ---------- */
-#tut{
-  position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px 16px;
-  background:rgba(4,2,10,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+/* ---------- 첫 레이스: 1번 게이트 인레이지 안내 (막지 않는 HUD 콜아웃) ---------- */
+#gateTip{
+  position:absolute;left:10px;right:10px;bottom:calc(100% + 8px);z-index:13;
+  display:none;flex-direction:column;align-items:center;gap:0;padding:9px 12px 5px;
+  border-radius:16px;pointer-events:none;text-align:center;
+  background:linear-gradient(180deg,rgba(28,14,50,.93),rgba(9,5,20,.95));
+  border:1px solid rgba(255,201,60,.48);
+  box-shadow:0 10px 26px rgba(0,0,0,.52),0 0 22px rgba(255,166,60,.20),inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:tipIn .34s cubic-bezier(.2,1.1,.35,1);
 }
-#tut.on{display:flex}
-.tutCard{
-  width:100%;max-width:336px;border-radius:22px;padding:18px 18px 15px;text-align:center;
-  background:linear-gradient(180deg,rgba(52,30,88,.99),rgba(12,7,24,.995));
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 20px 50px rgba(0,0,0,.66),0 0 34px rgba(255,46,126,.24),inset 0 1px 0 rgba(255,255,255,.14);
-  animation:shUp .26s cubic-bezier(.2,1.1,.35,1);
-}
-.tutK{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;letter-spacing:2.4px;color:#ff9ec4;text-transform:uppercase}
-.tutCard h3{margin:3px 0 10px;font-family:'Black Han Sans','Pretendard',sans-serif;font-weight:400;font-size:22px;letter-spacing:-.5px}
-.tutCard p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#dcd3f2;font-weight:600}
-.tutCard p b{color:#ffe066}
-.tutCard .tutSub{font-size:11.5px;color:#a99ec7;font-weight:700;margin-bottom:12px}
-#tutGo{
-  width:100%;min-height:46px;border-radius:14px;font-family:'Black Han Sans','Pretendard',sans-serif;font-size:19px;color:#fff;
-  background:linear-gradient(180deg,#ff4f9b,#c1106a 60%,#8d0a4e);border:1px solid rgba(255,255,255,.3);
-  box-shadow:0 5px 0 #5b0633,0 12px 26px rgba(255,46,126,.4),inset 0 1px 0 rgba(255,255,255,.4);
-}
-#tutGo:active{transform:translateY(3px);box-shadow:0 2px 0 #5b0633}
+#gateTip.on{display:flex}
+#gateTip.out{opacity:0;transform:translateY(7px);transition:opacity .3s,transform .3s}
+#gateTip .gtTxt{font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:-.2px;color:#fff4de;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#gateTip .gtTxt b{color:#ffd166}
+#gateTip .gtArrow{display:block;font-size:15px;line-height:1;margin-top:1px;animation:tipBob .95s ease-in-out infinite;filter:drop-shadow(0 3px 9px rgba(255,150,40,.55))}
+@keyframes tipBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@keyframes tipIn{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
 
 /* ---------- 일시정지 중 문제 가리기 · 재개 카운트다운 ---------- */
 body.hideQ #qBanner,body.hideQ #ansPanel,body.hideQ #hudTop{filter:blur(9px);opacity:.5;pointer-events:none;transition:filter .18s,opacity .18s}
@@ -636,6 +630,11 @@ h1 em{
   filter:drop-shadow(0 2px 8px rgba(255,180,40,.45));
 }
 .lbChips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:4px}
+.lbSub{
+  display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 11px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;color:#c9f7ff;
+  background:rgba(38,231,255,.10);border:1px solid rgba(38,231,255,.30);
+}
 .hchip{
   display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
   font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;color:#e7def8;
@@ -815,20 +814,14 @@ h1 em{
 <div id="confetti" aria-hidden="true"></div>
 <div id="bigBan" aria-hidden="true"><div class="bb"><b></b><em></em></div></div>
 <div id="wordHit" aria-hidden="true"><b></b></div>
-<div id="tut" aria-hidden="true">
-  <div class="tutCard">
-    <div class="tutK">첫 레이스 안내</div>
-    <h3>이렇게 달려요!</h3>
-    <p>🏁 게이트 전에 맞히면 <b>그대로 질주!</b></p>
-    <p>❌ 틀리면 <b>+1초</b>, 잠깐 멈춤</p>
-    <p class="tutSub">맞히는 순간 다음 게이트 문제가 바로 떠요.</p>
-    <button type="button" id="tutGo">출발!</button>
-  </div>
-</div>
 <div id="resumeCd" aria-hidden="true"><b>2</b></div>
 <div id="countdown" aria-hidden="true"><span class="cdLamps"><i></i><i></i><i></i></span><b>3</b></div>
 
 <div id="ansPanel">
+  <div id="gateTip" aria-hidden="true">
+    <div class="gtTxt">🏁 더 빠르게 완주! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>+1초</b>)</div>
+    <div class="gtArrow" aria-hidden="true">👇</div>
+  </div>
   <div id="qState">정답을 고르면 게이트가 열려요</div>
   <div id="choices"></div>
 </div>
@@ -867,6 +860,7 @@ h1 em{
         <span class="hchip title" id="titleChip"></span>
         <span class="hchip best hide" id="bestChip"></span>
       </div>
+      <div class="lbSub">⏱️ 더 빠르게 결승선까지 · 타임어택</div>
     </header>
 
     <div class="stage" id="stage">
@@ -5647,7 +5641,8 @@ function startRace(){
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
   S.resumeT=0; S.resumeN=0;
-  /* 안내 카드는 진짜 처음 한 번만 — '출발!'을 누르면 다시 뜨지 않는다 */
+  /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
+  hideGateTip(false);
   S.tut=!tutSeen();
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
@@ -5659,8 +5654,7 @@ function startRace(){
   $('#pause').classList.remove('on');
   document.body.setAttribute('data-screen','race');
   sizeCanvas(); measurePanel();
-  if(S.tut) showTut();
-  else { cdShow('3'); Snd.cdBeep(3); }
+  cdShow('3'); Snd.cdBeep(3);
   showProblem();
   updateHud(true);
   paintSceneTag(PRESETS[SCENES[0].pi],0);
@@ -5721,6 +5715,7 @@ function answerTap(idx){
   if(!g||g.solved) return;
   var ch=g.problem.choices[idx];
   if(!ch) return;
+  if(g.g===1) hideGateTip(true);        /* 1번 게이트를 처음 누르면 안내를 끝낸다 */
   if(PG.eq(ch,g.problem.ans)){
     var first=(g.attempts===0)&&S.hold===null;
     g.solved=true; g.pick=idx;
@@ -6009,7 +6004,6 @@ function finishRace(){
 }
 
 function update(dt){
-  if(S.tut) return;                      /* 첫 레이스 안내 카드를 읽는 동안은 완전 정지 */
   if(S.resumeT>0){
     /* 재개 카운트다운: 이 2초 동안 타이머·주행 모두 멈춰 있어 시간 이득/손해가 없다 */
     S.resumeT-=dt;
@@ -6037,7 +6031,7 @@ function update(dt){
     if(cst!==S.cdN){
       S.cdN=cst;
       if(cst>0){ cdShow(String(cst)); Snd.cdBeep(cst); }
-      else { cdShow('GO!'); Snd.cdGo(); S.phase='run'; S.elapsed=0; }
+      else { cdShow('GO!'); Snd.cdGo(); S.phase='run'; S.elapsed=0; if(S.tut) showGateTip(); }
     }
     return;
   }
@@ -6169,6 +6163,7 @@ function dateLabel(ts){
 function showResult(){
   if(S.phase==='done') return;
   S.phase='done';
+  hideGateTip(false);
   document.body.setAttribute('data-screen','result');
   bgmStop(); Snd.engine(0,false);
   var elapsed=S.finalElapsed||S.elapsed;
@@ -7229,7 +7224,7 @@ function drawMiniShow(t){
 /* ---------- 화면 전환 ---------- */
 function goHome(){
   S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
-  hideTut(); hideResume(); document.body.classList.remove('hideQ');
+  hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
   $('#pause').classList.remove('on');
@@ -7250,8 +7245,24 @@ function tutSeen(){
   try{ return localStorage.getItem(TUT_KEY)==='1'; }catch(e){ return true; }
 }
 function markTutSeen(){ try{ localStorage.setItem(TUT_KEY,'1'); }catch(e){} }
-function showTut(){ var el=$('#tut'); if(el) el.classList.add('on'); }
-function hideTut(){ var el=$('#tut'); if(el) el.classList.remove('on'); }
+function showGateTip(){
+  var el=$('#gateTip');
+  if(!el) return;
+  if(S.tipT){ clearTimeout(S.tipT); S.tipT=null; }
+  el.classList.remove('out');
+  el.classList.add('on');
+  el.setAttribute('aria-hidden','false');
+}
+function hideGateTip(seen){
+  S.tut=false;
+  if(seen) markTutSeen();
+  var el=$('#gateTip');
+  if(!el || !el.classList.contains('on')) return;
+  el.classList.add('out');
+  el.setAttribute('aria-hidden','true');
+  if(S.tipT) clearTimeout(S.tipT);
+  S.tipT=setTimeout(function(){ el.classList.remove('on','out'); S.tipT=null; },320);
+}
 function resumeShow(txt){
   var el=$('#resumeCd'); if(!el) return;
   var b=el.querySelector('b');
@@ -7266,7 +7277,7 @@ function hideResume(){ var el=$('#resumeCd'); if(el) el.classList.remove('on'); 
 
 function setPause(on){
   if(on){
-    if(S.phase!=='run'||S.paused||S.tut||S.resumeT>0) return;
+    if(S.phase!=='run'||S.paused||S.resumeT>0) return;
     if((S.pauseCharges||0)<=0){
       flt('일시정지는 10콤보마다 1회!','small',0);
       Snd.tick(false);
@@ -7444,10 +7455,6 @@ function init(){
   },false);
   bindHapSegs();
   $('#hapTestBtn').addEventListener('click',function(){ Snd.ensure(); openHapSheet(); },false);
-  $('#tutGo').addEventListener('click',function(){
-    markTutSeen(); S.tut=false; hideTut();
-    cdShow('3'); Snd.cdBeep(3);
-  },false);
   $('#hapCloseBtn').addEventListener('click',function(){ closeHapSheet(); },false);
   $('#hapSheet').addEventListener('click',function(e){ if(e.target===this) closeHapSheet(); },false);
   buildHapSheet();
