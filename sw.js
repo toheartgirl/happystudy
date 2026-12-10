@@ -2,7 +2,7 @@
    · 예전 루트 '고양이 체스' 서비스워커의 캐시(cat-chess-v1~v6)를 정리합니다.
    · 허브 페이지(/)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다. */
 const BASE = '/happystudy/';
-const CACHE = 'hub-v1';
+const CACHE = 'hub-v2';
 const PRECACHE = [BASE, BASE + 'index.html'];
 
 const LEGACY = /^cat-chess-v[1-6]$/;
