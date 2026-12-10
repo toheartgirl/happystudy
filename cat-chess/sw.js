@@ -16,22 +16,26 @@ const PRECACHE = [
   BASE + 'pieces/pawn.webp',
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.all(
-        PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
-      ))
-      .then(() => self.skipWaiting())
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await Promise.all(
+    PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
   );
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((k) => k !== CACHE && k.indexOf('cat-chess') === 0)
+      .map((k) => caches.delete(k)));
+    await precache();   // 설치 때 못 받은 파일이 있으면 여기서 한 번 더
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
