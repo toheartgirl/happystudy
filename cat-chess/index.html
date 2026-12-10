@@ -2962,6 +2962,7 @@ function netProbe(cb){
       .catch(function(){ clearTimeout(t); done(false); });
   } catch(e){ clearTimeout(t); done(false); }
 }
+var NET_NOTE = '온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.';
 function renderFriendPanel(){
   var sec = document.getElementById('friendSec');
   if (!sec) return;
@@ -2971,7 +2972,9 @@ function renderFriendPanel(){
   var roomBox = document.getElementById('netRoom');
   var startBox = document.getElementById('netStart');
   if (mode !== 'friend') return;
-  if (!NET.available){
+  var note = stat ? stat.querySelector('.netstatic') : null;
+  if (!NET.checked || !NET.available){
+    if (note) note.textContent = NET.checked ? NET_NOTE : '연결을 확인하는 중이에요...';
     stat.hidden = false;
     live.hidden = true;
     return;
@@ -3256,6 +3259,7 @@ for (var si=0; si<segBtns.length; si++){
     if (mode === 'friend' && NET.code) netLeave(true);
     mode = m;
     if (mode === 'ai' || mode === '2p') lsSet('catchess_mode', mode);
+    if (mode === 'friend') netProbe();
     sfx('tap');
     refreshSetup();
   });
@@ -3406,7 +3410,6 @@ buildBoard();
 buildBreedCards();
 buildLegend();
 refreshSetup();
-netProbe();
 
 if (window.matchMedia){
   try {
