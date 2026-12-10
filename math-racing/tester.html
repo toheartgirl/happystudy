@@ -6387,6 +6387,8 @@ function init(){
       window.__TESTER.ensureRace();
       S.combo=n; if(n>S.bestCombo) S.bestCombo=n;
       checkCombo();
+      /* 실제 플레이에서 100콤보는 곧 결승 환호와 이어지므로, 혼자 시험할 때도 큰 함성을 들려줍니다 */
+      if(n>=100) Snd.celebrate(5);
       return { combo:S.combo, best:S.bestCombo, bonus:S.bonus };
     },
     finish:function(){
