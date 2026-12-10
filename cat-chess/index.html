@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>고양이 체스</title>
-<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --bg:#F2F0FA;
@@ -827,8 +826,8 @@ button{font-family:inherit}
 .cta.off{display:none}
 .endline{font-size:12px; font-weight:700; color:var(--team-opp); margin:-4px 0 12px !important; line-height:1.5}
 
-/* ---------- 도감 품종 줄 ---------- */
-.lgbreeds{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:0 0 12px}
+/* ---------- 도감 품종 줄 (5 + 5 두 줄) ---------- */
+.lgbreeds{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:0 0 12px}
 /* 도감 탭 */
 .lgtabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0 0 10px}
 .lgtab{
@@ -848,9 +847,9 @@ button{font-family:inherit}
 .rulecard b{display:block; font-size:12px; letter-spacing:-.25px; margin-bottom:3px}
 .rulecard p{margin:0; font-size:10.8px; line-height:1.55; color:var(--ink-2); text-align:left}
 .rulecard .ex{display:inline-block; margin-top:4px; font-size:10px; font-weight:700; color:var(--ink-3)}
-.lgb{display:flex; align-items:center; gap:4px; padding:4px 5px; border-radius:10px; background:var(--card-2); border:1px solid var(--line-2); min-width:0}
-.lgb .pc{width:25px;height:25px; flex:none}
-.lgb i{font-style:normal; font-size:9px; font-weight:700; color:var(--ink-2); letter-spacing:-.4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lgb{display:flex; flex-direction:column; align-items:center; gap:1px; padding:4px 2px 3px; border-radius:10px; background:var(--card-2); border:1px solid var(--line-2); min-width:0}
+.lgb .pc{width:26px;height:26px; flex:none}
+.lgb i{font-style:normal; font-size:8.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
 .lgb.me{border-color:var(--team-me); background:var(--card)}
 .lgb.opp{border-color:var(--team-opp); background:var(--card)}
 
@@ -896,6 +895,15 @@ button{font-family:inherit}
 .mdlegend .ring{width:8px; height:8px; border-radius:50%; border:2px solid var(--danger); display:inline-block}
 .mdlegend .arr{color:var(--team-me); font-weight:700}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3f5b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="고양이 체스">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
 </head>
 <body data-skin="holo" data-opp="cream">
 
@@ -905,7 +913,7 @@ button{font-family:inherit}
     <div class="crest"><img class="pc w" id="homeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
     <div>
       <h1>고양이 체스</h1>
-      <p>9품종 냥이와 두는 체스</p>
+      <p>10품종 냥이와 두는 체스</p>
     </div>
     <span class="sp"></span>
     <button class="iconbtn" id="homeBgm" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
@@ -964,7 +972,7 @@ button{font-family:inherit}
     <div class="crest"><img class="pc w" id="brandKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
     <div>
       <h1>고양이 체스</h1>
-      <p>9품종 냥이와 두는 체스</p>
+      <p>10품종 냥이와 두는 체스</p>
     </div>
     <span class="sp"></span>
     <button class="iconbtn" id="setupHomeBtn" type="button" aria-label="홈으로">🏠</button>
@@ -2345,17 +2353,20 @@ var MOVE_DETAIL = {
   p:'앞쪽으로만 1칸씩 움직이고(뒤로는 못 가며), 첫 수는 최대 2칸까지 갈 수 있어요. 상대 기물을 잡을 때는 대각선 앞 1칸으로 가고, 상대 끝줄에 도착하면 퀸·룩·비숍·나이트 중 하나로 변신해요.'
 };
 
-/* ---------- 9품종 ---------- */
+/* ---------- 10품종 (5 + 5 두 줄) ---------- */
 var BREEDS = [
+  /* 윗줄 5종 */
   {id:'dust',       short:'브숏 먼지',  pre:'먼지',     name:'먼지 왕국',       subj:'먼지가',       note:'차콜 회색 브숏'},
-  {id:'calico',     short:'삼색이',     pre:'삼색이',   name:'삼색이 왕국',     subj:'삼색이가',     note:'흰 바탕 + 주황·검정'},
-  {id:'cheese',     short:'치즈',       pre:'치즈',     name:'치즈 왕국',       subj:'치즈가',       note:'살구빛 치즈 태비'},
   {id:'ragdoll',    short:'랙돌',       pre:'랙돌',     name:'랙돌 왕국',       subj:'랙돌이',       note:'크림 + 갈색 포인트'},
   {id:'ameshort',   short:'아메숏',     pre:'아메숏',   name:'아메숏 왕국',     subj:'아메숏이',     note:'실버 클래식 태비'},
-  {id:'mackerel',   short:'고등어',     pre:'고등어',   name:'고등어 왕국',     subj:'고등어가',     note:'회색 줄무늬 태비'},
-  {id:'tuxedo',     short:'턱시도',     pre:'턱시도',   name:'턱시도 왕국',     subj:'턱시도가',     note:'검정 + 흰 가슴'},
   {id:'persian',    short:'페르시안',   pre:'페르시안', name:'페르시안 왕국',   subj:'페르시안이',   note:'복슬복슬 크림 장모'},
-  {id:'abyssinian', short:'아비시니안', pre:'아비시니안', name:'아비시니안 왕국', subj:'아비시니안이', note:'적갈색 티키드'}
+  {id:'abyssinian', short:'아비시니안', pre:'아비시니안', name:'아비시니안 왕국', subj:'아비시니안이', note:'적갈색 티키드'},
+  /* 아랫줄 5종 (벵갈 맨 앞) */
+  {id:'bengal',     short:'벵갈',       pre:'벵갈',     name:'벵갈 왕국',       subj:'벵갈이',       note:'황금빛 표범 무늬'},
+  {id:'calico',     short:'삼색이',     pre:'삼색이',   name:'삼색이 왕국',     subj:'삼색이가',     note:'흰 바탕 + 주황·검정'},
+  {id:'cheese',     short:'치즈',       pre:'치즈',     name:'치즈 왕국',       subj:'치즈가',       note:'살구빛 치즈 태비'},
+  {id:'mackerel',   short:'고등어',     pre:'고등어',   name:'고등어 왕국',     subj:'고등어가',     note:'회색 줄무늬 태비'},
+  {id:'tuxedo',     short:'턱시도',     pre:'턱시도',   name:'턱시도 왕국',     subj:'턱시도가',     note:'검정 + 흰 가슴'}
 ];
 var BREED_IDS = {};
 for (var bi = 0; bi < BREEDS.length; bi++) BREED_IDS[BREEDS[bi].id] = BREEDS[bi];
