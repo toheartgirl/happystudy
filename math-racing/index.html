@@ -340,10 +340,12 @@ h1 em{
   border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1)}
 .hcard h3{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;margin:0 0 3px;letter-spacing:-.4px}
 .hppinfo{font-size:11.5px;color:#b6acd4;margin:0 0 11px;font-weight:700}
-.hpPow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:11px}
-.hpPow button{padding:8px 4px;border-radius:11px;font-size:12px;font-weight:800;color:#c9c0e0;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.hpPow button.on{color:#fff;background:linear-gradient(180deg,#ff3d90,#c01066);border-color:transparent;box-shadow:0 4px 12px rgba(255,46,126,.35)}
+.hpPow{display:inline-flex;align-items:center;gap:2px;padding:3px;margin-bottom:11px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.hpPow button{padding:6px 14px;border-radius:999px;border:0;background:transparent;color:#c9c0e0;
+  font-size:11.5px;font-weight:800;letter-spacing:.3px;transition:background .16s,color .16s,transform .12s}
+.hpPow button.on{color:#fff;background:linear-gradient(180deg,#ff3d90,#c01066);box-shadow:0 3px 10px rgba(255,46,126,.35)}
+.hpPow button:active{transform:scale(.95)}
 .hpList{display:flex;flex-direction:column;gap:6px}
 .hpList button{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;text-align:left;
   font-size:12.5px;font-weight:800;color:#f0eaff;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12)}
@@ -362,6 +364,12 @@ h1 em{
 .togRow{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;margin-top:6px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:700}
 .tog{min-width:52px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.6px;background:rgba(255,255,255,.1);color:#b8afd0;border:1px solid rgba(255,255,255,.14)}
 .tog.on{background:linear-gradient(180deg,#43e6b0,#0b9166);color:#02241a;border-color:transparent}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.seg button{padding:6px 11px;border-radius:999px;border:0;background:transparent;color:#b8afd0;
+  font-size:11.5px;font-weight:800;letter-spacing:.3px;transition:background .16s,color .16s,transform .12s}
+.seg button.on{color:#02241a;background:linear-gradient(180deg,#43e6b0,#0b9166);box-shadow:0 2px 8px rgba(67,230,176,.3)}
+.seg button:active{transform:scale(.95)}
+.togRow small{font-size:10px;font-weight:600;color:#8d84a8;margin-left:5px;letter-spacing:0}
 .startBar{
   position:sticky;bottom:0;margin-top:14px;display:flex;gap:8px;align-items:center;
   padding:12px 0 calc(14px + env(safe-area-inset-bottom));
@@ -711,11 +719,11 @@ h1 em{
 <div id="hapSheet" aria-hidden="true">
   <div class="hcard">
     <h3>진동 테스트</h3>
-    <p class="hpinfo">버튼을 눌러 실제 진동을 확인해 보세요</p>
-    <div class="hpPow" id="hapPow">
-      <button type="button" data-p="soft">약하게</button>
-      <button type="button" data-p="normal">보통</button>
-      <button type="button" data-p="strong">강하게</button>
+    <p class="hpinfo">세기를 고른 뒤 버튼을 눌러 진동을 확인해 보세요</p>
+    <div class="hpPow" id="hapPow" role="group" aria-label="진동 세기">
+      <button type="button" data-p="off" aria-pressed="false">꺼짐</button>
+      <button type="button" data-p="normal" aria-pressed="true">보통</button>
+      <button type="button" data-p="strong" aria-pressed="false">강</button>
     </div>
     <div class="hpList" id="hapList"></div>
     <p class="hpNote" id="hapNote">이 화면에선 진동 API가 지원되지 않아요 — 크롬/PWA에서 확인해 주세요.</p>
@@ -787,7 +795,8 @@ h1 em{
         <div class="lab">소리 · 진동</div>
         <div class="togRow"><span>효과음 (박수·함성)</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
         <div class="togRow"><span>배경음악</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
-        <div class="togRow"><span>진동 (햅틱)</span><span class="togBtns"><button class="tog on" id="hapTog" aria-pressed="true">ON</button><button class="ghost sm" id="hapTestBtn">진동 테스트</button></span></div>
+        <div class="togRow"><span>진동 세기</span><span class="seg" id="hapSeg" role="group" aria-label="진동 세기"><button type="button" data-p="off" aria-pressed="false">꺼짐</button><button type="button" data-p="normal" aria-pressed="true">보통</button><button type="button" data-p="strong" aria-pressed="false">강</button></span></div>
+        <div class="togRow"><span>진동 테스트 <small>패턴을 바로 느껴보기</small></span><button class="ghost sm" id="hapTestBtn">열기</button></div>
         <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
         <p class="rule"><b>콤보 보너스</b> · 5연속 −5초 / 10연속 −10초 / 20연속 −20초 / 50연속 −30초 / 80연속 −60초 / 100연속 −100초</p>
       </section>
@@ -873,47 +882,70 @@ function fmtT(sec){
 }
 function esc(s){ return String(s).replace(/[&<>]/g,function(c){ return c==='&'?'&amp;':(c==='<'?'&lt;':'&gt;'); }); }
 
-/* ---------- 진동(햅틱): 이벤트별로 다른 패턴 ---------- */
-var HAP_PRESETS={ soft:{ label:'약하게', k:0.6 }, normal:{ label:'보통', k:1 }, strong:{ label:'강하게', k:1.6 } };
+/* ---------- 진동(햅틱): 세기(꺼짐·보통·강) × 이벤트별 패턴 ----------
+   navigator.vibrate(pattern)은 [진동,쉼,진동,쉼…] 밀리초 배열이다.
+   같은 세기라도 울리는 시간과 쉬는 시간의 비율로 가볍게/묵직하게 느껴진다. */
+var HAP_LEVELS={ off:{ label:'꺼짐' }, normal:{ label:'보통' }, strong:{ label:'강' } };
 var HAP_PATTERNS={
-  correct:  [18],
-  wrong:    [45,35,65],
-  combo:    [25,30,35,30,60],
-  bigcombo: [30,25,45,25,70,30,110],
-  finish:   [50,35,50,35,80,40,160]
+  correct:{ normal:[18],                            strong:[36] },
+  wrong:  { normal:[45,70,55],                      strong:[95,80,120] },
+  combo5: { normal:[30,50,45],                      strong:[50,50,75] },
+  combo10:{ normal:[35,45,45,45,65],                strong:[55,45,75,45,100] },
+  combo20:{ normal:[40,40,55,40,75,40,95],          strong:[65,40,85,40,110,40,140] },
+  finish: { normal:[180,55,250,70,75,50,75,50,320], strong:[240,55,340,70,110,50,110,50,460] }
 };
 var HAP_INFO={
-  correct:  { name:'정답 톡!',      desc:'짧고 가벼운 한 번' },
-  wrong:    { name:'오답 찌릿!',    desc:'묵직하게 두 번' },
-  combo:    { name:'5~20콤보',      desc:'신나는 리듬' },
-  bigcombo: { name:'50~100콤보',    desc:'축하 폭발' },
-  finish:   { name:'결승 폭죽',     desc:'터지는 박자' }
+  correct:{ name:'정답 톡!',     desc:'짧고 또렷한 한 번' },
+  wrong:  { name:'오답 쿵!',     desc:'무겁게 두 번' },
+  combo5: { name:'5콤보 리듬',   desc:'짧게 세 번' },
+  combo10:{ name:'10콤보 리듬',  desc:'통통 · 통 · 통' },
+  combo20:{ name:'20+콤보 리듬', desc:'길게 이어지는 일곱 박' },
+  finish: { name:'결승선 통과',  desc:'부스터 굉음 + 폭죽' }
 };
 function hapSupported(){
   try{ return !!(navigator && typeof navigator.vibrate==='function'); }catch(e){ return false; }
 }
-function hapScale(pat){
-  var k=(HAP_PRESETS[CFG.hapPower]||HAP_PRESETS.normal).k, out=[], i;
-  for(i=0;i<pat.length;i++) out.push(Math.max(i%2?8:13,Math.round(pat[i]*k)));
-  return out;
+function hapLevel(){ return HAP_LEVELS[CFG.hapPower] ? CFG.hapPower : 'normal'; }
+function hapPattern(name,lv){
+  var set=HAP_PATTERNS[name];
+  if(!set) return null;
+  return set[(lv==='strong')?'strong':'normal']||set.normal;
 }
 function hapTry(pat){
-  if(!hapSupported()) return false;
-  try{ return navigator.vibrate(hapScale(pat)); }catch(e){ return false; }
+  if(!hapSupported()||!pat||!pat.length) return false;
+  try{ return navigator.vibrate(pat); }catch(e){ return false; }
 }
 function hap(name){
-  if(CFG.haptic!=='1') return false;
-  var p=HAP_PATTERNS[name];
-  if(!p) return false;
-  return hapTry(p);
+  var lv=hapLevel();
+  if(lv==='off') return false;
+  return hapTry(hapPattern(name,lv));
+}
+function hapNoteMsg(){
+  if(!hapSupported()) return '이 화면에선 진동 API가 지원되지 않아요 — 안드로이드 크롬/PWA에서 확인해 주세요.';
+  if(hapLevel()==='off') return '진동이 꺼짐 상태예요 — 보통이나 강을 고르면 이 패턴을 바로 느낄 수 있어요.';
+  return '진동을 울리지 못했어요 — 기기 설정에서 진동이 켜져 있는지 확인해 주세요.';
 }
 
 /* ---------- settings ---------- */
 var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower' };
 var CFG={ car:'sports', color:'pink', kind:'add', level:'mid', speed:'mid', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
+var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
-    try{ var v=localStorage.getItem(KEYS[k]); if(v!==null && v!=='') CFG[k]=v; }catch(e){}
+    try{
+      var v=localStorage.getItem(KEYS[k]);
+      if(v!==null && v!==''){ CFG[k]=v; CFG_SET[k]=v; }
+    }catch(e){}
+  }
+}
+/* 예전 설정(진동 ON/OFF 토글 + 약하게·보통·강하게)을 꺼짐·보통·강으로 옮긴다 */
+function fixHapCfg(){
+  if(CFG_SET.hapPower!==undefined){
+    if(HAP_LEVELS[CFG.hapPower]) return;              /* 이미 새 값 */
+    CFG.hapPower=(CFG.haptic==='0')?'off':(CFG.hapPower==='strong'?'strong':'normal');
+    saveCfg('hapPower');
+  } else {
+    CFG.hapPower=(CFG.haptic==='0')?'off':'normal';
   }
 }
 function saveCfg(k){ try{ localStorage.setItem(KEYS[k], String(CFG[k])); }catch(e){} }
@@ -5466,7 +5498,7 @@ function celebrateCombo(cbo,b){
   burstConfetti(nums[tier]);
   bigBanner(COMBO_TITLE[cbo]||('🔥 '+cbo+'콤보!'),'−'+b+'초');
   S.turbo=Math.max(S.turbo||0, tier>=2?1.55:1.05);
-  hap(tier>=4?'bigcombo':'combo');
+  hap(cbo>=20?'combo20':(cbo>=10?'combo10':'combo5'));
   /* 100콤보는 바로 결승 연출(Snd.finish)이 이어서 환호성을 터뜨린다 → 소리 중복 방지 */
   if(cbo<100) Snd.celebrate(tier);
   if(cbo>=80) spawnFireworks();
@@ -6132,12 +6164,7 @@ function buildHome(){
   bt.classList.toggle('on',CFG.bgm==='1');
   bt.setAttribute('aria-pressed',CFG.bgm==='1'?'true':'false');
   bc.style.display=(CFG.bgm==='1')?'flex':'none';
-  var ht=$('#hapTog');
-  if(ht){
-    ht.textContent=CFG.haptic==='1'?'ON':'OFF';
-    ht.classList.toggle('on',CFG.haptic==='1');
-    ht.setAttribute('aria-pressed',CFG.haptic==='1'?'true':'false');
-  }
+  paintHapSegs();
   renderTitleChips();
   refreshBest();
 }
@@ -6152,72 +6179,89 @@ function carHint(txt){
   if(txt) carHintT=setTimeout(function(){ carHintT=null; el.classList.remove('on'); },3200);
 }
 
-/* ---------- 진동 테스트 시트 ---------- */
-function paintHapPow(){
-  var box=$('#hapPow');
-  if(!box) return;
-  var bs=box.querySelectorAll('button');
-  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',CFG.hapPower===bs[i].getAttribute('data-p'));
-}
-function buildHapSheet(){
-  var list=$('#hapList');
-  if(!list||list.children.length) return;
-  var order=['correct','wrong','combo','bigcombo','finish'];
-  for(var i=0;i<order.length;i++){
-    (function(k){
-      var info=HAP_INFO[k];
-      var b=document.createElement('button');
-      b.type='button'; b.setAttribute('data-h',k);
-      b.innerHTML=esc(info.name)+'<em>'+esc(info.desc)+'</em>';
-      b.addEventListener('click',function(){
-        var ok=hapTry(HAP_PATTERNS[k]);
-        if(!ok) flashHapNote();
-        b.classList.add('hit');
-        setTimeout(function(){ b.classList.remove('hit'); },280);
-      },false);
-      list.appendChild(b);
-    })(order[i]);
-  }
-  var pow=$('#hapPow');
-  if(pow){
-    var bs=pow.querySelectorAll('button');
-    for(var j=0;j<bs.length;j++){
-      (function(b){
-        b.addEventListener('click',function(){
-          var p=b.getAttribute('data-p');
-          if(!HAP_PRESETS[p]) return;
-          CFG.hapPower=p; saveCfg('hapPower'); paintHapPow();
-          hapTry(HAP_PATTERNS.correct);
-        },false);
-      })(bs[j]);
+/* ---------- 진동 세기 세그먼트 · 진동 테스트 시트 ---------- */
+var HAP_UI_BOUND=false;
+function paintHapSegs(){
+  var lv=hapLevel(), boxes=[$('#hapPow'),$('#hapSeg')], i, j;
+  for(i=0;i<boxes.length;i++){
+    var box=boxes[i];
+    if(!box) continue;
+    var bs=box.querySelectorAll('button');
+    for(j=0;j<bs.length;j++){
+      var on=(bs[j].getAttribute('data-p')===lv);
+      bs[j].classList.toggle('on',on);
+      bs[j].setAttribute('aria-pressed',on?'true':'false');
     }
   }
-  paintHapPow();
+}
+function syncHapNote(){
+  var n=$('#hapNote');
+  if(!n) return;
+  if(!hapSupported()||hapLevel()==='off'){ n.textContent=hapNoteMsg(); n.classList.add('on'); }
+  else n.classList.remove('on');
+}
+function setHapLevel(p){
+  if(!HAP_LEVELS[p]) return;
+  CFG.hapPower=p; saveCfg('hapPower');
+  paintHapSegs(); syncHapNote();
+  if(p!=='off') hapTry(hapPattern('correct',p));   /* 고른 세기를 바로 손끝으로 확인 */
+}
+function bindHapSegs(){
+  if(HAP_UI_BOUND) return;
+  HAP_UI_BOUND=true;
+  var boxes=[$('#hapPow'),$('#hapSeg')], i;
+  for(i=0;i<boxes.length;i++){
+    (function(box){
+      if(!box) return;
+      box.addEventListener('click',function(e){
+        var b=e.target;
+        while(b&&b!==box&&b.tagName!=='BUTTON') b=b.parentNode;
+        if(!b||b.tagName!=='BUTTON') return;
+        Snd.ensure();
+        setHapLevel(b.getAttribute('data-p'));
+        buildHome();
+      },false);
+    })(boxes[i]);
+  }
+}
+function buildHapSheet(){
+  bindHapSegs();
+  var list=$('#hapList');
+  if(list&&!list.children.length){
+    var order=['correct','wrong','combo5','combo10','combo20','finish'];
+    for(var i=0;i<order.length;i++){
+      (function(k){
+        var info=HAP_INFO[k];
+        var b=document.createElement('button');
+        b.type='button'; b.setAttribute('data-h',k);
+        b.innerHTML=esc(info.name)+'<em>'+esc(info.desc)+'</em>';
+        b.addEventListener('click',function(){
+          Snd.ensure();
+          var ok=hap(k);
+          if(!ok) flashHapNote();
+          b.classList.add('hit');
+          setTimeout(function(){ b.classList.remove('hit'); },280);
+        },false);
+        list.appendChild(b);
+      })(order[i]);
+    }
+  }
+  paintHapSegs();
 }
 var hapNoteT=null;
 function flashHapNote(){
   var n=$('#hapNote');
   if(!n) return;
+  n.textContent=hapNoteMsg();
   n.classList.add('on');
   if(hapNoteT) clearTimeout(hapNoteT);
-  hapNoteT=setTimeout(function(){ hapNoteT=null; if(hapSupported()) n.classList.remove('on'); },2600);
+  hapNoteT=setTimeout(function(){ hapNoteT=null; if(hapSupported()&&hapLevel()!=='off') n.classList.remove('on'); },2600);
 }
 function openHapSheet(){
   var el=$('#hapSheet');
   if(!el) return;
-  buildHapSheet(); paintHapPow();
-  var n=$('#hapNote');
-  if(n){
-    if(!hapSupported()){
-      n.textContent='이 화면에선 진동 API가 지원되지 않아요 — 안드로이드 크롬/PWA에서 확인해 주세요.';
-      n.classList.add('on');
-    } else if(CFG.haptic!=='1'){
-      n.textContent='진동이 OFF 상태예요 — 게임에서도 울리려면 위 토글을 ON으로 맞춰 주세요.';
-      n.classList.add('on');
-    } else {
-      n.classList.remove('on');
-    }
-  }
+  buildHapSheet();
+  syncHapNote();
   el.classList.add('on');
   el.setAttribute('aria-hidden','false');
 }
@@ -6868,8 +6912,7 @@ function init(){
   loadCfg();
   loadStats();
   try{ seedStatsFromRecords(); }catch(e){}
-  if(CFG.haptic!=='0') CFG.haptic='1';
-  if(!HAP_PRESETS[CFG.hapPower]) CFG.hapPower='normal';
+  fixHapCfg();
   var okCar=false, okCol=false, okKind=false, okLv=false, okSp=false, okSt=false;
   for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===CFG.car) okCar=true;
   for(i=0;i<COLORS.length;i++) if(COLORS[i].id===CFG.color) okCol=true;
@@ -6923,12 +6966,7 @@ function init(){
     var open=w.classList.toggle('open');
     this.setAttribute('aria-expanded',open?'true':'false');
   },false);
-  $('#hapTog').addEventListener('click',function(){
-    CFG.haptic=(CFG.haptic==='1')?'0':'1'; saveCfg('haptic');
-    Snd.ensure();
-    buildHome();
-    if(CFG.haptic==='1') hapTry(HAP_PATTERNS.correct);
-  },false);
+  bindHapSegs();
   $('#hapTestBtn').addEventListener('click',function(){ Snd.ensure(); openHapSheet(); },false);
   $('#hapCloseBtn').addEventListener('click',function(){ closeHapSheet(); },false);
   $('#hapSheet').addEventListener('click',function(e){ if(e.target===this) closeHapSheet(); },false);
