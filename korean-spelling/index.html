@@ -1239,6 +1239,7 @@ var RACE = {
 
 function rClamp(v, a, b){ return v < a ? a : v > b ? b : v; }
 function rVpx(sc, world){ return sc * world * rH * 0.5; }
+function rFontTitle(sz){ return '700 ' + sz.toFixed(1) + 'px ' + RFONT_TITLE; }
 function rHexA(h, a){
   if(!h || h.charAt(0) !== '#') return h || 'rgba(0,0,0,' + a + ')';
   var s = h.length === 4
@@ -1311,8 +1312,15 @@ function rBeepWake(){
   try{
     var C = window.AudioContext || window.webkitAudioContext;
     if(!C) return;
-    if(!rAC) rAC = new C();
-    if(rAC.state === 'suspended') rAC.resume();
+    if(!rAC){
+      rAC = new C();
+      rAC.onstatechange = function(){ if(rAC && rAC.state === 'closed') rAC = null; };
+    }
+    if(rAC.state === 'suspended'){
+      var pr = rAC.resume();
+      if(pr && pr.catch) pr.catch(function(){ rAC = null; });
+    }
+    if(rAC.state === 'closed') rAC = null;
   }catch(e){ rAC = null; }
 }
 function rTone(f, s, d, type, vol){
@@ -1616,12 +1624,12 @@ function rRound(x, y, w, h, r){
   c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y);
   c.closePath();
 }
-function rWrap(text, maxW, fs){
+function rWrap(text, maxW, font){
   var toks = String(text).split(/\s+/).filter(function(t){ return t.length; }).map(function(t){
     var blank = t.indexOf('___') >= 0;
     return { t: blank ? t.replace(/_+/g, '＿＿＿') : t, blank: blank };
   });
-  rCtx.font = fs.toFixed(1) + 'px ' + RFONT_TITLE;
+  rCtx.font = font;
   var sp = rCtx.measureText(' ').width;
   var lines = [], cur = [], cw = 0;
   toks.forEach(function(tk){
@@ -1794,29 +1802,25 @@ function rGate(T, gi, a, ts){
     c.restore();
   }
 
-  var bw = rClamp(w * 2.02, 120, rW - 16);
-  var fs = rClamp(bw / 15.2, 12, 22);
-  var lines = rWrap(item.prompt, bw - 20, fs);
-  var lh = fs * 1.36;
-  var bh = lines.length * lh + fs * 0.95;
+  var near = w * 2.02;
+  if(near < 152) return;                       /* 멀리 있는 게이트는 간판 없이 아치만 */
+  var bw = Math.min(near, rW - 16);
+  var fs = 22, font = rFontTitle(fs), lines = rWrap(item.prompt, bw - 22, font), tries = 0;
+  while(lines.length > 2 && fs > 19 && tries < 4){
+    fs -= 1; tries++;
+    font = rFontTitle(fs);
+    lines = rWrap(item.prompt, bw - 22, font);
+  }
+  var lh = fs * 1.34;
+  var bh = lines.length * lh + fs * 1.05;
   var bx = rClamp(x, bw / 2 + 8, rW - bw / 2 - 8);
   var by = y - gh - bh - Math.max(6, fs * 0.4);
   var panelTop = rH - (RACE.qItem ? 176 : 20);
   if(by + bh > panelTop) by = panelTop - bh;
   by = Math.max(54, by);
 
-  var appear = rClamp((bw - 118) / 70, 0, 1);
-  if(appear <= 0.12){
-    c.save();
-    c.globalAlpha = 0.6;
-    c.fillStyle = p.red;
-    var barW = Math.max(3, w * 1.02), barH = Math.max(1.5, w * 0.09);
-    c.fillRect(x - barW, y - gh - barH, barW * 2, barH);
-    c.restore();
-    return;
-  }
   c.save();
-  c.globalAlpha = appear * (cur ? 1 : 0.86);
+  c.globalAlpha = cur ? 1 : 0.94;
   c.fillStyle = 'rgba(8,12,8,.22)';
   rRound(bx - bw / 2 + 2, by + 4, bw, bh, Math.min(14, bh * 0.32));
   c.fill();
@@ -1827,20 +1831,18 @@ function rGate(T, gi, a, ts){
   c.lineWidth = cur ? 2.4 : 1.5;
   rRound(bx - bw / 2, by, bw, bh, Math.min(14, bh * 0.32));
   c.stroke();
-  if(appear > 0.5){
-    c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.font = fs.toFixed(1) + 'px ' + RFONT_TITLE;
-    var spw = c.measureText(' ').width;
-    for(var li = 0; li < lines.length; li++){
-      var toks = lines[li], tw = 0, ti;
-      for(ti = 0; ti < toks.length; ti++) tw += c.measureText(toks[ti].t).width + (ti ? spw : 0);
-      var tx = bx - tw / 2;
-      var y0 = by + fs * 0.62 + li * lh + lh * 0.38;
-      for(ti = 0; ti < toks.length; ti++){
-        c.fillStyle = toks[ti].blank ? p.red : (p.dark ? '#F1EADB' : '#2B2A24');
-        c.fillText(toks[ti].t, tx, y0);
-        tx += c.measureText(toks[ti].t).width + spw;
-      }
+  c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.font = font;
+  var spw = c.measureText(' ').width;
+  for(var li = 0; li < lines.length; li++){
+    var toks = lines[li], tw = 0, ti;
+    for(ti = 0; ti < toks.length; ti++) tw += c.measureText(toks[ti].t).width + (ti ? spw : 0);
+    var tx = Math.round(bx - tw / 2);
+    var y0 = Math.round(by + fs * 0.66 + li * lh + lh * 0.34);
+    for(ti = 0; ti < toks.length; ti++){
+      c.fillStyle = toks[ti].blank ? p.red : (p.dark ? '#F5EFE0' : '#232019');
+      c.fillText(toks[ti].t, tx, y0);
+      tx += c.measureText(toks[ti].t).width + spw;
     }
   }
   c.restore();
