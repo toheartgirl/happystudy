@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>초2 국어·통합 공부방</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="초등 2학년 국어·통합 공부방 — 낱말과 읽기, 오늘의 공부를 한 곳에서.">
+<meta name="description" content="초등 2학년 국어·통합 공부방 — 맞춤법, 낱말, 문장·속담, 생활과 자연, 기초 영단어 116문제를 먼지와 함께 한 장씩.">
+<meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="초2 공부방">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -625,89 +628,345 @@
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important}
   }
+
+  /* ============================================================
+     2단 구조 — ① 전용 첫 화면(Tier 1) ② 시안 2 벤토 홈 로비(Tier 2)
+     맨 위 50px #ad-title-slot 은 광고 배너 자리라서 비워 둡니다.
+     ============================================================ */
+  html,body{height:100%}
+  body{
+    display:flex;flex-direction:column;overflow:hidden;
+    padding:env(safe-area-inset-top) 0 0;
+  }
+  #app{
+    flex:1;min-height:0;width:100%;max-width:560px;margin:0 auto;
+    display:flex;flex-direction:column;position:relative;z-index:1;
+  }
+  .screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #screen-home{padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+  #screen-quiz,#screen-result{padding:14px 16px calc(26px + env(safe-area-inset-bottom))}
+
+  /* ---------- 맨 위 50px 예약 슬롯 (지금: 앱 제목 / 나중: AdMob 배너) ---------- */
+  #ad-title-slot{
+    height:50px;flex:0 0 50px;width:100%;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:0 16px;position:relative;z-index:60;overflow:hidden;
+    background:linear-gradient(180deg,#3B2416 0%,#2A180C 58%,#21130A 100%);
+    border-bottom:1px solid rgba(201,111,74,.55);
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,.05);
+    pointer-events:none;
+  }
+  #ad-title-slot .slot-l{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#FDF0DF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ad-title-slot .slot-ic{font-size:14px;line-height:1;flex:none}
+  #ad-title-slot .slot-r{font-size:10px;font-weight:700;color:rgba(253,228,198,.6);letter-spacing:.03em;white-space:nowrap;flex:none}
+
+  /* ---------- 첫 화면 (Tier 1) ---------- */
+  #titleScreen{
+    position:fixed;left:0;right:0;top:calc(50px + env(safe-area-inset-top));bottom:0;z-index:95;
+    overflow:hidden;background:#F6E7CE;max-width:560px;margin:0 auto;
+    opacity:1;transition:opacity .46s ease,transform .46s ease;
+  }
+  #titleScreen.out{opacity:0;transform:scale(1.04);pointer-events:none}
+  #titleScreen[hidden]{display:none}
+  .ts-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:tsBreath 14s ease-out both}
+  @keyframes tsBreath{from{transform:scale(1.08)}to{transform:scale(1.01)}}
+  .ts-veil{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(180deg,rgba(255,250,242,.90) 0%,rgba(255,249,240,.66) 10%,rgba(255,247,236,.24) 20%,rgba(255,246,232,.02) 32%,rgba(255,244,228,0) 50%,rgba(94,52,18,.08) 74%,rgba(82,44,14,.26) 88%,rgba(70,36,11,.42) 100%),
+    radial-gradient(92% 38% at 50% 4%,rgba(255,255,255,.5),rgba(255,255,255,0) 72%);
+  }
+  .ts-in{position:relative;height:100%;display:flex;flex-direction:column;padding:22px 22px calc(18px + env(safe-area-inset-bottom))}
+  .ts-badge{
+    display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:27px;padding:0 12px 0 10px;border-radius:999px;
+    background:rgba(255,252,246,.88);border:1px solid rgba(255,255,255,.96);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#8A5525;
+    box-shadow:0 6px 16px -10px rgba(120,66,22,.75),inset 0 1px 0 #fff;
+  }
+  .ts-title{
+    margin:13px 0 0;font-family:Jua,Pretendard,sans-serif;font-weight:400;
+    font-size:31px;line-height:1.14;letter-spacing:-.035em;color:#43230E;
+    text-shadow:0 1px 0 rgba(255,252,246,.55),0 8px 26px rgba(255,248,236,.92);
+    word-break:keep-all;
+  }
+  .ts-title em{font-style:normal;color:#C2542F}
+  .ts-title .sep{color:#C08A4E;margin:0 3px 0 4px;font-size:24px;vertical-align:2px}
+  .ts-sub{margin:9px 0 0;font-size:12px;font-weight:800;letter-spacing:-.01em;color:#7A4E24;text-shadow:0 1px 12px rgba(255,248,236,.96)}
+  .ts-spacer{flex:1;min-height:10px}
+  .ts-btn{
+    position:relative;display:block;width:100%;height:58px;border:0;border-radius:19px;
+    background:linear-gradient(180deg,#FFE9BC 0%,#FFC65C 42%,#F49B12 100%);color:#4A2400;
+    box-shadow:0 0 0 1px rgba(255,228,176,.7),0 0 32px rgba(255,178,64,.6),0 7px 0 #B56C04,0 18px 30px -12px rgba(50,20,0,.6),inset 0 2px 0 rgba(255,255,255,.76);
+    transition:transform .11s ease,box-shadow .11s ease;
+    animation:tsPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes tsPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,228,176,.7),0 0 32px rgba(255,178,64,.6),0 7px 0 #B56C04,0 18px 30px -12px rgba(50,20,0,.6),inset 0 2px 0 rgba(255,255,255,.76)}
+    50%{box-shadow:0 0 0 1px rgba(255,236,196,.9),0 0 46px rgba(255,186,80,.78),0 7px 0 #B56C04,0 18px 30px -12px rgba(50,20,0,.6),inset 0 2px 0 rgba(255,255,255,.86)}}
+  .ts-btn:active{transform:translateY(5px);animation:none;
+    box-shadow:0 0 0 1px rgba(255,228,176,.7),0 0 24px rgba(255,178,64,.5),0 2px 0 #B56C04,0 8px 16px -12px rgba(50,20,0,.6),inset 0 2px 0 rgba(255,255,255,.7)}
+  .ts-btn-in{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:100%}
+  .ts-play{flex:none;width:26px;height:26px;border-radius:50%;background:#4A2400;display:grid;place-items:center}
+  .ts-play svg{width:11px;height:11px;margin-left:1px}
+  .ts-label{font-family:Jua,Pretendard,sans-serif;font-size:19px;letter-spacing:-.01em}
+  .ts-arrow{display:grid;place-items:center}
+  .ts-arrow svg{width:16px;height:16px}
+  .ts-foot{margin:11px 0 0;text-align:center;font-size:10px;font-weight:700;color:#FFF3E2;letter-spacing:.06em;text-shadow:0 1px 8px rgba(60,30,8,.75),0 1px 2px rgba(60,30,8,.55)}
+  body.entered #app{animation:appIn .5s ease both}
+  @keyframes appIn{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+  /* ---------- 홈 로비 (Tier 2) ---------- */
+  .hhero{position:relative;height:240px;overflow:hidden;background:#F3E3CB;isolation:isolate}
+  .hhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+  .hveil{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+    linear-gradient(180deg,rgba(255,250,242,.34) 0%,rgba(255,249,238,.04) 24%,rgba(255,246,232,0) 46%,rgba(250,240,225,.28) 72%,rgba(250,246,238,.88) 92%,var(--linen) 100%),
+    radial-gradient(112% 58% at 84% 8%,rgba(255,204,138,.26),rgba(255,204,138,0) 64%);
+  }
+  .hbar{position:absolute;z-index:3;left:13px;right:13px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hbrand{
+    display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:999px;min-width:0;
+    background:rgba(255,252,246,.84);border:1px solid rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    font-size:11px;font-weight:800;letter-spacing:.01em;color:#8A5525;
+    box-shadow:0 6px 16px -10px rgba(120,66,22,.75),inset 0 1px 0 #fff;
+  }
+  .hbrand .hb-ic{flex:none;line-height:1}
+  .hbrand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hsound{
+    flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    background:rgba(255,252,246,.84);border:1px solid rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 6px 16px -10px rgba(120,66,22,.75),inset 0 1px 0 #fff;
+  }
+  .hsound svg{width:17px;height:17px;color:#9A6540}
+  .hsound[aria-pressed="true"] svg{color:#C2542F}
+  .hsound:active{transform:translateY(1px)}
+
+  /* 유리 상태 알약 */
+  .hpills{position:relative;z-index:4;display:flex;gap:7px;margin:-27px 12px 0}
+  .hpill{
+    flex:1;min-width:0;height:50px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:rgba(255,252,247,.95);border:1px solid rgba(255,255,255,.96);
+    box-shadow:0 10px 22px -14px rgba(90,50,20,.8),inset 0 1px 0 #fff;
+  }
+  .hpill b{display:flex;align-items:baseline;gap:2px;font-family:Jua,sans-serif;font-weight:400;font-size:17px;line-height:1;color:#40220D;font-variant-numeric:tabular-nums}
+  .hpill b em{font-style:normal;font-size:10px;font-weight:700;color:#B08A66}
+  .hpill i{font-style:normal;font-size:9.5px;font-weight:700;color:#9A7A5E;letter-spacing:.01em;white-space:nowrap}
+  .hpill.p-solved b{color:#C2542F}
+  .hpill.p-acc b{color:#3F7A54}
+  .hpill.p-stamp b{color:#BE8A31}
+
+  /* 컬러 벤토 카드 */
+  .bento{display:flex;flex-direction:column;gap:8px;margin:12px 14px 0}
+  .bento-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .brow{display:flex;gap:8px;min-width:0}
+  .brow>.bc{flex:1 1 0;min-width:0}
+  .brow>.dp{flex:1 1 0;min-width:0}
+  .bc{
+    position:relative;display:flex;align-items:center;gap:10px;width:100%;height:64px;padding:0 12px;
+    text-align:left;border-radius:18px;overflow:hidden;color:#fff;cursor:pointer;
+    box-shadow:0 4px 0 var(--shade,#B33B1D),0 12px 20px -12px var(--glow,rgba(240,90,50,.55)),inset 0 1px 0 rgba(255,255,255,.42);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .bc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shade,#B33B1D),0 6px 12px -10px var(--glow,rgba(240,90,50,.5)),inset 0 1px 0 rgba(255,255,255,.36)}
+  .bc.half{padding:0 10px;gap:8px}
+  .bwn{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-family:Jua,sans-serif;font-size:80px;line-height:1;color:#fff;opacity:.13;pointer-events:none}
+  .bc.half .bwn{font-size:62px;right:-4px;opacity:.15}
+  .bsl{
+    position:relative;flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.14));
+    border:1px solid rgba(255,255,255,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px -4px rgba(0,0,0,.35);
+  }
+  .bsl svg{width:21px;height:21px}
+  .bc.half .bsl{width:32px;height:32px;border-radius:10px}
+  .bc.half .bsl svg{width:18px;height:18px}
+  .btx{position:relative;min-width:0;flex:1;display:block}
+  .btx b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:15.5px;line-height:1.18;letter-spacing:-.01em;text-shadow:0 1px 3px rgba(60,20,0,.24)}
+  .btx i{display:block;margin-top:2px;font-style:normal;font-size:9.5px;line-height:1.3;color:rgba(255,255,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(60,20,0,.2)}
+  .bc.half .btx b{font-size:13.5px}
+  .bc.half .btx i{font-size:9px}
+  .bgo{position:relative;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+  .bgo svg{width:11px;height:11px}
+  .bc.half .bgo{width:21px;height:21px}
+  .c-coral{background:linear-gradient(180deg,#FF9070,#F4613F);--shade:#C23C1D;--glow:rgba(240,90,50,.6)}
+  .c-jade{background:linear-gradient(180deg,#3EDAA7,#12A97C);--shade:#067354;--glow:rgba(18,169,124,.55)}
+  .c-amber{background:linear-gradient(180deg,#FFD36B,#F09819);--shade:#B46905;--glow:rgba(240,152,25,.6);color:#4A2400}
+  .c-indigo{background:linear-gradient(180deg,#8B87F8,#5348DA);--shade:#372AA8;--glow:rgba(83,72,218,.55)}
+  .c-sky{background:linear-gradient(180deg,#6FC9F3,#2F86D6);--shade:#1A5F9F;--glow:rgba(47,134,214,.55)}
+  .c-amber .btx i{color:rgba(74,36,0,.74);text-shadow:none}
+  .c-amber .btx b{text-shadow:0 1px 0 rgba(255,255,255,.3)}
+  .c-amber .bsl{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.22));border-color:rgba(255,255,255,.5)}
+  .c-amber .bgo{color:#4A2400;background:rgba(74,36,0,.13);box-shadow:inset 0 0 0 1px rgba(74,36,0,.16)}
+  .c-amber .bwn{opacity:.3}
+
+  /* 종합 · 오답 — 먹빛 알약 */
+  .dp{
+    position:relative;display:flex;align-items:center;gap:9px;width:100%;height:54px;padding:0 11px;border-radius:15px;
+    text-align:left;color:#FFF3E0;cursor:pointer;
+    background:linear-gradient(180deg,#3B2B1D,#241812);border:1px solid rgba(255,190,130,.24);
+    box-shadow:0 3px 0 #130B06,0 10px 18px -12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,225,190,.14);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .dp:active{transform:translateY(2px);box-shadow:0 1px 0 #130B06,0 6px 12px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,225,190,.12)}
+  .dp[disabled]{opacity:.55;cursor:default}
+  .dp .ds{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#FFF6EA;background:linear-gradient(160deg,#E8955F,#C25E31);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  .dp.note .ds{background:linear-gradient(160deg,#7FA8C4,#4B7695)}
+  .dp .ds svg{width:16px;height:16px}
+  .dp .dt{min-width:0;flex:1}
+  .dp b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:13.5px;line-height:1.2;letter-spacing:-.01em}
+  .dp i{display:block;margin-top:2px;font-style:normal;font-size:9px;color:rgba(255,226,199,.64);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dp .db{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:linear-gradient(160deg,#E8695A,#B23A2C);color:#FFF3E0;font-size:10.5px;font-weight:800}
+
+  /* 오늘의 10문제 — 노란 3D CTA */
+  .cta{
+    position:relative;display:flex;align-items:center;gap:9px;width:100%;height:52px;padding:0 13px;border:0;border-radius:17px;cursor:pointer;
+    background:linear-gradient(180deg,#FFE7B4 0%,#FFC258 42%,#F49B12 100%);color:#4A2400;
+    box-shadow:0 0 26px rgba(255,170,60,.5),0 6px 0 #B96D05,0 16px 24px -12px rgba(120,60,0,.55),inset 0 2px 0 rgba(255,255,255,.7);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .cta:active{transform:translateY(4px);box-shadow:0 0 20px rgba(255,170,60,.45),0 2px 0 #B96D05,0 8px 14px -10px rgba(120,60,0,.5),inset 0 2px 0 rgba(255,255,255,.6)}
+  .cta b{position:relative;font-family:Jua,sans-serif;font-weight:400;font-size:16px;letter-spacing:-.01em}
+  .cta .orb{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#4A2400;display:grid;place-items:center}
+  .cta .orb svg{width:11px;height:11px;margin-left:1px}
+  .cta .cnum{position:relative;margin-left:auto;font-size:11px;font-weight:800;color:#8A4E00;background:rgba(255,255,255,.44);border-radius:99px;padding:3px 8px;font-variant-numeric:tabular-nums}
+
+  /* 칭찬 도장판 */
+  .stampcard{margin:12px 14px 0;padding:13px 14px 14px;border-radius:20px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .sc-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;min-width:0}
+  .sc-head b{font-family:Jua,sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.01em}
+  .sc-head .sc-cnt{font-size:10.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-head .chip{margin-left:auto;font-size:10.5px;padding:3px 8px}
+  .stampcard .stamp-board{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:8px}
+  .stampcard .stamp{border-width:1.5px}
+  .stampcard .stamp-note{font-size:13.5px;line-height:1.4}
+  .lobby-foot{margin:14px 18px 0;text-align:center;font-size:10.5px;line-height:1.6;color:var(--ink-soft)}
+
+  @media (max-height:700px){
+    .hhero{height:206px}
+    .bc{height:58px}
+    .bc.half{height:58px}
+    .dp{height:50px}
+    .cta{height:48px}
+  }
+  @media (min-width:700px){
+    html{background:#EFE3CE}
+    @media (prefers-color-scheme: dark){ html{background:#0E0C0A} }
+    body{max-width:560px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 60px -30px rgba(60,40,20,.5)}
+  }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <header class="top">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 5 8.4 4.7 5.5 4.7v12.6c2.9 0 4.9.3 6.5 1.5 1.6-1.2 3.6-1.5 6.5-1.5V4.7c-2.9 0-4.9.3-6.5 1.5z"/><path d="M12 6.2v12.6"/></svg>
+<!-- 맨 위 50px 예약 슬롯 — 지금은 앱 제목, 나중에 AdMob 배너가 이 자리에 그대로 들어갑니다 -->
+<div id="ad-title-slot" role="banner" aria-label="초2 국어 · 통합 공부방">
+  <div class="slot-l">
+    <span class="slot-ic" aria-hidden="true">📚</span>
+    <span>초2 국어 · 통합 공부방</span>
+  </div>
+  <span class="slot-r" aria-hidden="true">116문항</span>
+</div>
+
+<!-- ========== 첫 화면 (Tier 1) — 50px 슬롯 아래를 덮는 전용 표지 ========== -->
+<section id="titleScreen" aria-label="초2 국어 · 통합 공부방 시작 화면">
+  <img class="ts-bg" src="munji-study.webp" alt="하늘색 작은 가방을 멘 회색 고양이 먼지가 햇살 드는 초등학교 교실 책상 위에 앉아 있는 모습">
+  <div class="ts-veil" aria-hidden="true"></div>
+  <div class="ts-in">
+    <span class="ts-badge">🐱 먼지의 초2 공부방 · 116문항</span>
+    <h1 class="ts-title">초2 국어<br><em>통합 공부방</em></h1>
+    <p class="ts-sub">맞춤법부터 기초 영단어까지, 하루 한 장</p>
+    <div class="ts-spacer"></div>
+    <button id="tsStart" class="ts-btn" type="button">
+      <span class="ts-btn-in">
+        <span class="ts-play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="#FFC258"><path d="M2.4 1.3l8.2 4.7-8.2 4.7z"/></svg></span>
+        <span class="ts-label">시작하기</span>
+        <span class="ts-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="#4A2400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </span>
-      <div class="brand-text">
-        <h1>초2 국어·통합 공부방</h1>
-        <p class="brand-sub">오늘도 한 장씩, 천천히</p>
+    </button>
+    <p class="ts-foot">국어 5과목 · 모두 116문제 · 칭찬 도장판</p>
+  </div>
+</section>
+
+<div id="app">
+
+  <!-- ========== 홈 로비 (Tier 2) — 시안 2 · 3D 먼지 히어로 + 컬러 벤토 ========== -->
+  <main id="screen-home" class="screen" aria-label="홈">
+    <div class="hhero">
+      <img src="munji-study.webp" alt="">
+      <div class="hveil" aria-hidden="true"></div>
+      <div class="hbar">
+        <span class="hbrand"><span class="hb-ic" aria-hidden="true">🐱</span><span>먼지의 공부방</span></span>
+        <button id="soundBtn" class="hsound" type="button" aria-pressed="true" aria-label="소리 켜짐"></button>
       </div>
     </div>
-    <button id="soundBtn" class="sound" type="button" aria-pressed="true" aria-label="소리 켜짐">…</button>
-  </header>
 
-  <!-- 홈 -->
-  <main id="screen-home" class="screen">
-    <section class="card today">
-      <div class="today-head">
-        <h2>오늘의 공부</h2>
-        <span class="chip" id="todayChip">오늘 0문제</span>
-      </div>
-      <div class="stamp-head">
+    <div class="hpills" role="group" aria-label="학습 기록">
+      <div class="hpill p-solved"><b id="pillSolved">0</b><i>푼 문제</i></div>
+      <div class="hpill p-acc"><b><span id="pillAcc">0</span><em>%</em></b><i>정답률</i></div>
+      <div class="hpill p-stamp"><b id="pillStamp">0</b><i>칭찬 도장</i></div>
+    </div>
+
+    <div class="bento">
+      <div id="subjectList" class="bento-list"></div>
+      <div id="specialList" class="bento-list"></div>
+    </div>
+
+    <section class="stampcard" aria-label="칭찬 도장판">
+      <div class="sc-head">
         <b>칭찬 도장판</b>
-        <span class="muted" id="stampCount">0개</span>
+        <span class="sc-cnt" id="stampCount">0개</span>
+        <span class="chip" id="todayChip">오늘 0문제</span>
       </div>
       <div id="stampBoard" class="stamp-board" aria-hidden="true"></div>
       <p class="stamp-note" id="stampNote"></p>
-      <div class="totals" id="totals"></div>
     </section>
 
-    <h2 class="section-title">과목 고르기</h2>
-    <div id="subjectList" class="subject-grid"></div>
-
-    <div id="specialList" class="special-grid"></div>
-
-    <p class="foot-note" id="footNote"></p>
+    <p class="lobby-foot" id="footNote"></p>
   </main>
 
-  <!-- 퀴즈 -->
-  <section id="screen-quiz" class="screen narrow" hidden>
-    <div class="quiz-top">
-      <button id="quitBtn" class="icon-btn" type="button" aria-label="공부방으로 돌아가기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
-      </button>
-      <div class="quiz-meta">
-        <span class="mode" id="quizMode"></span>
-        <span class="chip" id="quizCount"></span>
+  <!-- ========== 퀴즈 ========== -->
+  <section id="screen-quiz" class="screen" hidden aria-label="문제 풀기">
+    <div class="narrow">
+      <div class="quiz-top">
+        <button id="quitBtn" class="icon-btn" type="button" aria-label="공부방으로 돌아가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        </button>
+        <div class="quiz-meta">
+          <span class="mode" id="quizMode"></span>
+          <span class="chip" id="quizCount"></span>
+        </div>
       </div>
-    </div>
-    <div class="progress"><span id="progressFill"></span></div>
-    <div class="paper">
-      <p class="q-index" id="qIndex">문제 1</p>
-      <h2 class="q-text" id="qText"></h2>
-      <div class="choices" id="choices"></div>
-      <div class="feedback" id="feedback" hidden aria-live="polite">
-        <p class="fb-title" id="fbTitle"></p>
-        <p class="fb-ex" id="fbEx"></p>
+      <div class="progress"><span id="progressFill"></span></div>
+      <div class="paper">
+        <p class="q-index" id="qIndex">문제 1</p>
+        <h2 class="q-text" id="qText"></h2>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <p class="fb-title" id="fbTitle"></p>
+          <p class="fb-ex" id="fbEx"></p>
+        </div>
       </div>
-    </div>
-    <div class="quiz-actions">
-      <button id="nextBtn" class="primary" type="button" hidden>다음 문제</button>
+      <div class="quiz-actions">
+        <button id="nextBtn" class="primary" type="button" hidden>다음 문제</button>
+      </div>
     </div>
   </section>
 
-  <!-- 결과 -->
-  <section id="screen-result" class="screen narrow" hidden>
-    <div class="card result-card">
-      <p class="result-note" id="resultNote"></p>
-      <div class="score-ring" id="scoreRing"><span id="scoreText"></span></div>
-      <p class="stamp-earn" id="stampEarn"></p>
-      <div id="wrongReview" class="review" hidden>
-        <h3>이번에 틀린 문제</h3>
-        <div id="wrongReviewList"></div>
+  <!-- ========== 결과 ========== -->
+  <section id="screen-result" class="screen" hidden aria-label="결과">
+    <div class="narrow">
+      <div class="card result-card">
+        <p class="result-note" id="resultNote"></p>
+        <div class="score-ring" id="scoreRing"><span id="scoreText"></span></div>
+        <p class="stamp-earn" id="stampEarn"></p>
+        <div id="wrongReview" class="review" hidden>
+          <h3>이번에 틀린 문제</h3>
+          <div id="wrongReviewList"></div>
+        </div>
       </div>
-    </div>
-    <div class="result-actions">
-      <button id="retryWrongBtn" class="primary" type="button" hidden>오답 노트에서 다시 풀기</button>
-      <button id="retrySameBtn" class="ghost" type="button">한 번 더 풀기</button>
-      <button id="homeBtn" class="ghost" type="button">공부방으로</button>
+      <div class="result-actions">
+        <button id="retryWrongBtn" class="primary" type="button" hidden>오답 노트에서 다시 풀기</button>
+        <button id="retrySameBtn" class="ghost" type="button">한 번 더 풀기</button>
+        <button id="homeBtn" class="ghost" type="button">공부방으로</button>
+      </div>
     </div>
   </section>
 
@@ -747,11 +1006,11 @@
   };
 
   var SUBJECTS = {
-    spell:{ name:'맞춤법 퀴즈', tag:'국어', cls:'spell', icon:ICON.pencil, hint:'되/돼, 안/않, 띄어쓰기, 문장 부호' },
-    word:{ name:'낱말 박사', tag:'국어', cls:'word', icon:ICON.book, hint:'반대말, 비슷한 말, 흉내 내는 말, 낱말 뜻' },
-    sent:{ name:'문장 & 속담', tag:'국어', cls:'sent', icon:ICON.bubble, hint:'문맥에 맞는 낱말, 쉬운 속담과 관용구' },
-    life:{ name:'생활과 자연', tag:'통합 (바·슬·즐)', cls:'life', icon:ICON.sun, hint:'사계절·날씨, 우리 동네, 교통·생활 안전, 바른 습관' },
-    eng:{ name:'기초 영단어', tag:'영어 맛보기', cls:'eng', icon:ICON.abc, hint:'동물, 색깔, 과일, 숫자, 가족' }
+    spell:{ name:'맞춤법 퀴즈', tag:'국어', cls:'spell', card:'c-coral', wm:'맞', icon:ICON.pencil, hint:'되/돼, 안/않, 띄어쓰기, 문장 부호', short:'되/돼 · 안/않' },
+    word:{ name:'낱말 박사', tag:'국어', cls:'word', card:'c-jade', wm:'말', icon:ICON.book, hint:'반대말, 비슷한 말, 흉내 내는 말, 낱말 뜻', short:'반대말 · 비슷한 말' },
+    sent:{ name:'문장 & 속담', tag:'국어', cls:'sent', card:'c-amber', wm:'속', icon:ICON.bubble, hint:'문맥에 맞는 낱말, 쉬운 속담과 관용구', short:'문맥 · 속담' },
+    life:{ name:'생활과 자연', tag:'통합 (바·슬·즐)', cls:'life', card:'c-indigo', wm:'자', icon:ICON.sun, hint:'사계절·날씨, 우리 동네, 교통·생활 안전, 바른 습관', short:'사계절 · 안전' },
+    eng:{ name:'기초 영단어', tag:'영어 맛보기', cls:'eng', card:'c-sky', wm:'A', icon:ICON.abc, hint:'동물, 색깔, 과일, 숫자, 가족', short:'동물 · 색 · 숫자' }
   };
   var SUB_ORDER = ['spell','word','sent','life','eng'];
 
@@ -1037,7 +1296,10 @@
     var ids = ['screen-home', 'screen-quiz', 'screen-result'];
     for (var i = 0; i < ids.length; i++) {
       var node = $(ids[i]);
-      if (node) node.hidden = (ids[i] !== name);
+      if (node) {
+        node.hidden = (ids[i] !== name);
+        if (ids[i] === name) node.scrollTop = 0;
+      }
     }
     window.scrollTo(0, 0);
   }
@@ -1092,70 +1354,69 @@
   function renderToday(){
     var chip = $('todayChip');
     if (chip) chip.textContent = '오늘 ' + state.today.n + '문제';
-    var totals = $('totals');
-    if (!totals) return;
-    totals.innerHTML =
-      '<div class="stat"><b>' + state.solved + '</b><span>푼 문제</span></div>' +
-      '<div class="stat"><b>' + pct(state.solved, state.correct) + '%</b><span>정답률</span></div>' +
-      '<div class="stat"><b>' + state.stamps + '</b><span>칭찬 도장</span></div>';
+    var solvedEl = $('pillSolved');
+    if (solvedEl) solvedEl.textContent = state.solved;
+    var accEl = $('pillAcc');
+    if (accEl) accEl.textContent = pct(state.solved, state.correct);
+    var stampEl = $('pillStamp');
+    if (stampEl) stampEl.textContent = state.stamps;
   }
 
-  function subjectCard(key){
+  function subjectCard(key, half){
     var s = SUBJECTS[key];
     var st = state.stats[key] || { solved: 0, correct: 0 };
     var n = poolOf(key).length;
-    var meta = st.solved > 0
-      ? '푼 문제 ' + st.solved + ' · 정답률 ' + pct(st.solved, st.correct) + '%'
-      : '문제 ' + n + '개 · 아직 안 풀었어요';
-    return '<button class="subject-card" type="button" data-mode="' + key + '">' +
-      '<span class="badge ' + s.cls + '" aria-hidden="true">' + s.icon + '</span>' +
-      '<span class="subj-text">' +
-        '<span class="subj-tag">' + s.tag + '</span>' +
-        '<span class="subj-name">' + s.name + '</span>' +
-        '<span class="subj-meta">' + meta + '</span>' +
-      '</span>' +
-      '<span class="arrow" aria-hidden="true">›</span>' +
+    var meta;
+    if (st.solved > 0) {
+      meta = half ? (st.solved + '/' + n + ' · ' + pct(st.solved, st.correct) + '%')
+                  : ('푼 문제 ' + st.solved + '/' + n + ' · 정답률 ' + pct(st.solved, st.correct) + '%');
+    } else {
+      meta = half ? (n + '문제') : (s.hint + ' · ' + n + '문제');
+    }
+    return '<button class="bc ' + s.card + (half ? ' half' : '') + '" type="button" data-mode="' + key + '">' +
+      '<span class="bwn" aria-hidden="true">' + s.wm + '</span>' +
+      '<span class="bsl" aria-hidden="true">' + s.icon + '</span>' +
+      '<span class="btx"><b>' + s.name + '</b><i>' + meta + '</i></span>' +
+      '<span class="bgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
     '</button>';
   }
 
   function renderHome(){
     var list = $('subjectList');
     if (list) {
-      var html = '';
-      for (var i = 0; i < SUB_ORDER.length; i++) html += subjectCard(SUB_ORDER[i]);
-      list.innerHTML = html;
+      list.innerHTML =
+        subjectCard('spell') +
+        '<div class="brow">' + subjectCard('word', true) + subjectCard('sent', true) + '</div>' +
+        '<div class="brow">' + subjectCard('life', true) + subjectCard('eng', true) + '</div>';
     }
 
     var special = $('specialList');
     if (special) {
-      var mixed = '<button class="subject-card mixed-card" type="button" data-mode="mixed">' +
-        '<span class="badge mixed" aria-hidden="true">' + ICON.star + '</span>' +
-        '<span class="subj-text">' +
-          '<span class="subj-tag">전 과목</span>' +
-          '<span class="subj-name">종합 10문제 도전</span>' +
-          '<span class="subj-meta">다섯 과목에서 두 문제씩 뽑아요</span>' +
-        '</span>' +
-        '<span class="arrow" aria-hidden="true">›</span>' +
+      var mixed = '<button class="dp" type="button" data-mode="mixed">' +
+        '<span class="ds" aria-hidden="true">' + ICON.star + '</span>' +
+        '<span class="dt"><b>종합 10문제</b><i>5과목 × 2문제</i></span>' +
       '</button>';
 
       var wn = state.wrong.length;
-      var note = '<button class="subject-card" type="button" data-mode="wrong"' + (wn ? '' : ' disabled') + '>' +
-        '<span class="badge note" aria-hidden="true">' + ICON.note + '</span>' +
-        '<span class="subj-text">' +
-          '<span class="subj-tag">다시 풀기</span>' +
-          '<span class="subj-name">오답 노트</span>' +
-          '<span class="subj-meta">' + (wn ? '틀린 문제 ' + wn + '개 · 맞히면 노트에서 지워져요' : '아직 틀린 문제가 없어요') + '</span>' +
-        '</span>' +
-        '<span class="arrow" aria-hidden="true">›</span>' +
+      var note = '<button class="dp note" type="button" data-mode="wrong"' + (wn ? '' : ' disabled') + '>' +
+        '<span class="ds" aria-hidden="true">' + ICON.note + '</span>' +
+        '<span class="dt"><b>오답 노트</b><i>' + (wn ? '틀린 ' + wn + '개 다시' : '틀린 문제 없음') + '</i></span>' +
+        (wn ? '<span class="db">' + wn + '</span>' : '') +
       '</button>';
-      special.innerHTML = mixed + note;
+
+      var cta = '<button class="cta" type="button" data-mode="mixed">' +
+        '<span class="orb" aria-hidden="true"><svg viewBox="0 0 12 12" fill="#FFC258"><path d="M2.4 1.3l8.2 4.7-8.2 4.7z"/></svg></span>' +
+        '<b>오늘의 10문제 시작</b>' +
+        '<span class="cnum">' + Q.length + '문제</span>' +
+      '</button>';
+
+      special.innerHTML = '<div class="brow">' + mixed + note + '</div>' + cta;
     }
 
     var foot = $('footNote');
     if (foot) {
-      foot.textContent = '모두 ' + Q.length + '문제 · 맞춤법 ' + poolOf('spell').length +
-        ' · 낱말 ' + poolOf('word').length + ' · 문장·속담 ' + poolOf('sent').length +
-        ' · 생활과 자연 ' + poolOf('life').length + ' · 영단어 ' + poolOf('eng').length;
+      foot.textContent = '모두 ' + Q.length + '문제 · 국어 ' + (poolOf('spell').length + poolOf('word').length + poolOf('sent').length) +
+        ' · 통합 ' + poolOf('life').length + ' · 영단어 ' + poolOf('eng').length + ' · 칭찬 도장판';
     }
 
     renderToday();
@@ -1442,7 +1703,22 @@
     showOnly('screen-home');
   }
 
+  /* 첫 화면 → 홈 로봅 */
+  function enterApp(){
+    unlockAudio();
+    var ts = $('titleScreen');
+    if (ts) {
+      ts.classList.add('out');
+      window.setTimeout(function(){ ts.hidden = true; }, 480);
+    }
+    document.body.classList.add('entered');
+    var home = $('screen-home');
+    if (home) home.scrollTop = 0;
+  }
+
   function wire(){
+    var tsStart = $('tsStart');
+    if (tsStart) tsStart.addEventListener('click', enterApp);
     document.addEventListener('click', function(e){
       var t = e.target;
       if (!t || !t.closest) return;
@@ -1490,6 +1766,7 @@
 
   loadState();
   wire();
+  showOnly('screen-home');
   renderHome();
 })();
 </script>
