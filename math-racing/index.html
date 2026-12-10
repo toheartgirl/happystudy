@@ -848,6 +848,11 @@ h1 em{
 #reviewHead{font-size:11px;font-weight:700;color:#b6acd4;margin:0 2px 2px}
 .revList.show{display:block}
 #hapSheet{z-index:60}
+/* 상단 50px 슬롯이 있어도 작은 화면(≤640px 높이)에서 홈이 스크롤 없이 들어가도록 살짝 조인다 */
+@media (max-height:640px){
+  .lobby{gap:6px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .stage{height:clamp(170px,38vh,240px)}
+}
 
 </style>
 </head>
