@@ -338,6 +338,7 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 .when{margin-left:auto;font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .wdel{flex:none;border:0;background:transparent;color:var(--ink-3);font-size:13px;line-height:1;padding:4px 2px;cursor:pointer}
 .wq{margin:0 0 6px;font-family:var(--hand);font-size:19px;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.wqfill{color:var(--green)}
 .wans{display:grid;gap:2px;margin:0 0 7px}
 .wans div{font-size:12px;line-height:1.5;letter-spacing:-.01em}
 .wans .mine{color:var(--red)}
@@ -1050,7 +1051,9 @@ function paintWrong(){
             '<div class="right"><span class="k">정답</span>' + esc(w.t) + '</div>';
     } else {
       badge = '<span class="wbadge quiz">맞춤법 퀴즈</span>';
-      qtext = esc(fillPlain(w.prompt, '(' + w.rightTxt + ')'));
+      qtext = w.prompt.indexOf('___') > -1
+        ? esc(fillPlain(w.prompt, '(' + w.rightTxt + ')'))
+        : esc(w.prompt) + ' <span class="wqfill">→ ‘' + esc(w.rightTxt) + '’</span>';
       ans = '<div class="mine"><span class="k">내 답</span>' + esc(w.chosenTxt) + '</div>' +
             '<div class="right"><span class="k">정답</span>' + esc(w.rightTxt) + '</div>';
     }
