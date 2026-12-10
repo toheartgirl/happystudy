@@ -1248,11 +1248,13 @@ function colorOf(id){ for(var i=0;i<COLORS.length;i++) if(COLORS[i].id===id) ret
 function speedOf(id){ return SPEEDS[id]||SPEEDS.mid; }
 
 /* ================================================================
-   문제 생성기 (8 종류 × 4 수준: 저 / 중 / 고 / 마스터)
+   문제 생성기 (8 종류 × 3 수준: 저 / 중 / 고)
    저   : 한 자리 숫자 2개
-   중   : 두 자리 2개 또는 한 자리 3개
-   고   : 두 자리 3개 또는 세 자리 2개
-   마스터: 세 자리 혼합·괄호 연산·큰 곱나눗셈·어려운 분수·음수
+   중   : 두 자리 2개 또는 한 자리 3개(덧셈·뺄셈·덧뺄셈 랜덤)
+   고   : 두 자리 3개 또는 세 자리 2개 — 세 항 식은 덧셈·뺄셈·덧뺄셈 랜덤의 '고'에만
+   · 곱나눗셈 랜덤은 곱셈·나눗셈을 50/50으로 섞는다(세 항 없음)
+   · 분수 '고'는 두 분수 덧셈·뺄셈 또는 분수 곱셈·나눗셈(세 항 없음)
+   · 전체 랜덤은 분수도 18% 섞고, '고'는 25% 확률로 암산하기 좋은 괄호 문제
    ================================================================ */
 var PG=(function(){
   function ri(a,b){ if(b<a) b=a; return a+Math.floor(Math.random()*(b-a+1)); }
@@ -1263,20 +1265,19 @@ var PG=(function(){
   var KINDS=[
     { id:'add',  label:'덧셈' },
     { id:'sub',  label:'뺄셈' },
-    { id:'mix',  label:'덧뺄셈 믹스' },
+    { id:'mix',  label:'덧뺄셈 랜덤' },
     { id:'mul',  label:'곱셈' },
     { id:'div',  label:'나눗셈' },
-    { id:'mdiv', label:'곱나눗셈 믹스' },
+    { id:'mdiv', label:'곱나눗셈 랜덤' },
     { id:'frac', label:'분수' },
-    { id:'all',  label:'사칙연산 종합' }
+    { id:'all',  label:'전체 랜덤' }
   ];
   var LEVELS=[
     { id:'low',    label:'저',     sub:'한 자리' },
     { id:'mid',    label:'중',     sub:'두 자리' },
-    { id:'high',   label:'고',     sub:'세 자리' },
-    { id:'master', label:'마스터', sub:'최고난도' }
+    { id:'high',   label:'고',     sub:'세 자리' }
   ];
-  var LVI={ low:1, mid:2, high:3, master:4 };
+  var LVI={ low:1, mid:2, high:3 };
 
   function T(v){ return { k:'n', v:v }; }
   function FR(n,d){ return { k:'f', n:n, d:d }; }
@@ -1301,8 +1302,7 @@ var PG=(function(){
       a=ri(135,685); b=ri(115,999-a);
       return R([T(a),O('+'),T(b)],a+b,[a,b]);
     }
-    a=ri(148,588); b=ri(137,877); c=ri(124,766);
-    return R([T(a),O('+'),T(b),O('+'),T(c)],a+b+c,[a,b,c]);
+    return gAdd(3);          /* lv는 1~3만 쓴다 — 방어용 */
   }
 
   /* ---------- 뺄셈 ---------- */
@@ -1322,8 +1322,7 @@ var PG=(function(){
       a=ri(320,999); b=ri(115,a-30);
       return R([T(a),O('−'),T(b)],a-b,[a,b]);
     }
-    a=ri(520,980); b=ri(130,420); c=ri(110,560);
-    return R([T(a),O('−'),T(b),O('−'),T(c)],a-b-c,[a,b,c]);
+    return gSub(3);          /* lv는 1~3만 쓴다 — 방어용 */
   }
 
   /* ---------- 덧뺄셈혼합 ---------- */
@@ -1340,7 +1339,7 @@ var PG=(function(){
         a=ri(4,9); b=ri(2,9); c=ri(1,Math.min(9,Math.max(1,a+b-1)));
         return R([T(a),O('+'),T(b),O('−'),T(c)],a+b-c,[a,b,c]);
       }
-      a=ri(7,19); b=ri(2,Math.max(2,a-1)); c=ri(1,19);
+      a=ri(7,9); b=ri(1,a-1); c=ri(1,9);
       return R([T(a),O('−'),T(b),O('+'),T(c)],a-b+c,[a,b,c]);
     }
     if(lv===3){
@@ -1348,12 +1347,10 @@ var PG=(function(){
         a=ri(24,88); b=ri(13,78); c=ri(12,a+b-2);
         return R([T(a),O('+'),T(b),O('−'),T(c)],a+b-c,[a,b,c]);
       }
-      a=ri(80,320); b=ri(45,180); c=ri(24,a-b-2);
+      a=ri(120,320); b=ri(45,a-25); c=ri(24,Math.max(24,a-b-2));
       return R([T(a),O('−'),T(b),O('+'),T(c)],a-b+c,[a,b,c]);
     }
-    a=ri(240,880); b=ri(150,720); c=ri(120,760);
-    if(Math.random()<0.5) return R([T(a),O('+'),T(b),O('−'),T(c)],a+b-c,[a,b,c]);
-    return R([T(a),O('−'),T(b),O('+'),T(c)],a-b+c,[a,b,c]);
+    return gMix(3);          /* lv는 1~3만 쓴다 — 방어용 */
   }
 
   /* ---------- 곱셈 ---------- */
@@ -1362,9 +1359,7 @@ var PG=(function(){
     if(lv===1){ a=ri(2,9); b=ri(2,9); return R([T(a),O('×'),T(b)],a*b,[a,b]); }
     if(lv===2){ a=ri(11,29); b=ri(2,9); return R([T(a),O('×'),T(b)],a*b,[a,b]); }
     if(lv===3){ a=ri(12,29); b=ri(12,19); return R([T(a),O('×'),T(b)],a*b,[a,b]); }
-    if(Math.random()<0.55){ a=ri(13,39); b=ri(12,29); return R([T(a),O('×'),T(b)],a*b,[a,b]); }
-    a=ri(14,58); b=ri(12,39); c=ri(2,9);
-    return R([O('('),T(a),O('+'),T(b),O(')'),O('×'),T(c)],(a+b)*c,[a,b,c]);
+    return gMul(3);          /* lv는 1~3만 쓴다 — 방어용 */
   }
 
   /* ---------- 나눗셈 ---------- */
@@ -1385,71 +1380,40 @@ var PG=(function(){
       if(a<100){ b=12; q=9; a=108; }
       return R([T(a),O('÷'),T(b)],q,[a,b]);
     }
-    b=ri(12,49); q=ri(9,40); a=b*q;
-    return R([T(a),O('÷'),T(b)],q,[a,b]);
+    return gDiv(3);          /* lv는 1~3만 쓴다 — 방어용 */
   }
 
   /* ---------- 곱나눗셈혼합 ---------- */
-  /* 두 자리 × 두 자리 ÷ 두 자리에 나누어떨어지는 조합 (너무 쉬운 ÷같은수는 피한다) */
-  function mdivSingle(){
-    for(var t=0;t<70;t++){
-      var cc=ri(2,9), qq=ri(2,9), P=cc*qq, cands=[];
-      for(var aa=2;aa<=9;aa++){
-        if(P%aa!==0) continue;
-        var bb=P/aa;
-        if(bb<2||bb>9) continue;
-        if(aa===cc||bb===cc) continue;
-        cands.push([aa,bb,cc]);
-      }
-      if(cands.length) return pick(cands);
-    }
-    return [2,3,2];
-  }
-  function mdivTriple(lo,hi){
-    for(var t=0;t<90;t++){
-      var cc=ri(lo,hi), qq=ri(lo,hi), P=cc*qq, cands=[];
-      for(var aa=lo;aa<=hi;aa++){
-        if(P%aa!==0) continue;
-        var bb=P/aa;
-        if(bb<lo||bb>hi) continue;
-        if(aa===cc||bb===cc) continue;
-        cands.push([aa,bb,cc]);
-      }
-      if(cands.length) return pick(cands);
-    }
-    var a2=ri(lo,hi), b2=ri(lo,hi);
-    return [a2,b2,b2];
-  }
+  /* 곱셈·나눗셈을 50/50으로 섞는다 — 세 항 체인은 쓰지 않는다.
+     저: 한 자리×한 자리 / 한 자리÷한 자리
+     중: 두 자리×한 자리 / 두 자리÷한 자리
+     고: 두 자리×두 자리 / 세 자리÷두 자리 */
   function gMDiv(lv){
-    var a,b,c,q,ds;
-    if(lv===1){
-      if(Math.random()<0.5){ a=ri(2,9); b=ri(2,9); return R([T(a),O('×'),T(b)],a*b,[a,b]); }
-      b=ri(2,4); q=ri(2,Math.max(2,Math.floor(9/b))); a=b*q;
-      if(a>9){ b=2; q=2; a=4; }
-      return R([T(a),O('÷'),T(b)],q,[a,b]);
+    return (Math.random()<0.5 ? gMul : gDiv)(lv);
+  }
+
+  /* ---------- 전체 랜덤 '고' 전용: 암산하기 좋은 괄호 문제 ---------- */
+  /* 괄호 안은 10의 배수로 떨어지게 만들어, 머리로 바로 계산되는 문제만 낸다.
+     (12+8)×6 · (45−25)÷4 · (14+16)×5 · 4×(27−12) 같은 모양 */
+  function gParen(){
+    var d=ri(2,9)*10, a, b, c, i, cands=[];
+    var form=ri(1,5);
+    if(form===1 || form===2){                 /* (a + b) × c / c × (a + b) */
+      a=ri(2,d-2); b=d-a; c=ri(2,9);
+      if(form===1) return R([O('('),T(a),O('+'),T(b),O(')'),O('×'),T(c)],d*c,[a,b,c]);
+      return R([T(c),O('×'),O('('),T(a),O('+'),T(b),O(')')],d*c,[c,a,b]);
     }
-    if(lv===2){
-      if(Math.random()<0.42){
-        b=ri(2,9); q=ri(2,9); a=b*q; c=ri(2,9);
-        return R([T(a),O('÷'),T(b),O('×'),T(c)],q*c,[a,b,c]);
-      }
-      ds=mdivSingle();
-      return R([T(ds[0]),O('×'),T(ds[1]),O('÷'),T(ds[2])],(ds[0]*ds[1])/ds[2],ds);
+    if(form===3 || form===4){                 /* (a − b) ÷ c / c × (a − b) */
+      b=ri(10,60); a=b+d;
+      if(form===4){ c=ri(2,9); return R([T(c),O('×'),O('('),T(a),O('−'),T(b),O(')')],d*c,[c,a,b]); }
+      for(i=2;i<=9;i++) if(d%i===0) cands.push(i);
+      c=pick(cands);
+      return R([O('('),T(a),O('−'),T(b),O(')'),O('÷'),T(c)],d/c,[a,b,c]);
     }
-    if(lv===3){
-      if(Math.random()<0.42){
-        b=ri(12,24); q=ri(12,24); c=ri(2,12);
-        return R([T(b*q),O('÷'),T(b),O('×'),T(c)],q*c,[b*q,b,c]);
-      }
-      ds=mdivTriple(12,24);
-      return R([T(ds[0]),O('×'),T(ds[1]),O('÷'),T(ds[2])],(ds[0]*ds[1])/ds[2],ds);
-    }
-    if(Math.random()<0.42){
-      b=ri(12,29); q=ri(12,29); c=ri(2,19);
-      return R([T(b*q),O('÷'),T(b),O('×'),T(c)],q*c,[b*q,b,c]);
-    }
-    ds=mdivTriple(12,29);
-    return R([T(ds[0]),O('×'),T(ds[1]),O('÷'),T(ds[2])],(ds[0]*ds[1])/ds[2],ds);
+    /* (a + b) ÷ c — 괄호 안이 10의 배수이고 c로 나누어떨어짐 */
+    for(i=2;i<=9;i++) if(d%i===0) cands.push(i);
+    c=pick(cands); a=ri(2,d-2); b=d-a;
+    return R([O('('),T(a),O('+'),T(b),O(')'),O('÷'),T(c)],d/c,[a,b,c]);
   }
 
   /* ---------- 분수 ---------- */
@@ -1461,9 +1425,9 @@ var PG=(function(){
     if(res.n<=0) res=rat(1,2);
     return { a:a, b:b, res:res, add:add };
   }
-  /* 분수 곱셈·나눗셈: 고·마스터에서만 섞는다 */
-  function fracMD(hard){
-    var d1=hard?ri(3,9):ri(2,6), d2=hard?ri(3,9):ri(2,6);
+  /* 분수 곱셈·나눗셈: 분수 '고'에서만 섞는다 */
+  function fracMD(){
+    var d1=ri(2,6), d2=ri(2,6);
     var n1=ri(1,Math.max(1,d1-1)), n2=ri(1,Math.max(1,d2-1));
     if(Math.random()<0.55) return RF([FR(n1,d1),O('×'),FR(n2,d2)],rat(n1*n2,d1*d2),[]);
     return RF([FR(n1,d1),O('÷'),FR(n2,d2)],rat(n1*d2,d1*n2),[]);
@@ -1494,35 +1458,20 @@ var PG=(function(){
       return RF([FR(p.a.n,p.a.d),O(p.add?'+':'−'),FR(p.b.n,p.b.d)],p.res,[]);
     }
     if(lv===3){
-      if(Math.random()<0.26) return fracMD(false);
+      /* 고: 분모가 다른 두 분수의 덧셈·뺄셈 또는 분수 곱셈·나눗셈 — 두 항만 */
+      if(Math.random()<0.26) return fracMD();
       var sets=[[3,4,6],[4,6,8],[3,6,9],[6,8,12],[4,6,12],[5,10,15],[2,4,8],[9,12,18]];
       var st=pick(sets);
-      if(Math.random()<0.62){
-        d1=st[0]; d2=st[1];
-        n1=ri(1,Math.max(1,d1-1)); n2=ri(1,Math.max(1,d2-1));
-        p=fracOp(Math.random()<0.6,n1,d1,n2,d2);
-        return RF([FR(p.a.n,p.a.d),O(p.add?'+':'−'),FR(p.b.n,p.b.d)],p.res,[]);
-      }
-      return fracTriple([st[0],st[1],st[2]]);
+      d1=st[0]; d2=st[1];
+      n1=ri(1,Math.max(1,d1-1)); n2=ri(1,Math.max(1,d2-1));
+      p=fracOp(Math.random()<0.6,n1,d1,n2,d2);
+      return RF([FR(p.a.n,p.a.d),O(p.add?'+':'−'),FR(p.b.n,p.b.d)],p.res,[]);
     }
-    /* 마스터: 분모가 큰 두세 분수 / 분수 곱셈·나눗셈 */
-    if(Math.random()<0.38) return fracMD(true);
-    if(Math.random()<0.42){
-      var pr=pick([[7,14],[9,12],[8,12],[10,15],[11,22],[12,18],[9,6],[14,21]]);
-      d1=pr[0]; d2=pr[1];
-      n1=ri(2,Math.max(2,d1-1)); n2=ri(1,Math.max(1,d2-1));
-      var sum=rat(n1*d2+n2*d1,d1*d2);
-      return RF([FR(n1,d1),O('+'),FR(n2,d2)],sum,[]);
-    }
-    return fracTriple(pick([[6,8,12],[9,12,18],[8,9,12],[6,9,14],[10,12,15],[7,9,12]]));
-  }
-  function fracTriple(ds){
-    var n1=ri(2,Math.max(2,ds[0]-1)), n2=ri(2,Math.max(2,ds[1]-1)), n3=ri(1,Math.max(1,ds[2]-1));
-    var r1=rat(n1,ds[0]), r2=rat(n2,ds[1]), r3=rat(n3,ds[2]);
-    var sum=rat(r1.n*r2.d+r2.n*r1.d, r1.d*r2.d);
-    sum=rat(sum.n*r3.d+r3.n*sum.d, sum.d*r3.d);
-    if(sum.n<=0) sum=rat(1,2);
-    return RF([FR(r1.n,r1.d),O('+'),FR(r2.n,r2.d),O('+'),FR(r3.n,r3.d)],sum,[]);
+    /* 도달하지 않는 기본값(방어용): 저와 같은 두 항 덧셈 */
+    d1=d2=ri(3,8);
+    n1=ri(1,Math.min(3,d1-1)); n2=ri(1,Math.max(1,d1-n1));
+    p=fracOp(true,n1,d1,n2,d2);
+    return RF([FR(p.a.n,p.a.d),O('+'),FR(p.b.n,p.b.d)],p.res,[]);
   }
 
   var GEN={ add:gAdd, sub:gSub, mix:gMix, mul:gMul, div:gDiv, mdiv:gMDiv, frac:gFrac };
@@ -1613,13 +1562,21 @@ var PG=(function(){
   }
 
   function make(kind,level){
-    var k = (kind==='all') ? pick(['add','sub','mul','div']) : (GEN[kind]?kind:'add');
-    var lv = LVI[level]||2;
-    var p = GEN[k](lv);
+    if(level==='master') level='high';      /* 없어진 마스터 난이도의 옛 기록·설정은 '고'로 */
+    var k, p, lv=LVI[level]||2, r;
+    if(kind==='all'){
+      r=Math.random();
+      if(r<0.18){ k='frac'; p=gFrac(lv); }                     /* 전체 랜덤: 18%는 분수 */
+      else if(level==='high' && r<0.43){ k='paren'; p=gParen(); }  /* '고': 25%는 괄호 문제 */
+      else { k=pick(['add','sub','mul','div']); p=GEN[k](lv); }
+    } else {
+      k = GEN[kind]?kind:'add';
+      p = GEN[k](lv);
+    }
     var tokens = p.tokens.slice();
     tokens.push(O('='), O('?'));
     var choices = makeChoices(p.ans, !!p.frac, p.nums, k);
-    return { kind:k, level:level, levelNo:lv, tokens:tokens, ans:p.ans, choices:choices,
+    return { kind:k, level:level, levelNo:(LVI[level]||2), tokens:tokens, ans:p.ans, choices:choices,
              frac:!!p.frac, nums:(p.nums||[]).slice(), parens:(p.tokens.length && p.tokens[0].k==='s' && p.tokens[0].v==='(') };
   }
 
@@ -1635,8 +1592,8 @@ var PG=(function(){
     return out;
   }
   function ratHTML(r){ return toHTML(r.d===1?[T(r.n)]:[FR(r.n,r.d)]); }
-  function kindLabel(id){ for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
-  function levelLabel(id){ for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
+  function kindLabel(id){ if(id==='paren') return '전체 랜덤'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
+  function levelLabel(id){ if(id==='master') return '고'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
 
   return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, levelLabel:levelLabel,
            KINDS:KINDS, LEVELS:LEVELS, rat:rat, eq:eq, _gen:{ add:gAdd,sub:gSub,mix:gMix,mul:gMul,div:gDiv,mdiv:gMDiv,frac:gFrac } };
@@ -7293,7 +7250,7 @@ function setPause(on){
 /* ---------- 셀프 테스트 (개발/검증용) ---------- */
 function selfTest(per){
   var kinds=['add','sub','mix','mul','div','mdiv','frac','all'];
-  var levels=['low','mid','high','master'];
+  var levels=['low','mid','high'];
   per=per||50;
   var fails=[], total=0, a,b,n,i,j;
   for(a=0;a<kinds.length;a++){
@@ -7340,9 +7297,14 @@ function selfTest(per){
           if(nums.length!==2 && nums.length!==3) err='high-count-'+nums.length;
           for(i=0;i<nums.length && !err;i++) if(nums[i]>999) err='high-size-'+nums[i];
         }
-        if(!err && lv==='master' && !p.frac){
-          for(i=0;i<nums.length && !err;i++) if(nums[i]>9999) err='master-size-'+nums[i];
+        /* 분수 '고'는 두 항만 — 세 항 분수는 없어야 한다 */
+        if(!err && lv==='high' && p.frac){
+          var fc2=0;
+          for(i=0;i<p.tokens.length;i++) if(p.tokens[i].k==='f') fc2++;
+          if(fc2!==2) err='high-frac-count-'+fc2;
         }
+        /* 세 항 식은 덧셈·뺄셈·덧뺄셈 랜덤에만 — 곱셈·나눗셈·곱나눗셈 랜덤에는 없다 */
+        if(!err && nums.length===3 && (kinds[a]==='mul'||kinds[a]==='div'||kinds[a]==='mdiv')) err='three-term-'+kinds[a];
         if(err) fails.push({ kind:kinds[a], level:lv, err:err, expr:html });
       }
     }
@@ -7381,6 +7343,8 @@ function init(){
   loadStats();
   try{ seedStatsFromRecords(); }catch(e){}
   fixHapCfg();
+  /* 마스터 난이도를 없애면서 저장된 값은 '고'로 옮긴다 */
+  if(CFG.level==='master'){ CFG.level='high'; saveCfg('level'); }
   var okCar=false, okCol=false, okKind=false, okLv=false, okSp=false, okSt=false;
   for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===CFG.car) okCar=true;
   for(i=0;i<COLORS.length;i++) if(COLORS[i].id===CFG.color) okCol=true;
