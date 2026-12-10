@@ -1,11 +1,12 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/ */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v9';
+const CACHE = 'cat-chess-v10';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
   BASE + 'manifest.webmanifest',
+  BASE + 'audio/bgm.mp3',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
   BASE + 'pieces/dust/king.webp',

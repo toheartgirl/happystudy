@@ -159,6 +159,121 @@ button{font-family:inherit}
 .iconbtn.off{color:var(--ink-3); opacity:.65}
 
 /* ============================================================
+   홈 (로비)
+   ============================================================ */
+.home{
+  position:relative; z-index:1;
+  max-width:560px; margin:0 auto; min-height:100dvh;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:8px;
+}
+.home > *{min-width:0}
+.hmhead{display:flex; align-items:center; gap:9px; padding:2px 2px 0}
+.hmhead .crest{
+  width:44px;height:44px;flex:none;border-radius:50%;
+  background:linear-gradient(160deg,#fff,var(--gray-soft));
+  border:2px solid var(--gray); display:grid; place-items:center;
+  box-shadow:0 4px 10px rgba(60,60,110,.16);
+}
+.hmhead .crest .pc{width:36px;height:36px}
+.hmhead h1{font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:22px; line-height:1.05; margin:0; letter-spacing:-.2px}
+.hmhead p{margin:3px 0 0; font-size:10.5px; color:var(--ink-2)}
+.hmhead .sp{flex:1}
+.hmhead .iconbtn{width:34px;height:34px;font-size:14px}
+
+.hero{
+  position:relative; overflow:hidden;
+  flex:1 1 auto; min-height:158px; max-height:340px;
+  display:flex; align-items:center; justify-content:center; gap:2px;
+  padding:16px 8px 14px; border-radius:24px;
+  background:linear-gradient(165deg, var(--card), var(--card-2));
+  border:1px solid var(--line);
+  box-shadow:0 16px 34px rgba(48,48,92,.13), inset 0 1px 0 rgba(255,255,255,.45);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.hero::before{
+  content:""; position:absolute; inset:-55% -20% auto -20%; height:190%; pointer-events:none;
+  background:radial-gradient(46% 46% at 30% 42%, var(--gray-soft), rgba(0,0,0,0) 72%);
+}
+.hero::after{
+  content:""; position:absolute; inset:-55% -20% auto -20%; height:190%; pointer-events:none;
+  background:radial-gradient(46% 46% at 70% 42%, var(--cream-soft), rgba(0,0,0,0) 72%);
+}
+.hero:active{transform:scale(.995)}
+.hside{position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px}
+.hpic{width:96px; height:96px; display:grid; place-items:end center; animation:float 3.8s ease-in-out infinite}
+.hside.opp .hpic{animation-delay:1.2s}
+.hpic .pc{width:100%; height:100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hnm{font-family:Jua, Pretendard, sans-serif; font-size:13px; letter-spacing:-.2px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
+.hsub{font-size:9.5px; font-weight:700; color:var(--ink-3)}
+.hside.opp .hsub{color:var(--opp)}
+.hvs{
+  position:relative; z-index:1; flex:none; align-self:center; margin:0 1px 18px;
+  width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
+  background:var(--card); border:1.5px solid var(--line);
+  box-shadow:0 5px 12px rgba(48,48,92,.16);
+}
+.hvs b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:12px; font-weight:700; color:var(--ink-2); letter-spacing:.4px}
+.htip{margin:-2px 0 0; text-align:center; font-size:9.5px; color:var(--ink-3)}
+
+.hbtn{
+  display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:18px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
+  text-align:left; box-shadow:var(--shadow-s); -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, box-shadow .15s ease;
+}
+.hbtn:active{transform:scale(.975)}
+.hbtn .hi{font-size:20px; line-height:1; flex:none; width:25px; text-align:center}
+.hbtn .ht{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1}
+.hbtn .ht b{font-size:14px; font-weight:800; letter-spacing:-.3px}
+.hbtn .ht i{font-style:normal; font-size:10.5px; font-weight:600; color:var(--ink-3)}
+.hbtn .harrow{font-size:17px; line-height:1; color:var(--ink-3); flex:none}
+.hbtn.primary{
+  background:linear-gradient(180deg, var(--gray), var(--gray-deep)); color:#fff;
+  border-color:transparent; box-shadow:0 12px 26px rgba(90,97,160,.36); padding:13px 15px;
+}
+@media (prefers-color-scheme: dark){ .hbtn.primary{background:linear-gradient(180deg,#6E76B6,#4E5590)} }
+.hbtn.primary .ht b{font-size:15px}
+.hbtn.primary .ht i{color:rgba(255,255,255,.8)}
+.hbtn.primary .harrow{color:rgba(255,255,255,.72)}
+.hrow2{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.hrow2 .hbtn{flex-direction:column; align-items:flex-start; gap:3px; padding:10px 11px}
+.hrow2 .hi{width:auto; font-size:18px}
+.hrow2 .ht b{font-size:12.5px; line-height:1.25; white-space:normal}
+.hrow2 .ht i{font-size:9.5px}
+.hrow3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px}
+.hmini{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:9px 4px 8px; border-radius:16px; border:1px solid var(--line);
+  background:var(--card-2); color:var(--ink); font-size:11px; font-weight:700; letter-spacing:-.2px;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s ease;
+}
+.hmini b{font-size:17px; line-height:1}
+.hmini:active{transform:scale(.96)}
+.hstats{
+  display:flex; align-items:center; gap:11px; margin-top:auto;
+  padding:9px 13px; border-radius:14px; background:var(--card); border:1px solid var(--line);
+  font-size:11px; color:var(--ink-2);
+}
+.hquote{
+  display:flex; align-items:center; gap:8px; padding:10px 13px; border-radius:16px;
+  background:var(--cream-soft); border:1px dashed rgba(196,138,71,.45);
+  font-size:11.5px; color:var(--ink-2); line-height:1.45;
+}
+.hquote span{font-size:14px; flex:none; line-height:1}
+.hquote em{font-style:normal; font-weight:700; color:var(--ink); letter-spacing:-.2px}
+.hstats .k{font-size:10.5px; color:var(--ink-3); margin-right:auto}
+.hstats b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:12.5px; color:var(--ink); margin-left:4px}
+.hstats .w b{color:var(--gray-deep)}
+.hstats .l b{color:var(--danger)}
+.home .resume{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+  padding:11px; border-radius:16px; font-size:13px; font-weight:800;
+  border:1.5px solid var(--gray); background:var(--gray-soft); color:var(--gray-deep); cursor:pointer;
+}
+
+/* ============================================================
    설정 화면
    ============================================================ */
 .setup{
@@ -322,6 +437,13 @@ button{font-family:inherit}
   z-index:2;
   transition:transform .13s ease;
 }
+/* 기물 크기 위계 — 킹·퀸이 가장 크고, 폰은 눈에 띄게 작게 (칸 아래쪽에 딛고 서게) */
+.sq .pc[data-t="q"]{left:0.5%; top:0.5%; width:99%; height:99%}
+.sq .pc[data-t="k"]{left:1.5%; top:1%; width:97%; height:97%}
+.sq .pc[data-t="r"],
+.sq .pc[data-t="b"],
+.sq .pc[data-t="n"]{left:5.5%; top:auto; bottom:0.8%; width:89%; height:89%}
+.sq .pc[data-t="p"]{left:13.5%; top:auto; bottom:1.2%; width:73%; height:73%}
 .sq.sel .pc{transform:scale(1.07)}
 .sq.sel{box-shadow:inset 0 0 0 3px var(--gray)}
 .sq.sel.c{box-shadow:inset 0 0 0 3px var(--opp)}
@@ -488,27 +610,86 @@ button{font-family:inherit}
 
 /* ---------- 냥이 말풍선 ---------- */
 .bubble{
-  position:fixed; z-index:45; pointer-events:none;
-  max-width:min(64vw, 270px);
-  padding:8px 11px; border-radius:15px;
-  background:var(--bg-b); border:1px solid var(--line);
-  box-shadow:0 10px 24px rgba(30,30,60,.24);
-  font-size:12px; font-weight:700; letter-spacing:-.2px; line-height:1.4;
-  color:var(--ink); text-align:left;
-  animation:bsay .22s cubic-bezier(.2,1.5,.5,1);
+  position:fixed; z-index:60; pointer-events:none;
+  max-width:min(76vw, 302px);
+  display:flex; align-items:flex-start; gap:5px;
+  padding:9px 13px 10px 11px; border-radius:18px;
+  background:#2D2640; border:2px solid #F5B74F;
+  box-shadow:0 12px 28px rgba(24,18,44,.5), 0 0 0 3px rgba(245,183,79,.2);
+  font-size:14.5px; font-weight:800; letter-spacing:-.25px; line-height:1.38;
+  color:#FFF6E4; text-align:left;
+  text-shadow:0 1px 0 rgba(0,0,0,.4);
+  animation:bsay .26s cubic-bezier(.2,1.5,.5,1), bglow 2.6s ease-in-out .26s infinite;
 }
+.bubble .paw{flex:none; font-size:13px; line-height:1.5; filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.bubble #bubbleTx{min-width:0}
 .bubble::before{
-  content:""; position:absolute; left:-5.5px; top:calc(50% - 5.5px);
-  width:10px; height:10px; transform:rotate(45deg);
-  background:var(--bg-b); border-left:1px solid var(--line); border-bottom:1px solid var(--line);
+  content:""; position:absolute; left:-6.5px; top:calc(50% - 6.5px);
+  width:11px; height:11px; transform:rotate(45deg);
+  background:#2D2640; border-left:2px solid #F5B74F; border-bottom:2px solid #F5B74F;
   border-radius:2px;
 }
 /* 인사말이 명패/시계를 가리지 않게 위쪽에 뜰 때는 꼬리가 아래로 */
 .bubble.down::before{
-  left:var(--tx, 22px); top:auto; bottom:-5.5px;
-  border-left:0; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+  left:var(--tx, 22px); top:auto; bottom:-6.5px;
+  border-left:0; border-bottom:2px solid #F5B74F; border-right:2px solid #F5B74F;
 }
-@keyframes bsay{from{transform:scale(.86); opacity:0} to{transform:scale(1); opacity:1}}
+@keyframes bsay{from{transform:scale(.82) translateY(5px); opacity:0} to{transform:scale(1) translateY(0); opacity:1}}
+@keyframes bglow{
+  0%,100%{box-shadow:0 12px 28px rgba(24,18,44,.5), 0 0 0 3px rgba(245,183,79,.18)}
+  50%{box-shadow:0 14px 32px rgba(24,18,44,.55), 0 0 0 6px rgba(245,183,79,.34)}
+}
+
+/* ---------- 게임 종료 피날래 ---------- */
+#endOvl .fxwrap{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+#fxCanvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.ovl .ovlcard{position:relative; z-index:2}
+.endcrown{
+  position:absolute; left:50%; top:-28px; transform:translateX(-50%);
+  font-size:36px; line-height:1; opacity:0; pointer-events:none;
+}
+.ovl.end-win .endcrown{opacity:1; animation:crownb 1.5s cubic-bezier(.2,1.4,.4,1) infinite}
+@keyframes crownb{
+  0%,100%{transform:translate(-50%,0) rotate(-4deg)}
+  50%{transform:translate(-50%,-8px) rotate(4deg)}
+}
+.ovl.end-win .ovlcard{animation:finalpop .55s cubic-bezier(.2,1.5,.4,1) both, winglow 2.6s ease-in-out .55s infinite}
+@keyframes finalpop{from{transform:scale(.86); opacity:0}to{transform:scale(1); opacity:1}}
+@keyframes winglow{
+  0%,100%{box-shadow:0 24px 60px rgba(10,10,30,.42), 0 0 0 3px rgba(245,183,79,.18)}
+  50%{box-shadow:0 26px 64px rgba(10,10,30,.46), 0 0 0 8px rgba(245,183,79,.34), 0 0 46px rgba(245,183,79,.42)}
+}
+.ovl.end-win .ovlbanner .pc{animation:bouncepc .9s cubic-bezier(.25,1.4,.4,1) infinite alternate}
+.ovl.end-win .ovlbanner .pc:nth-child(2){animation-delay:.14s}
+.ovl.end-win .ovlbanner .pc:nth-child(3){animation-delay:.28s}
+@keyframes bouncepc{from{transform:translateY(0) scale(1)}to{transform:translateY(-9px) scale(1.06)}}
+.ovl.end-lose .ovlcard{animation:loseshake 1.5s ease both}
+@keyframes loseshake{
+  0%{transform:translateX(0)}
+  6%{transform:translateX(-9px) rotate(-1.6deg)}
+  14%{transform:translateX(8px) rotate(1.4deg)}
+  22%{transform:translateX(-5px) rotate(-.8deg)}
+  31%{transform:translateX(4px)}
+  40%{transform:translateX(-2px)}
+  46%{transform:translateX(0)}
+  58%{transform:translateX(5px) rotate(-.6deg)}
+  66%{transform:translateX(-4px) rotate(.5deg)}
+  74%{transform:translateX(2px)}
+  100%{transform:translateX(0)}
+}
+.ovl.end-lose{background:rgba(20,18,32,.66)}
+.ovl.end-draw .ovlcard{animation:finalpop .42s ease both}
+.ovl.end-win .ovlbody h2{color:#C48A47}
+@media (prefers-color-scheme: dark){ .ovl.end-win .ovlbody h2{color:#F5B74F} }
+
+/* 설정 오버레이 추가 행 */
+.settm{display:grid; gap:6px; margin-bottom:10px}
+.settm .lbl{font-size:10.5px; font-weight:700; color:var(--ink-3); text-align:left; padding-left:2px}
+.settm .pills{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
+.settm .pill{font-size:11px; padding:7px 2px; text-align:center}
+
+/* 게임 바 컴팩트 아이콘 */
+.hud .iconbtn{width:31px; height:31px; border-radius:10px; font-size:13px}
 
 /* ---------- 온라인 친구 대전 ---------- */
 .netstatic{font-size:11.5px; color:var(--ink-2); line-height:1.5; margin:0; padding:9px 10px; border-radius:12px; background:var(--card-2); border:1px dashed var(--line)}
@@ -537,6 +718,48 @@ button{font-family:inherit}
 .lgb i{font-style:normal; font-size:9px; font-weight:700; color:var(--ink-2); letter-spacing:-.4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .lgb.me{border-color:var(--team-me); background:var(--card)}
 .lgb.opp{border-color:var(--team-opp); background:var(--card)}
+
+/* ---------- 도감 · 기물 이동 도해 ---------- */
+.lgitem{border-radius:13px; background:var(--card-2); border:1px solid var(--line-2); overflow:hidden}
+.lgitem.open{border-color:var(--team-me); background:var(--card)}
+.lgitem .lgrow{background:transparent; border:0; border-radius:0; cursor:pointer; width:100%; text-align:left; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent}
+.lgitem .lgrow:active{background:var(--gray-soft)}
+.lgmore{margin-left:auto; flex:none; font-size:11px; color:var(--ink-3); transition:transform .18s ease; padding-left:4px}
+.lgitem.open .lgmore{transform:rotate(180deg); color:var(--team-me)}
+.lgdg{padding:2px 8px 10px}
+.mdcap{font-size:10.5px; color:var(--ink-2); text-align:center; margin:0 0 6px; line-height:1.4}
+.mdtx{font-size:11.5px; color:var(--ink); line-height:1.5; text-align:left; margin:0 2px 8px; letter-spacing:-.2px}
+.mdg{
+  display:grid; gap:2px; padding:4px; margin:0 auto 7px;
+  width:min(74vw, 232px); border-radius:12px; background:var(--sq-l);
+  box-shadow:inset 0 0 0 1px var(--sq-line);
+}
+.mdg .c{position:relative; aspect-ratio:1; border-radius:4px; display:grid; place-items:center; background:var(--sq-l)}
+.mdg .c.d{background:rgba(86,88,138,.11)}
+@media (prefers-color-scheme: dark){ .mdg .c.d{background:rgba(255,255,255,.07)} }
+.mdg .c img{width:80%; height:80%; position:relative; z-index:2}
+.mdg .c.mv::after{content:""; position:absolute; left:50%; top:50%; width:30%; height:30%; transform:translate(-50%,-50%); border-radius:50%; background:var(--team-me); opacity:.72; z-index:3}
+.mdg .c.first::after{content:""; position:absolute; left:50%; top:50%; width:30%; height:30%; transform:translate(-50%,-50%); border-radius:50%; background:var(--team-me); opacity:.4; z-index:3}
+.mdg .c.first::before{content:"2"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:"JetBrains Mono", ui-monospace, monospace; font-size:8px; font-weight:700; color:#fff; opacity:.9; z-index:4}
+.mdg .c.cap::after{content:""; position:absolute; inset:16%; border-radius:50%; border:2.5px solid var(--danger); opacity:.85; z-index:3}
+.mdg .c.ray{background:rgba(124,131,188,.55); box-shadow:inset 0 0 0 1px rgba(124,131,188,.6)}
+@media (prefers-color-scheme: dark){
+  .mdg .c.ray{background:rgba(156,164,228,.5); box-shadow:inset 0 0 0 1px rgba(156,164,228,.55)}
+}
+.mdg .c.last{background:rgba(90,97,160,.86)}
+@media (prefers-color-scheme: dark){ .mdg .c.last{background:rgba(179,185,234,.8)} }
+.mdg .c.last::before{
+  content:"›"; position:absolute; left:50%; top:50%; z-index:4;
+  font-family:Jua, Pretendard, sans-serif; font-size:18px; line-height:1; color:#fff;
+  transform:translate(-50%,-52%) rotate(var(--rot, 0deg)); opacity:.96;
+}
+@media (prefers-color-scheme: dark){ .mdg .c.last::before{color:#1A1A28} }
+.mdlegend{display:flex; justify-content:center; gap:9px; font-size:9.5px; color:var(--ink-3); margin-top:2px; flex-wrap:wrap}
+.mdlegend i{font-style:normal; display:inline-flex; align-items:center; gap:3px}
+.mdlegend .dot{width:7px; height:7px; border-radius:50%; background:var(--team-me); display:inline-block}
+.mdlegend .dot.f{opacity:.42}
+.mdlegend .ring{width:8px; height:8px; border-radius:50%; border:2px solid var(--danger); display:inline-block}
+.mdlegend .arr{color:var(--team-me); font-weight:700}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3f5b45">
@@ -546,11 +769,70 @@ button{font-family:inherit}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
 </head>
 <body data-skin="holo" data-opp="cream">
 
+<!-- ==================== 홈 (로비) ==================== -->
+<main class="home" id="home">
+  <header class="hmhead">
+    <div class="crest"><img class="pc w" id="homeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+    <div>
+      <h1>고양이 체스</h1>
+      <p>9품종 냥이와 두는 체스</p>
+    </div>
+    <span class="sp"></span>
+    <button class="iconbtn" id="homeBgm" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
+    <button class="iconbtn" id="homeSfx" type="button" aria-label="효과음 켜기/끄기">🔊</button>
+  </header>
+
+  <section class="hero" id="heroCard" role="button" tabindex="0" aria-label="내 냥이와 상대 왕국 고르기">
+    <div class="hside me" id="heroMe">
+      <div class="hpic"><img class="pc w" id="heroMeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+      <div class="hnm" id="heroMeNm">먼지 왕국</div>
+      <div class="hsub">내 편</div>
+    </div>
+    <div class="hvs"><b>VS</b></div>
+    <div class="hside opp" id="heroOpp">
+      <div class="hpic"><img class="pc b" id="heroOppKing" data-t="k" src="pieces/calico/king.webp" alt="" aria-hidden="true"></div>
+      <div class="hnm" id="heroOppNm">삼색이 왕국</div>
+      <div class="hsub">상대</div>
+    </div>
+  </section>
+  <p class="htip">대진을 누르면 냥이를 바꿀 수 있어요</p>
+
+  <button class="hbtn primary" id="homeAi" type="button">
+    <span class="hi" aria-hidden="true">🤖</span>
+    <span class="ht"><b>AI 대전</b><i id="homeAiSub">똑똑 냥이 · 시간 없음</i></span>
+    <span class="harrow" aria-hidden="true">›</span>
+  </button>
+  <div class="hrow2">
+    <button class="hbtn" id="homeNet" type="button">
+      <span class="hi" aria-hidden="true">🌐</span>
+      <span class="ht"><b>온라인 친구 대전</b><i>4자리 코드</i></span>
+    </button>
+    <button class="hbtn" id="home2p" type="button">
+      <span class="hi" aria-hidden="true">👥</span>
+      <span class="ht"><b>한 화면 2인 대전</b><i>번갈아 두기</i></span>
+    </button>
+  </div>
+  <div class="hrow3">
+    <button class="hmini" id="homePick" type="button"><b aria-hidden="true">👑</b><span>냥이 고르기</span></button>
+    <button class="hmini" id="homeDex" type="button"><b aria-hidden="true">📖</b><span>도감</span></button>
+    <button class="hmini" id="homeSet" type="button"><b aria-hidden="true">⚙️</b><span>설정</span></button>
+  </div>
+  <button class="resume" id="homeResume" type="button" hidden>▶ 이어서 두기</button>
+  <div class="hquote"><span aria-hidden="true">🐾</span><em id="homeQuote">냥! 한 판 두고 가라 냥</em></div>
+  <div class="hstats">
+    <span class="k">AI 대국 전적</span>
+    <span class="w">승<b id="hW">0</b></span>
+    <span class="l">패<b id="hL">0</b></span>
+    <span>무<b id="hD">0</b></span>
+  </div>
+</main>
+
 <!-- ==================== 설정 화면 ==================== -->
-<main class="setup" id="setup">
+<main class="setup" id="setup" hidden>
   <header class="brand">
     <div class="crest"><img class="pc w" id="brandKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
     <div>
@@ -558,6 +840,7 @@ button{font-family:inherit}
       <p>9품종 냥이와 두는 체스</p>
     </div>
     <span class="sp"></span>
+    <button class="iconbtn" id="setupHomeBtn" type="button" aria-label="홈으로">🏠</button>
     <button class="iconbtn" id="sSound" type="button" aria-label="소리 켜기/끄기">🔊</button>
   </header>
 
@@ -688,7 +971,9 @@ button{font-family:inherit}
   </div>
   <aside class="side">
     <div class="hud" id="hud">
-      <button class="iconbtn" id="leaveBtn" type="button" aria-label="그만두고 설정으로">✕</button>
+      <button class="iconbtn" id="homeBtn" type="button" aria-label="홈으로">🏠</button>
+      <button class="iconbtn" id="bgmBtn" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
+      <button class="iconbtn" id="ruleBtn" type="button" aria-label="기물 규칙 보기">📖</button>
       <div class="htxt">
         <div class="t1" id="st1">먼지 왕국 차례</div>
         <div class="t2" id="st2">냥이를 눌러 이동할 칸을 확인하세요</div>
@@ -707,7 +992,7 @@ button{font-family:inherit}
       <button class="btn" id="settingsBtn" type="button">⚙ 설정</button>
     </div>
   </aside>
-  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><span id="bubbleTx"></span></div>
+  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><span class="paw" aria-hidden="true">🐾</span><span id="bubbleTx"></span></div>
 </main>
 
 <!-- ==================== 오버레이 ==================== -->
@@ -715,7 +1000,7 @@ button{font-family:inherit}
   <div class="ovlcard">
     <div class="ovlbody">
       <h2>어떤 냥이로 변신할까요?</h2>
-      <p>병사가 마지막 줄에 닿았어요</p>
+      <p>폰이 마지막 줄에 닿았어요</p>
       <div class="promoGrid" id="promoGrid"></div>
       <button class="btn" id="promoCancel" type="button">취소</button>
     </div>
@@ -723,14 +1008,16 @@ button{font-family:inherit}
 </div>
 
 <div class="ovl" id="endOvl" hidden>
+  <div class="fxwrap" id="fxWrap" hidden><canvas id="fxCanvas"></canvas></div>
   <div class="ovlcard">
+    <div class="endcrown" id="endCrown" aria-hidden="true">👑</div>
     <div class="ovlbanner" id="endBanner"></div>
     <div class="ovlbody">
       <h2 id="endTitle">체크메이트</h2>
       <p id="endText">먼지 왕국 승리!</p>
       <p class="endline" id="endLine" hidden></p>
       <button class="btn primary" id="endNew" type="button">새 게임</button>
-      <button class="btn" id="endSetup" type="button">설정으로 나가기</button>
+      <button class="btn" id="endSetup" type="button">🏠 홈으로</button>
       <button class="btn" id="endClose" type="button">이 판 계속 보기</button>
     </div>
   </div>
@@ -740,7 +1027,7 @@ button{font-family:inherit}
   <div class="ovlcard">
     <div class="ovlbody">
       <h2>냥이 도감</h2>
-      <p>모자와 받침으로 누구인지 바로 알 수 있어요</p>
+      <p>기물을 누르면 움직일 수 있는 칸을 보여줘요</p>
       <div class="lgbreeds" id="lgBreeds"></div>
       <div class="lglist" id="lgList"></div>
       <button class="btn" id="legendClose" type="button">닫기</button>
@@ -752,19 +1039,32 @@ button{font-family:inherit}
   <div class="ovlcard">
     <div class="ovlbody">
       <h2>설정</h2>
-      <p>지금 판은 그대로 두고 바꿔요</p>
+      <p>소리와 판을 여기서 바꿔요</p>
+      <div class="settm">
+        <div class="lbl">⏱ 한 사람당 시간</div>
+        <div class="pills" id="setTimers">
+          <button class="pill" type="button" data-tm2="none">없음</button>
+          <button class="pill" type="button" data-tm2="3">3분</button>
+          <button class="pill" type="button" data-tm2="5">5분</button>
+          <button class="pill" type="button" data-tm2="10">10분</button>
+        </div>
+      </div>
       <div class="setrow">
-        <button class="btn" id="setSound" type="button">소리</button>
+        <button class="btn" id="setBgm" type="button">배경음악</button>
+        <button class="btn" id="setSound" type="button">효과음</button>
         <button class="btn" id="setSkin" type="button">판 색</button>
         <button class="btn" id="setFlip" type="button">판 뒤집기</button>
         <button class="btn" id="setBubble" type="button">냥이 말풍선</button>
         <button class="btn" id="setLegend" type="button">냥이 도감</button>
+        <button class="btn" id="setPick" type="button">👑 냥이 고르기</button>
         <button class="btn" id="setNetLeave" type="button" hidden>🌐 친구 대전 나가기</button>
       </div>
       <button class="btn primary" id="setClose" type="button">닫기</button>
     </div>
   </div>
 </div>
+
+<audio id="bgmAudio" src="audio/bgm.mp3" loop preload="auto" playsinline></audio>
 
 <div class="ovl" id="leaveOvl" hidden>
   <div class="ovlcard">
@@ -1879,14 +2179,22 @@ function unpackState(o){
    ===================================================================== */
 var TYPE_FILE = {k:'king', q:'queen', r:'rook', b:'bishop', n:'knight', p:'pawn'};
 var LETTER = {k:'K', q:'Q', r:'R', b:'B', n:'N', p:'P'};
-var NAME_TAIL = {k:'킹', q:'여왕', r:'탑', b:'주교', n:'기사', p:'병사'};
+var NAME_TAIL = {k:'킹', q:'퀸', r:'룩', b:'비숍', n:'나이트', p:'폰'};
 var MOVE_DESC = {
-  k:'어느 방향이든 한 칸. 잡히면 끝이에요.',
-  q:'가로·세로·대각선, 원하는 만큼.',
-  r:'가로·세로 직선으로 쭉.',
-  b:'대각선으로만 움직여요.',
-  n:'L자로 뛰고, 다른 말을 넘어가요.',
-  p:'앞으로 한 칸(첫 수는 두 칸), 대각선으로 잡아요.'
+  k:'사방 1칸',
+  q:'직선·대각선 원하는 만큼',
+  r:'가로·세로 원하는 만큼',
+  b:'대각선 원하는 만큼',
+  n:'한 방향 2칸 + 옆 1칸 (점프 가능)',
+  p:'앞쪽으로만 1칸(첫 수 최대 2칸) · 대각선 잡기'
+};
+var MOVE_DETAIL = {
+  k:'가로·세로·대각선 어느 방향으로든 1칸씩 움직여요. 잡히면 지는 가장 소중한 기물!',
+  q:'가로·세로·대각선 어느 방향으로든 원하는 만큼 움직여요.',
+  r:'가로·세로 직선 방향으로 원하는 만큼 움직여요.',
+  b:'대각선 방향으로 원하는 만큼 움직여요.',
+  n:'L자 모양으로 한 방향으로 2칸, 옆으로 1칸 움직여요. 다른 기물을 뛰어넘을 수 있어요!',
+  p:'앞쪽으로만 1칸씩 움직이고(뒤로는 못 가며), 첫 수는 최대 2칸까지 갈 수 있어요. 상대 기물을 잡을 때는 대각선 앞 1칸으로 가고, 상대 끝줄에 도착하면 퀸·룩·비숍·나이트 중 하나로 변신해요.'
 };
 
 /* ---------- 9품종 ---------- */
@@ -1927,7 +2235,10 @@ var inGame = false;
 var timerPick = 'none';          /* 'none' | '3' | '5' | '10' (한 사람당 분) */
 var clock = {w:0, b:0};          /* 남은 초 */
 var clockLast = 0;
+var clockHold = false;           /* 규칙 보는 동안 시계 멈춤 */
 var bubbleOn = true;
+var bgmOn = true;
+var screen = 'home';              /* 'home' | 'setup' | 'game' */
 var seat = 'w';                  /* 친구 대전에서 내 쪽 */
 
 /* ---------- 온라인 친구 대전 상태 ---------- */
@@ -2003,6 +2314,7 @@ function tickClock(){
   var now = nowMs();
   var dt = (now - clockLast) / 1000;
   clockLast = now;
+  if (clockHold) return;
   if (timerPick === 'none' || !inGame || over || pendingPromo) return;
   if (dt <= 0) return;
   if (dt > 1.5) dt = 1.5;           /* 탭이 백그라운드였을 때 한꺼번에 깎이지 않게 */
@@ -2142,15 +2454,22 @@ window.addEventListener('orientationchange', function(){ setTimeout(fitBoard, 12
 
 /* ---------- 화면 전환 ---------- */
 function showScreen(name){
+  screen = name;
   inGame = (name === 'game');
-  document.getElementById('setup').hidden = inGame;
-  document.getElementById('game').hidden = !inGame;
+  var home = document.getElementById('home');
+  if (home) home.hidden = (name !== 'home');
+  document.getElementById('setup').hidden = (name !== 'setup');
+  document.getElementById('game').hidden = (name !== 'game');
+  try { window.scrollTo(0, 0); } catch(e){}
   if (inGame){
     fitBoard();
     setTimeout(fitBoard, 60);
+    bgmStart();
   } else {
     hideBubble();
     refreshSetup();
+    if (name === 'home') refreshHome();
+    bgmStart();
   }
 }
 
@@ -2275,6 +2594,7 @@ function refreshSetup(){
   if (cta) cta.className = 'cta' + ((mode === 'friend' || (!hasSavedGame() && mode === 'friend')) ? ' off' : '');
   applyTeamArt();
   renderFriendPanel();
+  refreshHome();
 }
 function syncSoundBtns(){
   document.getElementById('sSound').textContent = soundOn ? '🔊' : '🔇';
@@ -2282,11 +2602,246 @@ function syncSoundBtns(){
   document.getElementById('soundIc').textContent = soundOn ? '🔊' : '🔇';
   document.getElementById('soundV').textContent = soundOn ? '켜짐' : '꺼짐';
   document.getElementById('soundBtn2').className = 'opt' + (soundOn ? '' : ' on');
-  document.getElementById('setSound').textContent = '소리 · ' + (soundOn ? '켜짐' : '꺼짐');
+  document.getElementById('setSound').textContent = '효과음 · ' + (soundOn ? '켜짐' : '꺼짐');
   document.getElementById('setSkin').textContent = '판 색 · ' + ((skin === 'wood') ? '나무' : '홀로');
   document.getElementById('setFlip').textContent = '판 뒤집기 · ' + (flip ? '켜짐' : '꺼짐');
   var sb = document.getElementById('setBubble');
   if (sb) sb.textContent = '냥이 말풍선 · ' + (bubbleOn ? '켜짐' : '꺼짐');
+  syncBgmBtns();
+}
+
+/* =====================================================================
+   홈 (로비)
+   ===================================================================== */
+var DIFF_LABEL = {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'};
+function timerLabel(){ return timerPick === 'none' ? '시간 없음' : ('한 사람 ' + timerPick + '분'); }
+function refreshHome(){
+  if (!document.getElementById('heroMeNm')) return;
+  var opB = breedById(oppBreedId());
+  setInk(document.getElementById('homeKing'), playerBreed, 'k');
+  setInk(document.getElementById('heroMeKing'), playerBreed, 'k');
+  setInk(document.getElementById('heroOppKing'), oppBreedId(), 'k');
+  document.getElementById('heroMeNm').textContent = breedById(playerBreed).name;
+  document.getElementById('heroOppNm').textContent = (mode === 'friend' && NET.code) ? ('친구 · ' + opB.short) : opB.name;
+  var sub = document.getElementById('homeAiSub');
+  if (sub) sub.textContent = DIFF_LABEL[diff] + ' · ' + timerLabel();
+  var n = readNums();
+  var elW = document.getElementById('hW'), elL = document.getElementById('hL'), elD = document.getElementById('hD');
+  if (elW) elW.textContent = String(n.wins);
+  if (elL) elL.textContent = String(n.losses);
+  if (elD) elD.textContent = String(n.draws);
+  var rb = document.getElementById('homeResume');
+  if (rb) rb.hidden = !hasSavedGame();
+  syncBgmBtns();
+}
+function shuffleQuote(){
+  var el = document.getElementById('homeQuote');
+  if (!el) return;
+  try {
+    if (typeof SPK !== 'undefined' && SPK.all && SPK.all.length) el.textContent = pick(SPK.all);
+  } catch(e){}
+}
+function goHome(){
+  gameToken++;
+  thinking = false;
+  over = false;
+  sel = -1; selMoves = [];
+  pendingPromo = null;
+  document.getElementById('leaveOvl').hidden = true;
+  document.getElementById('endOvl').hidden = true;
+  document.getElementById('promoOvl').hidden = true;
+  document.getElementById('setOvl').hidden = true;
+  document.getElementById('legendOvl').hidden = true;
+  if (mode === 'friend' && NET.code) netLeave(true);
+  else if (hist.length) saveGame();
+  fxStop();
+  showScreen('home');
+  shuffleQuote();
+}
+
+/* =====================================================================
+   배경음악 (BGM)
+   ===================================================================== */
+var bgmEl = null;
+function bgmInit(){
+  bgmEl = document.getElementById('bgmAudio');
+  if (!bgmEl) return;
+  try { bgmEl.volume = 0.32; } catch(e){}
+}
+function bgmStart(){
+  if (!bgmOn || !bgmEl) return;
+  if (!bgmEl.paused) return;
+  try {
+    var p = bgmEl.play();
+    if (p && p.catch) p.catch(function(){});
+  } catch(e){}
+}
+function bgmPause(){
+  if (!bgmEl) return;
+  try { bgmEl.pause(); } catch(e){}
+}
+function toggleBgm(){
+  bgmOn = !bgmOn;
+  lsSet('catchess_bgm', bgmOn ? '1' : '0');
+  if (bgmOn) bgmStart(); else bgmPause();
+  syncSoundBtns();
+  sfx('tap');
+}
+function syncBgmBtns(){
+  var ic = bgmOn ? '🎵' : '🔇';
+  var ids = ['homeBgm', 'bgmBtn'];
+  for (var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if (!el) continue;
+    el.textContent = ic;
+    el.className = 'iconbtn' + (bgmOn ? '' : ' off');
+    el.setAttribute('aria-label', bgmOn ? '배경음악 끄기' : '배경음악 켜기');
+  }
+  var sb = document.getElementById('setBgm');
+  if (sb) sb.textContent = '배경음악 · ' + (bgmOn ? '켜짐' : '꺼짐');
+}
+
+/* =====================================================================
+   게임 종료 피날레 (색종이 + 크라운/구름 + 팡파레)
+   ===================================================================== */
+var FX = {raf:0, parts:[], w:0, h:0, t0:0, dur:0};
+function fxStop(){
+  if (FX.raf){ try { cancelAnimationFrame(FX.raf); } catch(e){} }
+  FX.raf = 0;
+  FX.parts = [];
+  var wrap = document.getElementById('fxWrap');
+  if (wrap) wrap.hidden = true;
+  var ovl = document.getElementById('endOvl');
+  if (ovl) ovl.className = 'ovl';
+}
+function fxRun(kind){
+  var wrap = document.getElementById('fxWrap'), cv = document.getElementById('fxCanvas');
+  if (!wrap || !cv || !cv.getContext) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  var ctx = cv.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var palette = kind === 'win'
+    ? ['#F5B74F','#FFE9A8','#FF9F68','#9CA4E4','#8FE4E1','#FFF6E4','#E2586B']
+    : (kind === 'lose' ? ['#D6D8E8','#C2C5DA','#AFB2CC','#E2E4EF'] : ['#C7C5E2','#8FE4E1','#EFEDFA','#A9AAC6']);
+  var total = kind === 'win' ? 150 : (kind === 'lose' ? 34 : 56);
+  var parts = [];
+  for (var i=0;i<total;i++){
+    var burst = (kind === 'win' && i < 96);
+    var ang = Math.random() * Math.PI * 2;
+    parts.push({
+      x: burst ? w * 0.5 : Math.random() * w,
+      y: burst ? h * 0.3 : (kind === 'lose' ? Math.random() * h : (-40 - Math.random() * h * 0.6)),
+      vx: burst ? Math.cos(ang) * (110 + Math.random() * 280) : (Math.random() - 0.5) * 70,
+      vy: burst ? Math.sin(ang) * (110 + Math.random() * 280) - 70 : (kind === 'lose' ? 14 + Math.random() * 26 : 80 + Math.random() * 150),
+      bw: 5 + Math.random() * 5,
+      bh: 8 + Math.random() * 7,
+      rad: kind === 'lose' ? (28 + Math.random() * 58) : (7 + Math.random() * 17),
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 8,
+      c: palette[(Math.random() * palette.length) | 0],
+      sw: Math.random() * Math.PI * 2,
+      a: kind === 'lose' ? 0.5 + Math.random() * 0.32 : 0.82 + Math.random() * 0.18
+    });
+  }
+  FX.parts = parts; FX.w = w; FX.h = h;
+  FX.t0 = performance.now();
+  FX.dur = kind === 'win' ? 5200 : (kind === 'lose' ? 4200 : 3200);
+  wrap.hidden = false;
+  if (FX.raf){ try { cancelAnimationFrame(FX.raf); } catch(e){} }
+  var last = performance.now();
+  var dur = FX.dur, t0 = FX.t0;
+  function step(now){
+    var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    var el = now - t0;
+    ctx.clearRect(0, 0, w, h);
+    var alive = false;
+    for (var j=0;j<parts.length;j++){
+      var p = parts[j];
+      p.vy += (kind === 'lose' ? 6 : 640) * dt;
+      p.vx *= (1 - 0.9 * dt);
+      p.x += p.vx * dt + Math.sin(el / 520 + p.sw) * (kind === 'win' ? 30 : 8) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      if (p.y < h + 40) alive = true;
+      var fade = el > dur - 800 ? Math.max(0, (dur - el) / 800) : 1;
+      if (p.y > h + 40 || fade <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.a * fade));
+      ctx.fillStyle = p.c;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (kind === 'win') ctx.fillRect(-p.bw / 2, -p.bh / 2, p.bw, p.bh);
+      else if (kind === 'lose'){
+        var grd = ctx.createRadialGradient(0, 0, 0, 0, 0, p.rad);
+        grd.addColorStop(0, p.c);
+        grd.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grd;
+        ctx.beginPath(); ctx.arc(0, 0, p.rad, 0, Math.PI * 2); ctx.fill();
+      }
+      else { ctx.beginPath(); ctx.arc(0, 0, p.rad, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    if (el < dur && alive) FX.raf = requestAnimationFrame(step);
+    else { ctx.clearRect(0, 0, w, h); FX.raf = 0; }
+  }
+  FX.raf = requestAnimationFrame(step);
+}
+function fanfare(kind){
+  if (!soundOn) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+  } catch(e){ return; }
+  var c = actx, t0 = c.currentTime + 0.02;
+  function n(freq, at, dur, type, vol){
+    try {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t0 + at);
+      g.gain.setValueAtTime(0.0001, t0 + at);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0 + at); o.stop(t0 + at + dur + 0.06);
+    } catch(e){}
+  }
+  var i;
+  if (kind === 'win'){
+    var mel = [523.25, 659.25, 783.99, 1046.5];
+    for (i=0;i<mel.length;i++){
+      n(mel[i], i * 0.13, 0.26, 'triangle', 0.11);
+      n(mel[i] * 2, i * 0.13 + 0.01, 0.22, 'sine', 0.035);
+    }
+    var chord = [523.25, 659.25, 783.99, 1046.5];
+    for (i=0;i<chord.length;i++) n(chord[i], 0.58, 1.15, 'triangle', 0.065);
+    n(1567.98, 0.62, 0.95, 'sine', 0.03);
+    n(2093, 0.76, 0.7, 'sine', 0.022);
+  } else if (kind === 'lose'){
+    var lo = [392, 349.23, 311.13, 261.63];
+    for (i=0;i<lo.length;i++){
+      n(lo[i], i * 0.16, 0.5, 'sine', 0.1);
+      n(lo[i] / 2, i * 0.16, 0.55, 'triangle', 0.045);
+    }
+    n(196, 0.72, 1.25, 'sine', 0.06);
+  } else {
+    n(659.25, 0, 0.35, 'sine', 0.08);
+    n(587.33, 0.22, 0.5, 'sine', 0.07);
+    n(523.25, 0.46, 0.75, 'sine', 0.055);
+  }
+}
+function runFinale(kind){
+  var ovl = document.getElementById('endOvl');
+  if (ovl) ovl.className = 'ovl end-' + kind;
+  var crown = document.getElementById('endCrown');
+  if (crown) crown.textContent = kind === 'win' ? '👑' : (kind === 'lose' ? '☁️' : '🐾');
+  fxRun(kind);
+  fanfare(kind);
 }
 function hasSavedGame(){
   var saved = lsGet('catchess_state', null);
@@ -2332,8 +2887,8 @@ var CHATTER = [
   '한 번만 더 쓰다듬어 달라 냥','그만 쓰다듬으라 냥','배만은 만지지 말라 냥',
   '골골송은 기분이 좋을 때만 한다 냥','지금은 기분이 아주 좋다 냥','가끔은 혼자 있고 싶다 냥',
   '그래도 집사가 좋다 냥','은근슬쩍 다가가겠다 냥','꼬리로 인사하는 중이다 냥',
-  '오늘은 사냥놀이 잼있다 냥','이 기사 말이 마음에 든다 냥','탑은 튼튼해서 좋다 냥',
-  '여왕님 걸음이 우아하다 냥','킹은 역시 무게가 다르다 냥','병사들아 앞으로 가라 냥',
+  '오늘은 사냥놀이 잼있다 냥','이 나이트 말이 마음에 든다 냥','룩은 튼튼해서 좋다 냥',
+  '퀸 걸음이 우아하다 냥','킹은 역시 무게가 다르다 냥','폰들아 앞으로 가라 냥',
   '이 판은 내가 설계했다 냥','너무 쉬운 판은 재미없다 냥','집사, 한 수 쉬어도 된다 냥',
   '이제 슬슬 이길 때가 됐다 냥','체크라는 말은 좋아하지 않는다 냥','체크메이트는 더 좋아한다 냥',
   '점잖은 척하는 중이다 냥','사실 지금 졸리다 냥','하품이 나온다 냥',
@@ -2350,11 +2905,11 @@ var CHATTER = [
 var SIT = {
   start: ['어디 한번 놀아 보자 냥.','냥이 대 냥이 배틀 시작이다 냥!','판 준비 끝났다 냥!','집사, 긴장해라 냥.','오늘은 내가 이긴다 냥.'],
   aiCap: ['요건 몰랐지? 냥!','냥! 이건 내 몫이다 냥.','잡았다 냥!','한 마리 픽 냥!','냥냥, 잘 줬다 냥.','이런 게 맛이다 냥.'],
-  playerCap: ['앗! 후퇴다! 냥!','아이, 내 기사가! 냥...','그건 좀 아프다 냥.','흥, 아직 멀었다 냥.','대담하구나 냥!'],
+  playerCap: ['앗! 후퇴다! 냥!','아이, 내 나이트가! 냥...','그건 좀 아프다 냥.','흥, 아직 멀었다 냥.','대담하구나 냥!'],
   streak: ['사냥놀이 잼있다 냥!','연속 사냥 성공이다 냥!','오늘 사냥감이 많다 냥!','이 맛에 체스 둔다 냥.'],
   checkGiven: ['체크를 받아라 냥!','킹아, 도망가 봐라 냥.','체크다 냥! 어쩔 거냐 냥.','한 걸음 남았다 냥.'],
   checkTaken: ['흥, 겁주기인가 냥.','겨우 체크 하나로 놀랄 냥!','상관없다 냥, 나는 강하다 냥.','체크 정도는 봐준다 냥.'],
-  promote: ['새 여왕 탄생이다 냥!','병사가 여왕이 됐다 냥!','드디어 승진이다 냥.'],
+  promote: ['새 퀸 탄생이다 냥!','폰이 퀸이 됐다 냥!','드디어 승진이다 냥.'],
   mateWin: ['체크메이트를 받아라 냥!!','끝이다 냥! 츄르 내놓아라 냥!','이겼다 냥! 오늘 내가 제일이다 냥!'],
   mateLose: ['...졌다 냥. 다시 한 판 하자 냥.','억울하다 냥! 한 수만 봐줬다 냥.','이번엔 내가 실수했다 냥...','아직 따뜻한 츄르는 남아 있을 거다 냥.'],
   draw: ['무승부는 맛이 없다 냥.','비겼다고? 츄르는 반씩 나누자 냥.']
@@ -2418,7 +2973,7 @@ function say(text, hold){
   el.style.animation = '';
   placeBubble();
   clearTimeout(SPK.timer);
-  SPK.timer = setTimeout(function(){ el.hidden = true; }, hold || 3200);
+  SPK.timer = setTimeout(function(){ el.hidden = true; }, hold || 5800);
 }
 function hideBubble(){
   clearTimeout(SPK.timer);
@@ -2468,9 +3023,9 @@ function onMoveLine(mover, captured, givesCheck, res){
     else if (Math.random() < 0.62) say(chatterOnce());
   } else {
     SPK.streak = 0;
-    if (captured) say(pick(SIT.playerCap), 2600);
-    else if (givesCheck) say(pick(SIT.checkTaken), 2600);
-    else if (Math.random() < 0.34) say(chatterOnce(), 2600);
+    if (captured) say(pick(SIT.playerCap), 5600);
+    else if (givesCheck) say(pick(SIT.checkTaken), 5600);
+    else if (Math.random() < 0.34) say(chatterOnce(), 5600);
   }
 }
 
@@ -2505,6 +3060,7 @@ function renderBoard(){
       if (cell.t !== p.t || cell.b !== br){
         cell.svg.src = pieceSrc(br, p.t);
         cell.svg.setAttribute('data-breed', br);
+        cell.svg.setAttribute('data-t', p.t);   /* 승진 등으로 종류가 바뀔 때 크기도 따라 바뀌게 */
         cell.t = p.t; cell.b = br;
       }
       if (cell.c !== p.c){
@@ -2720,7 +3276,7 @@ function openPromo(mv){
   var color = st.b[mv.from].c;
   var grid = document.getElementById('promoGrid');
   grid.innerHTML = '';
-  var opts = [['q','여왕'],['r','탑'],['b','주교'],['n','기사']];
+  var opts = [['q','퀸'],['r','룩'],['b','비숍'],['n','나이트']];
   for (var i=0;i<opts.length;i++){
     (function(code, label){
       var b = document.createElement('button');
@@ -2810,7 +3366,6 @@ function endGame(result, count, winOverride){
 
   if (winner) sound = (winner === meColor()) ? 'win' : 'lose';
   if (mode === 'friend' && NET.code) netFinish(result, winner);
-  sfx(sound);
   var banner = document.getElementById('endBanner');
   banner.innerHTML = '';
   var bc = winner || 'w';
@@ -2826,6 +3381,7 @@ function endGame(result, count, winOverride){
   }
   document.getElementById('endOvl').hidden = false;
   hideBubble();
+  runFinale(sound);
   renderGame();
   saveGame();
 }
@@ -2844,6 +3400,7 @@ function newGame(){
   landSq = -1;
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
+  fxStop();
   resetClocks();
   sfx('move');
   renderGame();
@@ -2865,6 +3422,7 @@ function undo(){
   }
   sel = -1; selMoves = [];
   document.getElementById('endOvl').hidden = true;
+  fxStop();
   renderGame();
   saveGame();
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
@@ -2877,7 +3435,7 @@ function startGame(){
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
   if (mode === 'ai'){
     var tok = gameToken;
-    setTimeout(function(){ if (tok === gameToken && inGame && !over) say(pick(SIT.start), 3000); }, 600);
+    setTimeout(function(){ if (tok === gameToken && inGame && !over) say(pick(SIT.start), 5600); }, 600);
   }
 }
 
@@ -3190,19 +3748,21 @@ document.getElementById('resignBtn').addEventListener('click', function(){
   if (over) return;
   endGame('resign', true);
 });
-document.getElementById('leaveBtn').addEventListener('click', function(){
-  if (over){ leaveToSetup(); return; }
+document.getElementById('homeBtn').addEventListener('click', function(){
+  sfx('tap');
+  if (over){ goHome(); return; }
   document.getElementById('leaveOvl').hidden = false;
 });
-document.getElementById('leaveYes').addEventListener('click', leaveToSetup);
+document.getElementById('leaveYes').addEventListener('click', goHome);
 document.getElementById('leaveNo').addEventListener('click', function(){
   document.getElementById('leaveOvl').hidden = true;
 });
 
 document.getElementById('endNew').addEventListener('click', function(){ newGame(); });
-document.getElementById('endSetup').addEventListener('click', function(){ leaveToSetup(); });
+document.getElementById('endSetup').addEventListener('click', function(){ goHome(); });
 document.getElementById('endClose').addEventListener('click', function(){
   document.getElementById('endOvl').hidden = true;
+  fxStop();
 });
 document.getElementById('promoCancel').addEventListener('click', function(){
   document.getElementById('promoOvl').hidden = true;
@@ -3285,6 +3845,67 @@ for (var ti=0; ti<tmBtns.length; ti++){
   });
 }
 
+/* =====================================================================
+   홈 · 설정 버튼
+   ===================================================================== */
+function syncSetTimers(){
+  var ps = document.querySelectorAll('#setTimers .pill');
+  for (var i=0;i<ps.length;i++){
+    ps[i].className = 'pill' + (ps[i].getAttribute('data-tm2') === timerPick ? ' active' : '');
+  }
+}
+function openSetupFor(m){
+  if (m && m !== mode){
+    if (mode === 'friend' && NET.code) netLeave(true);
+    mode = m;
+    if (mode === 'ai' || mode === '2p') lsSet('catchess_mode', mode);
+    if (mode === 'friend') netProbe();
+  }
+  showScreen('setup');
+  var fs = document.getElementById('friendSec');
+  if (fs && mode === 'friend' && !fs.hidden && fs.scrollIntoView) fs.scrollIntoView({block:'center'});
+}
+function quickStart(m){
+  if (mode === 'friend' && NET.code) netLeave(true);
+  mode = m;
+  lsSet('catchess_mode', m);
+  refreshSetup();
+  startGame();
+}
+document.getElementById('homeAi').addEventListener('click', function(){ sfx('tap'); quickStart('ai'); });
+document.getElementById('home2p').addEventListener('click', function(){ sfx('tap'); quickStart('2p'); });
+document.getElementById('homeNet').addEventListener('click', function(){ sfx('tap'); openSetupFor('friend'); });
+document.getElementById('homePick').addEventListener('click', function(){ sfx('tap'); showScreen('setup'); });
+document.getElementById('heroCard').addEventListener('click', function(){ sfx('tap'); showScreen('setup'); });
+document.getElementById('homeDex').addEventListener('click', function(){ sfx('tap'); openLegend(); });
+document.getElementById('homeSet').addEventListener('click', function(){
+  sfx('tap');
+  syncSoundBtns();
+  syncSetTimers();
+  document.getElementById('setOvl').hidden = false;
+});
+document.getElementById('homeResume').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
+document.getElementById('homeBgm').addEventListener('click', toggleBgm);
+document.getElementById('homeSfx').addEventListener('click', toggleSound);
+document.getElementById('bgmBtn').addEventListener('click', toggleBgm);
+document.getElementById('setBgm').addEventListener('click', toggleBgm);
+document.getElementById('setupHomeBtn').addEventListener('click', function(){ sfx('tap'); goHome(); });
+document.getElementById('setPick').addEventListener('click', function(){
+  document.getElementById('setOvl').hidden = true;
+  showScreen('setup');
+});
+var setTmBtns = document.querySelectorAll('#setTimers .pill');
+for (var sti=0; sti<setTmBtns.length; sti++){
+  setTmBtns[sti].addEventListener('click', function(){
+    var v = this.getAttribute('data-tm2');
+    if (v === timerPick) return;
+    timerPick = v;
+    lsSet('catchess_timer', timerPick);
+    sfx('tap');
+    refreshSetup();
+  });
+}
+
 /* ---------- 온라인 친구 대전 버튼 ---------- */
 document.getElementById('netCreate').addEventListener('click', function(){ sfx('tap'); netCreate(); });
 document.getElementById('netJoin').addEventListener('click', function(){ sfx('tap'); netJoin(); });
@@ -3335,38 +3956,171 @@ function buildLegend(){
   if (!list) return;
   list.innerHTML = '';
   for (var i=0;i<LG_ORDER.length;i++){
-    var t = LG_ORDER[i];
-    var row2 = document.createElement('div');
-    row2.className = 'lgrow';
-    var pics = document.createElement('div');
-    pics.className = 'pics';
-    pics.appendChild(mkPc(t, meColor()));
-    pics.appendChild(mkPc(t, opColor()));
-    row2.appendChild(pics);
-    var tx = document.createElement('div');
-    tx.className = 'tx';
-    var b2 = document.createElement('b');
-    b2.textContent = NAME_TAIL[t];
-    var i3 = document.createElement('i');
-    i3.textContent = LETTER[t];
-    b2.appendChild(i3);
-    var sp = document.createElement('span');
-    sp.textContent = MOVE_DESC[t];
-    tx.appendChild(b2); tx.appendChild(sp);
-    row2.appendChild(tx);
-    list.appendChild(row2);
+    (function(t){
+      var item = document.createElement('div');
+      item.className = 'lgitem';
+      item.setAttribute('data-t', t);
+      var row2 = document.createElement('button');
+      row2.type = 'button';
+      row2.className = 'lgrow';
+      row2.setAttribute('aria-label', NAME_TAIL[t] + ' 움직임 보기');
+      var pics = document.createElement('div');
+      pics.className = 'pics';
+      pics.appendChild(mkPc(t, meColor()));
+      pics.appendChild(mkPc(t, opColor()));
+      row2.appendChild(pics);
+      var tx = document.createElement('div');
+      tx.className = 'tx';
+      var b2 = document.createElement('b');
+      b2.textContent = NAME_TAIL[t];
+      var i3 = document.createElement('i');
+      i3.textContent = LETTER[t];
+      b2.appendChild(i3);
+      var sp = document.createElement('span');
+      sp.textContent = MOVE_DESC[t];
+      tx.appendChild(b2); tx.appendChild(sp);
+      row2.appendChild(tx);
+      var more = document.createElement('span');
+      more.className = 'lgmore';
+      more.textContent = '▼';
+      row2.appendChild(more);
+      var dg = document.createElement('div');
+      dg.className = 'lgdg';
+      dg.hidden = true;
+      row2.addEventListener('click', function(){ toggleDexRow(item, dg, t); });
+      item.appendChild(row2);
+      item.appendChild(dg);
+      list.appendChild(item);
+    })(LG_ORDER[i]);
   }
+}
+
+/* ---------- 기물 이동 도해 ---------- */
+var BOARD_N = {k:5, q:7, r:7, b:7, n:5, p:5};
+var MD_NOTE = {
+  k:'가운데 냥이 주변 8칸으로 한 칸씩',
+  q:'8방향으로 끝까지 (막힌 칸 전까지)',
+  r:'가로·세로로 끝까지',
+  b:'대각선으로 끝까지',
+  n:'L자 8곳 · 기물을 넘어가도 돼요',
+  p:'앞 1칸 · 첫 수는 2칸 · 대각선 앞 1칸만 잡기'
+};
+function pieceTargets(t, N){
+  var mid = (N - 1) / 2, out = [], i, r, c;
+  function inb(rr,cc){ return rr >= 0 && rr < N && cc >= 0 && cc < N; }
+  if (t === 'k'){
+    for (i=-1;i<=1;i++) for (var j=-1;j<=1;j++){
+      if (!i && !j) continue;
+      r = mid + i; c = mid + j;
+      if (inb(r,c)) out.push({r:r, c:c, k:'mv'});
+    }
+  } else if (t === 'n'){
+    var J = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for (i=0;i<8;i++){
+      r = mid + J[i][0]; c = mid + J[i][1];
+      if (inb(r,c)) out.push({r:r, c:c, k:'mv'});
+    }
+  } else if (t === 'p'){
+    /* 내 편(아래) 기준, 위로 전진 */
+    if (inb(mid-1, mid)) out.push({r:mid-1, c:mid, k:'mv'});
+    if (inb(mid-2, mid)) out.push({r:mid-2, c:mid, k:'first'});
+    if (inb(mid-1, mid-1)) out.push({r:mid-1, c:mid-1, k:'cap'});
+    if (inb(mid-1, mid+1)) out.push({r:mid-1, c:mid+1, k:'cap'});
+  } else {
+    var dirs = (t === 'r') ? [[-1,0],[1,0],[0,-1],[0,1]]
+             : (t === 'b') ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+             : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    for (var d=0; d<dirs.length; d++){
+      var dr = dirs[d][0], dc = dirs[d][1];
+      var rr = mid, cc = mid, ray = [];
+      while (true){
+        rr += dr; cc += dc;
+        if (!inb(rr,cc)) break;
+        ray.push({r:rr, c:cc, k:'ray'});
+      }
+      if (ray.length){
+        var last = ray[ray.length-1];
+        last.last = true;
+        last.rot = Math.round(Math.atan2(dr, dc) * 180 / Math.PI);
+        out = out.concat(ray);
+      }
+    }
+  }
+  return out;
+}
+function buildMd(t, col){
+  var N = BOARD_N[t] || 5, mid = (N - 1) / 2;
+  var wrap = document.createElement('div');
+  var tx = document.createElement('p');
+  tx.className = 'mdtx';
+  tx.textContent = MOVE_DETAIL[t];
+  wrap.appendChild(tx);
+  var cap = document.createElement('p');
+  cap.className = 'mdcap';
+  cap.textContent = MD_NOTE[t];
+  wrap.appendChild(cap);
+  var g = document.createElement('div');
+  g.className = 'mdg';
+  g.style.gridTemplateColumns = 'repeat(' + N + ', minmax(0,1fr))';
+  var map = {};
+  var tg = pieceTargets(t, N);
+  for (var i=0;i<tg.length;i++) map[tg[i].r + ',' + tg[i].c] = tg[i];
+  for (var r=0;r<N;r++){
+    for (var c=0;c<N;c++){
+      var cell = document.createElement('div');
+      cell.className = 'c ' + (((r+c) % 2 === 0) ? 'l' : 'd');
+      var hit = map[r + ',' + c];
+      if (hit){
+        cell.className += ' ' + hit.k + (hit.last ? ' last' : '');
+        if (typeof hit.rot === 'number') cell.style.setProperty('--rot', hit.rot + 'deg');
+      }
+      if (r === mid && c === mid){
+        var img = mkPc(t, col);
+        cell.appendChild(img);
+      }
+      g.appendChild(cell);
+    }
+  }
+  wrap.appendChild(g);
+  var leg = document.createElement('div');
+  leg.className = 'mdlegend';
+  var html = '<i><span class="dot"></span>이동 가능</i>';
+  if (t === 'p') html += '<i><span class="dot f"></span>첫 수 2칸</i><i><span class="ring"></span>대각선 잡기</i>';
+  if (t === 'q' || t === 'r' || t === 'b') html += '<i><span class="arr">›</span>끝까지 이동</i>';
+  leg.innerHTML = html;
+  wrap.appendChild(leg);
+  return wrap;
+}
+function toggleDexRow(item, dg, t){
+  var wasOpen = !dg.hidden;
+  var items = document.querySelectorAll('.lgitem');
+  for (var i=0;i<items.length;i++){
+    items[i].className = 'lgitem';
+    var d = items[i].querySelector('.lgdg');
+    if (d) d.hidden = true;
+  }
+  if (wasOpen) return;
+  dg.innerHTML = '';
+  dg.appendChild(buildMd(t, meColor()));
+  dg.hidden = false;
+  item.className = 'lgitem open';
+  sfx('tap');
 }
 function openLegend(){
   buildLegend();
   document.getElementById('legendOvl').hidden = false;
   document.getElementById('setOvl').hidden = true;
+  clockHold = inGame && !over;
+  clockLast = nowMs();
 }
 document.getElementById('legendBtn').addEventListener('click', openLegend);
 document.getElementById('setLegend').addEventListener('click', openLegend);
 document.getElementById('legendClose').addEventListener('click', function(){
   document.getElementById('legendOvl').hidden = true;
+  clockHold = false;
+  clockLast = nowMs();
 });
+document.getElementById('ruleBtn').addEventListener('click', function(){ sfx('tap'); openLegend(); });
 document.getElementById('settingsBtn').addEventListener('click', function(){
   syncSoundBtns();
   renderInfo();
@@ -3397,6 +4151,9 @@ function restore(){
   if (bub === '0') bubbleOn = false;
   var tp = lsGet('catchess_timer', null);
   if (tp === 'none' || tp === '3' || tp === '5' || tp === '10') timerPick = tp;
+  var bg = lsGet('catchess_bgm', null);
+  if (bg === '0') bgmOn = false;
+  if (bg === '1') bgmOn = true;
   document.body.setAttribute('data-skin', skin);
   document.documentElement.setAttribute('data-wide', '');
 }
@@ -3410,6 +4167,18 @@ buildBoard();
 buildBreedCards();
 buildLegend();
 refreshSetup();
+syncSetTimers();
+bgmInit();
+shuffleQuote();
+showScreen('home');
+
+/* 첫 터치에서 배경음악 재생 허용 (모바일 자동재생 정책) */
+document.addEventListener('pointerdown', function(){ if (bgmOn) bgmStart(); }, true);
+/* 다른 앱으로 가면 음악은 잠시 멈춤 */
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden) bgmPause();
+  else if (bgmOn) bgmStart();
+});
 
 if (window.matchMedia){
   try {
