@@ -5659,9 +5659,8 @@ function startRace(){
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
   S.resumeT=0; S.resumeN=0;
-  /* 튜토리얼은 진짜 첫 플레이에만 — 이미 달린 기록이 있으면 건너뛴다 */
-  S.tut=!tutSeen() && loadRecords().length===0;
-  if(!S.tut && !tutSeen()) markTutSeen();
+  /* 안내 카드는 진짜 처음 한 번만 — '출발!'을 누르면 다시 뜨지 않는다 */
+  S.tut=!tutSeen();
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
   S.carSnap={};
