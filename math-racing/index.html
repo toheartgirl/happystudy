@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
@@ -7,13 +7,15 @@
 <meta name="theme-color" content="#0a0716" />
 <title>Math Drill Racing 100</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="100문제를 달리며 푸는 암산 레이싱 — 설치해서 인터넷 없이도 달려보세요.">
+<meta name="description" content="Race 100 mental-math gates against the clock — install it and play offline.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Math Drill Racing 100">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
+/* 상단 예약 슬롯(타이틀 바 → 나중에 AdMob 배너) 높이. 이 값만 50px로 고정한다. */
+:root{--adH:50px}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
 html{overflow:hidden;background:#07040f}
@@ -35,13 +37,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
 .cond{font-family:'Barlow Condensed','Pretendard',sans-serif}
 
+/* ================================================================
+   상단 50px 예약 슬롯 — 지금은 타이틀 바, 나중에 AdMob 배너가 이 자리에 그대로 들어간다
+   · 높이 50px 고정 + flex-shrink:0 → 배너가 들어와도 레이아웃이 밀리지 않는다(shift 0)
+   · pointer-events:none → 게임 중 엄지가 스치는 오탭 0 (광고를 넣을 때 그 요소만 auto로 되돌린다)
+   ================================================================ */
+#ad-title-slot{
+  position:fixed;left:0;right:0;top:0;height:var(--adH);flex-shrink:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#2c1049 0%,#180a2b 62%,#0b0516 100%);
+  border-bottom:1px solid rgba(255,201,60,.34);
+  box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  pointer-events:none;overflow:hidden;
+}
+#ad-title-slot::after{
+  content:'';position:absolute;left:10%;right:10%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,209,102,.85),transparent);
+}
+#ad-title-slot .adTitle{
+  display:flex;align-items:center;gap:7px;
+  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11.5px;font-weight:700;
+  letter-spacing:2.6px;text-transform:uppercase;color:#f4e6ff;
+  text-shadow:0 1px 0 rgba(0,0,0,.55);white-space:nowrap;
+}
+#ad-title-slot .adTitle .aflag{font-size:15px;line-height:1;letter-spacing:0;filter:drop-shadow(0 2px 6px rgba(255,90,150,.5))}
+#ad-title-slot .adTitle .anum{
+  font-family:'Black Han Sans','Pretendard',sans-serif;font-size:13px;font-weight:400;letter-spacing:1px;
+  background:linear-gradient(176deg,#fff7c8 4%,#ffcf4a 46%,#ff9a1f 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 5px rgba(255,180,40,.45));
+}
+
 /* ---------- game canvas ---------- */
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
 /* ---------- top HUD ---------- */
 #hudTop{
-  position:fixed;left:0;right:0;top:0;z-index:12;display:none;flex-direction:column;gap:5px;
-  padding:calc(6px + env(safe-area-inset-top)) 8px 0;max-width:760px;margin:0 auto;pointer-events:none;
+  position:fixed;left:0;right:0;top:var(--adH);z-index:12;display:none;flex-direction:column;gap:5px;
+  padding:6px 8px 0;max-width:760px;margin:0 auto;pointer-events:none;
 }
 body[data-screen="race"] #hudTop{display:flex}
 #topHud{display:flex;gap:6px;align-items:stretch}
@@ -317,6 +350,7 @@ body.hideQ #qBanner,body.hideQ #ansPanel,body.hideQ #hudTop{filter:blur(9px);opa
 /* ---------- screens ---------- */
 .screen{
   position:fixed;inset:0;z-index:20;display:none;flex-direction:column;
+  padding-top:var(--adH);
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:radial-gradient(125% 78% at 50% 0%,#2c1046 0%,#160a26 42%,#07040f 100%);
 }
@@ -363,6 +397,7 @@ h1 em{
 .carMeta span{font-size:11px;color:var(--dim)}
 .lab{font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:#9d92c0;margin:12px 2px 6px;text-transform:uppercase}
 .lab:first-child{margin-top:2px}
+.lab small.lbsub{text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8;font-size:9.5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{
   padding:7px 11px;border-radius:11px;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
@@ -412,7 +447,7 @@ h1 em{
 .togBtns{display:inline-flex;align-items:center;gap:6px}
 .togBtns .tog{min-width:46px;padding:4px 9px}
 .togBtns .ghost.sm{padding:5px 9px;font-size:11px;border-radius:999px}
-#hapSheet{position:fixed;inset:0;z-index:32;display:none;align-items:center;justify-content:center;padding:18px;
+#hapSheet{position:fixed;inset:var(--adH) 0 0 0;z-index:32;display:none;align-items:center;justify-content:center;padding:18px;
   background:rgba(6,3,13,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 #hapSheet.on{display:flex}
 .hcard{width:100%;max-width:332px;border-radius:20px;padding:16px;
@@ -486,7 +521,7 @@ h1 em{
 .rule b{color:#d9cff2}
 
 /* ---------- result ---------- */
-#result{align-items:center;justify-content:flex-start;padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+#result{align-items:center;justify-content:flex-start;padding:calc(var(--adH) + 16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
 .rcard{margin:auto 0}
 .rcard{
   width:100%;max-width:420px;border-radius:22px;padding:18px 16px 16px;text-align:center;
@@ -580,7 +615,7 @@ h1 em{
 
 /* pause sheet */
 #pause{
-  position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;
+  position:fixed;inset:var(--adH) 0 0 0;z-index:18;display:none;align-items:center;justify-content:center;
   background:rgba(6,3,13,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:18px;
 }
 #pause.on{display:flex}
@@ -749,7 +784,7 @@ h1 em{
 /* ================================================================
    시트(모달) — 차고 & 설정 · 순위 · 오답 복습
    ================================================================ */
-.sheet{position:fixed;inset:0;z-index:44;display:none;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:var(--adH) 0 0 0;z-index:44;display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheetBg{
   position:absolute;inset:0;background:rgba(5,2,12,.74);
@@ -757,7 +792,8 @@ h1 em{
 }
 @keyframes shFade{from{opacity:0}to{opacity:1}}
 .sheetCard{
-  position:relative;width:100%;max-width:520px;max-height:88vh;display:flex;flex-direction:column;
+  position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;
+  max-height:min(88vh,calc(100vh - var(--adH) - 4px));   /* 상단 50px 슬롯 아래로만 */
   border-radius:22px 22px 0 0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(46,26,78,.99),rgba(12,7,24,.995));
   border:1px solid rgba(255,255,255,.14);border-bottom:0;
@@ -816,6 +852,10 @@ h1 em{
 </style>
 </head>
 <body data-screen="home">
+<!-- 상단 50px 예약 슬롯. 광고를 넣을 때는 이 안에 배너 요소만 추가한다(높이 50px 고정, 그 요소에 pointer-events:auto). -->
+<div id="ad-title-slot" role="banner" aria-label="Math Drill Racing 100">
+  <div class="adTitle"><span class="aflag" aria-hidden="true">🏎️</span><span>Math Drill Racing</span><span class="anum">100</span></div>
+</div>
 <canvas id="cv" aria-label="매쓰드릴레이싱 주행 화면"></canvas>
 
 <div id="hudTop" aria-live="off">
@@ -926,9 +966,9 @@ h1 em{
       <section class="pane on" id="paneCar">
         <div class="carMeta"><b id="carName">트럭</b><span id="carColor">핑크</span></div>
         <div class="carHint" id="carHint"></div>
-        <div class="lab">차종 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 순서대로</small></div>
+        <div class="lab"><span id="labCar">Car Model</span> <small class="lbsub" id="labCarSub">· In order</small></div>
         <div class="chips" id="carChips"></div>
-        <div class="lab">색상 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 10색 5×2 · 완주로 하나씩</small></div>
+        <div class="lab"><span id="labColor">Colors</span> <small class="lbsub" id="labColorSub">· 10 colors · 5×2 · one per finish</small></div>
         <div class="sw" id="colorRow"></div>
         <div class="carHint" id="colorHint"></div>
         <div class="nextBar" id="unlockNext">🔑 HALF → +1 🎨  ·  FULL → +2 🎨  ·  10 🎨 → +1 🚗</div>
@@ -947,13 +987,13 @@ h1 em{
     </div>
     <div class="shBody">
       <section class="pane on" id="paneOpt">
-        <div class="lab">코스 길이</div>
+        <div class="lab" id="labCourse">Course Length</div>
         <div class="chips lv grid3" id="courseChips"></div>
-        <div class="lab">문제 종류</div>
+        <div class="lab" id="labKind">Question Type</div>
         <div class="chips grid4" id="kindChips"></div>
-        <div class="lab">문제 수준</div>
+        <div class="lab" id="labLevel">Difficulty</div>
         <div class="chips lv grid3" id="levelChips"></div>
-        <div class="lab">문제 속도</div>
+        <div class="lab" id="labSpeed">Gate Speed</div>
         <div class="chips lv grid3" id="speedChips"></div>
         <p class="rule mini" id="setupRule"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
       </section>
@@ -971,11 +1011,12 @@ h1 em{
     </div>
     <div class="shBody">
       <section class="pane on" id="paneSound">
-        <div class="togRow"><span>효과음 (박수·함성)</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
-        <div class="togRow"><span>배경음악</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
+        <div class="togRow"><span id="langLab">Language</span><span class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KR</button></span></div>
+        <div class="togRow"><span id="sfxLab">SFX</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
+        <div class="togRow"><span id="bgmLab">BGM</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
         <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
-        <div class="togRow"><span>진동 세기</span><span class="seg" id="hapSeg" role="group" aria-label="진동 세기"><button type="button" data-p="off" aria-pressed="false">꺼짐</button><button type="button" data-p="normal" aria-pressed="true">보통</button><button type="button" data-p="strong" aria-pressed="false">강</button></span></div>
-        <div class="togRow"><span>진동 테스트 <small>패턴을 바로 느껴보기</small></span><button class="ghost sm" id="hapTestBtn">열기</button></div>
+        <div class="togRow"><span id="vibLab">Vibration</span><span class="seg" id="hapSeg" role="group" aria-label="Vibration"><button type="button" data-p="off" aria-pressed="false">Off</button><button type="button" data-p="normal" aria-pressed="true">Normal</button><button type="button" data-p="strong" aria-pressed="false">Strong</button></span></div>
+        <div class="togRow"><span id="vibTestLab">Test Vibration <small>Feel each pattern right away</small></span><button class="ghost sm" id="hapTestBtn">Open</button></div>
       </section>
     </div>
   </div>
@@ -1021,9 +1062,9 @@ h1 em{
     <div class="rrows">
       <div class="rrow"><span id="rLab1">주행 시간</span><b id="rElapsed">0:00.0</b></div>
       <div class="rrow"><span id="rLab2">오답 패널티</span><b id="rPen" style="color:#ff8fa8">0회 · +0초</b></div>
-      <div class="rrow" id="rRowBonus"><span>콤보 보너스</span><b id="rBonus" class="up">−0초</b></div>
-      <div class="rrow"><span>최고 연속 정답</span><b id="rCombo">0</b></div>
-      <div class="rrow"><span>게이트 정지</span><b id="rStops">0회</b></div>
+      <div class="rrow" id="rRowBonus"><span id="rBonusLab">Combo Bonus</span><b id="rBonus" class="up">−0s</b></div>
+      <div class="rrow"><span id="rComboLab">Best Streak</span><b id="rCombo">0</b></div>
+      <div class="rrow"><span id="rStopsLab">Gate Stops</span><b id="rStops">0</b></div>
     </div>
     <div class="rankLine" id="rRank"></div>
     <div class="rUnlock" id="rUnlock"></div>
@@ -1060,6 +1101,280 @@ function fmtT(sec){
 }
 function esc(s){ return String(s).replace(/[&<>]/g,function(c){ return c==='&'?'&amp;':(c==='<'?'&lt;':'&gt;'); }); }
 
+/* ================================================================
+   언어 — EN(기본) · KR  ·  ⚙️ 설정의 Language 행에서 바꾼다
+   DICT[키] = [English, 한국어]
+   ================================================================ */
+var LANG_KEY='mgr_lang';
+var LANG=(function(){
+  try{ return localStorage.getItem(LANG_KEY)==='ko'?'ko':'en'; }catch(e){ return 'en'; }
+})();
+function isKR(){ return LANG==='ko'; }
+var DICT={
+  /* ---------- 홈 ---------- */
+  kicker:['MATH DRILL RACING','수학 연산 드릴 레이싱'],
+  sub:['⏱️ Faster to the Finish · Time Attack','⏱️ 더 빠르게 결승선까지 · 타임어택'],
+  gear_aria:['Settings','소리 · 진동 설정'],
+  setup_aria:['Open course & problems','코스 · 문제 선택 열기'],
+  /* ---------- 공통 ---------- */
+  close:['Close','닫기'],
+  open:['Open','열기'],
+  /* ---------- 페인 목록 · 차고 ---------- */
+  garage_title:['🚗 SELECT CAR','🚗 내 차 고르기'],
+  garage_aria:['Choose your car','내 차 고르기'],
+  preview_badge:['🔒 Preview · Locked','🔒 미리보기 · 아직 잠김'],
+  preview_close:['Close preview','미리보기 닫기'],
+  lab_car:['Car Model','차종'],
+  lab_car_sub:['· In order','· 순서대로'],
+  lab_color:['Colors','색상'],
+  lab_color_sub:['· 10 colors · 5×2 · one per finish','· 10색 5×2 · 완주로 하나씩'],
+  car_hint_locked:['Unlocks after {1} finishes (FULL {2} · HALF {3})','완주 {1}회면 열려요! (FULL {2}판 · HALF {3}판)'],
+  hint_car_locked:['🔒 Preview · {1}','🔒 미리보기 · {1}'],
+  hint_color_locked:['🔒 Preview · {1} · color {2} — one more color each finish (HALF +1 · FULL +2)','🔒 미리보기 · {1} {2}번째 색 — 완주 1회마다 +1색 (HALF +1색 · FULL +2색)'],
+  aria_locked:['· Locked — {1} · Tap to preview','잠김 — {1} · 탭하면 미리보기'],
+  aria_preview_on:['Previewing','미리보기 중'],
+  aria_color:['{1} · color {2}','{1} {2}번째 색'],
+  aria_color_locked:[' — locked',' — 잠김'],
+  aria_color_preview:[' · preview',' · 미리보기'],
+  /* ---------- COURSE 시트 ---------- */
+  course_title:['🏁 COURSE','🏁 COURSE'],
+  course_aria:['Course & problems','코스 · 문제 선택'],
+  lab_course:['Course Length','코스 길이'],
+  lab_kind:['Question Type','문제 종류'],
+  lab_level:['Difficulty','문제 수준'],
+  lab_speed:['Gate Speed','문제 속도'],
+  rule_combo:['<b>Combo Bonus</b> 5·10·20·50·80·100 streak → −5·−10·−20·−30·−60·−100s<br><b>Pause</b> 1 per 10-streak','<b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회'],
+  rule_t60:['<b>TIME 60s</b> Clear as many gates as you can in 60s · 1 correct = 1 gate · Wrong −1s<br><b>Bonus mode</b> No car or color unlocks (unlock in HALF/FULL)','<b>TIME 60s</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (HALF·FULL에서 해금)'],
+  /* ---------- ⚙️ 설정 ---------- */
+  set_title:['⚙️ SETTINGS','⚙️ 소리 · 진동 설정'],
+  set_aria:['Settings','소리 · 진동 설정'],
+  set_lang:['Language','언어'],
+  cv_aria:['Race view','매쓰드릴레이싱 주행 화면'],
+  gcv_aria:['Your car · 360° showcase','내 차 360도 회전 쇼케이스'],
+  gcv2_aria:['Your car · 360° preview','내 차 360도 미리보기'],
+  set_sfx:['SFX','효과음 (박수·함성)'],
+  set_bgm:['BGM','배경음악'],
+  set_vib:['Vibration','진동 세기'],
+  set_vib_test:['Test Vibration <small>Feel each pattern right away</small>','진동 테스트 <small>패턴을 바로 느껴보기</small>'],
+  hap_off:['Off','꺼짐'],
+  hap_normal:['Normal','보통'],
+  hap_strong:['Strong','강'],
+  /* ---------- 진동 테스트 ---------- */
+  hap_title:['Vibration Test','진동 테스트'],
+  hap_info:['Pick a strength, then tap a button to feel it','세기를 고른 뒤 버튼을 눌러 진동을 확인해 보세요'],
+  hap_note_unsupported:['Vibration isn’t available on this screen — check on Android Chrome or the installed app.','이 화면에선 진동 API가 지원되지 않아요 — 안드로이드 크롬/PWA에서 확인해 주세요.'],
+  hap_note_off:['Vibration is off — pick Normal or Strong to feel this pattern.','진동이 꺼짐 상태예요 — 보통이나 강을 고르면 이 패턴을 바로 느낄 수 있어요.'],
+  hap_note_fail:['Couldn’t vibrate — check that vibration is on in your device settings.','진동을 울리지 못했어요 — 기기 설정에서 진동이 켜져 있는지 확인해 주세요.'],
+  hap_name_correct:['Correct tap!','정답 톡!'],
+  hap_desc_correct:['Short and crisp, once','짧고 또렷한 한 번'],
+  hap_name_wrong:['Wrong thud!','오답 쿵!'],
+  hap_desc_wrong:['Two heavy beats','무겁게 두 번'],
+  hap_name_combo:['Combo Rhythm','콤보 리듬'],
+  hap_desc_combo:['Seven beats — the same for 5·10·20·50·80·100','5·10·20·50·80·100 모두 같은 일곱 박'],
+  hap_name_finish:['Finish Line','결승선 통과'],
+  hap_desc_finish:['A longer, bigger boost roar + fireworks','더 길고 웅장한 부스터 굉음 + 폭죽'],
+  /* ---------- 주행 ---------- */
+  gate_tip:['🏁 Finish faster! <b>Tap the answer</b> before the gate (wrong = <b>+1s</b>)','🏁 더 빠르게 완주! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>+1초</b>)'],
+  gate_tip_t60:['⏱️ As many as you can in 60s! <b>Tap the answer</b> before the gate (wrong = <b>−1s</b>)','⏱️ 1분 안에 최대한 많이! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>−1초</b>)'],
+  streak:['STREAK {1}','연속 {1}'],
+  bonus_left:['Bonus −{1}s','보너스 −{1}초'],
+  bonus_zero:['Bonus 0s','보너스 0초'],
+  pause_aria_left:['Pause ({1} left)','일시정지 ({1}회 남음)'],
+  pause_aria_none:['Pause (unlocks at 10-streak)','일시정지 (10콤보 시 해제)'],
+  pause_left:['{1} pauses left','남은 일시정지 {1}회'],
+  pause_none:['No pauses left','일시정지 0회'],
+  pause_title:['Paused','일시정지'],
+  resume:['Keep Driving','계속 달리기'],
+  quit:['Quit to Garage','그만두고 차고로'],
+  qtag:['GATE {1} · {2}','게이트 {1} · {2}'],
+  qtag_stop:['STOP · GATE {1} · {2}','정지 · 게이트 {1} · {2}'],
+  qstate_run:['Tap the answer before the gate!','정답을 고르면 게이트를 그대로 통과!'],
+  qstate_stop:['<b>Stop!</b> Solve it to open the gate','<b>정지!</b> 정답을 풀면 게이트가 열립니다'],
+  qstate_finish:['Sprint to the finish line!','결승선까지 전력 질주!'],
+  flt_time_cut:['−1.0s','−1.0초'],
+  flt_pause_gain:['⏸ +1','⏸ +1'],
+  flt_pause_locked:['Pause unlocks every 10-streak!','일시정지는 10콤보마다 1회!'],
+  banner_finished:['Finished!','완주!'],
+  /* ---------- 결과 ---------- */
+  res_title:['🏁 Finish Line!','🏁 결승선 통과!'],
+  res_net_lab:['Final time (driving + wrongs − combo bonus)','최종 기록 (주행 + 오답 − 콤보 보너스)'],
+  res_lab_drive:['Driving Time','주행 시간'],
+  res_lab_pen:['Wrong Penalty','오답 패널티'],
+  res_lab_bonus:['Combo Bonus','콤보 보너스'],
+  res_lab_combo:['Best Streak','최고 연속 정답'],
+  res_lab_stops:['Gate Stops','게이트 정지'],
+  res_pen:['{1} wrong · +{2}s','{1}회 · +{2}초'],
+  res_bonus:['−{1}s','−{1}초'],
+  res_streak:['{1} streak','{1}연속'],
+  res_times:['{1}×','{1}회'],
+  res_t60_net_lab:['{1} gates cleared! · 60s Time Attack','{1}게이트 돌파! · 60초 타임어택'],
+  res_t60_lab_gates:['Gates Cleared','게이트 돌파'],
+  res_t60_gates:['{1}','{1}개'],
+  res_t60_lab_pen:['Wrong · Time Lost','오답 · 시간 감소'],
+  res_t60_pen:['{1} wrong · −{2}s','{1}회 · −{2}초'],
+  res_t60_pen_zero:['0 wrong · 0s','0회 · 0초'],
+  res_t60_note:['Bonus Mode · Unlock cars & colors in HALF/FULL!','보너스 모드 · 차/색상 오픈은 HALF·FULL에서!'],
+  rank_first:['🎉 First record in this mode! Race again to climb.','🎉 이 모드 첫 기록! 다시 달려 순위를 올려보세요'],
+  rank_first_t60:['🎉 First record in this mode! Break more gates to climb.','🎉 이 모드 첫 기록! 더 많이 돌파해 순위를 올려보세요'],
+  rank_mode:['Mode rank {1} of {2}','같은 모드 {1}위 / {2}개 기록'],
+  rank_all:[' · Overall {1}',' · 전체 {1}위'],
+  unlock_car:['🚗 New Car!','🚗 새 차 오픈!'],
+  unlock_color:['🎨 New Color!','🎨 새 색깔 오픈!'],
+  /* ---------- 오답 복습 ---------- */
+  rev_sheet_title:['📝 REVIEW','📝 오답 복습'],
+  rev_sheet_aria:['Wrong Answer Review','오답 복습'],
+  rev_title:['Wrong Answer Review','틀린 문제 다시 보기'],
+  rev_perfect:['Perfect! 0 wrong answers!','완벽해요! 틀린 문제 0개!'],
+  rev_empty_round:['🎉 You got every answer right this run!','🎉 이번 판은 전부 맞혔어요!'],
+  rev_empty_saved:['No wrong answers in your last race','최근 레이스 틀린 문제가 없어요'],
+  rev_no_saved:['No saved race yet','저장된 레이스 기록이 아직 없어요'],
+  my_answer:['My Answer','내 답'],
+  correct_answer:['Correct','정답'],
+  /* ---------- 순위 ---------- */
+  board_aria:['RANKING','순위'],
+  board_title:['🏆 RANKING','🏆 순위'],
+  n_records:['{1} records','{1}개 기록'],
+  n_records_html:['<b>{1}</b> records','<b>{1}</b>개 기록'],
+  board_empty:['No records for this mode yet.<br>🏁 RACE START to set the first one.','이 모드 기록은 아직 없어요.<br>🏁 RACE START로 첫 기록을 세워보세요.'],
+  n_gates:['{1} gates','{1} 게이트'],
+  n_mistakes:[' · {1} wrong',' · 실수 {1}'],
+  n_wrong_short:['{1} wrong','{1}회 틀림'],
+  just_now:['Just now','방금 기록'],
+  board_note_top:['Showing the top {1} · {2} records total','순위는 상위 {1}개까지 보여줘요 · 총 {2}개 기록'],
+  board_note_t60:['Most gates cleared first · fewer wrongs breaks a tie.','게이트를 많이 돌파한 순서 · 같으면 실수가 적은 기록이 앞서요.'],
+  board_note_change:['Tap the COURSE chip on Home to change mode.','모드를 바꾸려면 홈의 COURSE 칩을 눌러 주세요.'],
+  best_gates:['{1} gates','{1} 게이트'],
+  /* ---------- 결과 버튼 ---------- */
+  play_again:['PLAY AGAIN','한 번 더'],
+  ranking:['RANKING','순위표'],
+  home:['HOME','로비로']
+};
+function T(k){
+  var v=DICT[k];
+  if(!v) return k;
+  return isKR()?v[1]:v[0];
+}
+/* {1} {2} … 를 인자로 채운다 */
+function tf(k){
+  var s=T(k);
+  for(var i=1;i<arguments.length;i++) s=s.split('{'+i+'}').join(String(arguments[i]));
+  return s;
+}
+/* 화면에 고정으로 박혀 있는 글자들 — 셀렉터, 키 */
+var STATIC_TXT=[
+  ['.lbKicker','kicker'],
+  ['.lbSub','sub'],
+  ['#pause h3','pause_title'],
+  ['#resumeBtn','resume'],
+  ['#quitBtn','quit'],
+  ['#hapSheet h3','hap_title'],
+  ['#hapSheet .hpinfo','hap_info'],
+  ['#hapCloseBtn','close'],
+  ['#hapTestBtn','open'],
+  ['#garageSheet .shHead h3','garage_title'],
+  ['#prevBadge span','preview_badge'],
+  ['#labCar','lab_car'],
+  ['#labCarSub','lab_car_sub'],
+  ['#labColor','lab_color'],
+  ['#labColorSub','lab_color_sub'],
+  ['#setupSheet .shHead h3','course_title'],
+  ['#labCourse','lab_course'],
+  ['#labKind','lab_kind'],
+  ['#labLevel','lab_level'],
+  ['#labSpeed','lab_speed'],
+  ['#soundSheet .shHead h3','set_title'],
+  ['#langLab','set_lang'],
+  ['#sfxLab','set_sfx'],
+  ['#bgmLab','set_bgm'],
+  ['#vibLab','set_vib'],
+  ['#vibTestLab','set_vib_test!'],
+  ['#boardSheet .shHead h3','board_title'],
+  ['#reviewSheet .shHead h3','rev_sheet_title'],
+  ['#rTitle','res_title'],
+  ['#rNetLab','res_net_lab'],
+  ['#rLab1','res_lab_drive'],
+  ['#rLab2','res_lab_pen'],
+  ['#rBonusLab','res_lab_bonus'],
+  ['#rComboLab','res_lab_combo'],
+  ['#rStopsLab','res_lab_stops'],
+  ['#revTitle','rev_title'],
+  ['#retryBtn','play_again'],
+  ['#rBoardBtn','ranking'],
+  ['#rHomeBtn','home']
+];
+var STATIC_ARIA=[
+  ['#homeGear','gear_aria'],
+  ['#setupChip','setup_aria'],
+  ['#cv','cv_aria'],
+  ['#gcv','gcv_aria'],
+  ['#gcv2','gcv2_aria'],
+  ['#garageSheet','garage_aria'],
+  ['#garageClose','close'],
+  ['#prevOff','preview_close'],
+  ['#setupSheet','course_aria'],
+  ['#setupClose','close'],
+  ['#soundSheet','set_aria'],
+  ['#soundClose','close'],
+  ['#hapPow','set_vib'],
+  ['#hapSeg','set_vib'],
+  ['#boardSheet','board_aria'],
+  ['#boardClose','close'],
+  ['#reviewSheet','rev_sheet_aria'],
+  ['#reviewClose','close']
+];
+function applyStaticLang(){
+  document.documentElement.lang=LANG;
+  var i, it, el, k;
+  for(i=0;i<STATIC_TXT.length;i++){
+    it=STATIC_TXT[i]; el=document.querySelector(it[0]); if(!el) continue;
+    k=it[1];
+    if(k.charAt(k.length-1)==='!') el.innerHTML=T(k.slice(0,-1));
+    else el.textContent=T(k);
+  }
+  for(i=0;i<STATIC_ARIA.length;i++){
+    it=STATIC_ARIA[i]; el=document.querySelector(it[0]); if(!el) continue;
+    el.setAttribute('aria-label',T(it[1]));
+  }
+  var bs=document.querySelectorAll('#hapPow button,#hapSeg button');
+  for(i=0;i<bs.length;i++){
+    bs[i].textContent=T('hap_'+bs[i].getAttribute('data-p'));
+  }
+  paintLangSeg();
+}
+function paintLangSeg(){
+  var seg=$('#langSeg'); if(!seg) return;
+  var bs=seg.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++){
+    var on=(bs[i].getAttribute('data-l')===LANG);
+    bs[i].classList.toggle('on',on);
+    bs[i].setAttribute('aria-pressed',on?'true':'false');
+  }
+}
+function sheetOn(id){
+  var el=document.getElementById(id);
+  return !!(el&&el.classList.contains('on'));
+}
+/* 언어를 바꾸고 지금 보이는 화면을 그 자리에서 다시 그린다 */
+function setLang(l){
+  LANG=(l==='ko')?'ko':'en';
+  try{ localStorage.setItem(LANG_KEY,LANG); }catch(e){}
+  applyStaticLang();
+  buildHome();
+  buildHapSheet(true);
+  paintPauseBtn(); syncHapNote();
+  var gt=$('#gateTip .gtTxt');
+  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  if(document.body.getAttribute('data-screen')==='race'){ showProblem(); updateHud(true); }
+  if(sheetOn('boardSheet')) renderBoard();
+  if(sheetOn('reviewSheet')) openReview();
+}
+/* 차·색·음악 이름 — EN이면 영어 이름, KR이면 한글 이름 */
+function carName(c){ return c?(isKR()?(c.ko||c.label):c.label):''; }
+function colorName(cl){ return cl?(isKR()?cl.label:(cl.en||cl.label)):''; }
+function recCountHtml(n){ return isKR()?('<b>'+n+'</b>개 기록'):('<b>'+n+'</b> '+(n===1?'record':'records')); }
+function bgmLabel(id){ var s=BGM_STYLES[id]; if(!s) return id; return isKR()?s.label:(s.en||s.label); }
+function sceneName(p){ return p?(isKR()?(p.ko||p.name):(p.en||p.name)):''; }
+
 /* ---------- 진동(햅틱): 세기(꺼짐·보통·강) × 이벤트별 패턴 ----------
    navigator.vibrate(pattern)은 [진동,쉼,진동,쉼…] 밀리초 배열이다.
    같은 세기라도 울리는 시간과 쉬는 시간의 비율로 가볍게/묵직하게 느껴진다. */
@@ -1074,10 +1389,10 @@ var HAP_PATTERNS={
   finish: { normal:[260,60,360,80,100,50,100,50,520], strong:[360,60,480,80,150,55,150,55,700] }
 };
 var HAP_INFO={
-  correct:{ name:'정답 톡!',    desc:'짧고 또렷한 한 번' },
-  wrong:  { name:'오답 쿵!',    desc:'무겁게 두 번' },
-  combo5: { name:'콤보 리듬',   desc:'5·10·20·50·80·100 모두 같은 일곱 박' },
-  finish: { name:'결승선 통과', desc:'더 길고 웅장한 부스터 굉음 + 폭죽' }
+  correct:{ name:'hap_name_correct', desc:'hap_desc_correct' },
+  wrong:  { name:'hap_name_wrong',   desc:'hap_desc_wrong' },
+  combo5: { name:'hap_name_combo',   desc:'hap_desc_combo' },
+  finish: { name:'hap_name_finish',  desc:'hap_desc_finish' }
 };
 function hapSupported(){
   try{ return !!(navigator && typeof navigator.vibrate==='function'); }catch(e){ return false; }
@@ -1098,9 +1413,9 @@ function hap(name){
   return hapTry(hapPattern(name,lv));
 }
 function hapNoteMsg(){
-  if(!hapSupported()) return '이 화면에선 진동 API가 지원되지 않아요 — 안드로이드 크롬/PWA에서 확인해 주세요.';
-  if(hapLevel()==='off') return '진동이 꺼짐 상태예요 — 보통이나 강을 고르면 이 패턴을 바로 느낄 수 있어요.';
-  return '진동을 울리지 못했어요 — 기기 설정에서 진동이 켜져 있는지 확인해 주세요.';
+  if(!hapSupported()) return T('hap_note_unsupported');
+  if(hapLevel()==='off') return T('hap_note_off');
+  return T('hap_note_fail');
 }
 
 /* ---------- settings ---------- */
@@ -1201,16 +1516,16 @@ function testUnlockAll(){ return !!(window.__TESTER&&window.__TESTER.unlockAll);
 function reqMet(c){ return !c || !c.req || (ST[c.req.stat]||0)>=c.req.need; }
 /* 색상 10종 — 5×2 팔레트. 모든 차가 같은 10색을 쓰고, 차마다 순서만 다르다(황금 F1은 골드가 1번). */
 var COLORS=[
-  { id:'pink',    label:'핑크',      hex:'#ff2e7e' },
-  { id:'red',     label:'레드',      hex:'#ef4444' },
-  { id:'orange',  label:'오렌지',    hex:'#f97316' },
-  { id:'amber',   label:'앰버',      hex:'#fbbf24' },
-  { id:'lime',    label:'라임',      hex:'#a3e635' },
-  { id:'mint',    label:'민트',      hex:'#10b981' },
-  { id:'cyan',    label:'시안',      hex:'#22d3ee' },
-  { id:'violet',  label:'바이올렛',  hex:'#a78bfa' },
-  { id:'pearl',   label:'펄 화이트', hex:'#e8eaf6' },
-  { id:'midnight',label:'미드나잇',  hex:'#3b5aa8' }
+  { id:'pink',    label:'핑크',      en:'Pink',         hex:'#ff2e7e' },
+  { id:'red',     label:'레드',      en:'Red',          hex:'#ef4444' },
+  { id:'orange',  label:'오렌지',    en:'Orange',       hex:'#f97316' },
+  { id:'amber',   label:'앰버',      en:'Amber',        hex:'#fbbf24' },
+  { id:'lime',    label:'라임',      en:'Lime',         hex:'#a3e635' },
+  { id:'mint',    label:'민트',      en:'Mint',         hex:'#10b981' },
+  { id:'cyan',    label:'시안',      en:'Cyan',         hex:'#22d3ee' },
+  { id:'violet',  label:'바이올렛',  en:'Violet',       hex:'#a78bfa' },
+  { id:'pearl',   label:'펄 화이트', en:'Pearl White',  hex:'#e8eaf6' },
+  { id:'midnight',label:'미드나잇',  en:'Midnight',     hex:'#3b5aa8' }
 ];
 /* 차별 색 순서 — 황금 F1은 1번 색이 골드(앰버)라 해금 첫 색부터 황금빛이다. */
 var CAR_COLOR_ORDER={
@@ -1265,10 +1580,10 @@ function carProgress(c){
   if(!c) return '';
   return carUnlocked(c)? (colorsOn(c)+'/'+COLORS.length) : (creditsNow()+'/'+carThreshold(carIndex(c)));
 }
-function carStatUnit(c){ return carUnlocked(c)?'색':'완주'; }
+function carStatUnit(c){ return carUnlocked(c)?(isKR()?'색':'colors'):(isKR()?'완주':'finishes'); }
 function carHintText(c){
   var t=carThreshold(carIndex(c));
-  return '완주 '+t+'회면 열려요! (FULL '+Math.ceil(t/2)+'판 · HALF '+t+'판)';
+  return tf('car_hint_locked',t,Math.ceil(t/2),t);
 }
 function nextCarLocked(){
   for(var i=0;i<CAR_TYPES.length;i++) if(!carUnlocked(CAR_TYPES[i])) return CAR_TYPES[i];
@@ -1352,14 +1667,14 @@ var PG=(function(){
 
   /* label = 칩·요약·기록에 보이는 표시용 기호(영문/기호 통일), name = 화면 낭독용 한글 이름 */
   var KINDS=[
-    { id:'add',  label:'+',   name:'덧셈' },
-    { id:'sub',  label:'−',   name:'뺄셈' },
-    { id:'mix',  label:'+ −', name:'덧뺄셈 랜덤' },
-    { id:'mul',  label:'×',   name:'곱셈' },
-    { id:'div',  label:'÷',   name:'나눗셈' },
-    { id:'mdiv', label:'× ÷', name:'곱나눗셈 랜덤' },
-    { id:'frac', label:'a/b', name:'분수' },
-    { id:'all',  label:'ALL', name:'전체 랜덤' }
+    { id:'add',  label:'+',   name:'덧셈',   en:'Addition' },
+    { id:'sub',  label:'−',   name:'뺄셈',   en:'Subtraction' },
+    { id:'mix',  label:'+ −', name:'덧뺄셈 랜덤', en:'Add & subtract mix' },
+    { id:'mul',  label:'×',   name:'곱셈',   en:'Multiplication' },
+    { id:'div',  label:'÷',   name:'나눗셈', en:'Division' },
+    { id:'mdiv', label:'× ÷', name:'곱나눗셈 랜덤', en:'Multiply & divide mix' },
+    { id:'frac', label:'a/b', name:'분수',   en:'Fractions' },
+    { id:'all',  label:'ALL', name:'전체 랜덤', en:'All mixed' }
   ];
   var LEVELS=[
     { id:'low',    label:'Easy' },
@@ -1682,7 +1997,7 @@ var PG=(function(){
   }
   function ratHTML(r){ return toHTML(r.d===1?[T(r.n)]:[FR(r.n,r.d)]); }
   function kindLabel(id){ if(id==='paren') return 'ALL'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].label; return id; }
-  function kindName(id){ if(id==='paren') return '전체 랜덤'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i].name||KINDS[i].label; return id; }
+  function kindName(id){ if(id==='paren') return isKR()?'전체 랜덤':'All mixed'; for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return isKR()?(KINDS[i].name||KINDS[i].label):(KINDS[i].en||KINDS[i].label); return id; }
   function levelLabel(id){ if(id==='master') return 'Hard'; for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].label; return id; }
 
   return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, kindName:kindName, levelLabel:levelLabel,
@@ -2147,12 +2462,12 @@ var Snd={
 
 /* ---------- BGM (6 트랙 라벨 · 실제 소리는 bgm/*.mp3) ---------- */
 var BGM_STYLES={
-  exciting:{ label:'익사이팅', bpm:148 },
-  happy:{ label:'행복', bpm:128 },
-  cute:{ label:'귀여움', bpm:134 },
-  drive:{ label:'드라이빙팝', bpm:124 },
-  neon:{ label:'네온나이트', bpm:138 },
-  rock:{ label:'챔피언록', bpm:144 }
+  exciting:{ label:'익사이팅',    en:'Exciting',     bpm:148 },
+  happy:{ label:'행복',           en:'Happy',        bpm:128 },
+  cute:{ label:'귀여움',          en:'Cute',         bpm:134 },
+  drive:{ label:'드라이빙팝',     en:'Driving Pop',  bpm:124 },
+  neon:{ label:'네온나이트',      en:'Neon Night',   bpm:138 },
+  rock:{ label:'챔피언록',        en:'Champion Rock',bpm:144 }
 };
 var BGM_SRC={
   exciting:'bgm/exciting.mp3', happy:'bgm/happy.mp3', cute:'bgm/cute.mp3',
@@ -2494,6 +2809,109 @@ var PRESET_ROWS=[
   ['불꽃 스타디움','🎆','stadium','night','',{fireworks:1}]
 ];
 
+/* 배경 이름 영어 표기 (EN 모드에서 쓴다) */
+var SCENE_EN={
+  '맑은 아침 빌딩숲':'Clear Morning City',
+  '황금빛 오후 빌딩숲':'Golden Afternoon City',
+  '노을 진 빌딩숲':'Sunset City',
+  '한밤중 빌딩숲':'Midnight City',
+  '비 내리는 빌딩숲':'Rainy City',
+  '안개 낀 빌딩숲':'Foggy City',
+  '벚꽃 흩날리는 빌딩숲':'Cherry Blossom City',
+  '단풍 든 빌딩숲':'Autumn City',
+  '눈 내리는 빌딩숲':'Snowy City',
+  '새벽빛 빌딩숲':'Dawn City',
+  '폭풍 전 빌딩숲':'Stormy City',
+  '무지개 뜬 빌딩숲':'Rainbow City',
+  '별빛 빌딩숲':'Starlight City',
+  '네온 전광판 거리':'Neon Billboards',
+  '라스베이거스 대로':'Las Vegas Strip',
+  '황금빛 카지노 거리':'Golden Casino Row',
+  '전광판 쇼타임':'Big Screen Showtime',
+  '비 오는 네온 거리':'Rainy Neon Street',
+  '네온 카니발':'Neon Carnival',
+  '자정의 라스베이거스':'Midnight Vegas',
+  '사이버 네온 스트리트':'Cyber Neon Street',
+  '새벽의 네온 거리':'Dawn Neon Street',
+  '눈 내리는 카지노 거리':'Snowy Casino Row',
+  '아기자기한 주택가':'Cozy Neighbourhood',
+  '노을빛 주택가':'Sunset Suburbs',
+  '벚꽃 주택가':'Blossom Suburbs',
+  '크리스마스 주택가':'Christmas Suburbs',
+  '비 오는 골목길':'Rainy Backstreet',
+  '아침 골목 상가':'Morning Shop Street',
+  '한밤중 주택가':'Midnight Suburbs',
+  '단풍 든 주택가':'Autumn Suburbs',
+  '안개 낀 주택가':'Foggy Suburbs',
+  '노을 고가도로':'Sunset Skyway',
+  '한밤 고가도로':'Midnight Skyway',
+  '맑은 고가도로':'Clear Skyway',
+  '비 내리는 고가도로':'Rainy Skyway',
+  '새벽 고가도로':'Dawn Skyway',
+  '별빛 고가도로':'Starlight Skyway',
+  '네온 지하터널':'Neon Tunnel',
+  '푸른 지하터널':'Blue Tunnel',
+  '자주빛 지하터널':'Violet Tunnel',
+  '용암 지하터널':'Lava Tunnel',
+  '얼음 지하터널':'Ice Tunnel',
+  '황금 지하터널':'Golden Tunnel',
+  '논밭 풍차 마을':'Windmill Farm Village',
+  '황금 들판':'Golden Fields',
+  '풍차 언덕':'Windmill Hill',
+  '비닐하우스 농장':'Greenhouse Farm',
+  '노을 농촌길':'Sunset Country Road',
+  '봄꽃 농촌길':'Spring Bloom Road',
+  '단풍 농촌길':'Autumn Country Road',
+  '눈 덮인 농촌길':'Snowy Country Road',
+  '새벽 논길':'Dawn Paddy Road',
+  '햇살 해변 도로':'Sunny Beach Road',
+  '등대 해안도로':'Lighthouse Coast',
+  '요트 마리나':'Yacht Marina',
+  '노을 해변':'Sunset Beach',
+  '보름달 바닷길':'Full Moon Seaway',
+  '폭풍 해안도로':'Stormy Coast',
+  '무지개 해변':'Rainbow Beach',
+  '하와이 해변':'Hawaii Beach',
+  '눈 내리는 해변':'Snowy Beach',
+  '벚꽃 터널길':'Blossom Tunnel',
+  '밤 벚꽃길':'Night Blossom Road',
+  '호수 벚꽃길':'Lakeside Blossom Road',
+  '비 오는 벚꽃길':'Rainy Blossom Road',
+  '노을 벚꽃길':'Sunset Blossom Road',
+  '단풍 산길':'Maple Mountain Road',
+  '붉은 단풍 협곡길':'Red Maple Canyon',
+  '새벽 단풍길':'Dawn Maple Road',
+  '안개 단풍길':'Foggy Maple Road',
+  '비 오는 단풍길':'Rainy Maple Road',
+  '첫눈 단풍길':'First Snow Maple Road',
+  '알프스 초원 호수길':'Alpine Meadow Pass',
+  '설산 호수길':'Snow Peak Lake Road',
+  '노을 알프스':'Sunset Alps',
+  '별빛 설산':'Starlight Snow Peaks',
+  '안개 알프스':'Foggy Alps',
+  '봄 알프스':'Spring Alps',
+  '오로라 알프스':'Aurora Alps',
+  '사막 캐니언':'Desert Canyon',
+  '붉은 협곡 노을':'Red Canyon Sunset',
+  '별빛 사막':'Starlight Desert',
+  '모래바람 사막':'Sandstorm Desert',
+  '새벽 사막':'Dawn Desert',
+  '협곡의 무지개':'Canyon Rainbow',
+  '오로라 하이웨이':'Aurora Highway',
+  '우주 하이웨이':'Space Highway',
+  '은하수 도로':'Milky Way Road',
+  '별똥별 하이웨이':'Shooting Star Highway',
+  '오로라 설원':'Aurora Snowfield',
+  '무지개 들판':'Rainbow Meadow',
+  '꽃밭 무지개길':'Flower Field Rainbow',
+  '비 갠 무지개':'Rainbow After Rain',
+  '노을 무지개 들판':'Sunset Rainbow Meadow',
+  '봄꽃 들판':'Spring Flower Field',
+  '챔피언 스타디움':'Grand Stadium',
+  '노을 스타디움':'Sunset Stadium',
+  '밤 스타디움':'Night Stadium',
+  '불꽃 스타디움':'Fireworks Stadium'
+};
 var PRESETS=[], STADIUM_PI=96;
 function shadeHex(hex,amt){
   var n=parseInt(hex.slice(1),16), r=(n>>16)&255, g=(n>>8)&255, b=n&255;
@@ -2518,7 +2936,7 @@ function adjHex(hex,p){
   for(var i=0;i<PRESET_ROWS.length;i++){
     var r=PRESET_ROWS[i], fam=r[2], p=PALS[r[3]]||PALS.day, f=FAMS[fam]||FAMS.city, o=r[5]||{};
     PRESETS.push({
-      i:i, id:'p'+(i+1), name:r[0], label:r[0], icon:r[1], fam:fam, pal:r[3],
+      i:i, id:'p'+(i+1), name:r[0], ko:r[0], en:(SCENE_EN[r[0]]||r[0]), label:r[0], icon:r[1], fam:fam, pal:r[3],
       weather:r[4]||'', opts:o,
       sky:p.sky, sun:p.sun||null, moon:p.moon||null, cloud:p.cloud,
       stars:!!p.stars, aurora:!!p.aurora, space:!!p.space, storm:!!p.storm,
@@ -5734,9 +6152,7 @@ function startRace(){
   document.body.classList.toggle('t60',isTime60());
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   var gtt=$('#gateTip .gtTxt');
-  if(gtt) gtt.innerHTML=isTime60()
-    ? '⏱️ 1분 안에 최대한 많이! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>−1초</b>)'
-    : '🏁 더 빠르게 완주! 게이트 도착 전 <b>정답 터치</b> (틀리면 <b>+1초</b>)';
+  if(gtt) gtt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
   S.carSnap=[];
@@ -5844,7 +6260,7 @@ function answerTap(idx){
       var cut=Math.min(1,Math.max(0,S.timeLeft||0));
       S.timeLeft=Math.max(0,(S.timeLeft||0)-1);
       S.timeCut=(S.timeCut||0)+cut;
-      flt('−1.0초','red',0);
+      flt(T('flt_time_cut'),'red',0);
     } else {
       S.pen+=1;
     }
@@ -5885,7 +6301,7 @@ function checkCombo(){
   if(S.combo>0 && S.combo%10===0){
     S.pauseCharges=(S.pauseCharges||0)+1;
     paintPauseBtn();
-    flt('⏸ +1','mint',0);
+    flt(T('flt_pause_gain'),'mint',0);
     Snd.tick(true);
   }
 }
@@ -5949,13 +6365,13 @@ function paintPauseBtn(){
   b.classList.toggle('ready',n>0);
   var pn=$('#pauseN');
   if(pn) pn.textContent=String(n);
-  b.setAttribute('aria-label',n>0?('일시정지 ('+n+'회 남음)'):'일시정지 (10콤보 시 해제)');
+  b.setAttribute('aria-label',n>0?tf('pause_aria_left',n):T('pause_aria_none'));
   var info=$('#pauseInfo');
-  if(info) info.textContent=n>0?('남은 일시정지 '+n+'회'):'일시정지 0회';
+  if(info) info.textContent=n>0?tf('pause_left',n):T('pause_none');
 }
 function paintSceneTag(pr,k){
   var nm=$('#sceneName'), ct=$('#sceneCnt');
-  if(nm) nm.textContent=pr?(pr.icon+' '+pr.name):'';
+  if(nm) nm.textContent=pr?(pr.icon+' '+sceneName(pr)):'';
   if(ct) ct.textContent='';
 }
 function flt(txt,cls,delay){
@@ -6026,16 +6442,16 @@ function showProblem(){
     if(tag){ tag.classList.remove('stopped'); tag.textContent='FINISH LINE'; }
     $('#qDist').textContent='';
     $('#choices').innerHTML='';
-    setState('결승선까지 전력 질주!');
+    setState(T('qstate_finish'));
     if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
     return;
   }
   $('#qExpr').innerHTML=PG.toHTML(g.problem.tokens);
   fitExpr();
-  if(tag){ tag.classList.remove('stopped'); tag.textContent='게이트 '+g.g+' · '+PG.kindLabel(g.problem.kind); }
+  if(tag){ tag.classList.remove('stopped'); tag.textContent=tf('qtag',g.g,PG.kindLabel(g.problem.kind)); }
   $('#qDist').textContent=Math.max(0,Math.round((g.z-P.z)/SEG*20))+' m';
   if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
-  setState('정답을 고르면 게이트를 그대로 통과!');
+  setState(T('qstate_run'));
   var box=$('#choices');
   box.innerHTML='';
   for(var i=0;i<g.problem.choices.length;i++){
@@ -6056,8 +6472,8 @@ function onGateStop(g){
   S.combo=0;
   var tag=$('#qTag');
   tag.classList.add('stopped');
-  tag.textContent='정지 · 게이트 '+g.g+' · '+PG.kindLabel(g.problem.kind);
-  setState('<b>정지!</b> 정답을 풀면 게이트가 열립니다');
+  tag.textContent=tf('qtag_stop',g.g,PG.kindLabel(g.problem.kind));
+  setState(T('qstate_stop'));
   Snd.wrong();
   updateHud(true);
 }
@@ -6103,7 +6519,7 @@ function celebrateFinish(){
   duckBgm(2.8);
   flt('FINISH!','gold',0);
   burstConfetti(160);
-  setTimeout(function(){ if(S.phase==='finish') bigBanner('🏁 FINISH!','완주!'); },1100);
+  setTimeout(function(){ if(S.phase==='finish') bigBanner('🏁 FINISH!',T('banner_finished')); },1100);
   var bn=$('#qBanner');
   if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
   updateHud(true);
@@ -6249,12 +6665,12 @@ function updateHud(force){
   }
   $('#hSpd').innerHTML=Math.round(P.speed*KMH)+'<i>km/h</i>';
   var cc=$('#hCombo');
-  cc.textContent='연속 '+S.combo;
+  cc.textContent=tf('streak',S.combo);
   cc.classList.toggle('on',S.combo>0);
   var pb=$('#pauseBtn');
   if(pb) paintPauseBtn();
   var bb=$('#hBonus');
-  bb.textContent=S.bonus>0?('보너스 −'+Math.round(S.bonus)+'초'):'보너스 0초';
+  bb.textContent=S.bonus>0?tf('bonus_left',Math.round(S.bonus)):T('bonus_zero');
   bb.classList.toggle('on',S.bonus>0);
 }
 
@@ -6305,10 +6721,10 @@ function dateLabel(ts){
 function resetResultCard(){
   var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
   set('rFlag','FINISH LINE');
-  set('rTitle','🏁 결승선 통과!');
-  set('rNetLab','최종 기록 (주행 + 오답 − 콤보 보너스)');
-  set('rLab1','주행 시간');
-  set('rLab2','오답 패널티');
+  set('rTitle',T('res_title'));
+  set('rNetLab',T('res_net_lab'));
+  set('rLab1',T('res_lab_drive'));
+  set('rLab2',T('res_lab_pen'));
   var rb=$('#rRowBonus'); if(rb) rb.style.display='';
   var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
 }
@@ -6328,10 +6744,10 @@ function showResult(){
   var net=Math.max(0,elapsed+pen-bonus);
   $('#rNet').textContent=fmtT(net);
   $('#rElapsed').textContent=fmtT(elapsed);
-  $('#rPen').textContent=(S.finalWrongs||0)+'회 · +'+Math.round(pen)+'초';
-  $('#rBonus').textContent='−'+Math.round(bonus)+'초';
-  $('#rCombo').textContent=S.bestCombo+'연속';
-  $('#rStops').textContent=S.stops+'회';
+  $('#rPen').textContent=tf('res_pen',(S.finalWrongs||0),Math.round(pen));
+  $('#rBonus').textContent=tf('res_bonus',Math.round(bonus));
+  $('#rCombo').textContent=tf('res_streak',S.bestCombo);
+  $('#rStops').textContent=tf('res_times',S.stops);
   var rec={ net:Math.round(net*10)/10, elapsed:Math.round(elapsed*10)/10, bonus:bonus, combo:S.bestCombo,
             stops:S.stops, pen:pen, wrongs:(S.finalWrongs||0), kind:CFG.kind, level:CFG.level, speed:CFG.speed,
             car:CFG.car, color:CFG.color, date:Date.now(), course:CFG.course, gates:S.gates.length };
@@ -6354,9 +6770,9 @@ function showResult(){
   var allSorted=all.filter(function(r){ return typeof r.net==='number'; }).sort(function(a,b){ return a.net-b.net; });
   var myAll=allSorted.findIndex(function(r){ return r._k===key; })+1;
   var line='';
-  if(same.length<=1) line='🎉 이 모드 첫 기록! 다시 달려 순위를 올려보세요';
-  else line='같은 모드 '+(same.findIndex(function(r){ return r._k===key; })+1)+'위 / '+same.length+'개 기록';
-  if(myAll>0) line+=' · 전체 '+myAll+'위';
+  if(same.length<=1) line=T('rank_first');
+  else line=tf('rank_mode',(same.findIndex(function(r){ return r._k===key; })+1),same.length);
+  if(myAll>0) line+=tf('rank_all',myAll);
   $('#rRank').textContent=line;
   var nrb=$('#rNewRec');
   if(nrb) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
@@ -6376,14 +6792,14 @@ function showResultTime60(){
   $('#rFlag').textContent='TIME 60s';
   $('#rTitle').textContent='🏁 '+passed+' GATES!';
   $('#rNet').innerHTML=passed+'<small>GATES</small>';
-  $('#rNetLab').textContent=passed+'게이트 돌파! · 60초 타임어택';
-  $('#rLab1').textContent='게이트 돌파';
-  $('#rElapsed').textContent=passed+'개';
-  $('#rLab2').textContent='오답 · 시간 감소';
-  $('#rPen').textContent=wrongs? wrongs+'회 · −'+cut+'초' : '0회 · 0초';
+  $('#rNetLab').textContent=tf('res_t60_net_lab',passed);
+  $('#rLab1').textContent=T('res_t60_lab_gates');
+  $('#rElapsed').textContent=tf('res_t60_gates',passed);
+  $('#rLab2').textContent=T('res_t60_lab_pen');
+  $('#rPen').textContent=wrongs? tf('res_t60_pen',wrongs,cut) : T('res_t60_pen_zero');
   $('#rRowBonus').style.display='none';
-  $('#rCombo').textContent=(S.bestCombo||0)+'연속';
-  $('#rStops').textContent=(S.stops||0)+'회';
+  $('#rCombo').textContent=tf('res_streak',S.bestCombo||0);
+  $('#rStops').textContent=tf('res_times',S.stops||0);
 
   var rec={ passed:passed, wrongs:wrongs, combo:S.bestCombo||0, stops:S.stops||0, secs:TIME60_LIMIT,
             kind:CFG.kind, level:CFG.level, speed:CFG.speed, car:CFG.car, color:CFG.color,
@@ -6403,13 +6819,13 @@ function showResultTime60(){
   mine.sort(time60Order);
   var rank=mine.findIndex(function(r){ return r._k===key; })+1;
   $('#rRank').textContent=mine.length<=1
-    ? '🎉 이 모드 첫 기록! 더 많이 돌파해 순위를 올려보세요'
-    : '같은 모드 '+rank+'위 / '+mine.length+'개 기록';
+    ? T('rank_first_t60')
+    : tf('rank_mode',rank,mine.length);
   var nrb=$('#rNewRec');
   if(nrb) nrb.classList.toggle('on', mine.length>1 && passed>prevBest);
   var un=$('#rUnlock'); if(un){ un.classList.remove('on'); un.innerHTML=''; }
   var note=$('#rNote');
-  if(note){ note.textContent='보너스 모드 · 차/색상 오픈은 HALF·FULL에서!'; note.classList.add('on'); }
+  if(note){ note.textContent=T('res_t60_note'); note.classList.add('on'); }
   renderReview();
   refreshBest();
 }
@@ -6418,14 +6834,14 @@ function renderUnlocks(){
   if(!el) return;
   var lines=[], i;
   for(i=0;i<CAR_TYPES.length;i++){
-    if(S.carSnap && !S.carSnap[i] && carUnlocked(CAR_TYPES[i])) lines.push('🚗 새 차 오픈! <b>'+esc((CAR_TYPES[i].icon||'')+' '+CAR_TYPES[i].label)+'</b>');
+    if(S.carSnap && !S.carSnap[i] && carUnlocked(CAR_TYPES[i])) lines.push(T('unlock_car')+' <b>'+esc((CAR_TYPES[i].icon||'')+' '+carName(CAR_TYPES[i]))+'</b>');
   }
   for(i=0;i<CAR_TYPES.length;i++){
     var wasColor=(S.colorSnap&&S.colorSnap[i])||0, nowColor=colorsOnIdx(i);
     if(nowColor>wasColor){
       var npal=paletteOf(CAR_TYPES[i]), names=[], j;
-      for(j=wasColor;j<nowColor && j<npal.length;j++) names.push(npal[j].label);
-      lines.push('🎨 새 색깔 오픈! <b>'+esc(CAR_TYPES[i].label)+'</b> · '+esc(names.join(' · ')));
+      for(j=wasColor;j<nowColor && j<npal.length;j++) names.push(colorName(npal[j]));
+      lines.push(T('unlock_color')+' <b>'+esc(carName(CAR_TYPES[i]))+'</b> · '+esc(names.join(' · ')));
     }
   }
   if(!lines.length){ el.classList.remove('on'); el.innerHTML=''; return; }
@@ -6441,21 +6857,21 @@ function renderReview(){
   log.sort(function(a,b){ return a.g-b.g; });
   if(!log.length){
     wrap.classList.add('open');
-    if(title) title.textContent='완벽해요! 틀린 문제 0개!';
+    if(title) title.textContent=T('rev_perfect');
     if(nEl){ nEl.textContent='0'; nEl.classList.add('zero'); }
     if(tg) tg.setAttribute('aria-expanded','true');
-    list.innerHTML='<div class="rvEmpty">🎉 이번 판은 전부 맞혔어요!</div>';
+    list.innerHTML='<div class="rvEmpty">'+esc(T('rev_empty_round'))+'</div>';
     return;
   }
   if(nEl){ nEl.textContent=String(log.length); nEl.classList.remove('zero'); }
-  if(title) title.textContent='틀린 문제 다시 보기';
+  if(title) title.textContent=T('rev_title');
   var html='';
   for(var i=0;i<log.length;i++){
     var r=log[i];
     html+='<div class="rvi">'
       + '<b>'+(i+1)+'</b>'
       + '<span class="rvex">'+r.expr+(r.tries>1?('<em class="rvt">×'+r.tries+'</em>'):'')+'</span>'
-      + '<span class="rvans"><span class="w">내 답 '+r.pick+'</span><span class="c">정답 '+r.ans+'</span></span>'
+      + '<span class="rvans"><span class="w">'+esc(T('my_answer'))+' '+r.pick+'</span><span class="c">'+esc(T('correct_answer'))+' '+r.ans+'</span></span>'
       + '</div>';
   }
   list.innerHTML=html;
@@ -6495,12 +6911,12 @@ function renderBoard(){
   head+='<span class="ci">'+esc(PG.levelLabel(CFG.level))+'</span>';
   head+='<span class="ci">'+esc(speedOf(CFG.speed).name)+'</span>';
   head+='<span class="ci">'+esc(courseLabel(CFG.course))+'</span>';
-  head+='<span class="ccount"><b>'+cur.length+'</b>개 기록</span>';
+  head+='<span class="ccount">'+recCountHtml(cur.length)+'</span>';
   $('#curCond').innerHTML=head;
 
   var box=$('#boardList');
   if(!cur.length){
-    box.innerHTML='<div class="bempty">이 모드 기록은 아직 없어요.<br>🏁 RACE START로 첫 기록을 세워보세요.</div>';    return;
+    box.innerHTML='<div class="bempty">'+T('board_empty')+'</div>';    return;
   }
   var html='', n=Math.min(20,cur.length), i, r;
   for(i=0;i<n;i++){
@@ -6508,13 +6924,13 @@ function renderBoard(){
     var medal=(i===0?'🥇':(i===1?'🥈':(i===2?'🥉':'')));
     html+='<div class="mrow'+(r._k===S.lastRec?' me':'')+'">'
       + '<div class="mrank'+(i<3?' g'+(i+1):'')+'">'+(medal||(i+1))+'</div>'
-      + '<div class="mtime">'+(t60?((r.passed||0)+' 게이트'):fmtT(r.net))+'</div>'
-      + '<div class="mdate">'+esc(dateLabel(r.date))+(t60?(' · 실수 '+(r.wrongs||0)):'')+(r._k===S.lastRec?'<em>방금 기록</em>':'')+'</div>'
+      + '<div class="mtime">'+(t60?tf('n_gates',(r.passed||0)):fmtT(r.net))+'</div>'
+      + '<div class="mdate">'+esc(dateLabel(r.date))+(t60?tf('n_mistakes',(r.wrongs||0)):'')+(r._k===S.lastRec?('<em>'+esc(T('just_now'))+'</em>'):'')+'</div>'
       + '</div>';
   }
-  if(cur.length>n) html+='<p class="note">순위는 상위 '+n+'개까지 보여줘요 · 총 '+cur.length+'개 기록</p>';
-  if(t60) html+='<p class="note">게이트를 많이 돌파한 순서 · 같으면 실수가 적은 기록이 앞서요.</p>';
-  html+='<p class="note">모드를 바꾸려면 홈의 COURSE 칩을 눌러 주세요.</p>';
+  if(cur.length>n) html+='<p class="note">'+esc(tf('board_note_top',n,cur.length))+'</p>';
+  if(t60) html+='<p class="note">'+esc(T('board_note_t60'))+'</p>';
+  html+='<p class="note">'+esc(T('board_note_change'))+'</p>';
   box.innerHTML=html;
 }
 function openBoard(){
@@ -6549,11 +6965,11 @@ function openReview(){
   if(head){
     head.innerHTML=v
       ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name)+(v.course?(' · '+esc(courseLabel(v.course))):''))
-      : '저장된 레이스 기록이 아직 없어요';
+      : T('rev_no_saved');
   }
   var box=$('#homeRevList');
   if(!items.length){
-    box.innerHTML='<div class="rvEmpty">최근 레이스 틀린 문제가 없어요</div>';
+    box.innerHTML='<div class="rvEmpty">'+esc(T('rev_empty_saved'))+'</div>';
   } else {
     var html='', i, r;
     for(i=0;i<items.length;i++){
@@ -6561,7 +6977,7 @@ function openReview(){
       html+='<div class="rvi">'
         + '<b>'+(i+1)+'</b>'
         + '<span class="rvex">'+r.expr+(r.tries>1?('<em class="rvt">×'+r.tries+'</em>'):'')+'</span>'
-        + '<span class="rvans"><span class="w">내 답 '+r.pick+'</span><span class="c">정답 '+r.ans+'</span></span>'
+        + '<span class="rvans"><span class="w">'+esc(T('my_answer'))+' '+r.pick+'</span><span class="c">'+esc(T('correct_answer'))+' '+r.ans+'</span></span>'
         + '</div>';
     }
     box.innerHTML=html;
@@ -6620,12 +7036,13 @@ function buildHome(){
       b.type='button';
       b.className='chip car'+(on?' on':'')+(un?'':' lock')+(PREV_CAR===c.id?' prev':'');
       b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+c.label)+(un?'':' 🔒');
-      b.setAttribute('aria-label',c.ko+(un?'':' 잠김 — '+carHintText(c)+' · 탭하면 미리보기')+(PREV_CAR===c.id?' · 미리보기 중':''));
+      b.setAttribute('aria-label',carName(c)+(un?'':(' '+tf('aria_locked',carHintText(c))))
+                     +(PREV_CAR===c.id?(' · '+T('aria_preview_on')):''));
       if(idx>0 && un) b.classList.add('special');
       b.addEventListener('click',function(){
         if(!un){
           PREV_CAR=c.id; PREV_COLOR=null;
-          carHint('🔒 미리보기 · '+carHintText(c));
+          carHint(tf('hint_car_locked',carHintText(c)));
           colorHint('');
           hap('wrong'); buildHome(); return;
         }
@@ -6646,12 +7063,12 @@ function buildHome(){
       var b=document.createElement('button');
       b.type='button';
       b.className=(isOn?'on ':'')+(cu?'':'lock')+(isPrev?' prev':'');
-      b.setAttribute('aria-label',cl.label+' '+(jj+1)+'번째 색'+(cu?'':' — 잠김')+(isPrev?' · 미리보기':''));
+      b.setAttribute('aria-label',tf('aria_color',colorName(cl),jj+1)+(cu?'':T('aria_color_locked'))+(isPrev?T('aria_color_preview'):''));
       b.style.background='radial-gradient(circle at 34% 28%,'+shade(cl.hex,0.5)+','+cl.hex+' 52%,'+shade(cl.hex,-0.5)+')';
       b.addEventListener('click',function(){
         if(!cu){
           PREV_COLOR=cl.id;
-          colorHint('🔒 미리보기 · '+shCar.label+' '+(jj+1)+'번째 색 — 완주 1회마다 +1색 (HALF +1색 · FULL +2색)');
+          colorHint(tf('hint_color_locked',carName(shCar),jj+1));
           hap('wrong'); buildHome(); return;
         }
         PREV_COLOR=null; PREV_CAR=null;
@@ -6664,7 +7081,7 @@ function buildHome(){
   for(var k=0;k<PG.KINDS.length;k++){
     (function(kd){
       var kb=chip(kd.label,CFG.kind===kd.id,function(){ CFG.kind=kd.id; saveCfg('kind'); buildHome(); });
-      kb.setAttribute('aria-label',kd.name||kd.label);
+      kb.setAttribute('aria-label',PG.kindName(kd.id));
       kc.appendChild(kb);
     })(PG.KINDS[k]);
   }
@@ -6701,7 +7118,7 @@ function buildHome(){
   var bc=$('#bgmChips'); bc.innerHTML='';
   for(var sname in BGM_STYLES){
     (function(k2){
-      bc.appendChild(chip(BGM_STYLES[k2].label,CFG.style===k2,function(){
+      bc.appendChild(chip(bgmLabel(k2),CFG.style===k2,function(){
         CFG.style=k2; saveCfg('style'); Snd.style=k2;
         buildHome();
         Snd.ensure();
@@ -6714,12 +7131,12 @@ function buildHome(){
   if(!carUnlocked(curCar)){ curCar=highestUnlockedCar(); CFG.car=curCar.id; saveCfg('car'); }
   fitColor(curCar);
   var shCar=stageCar(), shCol=colorOf(PREV_COLOR||CFG.color);
-  $('#carName').textContent=shCar.label+(shCar.icon?' '+shCar.icon:'')+(carUnlocked(shCar)?'':' 🔒');
-  $('#carColor').textContent=shCol.label;
+  $('#carName').textContent=carName(shCar)+(shCar.icon?' '+shCar.icon:'')+(carUnlocked(shCar)?'':' 🔒');
+  $('#carColor').textContent=colorName(shCol);
   var ct=$('#carTag');
-  if(ct) ct.textContent=curCar.label+(curCar.icon?' '+curCar.icon:'')+' · '+colorOf(CFG.color).label;
+  if(ct) ct.textContent=carName(curCar)+(curCar.icon?' '+curCar.icon:'')+' · '+colorName(colorOf(CFG.color));
   var ct2=$('#carTag2');
-  if(ct2) ct2.textContent=shCar.label+(shCar.icon?' '+shCar.icon:'')+' · '+shCol.label;
+  if(ct2) ct2.textContent=carName(shCar)+(shCar.icon?' '+shCar.icon:'')+' · '+colorName(shCol);
   var pb=$('#prevBadge');
   if(pb){ var pv=!!(PREV_CAR||PREV_COLOR); pb.classList.toggle('on',pv); pb.setAttribute('aria-hidden',pv?'false':'true'); }
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
@@ -6728,9 +7145,7 @@ function buildHome(){
   if(ss) ss.textContent=speedOf(CFG.speed).name;
   if(scs) scs.textContent=courseLabel(CFG.course);
   var ru=$('#setupRule');
-  if(ru) ru.innerHTML=isTime60()
-    ? '<b>TIME 60s</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (HALF·FULL에서 해금)'
-    : '<b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회';
+  if(ru) ru.innerHTML=T(isTime60()?'rule_t60':'rule_combo');
   sizeShowcase();
 
   var st=$('#sfxTog');
@@ -6804,9 +7219,10 @@ function bindHapSegs(){
     })(boxes[i]);
   }
 }
-function buildHapSheet(){
+function buildHapSheet(force){
   bindHapSegs();
   var list=$('#hapList');
+  if(list&&force) list.innerHTML='';
   if(list&&!list.children.length){
     var order=['correct','wrong','combo5','finish'];
     for(var i=0;i<order.length;i++){
@@ -6814,7 +7230,7 @@ function buildHapSheet(){
         var info=HAP_INFO[k];
         var b=document.createElement('button');
         b.type='button'; b.setAttribute('data-h',k);
-        b.innerHTML=esc(info.name)+'<em>'+esc(info.desc)+'</em>';
+        b.innerHTML=esc(T(info.name))+'<em>'+esc(T(info.desc))+'</em>';
         b.addEventListener('click',function(){
           Snd.ensure();
           var ok=hap(k);
@@ -6861,7 +7277,7 @@ function refreshBest(){
   el.classList.remove('hide');
   if(CFG.course==='time60'){
     same.sort(time60Order);
-    el.innerHTML='🏆 <b>'+(same[0].passed||0)+' 게이트</b>';
+    el.innerHTML='🏆 <b>'+esc(tf('best_gates',(same[0].passed||0)))+'</b>';
     return;
   }
   same=same.filter(function(r){ return typeof r.net==='number'; });
@@ -7496,7 +7912,7 @@ function setPause(on){
   if(on){
     if(S.phase!=='run'||S.paused||S.resumeT>0) return;
     if((S.pauseCharges||0)<=0){
-      flt('일시정지는 10콤보마다 1회!','small',0);
+      flt(T('flt_pause_locked'),'small',0);
       Snd.tick(false);
       return;
     }
@@ -7610,6 +8026,7 @@ function loop(ts){
 /* ---------- 초기화 ---------- */
 function init(){
   loadCfg();
+  applyStaticLang();          /* EN(기본) 글자로 화면을 먼저 채운다 */
   loadStats();
   try{ seedStatsFromRecords(); }catch(e){}
   fixHapCfg();
@@ -7677,6 +8094,15 @@ function init(){
   $('#hapCloseBtn').addEventListener('click',function(){ closeHapSheet(); },false);
   $('#hapSheet').addEventListener('click',function(e){ if(e.target===this) closeHapSheet(); },false);
   buildHapSheet();
+
+  var langSeg=$('#langSeg');
+  if(langSeg) langSeg.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==langSeg&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b.tagName!=='BUTTON') return;
+    Snd.ensure();
+    setLang(b.getAttribute('data-l'));
+  },false);
 
   $('#sfxTog').addEventListener('click',function(){
     CFG.sfx=(CFG.sfx==='1')?'0':'1'; saveCfg('sfx');
@@ -7810,7 +8236,10 @@ function init(){
     setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60') return false; CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
     setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
-    cfg:function(){ return CFG; }
+    cfg:function(){ return CFG; },
+    lang:function(l){ if(l==='en'||l==='ko') setLang(l); return LANG; },
+    sceneNames:function(){ return PRESETS.map(function(b){ return { ko:b.ko, en:b.en, icon:b.icon }; }); },
+    colorNames:function(){ return COLORS.map(function(c){ return { id:c.id, ko:c.label, en:c.en }; }); }
   };
 
   requestAnimationFrame(loop);
