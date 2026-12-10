@@ -1,0 +1,97 @@
+/* 매쓰드릴레이싱100 — service worker
+   범위: /happystudy/math-racing/
+   · 페이지·음악(bgm)·효과음(sfx)·아이콘을 미리 받아 두어 인터넷 없이도 바로 달릴 수 있습니다.
+   · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
+   · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
+const BASE = '/happystudy/math-racing/';
+const CACHE = 'math-racing-v1';
+const ASSETS = [
+  BASE,
+  BASE + 'index.html',
+  BASE + 'manifest.webmanifest',
+  BASE + 'icons/icon-192.png',
+  BASE + 'icons/icon-512.png',
+  BASE + 'bgm/cute.mp3',
+  BASE + 'bgm/drivingpop.mp3',
+  BASE + 'bgm/exciting.mp3',
+  BASE + 'bgm/happy.mp3',
+  BASE + 'bgm/neon.mp3',
+  BASE + 'bgm/rock.mp3',
+  BASE + 'sfx/cheer_big.mp3',
+  BASE + 'sfx/cheer_mid.mp3',
+];
+
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await Promise.all(
+    ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
+  );
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precache().then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    // 이 앱의 옛 캐시만 정리 (다른 앱 캐시는 건드리지 않음)
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((k) => k !== CACHE && k.indexOf('math-racing-') === 0)
+      .map((k) => caches.delete(k)));
+    await precache();   // 설치 때 못 받은 파일이 있으면 여기서 한 번 더
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf(BASE) !== 0) return;
+
+  // 페이지 이동: 네트워크 우선(2.5초), 실패하면 캐시
+  if (req.mode === 'navigate') {
+    event.respondWith(new Promise((resolve) => {
+      let settled = false;
+      const fallback = () => {
+        if (settled) return;
+        settled = true;
+        caches.match(BASE + 'index.html').then((hit) => resolve(hit || Response.error()));
+      };
+      const timer = setTimeout(fallback, 2500);
+      fetch(req).then((res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(BASE + 'index.html', copy)).catch(() => {});
+        }
+        resolve(res);
+      }).catch(() => {
+        clearTimeout(timer);
+        fallback();
+      });
+    }));
+    return;
+  }
+
+  // 음원은 Range 요청(206)이 올 수 있으니 온전한 200 응답만 캐시에 넣습니다.
+  event.respondWith(
+    caches.match(req, { ignoreVary: true }).then((hit) => {
+      const network = fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
+      if (hit) { network.catch(() => {}); return hit; }
+      return network.catch(() => hit || Response.error());
+    })
+  );
+});
