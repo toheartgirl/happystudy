@@ -274,6 +274,43 @@ body[data-screen="race"] #wordHit.on{display:flex}
   100%{opacity:0;transform:skewX(-6deg) scale(1.16) translateY(-8px)}
 }
 
+/* ---------- 첫 레이스 튜토리얼 카드 ---------- */
+#tut{
+  position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px 16px;
+  background:rgba(4,2,10,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+#tut.on{display:flex}
+.tutCard{
+  width:100%;max-width:336px;border-radius:22px;padding:18px 18px 15px;text-align:center;
+  background:linear-gradient(180deg,rgba(52,30,88,.99),rgba(12,7,24,.995));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 20px 50px rgba(0,0,0,.66),0 0 34px rgba(255,46,126,.24),inset 0 1px 0 rgba(255,255,255,.14);
+  animation:shUp .26s cubic-bezier(.2,1.1,.35,1);
+}
+.tutK{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;letter-spacing:2.4px;color:#ff9ec4;text-transform:uppercase}
+.tutCard h3{margin:3px 0 10px;font-family:'Black Han Sans','Pretendard',sans-serif;font-weight:400;font-size:22px;letter-spacing:-.5px}
+.tutCard p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#dcd3f2;font-weight:600}
+.tutCard p b{color:#ffe066}
+.tutCard .tutSub{font-size:11.5px;color:#a99ec7;font-weight:700;margin-bottom:12px}
+#tutGo{
+  width:100%;min-height:46px;border-radius:14px;font-family:'Black Han Sans','Pretendard',sans-serif;font-size:19px;color:#fff;
+  background:linear-gradient(180deg,#ff4f9b,#c1106a 60%,#8d0a4e);border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 5px 0 #5b0633,0 12px 26px rgba(255,46,126,.4),inset 0 1px 0 rgba(255,255,255,.4);
+}
+#tutGo:active{transform:translateY(3px);box-shadow:0 2px 0 #5b0633}
+
+/* ---------- 일시정지 중 문제 가리기 · 재개 카운트다운 ---------- */
+body.hideQ #qBanner,body.hideQ #ansPanel,body.hideQ #hudTop{filter:blur(9px);opacity:.5;pointer-events:none;transition:filter .18s,opacity .18s}
+#resumeCd{position:fixed;inset:0;z-index:19;display:none;align-items:center;justify-content:center;pointer-events:none}
+#resumeCd.on{display:flex}
+#resumeCd b{
+  font-family:'Black Han Sans','Pretendard',sans-serif;font-weight:400;font-size:clamp(74px,27vw,150px);line-height:1;color:#fff;
+  text-shadow:-3px -3px 0 #2a0522,3px -3px 0 #2a0522,-3px 3px 0 #2a0522,3px 3px 0 #2a0522,0 6px 0 rgba(0,0,0,.45),0 0 40px rgba(255,46,126,.85);
+  animation:rsPop .9s ease-out forwards;
+}
+#resumeCd b.go{color:#f2fff6;text-shadow:-3px -3px 0 #023018,3px -3px 0 #023018,-3px 3px 0 #023018,3px 3px 0 #023018,0 6px 0 rgba(0,40,20,.5),0 0 46px rgba(40,255,140,1)}
+@keyframes rsPop{0%{transform:scale(1.7);opacity:0}22%{transform:scale(1);opacity:1}78%{transform:scale(1);opacity:1}100%{transform:scale(.88);opacity:0}}
+
 /* ---------- screens ---------- */
 .screen{
   position:fixed;inset:0;z-index:20;display:none;flex-direction:column;
@@ -347,6 +384,12 @@ h1 em{
 .titleChip em{flex-basis:100%;font-style:normal;font-size:10.5px;font-weight:700;color:#b6acd4}
 .rtChip{display:inline-flex;align-items:center;gap:6px;margin:2px 0 6px;padding:4px 10px;border-radius:999px;
   font-size:11.5px;font-weight:800;color:#ffe9c2;background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.42)}
+.rNewRec{display:none;margin:2px auto 6px;padding:5px 18px;border-radius:999px;
+  font-family:'Barlow Condensed','Black Han Sans','Pretendard',sans-serif;font-weight:900;font-size:21px;letter-spacing:.4px;color:#3a1a00;
+  background:linear-gradient(180deg,#fff8cf,#ffc93c 52%,#ff9a1f);border:2px solid #fff;
+  box-shadow:0 0 26px rgba(255,201,60,.8),0 4px 0 rgba(120,60,0,.42),inset 0 1px 0 #fff}
+.rNewRec.on{display:inline-block;animation:recPulse 1.1s ease-out 2}
+@keyframes recPulse{0%{transform:scale(.78)}52%{transform:scale(1.09)}100%{transform:scale(1)}}
 .rtChip.new{background:linear-gradient(135deg,rgba(255,201,60,.3),rgba(255,46,126,.22));border-color:#ffd166;color:#fff;
   animation:rtPulse 1.2s ease-out 2}
 @keyframes rtPulse{0%{transform:scale(.9)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -740,6 +783,17 @@ h1 em{
 <div id="confetti" aria-hidden="true"></div>
 <div id="bigBan" aria-hidden="true"><div class="bb"><b></b><em></em></div></div>
 <div id="wordHit" aria-hidden="true"><b></b></div>
+<div id="tut" aria-hidden="true">
+  <div class="tutCard">
+    <div class="tutK">첫 레이스 안내</div>
+    <h3>이렇게 달려요!</h3>
+    <p>🏁 게이트 전에 맞히면 <b>그대로 질주!</b></p>
+    <p>❌ 틀리면 <b>+1초</b>, 잠깐 멈춤</p>
+    <p class="tutSub">맞히는 순간 다음 게이트 문제가 바로 떠요.</p>
+    <button type="button" id="tutGo">출발!</button>
+  </div>
+</div>
+<div id="resumeCd" aria-hidden="true"><b>2</b></div>
 <div id="countdown" aria-hidden="true"><span class="cdLamps"><i></i><i></i><i></i></span><b>3</b></div>
 
 <div id="ansPanel">
@@ -821,7 +875,7 @@ h1 em{
         <div class="carHint" id="carHint"></div>
         <div class="lab">차종 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 순서대로 해금</small></div>
         <div class="chips" id="carChips"></div>
-        <div class="lab">색상 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 완주할 때마다 하나씩</small></div>
+        <div class="lab">색상 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 완주로 차례로</small></div>
         <div class="sw" id="colorRow"></div>
         <div class="carHint" id="colorHint"></div>
         <div class="titleNext" id="unlockNext"></div>
@@ -857,6 +911,7 @@ h1 em{
         <div class="togRow"><span>진동 테스트 <small>패턴을 바로 느껴보기</small></span><button class="ghost sm" id="hapTestBtn">열기</button></div>
         <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
         <p class="rule"><b>콤보 보너스</b> · 5연속 −5초 / 10연속 −10초 / 20연속 −20초 / 50연속 −30초 / 80연속 −60초 / 100연속 −100초</p>
+        <p class="rule"><b>일시정지</b> · 10·20·30… 콤보마다 ⏸ +1 (일시정지 중엔 문제를 가려요)</p>
       </section>
     </div>
   </div>
@@ -896,6 +951,7 @@ h1 em{
   <div class="rcard">
     <div class="rflag">FINISH LINE</div>
     <div class="rtChip" id="rTitleChip"></div>
+    <div class="rNewRec" id="rNewRec">🏆 NEW RECORD!</div>
     <div class="rtitle">🏁 결승선 통과!</div>
     <div class="rnet" id="rNet">0:00.0</div>
     <div class="rnetLab">최종 기록 (주행 + 오답 − 콤보 보너스)</div>
@@ -1051,23 +1107,23 @@ function seedStatsFromRecords(){
 var CAR_TYPES=[
   { id:'truck',  label:'트럭',     note:'적재함 + 이중 뒷바퀴 · 기본 해금' },
   { id:'suv',    label:'SUV',      note:'높은 차체 + 루프랙·스페어',
-    req:{ stat:'races', need:1,  tip:'레이스 1판을 완주하면 해금!' } },
+    req:{ stat:'races', need:2,  tip:'완주 2회면 해금! (100문 1판 · 50문 2판)' } },
   { id:'sedan',  label:'세단',     note:'깔끔한 3박스 루프',
-    req:{ stat:'races', need:2, tip:'레이스 2판을 완주하면 해금!' } },
+    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (100문 2판 · 50문 4판)' } },
   { id:'coupe',  label:'쿠페',     note:'흐르는 지붕선 + 듀얼 머플러',
-    req:{ stat:'races', need:3, tip:'레이스 3판을 완주하면 해금!' } },
+    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (100문 3판 · 50문 6판)' } },
   { id:'sports', label:'스포츠카', note:'낮고 넓은 차체 + 대형 리어윙',
-    req:{ stat:'races', need:4,  tip:'레이스 4판을 완주하면 해금!' } },
+    req:{ stat:'races', need:8,  tip:'완주 8회면 해금! (100문 4판 · 50문 8판)' } },
   { id:'race',   label:'레이싱카', note:'오픈휠 F1 · 휠 노출',
-    req:{ stat:'races', need:5, tip:'레이스 5판을 완주하면 해금!' } },
+    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (100문 5판 · 50문 10판)' } },
   { id:'muscle', label:'머슬카',   note:'묵직한 차체 + 트윈 스트라이프',
-    req:{ stat:'races', need:6, tip:'레이스 6판을 완주하면 해금!' } },
+    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (100문 6판 · 50문 12판)' } },
   { id:'cat',    label:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀',
-    req:{ stat:'races', need:7,  tip:'레이스 7판을 완주하면 해금!' } },
+    req:{ stat:'races', need:14,  tip:'완주 14회면 해금! (100문 7판 · 50문 14판)' } },
   { id:'ship',   label:'우주선', icon:'🚀', note:'은하수 부스터 + 별빛 꼬리',
-    req:{ stat:'races', need:8, tip:'레이스 8판을 완주하면 해금!' } },
+    req:{ stat:'races', need:16, tip:'완주 16회면 해금! (100문 8판 · 50문 16판)' } },
   { id:'goldf1', label:'황금 F1', icon:'👑', note:'전설의 황금 머신', fixed:'#ffc93c',
-    req:{ stat:'races', need:9, tip:'레이스 9판을 완주하면 해금!' } }
+    req:{ stat:'races', need:18, tip:'완주 18회면 해금! (100문 9판 · 50문 18판)' } }
 ];
 /* 테스터 모드(tester.html)의 '전체 해금' 스위치 — 일반 앱에서는 항상 false */
 function testUnlockAll(){ return !!(window.__TESTER&&window.__TESTER.unlockAll); }
@@ -1108,7 +1164,7 @@ var TITLES=[
   { id:'fast',      label:'번개 드라이버', icon:'⚡', tip:'누적 100문제 해결',  req:{ stat:'solved',  need:100 } },
   { id:'speedking', label:'암산 스피드왕', icon:'🏎️', tip:'20콤보 달성',     req:{ stat:'combo',   need:20 } },
   { id:'flawless',  label:'무결점 레이서', icon:'💎', tip:'오답 0으로 완주',    req:{ stat:'perfect', need:1 } },
-  { id:'veteran',   label:'완주 베테랑',   icon:'🎖️', tip:'레이스 5판 완주',    req:{ stat:'races',   need:5 } },
+  { id:'veteran',   label:'완주 베테랑',   icon:'🎖️', tip:'완주 10회(100문 5판)', req:{ stat:'races',   need:10 } },
   { id:'legend',    label:'100콤보 전설',  icon:'🏆', tip:'100콤보 달성',     req:{ stat:'combo',   need:100 } }
 ];
 function titleUnlocked(t){ return !t.req || (ST[t.req.stat]||0)>=t.req.need || testUnlockAll(); }
@@ -1125,19 +1181,19 @@ function nextTitle(){
 var COLORS=[
   { id:'pink',    label:'핑크',      hex:'#ff2e7e' },
   { id:'red',     label:'레드',      hex:'#ef4444',
-    req:{ stat:'races', need:1, tip:'레이스 1판을 완주하면 해금!' } },
+    req:{ stat:'races', need:2, tip:'완주 2회면 해금! (100문 1판 · 50문 2판)' } },
   { id:'amber',   label:'앰버',      hex:'#fbbf24',
-    req:{ stat:'races', need:2, tip:'레이스 2판을 완주하면 해금!' } },
+    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (100문 2판 · 50문 4판)' } },
   { id:'cyan',    label:'시안',      hex:'#22d3ee',
-    req:{ stat:'races', need:3, tip:'레이스 3판을 완주하면 해금!' } },
+    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (100문 3판 · 50문 6판)' } },
   { id:'lime',    label:'라임',      hex:'#a3e635',
-    req:{ stat:'races', need:4, tip:'레이스 4판을 완주하면 해금!' } },
+    req:{ stat:'races', need:8, tip:'완주 8회면 해금! (100문 4판 · 50문 8판)' } },
   { id:'violet',  label:'바이올렛',  hex:'#a78bfa',
-    req:{ stat:'races', need:5, tip:'레이스 5판을 완주하면 해금!' } },
+    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (100문 5판 · 50문 10판)' } },
   { id:'pearl',   label:'펄 화이트', hex:'#e8eaf6',
-    req:{ stat:'races', need:6, tip:'레이스 6판을 완주하면 해금!' } },
+    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (100문 6판 · 50문 12판)' } },
   { id:'midnight',label:'미드나잇',  hex:'#3b5aa8',
-    req:{ stat:'races', need:7, tip:'레이스 7판을 완주하면 해금!' } }
+    req:{ stat:'races', need:14, tip:'완주 14회면 해금! (100문 7판 · 50문 14판)' } }
 ];
 function colorUnlocked(c){
   if(testUnlockAll()) return true;
@@ -4105,7 +4161,7 @@ function drawShatter(cx,y,gh,span,sh){
    ================================================================ */
 var P={ z:0, x:0, speed:0, lean:0, bounce:0, sky:0, brake:false };
 var S={
-  screen:'home', phase:'idle', paused:false,
+  screen:'home', phase:'idle', paused:false, tut:false, resumeT:0, resumeN:0,
   gates:[], qIdx:0, pIdx:0, hold:null, holdBack:1200, finishSeg:0,
   elapsed:0, bonus:0, combo:0, bestCombo:0, stops:0, finalElapsed:0,
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
@@ -5580,14 +5636,15 @@ function buildGates(){
 function startRace(){
   SPEED=speedOf(CFG.speed);
   buildGates();
-  buildTrack();
-  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
+  buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
   S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.combo=0; S.bestCombo=0; S.stops=0;
   S.stopFlag=false; S.lastRec=null; S.lastHud=0; S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
+  S.resumeT=0; S.resumeN=0; S.tut=!tutSeen();
+  document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
   S.carSnap={};
   for(var ci=0;ci<CAR_TYPES.length;ci++){ var cs=CAR_TYPES[ci]; if(cs.req) S.carSnap[cs.id]=carUnlocked(cs); }
@@ -5597,8 +5654,8 @@ function startRace(){
   $('#pause').classList.remove('on');
   document.body.setAttribute('data-screen','race');
   sizeCanvas(); measurePanel();
-  cdShow('3');
-  Snd.cdBeep(3);
+  if(S.tut) showTut();
+  else { cdShow('3'); Snd.cdBeep(3); }
   showProblem();
   updateHud(true);
   paintSceneTag(PRESETS[SCENES[0].pi],0);
@@ -5719,16 +5776,12 @@ function checkCombo(){
     var chip=$('#hBonus');
     chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop');
   }
-  /* 10콤보마다 일시정지 1회 */
+  /* 10콤보마다 일시정지 1회 (10·20·30·40… 계속 쌓임) */
   if(S.combo>0 && S.combo%10===0){
-    if(S.pauseCharges<3){
-      S.pauseCharges++;
-      paintPauseBtn();
-      flt('⏸ +1','mint',0);
-      Snd.tick(true);
-    } else {
-      flt('⏸ MAX','small',0);
-    }
+    S.pauseCharges=(S.pauseCharges||0)+1;
+    paintPauseBtn();
+    flt('⏸ +1','mint',0);
+    Snd.tick(true);
   }
 }
 
@@ -5951,6 +6004,24 @@ function finishRace(){
 }
 
 function update(dt){
+  if(S.tut) return;                      /* 첫 레이스 안내 카드를 읽는 동안은 완전 정지 */
+  if(S.resumeT>0){
+    /* 재개 카운트다운: 이 2초 동안 타이머·주행 모두 멈춰 있어 시간 이득/손해가 없다 */
+    S.resumeT-=dt;
+    var rn=Math.ceil(Math.max(0,S.resumeT)-0.0001);
+    if(rn!==S.resumeN){
+      S.resumeN=rn;
+      if(rn>0) resumeShow(String(rn));
+      else {
+        resumeShow('GO!');
+        S.paused=false;
+        document.body.classList.remove('hideQ');
+        if(CFG.bgm==='1') bgmStart();
+        setTimeout(hideResume,420);
+      }
+    }
+    return;
+  }
   if(S.paused) return;
   if(S.surge>0) S.surge=Math.max(0,S.surge-dt);
   if(S.turbo>0) S.turbo=Math.max(0,S.turbo-dt);
@@ -6110,6 +6181,7 @@ function showResult(){
             car:CFG.car, color:CFG.color, date:Date.now(), course:CFG.course, gates:S.gates.length };
   var before=loadRecords().filter(function(r){ return r.kind===rec.kind&&r.level===rec.level&&r.speed===rec.speed&&(r.course||'100')===rec.course; });
   before.sort(function(a,b){ return a.net-b.net; });
+  var prevBest=before.length?before[0].net:null;
   var rank=1;
   for(var i=0;i<before.length;i++) if(before[i].net<rec.net) rank++;
   var key=saveRecord(rec);
@@ -6130,6 +6202,8 @@ function showResult(){
   else line='같은 모드 '+(same.findIndex(function(r){ return r._k===key; })+1)+'위 / '+same.length+'개 기록';
   if(myAll>0) line+=' · 전체 '+myAll+'위';
   $('#rRank').textContent=line;
+  var nrb=$('#rNewRec');
+  if(nrb) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
   renderUnlocks();
   renderReview();
   refreshBest();
@@ -6368,7 +6442,7 @@ function buildHome(){
       b.setAttribute('aria-label',c.label+(cu?'':' — 잠김, '+(c.req?c.req.tip:'')));
       b.style.background='radial-gradient(circle at 34% 28%,'+shade(c.hex,0.5)+','+c.hex+' 52%,'+shade(c.hex,-0.5)+')';
       b.addEventListener('click',function(){
-        if(!cu){ colorHint(c.req.tip+' ('+colorProgress(c)+'판)'); hap('wrong'); return; }
+        if(!cu){ colorHint(c.req.tip+' ('+colorProgress(c)+'완주)'); hap('wrong'); return; }
         CFG.color=c.id; saveCfg('color'); colorHint(''); buildHome();
       },false);
       cr.appendChild(b);
@@ -6430,7 +6504,7 @@ function buildHome(){
   if(un){
     var nc=nextCarLocked(), ncol=nextColorLocked(), ul=[];
     if(nc) ul.push('🚗 다음 차 · <b>'+esc(nc.label)+'</b> — '+esc(nc.req.tip)+' ('+carProgress(nc)+carStatUnit(nc)+')');
-    if(ncol) ul.push('🎨 다음 색상 · <b>'+esc(ncol.label)+'</b> — '+esc(ncol.req.tip)+' ('+colorProgress(ncol)+'판)');
+    if(ncol) ul.push('🎨 다음 색상 · <b>'+esc(ncol.label)+'</b> — '+esc(ncol.req.tip)+' ('+colorProgress(ncol)+'완주)');
     un.innerHTML=ul.length?ul.join('<br>'):'<b>모든 차와 색상 해금! 🏆</b> 최고의 드라이버예요';
   }
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
@@ -7138,7 +7212,8 @@ function drawMiniShow(t){
 
 /* ---------- 화면 전환 ---------- */
 function goHome(){
-  S.phase='idle'; S.paused=false;
+  S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
+  hideTut(); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
   $('#pause').classList.remove('on');
@@ -7152,9 +7227,30 @@ function showBoard(){
 function closeBoard(){
   closeSheet('boardSheet');
 }
+/* ---------- 첫 레이스 튜토리얼 · 재개 카운트다운 ---------- */
+var TUT_KEY='mdr_tut_seen';
+function tutSeen(){
+  if(window.__TESTER) return true;          /* 테스터 페이지에서는 안내 카드를 건너뛴다 */
+  try{ return localStorage.getItem(TUT_KEY)==='1'; }catch(e){ return true; }
+}
+function markTutSeen(){ try{ localStorage.setItem(TUT_KEY,'1'); }catch(e){} }
+function showTut(){ var el=$('#tut'); if(el) el.classList.add('on'); }
+function hideTut(){ var el=$('#tut'); if(el) el.classList.remove('on'); }
+function resumeShow(txt){
+  var el=$('#resumeCd'); if(!el) return;
+  var b=el.querySelector('b');
+  if(b){
+    b.textContent=txt;
+    b.classList.toggle('go',txt==='GO!');
+    b.style.animation='none'; void b.offsetWidth; b.style.animation='';
+  }
+  el.classList.add('on');
+}
+function hideResume(){ var el=$('#resumeCd'); if(el) el.classList.remove('on'); }
+
 function setPause(on){
   if(on){
-    if(S.phase!=='run'||S.paused) return;
+    if(S.phase!=='run'||S.paused||S.tut||S.resumeT>0) return;
     if((S.pauseCharges||0)<=0){
       flt('일시정지는 10콤보마다 1회!','small',0);
       Snd.tick(false);
@@ -7163,14 +7259,17 @@ function setPause(on){
     S.pauseCharges--;
     S.paused=true;
     $('#pause').classList.add('on');
+    document.body.classList.add('hideQ');   /* 문제는 가려서 일시정지로 미리 풀 수 없게 */
     paintPauseBtn();
     bgmStop(); Snd.engine(0,false);
   }
   else {
-    if(!S.paused) return;
-    S.paused=false;
+    if(!S.paused || S.resumeT>0) return;
+    /* 질문은 계속 가린 채 2… 1… GO! 뒤에 재개 — 그동안 타이머·주행 모두 멈춤 */
+    S.resumeT=2.0; S.resumeN=2;
     $('#pause').classList.remove('on');
-    if(CFG.bgm==='1') bgmStart();
+    resumeShow('2');
+    Snd.tick(true);
   }
 }
 
@@ -7244,7 +7343,7 @@ function loop(ts){
   var t=ts/1000;
   var scr=document.body.getAttribute('data-screen');
   if(scr==='race'){
-    if(!S.paused && !S.frozen) update(dt);
+    if(!S.frozen) update(dt);
     drawScene(t);
     drawPlayerCar(t);
     updateHud(false);
@@ -7320,6 +7419,10 @@ function init(){
   },false);
   bindHapSegs();
   $('#hapTestBtn').addEventListener('click',function(){ Snd.ensure(); openHapSheet(); },false);
+  $('#tutGo').addEventListener('click',function(){
+    markTutSeen(); S.tut=false; hideTut();
+    cdShow('3'); Snd.cdBeep(3);
+  },false);
   $('#hapCloseBtn').addEventListener('click',function(){ closeHapSheet(); },false);
   $('#hapSheet').addEventListener('click',function(e){ if(e.target===this) closeHapSheet(); },false);
   buildHapSheet();
@@ -7341,7 +7444,7 @@ function init(){
   window.addEventListener('orientationchange',function(){ setTimeout(function(){ sizeCanvas(); measurePanel(); sizeShowcase(); },240); },false);
   document.addEventListener('visibilitychange',function(){
     if(document.hidden && S.phase==='run' && !S.paused){
-      S.paused=true; $('#pause').classList.add('on'); paintPauseBtn();
+      S.paused=true; $('#pause').classList.add('on'); document.body.classList.add('hideQ'); paintPauseBtn();
       bgmStop(); Snd.engine(0,false);
     }
   },false);
