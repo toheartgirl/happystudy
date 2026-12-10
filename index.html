@@ -244,5 +244,14 @@
   <footer>해피스터디 · made for one happy study desk</footer>
 
 </div>
+
+<script>
+  // 허브도 오프라인에서 열리도록 (그리고 옛 루트 체스 캐시를 한 번 정리하도록)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>
