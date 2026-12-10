@@ -245,6 +245,53 @@
   .pbody.verse{white-space:pre-wrap;line-height:1.95;font-size:16px}
   .pbody.verse .stanza{margin-bottom:1.1em}
 
+  /* ---------- 지문 출처 · 배경지식 카드 ---------- */
+  .passage h3{margin:0 0 5px}
+  .psource{
+    margin:0 0 13px;padding-bottom:9px;border-bottom:1px dashed var(--line);
+    font-family:var(--mono);font-size:10.5px;line-height:1.55;letter-spacing:.01em;
+    color:var(--muted);overflow-wrap:anywhere;
+  }
+  .psource::before{content:"출처";margin-right:6px;letter-spacing:.06em;color:var(--navy);opacity:.75}
+  .psource[hidden]{display:none}
+
+  .fb-more{margin:0 0 12px}
+  .fb-more[hidden]{display:none}
+  .further{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    background:linear-gradient(180deg,var(--navy-tint),var(--card) 62%);
+  }
+  .further summary{
+    display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;
+    padding:11px 13px;font-family:var(--sans);font-size:12.5px;font-weight:700;
+    color:var(--navy);letter-spacing:-.005em;
+  }
+  .further summary::-webkit-details-marker{display:none}
+  .further summary .f-ico{font-size:13px;line-height:1}
+  .further summary .f-arrow{
+    margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);
+    transition:transform .16s ease;
+  }
+  .further[open] summary .f-arrow{transform:rotate(90deg)}
+  .further .f-body{padding:2px 13px 13px;border-top:1px dashed var(--line)}
+  .f-title{
+    margin:11px 0 7px;font-family:var(--serif);font-size:13.5px;font-weight:700;
+    letter-spacing:-.01em;color:var(--ink);
+  }
+  .f-list{margin:0;padding-left:17px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+  .f-list li{margin:0 0 7px;overflow-wrap:anywhere}
+  .f-list li:last-child{margin-bottom:0}
+  .f-concepts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px}
+  .f-clabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);margin-right:1px}
+  .f-chip{
+    font-family:var(--sans);font-size:11.5px;letter-spacing:-.01em;
+    padding:3px 9px;border-radius:20px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink-2);line-height:1.5;
+  }
+  button.f-chip{cursor:pointer;border-color:var(--navy-2)}
+  button.f-chip:active{transform:translateY(1px)}
+  .f-chip.term-link{text-decoration:none}
+
   .mk{
     background-image:linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 94%, transparent 94%);
     background-repeat:no-repeat;background-size:100% 100%;
@@ -709,6 +756,7 @@
         </div>
         <div class="passage-inner">
           <h3 id="pTitle">제목</h3>
+          <p class="psource" id="pSource"></p>
           <div class="pbody" id="pBody"></div>
         </div>
       </article>
@@ -731,6 +779,7 @@
             <span class="fb-tag soft">오답 정리</span>
             <p id="fbNote"></p>
           </div>
+          <div class="fb-more" id="fbMore" hidden></div>
           <button class="primary" id="nextBtn" type="button">다음 문제</button>
         </div>
       </div>
@@ -822,13 +871,15 @@ const AREAS = [
   groups:[
     {
       passage:{type:'설명문', title:'우리 몸의 시계, 하루를 새기는 법',
+      source:'자체 창작 학습 지문 · 생명과학/수면 리듬',
       body:`우리 몸속에는 24시간을 주기로 움직이는 시계가 있다. 뇌의 시교차상핵에 자리한 이 시계는 체온과 호르몬, 졸음의 리듬을 조율하며 하루의 순서를 정한다.
 
 몸속 시계를 가장 강하게 조정하는 신호는 다름 아닌 빛이다. 아침 햇빛을 받으면 시계는 하루의 시작을 알아차리고, 밤이 되면 잠을 부르는 멜라토닌의 분비를 늘린다. 문제는 그 빛이 늘 자연의 빛은 아니라는 데 있다. 밤늦게까지 켜 두는 형광등과 화면의 푸른 빛은 시계에 아침이 왔다고 잘못 알려 멜라토닌의 분비를 미루고, 잠드는 시각을 조금씩 뒤로 밀어낸다.
 
 그 결과 생기는 것이 <span class="mk"><i>㉠</i>사회적 시차</span>다. 평일에는 이른 알람에 맞춰 몸을 일으키고 주말에는 밀린 잠을 몰아 자는 생활이 되풀이되면, 몸속 시계는 매주 두 번씩 비행기를 타고 시간대를 옮겨 다니는 것과 비슷한 혼란을 겪는다.
 
-몸속 시계를 건강하게 지키는 방법은 의외로 단순하다. 아침에는 되도록 밝은 빛을 받고, 밤에는 빛을 줄이며, 잠드는 시각과 일어나는 시각의 간격을 크게 벌리지 않는 것이다.`},
+몸속 시계를 건강하게 지키는 방법은 의외로 단순하다. 아침에는 되도록 밝은 빛을 받고, 밤에는 빛을 줄이며, 잠드는 시각과 일어나는 시각의 간격을 크게 벌리지 않는 것이다.`,
+      further:{title:'24시간을 새기는 몸속 시계', points:['하루 주기를 만드는 유전자를 밝혀낸 제프리 홀·마이클 로스배시·마이클 영은 2017년 노벨 생리의학상을 받았어요. 시계는 뇌 한 곳에만 있는 것이 아니라 몸의 세포 곳곳에서 작동합니다.','빛의 밝기는 룩스(lux)로 재요. 흐린 날 야외는 1만 룩스가 넘지만 밤의 실내는 수십 룩스에 그쳐요. 그래서 아침 햇빛 몇 분이 실내 불빛 몇 시간보다 시계를 잘 맞춥니다.','잠드는 시각이 매일 조금씩 밀리는 생활이 이어지면 낮에 졸음이 쏟아지고 밤에는 잠이 잘 오지 않는 악순환이 생겨요.'], concepts:['생체 리듬','멜라토닌','룩스(lux)']}},
       questions:[
         {id:'r1q1', tag:'주제', q:'윗글의 주제로 가장 적절한 것은?',
          choices:[
@@ -863,6 +914,7 @@ const AREAS = [
     },
     {
       passage:{type:'논설문', title:'허물 것인가, 고칠 것인가',
+      source:'자체 창작 학습 지문 · 사회/도시와 주거',
       body:`낡은 동네를 어떻게 다룰 것인가를 두고 두 가지 길이 있다. 하나는 모두 헐고 새로 짓는 재개발이고, 다른 하나는 지금의 사람과 골목을 살려 고쳐 쓰는 재생이다.
 
 재개발은 짧은 시간에 많은 집을 공급한다는 장점이 있지만, 그 땅에 살던 사람들이 다른 곳으로 밀려나는 일이 잦다. 반대로 재생은 시간이 오래 걸리고 성과가 눈에 잘 띄지 않는다.
@@ -871,7 +923,8 @@ const AREAS = [
 
 <span class="mk mint"><i>[A]</i>결국 우리가 물어야 할 것은 \'허물 것인가 고칠 것인가\'가 아니라 \'누가 이 동네에 계속 살 수 있는가\'이다.</span> 어떤 방식을 택하든, 그 변화의 이익이 그곳에 살아온 사람에게 먼저 돌아가도록 하는 장치가 함께 마련되어야 한다. 장기 임대료를 묶어 두는 협약이나 세입자의 우선권 같은 제도가 그것이다.
 
-그 장치가 없다면 재개발이든 재생이든 이름만 다를 뿐, 같은 사람들을 밀어내는 일이 되풀이될 것이다.`},
+그 장치가 없다면 재개발이든 재생이든 이름만 다를 뿐, 같은 사람들을 밀어내는 일이 되풀이될 것이다.`,
+      further:{title:'도시를 고치는 두 가지 방법', points:['젠트리피케이션이라는 말은 1964년 영국 사회학자 루스 글래스가 런던의 낡은 주택가가 값비싼 동네로 바뀌는 모습을 두고 처음 쓴 것으로 전해져요.','우리나라에서도 임대료가 오른 상권에서 오래된 가게가 밀려나는 문제가 생기자, 지자체가 임대료를 정해 두는 상생 협약과 조례를 만들었어요.','재개발은 허물고 새로 짓기, 도시재생은 지금의 사람과 골목을 살려 고치기로 기억하면 구분이 쉬워요. 두 방식 모두 장점과 한계를 함께 가지고 있습니다.'], concepts:['젠트리피케이션','도시재생','상생 협약']}},
       questions:[
         {id:'r2q1', tag:'전개 방식', q:'윗글의 전개 방식으로 가장 적절한 것은?',
          choices:[
@@ -907,15 +960,17 @@ const AREAS = [
     },
     {
       passage:{type:'설명문', title:'습지, 탄소를 품는 땅',
+      source:'자체 창작 학습 지문 · 환경/지구과학',
       body:`습지는 물에 잠긴 땅이다. 그런데 이 땅은 같은 넓이의 숲보다 몇 배나 많은 탄소를 품고 있다.
 
 습지의 식물은 자라면서 공기 중의 이산화탄소를 몸으로 받아들이고, 겨울이면 시들어 땅으로 가라앉는다. 여느 땅이라면 이 잎과 줄기가 미생물에 의해 빠르게 분해되어 탄소가 다시 공기로 돌아가겠지만, 습지는 그렇지 않다. 물에 잠겨 산소가 거의 없는 환경에서는 분해가 아주 느리게 일어나기 때문이다.
 
-이렇게 오랜 시간 쌓인 식물의 잔해가 진흙처럼 두껍게 굳은 것을 이탄이라 하는데, 그 속에는 수천 년 동안 가둔 탄소가 들어 있다. 이처럼 바다와 습지가 흡수해 저장하는 탄소를 <span class="mk"><i>㉠</i>블루카본</span>이라 부른다.
+이렇게 오랜 시간 쌓인 식물의 잔해가 진흙처럼 두껍게 굳은 것을 이탄이라 하는데, 그 속에는 수천 년 동안 가둔 탄소가 들어 있다. 갯벌과 맹그로브 숲처럼 바닷가에 있는 땅도 이와 비슷하게 탄소를 오래 가두는데, 이렇게 바다와 바닷가 습지가 흡수해 저장하는 탄소를 <span class="mk"><i>㉠</i>블루카본</span>이라 부른다.
 
 문제는 이런 습지가 계속 줄고 있다는 점이다. 매립과 개발로 물길이 끊기고 땅이 마르면, 습지는 탄소를 품는 대신 품고 있던 탄소를 한꺼번에 내뿜는 존재로 바뀐다.
 
-습지를 지키는 일은 곧 하늘로 새어 나갈 탄소를 땅에 붙잡아 두는 일이다.`},
+습지를 지키는 일은 곧 하늘로 새어 나갈 탄소를 땅에 붙잡아 두는 일이다.`,
+      further:{title:'탄소를 가두는 땅, 습지와 갯벌', points:['블루카본이라는 말은 2009년 유엔 환경 보고서를 거치며 널리 퍼졌어요. 블루는 바다를 뜻하는 영어 blue에서 왔습니다.','이탄습지는 세계 육지의 3퍼센트쯤인데도 토양에 있는 탄소의 30퍼센트가량을 담고 있어요. 그래서 습지는 넓이만으로 그 가치를 재기 어려운 땅입니다.','우리나라에는 우포늪(1998년 람사르 습지로 등록)과 순천만 갯벌처럼 탄소를 가두는 습지가 있어요.'], concepts:['블루카본','이탄','람사르 협약']}},
       questions:[
         {id:'r3q1', tag:'핵심 내용', q:'윗글의 핵심 내용으로 가장 적절한 것은?',
          choices:[
@@ -929,13 +984,13 @@ const AREAS = [
          note:'②③⑤는 글에 나오지 않거나 한 낱말만 스치는 수준이고, ④는 넓이가 아니라 저장량의 문제이므로 핵심에서 벗어난다.'},
         {id:'r3q2', tag:'지시 대상', q:'㉠\'블루카본\'이 가리키는 것으로 가장 적절한 것은?',
          choices:[
-           '바다와 습지가 흡수해 저장하는 탄소',
+           '바다와 바닷가 습지가 흡수해 저장하는 탄소',
            '물속에서 자라는 식물의 총칭',
            '습지에 쌓여 굳은 이탄 그 자체',
            '이산화탄소가 물에 녹아 생긴 산성 물질',
            '파란 빛을 띠는 탄소 화합물'],
          a:0,
-         why:'바로 앞 문장에서 \'바다와 습지가 흡수해 저장하는 탄소\'라고 했고, 이어서 \'이처럼 … 를 ㉠이라 부른다\'라고 했으므로 ㉠은 그 탄소를 가리킨다.',
+         why:'바로 앞 문장에서 \'바다와 바닷가 습지가 흡수해 저장하는 탄소\'라고 했고, 이어서 \'이렇게 … 를 ㉠이라 부른다\'라고 했으므로 ㉠은 그 탄소를 가리킨다.',
          note:'③의 이탄은 탄소를 담고 있는 흙이지 탄소 자체가 아니며, ②④⑤는 \'블루\'라는 말에서 연상될 수 있는 표현일 뿐 글의 설명과 다르다.'},
         {id:'r3q3', tag:'추론', q:'습지가 마르면 오히려 더 많은 탄소가 배출되는 까닭으로 가장 적절한 것은?',
          choices:[
@@ -951,13 +1006,15 @@ const AREAS = [
     },
     {
       passage:{type:'논설문', title:'알고리즘이 고르는 세상',
+      source:'자체 창작 학습 지문 · 매체/정보 사회',
       body:`우리가 보는 영상과 기사는 대부분 추천 알고리즘이 골라 준 것이다. 알고리즘은 내가 무엇을 오래 보았는지, 어디에서 멈추었는지를 기록하고 그와 비슷한 것들을 계속 보여 준다.
 
 이 방식은 편리하지만 한 가지 위험이 있다. 비슷한 내용만 반복해서 접하면 내가 이미 믿는 것이 더 옳아 보이고, 다른 쪽의 이야기는 점점 보이지 않게 된다. 서로 다른 정보가 차단벽을 사이에 두고 갇혀 있다는 뜻에서 이것을 필터 버블이라 부른다.
 
 문제는 사람들이 이 상태를 알아차리기 어렵다는 점이다. 내 화면 안에서는 세상이 모두 같은 방향으로 흐르는 것처럼 보이기 때문이다. 그래서 필터 버블을 깨는 일을 알고리즘이 알아서 해 주기는 어렵다.
 
-기업에 규제를 걸어 추천 방식을 바꾸게 하는 일은 분명 필요하다. 그러나 한 걸음 더 나아가 필요한 것은 이용자가 자신이 무엇을 보지 못하고 있는지 스스로 물어보는 습관이다. <span class="mk mint"><i>[A]</i>알고리즘이 보여 주지 않은 것을 상상하는 일, 그것이 오늘의 독서에서 가장 어려운 숙제다.</span>`},
+기업에 규제를 걸어 추천 방식을 바꾸게 하는 일은 분명 필요하다. 그러나 한 걸음 더 나아가 필요한 것은 이용자가 자신이 무엇을 보지 못하고 있는지 스스로 물어보는 습관이다. <span class="mk mint"><i>[A]</i>알고리즘이 보여 주지 않은 것을 상상하는 일, 그것이 오늘의 독서에서 가장 어려운 숙제다.</span>`,
+      further:{title:'내 화면을 만드는 추천 알고리즘', points:['필터 버블은 인터넷 운동가 일라이 파리서가 2011년 책에서 널리 알린 말이에요. 서로 다른 정보가 거품 속에 갇힌다는 뜻이지요.','추천 알고리즘은 내가 오래 머문 것, 눌러 본 것 같은 반응을 학습해 비슷한 내용을 더 자주 보여 줍니다.','같은 현상을 에코 챔버(메아리 방)라고도 불러요. 다른 쪽의 소식은 내가 찾아 나서지 않으면 들어오지 않습니다.'], concepts:['필터 버블','추천 알고리즘','에코 챔버']}},
       questions:[
         {id:'r4q1', tag:'주제', q:'윗글의 주제로 가장 적절한 것은?',
          choices:[
@@ -993,13 +1050,15 @@ const AREAS = [
     },
     {
       passage:{type:'설명문', title:'지도는 세상을 그리지 않는다',
+      source:'자체 창작 학습 지문 · 지리/지도',
       body:`지도는 땅을 축소해 옮긴 그림이지만 땅과 똑같은 그림은 아니다. 둥근 지구를 평면에 옮기는 순간 무엇을 지키고 무엇을 포기할지 정해야 하기 때문이다.
 
-16세기 메르카토르가 만든 지도는 배의 항로를 직선으로 그릴 수 있게 해 항해에 큰 도움을 주었으나, 극지방에 가까운 땅을 실제보다 훨씬 크게 부풀렸다. 그 결과 오랫동안 많은 사람이 그린란드가 아프리카만큼 크다고 믿었다.
+16세기 메르카토르가 만든 지도는 배의 항로를 직선으로 그릴 수 있게 해 항해에 큰 도움을 주었으나, 극지방에 가까운 땅을 실제보다 훨씬 크게 부풀렸다. 그 결과 지도 위에서는 그린란드가 아프리카만큼 커 보인다.
 
 지도에 무엇을 먼저 그려 넣는가도 선택이다. 관광 지도는 볼거리를, 군사 지도는 산길과 고개를, 행정 지도는 경계선을 앞세운다. 같은 도시라도 목적에 따라 전혀 다른 모습이 되는 것이다.
 
-<span class="mk mint"><i>[A]</i>지도는 세상을 있는 그대로 그린 그림이 아니라, 누군가의 목적에 맞게 세상을 다시 고른 그림이다.</span> 그래서 지도를 읽는 일에는 늘 \'이 지도가 내게 보여 주지 않은 것은 무엇인가\'라는 질문이 따라붙어야 한다.`},
+<span class="mk mint"><i>[A]</i>지도는 세상을 있는 그대로 그린 그림이 아니라, 누군가의 목적에 맞게 세상을 다시 고른 그림이다.</span> 그래서 지도를 읽는 일에는 늘 \'이 지도가 내게 보여 주지 않은 것은 무엇인가\'라는 질문이 따라붙어야 한다.`,
+      further:{title:'둥근 지구를 평면에 옮기는 법', points:['메르카토르는 1569년에 지도를 만들었고, 그 방식은 오늘날 지도 앱의 확대 화면에도 이어지고 있어요.','지구를 평면에 옮기는 방법을 지도 투영법이라고 해요. 방향을 지키면 넓이가 왜곡되고, 넓이를 지키면 모양이 일그러지지요.','메르카토르 지도에서 그린란드는 아프리카만 해 보이지만, 실제 넓이는 아프리카가 그린란드의 열네 배쯤 됩니다.'], concepts:['지도 투영법','메르카토르','축척']}},
       questions:[
         {id:'r5q1', tag:'핵심 내용', q:'윗글의 핵심 내용으로 가장 적절한 것은?',
          choices:[
@@ -1035,13 +1094,15 @@ const AREAS = [
     },
     {
       passage:{type:'설명문', title:'한글, 소리를 담는 그릇',
+      source:'자체 창작 학습 지문 · 국어사/문자',
       body:`한글의 가장 큰 특징은 글자의 모양이 소리의 성질을 담고 있다는 점이다.
 
-기본자음 다섯 글자는 발음할 때 혀와 입술, 목이 하는 모양을 본떠 만들어졌다. \'ㄱ\'은 혀뿌리가 목을 막는 모양이고, \'ㅁ\'은 입술의 네 모서리이며, \'ㅇ\'은 목구멍의 둥근 모양이다. 여기에 획을 더하면 소리가 더 세진다. \'ㄱ\'이 \'ㅋ\'이 되고 다시 \'ㄲ\'이 되는 식이다.
+기본자음 다섯 글자는 발음할 때 혀와 입술, 목이 하는 모양을 본떠 만들어졌다. \'ㄱ\'은 혀뿌리가 목구멍을 막는 모양이고, \'ㅁ\'은 입술의 네 모서리이며, \'ㅇ\'은 목구멍의 둥근 모양이다. 여기에 획을 더하면 소리가 더 세진다. \'ㄱ\'이 \'ㅋ\'이 되고 다시 \'ㄲ\'이 되는 식이다.
 
 모음은 하늘을 뜻하는 둥근 점(ㆍ), 땅을 뜻하는 가로획(ㅡ), 사람을 뜻하는 세로획(ㅣ)을 조합해 만들었다.
 
-<span class="mk mint"><i>[A]</i>소리의 세기와 세계의 질서를 글자의 모양에 함께 담은 셈이다.</span> 이 원리 덕분에 한글은 글자를 하나 배울 때마다 소리의 관계까지 함께 알게 되는, 배우기 쉬운 문자로 평가받는다.`},
+<span class="mk mint"><i>[A]</i>소리의 세기와 세계의 질서를 글자의 모양에 함께 담은 셈이다.</span> 이 원리 덕분에 한글은 글자를 하나 배울 때마다 소리의 관계까지 함께 알게 되는, 배우기 쉬운 문자로 평가받는다.`,
+      further:{title:'한글은 어떻게 만들어졌나', points:['한글은 세종 25년(1443년)에 만들어져 1446년 『훈민정음』으로 세상에 나왔어요. 해례본은 1997년 유네스코 세계기록유산이 되었지요.','기본 글자는 자음 14자와 모음 10자, 모두 24자예요. 이 글자들을 조합해 수천 개의 소리를 적습니다.','다섯 기본자 가운데 나머지 둘은 ㄴ과 ㅅ이에요. ㄴ은 혀가 윗잇몸에 붙는 모양, ㅅ은 이의 모양을 본떴습니다.'], concepts:['훈민정음','가획','천지인']}},
       questions:[
         {id:'r6q1', tag:'핵심 내용', q:'윗글의 핵심 내용으로 가장 적절한 것은?',
          choices:[
@@ -1078,11 +1139,13 @@ const AREAS = [
 
     {
       passage:{type:'설명문', title:'말보다 먼저 오는 것',
+      source:'자체 창작 학습 지문 · 언어/비언어 의사소통',
       body:`사람은 말보다 먼저 몸으로 이야기했다. 얼굴의 표정, 손의 움직임, 몸이 향한 방향은 말이 없어도 상대의 마음을 알려 준다. 두 사람이 마주 앉아 팔짱을 끼고 있다면, 그 자세는 대화가 지금 순조롭지 않다는 신호일 수 있다.
 
 그러나 몸짓의 뜻은 문화마다 다르다. 같은 손짓이 어떤 나라에서는 반갑다는 인사이고, 다른 나라에서는 무례한 말이 되기도 한다.
 
-<span class="blank" aria-label="빈칸"></span> 몸짓을 읽는 일은 말을 듣는 일만큼 조심스러워야 한다.`},
+<span class="blank" aria-label="빈칸"></span> 몸짓을 읽는 일은 말을 듣는 일만큼 조심스러워야 한다.`,
+      further:{title:'말하지 않아도 전해지는 것들', points:['표정·자세·손짓처럼 말이 아닌 방법으로 마음을 전하는 것을 비언어 의사소통이라고 해요.','엄지와 검지로 동그라미를 만드는 손짓은 미국에서는 좋다는 뜻, 프랑스에서는 0(없음), 브라질에서는 무례한 뜻으로 읽혀요.','접속어는 앞뒤 문장의 관계를 밝혀 주는 말이에요. 원인과 결과(그래서), 반대(그러나·하지만), 화제 전환(한편), 말 바꾸기(즉)처럼 쓰임이 나뉩니다.'], concepts:['비언어 의사소통','접속어','문화 차이']}},
       questions:[
         {id:'r7q1', tag:'빈칸', q:'빈칸에 들어갈 말로 가장 적절한 것은?',
          choices:['그러므로','그러나','예를 들어','한편','즉'],
@@ -1108,6 +1171,7 @@ const AREAS = [
   groups:[
     {
       passage:{type:'시', title:'겨울 우체국', verse:true,
+      source:'자체 창작 학습 지문 · 현대시',
       body:`눈이 그친 밤, 우체국 창문에는
 불빛이 하나 남아 있다
 
@@ -1120,7 +1184,8 @@ const AREAS = [
 
 세상의 마지막 수신인을 기다리며
 우체국은 오늘도
-지붕 위에 눈을 쌓는다`},
+지붕 위에 눈을 쌓는다`,
+      further:{title:'편지와 겨울, 기다림의 이미지', points:['수신인은 편지를 받는 사람을 뜻하는 한자말이에요. 발신인은 편지를 보내는 사람이고요.','이 시는 정해진 운율 없이 행을 나눈 자유시예요. 짧은 행과 잦은 줄바꿈이 겨울 밤의 정적을 만들어요.','우체국은 시에서 누군가의 마음이 머무는 마지막 자리처럼 그려져요. 겨울 풍경과 함께 놓이면 기다림의 정서가 깊어집니다.'], concepts:['자유시','시적 화자','심상']}},
       questions:[
         {id:'l1q1', tag:'표현법', q:'밑줄 친 \'제 이름을 잃은 채 잠들어 있고\'에 쓰인 표현법으로 가장 적절한 것은?',
          choices:['의인법','직유법','은유법','반어법','설의법'],
@@ -1141,6 +1206,7 @@ const AREAS = [
     },
     {
       passage:{type:'시', title:'비 오는 날의 지도', verse:true,
+      source:'자체 창작 학습 지문 · 현대시',
       body:`창밖의 비가 지도 위에
 가느다란 강을 그린다
 
@@ -1151,7 +1217,8 @@ const AREAS = [
 너의 동네까지
 걸어서 갈 수 있다면
 우산 하나 없이도
-<span class="ul">나는 그 골목의 우산이 되겠다</span>`},
+<span class="ul">나는 그 골목의 우산이 되겠다</span>`,
+      further:{title:'지도 위에 그려지는 그리움', points:['시에서 지도는 닿고 싶은 곳이나 사람 사이의 거리를 나타내는 소재로 자주 쓰여요.','3연의 ~수 있다면은 이루어지지 않은 바람을 가정해 보여 주는 표현이에요.','비 오는 날의 풍경은 시에서 고요함과 그리움을 함께 불러오는 배경이 됩니다.'], concepts:['가정법','시적 화자','심상']}},
       questions:[
         {id:'l2q1', tag:'표현법', q:'밑줄 친 \'빗소리는 차가운 물감 같아서\'에 쓰인 표현법과 그 효과로 가장 적절한 것은?',
          choices:[
@@ -1177,11 +1244,13 @@ const AREAS = [
     },
     {
       passage:{type:'시', title:'나무의 겨울', verse:true,
+      source:'자체 창작 학습 지문 · 현대시',
       body:`<span class="ul">잎을 다 떨어내고 나서야
 나무는 하늘을 한 뼘 더 얻었다</span>
 
 가진 것을 모두 내려놓은 자리에
-봄이 먼저 내려앉는다`},
+봄이 먼저 내려앉는다`,
+      further:{title:'겨울나무가 잎을 버리는 까닭', points:['나무는 겨울에 잎을 떨어뜨려 물을 아끼고 눈의 무게와 찬 바람을 견뎌요. 잎이 없어도 겨울눈에는 봄에 필 잎과 꽃이 준비되어 있지요.','나무껍질과 가지는 추위에 얼지 않도록 물과 당분의 농도를 바꾸어 견딥니다.','시는 두 연, 여섯 행의 짧은 구성으로 여운을 남깁니다.'], concepts:['겨울눈','역설법','여운']}},
       questions:[
         {id:'l3q1', tag:'표현법', q:'밑줄 친 부분에 쓰인 표현법으로 가장 적절한 것은?',
          choices:['역설법','직유법','의인법','대구법','반어법'],
@@ -1197,6 +1266,7 @@ const AREAS = [
     },
     {
       passage:{type:'시', title:'잘 자란다', verse:true,
+      source:'자체 창작 학습 지문 · 현대시',
       body:`어머니는 내 성적표를 보시고
 <span class="ul">잘 자란다</span>, 고개를 끄덕이셨다
 
@@ -1204,7 +1274,8 @@ const AREAS = [
 식탁 위에 조용히 내려놓으시고
 
 그날 저녁 내 방문에는
-김이 서린 약 하나가 놓여 있었다`},
+김이 서린 약 하나가 놓여 있었다`,
+      further:{title:'말하지 않은 마음을 보여 주는 사물', points:['시에서 감정을 직접 말하지 않고 사물이나 장면에 담아 보여 주는 방식을 객관적 상관물이라고 해요.','이 시의 화자는 나이고, 어머니의 말과 행동은 화자의 눈에 비친 모습으로 전해져요.','가족 사이의 말하지 않은 마음은 시와 소설에서 자주 다루는 주제입니다.'], concepts:['객관적 상관물','시적 화자','정서']}},
       questions:[
         {id:'l4q1', tag:'표현법', q:'밑줄 친 \'잘 자란다\'에 쓰인 표현법으로 가장 적절한 것은?',
          choices:['반어법','역설법','설의법','의인법','과장법'],
@@ -1220,13 +1291,15 @@ const AREAS = [
     },
     {
       passage:{type:'시', title:'봄, 그 얇은 약속', verse:true,
+      source:'자체 창작 학습 지문 · 현대시',
       body:`<span class="ul">꽃이 지면 무슨 상관이랴</span>
 봄은 잎이 나기 전에
 이미 소리로 와 있었으니
 
 가지만 남은 나무를 보며
 봄이 오지 않는다 말하는 이에게
-나는 무엇을 대답해야 할까`},
+나는 무엇을 대답해야 할까`,
+      further:{title:'계절은 소리로 먼저 온다', points:['봄은 시에서 시작과 희망을 뜻하는 대표적인 소재예요.','실제로 봄이 오면 꽃보다 먼저 새소리와 개구리 소리가 들려요. 소리로 와 있었다는 표현은 이런 관찰과도 통합니다.','~랴는 옛말투의 의문 어미로, 현대시에서도 어조를 살릴 때 쓰여요.'], concepts:['계절감','어조']}},
       questions:[
         {id:'l5q1', tag:'표현법', q:'밑줄 친 \'꽃이 지면 무슨 상관이랴\'에 쓰인 표현법으로 가장 적절한 것은?',
          choices:['설의법','직유법','은유법','대구법','반어법'],
@@ -1242,11 +1315,13 @@ const AREAS = [
     },
     {
       passage:{type:'소설', title:'마지막 정리',
+      source:'자체 창작 학습 지문 · 현대 소설',
       body:`이사 가는 날 아침이었다. 나는 책장 맨 아래 칸에서 오래된 신발 상자를 꺼냈다. 뚜껑을 열자 열두 살의 나와 형이 나란히 앉아 웃고 있는 사진이 나왔다.
 
 형은 작년에 먼 도시로 갔다. 나는 사진을 꺼내 창가에 세워 두었다. 버릴 것과 가져갈 것을 나누는 일은, 결국 기억을 다시 고르는 일이었다.
 
-형의 방문 앞에서 나는 한참 서 있다가, 아무것도 묻지 않고 문을 닫았다.`},
+형의 방문 앞에서 나는 한참 서 있다가, 아무것도 묻지 않고 문을 닫았다.`,
+      further:{title:'이사와 기억 정리', points:['이사는 살던 공간을 옮기는 일이에요. 짐을 싸려면 물건마다 남길지 버릴지 정해야 하지요.','소설에서 상자는 지난 시간을 담아 둔 소재로 자주 나와요. 뚜껑을 여는 장면은 과거로 들어가는 문이 되지요.','서술자는 이야기를 전하는 목소리예요. 누가 전하느냐에 따라 독자가 아는 범위가 달라집니다.'], concepts:['서술자','소재','복선']}},
       questions:[
         {id:'n1q1', tag:'시점', q:'이 글의 서술 시점으로 가장 적절한 것은?',
          choices:['1인칭 주인공 시점','1인칭 관찰자 시점','전지적 작가 시점','3인칭 관찰자 시점'],
@@ -1267,11 +1342,13 @@ const AREAS = [
     },
     {
       passage:{type:'소설', title:'지도 위의 마을',
+      source:'자체 창작 학습 지문 · 현대 소설',
       body:`교실 뒷자리에서 민재는 늘 창밖을 보았다. 담임 선생님이 두 번, 세 번 이름을 불러도 대답은 늘 반 박자 늦었다.
 
 나는 그 애가 무엇을 보는지 궁금했다. 어느 날 쉬는 시간, 민재의 자리로 가 보니 책상 위에 찢어진 지도 한 장이 펼쳐져 있었다. 지도 귀퉁이에는 연필로 아주 작게, 아직 아무도 가 보지 못한 마을의 이름이 적혀 있었다.
 
-민재가 돌아와 지도를 접으며 말했다. "이건 아무한테도 말하지 마."`},
+민재가 돌아와 지도를 접으며 말했다. "이건 아무한테도 말하지 마."`,
+      further:{title:'지도에 없는 마을', points:['지도에 이름도 없는 마을은 아직 아무도 가 보지 못한 곳, 곧 미지의 세계를 상징해요.','소설에서 비밀을 나누는 장면은 두 인물 사이에 신뢰가 생기는 계기로 자주 쓰여요.','추리 소설에서는 서술자가 사건을 정리해 독자에게 전하는 역할을 맡기도 해요.'], concepts:['서술자','상징','인물의 관계']}},
       questions:[
         {id:'n2q1', tag:'시점', q:'이 글의 서술 시점으로 가장 적절한 것은?',
          choices:['1인칭 관찰자 시점','1인칭 주인공 시점','전지적 작가 시점','2인칭 시점'],
@@ -1292,11 +1369,13 @@ const AREAS = [
     },
     {
       passage:{type:'소설', title:'옥탑방',
+      source:'자체 창작 학습 지문 · 현대 소설',
       body:`옥탑방의 수도꼭지가 새는 소리는 밤이 되어야 들린다. 미영은 그 소리를 세며 잠이 들고, 두 층 아래에서 아버지는 같은 소리를 세며 신문을 접는다.
 
 두 사람은 서로의 잠을 모른 채, 같은 물방울을 나누어 세고 있다.
 
-미영은 내일 아버지에게 말할 생각을 하다가 잠이 들었다. 말하지 않기로 한 것도 그때였다.`},
+미영은 내일 아버지에게 말할 생각을 하다가 잠이 들었다. 말하지 않기로 한 것도 그때였다.`,
+      further:{title:'옥탑방이라는 공간', points:['옥탑방은 건물 지붕 위에 덧붙여 지은 작은 방이에요. 우리나라 서민 주거의 한 모습을 보여 주는 공간으로 소설과 영화에 자주 나옵니다.','소설에서 소리나 사물은 인물의 마음을 대신 보여 주는 장치로 쓰여요.','무엇을 말하지 않기로 하는 선택도 인물의 마음을 보여 주고 이야기를 움직입니다.'], concepts:['공간의 의미','서술자','인물의 내면']}},
       questions:[
         {id:'n3q1', tag:'시점', q:'이 글의 서술 시점으로 가장 적절한 것은?',
          choices:['전지적 작가 시점','1인칭 주인공 시점','1인칭 관찰자 시점','2인칭 서술'],
@@ -1317,13 +1396,15 @@ const AREAS = [
     },
     {
       passage:{type:'보기', title:'표현법 확인 — ㉠~㉣', verse:true,
+      source:'자체 창작 학습 지문 · 문학 표현법',
       body:`㉠ 봄비가 창문을 조용히 두드렸다.
 
 ㉡ 그리움은 목에 걸린 가시였다.
 
 ㉢ 햇살이 종이 위에서 바스락거렸다.
 
-㉣ 잃을수록 무거워지는 것이 그리움이다.`},
+㉣ 잃을수록 무거워지는 것이 그리움이다.`,
+      further:{title:'표현법의 이름은 어디서 왔을까', points:['은유는 그리스어 metaphora, 곧 옮겨 싣다에서 온 말이에요. 뜻을 다른 곳으로 옮겨 싣는다는 뜻이지요.','역설은 그리스어 paradox, 곧 믿음과 반대라는 뜻에서 왔어요.','공감각은 함께를 뜻하는 syn과 느낌을 뜻하는 aisthesis가 합쳐진 말입니다.'], concepts:['직유법','은유법','역설법']}},
       questions:[
         {id:'n4q1', tag:'표현법', q:'㉠~㉣에 쓰인 표현법을 바르게 연결한 것은?',
          choices:[
@@ -1349,9 +1430,11 @@ const AREAS = [
     },
     {
       passage:{type:'시조', title:'황진이 — 청산리 벽계수야', verse:true,
+      source:'황진이 · 조선 중기 평시조',
       body:`청산리(靑山裏) 벽계수(碧溪水)야 수이 감을 자랑 마라
 일도창해(一到滄海)하면 다시 오기 어려우니
-명월(明月)이 만공산(滿空山)하니 쉬어 간들 어떠리`},
+명월(明月)이 만공산(滿空山)하니 쉬어 간들 어떠리`,
+      further:{title:'황진이와 벽계수', points:['황진이는 조선 중종 때 개성의 기생으로, 시조와 한시를 남긴 것으로 전해져요.','벽계수는 푸른 시냇물을 뜻하면서, 왕족 벽계수(이종숙)를 가리키는 말로도 읽혀요. 그를 붙잡으려고 이 노래를 불렀다는 이야기가 전해집니다.','황진이는 당대의 학자들과 시를 주고받은 일화가 많이 남아 있어요.'], concepts:['평시조','시조','자연물의 의미']}},
       questions:[
         {id:'c1q1', tag:'시조의 짜임', level:'기본', q:'이 작품의 형식에 대한 설명으로 가장 적절한 것은?',
          choices:['초장·중장·종장 세 장으로 이루어진 평시조이다','4음보가 8구 이상으로 길게 늘어난 사설시조이다','운율이 없는 자유시이다','이야기를 처음부터 끝까지 서술한 고전 소설이다'],
@@ -1367,9 +1450,11 @@ const AREAS = [
     },
     {
       passage:{type:'시조', title:'정몽주 — 단심가', verse:true,
+      source:'정몽주 · 고려 말 평시조',
       body:`이 몸이 죽고 죽어 일백 번(一百番) 고쳐 죽어
 백골(白骨)이 진토(塵土)되어 넋이라도 있고 없고
-님 향한 일편단심(一片丹心)이야 가실 줄이 있으랴`},
+님 향한 일편단심(一片丹心)이야 가실 줄이 있으랴`,
+      further:{title:'단심가가 불린 자리', points:['정몽주는 고려 말의 문신·학자로, 조선 건국에 반대하다 개경 선죽교에서 살해되었어요.','이 노래는 이방원이 보낸 하여가에 화답한 작품으로 전해져요. 두 노래를 나란히 읽으면 서로 다른 뜻이 또렷해집니다.','단심(丹心)은 붉은 마음이라는 뜻의 한자말이에요.'], concepts:['평시조','충절','하여가']}},
       questions:[
         {id:'c2q1', tag:'표현법', level:'기본', q:'\'가실 줄이 있으랴\'에 쓰인 표현법으로 가장 적절한 것은?',
          choices:['설의법','직유법','대구법','의인법'],
@@ -1385,9 +1470,11 @@ const AREAS = [
     },
     {
       passage:{type:'고전 소설', title:'춘향전 — 광한루에서',
+      source:'작자 미상 · 조선 후기 고전 소설',
       body:`광한루 앞 넓은 마당에 그네가 높이 걸리고, 춘향이 그 위에 올라 두 발을 굴렀다. 치맛자락이 바람을 타고 부풀 때마다 사람들의 눈이 함께 따라갔다.
 
-이 도령은 그 모습을 잊지 못해 밤새 뒤척였다. 이튿날 그는 사람을 보내 춘향을 찾았지만, 춘향은 양반의 아들인 그와 자기 사이에 가로놓인 담을 먼저 생각했다.`},
+이 도령은 그 모습을 잊지 못해 밤새 뒤척였다. 이튿날 그는 사람을 보내 춘향을 찾았지만, 춘향은 양반의 아들인 그와 자기 사이에 가로놓인 담을 먼저 생각했다.`,
+      further:{title:'판소리에서 소설로', points:['춘향전은 판소리 춘향가가 글로 정리되며 소설이 된 판소리계 소설이에요. 작자는 알 수 없습니다.','광한루는 전라북도 남원에 있는 누각으로, 춘향과 이 도령이 처음 만나는 곳으로 유명해요.','남원에서는 해마다 춘향제가 열려요. 같은 이야기가 판소리·소설·영화로 계속 다시 만들어지고 있지요.'], concepts:['고전 소설','판소리계 소설','권선징악']}},
       questions:[
         {id:'c3q1', tag:'인물의 심리', level:'기본', q:'이 도령이 밤새 뒤척인 까닭으로 가장 적절한 것은?',
          choices:['그네를 뛰는 춘향의 모습이 잊히지 않아서','춘향에게 빌린 돈을 갚지 못해서','광한루의 잔치가 너무 시끄러워서','춘향이 그에게 화를 내서'],
@@ -1403,9 +1490,11 @@ const AREAS = [
     },
     {
       passage:{type:'고전 소설', title:'홍길동전 — 집을 나서며',
+      source:'허균(전) · 조선 중기 고전 소설',
       body:`길동은 아버지의 첩에서 태어났다는 이유로 집안에서 이름조차 제대로 부르지 못했다. 활을 쏘아 백발백중이어도 그를 칭찬하는 이는 없었다.
 
-어느 날 길동은 집을 나서며 말했다. "이제 나는 이 집의 사람이 아니라 세상의 사람이 되겠다."`},
+어느 날 길동은 집을 나서며 말했다. "이제 나는 이 집의 사람이 아니라 세상의 사람이 되겠다."`,
+      further:{title:'홍길동전이 던진 질문', points:['홍길동전은 한글로 쓴 최초의 소설로 평가받아요. 허균이 지었다는 기록이 있지만 확실하지는 않습니다.','조선 시대에는 양반·중인·상민·천민의 신분이 나뉘어 있었고, 태어난 신분에 따라 할 수 있는 일이 달랐어요.','실제 역사에도 홍길동이라는 의적이 있었지만, 소설의 내용은 허구적으로 꾸며진 이야기예요.'], concepts:['고전 소설','서얼','허균']}},
       questions:[
         {id:'c4q1', tag:'갈등', level:'기본', q:'길동이 집을 떠난 까닭으로 가장 적절한 것은?',
          choices:['서자라는 신분 때문에 능력을 인정받지 못했기 때문','집안이 너무 가난했기 때문','아버지와 활쏘기 시합에서 졌기 때문','공부가 싫어 글공부를 피하려고'],
@@ -2128,10 +2217,10 @@ const STUDY = [
   var statSolved = $('statSolved'), statRate = $('statRate'), statStreak = $('statStreak'), statToday = $('statToday');
   var soundBtn = $('soundBtn');
   var areaLabel = $('areaLabel'), qpos = $('qpos'), timerEl = $('timer'), trackFill = $('trackFill');
-  var splitEl = $('split'), passageCard = $('passageCard'), pType = $('pType'), pTitle = $('pTitle'), pBody = $('pBody');
+  var splitEl = $('split'), passageCard = $('passageCard'), pType = $('pType'), pTitle = $('pTitle'), pBody = $('pBody'), pSource = $('pSource');
   var expandBtn = $('expandBtn');
   var qType = $('qType'), qNo = $('qNo'), qText = $('qText'), choicesEl = $('choices');
-  var feedback = $('feedback'), verdict = $('verdict'), fbWhy = $('fbWhy'), fbNote = $('fbNote'), nextBtn = $('nextBtn');
+  var feedback = $('feedback'), verdict = $('verdict'), fbWhy = $('fbWhy'), fbNote = $('fbNote'), nextBtn = $('nextBtn'), fbMore = $('fbMore');
   var scoreNum = $('scoreNum'), scoreTotal = $('scoreTotal'), scoreTime = $('scoreTime'), scoreMsg = $('scoreMsg');
   var breakdown = $('breakdown'), missWrap = $('missWrap'), missList = $('missList'), missCount = $('missCount');
   var againBtn = $('againBtn'), wrongBtn = $('wrongBtn'), homeBtn = $('homeBtn'), quitBtn = $('quitBtn');
@@ -2655,6 +2744,8 @@ const STUDY = [
   function renderPassage(p){
     pType.innerHTML = linkTerms(p.type || '지문');
     pTitle.textContent = p.title || '';
+    pSource.textContent = p.source || '';
+    pSource.hidden = !p.source;
     hlKey = HL_PREFIX + (p.key || 'passage');
     hlMap = json(hlKey, {});
     if(!hlMap || typeof hlMap !== 'object') hlMap = {};
@@ -2679,6 +2770,33 @@ const STUDY = [
     var open = passageCard.classList.toggle('expanded');
     expandBtn.textContent = open ? '접기' : '전체 보기';
   });
+
+
+  function escHTML(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function showFurther(q){
+    var f = q.passage && q.passage.further;
+    if(!f || !f.points || !f.points.length){
+      fbMore.innerHTML = '';
+      fbMore.hidden = true;
+      return;
+    }
+    var chips = (f.concepts || []).map(function(c){
+      if(GL_BY_TERM[c]) return '<button type="button" class="f-chip term-link" data-term="' + escAttr(c) + '">' + escHTML(c) + '</button>';
+      return '<span class="f-chip">' + escHTML(c) + '</span>';
+    }).join('');
+    fbMore.innerHTML =
+      '<details class="further">' +
+        '<summary><span class="f-ico">🔎</span>배경지식 더 알아보기<span class="f-arrow">▸</span></summary>' +
+        '<div class="f-body">' +
+          '<p class="f-title">' + escHTML(f.title || '') + '</p>' +
+          '<ul class="f-list">' + f.points.map(function(pt){ return '<li>' + escHTML(pt) + '</li>'; }).join('') + '</ul>' +
+          (chips ? '<div class="f-concepts"><span class="f-clabel">이어 볼 개념</span>' + chips + '</div>' : '') +
+        '</div>' +
+      '</details>';
+    fbMore.hidden = false;
+  }
 
   /* ---------- 문제 ---------- */
   function renderQuestion(){
@@ -2715,6 +2833,8 @@ const STUDY = [
     verdict.innerHTML = '';
     fbWhy.textContent = '';
     fbNote.textContent = '';
+    fbMore.innerHTML = '';
+    fbMore.hidden = true;
     nextBtn.textContent = (session.i === session.list.length - 1) ? '결과 보기' : '다음 문제';
     trackFill.style.width = (session.i / session.list.length * 100) + '%';
     window.scrollTo(0, 0);
@@ -2746,6 +2866,7 @@ const STUDY = [
       '<span class="ans">정답 ' + (LETTERS[q.a] || (q.a+1)) + '</span>';
     fbWhy.innerHTML = linkTerms(q.why);
     fbNote.innerHTML = linkTerms(q.note);
+    showFurther(q);
     feedback.hidden = false;
     chime(ok);
     if(verdict.scrollIntoView){
