@@ -2740,7 +2740,7 @@ function fxRun(kind){
   var palette = kind === 'win'
     ? ['#F5B74F','#FFE9A8','#FF9F68','#9CA4E4','#8FE4E1','#FFF6E4','#E2586B']
     : (kind === 'lose' ? ['#D6D8E8','#C2C5DA','#AFB2CC','#E2E4EF'] : ['#C7C5E2','#8FE4E1','#EFEDFA','#A9AAC6']);
-  var total = kind === 'win' ? 150 : (kind === 'lose' ? 34 : 56);
+  var total = kind === 'win' ? 150 : (kind === 'lose' ? 34 : 90);
   var parts = [];
   for (var i=0;i<total;i++){
     var burst = (kind === 'win' && i < 96);
@@ -2749,15 +2749,15 @@ function fxRun(kind){
       x: burst ? w * 0.5 : Math.random() * w,
       y: burst ? h * 0.3 : (kind === 'lose' ? Math.random() * h : (-40 - Math.random() * h * 0.6)),
       vx: burst ? Math.cos(ang) * (110 + Math.random() * 280) : (Math.random() - 0.5) * 70,
-      vy: burst ? Math.sin(ang) * (110 + Math.random() * 280) - 70 : (kind === 'lose' ? 14 + Math.random() * 26 : 80 + Math.random() * 150),
+      vy: burst ? Math.sin(ang) * (110 + Math.random() * 280) - 70 : (kind === 'lose' ? 14 + Math.random() * 26 : (kind === 'draw' ? 40 + Math.random() * 60 : 80 + Math.random() * 150)),
       bw: 5 + Math.random() * 5,
       bh: 8 + Math.random() * 7,
-      rad: kind === 'lose' ? (28 + Math.random() * 58) : (7 + Math.random() * 17),
+      rad: kind === 'lose' ? (28 + Math.random() * 58) : (kind === 'draw' ? (2.5 + Math.random() * 4) : (7 + Math.random() * 17)),
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 8,
       c: palette[(Math.random() * palette.length) | 0],
       sw: Math.random() * Math.PI * 2,
-      a: kind === 'lose' ? 0.5 + Math.random() * 0.32 : 0.82 + Math.random() * 0.18
+      a: kind === 'lose' ? 0.5 + Math.random() * 0.32 : (kind === 'draw' ? 0.34 + Math.random() * 0.28 : 0.82 + Math.random() * 0.18)
     });
   }
   FX.parts = parts; FX.w = w; FX.h = h;
