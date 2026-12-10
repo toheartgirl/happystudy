@@ -2012,6 +2012,7 @@ function raceAnswer(idx){
     if (Rt.streak > Rt.bestStreak) Rt.bestStreak = Rt.streak;
     if (gate) gate.solved = true;
     Snd.ok();
+    raceBurst(gate && gate.sx ? gate.sx : RC.W / 2, gate && gate.sy ? gate.sy : RC.H * 0.4, false);
     if (Rt.qi >= RACE_N - 1){ raceFinishNow(); updateRaceHud(true); return; }
     Rt.state = 'turbo'; Rt.turboT = R.TURBO_T;
     $('#raceQ').classList.add('ok');
