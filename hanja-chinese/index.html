@@ -1030,6 +1030,10 @@ body.sheet-open #stage{overflow:hidden}
         </div>
       </div>
     </div>
+  </div>
+  <div id="raceAns">
+    <div id="raceOpts"></div>
+  </div>
     <div id="raceResult" hidden>
       <div class="rr">
         <div class="rr-badge">🏁 20 GATES CLEAR</div>
@@ -1048,10 +1052,6 @@ body.sheet-open #stage{overflow:hidden}
         <button class="rr-close" id="rrClose">퀴즈로 돌아가기</button>
       </div>
     </div>
-  </div>
-  <div id="raceAns">
-    <div id="raceOpts"></div>
-  </div>
 </div>
 
 <script>
@@ -1715,12 +1715,12 @@ const RACE_PAL_LIGHT = {
   speed: '#FFF8E6'
 };
 const RACE_PAL_DARK = {
-  sky1: '#14110C', sky2: '#221A11', sun: '#E1705F', sunIn: '#2A1E13',
-  ridge1: '#241E15', ridge2: '#2C2418', ridge3: '#352B1C',
-  groundA: '#191510', groundB: '#17140F',
-  roadA: '#13110C', roadB: '#0F0D09',
-  lane: '#D9B267', edge: '#8B7F6A',
-  rumbleA: '#E1705F', rumbleB: '#3A3125',
+  sky1: '#100E0A', sky2: '#241B11', sun: '#E1705F', sunIn: '#2A1E13',
+  ridge1: '#2E2618', ridge2: '#392F1E', ridge3: '#453A26',
+  groundA: '#1D1812', groundB: '#19150F',
+  roadA: '#2C2418', roadB: '#261E14',
+  lane: '#E8CE92', edge: '#C3B291',
+  rumbleA: '#C0503F', rumbleB: '#4A3D2C',
   gate: '#E1705F', gateDark: '#8E2B20', gold: '#D9B267',
   paper: '#241D14', ink: '#F3E9D6', ink2: '#C2B69E', prop: '#6B6152',
   tire: '#0A0805', car1: '#D9564A', car2: '#9E3327', win: '#120F0A', winHi: '#7E9A8E',
@@ -1821,6 +1821,9 @@ const Snd = {
 
 /* ---------- 문제 만들기 ---------- */
 function raceTransAll(){ return HANJA.filter((h) => h.trad !== h.simp); }
+function raceTransInGrade(){
+  return Rt.grade === ALL ? raceTransAll().length : raceTransAll().filter((h) => h.grade === Rt.grade).length;
+}
 function raceGradeHanja(){
   return Rt.grade === ALL ? HANJA.slice() : HANJA.filter((h) => h.grade === Rt.grade);
 }
@@ -1834,7 +1837,7 @@ function raceKinds(){
   if (Rt.topic === 'hun') return ['hun'];
   if (Rt.topic === 'idiom') return ['idiom'];
   if (Rt.topic === 'trans') return ['trans'];
-  if (Rt.grade !== ALL && raceTransPool().length < 8) return ['hun'];
+  if (Rt.grade !== ALL && raceTransInGrade() < 8) return ['hun'];
   return Rt.grade === ALL ? ['hun', 'hun', 'trans', 'idiom'] : ['hun', 'hun', 'trans'];
 }
 function raceQuestion(kind, src){
@@ -1933,6 +1936,10 @@ function renderRaceOpts(){
       (o.sub ? '<span class="sub">' + esc(o.sub) + '</span>' : '') +
     '</button>'
   ).join('');
+  resizeRaceSoon();
+}
+function resizeRaceSoon(){
+  requestAnimationFrame(() => { if (Rt.open) resizeRace(); });
 }
 function raceFx(text, cls){
   const box = $('#raceFx');
@@ -2054,6 +2061,7 @@ function raceFinishNow(){
   $('#racePrompt').innerHTML = '<span class="t">🏁 20게이트 완주!</span>';
   $('#raceOpts').innerHTML = '';
   $('#raceOpts').className = '';
+  resizeRaceSoon();
   raceFx('🏁 결승선!', 'ok');
   Snd.finish();
   updateRaceHud(true);
@@ -2308,18 +2316,18 @@ function raceGate(ctx, G, s, HZ){
   ctx.fillStyle = pal.gate;
   ctx.fillRect(cx - px - pw * 1.7, gy - gh, (px + pw * 1.7) * 2, Math.max(1, gh * 0.115));
   ctx.fillRect(cx - px - pw * 1.4, gy - gh * 0.815, (px + pw * 1.4) * 2, Math.max(1, gh * 0.075));
-  /* 홍살 */
+  /* 홍살 — 들보 위쪽에만 */
   if (rw > 20){
     const n = Math.max(3, Math.min(11, Math.floor(rw / 12)));
     ctx.fillStyle = pal.gate;
-    const y1 = gy - gh * 0.815, y2 = gy - gh * 0.115;
+    const y1 = gy - gh * 0.97, y2 = gy - gh * 0.815;
     for (let i = 1; i < n; i++){
       const x = cx - px + (px * 2) * (i / n);
       ctx.fillRect(x - pw * 0.12, y1, Math.max(1, pw * 0.24), y2 - y1);
     }
   }
   /* 문제 배너 */
-  const bw = rw * 1.16, bh = gh * 0.36, by = gy - gh * 0.755;
+  const bw = rw * 0.88, bh = gh * 0.36, by = gy - gh * 0.755;
   if (bw > 9){
     ctx.fillStyle = pal.paper;
     ctx.fillRect(cx - bw, by, bw * 2, bh);
@@ -2624,7 +2632,7 @@ function raceRender(now){
   if (!RC.vig){
     const v = ctx.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.35, W / 2, H * 0.55, Math.max(W, H) * 0.78);
     v.addColorStop(0, 'rgba(0,0,0,0)');
-    v.addColorStop(1, 'rgba(20,12,4,.30)');
+    v.addColorStop(1, 'rgba(20,12,4,.24)');
     RC.vig = v;
   }
   ctx.fillStyle = RC.vig;
@@ -2652,13 +2660,13 @@ function renderRaceBest(){
 function renderRaceHint(){
   const g = Rt.grade;
   const all = raceTransAll().length;
-  const inG = g === ALL ? all : raceTransAll().filter((h) => h.grade === g).length;
+  const inG = raceTransInGrade();
   let s;
   if (Rt.topic === 'hun') s = (g === ALL ? '100자 전체' : g + ' 한자 25자') + '에서 20게이트';
   else if (Rt.topic === 'idiom') s = '사자성어 50개 전체에서 20게이트 (급수는 한자에만)';
   else if (Rt.topic === 'trans') s = (g === ALL ? '번체·간체가 다른 ' + all + '자' : (inG >= 8 ? g + '의 간체 다른 ' + inG + '자' : g + '은 간체가 다른 글자가 ' + inG + '자뿐이라 ' + all + '자 전체')) + '에서 20게이트';
   else if (g === ALL) s = '한자 훈음·사자성어·번체↔간체를 섞어 20게이트';
-  else if (raceTransPool().length < 8) s = g + ' 한자 훈음 20게이트 (이 급수는 간체가 다른 글자가 적어 번체↔간체는 빼요)';
+  else if (inG < 8) s = g + ' 한자 훈음 20게이트 (이 급수는 간체가 다른 글자가 ' + inG + '자뿐이라 번체↔간체는 빼요)';
   else s = g + ' 한자 훈음·번체↔간체를 섞어 20게이트';
   $('#raceHint').textContent = s + ' · 틀리면 +1.0초, 오답은 오답노트로';
 }
@@ -2844,7 +2852,7 @@ window.__hanjaApp = {
   raceGrades: RACE_GRADES,
   raceN: RACE_N,
   startRace, raceAnswer, raceJump, closeRace, buildRaceQuestions, renderRaceSetup,
-  raceBestKey
+  raceBestKey, raceView: RC
 };
 })();
 </script>
