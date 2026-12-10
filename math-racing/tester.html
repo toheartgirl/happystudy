@@ -6463,7 +6463,7 @@ else init();
 
 #tpBox{
   position:fixed; z-index:9001; right:calc(10px + env(safe-area-inset-right)); top:calc(10px + env(safe-area-inset-top));
-  width:min(344px, calc(100vw - 22px)); max-height:76vh; overflow:auto; -webkit-overflow-scrolling:touch;
+  width:min(344px, calc(100vw - 22px)); max-height:68vh; overflow:auto; -webkit-overflow-scrolling:touch;
   background:rgba(10,7,22,.965); border:1px solid rgba(255,255,255,.16); border-radius:18px;
   box-shadow:0 26px 64px rgba(0,0,0,.66), 0 0 26px rgba(255,46,126,.12);
   color:#f6f2ff; font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
@@ -6559,6 +6559,7 @@ else init();
 
     function open(v){
       box.hidden=!v;
+      fab.style.display=v?'none':'';          /* 열려 있는 동안에는 떠 있는 동그라미를 감춤 */
       fab.setAttribute('aria-expanded',v?'true':'false');
       if(v) update();
     }
