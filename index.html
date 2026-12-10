@@ -2693,6 +2693,11 @@ function matchMediaWatch(){
 </script>
 <script>
   if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !swReloaded) { swReloaded = true; location.reload(); }
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
