@@ -35,6 +35,7 @@
     --butter-soft:#FDF3D9;
     --butter-line:#F2E3BC;
     --plum:#6B5470;
+    --plum-soft:#F1E9F3; --plum-line:#E1D3E5;
     --good:#2C7A5B; --good-bg:#E3F3EA; --good-line:#B4DCC6;
     --bad:#A63C42;  --bad-bg:#FBEAEA;  --bad-line:#EBC0C2;
     --slot-bg:#B8432C;
@@ -67,6 +68,7 @@
       --butter-soft:#302715;
       --butter-line:#463A1F;
       --plum:#B79BC0;
+      --plum-soft:#2A2230; --plum-line:#463A52;
       --good:#8AD6B2; --good-bg:#182A22; --good-line:#2F5A47;
       --bad:#EFA0A4;  --bad-bg:#2C1C1E;  --bad-line:#5A373A;
       --slot-bg:#2A1A14;
@@ -418,6 +420,129 @@
   .rrow .rq i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
   .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px;cursor:pointer}
 
+  /* ---------------- home lobby ---------------- */
+  #view-home{padding-top:5px}
+  .hero{
+    position:relative;overflow:hidden;margin:0 0 11px;padding:13px 15px 14px;
+    border-radius:22px 22px 18px 18px;text-align:center;
+    background:
+      radial-gradient(120% 86% at 50% -22%, var(--persimmon-soft), rgba(0,0,0,0) 66%),
+      radial-gradient(80% 70% at 106% 108%, var(--butter-soft), rgba(0,0,0,0) 72%),
+      var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--persimmon),var(--butter) 55%,var(--mint));
+    opacity:.85;
+  }
+  .hero-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .hero-kicker{
+    flex:1;min-width:0;text-align:left;font-size:8px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .hero .langtoggle{flex:none;padding:2px;background:var(--card)}
+  .hero .langtoggle button{padding:4px 8px;font-size:10px}
+  .hero-mid{display:flex;align-items:center;gap:11px;margin:8px 0 7px;min-width:0;text-align:left}
+  .catwin{
+    position:relative;flex:none;width:108px;height:108px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 36%, #FFFEFA, var(--mint-soft) 76%);
+    border:2px solid var(--line);
+    box-shadow:inset 0 0 0 5px var(--card), 0 10px 22px -16px rgba(88,58,28,.6);
+  }
+  @media (prefers-color-scheme: dark){
+    .catwin{background:radial-gradient(circle at 50% 36%, #2A3833, #1B2A25 78%)}
+  }
+  .hero-cat{
+    width:84px;height:84px;display:block;
+    filter:drop-shadow(0 5px 9px rgba(70,50,30,.2));
+    animation:heroBob 4s ease-in-out infinite;
+  }
+  @keyframes heroBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+  .speech{
+    position:relative;flex:1;min-width:0;padding:9px 11px;border-radius:12px 12px 12px 4px;
+    background:var(--mint-soft);border:1px solid var(--mint-line);
+    font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink-2);
+  }
+  .speech b{color:var(--ink);font-weight:800}
+  .speech::before{
+    content:"";position:absolute;left:-5px;bottom:10px;width:9px;height:9px;
+    background:var(--mint-soft);border-left:1px solid var(--mint-line);border-bottom:1px solid var(--mint-line);
+    transform:rotate(45deg);
+  }
+  .hero-title{
+    margin:2px 0 0;font-family:var(--display);font-weight:400;
+    font-size:24px;line-height:1.14;letter-spacing:-.01em;
+  }
+  .hero-title em{font-style:normal;color:var(--persimmon)}
+  .hero-sub{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--ink-2);font-weight:600}
+
+  .prog{
+    display:flex;margin:0 0 12px;padding:8px 2px 7px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .prog-cell{position:relative;flex:1;min-width:0;text-align:center;padding:0 3px}
+  .prog-cell + .prog-cell::before{
+    content:"";position:absolute;left:0;top:12%;bottom:12%;border-left:1px dashed var(--line);
+  }
+  .prog-cell span{
+    display:block;font-size:8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .prog-cell b{
+    display:flex;align-items:baseline;justify-content:center;gap:1px;
+    font-family:var(--display);font-weight:400;font-size:17px;line-height:1.3;color:var(--ink);
+  }
+  .prog-cell b i{font-style:normal;font-family:var(--sans);font-size:9px;font-weight:800;color:var(--ink-3)}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+  .mode{
+    --mc:var(--persimmon);--mc-bg:var(--persimmon-soft);--mc-line:#F2CBBE;
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;
+    appearance:none;text-align:left;font-family:inherit;color:var(--ink);
+    padding:12px 12px 13px;border-radius:17px;min-width:0;min-height:110px;cursor:pointer;
+    background:linear-gradient(158deg, var(--mc-bg) 0%, var(--card) 68%);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+  }
+  .mode.m2{--mc:var(--mint);--mc-bg:var(--mint-soft);--mc-line:var(--mint-line)}
+  .mode.m3{--mc:#B98A2A;--mc-bg:var(--butter-soft);--mc-line:var(--butter-line)}
+  .mode.m4{--mc:var(--plum);--mc-bg:var(--plum-soft);--mc-line:var(--plum-line)}
+  @media (prefers-color-scheme: dark){
+    .mode{--mc-line:#4A2B22}
+    .mode.m3{--mc:#F5CE72}
+  }
+  .mode:active{transform:scale(.972)}
+  .mode:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
+  .mode .m-ic{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-size:20px;line-height:1;margin-bottom:7px;
+    background:var(--card);border:1px solid var(--mc-line);
+    box-shadow:0 3px 8px -6px rgba(88,58,28,.5);
+  }
+  .mode b{
+    font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.18;
+    letter-spacing:-.01em;word-break:keep-all;
+  }
+  .mode .m-sub{
+    margin-top:auto;padding-top:3px;font-size:10px;font-weight:700;line-height:1.32;color:var(--ink-2);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .mode .m-go{
+    position:absolute;right:10px;top:10px;font-size:11px;font-weight:800;color:var(--mc);opacity:.9;
+  }
+  .home-tip{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    margin:11px 0 2px;font-size:10px;font-weight:700;color:var(--ink-2);text-align:center;
+  }
+  @media (max-width:349px){
+    .hero-title{font-size:21px}
+    .mode b{font-size:13.5px}
+    .catwin{width:96px;height:96px}
+    .hero-cat{width:74px;height:74px}
+  }
+
   /* ---------------- sticky mini syllable (blocks, when the card scrolls away) ---------------- */
   .minisyl{
     position:fixed;left:50%;top:58px;z-index:52;
@@ -513,8 +638,8 @@
       <span data-i18n="tagline">Hangul with a cat</span>
     </div>
     <div class="langtoggle" role="group" aria-label="Interface language">
-      <button type="button" id="langEn" class="on">EN</button>
-      <button type="button" id="langKo">한</button>
+      <button type="button" id="langEn" class="langbtn on" data-lang="en">EN</button>
+      <button type="button" id="langKo" class="langbtn" data-lang="ko">한</button>
     </div>
   </header>
 
@@ -524,8 +649,63 @@
   </div>
 
   <main>
+    <!-- ================= HOME ================= -->
+    <section class="view" id="view-home" aria-label="Home">
+      <div class="hero card">
+        <div class="hero-top">
+          <span class="hero-kicker" data-i18n="homeKicker">Your Hangul den</span>
+          <div class="langtoggle" role="group" aria-label="Interface language">
+            <button type="button" class="langbtn on" data-lang="en">EN</button>
+            <button type="button" class="langbtn" data-lang="ko">한</button>
+          </div>
+        </div>
+        <div class="hero-mid">
+          <div class="catwin">
+            <svg class="hero-cat" aria-hidden="true"><use href="#munji"/></svg>
+          </div>
+          <div class="speech"><span id="homeBubble">Good to see you, meow!</span></div>
+        </div>
+        <h1 class="hero-title"><span data-i18n="homeTitle1">Learn Hangul</span> <em data-i18n="homeTitle2">with Munji</em></h1>
+        <p class="hero-sub" data-i18n="homeSub">Small steps, warm paws — pick a room to begin.</p>
+      </div>
+
+      <div class="prog" role="group" aria-label="Your progress">
+        <div class="prog-cell"><span data-i18n="progScore">Best score</span><b id="hpScore">–</b></div>
+        <div class="prog-cell"><span data-i18n="progStreak">Best streak</span><b id="hpStreak">–</b></div>
+        <div class="prog-cell"><span data-i18n="progChars">Practiced</span><b id="hpChars">0</b></div>
+      </div>
+
+      <div class="modes">
+        <button type="button" class="mode m1" data-mode="blocks">
+          <span class="m-ic" aria-hidden="true">🧱</span>
+          <b data-i18n="mBlocks">Hangul Block Lab</b>
+          <span class="m-sub" data-i18n="mBlocksSub">Consonants · vowels · batchim</span>
+          <span class="m-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mode m2" data-mode="write">
+          <span class="m-ic" aria-hidden="true">✍️</span>
+          <b data-i18n="mWrite">Finger Tracing</b>
+          <span class="m-sub" data-i18n="mWriteSub">All 24 letters, stroke by stroke</span>
+          <span class="m-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mode m3" data-mode="phrases">
+          <span class="m-ic" aria-hidden="true">💬</span>
+          <b data-i18n="mPhrases">K-Life Phrases</b>
+          <span class="m-sub" data-i18n="mPhrasesSub">Polite & casual, 30 pairs</span>
+          <span class="m-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mode m4" data-mode="quiz">
+          <span class="m-ic" aria-hidden="true">🎯</span>
+          <b data-i18n="mQuiz">Sound &amp; Word Quiz</b>
+          <span class="m-sub" data-i18n="mQuizSub">10-question challenge</span>
+          <span class="m-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="home-tip"><span aria-hidden="true">🐾</span><span data-i18n="homeTip">Tap a room — Munji pads along with you.</span></p>
+    </section>
+
     <!-- ================= BLOCKS ================= -->
-    <section class="view" id="view-blocks" aria-label="Syllable blocks">
+    <section class="view" id="view-blocks" aria-label="Syllable blocks" hidden>
       <div class="stage card">
         <div class="sylbox">
           <div class="syl" id="sylBig">가</div>
@@ -657,7 +837,8 @@
 
 <nav class="tabbar" aria-label="Sections">
   <div class="inner">
-    <button type="button" data-tab="blocks" class="on" aria-current="page"><span class="ic" aria-hidden="true">🧱</span><span class="tx" data-i18n="tabBlocks">Blocks</span></button>
+    <button type="button" data-tab="home" class="on" aria-current="page"><span class="ic" aria-hidden="true">🏠</span><span class="tx" data-i18n="tabHome">Home</span></button>
+    <button type="button" data-tab="blocks"><span class="ic" aria-hidden="true">🧱</span><span class="tx" data-i18n="tabBlocks">Blocks</span></button>
     <button type="button" data-tab="write"><span class="ic" aria-hidden="true">✍️</span><span class="tx" data-i18n="tabWrite">Write</span></button>
     <button type="button" data-tab="phrases"><span class="ic" aria-hidden="true">💬</span><span class="tx" data-i18n="tabPhrases">K-Life</span></button>
     <button type="button" data-tab="quiz"><span class="ic" aria-hidden="true">🎯</span><span class="tx" data-i18n="tabQuiz">Quiz</span></button>
@@ -692,7 +873,17 @@
   var I18N = {
     en: {
       tagline: 'Hangul with a cat',
-      tabBlocks: 'Blocks', tabWrite: 'Write', tabPhrases: 'K-Life', tabQuiz: 'Quiz',
+      tabHome: 'Home', tabBlocks: 'Blocks', tabWrite: 'Write', tabPhrases: 'K-Life', tabQuiz: 'Quiz',
+      homeKicker: 'Your Hangul den',
+      homeTitle1: 'Learn Hangul', homeTitle2: 'with Munji',
+      homeSub: 'Small steps, warm paws — pick a room to begin.',
+      homeBubble: ['Good to see you, meow! Shall we learn a few letters?', 'Munji kept your seat by the window.', 'One room a day, meow — no rush.', 'Ready when you are. Pick a door!'],
+      homeTip: 'Tap a room — Munji pads along with you.',
+      progScore: 'Best score', progStreak: 'Best streak', progChars: 'Practiced', charUnit: 'letters',
+      mBlocks: 'Hangul Block Lab', mBlocksSub: 'Consonants · vowels · batchim',
+      mWrite: 'Finger Tracing', mWriteSub: 'All 24 letters, stroke by stroke',
+      mPhrases: 'K-Life Phrases', mPhrasesSub: 'Polite & casual, 30 pairs',
+      mQuiz: 'Sound & Word Quiz', mQuizSub: '10-question challenge',
       hear: 'Hear', hearIt: 'Hear it', clear: 'Clear', done: 'Done!',
       soundLabel: 'S O U N D', consonantOne: 'consonant', vowelOne: 'vowel',
       first: 'first', vowel: 'vowel', final: 'final',
@@ -721,6 +912,7 @@
       endHigh: ['Munji is impressed. You read Hangul like a local!', 'Purr-fect. Munji rolls over for you.'],      endMid: ['Good work! A few more rounds and it will stick.', 'Munji nods slowly. Solid run!'],
       endTitleHigh: 'Purr-fect!', endTitleMid: 'Well done!', endTitleLow: 'Good start!',
       endLow: ['Every try teaches your ear something. Munji believes in you!', 'Start with the Blocks tab, then come back — you have got this.'],
+      munjiHome: ['Welcome home, meow!', 'Pick a room — every one teaches something.'],
       munjiBlocks: ["Let's build Korean syllables, meow!", 'Tap a first sound, a vowel, and maybe a final.', 'Try ㄱ + ㅏ + ㅁ — that makes 감, a persimmon!'],
       munjiWrite: ['Trace the dotted letter with your finger.', 'Follow the numbers — order matters!', 'Slow and round beats fast and scribbly.'],
       munjiPhrases: ['Same meaning, two moods: polite and casual.', 'Tap 🔊 to hear how it really sounds.', 'Use polite with strangers, casual with close friends.'],
@@ -728,7 +920,17 @@
     },
     ko: {
       tagline: '고양이와 한글',
-      tabBlocks: '블록', tabWrite: '쓰기', tabPhrases: 'K생활', tabQuiz: '퀴즈',
+      tabHome: '홈', tabBlocks: '블록', tabWrite: '쓰기', tabPhrases: 'K생활', tabQuiz: '퀴즈',
+      homeKicker: '나의 한글방',
+      homeTitle1: '먼지와 함께', homeTitle2: '한글 배우기',
+      homeSub: '한 칸씩 천천히 — 들어갈 방을 골라요.',
+      homeBubble: ['다시 만나 반가워요, 야옹!', '먼지가 창가 자리를 맡아 뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 문을 골라요!'],
+      homeTip: '방을 누르면 먼지도 따라와요.',
+      progScore: '최고 점수', progStreak: '최고 연속', progChars: '익힌 글자', charUnit: '자',
+      mBlocks: '한글 블록 연구소', mBlocksSub: '자음 · 모음 · 받침',
+      mWrite: '손가락 따라쓰기', mWriteSub: '24자, 획 순서대로',
+      mPhrases: 'K생활 문장', mPhrasesSub: '존댓말·반말 30쌍',
+      mQuiz: '소리·단어 퀴즈', mQuizSub: '10문제 도전',
       hear: '듣기', hearIt: '발음 듣기', clear: '지우기', done: '다 썼어요!',
       soundLabel: '소리', consonantOne: '자음', vowelOne: '모음',
       first: '첫소리', vowel: '모음', final: '받침',
@@ -758,6 +960,7 @@
       endMid: ['잘했어요! 몇 번 더 하면 확실히 남아요.', '먼지가 고개를 끄덕여요. 좋은 결과!'],
       endTitleHigh: '완벽해요!', endTitleMid: '잘했어요!', endTitleLow: '좋은 시작이에요!',
       endLow: ['도전할수록 귀가 트여요. 먼지가 응원해요!', '블록 탭에서 조합부터 익히고 다시 와요.'],
+      munjiHome: ['어서 와요, 야옹!', '오늘은 어느 방부터 갈까요?', '먼지가 문 앞에서 기다리고 있어요.'],
       munjiBlocks: ['한글 음절을 만들어 봐요, 야옹!', '첫소리, 모음, 받침을 하나씩 골라 보세요.', 'ㄱ + ㅏ + ㅁ을 누르면 감이 돼요!'],
       munjiWrite: ['점선 글자를 손가락으로 따라 써요.', '번호 순서를 지켜 보세요!', '빠르게보다 천천히 동글동글하게.'],
       munjiPhrases: ['같은 뜻도 존댓말과 반말이 달라요.', '🔊를 눌러 실제 발음을 들어 보세요.', '낯선 사람에겐 존댓말, 친한 친구에겐 반말.'],
@@ -1018,6 +1221,7 @@
 
   var munjiEl = $('#munjiLine');
   var munjiText = $('#munjiText');
+  var appbarEl = $('.appbar');
   function sayLine(text) {
     munjiText.innerHTML = text;
     munjiEl.classList.remove('pop');
@@ -1029,21 +1233,17 @@
   /* =========================================================
      Tabs
      ========================================================= */
-  var TABS = ['blocks', 'write', 'phrases', 'quiz'];
+  var TABS = ['home', 'blocks', 'write', 'phrases', 'quiz'];
   var state = {
-    tab: 'blocks',
+    tab: 'home',
     ini: 0, med: 0, fin: 0,
     wk: 'c', wi: 0,
     cat: 'all',
     quiz: null
   };
-  try {
-    var savedTab = sessionStorage.getItem('ch_tab');
-    if (TABS.indexOf(savedTab) >= 0) state.tab = savedTab;
-  } catch (e) {}
 
   function setTab(name, opts) {
-    if (TABS.indexOf(name) < 0) name = 'blocks';
+    if (TABS.indexOf(name) < 0) name = 'home';
     state.tab = name;
     TABS.forEach(function (n) {
       var v = $('#view-' + n);
@@ -1056,6 +1256,10 @@
     });
     try { sessionStorage.setItem('ch_tab', name); } catch (e) {}
     if (name === 'write') { setTimeout(fitPad, 30); }
+    var onHome = (name === 'home');
+    if (munjiEl) munjiEl.hidden = onHome;
+    if (appbarEl) appbarEl.hidden = onHome;
+    if (onHome) renderHome();
     updateMini();
     if (name === 'blocks' && !(opts && opts.quiet)) sayFrom(t('munjiBlocks'));
     if (name === 'write' && !(opts && opts.quiet)) sayFrom(t('munjiWrite'));
@@ -1065,6 +1269,9 @@
   }
   $$('.tabbar button').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+  $$('.mode').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
   });
 
   /* =========================================================
@@ -1183,6 +1390,7 @@
     $('#miniSylText').textContent = syl;
     $('#miniSylRom').textContent = roman;
     updateMini();
+    if (animate) markPracticed(syl);
   }
 
   var miniSylEl = $('#miniSyl');
@@ -1427,6 +1635,7 @@
       $('#wReactText').textContent = t('niceTrace')(j.ch);
       sayLine(t('niceTrace')(j.ch));
       speak(j.ch);
+      markPracticed(j.ch);
     }
   });
 
@@ -1503,6 +1712,35 @@
       if (score > bestScore()) localStorage.setItem('ch_quiz_best', String(score));
       if (streak > bestStreak()) localStorage.setItem('ch_best_streak', String(streak));
     } catch (e) {}
+  }
+
+  /* =========================================================
+     Home — progress + practiced characters
+     ========================================================= */
+  function practicedList() {
+    try {
+      var raw = localStorage.getItem('ch_practiced');
+      var a = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(a) === '[object Array]' ? a : [];
+    } catch (e) { return []; }
+  }
+  function markPracticed(ch) {
+    if (!ch || ch === '—') return;
+    var a = practicedList();
+    if (a.indexOf(ch) >= 0) return;
+    a.push(ch);
+    try { localStorage.setItem('ch_practiced', JSON.stringify(a)); } catch (e) {}
+  }
+  function renderHome() {
+    if (!$('#hpScore')) return;
+    var sc = bestScore();
+    $('#hpScore').innerHTML = sc ? sc + '<i>/10</i>' : '–';
+    var st = bestStreak();
+    $('#hpStreak').innerHTML = st ? '🔥 ' + st : '–';
+    var pc = practicedList().length;
+    $('#hpChars').innerHTML = pc ? pc + '<i>' + t('charUnit') + '</i>' : '0';
+    var lines = t('homeBubble');
+    if (lines && lines.length) $('#homeBubble').textContent = pick(lines);
   }
 
   function iniIdx(s) { return Math.floor(codeOf(s) / 588); }
@@ -1717,6 +1955,7 @@
     $('#qBestMeta').textContent = bestScore() + '/10';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     $('#qAgainBtn').textContent = t('playAgain');
+    renderHome();
   }
 
   function startQuiz() {
@@ -1756,8 +1995,9 @@
       if (typeof v === 'string') n.textContent = v;
     });
     document.documentElement.lang = (lang === 'ko') ? 'ko' : 'en';
-    $('#langEn').classList.toggle('on', lang === 'en');
-    $('#langKo').classList.toggle('on', lang === 'ko');
+    $$('.langbtn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
   }
 
   function setLang(next) {
@@ -1775,10 +2015,17 @@
       if (state.quiz.i < state.quiz.qs.length) renderQuestion();
       else endQuiz();
     }
-    sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'phrases' ? 'munjiPhrases' : 'munjiQuiz'));
+    renderHome();
+    if (state.tab !== 'home') {
+      sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'phrases' ? 'munjiPhrases' : 'munjiQuiz'));
+    }
   }
-  $('#langEn').addEventListener('click', function () { if (lang !== 'en') setLang('en'); });
-  $('#langKo').addEventListener('click', function () { if (lang !== 'ko') setLang('ko'); });
+  $$('.langbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      if (l && lang !== l) setLang(l);
+    });
+  });
 
   /* =========================================================
      Boot
