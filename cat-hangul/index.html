@@ -118,7 +118,8 @@
     overflow:hidden;contain:layout paint;
     user-select:none;-webkit-user-select:none;
   }
-  .ad-slot-in{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:460px;min-width:0;margin:0 auto}  .ad-slot-ic{font-size:14px;line-height:1;flex:0 0 auto}
+  .ad-slot-in{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:460px;min-width:0;margin:0 auto}
+  .ad-slot-ic{width:13px;height:13px;flex:0 0 auto;fill:currentColor;opacity:.9}
   .ad-slot-tx{
     font-family:var(--display);font-size:14px;letter-spacing:.02em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
@@ -421,126 +422,146 @@
   .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px;cursor:pointer}
 
   /* ---------------- home lobby ---------------- */
-  #view-home{padding-top:5px}
+  #view-home{padding-top:4px}
+
+  /* hero banner */
   .hero{
-    position:relative;overflow:hidden;margin:0 0 11px;padding:13px 15px 14px;
-    border-radius:22px 22px 18px 18px;text-align:center;
+    position:relative;margin:0 0 11px;overflow:hidden;
+    border-radius:24px;border:1px solid var(--line);background:var(--card);
+    box-shadow:0 20px 44px -30px rgba(88,58,28,.62), 0 2px 8px -6px rgba(88,58,28,.2);
+  }
+  .hero-media{position:relative;height:176px;overflow:hidden;background:#F4E3CB}
+  @media (min-width:400px){
+    .hero-media{height:auto;aspect-ratio:1280/680}
+  }
+  .hero-art{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:74% 46%;
+    animation:heroIn .85s cubic-bezier(.22,.8,.32,1) both;
+  }
+  @keyframes heroIn{from{transform:scale(1.05);opacity:.4}to{transform:none;opacity:1}}
+  .hero-scrim{
+    position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(120% 86% at 50% -22%, var(--persimmon-soft), rgba(0,0,0,0) 66%),
-      radial-gradient(80% 70% at 106% 108%, var(--butter-soft), rgba(0,0,0,0) 72%),
-      var(--card);
-    border:1px solid var(--line);box-shadow:var(--shadow);
+      linear-gradient(99deg, rgba(253,248,239,.97) 0%, rgba(253,248,239,.94) 30%, rgba(253,248,239,.66) 54%, rgba(253,248,239,0) 76%),
+      linear-gradient(0deg, rgba(186,124,74,.10), rgba(186,124,74,0) 38%);
   }
-  .hero::after{
-    content:"";position:absolute;left:0;right:0;top:0;height:3px;
-    background:linear-gradient(90deg,var(--persimmon),var(--butter) 55%,var(--mint));
-    opacity:.85;
-  }
+  .hero-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 13px 13px;min-width:0}
   .hero-top{display:flex;align-items:center;gap:8px;min-width:0}
   .hero-kicker{
-    flex:1;min-width:0;text-align:left;font-size:8px;font-weight:800;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    flex:1;min-width:0;font-size:8.5px;font-weight:800;letter-spacing:.17em;
+    text-transform:uppercase;color:#9C6A4A;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .hero .langtoggle{flex:none;padding:2px;background:var(--card)}
-  .hero .langtoggle button{padding:4px 8px;font-size:10px}
-  .hero-mid{display:flex;align-items:center;gap:11px;margin:8px 0 7px;min-width:0;text-align:left}
-  .catwin{
-    position:relative;flex:none;width:108px;height:108px;border-radius:50%;
-    display:grid;place-items:center;
-    background:radial-gradient(circle at 50% 36%, #FFFEFA, var(--mint-soft) 76%);
-    border:2px solid var(--line);
-    box-shadow:inset 0 0 0 5px var(--card), 0 10px 22px -16px rgba(88,58,28,.6);
+  .hero .langtoggle{
+    flex:none;gap:1px;padding:2px;border-radius:999px;
+    background:rgba(255,253,248,.8);border:1px solid rgba(140,110,80,.18);
+    box-shadow:0 3px 8px -6px rgba(90,60,30,.75);
   }
-  @media (prefers-color-scheme: dark){
-    .catwin{background:radial-gradient(circle at 50% 36%, #2A3833, #1B2A25 78%)}
-  }
-  .hero-cat{
-    width:84px;height:84px;display:block;
-    filter:drop-shadow(0 5px 9px rgba(70,50,30,.2));
-    animation:heroBob 4s ease-in-out infinite;
-  }
-  @keyframes heroBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
-  .speech{
-    position:relative;flex:1;min-width:0;padding:9px 11px;border-radius:12px 12px 12px 4px;
-    background:var(--mint-soft);border:1px solid var(--mint-line);
-    font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink-2);
-  }
-  .speech b{color:var(--ink);font-weight:800}
-  .speech::before{
-    content:"";position:absolute;left:-5px;bottom:10px;width:9px;height:9px;
-    background:var(--mint-soft);border-left:1px solid var(--mint-line);border-bottom:1px solid var(--mint-line);
-    transform:rotate(45deg);
-  }
+  .hero .langtoggle button{font-size:10px;padding:4px 9px;color:#8C7A64}
+  .hero .langtoggle button.on{background:#2B2420;color:#FFF6EE;box-shadow:0 1px 3px rgba(43,36,32,.35)}
   .hero-title{
-    margin:2px 0 0;font-family:var(--display);font-weight:400;
-    font-size:24px;line-height:1.14;letter-spacing:-.01em;
+    margin:auto 0 0;max-width:46%;font-family:var(--display);font-weight:400;
+    font-size:33px;line-height:.99;letter-spacing:-.025em;color:#241C16;
+    text-shadow:0 1px 0 rgba(255,255,255,.4);
   }
-  .hero-title em{font-style:normal;color:var(--persimmon)}
-  .hero-sub{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--ink-2);font-weight:600}
+  .hero-title span,.hero-title em{display:block}
+  .hero-title em{font-style:normal;color:#C9452B}
+  .hero-sub{
+    margin:7px 0 0;max-width:45%;
+    font-size:11.5px;line-height:1.42;font-weight:700;color:#6B5A46;
+    word-break:keep-all;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .hero-cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:calc(100% - 22px);margin:11px;
+    padding:13px 14px;border:0;border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;
+    color:#FFF7F0;
+    background:linear-gradient(180deg,#E4654A 0%,#C8462B 100%);
+    box-shadow:0 12px 22px -14px rgba(190,66,40,.95), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.10);
+    transition:transform .13s ease, filter .13s ease, box-shadow .13s ease;
+  }
+  .hero-cta span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-cta .arr{flex:none;transition:transform .16s ease}
+  .hero-cta:active{transform:translateY(1px) scale(.992);filter:brightness(.96);
+    box-shadow:0 6px 12px -10px rgba(190,66,40,1), inset 0 1px 0 rgba(255,255,255,.22)}
+  .hero-cta:active .arr{transform:translateX(3px)}
+  .hero-cta:focus-visible{outline:2px solid var(--persimmon);outline-offset:2px}
+  @media (prefers-color-scheme: dark){
+    .hero{border-color:#3B2F25}
+    .hero-media{background:#2A1F17}
+    .hero .langtoggle{background:rgba(255,251,244,.82);border-color:rgba(140,110,80,.22)}
+    .hero-cta{background:linear-gradient(180deg,#FF9877 0%,#F4704F 100%);color:#2C1409;
+      box-shadow:0 12px 22px -14px rgba(255,122,87,.75), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.08)}
+  }
 
+  /* progress strip */
   .prog{
-    display:flex;margin:0 0 12px;padding:8px 2px 7px;border-radius:16px;
-    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;margin:0 0 10px;padding:8px 2px 7px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 12px 26px -24px rgba(88,58,28,.6);
   }
   .prog-cell{position:relative;flex:1;min-width:0;text-align:center;padding:0 3px}
   .prog-cell + .prog-cell::before{
-    content:"";position:absolute;left:0;top:12%;bottom:12%;border-left:1px dashed var(--line);
+    content:"";position:absolute;left:0;top:16%;bottom:16%;border-left:1px solid var(--line-2);
   }
   .prog-cell span{
-    display:block;font-size:8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-    color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    display:block;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px;
   }
   .prog-cell b{
-    display:flex;align-items:baseline;justify-content:center;gap:1px;
-    font-family:var(--display);font-weight:400;font-size:17px;line-height:1.3;color:var(--ink);
+    display:flex;align-items:baseline;justify-content:center;gap:0;
+    font-family:var(--display);font-weight:400;font-size:19px;line-height:1.25;
+    letter-spacing:-.01em;color:var(--ink);
   }
-  .prog-cell b i{font-style:normal;font-family:var(--sans);font-size:9px;font-weight:800;color:var(--ink-3)}
+  .prog-cell b i{font-style:normal;font-family:var(--sans);font-size:9.5px;font-weight:800;color:var(--ink-3);margin-left:.5px}
 
-  .modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+  /* feature cards */
+  .modes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;min-width:0}
   .mode{
-    --mc:var(--persimmon);--mc-bg:var(--persimmon-soft);--mc-line:#F2CBBE;
+    --mc:var(--persimmon);--mc-soft:var(--persimmon-soft);--mc-line:#F2CBBE;
     position:relative;display:flex;flex-direction:column;align-items:flex-start;
     appearance:none;text-align:left;font-family:inherit;color:var(--ink);
-    padding:12px 12px 13px;border-radius:17px;min-width:0;min-height:110px;cursor:pointer;
-    background:linear-gradient(158deg, var(--mc-bg) 0%, var(--card) 68%);
-    border:1px solid var(--line);box-shadow:var(--shadow);
-    transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+    padding:10px 12px 11px;border-radius:18px;min-width:0;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 14px 28px -26px rgba(88,58,28,.78), 0 1px 2px -1px rgba(88,58,28,.12);
+    transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease;
   }
-  .mode.m2{--mc:var(--mint);--mc-bg:var(--mint-soft);--mc-line:var(--mint-line)}
-  .mode.m3{--mc:#B98A2A;--mc-bg:var(--butter-soft);--mc-line:var(--butter-line)}
-  .mode.m4{--mc:var(--plum);--mc-bg:var(--plum-soft);--mc-line:var(--plum-line)}
+  .mode.m2{--mc:var(--mint);--mc-soft:var(--mint-soft);--mc-line:var(--mint-line)}
+  .mode.m3{--mc:#B9821F;--mc-soft:var(--butter-soft);--mc-line:var(--butter-line)}
+  .mode.m4{--mc:var(--plum);--mc-soft:var(--plum-soft);--mc-line:var(--plum-line)}
   @media (prefers-color-scheme: dark){
     .mode{--mc-line:#4A2B22}
     .mode.m3{--mc:#F5CE72}
   }
-  .mode:active{transform:scale(.972)}
+  .mode:active{transform:scale(.975);box-shadow:0 8px 16px -16px rgba(88,58,28,.85), 0 1px 2px -1px rgba(88,58,28,.16)}
   .mode:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
   .mode .m-ic{
-    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-    font-size:20px;line-height:1;margin-bottom:7px;
-    background:var(--card);border:1px solid var(--mc-line);
-    box-shadow:0 3px 8px -6px rgba(88,58,28,.5);
+    width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
+    margin-bottom:8px;background:var(--mc-soft);border:1px solid var(--mc-line);color:var(--mc);
   }
-  .mode b{
-    font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.18;
-    letter-spacing:-.01em;word-break:keep-all;
-  }
+  .mode .m-ic svg{width:22px;height:22px;display:block}
+  .mode .f{fill:currentColor;opacity:.2}
+  .mode b{font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.2;letter-spacing:-.01em;word-break:keep-all;padding-right:8px}
   .mode .m-sub{
-    margin-top:auto;padding-top:3px;font-size:10px;font-weight:700;line-height:1.32;color:var(--ink-2);
-    word-break:keep-all;overflow-wrap:anywhere;
+    margin-top:auto;padding:4px 12px 0 0;font-size:10.5px;font-weight:700;line-height:1.34;
+    color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;
   }
-  .mode .m-go{
-    position:absolute;right:10px;top:10px;font-size:11px;font-weight:800;color:var(--mc);opacity:.9;
-  }
+  .mode .m-go{position:absolute;right:11px;top:15px;width:13px;height:13px;color:var(--mc);opacity:.42}
   .home-tip{
     display:flex;align-items:center;justify-content:center;gap:5px;
-    margin:11px 0 2px;font-size:10px;font-weight:700;color:var(--ink-2);text-align:center;
+    margin:8px 0 0;font-size:10px;font-weight:700;color:var(--ink-2);text-align:center;
   }
+  .home-tip svg{width:12px;height:12px;flex:none;color:var(--persimmon);opacity:.8}
   @media (max-width:349px){
-    .hero-title{font-size:21px}
+    .hero-media{height:166px}
+    .hero-title{font-size:28px}
+    .hero .langtoggle button{padding:4px 7px;font-size:9.5px}
     .mode b{font-size:13.5px}
-    .catwin{width:96px;height:96px}
-    .hero-cat{width:74px;height:74px}
+    .mode .m-ic{width:36px;height:36px;border-radius:11px}
+    .mode .m-ic svg{width:20px;height:20px}
   }
 
   /* ---------------- sticky mini syllable (blocks, when the card scrolls away) ---------------- */
@@ -571,7 +592,10 @@
     display:flex;flex-direction:column;align-items:center;gap:2px;
     padding:4px 1px 3px;border-radius:12px;color:var(--ink-3);cursor:pointer;position:relative;
   }
-  .tabbar button .ic{font-size:18px;line-height:1;transition:transform .16s ease}
+  .tabbar button .ic{width:24px;height:24px;display:grid;place-items:center;line-height:1;transition:transform .16s ease}
+  .tabbar button .ic svg{width:23px;height:23px;display:block}
+  .tabbar button .ic .f{fill:currentColor;opacity:.13;transition:opacity .16s ease}
+  .tabbar button.on .ic .f{opacity:.24}
   .tabbar button .tx{font-size:9px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
   .tabbar button.on{color:var(--persimmon)}
   .tabbar button.on .ic{transform:translateY(-1px) scale(1.06)}
@@ -622,7 +646,7 @@
 
 <div id="ad-title-slot" role="banner" aria-label="Cat Hangul · Learn Korean">
   <div class="ad-slot-in">
-    <span class="ad-slot-ic" aria-hidden="true">🐾</span>
+    <svg class="ad-slot-ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7.4" cy="8.4" rx="2" ry="2.5"/><ellipse cx="12" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="16.6" cy="8.4" rx="2" ry="2.5"/><path d="M12 11.6c3.3 0 5.9 2.2 5.9 4.9 0 1.8-1.5 2.9-3.5 2.9-.9 0-1.6-.3-2.4-.3s-1.5.3-2.4.3c-2 0-3.5-1.1-3.5-2.9 0-2.7 2.6-4.9 5.9-4.9z"/></svg>
     <span class="ad-slot-rule" aria-hidden="true"></span>
     <span class="ad-slot-tx">Cat Hangul · Learn Korean</span>
     <span class="ad-slot-rule" aria-hidden="true"></span>
@@ -651,57 +675,92 @@
   <main>
     <!-- ================= HOME ================= -->
     <section class="view" id="view-home" aria-label="Home">
-      <div class="hero card">
-        <div class="hero-top">
-          <span class="hero-kicker" data-i18n="homeKicker">Your Hangul den</span>
-          <div class="langtoggle" role="group" aria-label="Interface language">
-            <button type="button" class="langbtn on" data-lang="en">EN</button>
-            <button type="button" class="langbtn" data-lang="ko">한</button>
+      <div class="hero">
+        <div class="hero-media">
+          <img class="hero-art" src="munji-hero.webp" alt="" width="1280" height="680" decoding="async" fetchpriority="high">
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-in">
+            <div class="hero-top">
+              <span class="hero-kicker" data-i18n="homeKicker">Your Hangul den</span>
+              <div class="langtoggle" role="group" aria-label="Interface language">
+                <button type="button" class="langbtn on" data-lang="en">EN</button>
+                <button type="button" class="langbtn" data-lang="ko">한</button>
+              </div>
+            </div>
+            <h1 class="hero-title"><span>Cat</span> <em>Hangul</em></h1>
+            <p class="hero-sub" id="homeBubble">Good to see you, meow! Shall we learn a few letters?</p>
           </div>
         </div>
-        <div class="hero-mid">
-          <div class="catwin">
-            <svg class="hero-cat" aria-hidden="true"><use href="#munji"/></svg>
-          </div>
-          <div class="speech"><span id="homeBubble">Good to see you, meow!</span></div>
-        </div>
-        <h1 class="hero-title"><span data-i18n="homeTitle1">Learn Hangul</span> <em data-i18n="homeTitle2">with Munji</em></h1>
-        <p class="hero-sub" data-i18n="homeSub">Small steps, warm paws — pick a room to begin.</p>
+        <button class="hero-cta" type="button" id="heroCta">
+          <span data-i18n="ctaStart">Start today's Hangul</span>
+          <svg class="arr" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
 
       <div class="prog" role="group" aria-label="Your progress">
         <div class="prog-cell"><span data-i18n="progScore">Best score</span><b id="hpScore">–</b></div>
-        <div class="prog-cell"><span data-i18n="progStreak">Best streak</span><b id="hpStreak">–</b></div>
-        <div class="prog-cell"><span data-i18n="progChars">Practiced</span><b id="hpChars">0</b></div>
+        <div class="prog-cell"><span data-i18n="progStreak">Streak</span><b id="hpStreak">–</b></div>
+        <div class="prog-cell"><span data-i18n="progChars">Letters</span><b id="hpChars">0<i>/24</i></b></div>
       </div>
 
       <div class="modes">
         <button type="button" class="mode m1" data-mode="blocks">
-          <span class="m-ic" aria-hidden="true">🧱</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect class="f" x="3.3" y="12.7" width="8" height="8" rx="1.9" fill="currentColor"/>
+              <rect x="3.3" y="12.7" width="8" height="8" rx="1.9" stroke="currentColor" stroke-width="1.7"/>
+              <rect class="f" x="12.7" y="3.3" width="8" height="8" rx="1.9" fill="currentColor"/>
+              <rect x="12.7" y="3.3" width="8" height="8" rx="1.9" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12.7 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+            </svg>
+          </span>
           <b data-i18n="mBlocks">Hangul Block Lab</b>
           <span class="m-sub" data-i18n="mBlocksSub">Consonants · vowels · batchim</span>
-          <span class="m-go" aria-hidden="true">→</span>
+          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+
         <button type="button" class="mode m2" data-mode="write">
-          <span class="m-ic" aria-hidden="true">✍️</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path class="f" d="M4.3 19.7l1.1-3.9L16.6 4.6a2.1 2.1 0 0 1 3 3L8.4 18.6l-4.1 1.1z" fill="currentColor"/>
+              <path d="M4.3 19.7l1.1-3.9L16.6 4.6a2.1 2.1 0 0 1 3 3L8.4 18.6l-4.1 1.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M14.8 6.4l2.8 2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M3.2 21.4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+            </svg>
+          </span>
           <b data-i18n="mWrite">Finger Tracing</b>
           <span class="m-sub" data-i18n="mWriteSub">All 24 letters, stroke by stroke</span>
-          <span class="m-go" aria-hidden="true">→</span>
+          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+
         <button type="button" class="mode m3" data-mode="phrases">
-          <span class="m-ic" aria-hidden="true">💬</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path class="f" d="M5.7 4.3h12.6a2.7 2.7 0 0 1 2.7 2.7v7.4a2.7 2.7 0 0 1-2.7 2.7h-6.4L7 20.7v-3.6H5.7A2.7 2.7 0 0 1 3 14.4V7a2.7 2.7 0 0 1 2.7-2.7z" fill="currentColor"/>
+              <path d="M5.7 4.3h12.6a2.7 2.7 0 0 1 2.7 2.7v7.4a2.7 2.7 0 0 1-2.7 2.7h-6.4L7 20.7v-3.6H5.7A2.7 2.7 0 0 1 3 14.4V7a2.7 2.7 0 0 1 2.7-2.7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.4 10.4h.01M12 10.4h.01M15.6 10.4h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
           <b data-i18n="mPhrases">K-Life Phrases</b>
-          <span class="m-sub" data-i18n="mPhrasesSub">Polite & casual, 30 pairs</span>
-          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-sub" data-i18n="mPhrasesSub">Polite &amp; casual, 30 pairs</span>
+          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+
         <button type="button" class="mode m4" data-mode="quiz">
-          <span class="m-ic" aria-hidden="true">🎯</span>
+          <span class="m-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path class="f" d="M4.1 9.5h3.2l5.2-4.3v13.6l-5.2-4.3H4.1z" fill="currentColor"/>
+              <path d="M4.1 9.5h3.2l5.2-4.3v13.6l-5.2-4.3H4.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M15.7 9.1a4.1 4.1 0 0 1 0 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M18.4 6.4a7.9 7.9 0 0 1 0 11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+            </svg>
+          </span>
           <b data-i18n="mQuiz">Sound &amp; Word Quiz</b>
           <span class="m-sub" data-i18n="mQuizSub">10-question challenge</span>
-          <span class="m-go" aria-hidden="true">→</span>
+          <svg class="m-go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <p class="home-tip"><span aria-hidden="true">🐾</span><span data-i18n="homeTip">Tap a room — Munji pads along with you.</span></p>
+      <p class="home-tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.4" cy="8.4" rx="2" ry="2.5"/><ellipse cx="12" cy="6.8" rx="2.1" ry="2.7"/><ellipse cx="16.6" cy="8.4" rx="2" ry="2.5"/><path d="M12 11.6c3.3 0 5.9 2.2 5.9 4.9 0 1.8-1.5 2.9-3.5 2.9-.9 0-1.6-.3-2.4-.3s-1.5.3-2.4.3c-2 0-3.5-1.1-3.5-2.9 0-2.7 2.6-4.9 5.9-4.9z"/></svg><span data-i18n="homeTip">Tap a room — Munji pads along with you.</span></p>
     </section>
 
     <!-- ================= BLOCKS ================= -->
@@ -837,11 +896,11 @@
 
 <nav class="tabbar" aria-label="Sections">
   <div class="inner">
-    <button type="button" data-tab="home" class="on" aria-current="page"><span class="ic" aria-hidden="true">🏠</span><span class="tx" data-i18n="tabHome">Home</span></button>
-    <button type="button" data-tab="blocks"><span class="ic" aria-hidden="true">🧱</span><span class="tx" data-i18n="tabBlocks">Blocks</span></button>
-    <button type="button" data-tab="write"><span class="ic" aria-hidden="true">✍️</span><span class="tx" data-i18n="tabWrite">Write</span></button>
-    <button type="button" data-tab="phrases"><span class="ic" aria-hidden="true">💬</span><span class="tx" data-i18n="tabPhrases">K-Life</span></button>
-    <button type="button" data-tab="quiz"><span class="ic" aria-hidden="true">🎯</span><span class="tx" data-i18n="tabQuiz">Quiz</span></button>
+    <button type="button" data-tab="home" class="on" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" fill="currentColor"/><path d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.7 20.9v-5.3h4.6v5.3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tx" data-i18n="tabHome">Home</span></button>
+    <button type="button" data-tab="blocks"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect class="f" x="3.4" y="12.8" width="7.8" height="7.8" rx="1.9" fill="currentColor"/><rect x="3.4" y="12.8" width="7.8" height="7.8" rx="1.9" stroke="currentColor" stroke-width="1.7"/><rect class="f" x="12.8" y="3.4" width="7.8" height="7.8" rx="1.9" fill="currentColor"/><rect x="12.8" y="3.4" width="7.8" height="7.8" rx="1.9" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 16.9h7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".6"/></svg></span><span class="tx" data-i18n="tabBlocks">Blocks</span></button>
+    <button type="button" data-tab="write"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" fill="currentColor"/><path d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.9 6.5l2.6 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tx" data-i18n="tabWrite">Write</span></button>
+    <button type="button" data-tab="phrases"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M5.8 4.4h12.4a2.8 2.8 0 0 1 2.8 2.8v7.2a2.8 2.8 0 0 1-2.8 2.8h-6.3L7.1 20.6v-3.4H5.8A2.8 2.8 0 0 1 3 14.4V7.2a2.8 2.8 0 0 1 2.8-2.8z" fill="currentColor"/><path d="M5.8 4.4h12.4a2.8 2.8 0 0 1 2.8 2.8v7.2a2.8 2.8 0 0 1-2.8 2.8h-6.3L7.1 20.6v-3.4H5.8A2.8 2.8 0 0 1 3 14.4V7.2a2.8 2.8 0 0 1 2.8-2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 10.4h.01M12 10.4h.01M15.5 10.4h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="tx" data-i18n="tabPhrases">K-Life</span></button>
+    <button type="button" data-tab="quiz"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle class="f" cx="12" cy="12" r="8.5" fill="currentColor"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><span class="tx" data-i18n="tabQuiz">Quiz</span></button>
   </div>
 </nav>
 
@@ -877,9 +936,10 @@
       homeKicker: 'Your Hangul den',
       homeTitle1: 'Learn Hangul', homeTitle2: 'with Munji',
       homeSub: 'Small steps, warm paws — pick a room to begin.',
-      homeBubble: ['Good to see you, meow! Shall we learn a few letters?', 'Munji kept your seat by the window.', 'One room a day, meow — no rush.', 'Ready when you are. Pick a door!'],
+      homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Munji pads along with you.',
-      progScore: 'Best score', progStreak: 'Best streak', progChars: 'Practiced', charUnit: 'letters',
+      ctaStart: "Start today's Hangul",
+      progScore: 'Best score', progStreak: 'Streak', progChars: 'Letters', charUnit: 'letters',
       mBlocks: 'Hangul Block Lab', mBlocksSub: 'Consonants · vowels · batchim',
       mWrite: 'Finger Tracing', mWriteSub: 'All 24 letters, stroke by stroke',
       mPhrases: 'K-Life Phrases', mPhrasesSub: 'Polite & casual, 30 pairs',
@@ -924,9 +984,10 @@
       homeKicker: '나의 한글방',
       homeTitle1: '먼지와 함께', homeTitle2: '한글 배우기',
       homeSub: '한 칸씩 천천히 — 들어갈 방을 골라요.',
-      homeBubble: ['다시 만나 반가워요, 야옹!', '먼지가 창가 자리를 맡아 뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 문을 골라요!'],
+      homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 먼지가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 먼지도 따라와요.',
-      progScore: '최고 점수', progStreak: '최고 연속', progChars: '익힌 글자', charUnit: '자',
+      ctaStart: '오늘의 한글 시작',
+      progScore: '최고 점수', progStreak: '연속', progChars: '익힌 글자', charUnit: '자',
       mBlocks: '한글 블록 연구소', mBlocksSub: '자음 · 모음 · 받침',
       mWrite: '손가락 따라쓰기', mWriteSub: '24자, 획 순서대로',
       mPhrases: 'K생활 문장', mPhrasesSub: '존댓말·반말 30쌍',
@@ -1273,6 +1334,8 @@
   $$('.mode').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
   });
+  var heroCta = $('#heroCta');
+  if (heroCta) heroCta.addEventListener('click', function () { setTab('blocks'); });
 
   /* =========================================================
      Tab 1 — Blocks (syllable builder)
@@ -1736,9 +1799,9 @@
     var sc = bestScore();
     $('#hpScore').innerHTML = sc ? sc + '<i>/10</i>' : '–';
     var st = bestStreak();
-    $('#hpStreak').innerHTML = st ? '🔥 ' + st : '–';
+    $('#hpStreak').innerHTML = st ? String(st) : '–';
     var pc = practicedList().length;
-    $('#hpChars').innerHTML = pc ? pc + '<i>' + t('charUnit') + '</i>' : '0';
+    $('#hpChars').innerHTML = pc + '<i>/24</i>';
     var lines = t('homeBubble');
     if (lines && lines.length) $('#homeBubble').textContent = pick(lines);
   }
