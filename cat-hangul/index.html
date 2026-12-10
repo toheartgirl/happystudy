@@ -418,6 +418,21 @@
   .rrow .rq i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
   .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px;cursor:pointer}
 
+  /* ---------------- sticky mini syllable (blocks, when the card scrolls away) ---------------- */
+  .minisyl{
+    position:fixed;left:50%;top:58px;z-index:52;
+    display:flex;align-items:center;gap:8px;
+    padding:5px 10px 5px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 12px 24px -18px rgba(90,60,30,.85);
+    opacity:0;pointer-events:none;transform:translate(-50%,-8px);
+    transition:opacity .18s ease,transform .18s ease;
+  }
+  .minisyl.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .minisyl b{font-size:22px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .minisyl span{font-family:var(--mono);font-size:12px;color:var(--persimmon);letter-spacing:.05em}
+  .minisyl .ms-ic{font-size:13px;line-height:1;margin-left:1px}
+
   /* ---------------- bottom tabs ---------------- */
   .tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:55;
@@ -649,6 +664,7 @@
   </div>
 </nav>
 
+<div class="minisyl" id="miniSyl" role="status" aria-label="Current syllable"><b id="miniSylText">가</b><span id="miniSylRom">ga</span><span class="ms-ic">🔊</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1040,6 +1056,7 @@
     });
     try { sessionStorage.setItem('ch_tab', name); } catch (e) {}
     if (name === 'write') { setTimeout(fitPad, 30); }
+    updateMini();
     if (name === 'blocks' && !(opts && opts.quiet)) sayFrom(t('munjiBlocks'));
     if (name === 'write' && !(opts && opts.quiet)) sayFrom(t('munjiWrite'));
     if (name === 'phrases' && !(opts && opts.quiet)) sayFrom(t('munjiPhrases'));
@@ -1162,7 +1179,22 @@
     $$('#chipsIni .chip').forEach(function (b, i) { b.classList.toggle('on', i === state.ini); });
     $$('#chipsMed .chip').forEach(function (b, i) { b.classList.toggle('on', i === state.med); });
     $$('#chipsFin .chip').forEach(function (b, i) { b.classList.toggle('on', i === state.fin); });
+
+    $('#miniSylText').textContent = syl;
+    $('#miniSylRom').textContent = roman;
+    updateMini();
   }
+
+  var miniSylEl = $('#miniSyl');
+  function updateMini() {
+    if (!miniSylEl) return;
+    if (state.tab !== 'blocks') { miniSylEl.classList.remove('on'); return; }
+    var box = $('#view-blocks .sylbox');
+    if (!box) { miniSylEl.classList.remove('on'); return; }
+    miniSylEl.classList.toggle('on', box.getBoundingClientRect().bottom < 200);
+  }
+  miniSylEl.addEventListener('click', function () { speak(syllable()); });
+  window.addEventListener('scroll', updateMini, { passive: true });
 
   $('#speakSyl').addEventListener('click', function () { speak(syllable()); });
   $('.sylbox').addEventListener('click', function () { speak(syllable()); sayLine('🔊 <b>' + syllable() + '</b> · ' + romanOf(syllable())); });
