@@ -6,13 +6,6 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0716" />
 <title>Math Drill Racing 100</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="Race 100 mental-math gates against the clock — install it and play offline.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Math Drill Racing 100">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 /* 상단 예약 슬롯(타이틀 바 → 나중에 AdMob 배너) 높이. 이 값만 50px로 고정한다. */
 :root{--adH:50px}
@@ -865,9 +858,9 @@ h1 em{
 
 <div id="hudTop" aria-live="off">
   <div id="topHud">
-    <div class="hudBox" id="timeBox"><span class="hl">TIME</span><b id="hTime">0:00.0</b></div>
-    <div class="hudBox mid"><span class="hl">GATE</span><b id="hGate">1<i>/100</i></b><i class="gbar"><em id="hFill"></em></i></div>
-    <div class="hudBox"><span class="hl">SPEED</span><b id="hSpd">0<i>km/h</i></b></div>
+    <div class="hudBox" id="timeBox"><span class="hl" id="hLabTime">TIME</span><b id="hTime">0:00.0</b></div>
+    <div class="hudBox mid"><span class="hl" id="hLabGate">GATE</span><b id="hGate">1<i>/100</i></b><i class="gbar"><em id="hFill"></em></i></div>
+    <div class="hudBox"><span class="hl" id="hLabSpeed">SPEED</span><b id="hSpd">0<i>km/h</i></b></div>
   </div>
   <div id="comboRow">
     <span id="hCombo" class="cchip">STREAK 0</span>
@@ -940,15 +933,15 @@ h1 em{
     </div>
 
     <button type="button" class="setupChip" id="setupChip" aria-label="코스 · 문제 선택 열기">
-      <span class="gi">🏁</span><b class="cn">COURSE</b><i>·</i><b id="setupKind">+</b><i>·</i><span id="setupLevel">Normal</span><i>·</i><span id="setupSpeed">Normal</span><i>·</i><span id="setupCourse">HALF</span><i class="cv">▾</i>
+      <span class="gi">🏁</span><b class="cn" id="courseChipLbl">COURSE</b><i>·</i><b id="setupKind">+</b><i>·</i><span id="setupLevel">Normal</span><i>·</i><span id="setupSpeed">Normal</span><i>·</i><span id="setupCourse">HALF</span><i class="cv">▾</i>
     </button>
 
-    <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span>RACE START</button>
-    <button type="button" class="setupBtn" id="garageBtn">🚗 SELECT CAR</button>
+    <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span><span id="startLbl">RACE START</span></button>
+    <button type="button" class="setupBtn" id="garageBtn"><span id="garageLbl">🚗 SELECT CAR</span></button>
 
     <div class="secRow">
-      <button type="button" class="secBtn" id="boardBtn">🏆 RANKING</button>
-      <button type="button" class="secBtn" id="reviewBtn">📝 REVIEW</button>
+      <button type="button" class="secBtn" id="boardBtn"><span id="boardLbl">🏆 RANKING</span></button>
+      <button type="button" class="secBtn" id="reviewBtn"><span id="reviewLbl">📝 REVIEW</span></button>
     </div>
   </div>
 </div>
@@ -1115,12 +1108,46 @@ var LANG=(function(){
   try{ return localStorage.getItem(LANG_KEY)==='ko'?'ko':'en'; }catch(e){ return 'en'; }
 })();
 function isKR(){ return LANG==='ko'; }
+/* 두 언어를 한 자리에서 고르는 도우미 — L(영어, 한국어) */
+function L(en, ko){ return isKR()?ko:en; }
 var DICT={
   /* ---------- 홈 ---------- */
   kicker:['MATH DRILL RACING','수학 연산 드릴 레이싱'],
   sub:['⏱️ Faster to the Finish · Time Attack','⏱️ 더 빠르게 결승선까지 · 타임어택'],
   gear_aria:['Settings','소리 · 진동 설정'],
   setup_aria:['Open course & problems','코스 · 문제 선택 열기'],
+  /* ---------- 홈 버튼·HUD ---------- */
+  btn_start:['RACE START','레이스 시작'],
+  btn_car:['🚗 SELECT CAR','🚗 차 고르기'],
+  btn_board:['🏆 RANKING','🏆 순위'],
+  btn_review:['📝 REVIEW','📝 오답 복습'],
+  chip_course:['COURSE','코스 설정'],
+  kind_all:['ALL','전체'],
+  hud_time:['TIME','시간'],
+  hud_gate:['GATE','게이트'],
+  hud_speed:['SPEED','속도'],
+  course_half:['HALF','하프'],
+  course_full:['FULL','풀'],
+  course_time:['TIME','타임'],
+  setup_half:['50','50'],
+  setup_full:['100','100'],
+  setup_time:['60s','60초'],
+  next_unlock:['🔑 HALF → +1 🎨  ·  FULL → +2 🎨  ·  10 🎨 → +1 🚗','🔑 하프 → +1 🎨  ·  풀 → +2 🎨  ·  10 🎨 → +1 🚗'],
+  tog_on:['ON','켜짐'],
+  tog_off:['OFF','꺼짐'],
+  /* ---------- 한 단어 피드백 ---------- */
+  word_nice:['NICE!','정답!'],
+  word_good:['GOOD!','좋아!'],
+  word_great:['GREAT!','멋져!'],
+  word_perfect:['PERFECT!','완벽해!'],
+  word_miss:['MISS!','틀림!'],
+  word_oops:['OOPS!','아차!'],
+  word_combo:['{1} COMBO!','{1} 콤보!'],
+  finish_flash:['FINISH!','완주!'],
+  qtag_finish:['FINISH LINE','결승선'],
+  res_t60_title:['🏁 {1} GATES!','🏁 {1} 게이트!'],
+  res_t60_unit:['GATES','게이트'],
+  res_flag_finish:['FINISH LINE','결승선'],
   /* ---------- 공통 ---------- */
   close:['Close','닫기'],
   open:['Open','열기'],
@@ -1133,23 +1160,23 @@ var DICT={
   lab_car_sub:['· In order','· 순서대로'],
   lab_color:['Colors','색상'],
   lab_color_sub:['· 10 colors · 5×2 · one per finish','· 10색 5×2 · 완주로 하나씩'],
-  car_hint_locked:['Unlocks after {1} finishes (FULL {2} · HALF {3})','완주 {1}회면 열려요! (FULL {2}판 · HALF {3}판)'],
+  car_hint_locked:['Unlocks after {1} finishes (FULL {2} · HALF {3})','완주 {1}회면 열려요! (풀 {2}판 · 하프 {3}판)'],
   hint_car_locked:['🔒 Preview · {1}','🔒 미리보기 · {1}'],
-  hint_color_locked:['🔒 Preview · {1} · color {2} — one more color each finish (HALF +1 · FULL +2)','🔒 미리보기 · {1} {2}번째 색 — 완주 1회마다 +1색 (HALF +1색 · FULL +2색)'],
+  hint_color_locked:['🔒 Preview · {1} · color {2} — one more color each finish (HALF +1 · FULL +2)','🔒 미리보기 · {1} {2}번째 색 — 완주 1회마다 +1색 (하프 +1색 · 풀 +2색)'],
   aria_locked:['· Locked — {1} · Tap to preview','잠김 — {1} · 탭하면 미리보기'],
   aria_preview_on:['Previewing','미리보기 중'],
   aria_color:['{1} · color {2}','{1} {2}번째 색'],
   aria_color_locked:[' — locked',' — 잠김'],
   aria_color_preview:[' · preview',' · 미리보기'],
   /* ---------- COURSE 시트 ---------- */
-  course_title:['🏁 COURSE','🏁 COURSE'],
+  course_title:['🏁 COURSE','🏁 코스 설정'],
   course_aria:['Course & problems','코스 · 문제 선택'],
   lab_course:['Course Length','코스 길이'],
   lab_kind:['Question Type','문제 종류'],
   lab_level:['Difficulty','문제 수준'],
   lab_speed:['Gate Speed','문제 속도'],
   rule_combo:['<b>Combo Bonus</b> 5·10·20·50·80·100 streak → −5·−10·−20·−30·−60·−100s<br><b>Pause</b> 1 per 10-streak','<b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회'],
-  rule_t60:['<b>TIME 60s</b> Clear as many gates as you can in 60s · 1 correct = 1 gate · Wrong −1s<br><b>Bonus mode</b> No car or color unlocks (unlock in HALF/FULL)','<b>TIME 60s</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (HALF·FULL에서 해금)'],
+  rule_t60:['<b>TIME 60s</b> Clear as many gates as you can in 60s · 1 correct = 1 gate · Wrong −1s<br><b>Bonus mode</b> No car or color unlocks (unlock in HALF/FULL)','<b>타임 60초</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (하프·풀에서 해금)'],
   /* ---------- ⚙️ 설정 ---------- */
   set_title:['⚙️ SETTINGS','⚙️ 소리 · 진동 설정'],
   set_aria:['Settings','소리 · 진동 설정'],
@@ -1199,7 +1226,7 @@ var DICT={
   flt_time_cut:['−1.0s','−1.0초'],
   flt_pause_gain:['⏸ +1','⏸ +1'],
   flt_pause_locked:['Pause unlocks every 10-streak!','일시정지는 10콤보마다 1회!'],
-  banner_finished:['Finished!','완주!'],
+  banner_finished:['Finished!','결승선 통과!'],
   /* ---------- 결과 ---------- */
   res_title:['🏁 Finish Line!','🏁 결승선 통과!'],
   res_net_lab:['Final time (driving + wrongs − combo bonus)','최종 기록 (주행 + 오답 − 콤보 보너스)'],
@@ -1218,7 +1245,7 @@ var DICT={
   res_t60_lab_pen:['Wrong · Time Lost','오답 · 시간 감소'],
   res_t60_pen:['{1} wrong · −{2}s','{1}회 · −{2}초'],
   res_t60_pen_zero:['0 wrong · 0s','0회 · 0초'],
-  res_t60_note:['Bonus Mode · Unlock cars & colors in HALF/FULL!','보너스 모드 · 차/색상 오픈은 HALF·FULL에서!'],
+  res_t60_note:['Bonus Mode · Unlock cars & colors in HALF/FULL!','보너스 모드 · 차/색상 오픈은 하프·풀에서!'],
   rank_first:['🎉 First record in this mode! Race again to climb.','🎉 이 모드 첫 기록! 다시 달려 순위를 올려보세요'],
   rank_first_t60:['🎉 First record in this mode! Break more gates to climb.','🎉 이 모드 첫 기록! 더 많이 돌파해 순위를 올려보세요'],
   rank_mode:['Mode rank {1} of {2}','같은 모드 {1}위 / {2}개 기록'],
@@ -1240,14 +1267,14 @@ var DICT={
   board_title:['🏆 RANKING','🏆 순위'],
   n_records:['{1} records','{1}개 기록'],
   n_records_html:['<b>{1}</b> records','<b>{1}</b>개 기록'],
-  board_empty:['No records for this mode yet.<br>🏁 RACE START to set the first one.','이 모드 기록은 아직 없어요.<br>🏁 RACE START로 첫 기록을 세워보세요.'],
+  board_empty:['No records for this mode yet.<br>🏁 RACE START to set the first one.','이 모드 기록은 아직 없어요.<br>🏁 레이스 시작으로 첫 기록을 세워보세요.'],
   n_gates:['{1} gates','{1} 게이트'],
   n_mistakes:[' · {1} wrong',' · 실수 {1}'],
   n_wrong_short:['{1} wrong','{1}회 틀림'],
   just_now:['Just now','방금 기록'],
   board_note_top:['Showing the top {1} · {2} records total','순위는 상위 {1}개까지 보여줘요 · 총 {2}개 기록'],
   board_note_t60:['Most gates cleared first · fewer wrongs breaks a tie.','게이트를 많이 돌파한 순서 · 같으면 실수가 적은 기록이 앞서요.'],
-  board_note_change:['Tap the COURSE chip on Home to change mode.','모드를 바꾸려면 홈의 COURSE 칩을 눌러 주세요.'],
+  board_note_change:['Tap the COURSE chip on Home to change mode.','모드를 바꾸려면 홈의 코스 설정을 눌러 주세요.'],
   best_gates:['{1} gates','{1} 게이트'],
   /* ---------- 결과 버튼 ---------- */
   play_again:['PLAY AGAIN','한 번 더'],
@@ -1265,10 +1292,30 @@ function tf(k){
   for(var i=1;i<arguments.length;i++) s=s.split('{'+i+'}').join(String(arguments[i]));
   return s;
 }
+/* 이름표 — 같은 뜻을 언어별로 */
+var LV_NAMES={ low:['Easy','쉬움'], mid:['Normal','보통'], high:['Hard','어려움'] };
+var SP_NAMES={ low:['Slow','느림'], mid:['Normal','보통'], high:['Fast','빠름'] };
+var SPEED_NAME={ low:['Slow','느림'], mid:['Normal','보통'], high:['Fast','빠름'] };
+function levelName(id){ var p=LV_NAMES[id]||[id,id]; return isKR()?p[1]:p[0]; }
+function speedName(id){ var p=SP_NAMES[id||'mid']||[id,id]; return isKR()?p[1]:p[0]; }
+function kindChip(id){ if(id==='all'||id==='paren') return T('kind_all'); return PG.kindLabel(id); }
+function courseLabel(id){ return id==='time60'?T('course_time')+' '+T('setup_time'):(id==='50'?T('course_half')+' 50':T('course_full')+' 100'); }
+function courseMain(id){ return id==='time60'?T('course_time'):(id==='50'?T('course_half'):T('course_full')); }
+function courseSub(id){ return id==='time60'?T('setup_time'):(id==='50')?'50':'100'; }
+function goWord(){ return L('GO!','출발!'); }
 /* 화면에 고정으로 박혀 있는 글자들 — 셀렉터, 키 */
 var STATIC_TXT=[
   ['.lbKicker','kicker'],
   ['.lbSub','sub'],
+  ['#hLabTime','hud_time'],
+  ['#hLabGate','hud_gate'],
+  ['#hLabSpeed','hud_speed'],
+  ['#courseChipLbl','chip_course'],
+  ['#startLbl','btn_start'],
+  ['#garageLbl','btn_car'],
+  ['#boardLbl','btn_board'],
+  ['#reviewLbl','btn_review'],
+  ['#unlockNext','next_unlock!'],
   ['#pause h3','pause_title'],
   ['#resumeBtn','resume'],
   ['#quitBtn','quit'],
@@ -1319,6 +1366,7 @@ var STATIC_ARIA=[
   ['#setupSheet','course_aria'],
   ['#setupClose','close'],
   ['#soundSheet','set_aria'],
+  ['#langSeg','set_lang'],
   ['#soundClose','close'],
   ['#hapPow','set_vib'],
   ['#hapSeg','set_vib'],
@@ -1367,9 +1415,21 @@ function setLang(l){
   buildHome();
   buildHapSheet(true);
   paintPauseBtn(); syncHapNote();
+  var flr=$('#floaters'); if(flr) flr.innerHTML='';
+  clearBanner();
+  var wh=$('#wordHit'); if(wh) wh.classList.remove('on');
+  carHint(''); colorHint('');
   var gt=$('#gateTip .gtTxt');
   if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
   if(document.body.getAttribute('data-screen')==='race'){ showProblem(); updateHud(true); }
+  if(document.body.getAttribute('data-screen')==='result'){ showResult(true); }
+  var scr=document.body.getAttribute('data-screen');
+  if(scr==='race'||scr==='result'){
+    var bk=sceneIdxAt(clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-1));
+    paintSceneTag(PRESETS[SCENES[bk].pi],bk);
+  }
+  if(sheetOn('garageSheet')) buildHome();
+  if(sheetOn('hapSheet')){ buildHapSheet(true); syncHapNote(); }
   if(sheetOn('boardSheet')) renderBoard();
   if(sheetOn('reviewSheet')) openReview();
 }
@@ -4554,7 +4614,7 @@ function drawGate(gt,now){
     ctx.textAlign='left'; ctx.textBaseline='middle';
     ctx.fillStyle=acc;
     ctx.font='800 '+Math.round(Math.max(5,Math.min(stH*0.70,10)))+'px "JetBrains Mono",monospace';
-    ctx.fillText('GATE '+gt.g, hx0+bw*0.06, stY+stH*0.52);
+    ctx.fillText(L('GATE ','게이트 ')+gt.g, hx0+bw*0.06, stY+stH*0.52);
     var nl=6, lr=Math.max(0.7,Math.min(stH*0.16,2.3));
     for(i=0;i<nl;i++){
       var lx=hx0+bw*0.90-lr*2.0*(nl-i);
@@ -5394,7 +5454,7 @@ function shop(s,a,sc,side,t){
   ctx.fillStyle='#2c3648';
   ctx.font='700 '+Math.max(4,Math.round(hh*0.20))+'px "Jua","Pretendard",sans-serif';
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('SHOP',x,a.y-hh*0.48);
+  ctx.fillText(L('SHOP','상점'),x,a.y-hh*0.48);
   ctx.textAlign='left'; ctx.textBaseline='alphabetic';
 }
 function hedge(s,a,sc,side,h){
@@ -5832,7 +5892,7 @@ function drawFinish(){
     rr(ctx,cx-plw/2,top+bhh-plh*0.86,plw,plh,plh*0.2); ctx.stroke();
     ctx.fillStyle='#ffe6a6'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.font='800 '+Math.round(Math.min(plh*0.62,26))+'px "Black Han Sans","Pretendard",sans-serif';
-    ctx.fillText('FINISH',cx,top+bhh-plh*0.52);
+    ctx.fillText(L('FINISH','결승'),cx,top+bhh-plh*0.52);
   }
   /* 깜빡이는 조명 */
   if(pw>2){
@@ -6108,7 +6168,6 @@ var TIME60_LIMIT=60.0;    /* 1분 타임어택 */
 var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 */
 function gateTotal(){ return (CFG.course==='50')?50:100; }
 function isTime60(){ return CFG.course==='time60'; }
-function courseLabel(id){ return (id==='50')?'HALF':(id==='time60'?'TIME 60s':'FULL'); }
 function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
 function gateSeg(i){ return Math.round(SPEED.gap+6+(i-1)*SPEED.gap); }
 
@@ -6187,7 +6246,7 @@ function cdShow(txt){
   if(!el) return;
   el.classList.add('on');
   var b=el.querySelector('b');
-  b.textContent=txt;
+  b.textContent=(txt==='GO!')?goWord():txt;
   b.classList.toggle('go',txt==='GO!');
   b.style.animation='none';
   void b.offsetWidth;
@@ -6331,10 +6390,10 @@ function wordFlash(txt,tone){
   wordT=setTimeout(function(){ wordT=null; el.classList.remove('on'); },820);
 }
 function wordCorrect(){
-  if(COMBO_WORD[S.combo]){ wordFlash(COMBO_WORD[S.combo],'combo'); return; }
-  wordFlash(S.combo>=8?'PERFECT!':(S.combo>=4?'GREAT!':wordPick(['NICE!','GOOD!'])),'good');
+  if(COMBO_WORD[S.combo]){ wordFlash(tf('word_combo',S.combo),'combo'); return; }
+  wordFlash(S.combo>=8?T('word_perfect'):(S.combo>=4?T('word_great'):wordPick([T('word_nice'),T('word_good')])),'good');
 }
-function wordMiss(){ wordFlash(wordPick(['MISS!','OOPS!']),'miss'); }
+function wordMiss(){ wordFlash(wordPick([T('word_miss'),T('word_oops')]),'miss'); }
 
 /* 콤보 마일스톤 축하: 실제 관중 환호성 + 콘페티 + 무지개 터보 */
 function celebrateCombo(cbo,b){
@@ -6448,7 +6507,7 @@ function showProblem(){
   var bn=$('#qBanner');
   if(!g){
     $('#qExpr').innerHTML='<span class="tk">🏁</span>';
-    if(tag){ tag.classList.remove('stopped'); tag.textContent='FINISH LINE'; }
+    if(tag){ tag.classList.remove('stopped'); tag.textContent=T('qtag_finish'); }
     $('#qDist').textContent='';
     $('#choices').innerHTML='';
     setState(T('qstate_finish'));
@@ -6526,9 +6585,9 @@ function celebrateFinish(){
   Snd.finish();
   hap('finish');
   duckBgm(2.8);
-  flt('FINISH!','gold',0);
+  flt(T('finish_flash'),'gold',0);
   burstConfetti(160);
-  setTimeout(function(){ if(S.phase==='finish') bigBanner('🏁 FINISH!',T('banner_finished')); },1100);
+  setTimeout(function(){ if(S.phase==='finish') bigBanner(L('🏁 FINISH!','🏁 완주!'),T('banner_finished')); },1100);
   var bn=$('#qBanner');
   if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
   updateHud(true);
@@ -6708,8 +6767,7 @@ function saveRecord(r){
   return key;
 }
 function modeLabel(r){
-  var sp=speedOf(r.speed);
-  return PG.kindLabel(r.kind)+' · '+PG.levelLabel(r.level)+' · '+sp.label+' · '+courseLabel(r.course||'100');
+  return kindChip(r.kind)+' · '+levelName(r.level)+' · '+speedName(r.speed)+' · '+courseLabel(r.course||'100');
 }
 /* TIME 60s 순위: 게이트 많은 순 → 실수 적은 순 → 먼저 세운 기록 순 */
 function time60Order(a,b){
@@ -6729,7 +6787,7 @@ function dateLabel(ts){
 /* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
 function resetResultCard(){
   var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
-  set('rFlag','FINISH LINE');
+  set('rFlag',T('res_flag_finish'));
   set('rTitle',T('res_title'));
   set('rNetLab',T('res_net_lab'));
   set('rLab1',T('res_lab_drive'));
@@ -6738,15 +6796,17 @@ function resetResultCard(){
   var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
 }
 
-function showResult(){
-  if(S.phase==='done') return;
-  S.phase='done';
-  hideGateTip(false);
+function showResult(repaint){
+  if(S.phase==='done' && !repaint) return;
+  if(!repaint){
+    S.phase='done';
+    hideGateTip(false);
+    bgmStop(); Snd.engine(0,false);
+  }
   document.body.setAttribute('data-screen','result');
-  bgmStop(); Snd.engine(0,false);
   var tb=$('#timeBox'); if(tb) tb.classList.remove('urgent','crit');
   resetResultCard();
-  if(isTime60()) return showResultTime60();
+  if(isTime60()) return showResultTime60(repaint);
   var elapsed=S.finalElapsed||S.elapsed;
   var bonus=S.finalBonus||0;
   var pen=S.finalPen||0;
@@ -6765,13 +6825,15 @@ function showResult(){
   var prevBest=before.length?before[0].net:null;
   var rank=1;
   for(var i=0;i<before.length;i++) if(before[i].net<rec.net) rank++;
-  var key=saveRecord(rec);
+  var key=repaint ? S.lastRec : saveRecord(rec);
   S.lastRec=key;
-  saveLastReview();
-  /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
-  addStat('races',courseCredit());
-  setStatMax('combo',S.bestCombo||0);
-  if((S.finalWrongs||0)===0) addStat('perfect',1);
+  if(!repaint){
+    saveLastReview();
+    /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
+    addStat('races',courseCredit());
+    setStatMax('combo',S.bestCombo||0);
+    if((S.finalWrongs||0)===0) addStat('perfect',1);
+  }
   renderTitleChips();
   var all=loadRecords();
   var same=all.filter(function(r){ return typeof r.net==='number'&&r.kind===rec.kind&&r.level===rec.level&&r.speed===rec.speed; });
@@ -6784,7 +6846,7 @@ function showResult(){
   if(myAll>0) line+=tf('rank_all',myAll);
   $('#rRank').textContent=line;
   var nrb=$('#rNewRec');
-  if(nrb) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
+  if(nrb && !repaint) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
   renderUnlocks();
   renderReview();
   refreshBest();
@@ -6794,13 +6856,13 @@ function showResult(){
 function renderTitleChips(){}
 
 /* ---------- 결과: TIME 60s (게이트 돌파 수가 기록) ---------- */
-function showResultTime60(){
+function showResultTime60(repaint){
   var passed=S.finalGates||0;
   var wrongs=S.finalWrongs||0;
   var cut=Math.round((S.timeCut||0)*10)/10;
-  $('#rFlag').textContent='TIME 60s';
-  $('#rTitle').textContent='🏁 '+passed+(isKR()?' GATES!':(' '+gatesWord(passed).toUpperCase()+'!'));
-  $('#rNet').innerHTML=passed+'<small>'+(isKR()?'GATES':gatesWord(passed).toUpperCase())+'</small>';
+  $('#rFlag').textContent=courseLabel('time60');
+  $('#rTitle').textContent=tf('res_t60_title',passed);
+  $('#rNet').innerHTML=passed+'<small>'+esc(T('res_t60_unit'))+'</small>';
   $('#rNetLab').textContent=clearedTxt(passed);
   $('#rLab1').textContent=T('res_t60_lab_gates');
   $('#rElapsed').textContent=tf('res_t60_gates',passed);
@@ -6813,11 +6875,13 @@ function showResultTime60(){
   var rec={ passed:passed, wrongs:wrongs, combo:S.bestCombo||0, stops:S.stops||0, secs:TIME60_LIMIT,
             kind:CFG.kind, level:CFG.level, speed:CFG.speed, car:CFG.car, color:CFG.color,
             date:Date.now(), course:'time60' };
-  var key=saveRecord(rec);
+  var key=repaint ? S.lastRec : saveRecord(rec);
   S.lastRec=key;
-  saveLastReview();
-  /* 보너스 모드 — 크레딧·해금 없음(차/색상 오픈은 HALF·FULL에서) */
-  setStatMax('combo',S.bestCombo||0);
+  if(!repaint){
+    saveLastReview();
+    /* 보너스 모드 — 크레딧·해금 없음(차/색상 오픈은 HALF·FULL에서) */
+    setStatMax('combo',S.bestCombo||0);
+  }
   renderTitleChips();
 
   var mine=loadRecords().filter(function(r){
@@ -6831,7 +6895,7 @@ function showResultTime60(){
     ? T('rank_first_t60')
     : tf('rank_mode',rank,mine.length);
   var nrb=$('#rNewRec');
-  if(nrb) nrb.classList.toggle('on', mine.length>1 && passed>prevBest);
+  if(nrb && !repaint) nrb.classList.toggle('on', mine.length>1 && passed>prevBest);
   var un=$('#rUnlock'); if(un){ un.classList.remove('on'); un.innerHTML=''; }
   var note=$('#rNote');
   if(note){ note.textContent=T('res_t60_note'); note.classList.add('on'); }
@@ -6916,9 +6980,9 @@ function renderBoard(){
   cur.sort(t60?time60Order:function(a,b){ return a.net-b.net; });
 
   var head='';
-  head+='<span class="ci">'+esc(PG.kindLabel(CFG.kind))+'</span>';
-  head+='<span class="ci">'+esc(PG.levelLabel(CFG.level))+'</span>';
-  head+='<span class="ci">'+esc(speedOf(CFG.speed).name)+'</span>';
+  head+='<span class="ci">'+esc(kindChip(CFG.kind))+'</span>';
+  head+='<span class="ci">'+esc(levelName(CFG.level))+'</span>';
+  head+='<span class="ci">'+esc(speedName(CFG.speed))+'</span>';
   head+='<span class="ci">'+esc(courseLabel(CFG.course))+'</span>';
   head+='<span class="ccount">'+recCountHtml(cur.length)+'</span>';
   $('#curCond').innerHTML=head;
@@ -6973,7 +7037,7 @@ function openReview(){
   var head=$('#reviewHead');
   if(head){
     head.innerHTML=v
-      ? (esc(dateLabel(v.date))+' · '+esc(PG.kindLabel(v.kind))+' · '+esc(PG.levelLabel(v.level))+' · '+esc(speedOf(v.speed).name)+(v.course?(' · '+esc(courseLabel(v.course))):''))
+      ? (esc(dateLabel(v.date))+' · '+esc(kindChip(v.kind))+' · '+esc(levelName(v.level))+' · '+esc(speedName(v.speed))+(v.course?(' · '+esc(courseLabel(v.course))):''))
       : T('rev_no_saved');
   }
   var box=$('#homeRevList');
@@ -7044,7 +7108,7 @@ function buildHome(){
       var b=document.createElement('button');
       b.type='button';
       b.className='chip car'+(on?' on':'')+(un?'':' lock')+(PREV_CAR===c.id?' prev':'');
-      b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+c.label)+(un?'':' 🔒');
+      b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+carName(c))+(un?'':' 🔒');
       b.setAttribute('aria-label',carName(c)+(un?'':(' '+tf('aria_locked',carHintText(c))))
                      +(PREV_CAR===c.id?(' · '+T('aria_preview_on')):''));
       if(idx>0 && un) b.classList.add('special');
@@ -7089,7 +7153,7 @@ function buildHome(){
   var kc=$('#kindChips'); kc.innerHTML='';
   for(var k=0;k<PG.KINDS.length;k++){
     (function(kd){
-      var kb=chip(kd.label,CFG.kind===kd.id,function(){ CFG.kind=kd.id; saveCfg('kind'); buildHome(); });
+      var kb=chip(kindChip(kd.id),CFG.kind===kd.id,function(){ CFG.kind=kd.id; saveCfg('kind'); buildHome(); });
       kb.setAttribute('aria-label',PG.kindName(kd.id));
       kc.appendChild(kb);
     })(PG.KINDS[k]);
@@ -7097,7 +7161,7 @@ function buildHome(){
   var lc=$('#levelChips'); lc.innerHTML='';
   for(var l=0;l<PG.LEVELS.length;l++){
     (function(lv){
-      lc.appendChild(chip(lv.label,CFG.level===lv.id,function(){ CFG.level=lv.id; saveCfg('level'); buildHome(); }));
+      lc.appendChild(chip(levelName(lv.id),CFG.level===lv.id,function(){ CFG.level=lv.id; saveCfg('level'); buildHome(); }));
     })(PG.LEVELS[l]);
   }
   var sc=$('#speedChips'); sc.innerHTML='';
@@ -7105,7 +7169,7 @@ function buildHome(){
   for(var m=0;m<order.length;m++){
     (function(id){
       var sp=SPEEDS[id];
-      sc.appendChild(chip(sp.label,CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); }));
+      sc.appendChild(chip(speedName(id),CFG.speed===id,function(){ CFG.speed=id; saveCfg('speed'); buildHome(); }));
     })(order[m]);
   }
   var csc=$('#courseChips'); csc.innerHTML='';
@@ -7114,8 +7178,8 @@ function buildHome(){
       var b=document.createElement('button');
       b.type='button';
       b.className='chip course'+(CFG.course===co.id?' on':'');
-      b.innerHTML='<strong>'+esc(co.main)+'</strong><small>'+esc(co.sub)+'</small>';
-      b.setAttribute('aria-label',co.main+' '+co.sub);
+      b.innerHTML='<strong>'+esc(courseMain(co.id))+'</strong><small>'+esc(courseSub(co.id))+'</small>';
+      b.setAttribute('aria-label',courseLabel(co.id));
       b.setAttribute('aria-pressed',CFG.course===co.id?'true':'false');
       b.addEventListener('click',function(){
         CFG.course=co.id; saveCfg('course'); buildHome(); renderBoard(); refreshBest();
@@ -7149,20 +7213,20 @@ function buildHome(){
   var pb=$('#prevBadge');
   if(pb){ var pv=!!(PREV_CAR||PREV_COLOR); pb.classList.toggle('on',pv); pb.setAttribute('aria-hidden',pv?'false':'true'); }
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
-  if(sk) sk.textContent=PG.kindLabel(CFG.kind);
-  if(sl) sl.textContent=PG.levelLabel(CFG.level);
-  if(ss) ss.textContent=speedOf(CFG.speed).name;
+  if(sk) sk.textContent=kindChip(CFG.kind);
+  if(sl) sl.textContent=levelName(CFG.level);
+  if(ss) ss.textContent=speedName(CFG.speed);
   if(scs) scs.textContent=courseLabel(CFG.course);
   var ru=$('#setupRule');
   if(ru) ru.innerHTML=T(isTime60()?'rule_t60':'rule_combo');
   sizeShowcase();
 
   var st=$('#sfxTog');
-  st.textContent=CFG.sfx==='1'?'ON':'OFF';
+  st.textContent=CFG.sfx==='1'?T('tog_on'):T('tog_off');
   st.classList.toggle('on',CFG.sfx==='1');
   st.setAttribute('aria-pressed',CFG.sfx==='1'?'true':'false');
   var bt=$('#bgmTog');
-  bt.textContent=CFG.bgm==='1'?'ON':'OFF';
+  bt.textContent=CFG.bgm==='1'?T('tog_on'):T('tog_off');
   bt.classList.toggle('on',CFG.bgm==='1');
   bt.setAttribute('aria-pressed',CFG.bgm==='1'?'true':'false');
   bc.style.display=(CFG.bgm==='1')?'flex':'none';
@@ -7909,7 +7973,7 @@ function resumeShow(txt){
   var el=$('#resumeCd'); if(!el) return;
   var b=el.querySelector('b');
   if(b){
-    b.textContent=txt;
+    b.textContent=(txt==='GO!')?goWord():txt;
     b.classList.toggle('go',txt==='GO!');
     b.style.animation='none'; void b.offsetWidth; b.style.animation='';
   }
@@ -8258,14 +8322,6 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 else init();
 
 })();
-</script>
-<script>
-  // PWA: 오프라인 플레이용 서비스워커
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
-  }
 </script>
 </body>
 </html>
