@@ -914,7 +914,7 @@ h1 em{
         <div class="carHint" id="colorHint"></div>
         <div class="titleNext" id="unlockNext"></div>
         <div class="titleNext" id="titleNext"></div>
-        <p class="note">🔒 차는 1번부터 순서대로, 색상은 레이스 완주마다 하나씩 열려요. 완주 1회 = 50문제 1판 · 100문제 1판은 2회로 계산해요.</p>
+        <p class="note">🔒 차는 완주 2회마다(FULL 1판·HALF 2판), 색상은 완주 1회마다(HALF 1판·FULL은 2색!) 순서대로 열려요.</p>
       </section>
     </div>
   </div>
@@ -1154,23 +1154,23 @@ function seedStatsFromRecords(){
 var CAR_TYPES=[
   { id:'truck',  label:'트럭',     note:'적재함 + 이중 뒷바퀴 · 기본 해금' },
   { id:'suv',    label:'SUV',      note:'높은 차체 + 루프랙·스페어',
-    req:{ stat:'races', need:2,  tip:'완주 2회면 해금! (100문 1판 · 50문 2판)' } },
+    req:{ stat:'races', need:2,  tip:'완주 2회면 해금! (FULL 1판 · HALF 2판)' } },
   { id:'sedan',  label:'세단',     note:'깔끔한 3박스 루프',
-    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (100문 2판 · 50문 4판)' } },
+    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (FULL 2판 · HALF 4판)' } },
   { id:'coupe',  label:'쿠페',     note:'흐르는 지붕선 + 듀얼 머플러',
-    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (100문 3판 · 50문 6판)' } },
+    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (FULL 3판 · HALF 6판)' } },
   { id:'sports', label:'스포츠카', note:'낮고 넓은 차체 + 대형 리어윙',
-    req:{ stat:'races', need:8,  tip:'완주 8회면 해금! (100문 4판 · 50문 8판)' } },
+    req:{ stat:'races', need:8,  tip:'완주 8회면 해금! (FULL 4판 · HALF 8판)' } },
   { id:'race',   label:'레이싱카', note:'오픈휠 F1 · 휠 노출',
-    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (100문 5판 · 50문 10판)' } },
+    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (FULL 5판 · HALF 10판)' } },
   { id:'muscle', label:'머슬카',   note:'묵직한 차체 + 트윈 스트라이프',
-    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (100문 6판 · 50문 12판)' } },
+    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (FULL 6판 · HALF 12판)' } },
   { id:'cat',    label:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀',
-    req:{ stat:'races', need:14,  tip:'완주 14회면 해금! (100문 7판 · 50문 14판)' } },
+    req:{ stat:'races', need:14,  tip:'완주 14회면 해금! (FULL 7판 · HALF 14판)' } },
   { id:'ship',   label:'우주선', icon:'🚀', note:'은하수 부스터 + 별빛 꼬리',
-    req:{ stat:'races', need:16, tip:'완주 16회면 해금! (100문 8판 · 50문 16판)' } },
+    req:{ stat:'races', need:16, tip:'완주 16회면 해금! (FULL 8판 · HALF 16판)' } },
   { id:'goldf1', label:'황금 F1', icon:'👑', note:'전설의 황금 머신', fixed:'#ffc93c',
-    req:{ stat:'races', need:18, tip:'완주 18회면 해금! (100문 9판 · 50문 18판)' } }
+    req:{ stat:'races', need:18, tip:'완주 18회면 해금! (FULL 9판 · HALF 18판)' } }
 ];
 /* 테스터 모드(tester.html)의 '전체 해금' 스위치 — 일반 앱에서는 항상 false */
 function testUnlockAll(){ return !!(window.__TESTER&&window.__TESTER.unlockAll); }
@@ -1211,7 +1211,7 @@ var TITLES=[
   { id:'fast',      label:'번개 드라이버', icon:'⚡', tip:'누적 100문제 해결',  req:{ stat:'solved',  need:100 } },
   { id:'speedking', label:'암산 스피드왕', icon:'🏎️', tip:'20콤보 달성',     req:{ stat:'combo',   need:20 } },
   { id:'flawless',  label:'무결점 레이서', icon:'💎', tip:'오답 0으로 완주',    req:{ stat:'perfect', need:1 } },
-  { id:'veteran',   label:'완주 베테랑',   icon:'🎖️', tip:'완주 10회(100문 5판)', req:{ stat:'races',   need:10 } },
+  { id:'veteran',   label:'완주 베테랑',   icon:'🎖️', tip:'완주 10회(FULL 5판)', req:{ stat:'races',   need:10 } },
   { id:'legend',    label:'100콤보 전설',  icon:'🏆', tip:'100콤보 달성',     req:{ stat:'combo',   need:100 } }
 ];
 function titleUnlocked(t){ return !t.req || (ST[t.req.stat]||0)>=t.req.need || testUnlockAll(); }
@@ -1224,23 +1224,24 @@ function nextTitle(){
   for(var i=0;i<TITLES.length;i++) if(!titleUnlocked(TITLES[i])) return TITLES[i];
   return null;
 }
-/* 색상 8종 — 1번(핑크)만 기본, 2~8번은 레이스 완주마다 하나씩 차례로 열린다. */
+/* 색상 8종 — 1번(핑크)만 기본, 2~8번은 레이스 완주 1회마다 하나씩 차례로 열린다.
+   HALF 1판 = 완주 1회 = 1색, FULL 1판 = 완주 2회 = 2색이 한 번에 열린다. */
 var COLORS=[
   { id:'pink',    label:'핑크',      hex:'#ff2e7e' },
   { id:'red',     label:'레드',      hex:'#ef4444',
-    req:{ stat:'races', need:2, tip:'완주 2회면 해금! (100문 1판 · 50문 2판)' } },
+    req:{ stat:'races', need:1, tip:'완주 1회면 해금! (HALF 1판 · FULL 1판)' } },
   { id:'amber',   label:'앰버',      hex:'#fbbf24',
-    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (100문 2판 · 50문 4판)' } },
+    req:{ stat:'races', need:2, tip:'완주 2회면 해금! (HALF 2판 · FULL 1판)' } },
   { id:'cyan',    label:'시안',      hex:'#22d3ee',
-    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (100문 3판 · 50문 6판)' } },
+    req:{ stat:'races', need:3, tip:'완주 3회면 해금! (HALF 3판 · FULL 2판)' } },
   { id:'lime',    label:'라임',      hex:'#a3e635',
-    req:{ stat:'races', need:8, tip:'완주 8회면 해금! (100문 4판 · 50문 8판)' } },
+    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (HALF 4판 · FULL 2판)' } },
   { id:'violet',  label:'바이올렛',  hex:'#a78bfa',
-    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (100문 5판 · 50문 10판)' } },
+    req:{ stat:'races', need:5, tip:'완주 5회면 해금! (HALF 5판 · FULL 3판)' } },
   { id:'pearl',   label:'펄 화이트', hex:'#e8eaf6',
-    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (100문 6판 · 50문 12판)' } },
+    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (HALF 6판 · FULL 3판)' } },
   { id:'midnight',label:'미드나잇',  hex:'#3b5aa8',
-    req:{ stat:'races', need:14, tip:'완주 14회면 해금! (100문 7판 · 50문 14판)' } }
+    req:{ stat:'races', need:7, tip:'완주 7회면 해금! (HALF 7판 · FULL 4판)' } }
 ];
 function colorUnlocked(c){
   if(testUnlockAll()) return true;
@@ -6455,7 +6456,7 @@ function buildHome(){
       b.setAttribute('aria-label',c.label+(cu?'':' — 잠김, '+(c.req?c.req.tip:'')));
       b.style.background='radial-gradient(circle at 34% 28%,'+shade(c.hex,0.5)+','+c.hex+' 52%,'+shade(c.hex,-0.5)+')';
       b.addEventListener('click',function(){
-        if(!cu){ colorHint(c.req.tip+' ('+colorProgress(c)+'완주)'); hap('wrong'); return; }
+        if(!cu){ colorHint(c.req.tip+' ('+colorProgress(c)+' 완주)'); hap('wrong'); return; }
         CFG.color=c.id; saveCfg('color'); colorHint(''); buildHome();
       },false);
       cr.appendChild(b);
@@ -6524,8 +6525,8 @@ function buildHome(){
   var un=$('#unlockNext');
   if(un){
     var nc=nextCarLocked(), ncol=nextColorLocked(), ul=[];
-    if(nc) ul.push('🚗 다음 차 · <b>'+esc(nc.label)+'</b> — '+esc(nc.req.tip)+' ('+carProgress(nc)+carStatUnit(nc)+')');
-    if(ncol) ul.push('🎨 다음 색상 · <b>'+esc(ncol.label)+'</b> — '+esc(ncol.req.tip)+' ('+colorProgress(ncol)+'완주)');
+    if(nc) ul.push('🚗 다음 차 · <b>'+esc(nc.label)+'</b> — '+esc(nc.req.tip)+' ('+carProgress(nc)+' '+carStatUnit(nc)+')');
+    if(ncol) ul.push('🎨 다음 색상 · <b>'+esc(ncol.label)+'</b> — '+esc(ncol.req.tip)+' ('+colorProgress(ncol)+' 완주)');
     un.innerHTML=ul.length?ul.join('<br>'):'<b>모든 차와 색상 해금! 🏆</b> 최고의 드라이버예요';
   }
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
