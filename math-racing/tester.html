@@ -386,6 +386,11 @@ h1 em{
 .chip.lock small{color:#ffb3cd;opacity:.95}
 .chip.special{background:linear-gradient(135deg,rgba(255,201,60,.20),rgba(255,46,126,.10));border-color:rgba(255,201,60,.55);color:#ffe9c2}
 .chip.special.on{background:linear-gradient(180deg,#ffc93c,#ff8a1f);color:#3a1a00;border-color:transparent}
+.chip.car{display:inline-block;padding:7px 10px;line-height:1.15}
+.chip.car .cic{display:inline-flex;align-items:center;justify-content:center;margin-right:4px;font-size:12px;vertical-align:-1px}
+.chip.car .cic svg{width:15px;height:10px;display:block}
+.chip.car.on .cic svg{color:#fff}
+.chip.prev{outline:2px dashed #ffd166;outline-offset:1px}
 .carHint{min-height:0;font-size:11px;font-weight:800;line-height:1.45;color:#ffb3cd;margin:0 2px 8px;opacity:0;transition:opacity .2s}
 .carHint.on{opacity:1;min-height:16px}
 .titleChip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:6px 11px;border-radius:12px;
@@ -446,9 +451,10 @@ h1 em{
 .chips.grid2>.chip,.chips.grid3>.chip,.chips.grid4>.chip{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px;letter-spacing:.2px}
 .chips.grid3>.chip{font-size:13px;font-weight:800}
 .chips.grid4>.chip{padding:12px 2px;font-size:17px;font-weight:800;letter-spacing:.4px}
-.sw{display:flex;flex-wrap:wrap;gap:10px;padding:2px}
-.sw button{width:33px;height:33px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:transform .12s,outline-color .12s;outline:2px solid transparent;outline-offset:2px;position:relative}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 0;justify-items:center;padding:2px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:transform .12s,outline-color .12s;outline:2px solid transparent;outline-offset:2px;position:relative}
 .sw button.on{outline-color:#fff;transform:scale(1.08);border-color:rgba(0,0,0,.3)}
+.sw button.prev{outline-color:#ffd166;transform:scale(1.08)}
 .sw button.lock{opacity:.4;filter:grayscale(.85)}
 .sw button.lock::after{content:'🔒';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;filter:none;opacity:1}
 .togRow{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;margin-top:6px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:700}
@@ -679,6 +685,16 @@ h1 em{
 .gStage.on{display:block}
 #gcv2{display:block;width:100%;height:100%}
 .gStage .carTag{bottom:6px;font-size:10px;padding:2px 9px}
+.gStage .prevBadge{
+  position:absolute;left:7px;top:7px;display:none;align-items:center;gap:6px;padding:3px 6px 3px 9px;
+  border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;
+  color:#ffe9a8;background:rgba(12,6,26,.86);border:1px solid rgba(255,209,102,.6);
+}
+.gStage .prevBadge.on{display:inline-flex}
+.gStage .prevBadge button{
+  border:0;padding:0;width:15px;height:15px;border-radius:50%;line-height:1;font-size:9px;font-weight:900;
+  color:#2a1a02;background:#ffd166;
+}
 .spinBadge{
   position:absolute;right:8px;top:8px;padding:2px 7px;border-radius:999px;
   font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:9px;letter-spacing:1.6px;
@@ -774,6 +790,12 @@ h1 em{
   background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.22);
 }
 .titleNext b{color:#ffe066}
+.nextBar{
+  margin:9px 2px 2px;padding:7px 10px;border-radius:11px;font-size:10.5px;font-weight:800;line-height:1.4;
+  letter-spacing:-.2px;color:#ffe9c2;background:linear-gradient(135deg,rgba(255,201,60,.16),rgba(255,46,126,.08));
+  border:1px solid rgba(255,201,60,.34);
+}
+.nextBar b{color:#fff}
 
 /* 순위 리스트(순위 · 기록 · 날짜만) */
 .mlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
@@ -864,7 +886,6 @@ h1 em{
       <div class="lbKicker">수학 연산 드릴 레이싱</div>
       <h1 class="lbTitle">Math Drill<br>Racing <em>100</em></h1>
       <div class="lbChips">
-        <span class="hchip title" id="titleChip"></span>
         <span class="hchip best hide" id="bestChip"></span>
       </div>
       <div class="lbSub">⏱️ 더 빠르게 결승선까지 · 타임어택</div>
@@ -895,26 +916,25 @@ h1 em{
   <div class="sheetCard">
     <div class="sheetGrip"></div>
     <div class="shHead">
-      <h3>🚗 내 차 고르기</h3>
+      <h3>🚗 SELECT CAR</h3>
       <button type="button" class="shX" id="garageClose" aria-label="닫기">✕</button>
     </div>
     <div class="gStage on" id="gStage">
       <canvas id="gcv2" aria-label="내 차 360도 미리보기"></canvas>
       <div class="spinBadge">360°</div>
+      <div class="prevBadge" id="prevBadge" aria-hidden="true"><span>🔒 미리보기 · 아직 잠김</span><button type="button" id="prevOff" aria-label="미리보기 닫기">✕</button></div>
       <div class="carTag" id="carTag2">트럭 · 핑크</div>
     </div>
     <div class="shBody">
       <section class="pane on" id="paneCar">
         <div class="carMeta"><b id="carName">트럭</b><span id="carColor">핑크</span></div>
         <div class="carHint" id="carHint"></div>
-        <div class="lab">차종 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 순서대로 해금</small></div>
+        <div class="lab">차종 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 순서대로</small></div>
         <div class="chips" id="carChips"></div>
-        <div class="lab">색상 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 완주로 차례로</small></div>
+        <div class="lab">색상 <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#8d84a8">· 10색 5×2 · 완주로 하나씩</small></div>
         <div class="sw" id="colorRow"></div>
         <div class="carHint" id="colorHint"></div>
-        <div class="titleNext" id="unlockNext"></div>
-        <div class="titleNext" id="titleNext"></div>
-        <p class="note">🔒 차는 완주 2회마다(FULL 1판·HALF 2판), 색상은 완주 1회마다(HALF 1판·FULL은 2색!) 순서대로 열려요.</p>
+        <div class="nextBar" id="unlockNext">🔑 HALF → +1 🎨  ·  FULL → +2 🎨  ·  10 🎨 → +1 🚗</div>
       </section>
     </div>
   </div>
@@ -997,7 +1017,6 @@ h1 em{
 <div id="result" class="screen">
   <div class="rcard">
     <div class="rflag">FINISH LINE</div>
-    <div class="rtChip" id="rTitleChip"></div>
     <div class="rNewRec" id="rNewRec">🏆 NEW RECORD!</div>
     <div class="rtitle">🏁 결승선 통과!</div>
     <div class="rnet" id="rNet">0:00.0</div>
@@ -1150,50 +1169,107 @@ function seedStatsFromRecords(){
   return true;
 }
 
-/* 차 10종 — 정확히 이 순서대로 하나씩 해금된다(앞 차가 열려야 다음 차 조건이 산다). */
+/* 차 10종 — 앞 차의 색 10개를 다 채우면 다음 차가 열린다(아래 CAR_THRESHOLD 참고). */
 var CAR_TYPES=[
-  { id:'truck',  label:'트럭',     note:'적재함 + 이중 뒷바퀴 · 기본 해금' },
-  { id:'suv',    label:'SUV',      note:'높은 차체 + 루프랙·스페어',
-    req:{ stat:'races', need:2,  tip:'완주 2회면 해금! (FULL 1판 · HALF 2판)' } },
-  { id:'sedan',  label:'세단',     note:'깔끔한 3박스 루프',
-    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (FULL 2판 · HALF 4판)' } },
-  { id:'coupe',  label:'쿠페',     note:'흐르는 지붕선 + 듀얼 머플러',
-    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (FULL 3판 · HALF 6판)' } },
-  { id:'sports', label:'스포츠카', note:'낮고 넓은 차체 + 대형 리어윙',
-    req:{ stat:'races', need:8,  tip:'완주 8회면 해금! (FULL 4판 · HALF 8판)' } },
-  { id:'race',   label:'레이싱카', note:'오픈휠 F1 · 휠 노출',
-    req:{ stat:'races', need:10, tip:'완주 10회면 해금! (FULL 5판 · HALF 10판)' } },
-  { id:'muscle', label:'머슬카',   note:'묵직한 차체 + 트윈 스트라이프',
-    req:{ stat:'races', need:12, tip:'완주 12회면 해금! (FULL 6판 · HALF 12판)' } },
-  { id:'cat',    label:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀',
-    req:{ stat:'races', need:14,  tip:'완주 14회면 해금! (FULL 7판 · HALF 14판)' } },
-  { id:'ship',   label:'우주선', icon:'🚀', note:'은하수 부스터 + 별빛 꼬리',
-    req:{ stat:'races', need:16, tip:'완주 16회면 해금! (FULL 8판 · HALF 16판)' } },
-  { id:'goldf1', label:'황금 F1', icon:'👑', note:'전설의 황금 머신', fixed:'#ffc93c',
-    req:{ stat:'races', need:18, tip:'완주 18회면 해금! (FULL 9판 · HALF 18판)' } }
+  { id:'truck',  label:'Truck',      ko:'트럭',     icon:'🚚', note:'적재함 + 이중 뒷바퀴 · 처음부터 색 10개' },
+  { id:'suv',    label:'SUV',        ko:'SUV',      icon:'🚙', note:'높은 차체 + 루프랙·스페어 · 처음부터 색 2개' },
+  { id:'sedan',  label:'Sedan',      ko:'세단',     icon:'🚗', note:'깔끔한 3박스 루프' },
+  { id:'coupe',  label:'Coupe',      ko:'쿠페',     icon:'🚘', note:'흐르는 지붕선 + 듀얼 머플러' },
+  { id:'sports', label:'Sports Car', ko:'스포츠카', icon:'🏎️', note:'낮고 넓은 차체 + 대형 리어윙' },
+  { id:'race',   label:'Race Car',   ko:'레이싱카', icon:'🏎️', note:'오픈휠 F1 · 휠 노출' },
+  { id:'muscle', label:'Muscle Car', ko:'머슬카',   icon:'🚘', note:'묵직한 차체 + 트윈 스트라이프' },
+  { id:'cat',    label:'Cat Kart',   ko:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀' },
+  { id:'ship',   label:'Spaceship',  ko:'우주선',   icon:'🚀', note:'은하수 부스터 + 별빛 꼬리' },
+  { id:'goldf1', label:'Gold F1',    ko:'황금 F1',  icon:'👑', note:'전설의 황금 머신 · 1번 색이 골드' }
 ];
+/* 차 버튼 아이콘 — 이모지로 구분이 안 되는 두 대는 작은 인라인 SVG 실루엣을 쓴다 */
+var CAR_ICONS={
+  race:'<svg viewBox="0 0 24 14" aria-hidden="true" focusable="false"><g fill="currentColor">'
+      +'<rect x="1" y="2.1" width="6.2" height="1.7" rx=".7"/>'
+      +'<rect x="3.1" y="3.8" width="1.5" height="3.6"/>'
+      +'<path d="M4.6 9.6c0-1.6 1.1-2.7 2.5-3.4l2.1-1.1h4.4l2.5 3.1c1.7.3 3.1.8 3.8 1.3v1.3H4.6z"/>'
+      +'<rect x="17.4" y="9.7" width="5.4" height="1.1" rx=".5"/>'
+      +'<circle cx="7.7" cy="11.2" r="2.5"/><circle cx="18.2" cy="11.2" r="2.5"/></g></svg>',
+  muscle:'<svg viewBox="0 0 24 14" aria-hidden="true" focusable="false"><g fill="currentColor">'
+      +'<path d="M1.5 9.6h2.3l1.1-1.3h2.3l2.4-3.2h5.7l2.1 3.2h4.8c.9 0 1.5.5 1.5 1.2v1.3H1.5z"/>'
+      +'<rect x="8.7" y="3.1" width="2.7" height="1.2" rx=".5"/>'
+      +'<rect x="1.3" y="6.7" width="2.3" height=".9" rx=".4"/>'
+      +'<circle cx="7.5" cy="11.3" r="2.4"/><circle cx="17.4" cy="11.3" r="2.4"/></g></svg>'
+};
+function carChipIcon(c){ return CAR_ICONS[c.id]||c.icon||'🚗'; }
 /* 테스터 모드(tester.html)의 '전체 해금' 스위치 — 일반 앱에서는 항상 false */
 function testUnlockAll(){ return !!(window.__TESTER&&window.__TESTER.unlockAll); }
 function reqMet(c){ return !c || !c.req || (ST[c.req.stat]||0)>=c.req.need; }
-/* 앞 차부터 차례로: 이전 차가 모두 열려 있어야 다음 차가 열린다 */
+/* 색상 10종 — 5×2 팔레트. 모든 차가 같은 10색을 쓰고, 차마다 순서만 다르다(황금 F1은 골드가 1번). */
+var COLORS=[
+  { id:'pink',    label:'핑크',      hex:'#ff2e7e' },
+  { id:'red',     label:'레드',      hex:'#ef4444' },
+  { id:'orange',  label:'오렌지',    hex:'#f97316' },
+  { id:'amber',   label:'앰버',      hex:'#fbbf24' },
+  { id:'lime',    label:'라임',      hex:'#a3e635' },
+  { id:'mint',    label:'민트',      hex:'#10b981' },
+  { id:'cyan',    label:'시안',      hex:'#22d3ee' },
+  { id:'violet',  label:'바이올렛',  hex:'#a78bfa' },
+  { id:'pearl',   label:'펄 화이트', hex:'#e8eaf6' },
+  { id:'midnight',label:'미드나잇',  hex:'#3b5aa8' }
+];
+/* 차별 색 순서 — 황금 F1은 1번 색이 골드(앰버)라 해금 첫 색부터 황금빛이다. */
+var CAR_COLOR_ORDER={
+  goldf1:['amber','orange','red','pink','lime','mint','cyan','violet','pearl','midnight']
+};
+/* 해금 규칙
+   · 완주 1회 = 1크레딧 (HALF 1판 = 1, FULL 1판 = 2)
+   · 1번 트럭은 10색 모두, 2번 SUV는 2색부터 시작
+   · 앞 차의 남은 색을 완주 1회마다 1색씩 채우고(10색이 되면) 다음 차가 1색과 함께 열린다 */
+var CAR_THRESHOLD=[0,0];   /* 1번 트럭 · 2번 SUV는 처음부터 열려 있다 */
+(function(){
+  var i;
+  for(i=2;i<CAR_TYPES.length;i++) CAR_THRESHOLD[i]=8+9*(i-2);   /* 8,17,26,35,44,53,62,71 */
+})();
+function creditsNow(){ return ST.races||0; }
+function carIndex(c){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i]===c) return i; return 0; }
+function carIndexById(id){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===id) return i; return 0; }
+function carThreshold(i){ return CAR_THRESHOLD[i]||0; }
+/* 이 차에서 지금 열린 색 개수 (0~10) */
+function colorsOnIdx(i){
+  if(testUnlockAll()) return COLORS.length;
+  var cr=creditsNow();
+  if(i<=0) return COLORS.length;
+  if(i===1) return Math.min(COLORS.length,2+cr);
+  var t=CAR_THRESHOLD[i]||0;
+  if(cr<t) return 0;
+  return Math.min(COLORS.length,1+(cr-t));
+}
+function colorsOn(car){ return colorsOnIdx(car?carIndex(car):carIndexById(CFG.car)); }
+/* 이 차의 10색 팔레트(순서 포함) */
+function paletteOf(car){
+  var id=(car&&car.id)?car.id:car;
+  var order=CAR_COLOR_ORDER[id], out=[], i, j;
+  if(!order) return COLORS;
+  for(i=0;i<order.length;i++){
+    for(j=0;j<COLORS.length;j++) if(COLORS[j].id===order[i]){ out.push(COLORS[j]); break; }
+  }
+  for(j=0;j<COLORS.length;j++) if(out.indexOf(COLORS[j])<0) out.push(COLORS[j]);
+  return out;
+}
+function colorIndexIn(car,id){
+  var p=paletteOf(car), i;
+  for(i=0;i<p.length;i++) if(p[i].id===id) return i;
+  return -1;
+}
 function carUnlocked(c){
   if(testUnlockAll()) return true;
-  var i, idx=-1;
   if(!c) return true;
-  for(i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i]===c){ idx=i; break; }
-  if(idx<0) return reqMet(c);
-  for(i=0;i<idx;i++) if(!reqMet(CAR_TYPES[i])) return false;
-  return reqMet(c);
+  return creditsNow()>=carThreshold(carIndex(c));
 }
-function carIndex(c){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i]===c) return i; return 0; }
 function carProgress(c){
-  if(!c||!c.req) return '';
-  var v=Math.min(ST[c.req.stat]||0,c.req.need);
-  return v+'/'+c.req.need;
+  if(!c) return '';
+  return carUnlocked(c)? (colorsOn(c)+'/'+COLORS.length) : (creditsNow()+'/'+carThreshold(carIndex(c)));
 }
-function carStatUnit(c){
-  if(!c||!c.req) return '';
-  return c.req.stat==='solved'?'문제':(c.req.stat==='races'?'완주':'콤보');
+function carStatUnit(c){ return carUnlocked(c)?'색':'완주'; }
+function carHintText(c){
+  var t=carThreshold(carIndex(c));
+  return '완주 '+t+'회면 열려요! (FULL '+Math.ceil(t/2)+'판 · HALF '+t+'판)';
 }
 function nextCarLocked(){
   for(var i=0;i<CAR_TYPES.length;i++) if(!carUnlocked(CAR_TYPES[i])) return CAR_TYPES[i];
@@ -1203,6 +1279,32 @@ function highestUnlockedCar(){
   var best=CAR_TYPES[0];
   for(var i=0;i<CAR_TYPES.length;i++) if(carUnlocked(CAR_TYPES[i])) best=CAR_TYPES[i];
   return best;
+}
+/* 색 해금 상태 — (차, 색) 기준. 같은 색이라도 차마다 열린 순서가 다르다. */
+function colorUnlocked(car,color){
+  if(testUnlockAll()) return true;
+  var idx=colorIndexIn(car,color&&color.id?color.id:color);
+  if(idx<0) return false;
+  return idx<colorsOn(car);
+}
+function firstUnlockedColor(car){
+  var p=paletteOf(car||CFG.car);
+  return p[Math.max(0,colorsOn(car||CFG.car)-1)]||p[0];
+}
+function highestUnlockedColor(car){
+  var p=paletteOf(car||CFG.car), n=colorsOn(car||CFG.car);
+  return n>0?p[n-1]:p[0];
+}
+function nextColorLocked(car){
+  var p=paletteOf(car||CFG.car), n=colorsOn(car||CFG.car);
+  return n<p.length?p[n]:null;
+}
+/* 고른 색이 이 차에서 아직 잠겨 있으면 열린 마지막 색으로 맞춘다 */
+function fitColor(car){
+  var p=paletteOf(car||CFG.car), n=colorsOn(car||CFG.car);
+  var idx=colorIndexIn(car||CFG.car,CFG.color);
+  var want=(n>0)?p[Math.min(n,p.length)-1].id:p[0].id;
+  if(idx<0 || idx>=n){ if(CFG.color!==want){ CFG.color=want; saveCfg('color'); } }
 }
 
 /* ---------- 칭호 ---------- */
@@ -1222,52 +1324,6 @@ function currentTitle(){
 }
 function nextTitle(){
   for(var i=0;i<TITLES.length;i++) if(!titleUnlocked(TITLES[i])) return TITLES[i];
-  return null;
-}
-/* 색상 8종 — 1번(핑크)만 기본, 2~8번은 레이스 완주 1회마다 하나씩 차례로 열린다.
-   HALF 1판 = 완주 1회 = 1색, FULL 1판 = 완주 2회 = 2색이 한 번에 열린다. */
-var COLORS=[
-  { id:'pink',    label:'핑크',      hex:'#ff2e7e' },
-  { id:'red',     label:'레드',      hex:'#ef4444',
-    req:{ stat:'races', need:1, tip:'완주 1회면 해금! (HALF 1판 · FULL 1판)' } },
-  { id:'amber',   label:'앰버',      hex:'#fbbf24',
-    req:{ stat:'races', need:2, tip:'완주 2회면 해금! (HALF 2판 · FULL 1판)' } },
-  { id:'cyan',    label:'시안',      hex:'#22d3ee',
-    req:{ stat:'races', need:3, tip:'완주 3회면 해금! (HALF 3판 · FULL 2판)' } },
-  { id:'lime',    label:'라임',      hex:'#a3e635',
-    req:{ stat:'races', need:4, tip:'완주 4회면 해금! (HALF 4판 · FULL 2판)' } },
-  { id:'violet',  label:'바이올렛',  hex:'#a78bfa',
-    req:{ stat:'races', need:5, tip:'완주 5회면 해금! (HALF 5판 · FULL 3판)' } },
-  { id:'pearl',   label:'펄 화이트', hex:'#e8eaf6',
-    req:{ stat:'races', need:6, tip:'완주 6회면 해금! (HALF 6판 · FULL 3판)' } },
-  { id:'midnight',label:'미드나잇',  hex:'#3b5aa8',
-    req:{ stat:'races', need:7, tip:'완주 7회면 해금! (HALF 7판 · FULL 4판)' } }
-];
-function colorUnlocked(c){
-  if(testUnlockAll()) return true;
-  var i, idx=-1;
-  if(!c) return true;
-  for(i=0;i<COLORS.length;i++) if(COLORS[i]===c){ idx=i; break; }
-  if(idx<0) return reqMet(c);
-  for(i=0;i<idx;i++) if(!reqMet(COLORS[i])) return false;
-  return reqMet(c);
-}
-function colorProgress(c){
-  if(!c||!c.req) return '';
-  var v=Math.min(ST[c.req.stat]||0,c.req.need);
-  return v+'/'+c.req.need;
-}
-function firstUnlockedColor(){
-  for(var i=0;i<COLORS.length;i++) if(colorUnlocked(COLORS[i])) return COLORS[i];
-  return COLORS[0];
-}
-function highestUnlockedColor(){
-  var best=COLORS[0];
-  for(var i=0;i<COLORS.length;i++) if(colorUnlocked(COLORS[i])) best=COLORS[i];
-  return best;
-}
-function nextColorLocked(){
-  for(var i=0;i<COLORS.length;i++) if(!colorUnlocked(COLORS[i])) return COLORS[i];
   return null;
 }
 var SPEEDS={
@@ -3720,7 +3776,7 @@ function pShip(g,s,hex,hx,hd,dk,o){
   g.beginPath(); g.arc( s*0.545,-s*0.105,Math.max(1.2,s*0.022),0,7); g.fill();
 }
 function pGoldF1(g,s,hex,hx,hd,dk,o){
-  pRace(g,s,'#ffc93c','#fff6c2','#c8860c','#7a4d00',o);
+  pRace(g,s,hex,hx,hd,dk,o);
   var cy=-s*0.845, cw=s*0.235;
   g.save();
   g.shadowColor='rgba(255,214,80,.95)'; g.shadowBlur=s*0.12;
@@ -3836,8 +3892,6 @@ var PAINTERS={ sports:pSports, race:pRace, sedan:pSedan, suv:pSuv, truck:pTruck,
                 cat:pCat, ship:pShip, goldf1:pGoldF1 };
 function paintCar(g,cx,by,w,type,hex,opt){
   opt=opt||{};
-  var ct=carOf(type);
-  if(ct&&ct.fixed) hex=ct.fixed;
   var s=w;
   g.save();
   g.translate(cx,by);
@@ -5656,10 +5710,10 @@ function startRace(){
   S.tut=!tutSeen();
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
-  S.carSnap={};
-  for(var ci=0;ci<CAR_TYPES.length;ci++){ var cs=CAR_TYPES[ci]; if(cs.req) S.carSnap[cs.id]=carUnlocked(cs); }
-  S.colorSnap={};
-  for(var cj=0;cj<COLORS.length;cj++){ var cl=COLORS[cj]; if(cl.req) S.colorSnap[cl.id]=colorUnlocked(cl); }
+  S.carSnap=[];
+  for(var ci=0;ci<CAR_TYPES.length;ci++) S.carSnap[ci]=carUnlocked(CAR_TYPES[ci]);
+  S.colorSnap=[];
+  for(var cj=0;cj<CAR_TYPES.length;cj++) S.colorSnap[cj]=colorsOnIdx(cj);
   paintPauseBtn();
   $('#pause').classList.remove('on');
   document.body.setAttribute('data-screen','race');
@@ -6219,41 +6273,22 @@ function showResult(){
   refreshBest();
 }
 
-/* ---------- 칭호 · 해금 표시 ---------- */
-function renderTitleChips(){
-  var cur=currentTitle();
-  var tc=$('#titleChip');
-  if(tc) tc.innerHTML='<b>'+cur.icon+' '+esc(cur.label)+'</b>';
-  var tn=$('#titleNext');
-  if(tn){
-    var nx=nextTitle();
-    tn.innerHTML=nx
-      ? ('<b>다음 칭호</b> · '+nx.icon+' '+esc(nx.label)+' — '+esc(nx.tip))
-      : '<b>모든 칭호 해금! 🏆</b> 최고의 드라이버예요';
-  }
-  var rc=$('#rTitleChip');
-  if(rc){
-    rc.innerHTML=cur.icon+' '+esc(cur.label)+' · 칭호';
-    rc.classList.toggle('new',!!(S.titleBefore && cur.id!==S.titleBefore));
-  }
-}
+/* 칭호 표시는 화면에서 뺐다(홈·차고·결과 모두) — 계산용 상태만 남겨 둔다 */
+function renderTitleChips(){}
 function renderUnlocks(){
   var el=$('#rUnlock');
   if(!el) return;
   var lines=[], i;
-  var cur=currentTitle();
-  if(S.titleBefore && cur.id!==S.titleBefore) lines.push('🎉 새 칭호 해금! <b>'+esc(cur.icon+' '+cur.label)+'</b>');
   for(i=0;i<CAR_TYPES.length;i++){
-    var c=CAR_TYPES[i];
-    if(!c.req) continue;
-    var before=S.carSnap?S.carSnap[c.id]:true;
-    if(!before && carUnlocked(c)) lines.push('🚗 새 차 해금! <b>'+esc((c.icon||'')+' '+c.label)+'</b>');
+    if(S.carSnap && !S.carSnap[i] && carUnlocked(CAR_TYPES[i])) lines.push('🚗 새 차 오픈! <b>'+esc((CAR_TYPES[i].icon||'')+' '+CAR_TYPES[i].label)+'</b>');
   }
-  for(i=0;i<COLORS.length;i++){
-    var cl=COLORS[i];
-    if(!cl.req) continue;
-    var cbefore=S.colorSnap?S.colorSnap[cl.id]:true;
-    if(!cbefore && colorUnlocked(cl)) lines.push('🎨 새 색상 해금! <b>'+esc(cl.label)+'</b>');
+  for(i=0;i<CAR_TYPES.length;i++){
+    var wasColor=(S.colorSnap&&S.colorSnap[i])||0, nowColor=colorsOnIdx(i);
+    if(nowColor>wasColor){
+      var npal=paletteOf(CAR_TYPES[i]), names=[], j;
+      for(j=wasColor;j<nowColor && j<npal.length;j++) names.push(npal[j].label);
+      lines.push('🎨 새 색깔 오픈! <b>'+esc(CAR_TYPES[i].label)+'</b> · '+esc(names.join(' · ')));
+    }
   }
   if(!lines.length){ el.classList.remove('on'); el.innerHTML=''; return; }
   el.innerHTML=lines.join('<br>');
@@ -6302,6 +6337,7 @@ function closeSheet(id){
   if(!el) return;
   el.classList.remove('on');
   el.setAttribute('aria-hidden','true');
+  if(id==='garageSheet' && (PREV_CAR||PREV_COLOR)){ clearPreview(); buildHome(); }
 }
 function closeAllSheets(){
   closeSheet('garageSheet'); closeSheet('setupSheet'); closeSheet('soundSheet'); closeSheet('boardSheet'); closeSheet('reviewSheet');
@@ -6430,37 +6466,59 @@ function chip(label,on,fn,sub){
 var gcv=$('#gcv'), gctx=gcv.getContext('2d');
 var GW=0, GH=0, GDPR=0;
 
+/* 차고 미리보기 — 잠긴 차·색을 360° 무대에서만 보여 준다. 실제 선택·레이스에는 영향이 없다. */
+var PREV_CAR=null, PREV_COLOR=null;
+function stageCar(){ return PREV_CAR?carOf(PREV_CAR):carOf(CFG.car); }
+function clearPreview(){ PREV_CAR=null; PREV_COLOR=null; }
 function buildHome(){
   var cc=$('#carChips'); cc.innerHTML='';
   for(var i=0;i<CAR_TYPES.length;i++){
     (function(c,idx){
       var un=carUnlocked(c);
-      var label=(idx+1)+'. '+c.label+((c.icon&&un)?' '+c.icon:'')+(un?'':' 🔒');
-      var sub=c.req?(un?'해금 완료 ✓':(carProgress(c)+' '+carStatUnit(c))):'기본 해금';
-      var b=chip(label,CFG.car===c.id,function(){
-        if(!un){ carHint(c.req.tip+' ('+carProgress(c)+' '+carStatUnit(c)+')'); hap('wrong'); return; }
-        CFG.car=c.id; saveCfg('car'); carHint(''); buildHome();
-      },sub);
-      if(!un){ b.classList.add('lock'); b.setAttribute('aria-label',c.label+' 잠김 — '+c.req.tip); }
-      else if(c.req) b.classList.add('special');
+      var on=(PREV_CAR?PREV_CAR===c.id:CFG.car===c.id);
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='chip car'+(on?' on':'')+(un?'':' lock')+(PREV_CAR===c.id?' prev':'');
+      b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+c.label)+(un?'':' 🔒');
+      b.setAttribute('aria-label',c.ko+(un?'':' 잠김 — '+carHintText(c)+' · 탭하면 미리보기')+(PREV_CAR===c.id?' · 미리보기 중':''));
+      if(idx>0 && un) b.classList.add('special');
+      b.addEventListener('click',function(){
+        if(!un){
+          PREV_CAR=c.id; PREV_COLOR=null;
+          carHint('🔒 미리보기 · '+carHintText(c));
+          colorHint('');
+          hap('wrong'); buildHome(); return;
+        }
+        PREV_CAR=null; PREV_COLOR=null;
+        CFG.car=c.id; fitColor(c); saveCfg('car');
+        carHint(''); colorHint(''); buildHome();
+      },false);
       cc.appendChild(b);
     })(CAR_TYPES[i],i);
   }
+  /* 색 5×2 — 지금 무대에 보이는 차의 팔레트(미리보기 중이면 그 차) */
+  var shCar=stageCar(), pal=paletteOf(shCar), onCnt=colorsOn(shCar);
   var cr=$('#colorRow'); cr.innerHTML='';
-  for(var j=0;j<COLORS.length;j++){
-    (function(c){
-      var cu=colorUnlocked(c);
+  for(var j=0;j<pal.length;j++){
+    (function(cl,jj){
+      var cu=jj<onCnt;
+      var isPrev=(PREV_COLOR===cl.id), isOn=(!isPrev && !PREV_COLOR && CFG.color===cl.id && !PREV_CAR);
       var b=document.createElement('button');
       b.type='button';
-      b.className=(CFG.color===c.id?'on':'')+(cu?'':' lock');
-      b.setAttribute('aria-label',c.label+(cu?'':' — 잠김, '+(c.req?c.req.tip:'')));
-      b.style.background='radial-gradient(circle at 34% 28%,'+shade(c.hex,0.5)+','+c.hex+' 52%,'+shade(c.hex,-0.5)+')';
+      b.className=(isOn?'on ':'')+(cu?'':'lock')+(isPrev?' prev':'');
+      b.setAttribute('aria-label',cl.label+' '+(jj+1)+'번째 색'+(cu?'':' — 잠김')+(isPrev?' · 미리보기':''));
+      b.style.background='radial-gradient(circle at 34% 28%,'+shade(cl.hex,0.5)+','+cl.hex+' 52%,'+shade(cl.hex,-0.5)+')';
       b.addEventListener('click',function(){
-        if(!cu){ colorHint(c.req.tip+' ('+colorProgress(c)+' 완주)'); hap('wrong'); return; }
-        CFG.color=c.id; saveCfg('color'); colorHint(''); buildHome();
+        if(!cu){
+          PREV_COLOR=cl.id;
+          colorHint('🔒 미리보기 · '+shCar.label+' '+(jj+1)+'번째 색 — 완주 1회마다 +1색 (HALF +1색 · FULL +2색)');
+          hap('wrong'); buildHome(); return;
+        }
+        PREV_COLOR=null; PREV_CAR=null;
+        CFG.color=cl.id; saveCfg('color'); colorHint(''); buildHome();
       },false);
       cr.appendChild(b);
-    })(COLORS[j]);
+    })(pal[j],j);
   }
   var kc=$('#kindChips'); kc.innerHTML='';
   for(var k=0;k<PG.KINDS.length;k++){
@@ -6514,21 +6572,16 @@ function buildHome(){
 
   var curCar=carOf(CFG.car);
   if(!carUnlocked(curCar)){ curCar=highestUnlockedCar(); CFG.car=curCar.id; saveCfg('car'); }
-  var curCol=colorOf(CFG.color);
-  if(!colorUnlocked(curCol)){ curCol=highestUnlockedColor(); CFG.color=curCol.id; saveCfg('color'); }
-  $('#carName').textContent=curCar.label+(curCar.icon?' '+curCar.icon:'');
-  $('#carColor').textContent=curCar.fixed?'고정 색상':curCol.label;
+  fitColor(curCar);
+  var shCar=stageCar(), shCol=colorOf(PREV_COLOR||CFG.color);
+  $('#carName').textContent=shCar.label+(shCar.icon?' '+shCar.icon:'')+(carUnlocked(shCar)?'':' 🔒');
+  $('#carColor').textContent=shCol.label;
   var ct=$('#carTag');
-  if(ct) ct.textContent=curCar.label+(curCar.icon?' '+curCar.icon:'')+' · '+(curCar.fixed?'고정 색상':curCol.label);
+  if(ct) ct.textContent=curCar.label+(curCar.icon?' '+curCar.icon:'')+' · '+colorOf(CFG.color).label;
   var ct2=$('#carTag2');
-  if(ct2) ct2.textContent=curCar.label+(curCar.icon?' '+curCar.icon:'')+' · '+(curCar.fixed?'고정':curCol.label);
-  var un=$('#unlockNext');
-  if(un){
-    var nc=nextCarLocked(), ncol=nextColorLocked(), ul=[];
-    if(nc) ul.push('🚗 다음 차 · <b>'+esc(nc.label)+'</b> — '+esc(nc.req.tip)+' ('+carProgress(nc)+' '+carStatUnit(nc)+')');
-    if(ncol) ul.push('🎨 다음 색상 · <b>'+esc(ncol.label)+'</b> — '+esc(ncol.req.tip)+' ('+colorProgress(ncol)+' 완주)');
-    un.innerHTML=ul.length?ul.join('<br>'):'<b>모든 차와 색상 해금! 🏆</b> 최고의 드라이버예요';
-  }
+  if(ct2) ct2.textContent=shCar.label+(shCar.icon?' '+shCar.icon:'')+' · '+shCol.label;
+  var pb=$('#prevBadge');
+  if(pb){ var pv=!!(PREV_CAR||PREV_COLOR); pb.classList.toggle('on',pv); pb.setAttribute('aria-hidden',pv?'false':'true'); }
   var sk=$('#setupKind'), sl=$('#setupLevel'), ss=$('#setupSpeed'), scs=$('#setupCourse');
   if(sk) sk.textContent=PG.kindLabel(CFG.kind);
   if(sl) sl.textContent=PG.levelLabel(CFG.level);
@@ -7008,7 +7061,7 @@ function coneCanvas(W,H){
 }
 
 /* 무대 한 판 그리기 — 로비(gcv)와 차고 미니 무대(gcv2)가 같은 코드를 쓴다 */
-function paintShowcase(g,W,H,ST,t){
+function paintShowcase(g,W,H,ST,t,opt){
   if(!g||!W||!H) return;
   g.setTransform(ST.dpr,0,0,ST.dpr,0,0);
   g.clearRect(0,0,W,H);
@@ -7037,8 +7090,8 @@ function paintShowcase(g,W,H,ST,t){
   g.drawImage(coneCanvas(W,H),0,0,W,H);
   g.restore();
 
-  var car=carOf(CFG.car);
-  var hex=car.fixed||colorOf(CFG.color).hex;
+  var car=carOf((opt&&opt.car)||CFG.car);
+  var hex=colorOf((opt&&opt.color)||CFG.color).hex;
   var M=buildMesh(car.id);
 
   /* 무대 받침 */
@@ -7229,7 +7282,7 @@ function drawMiniShow(t){
   var cv=document.getElementById('gcv2');
   if(!cv||!garageCarOpen()) return;
   sizeShowCanvas(cv,MINI,2);
-  paintShowcase(cv.getContext('2d'),MINI.W,MINI.H,MINI,t);
+  paintShowcase(cv.getContext('2d'),MINI.W,MINI.H,MINI,t,{ car:PREV_CAR||CFG.car, color:PREV_COLOR||CFG.color });
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -7437,6 +7490,8 @@ function init(){
 
   $('#startBtn').addEventListener('click',function(){ Snd.ensure(); startRace(); },false);
   $('#garageBtn').addEventListener('click',function(){ Snd.ensure(); openGarage(); },false);
+  var prevOffBtn=$('#prevOff');
+  if(prevOffBtn) prevOffBtn.addEventListener('click',function(e){ e.stopPropagation(); clearPreview(); colorHint(''); carHint(''); buildHome(); },false);
   $('#setupChip').addEventListener('click',function(){ Snd.ensure(); openSetup(); },false);
   $('#homeGear').addEventListener('click',function(){ Snd.ensure(); openSound(); },false);
   $('#soundClose').addEventListener('click',function(){ closeSheet('soundSheet'); },false);
@@ -7592,8 +7647,9 @@ function init(){
     peak:function(reset){ var p=Snd.peak(); var m=Snd.pmax||0; if(reset) Snd.pmax=0; return { now:p, max:Math.round(m*1000)/1000 }; },
     bonusTable:function(){ var o={}; for(var k in COMBO_BONUS) o[k]=COMBO_BONUS[k]; return o; },
     garage:function(){
-      return { cars:CAR_TYPES.map(function(c){ return { id:c.id, label:c.label, unlocked:carUnlocked(c), req:c.req||null }; }),
-               colors:COLORS.map(function(c){ return { id:c.id, label:c.label, unlocked:colorUnlocked(c), req:c.req||null }; }),
+      return { cars:CAR_TYPES.map(function(c,i){ return { id:c.id, label:c.label, unlocked:carUnlocked(c), threshold:carThreshold(i), colors:colorsOnIdx(i), colorsMax:COLORS.length }; }),
+               colors:COLORS.map(function(c){ return { id:c.id, label:c.label }; }),
+               selected:{ car:CFG.car, color:CFG.color },
                stats:{ solved:ST.solved, races:ST.races, combo:ST.combo, perfect:ST.perfect } };
     },
     hap:function(){ return { patterns:HAP_PATTERNS, labels:HAP_INFO }; },
@@ -7662,9 +7718,7 @@ function init(){
       return n+'/'+CAR_TYPES.length;
     },
     colorCount:function(){
-      var n=0, i;
-      for(i=0;i<COLORS.length;i++) if(colorUnlocked(COLORS[i])) n++;
-      return n+'/'+COLORS.length;
+      return colorsOnIdx(carIndex(carOf(CFG.car)))+'/'+COLORS.length;
     },
     hapticInfo:function(){ return { supported:hapSupported(), on:CFG.haptic==='1', power:CFG.hapPower }; },
     vibrate:function(name){ return hapTry(HAP_PATTERNS[name]||HAP_PATTERNS.combo); },
