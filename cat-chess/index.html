@@ -225,6 +225,19 @@ button{font-family:inherit}
 }
 .iconbtn:active{transform:scale(.93)}
 .iconbtn.off{color:var(--ink-3); opacity:.65}
+/* EN | KR 언어 토글 */
+.langbtn{
+  flex:none; display:inline-flex; align-items:center; gap:2px;
+  height:30px; padding:0 5px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card-2);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  font-family:"Barlow Condensed", Pretendard, sans-serif;
+  font-size:10.5px; font-weight:700; letter-spacing:.3px; color:var(--ink-3);
+}
+.langbtn:active{transform:scale(.95)}
+.langbtn b{font-weight:800; padding:3px 5px; border-radius:999px; transition:background .15s ease, color .15s ease}
+.langbtn b.on{background:var(--gray-soft); color:var(--gray-deep); box-shadow:inset 0 0 0 1px rgba(124,131,188,.35)}
+.langbtn i{font-style:normal; opacity:.45; font-size:9px}
 @keyframes btnbump{0%{transform:scale(1)}38%{transform:scale(1.16)}100%{transform:scale(1)}}
 .iconbtn.bump{animation:btnbump .32s cubic-bezier(.3,1.6,.5,1)}
 @media (prefers-reduced-motion: reduce){ .iconbtn.bump{animation:none} }
@@ -382,6 +395,7 @@ button{font-family:inherit}
   background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-s);
 }
 .mt{display:flex; align-items:center; gap:7px; min-width:0; flex:1}
+.mt > div{min-width:0}
 .mt .pic{
   width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 60%, #fff, var(--gray-soft));
@@ -389,8 +403,8 @@ button{font-family:inherit}
 }
 .mt.c .pic{border-color:var(--opp); background:radial-gradient(circle at 50% 60%, #fff, var(--cream-soft))}
 .mt .pic .pc{width:29px;height:29px}
-.mt .nm{font-size:11.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.mt .sb{font-size:9.5px; color:var(--ink-3); margin-top:1px}
+.mt .nm{font-size:11px; font-weight:700; letter-spacing:-.2px; line-height:1.2; white-space:normal; overflow:hidden; word-break:keep-all}
+.mt .sb{font-size:9.5px; color:var(--ink-3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .vs{font-size:10px; font-weight:700; color:var(--ink-3); letter-spacing:.5px; flex:none}
 
 .sec{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-s); padding:10px 11px}
@@ -407,7 +421,7 @@ button{font-family:inherit}
 }
 .kcard:active{transform:scale(.95)}
 .kcard .pc{width:31px;height:31px}
-.kcard .kn{font-size:9.5px; font-weight:700; letter-spacing:-.4px; line-height:1.15; text-align:center; white-space:nowrap}
+.kcard .kn{font-size:9.5px; font-weight:700; letter-spacing:-.4px; line-height:1.1; text-align:center; white-space:normal; word-break:keep-all}
 .kcard.on{background:var(--card); border-color:var(--opp); color:var(--ink); box-shadow:0 3px 10px var(--opp-soft), 0 0 0 2px var(--opp-soft)}
 .kgrid.me .kcard.on{border-color:var(--team-me); box-shadow:0 3px 10px var(--team-me-soft), 0 0 0 2px var(--team-me-soft)}
 .kgrid.me .kcard .tick{background:var(--team-me)}
@@ -1056,6 +1070,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <p>10품종 냥이와 두는 체스</p>
     </div>
     <span class="sp"></span>
+    <button class="langbtn" id="langBtnHome" type="button" aria-label="Language EN / KR"><b data-l="en" class="on">EN</b><i>/</i><b data-l="ko">KR</b></button>
     <button class="iconbtn" id="homeBgm" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
     <button class="iconbtn" id="homeSfx" type="button" aria-label="효과음 켜기/끄기">🔊</button>
   </header>
@@ -1116,6 +1131,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     </div>
     <span class="sp"></span>
     <button class="iconbtn" id="setupHomeBtn" type="button" aria-label="홈으로">🏠</button>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Language EN / KR"><b data-l="en" class="on">EN</b><i>/</i><b data-l="ko">KR</b></button>
     <button class="iconbtn" id="sSound" type="button" aria-label="소리 켜기/끄기">🔊</button>
   </header>
 
@@ -1342,6 +1358,13 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <h2>설정</h2>
       <p>소리와 판을 여기서 바꿔요</p>
       <div class="settm">
+        <div class="lbl">🌐 Language</div>
+        <div class="pills two" id="setLang">
+          <button class="pill" type="button" data-lang="en">English</button>
+          <button class="pill" type="button" data-lang="ko">한국어</button>
+        </div>
+      </div>
+      <div class="settm">
         <div class="lbl">⏱ 한 사람당 시간</div>
         <div class="pills" id="setTimers">
           <button class="pill" type="button" data-tm2="none">없음</button>
@@ -1386,6 +1409,338 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 </div>
 
 <script>
+/* =====================================================================
+   언어 — 기본 EN, EN / KR 토글
+   화면 문구(고정·동적)·품종 이름·기물 이름·룰·냥이 대사를 한 번에 바꿨다.
+   ===================================================================== */
+var LANG_KEY = 'catchess_lang';
+var lang = 'en';                       /* 'en' 기본 | 'ko' */
+function isEn(){ return lang !== 'ko'; }
+function T(ko, en){ return isEn() ? en : ko; }
+
+var EN_UI = {};
+Object.assign(EN_UI, {
+  /* 홈 */
+  '고양이 체스': 'Cat Chess',
+  '10품종 냥이와 두는 체스': '10 cat breeds',
+  '내 편': 'My side',
+  '상대': 'Rival',
+  '대진을 누르면 냥이를 바꿀 수 있어요': 'Tap the matchup to change cats',
+  'AI 대전': 'AI Match',
+  '온라인 친구 대전': 'Friend Battle',
+  '4자리 코드': '4-digit code',
+  '한 화면 2인 대전': '2P Local',
+  '번갈아 두기': 'Take turns',
+  '냥이 고르기': 'Pick a cat',
+  '도감': 'Cat Dex',
+  '설정': 'Settings',
+  '▶ 이어서 두기': '▶ Continue game',
+  '냥! 한 판 두고 가라 냥': 'Meow! Stay for one game',
+  'AI 대국 전적': 'AI record',
+  '승': 'W', '패': 'L', '무': 'D',
+  /* 설정 */
+  '내 편 품종': 'My breed',
+  '아래쪽에서 둘 냥이예요': 'Your cat plays from the bottom',
+  '상대 왕국': 'Rival kingdom',
+  '냥이를 골라 맞춰 보세요': 'Tap a cat to pick your rival',
+  '대국 방식': 'Match type',
+  '난이도까지 고르고 시작해요': 'Pick a level, then start',
+  '🌐 친구 대전': '🌐 Friend Battle',
+  '아기 냥이': 'Kitten',
+  '똑똑 냥이': 'Smart Cat',
+  '마스터 냥이': 'Master Cat',
+  '⏱ 시간': '⏱ Timer',
+  '없음': 'None',
+  '3분': '3 min', '5분': '5 min', '10분': '10 min',
+  '♔ 선공': '♔ First',
+  '♚ 후공': '♚ Second',
+  '♔ 내가 먼저': '♔ Me first',
+  '♚ AI 먼저': '♚ AI first',
+  '🎲 랜덤': '🎲 Random',
+  '♔ 방장 먼저': '♔ Host first',
+  '♚ 친구 먼저': '♚ Friend first',
+  '♔ 아래쪽 먼저': '♔ Bottom first',
+  '♚ 위쪽 먼저': '♚ Top first',
+  '4자리 코드로 만나요': 'Meet with a 4-digit code',
+  '방 코드': 'Room code',
+  '📋 코드 복사': '📋 Copy code',
+  '방 나가기': 'Leave room',
+  '🎲 방 만들기': '🎲 Create room',
+  '참가': 'Join',
+  '옵션': 'Options',
+  '언제든 바꿀 수 있어요': 'Change anytime',
+  '판 뒤집기': 'Flip board',
+  '꺼짐': 'Off',
+  '판 색': 'Board theme',
+  '혼로': 'Holo',
+  '홀로': 'Holo',
+  '냥이 도감': 'Cat Dex',
+  '보기': 'View',
+  '소리': 'Sound',
+  '켜짐': 'On',
+  '이동 소리': 'Move sound',
+  '체스 말': 'Chess piece',
+  '이어서 두기': 'Continue game',
+  '대국 시작!': 'Start Game!',
+  /* 게임 */
+  '잡은 말 없음': 'No captures',
+  '냥이를 눌러 이동할 칸을 확인하세요': 'Tap a cat to see where it moves',
+  '대국': 'Match',
+  '시간': 'Time',
+  '전적': 'Record',
+  '0승 0패 0무': '0W 0L 0D',
+  '↩ 무르기': '↩ Undo',
+  '⚑ 기권': '⚑ Resign',
+  '⚙ 설정': '⚙ Settings',
+  '어떤 냥이로 변신할까요?': 'Which cat will it become?',
+  '폰이 마지막 줄에 닿았어요': 'Your pawn reached the last rank',
+  '취소': 'Cancel',
+  '사방 1칸': '1 square in any direction',
+  '체크메이트': 'Checkmate',
+  '새 게임': 'New game',
+  '🏠 홈으로': '🏠 Home',
+  '이 판 계속 보기': 'Keep watching',
+  '기물을 누르면 움직일 수 있는 칸을 보여줘요': 'Tap a piece to see where it moves',
+  '닫기': 'Close',
+  '소리와 판을 여기서 바꿔요': 'Sound and board live here',
+  '⏱ 한 사람당 시간': '⏱ Time per player',
+  '🪵 체스 말 소리': '🪵 Wooden piece',
+  '🐾 고양이 소리': '🐾 Cat meow',
+  '배경음악': 'Music',
+  '효과음': 'Sound FX',
+  '냥이 말풍선': 'Cat bubbles',
+  '👑 냥이 고르기': '👑 Pick a cat',
+  '🌐 친구 대전 나가기': '🌐 Leave friend battle',
+  '게임을 나갈까요?': 'Leave the game?',
+  '지금 판은 저장되어 있어요. 나중에 이어서 둘 수 있어요.': 'This game is saved. You can continue later.',
+  '나가기': 'Leave',
+  '계속 두기': 'Keep playing',
+  '빈 칸': 'Empty square',
+  '왕을 꼭 지켜 주세요': 'Keep your king safe',
+  '내 차례예요': 'Your turn',
+  '냥이를 눌러 이동하세요': 'Tap a cat to move',
+  '친구 차례': "Friend's turn",
+  '친구가 두는 중이에요': 'Your friend is moving',
+  '번갈아 한 수씩 두세요': 'Take turns, one move each',
+  '친구를 기다리는 중': 'Waiting for your friend',
+  '잠깐만 기다려 주세요': 'One moment',
+  '한 화면 2인': '2P Local',
+  '백색 기물 · 선공': 'White pieces · moves first',
+  '흑색 기물 · 후공': 'Black pieces · moves second',
+  '효과음 끄기': 'Turn sound FX off',
+  '효과음 켜기': 'Turn sound FX on',
+  '소리 켜기/끄기': 'Sound on/off',
+  '배경음악 켜기/끄기': 'Music on/off',
+  '배경음악 끄기': 'Turn music off',
+  '배경음악 켜기': 'Turn music on',
+  '고양이': 'Cat',
+  '기물 규칙 보기': 'View piece rules',
+  '도감 탭': 'Dex tabs',
+  '체스판': 'Chess board',
+  '내 냥이와 상대 왕국 고르기': 'Pick your cat and rival',
+  '내 편 품종 고르기': 'Choose your breed',
+  '상대 왕국 고르기': 'Choose your rival',
+  '대국 방식': 'Match type',
+  '한 사람당 시간 제한': 'Time per player',
+  '선공 고르기': 'Choose who moves first',
+  '친구 코드 4자리': '4-digit friend code',
+  '친구 방 코드': 'Friend room code',
+  '고양이 체스 · 광고 자리': 'Cat Chess · ad slot',
+  '광고 자리': 'ad slot'
+});
+
+Object.assign(EN_UI, {
+  /* 설정 힌트 */
+  '선공(♔)이 먼저 두고, 내 냥이는 늘 아래쪽에서 봐요.': 'White (♔) moves first; your cat plays from the bottom.',
+  '선공(♔)이 먼저 두고, 아래쪽 냥이가 늘 화면 아래에서 봐요.': 'White (♔) moves first; the bottom cat stays at the bottom.',
+  '방장이 정한 선공(♔)으로 시작해요. 다시 대국하면 선후공이 서로 바뀌어요.': 'The host picks who is white (♔); a rematch swaps colours.',
+  '4자리 코드만 주고받으면 서로 다른 폰에서 바로 둘 수 있어요.': 'Share the 4-digit code and play from two phones.',
+  '한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.': 'Two players on one device, taking turns.',
+  '아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.': 'Kitten sometimes plays a silly move. Good for practice.',
+  '마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.': 'Master Cat reads five moves ahead and never misses a capture.',
+  '똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.': 'Smart Cat looks three moves ahead and never misses a free capture.',
+  '처음 두는 냥이도 바로 알 수 있는 체스 규칙이에요': 'Chess rules a first-time cat can follow',
+  '코드로 만난 친구와 두는 판이에요': 'You are playing the friend you met by code',
+  '친구에게 이 코드를 알려 주세요. 친구가 넣으면 바로 시작해요.': 'Share this code with your friend. The game starts when they join.',
+  '이 방은 끝났어요. 새 방을 만들어 주세요.': 'This room is over. Create a new room.',
+  '친구가 들어왔어요!': 'Your friend joined!',
+  '새 방 만들기': 'New room',
+  '방 코드: ': 'Room code: ',
+  '연결을 확인하는 중이에요...': 'Checking the connection...',
+  '방을 준비하는 중이에요...': 'Setting up the room...',
+  '친구 방에 연결하는 중이에요...': 'Connecting to your friend...',
+  '온라인 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not load online play. Check your internet connection.',
+  '방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.': 'Could not create the room. Please try again shortly.',
+  '온라인 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not reach the online server. Check your internet connection.',
+  '연결하지 못했어요. 잠시 뒤 다시 해 보세요.': 'Could not connect. Please try again shortly.',
+  '그 코드의 방을 찾지 못했어요. 코드를 다시 확인해 주세요.': 'No room with that code. Please check the code.',
+  '친구 방에 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.': 'Could not reach your friend. Check both phones\' internet.',
+  '그 코드의 방이 없어요. 코드를 다시 확인해 주세요.': 'No room with that code. Please check the code.',
+  '들어가지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not join. Check your internet connection.',
+  '친구와의 연결이 끝났어요.': 'The connection with your friend ended.',
+  '친구가 방을 나갔어요.': 'Your friend left the room.',
+  '4자리 코드를 넣어 주세요.': 'Enter the 4-digit code.',
+  '이미 친구가 들어와 있는 방이에요.': 'Your friend is already in that room.',
+  '이미 끝난 방이에요.': 'That room is already over.',
+  '들어가지 못했어요. 잠시 뒤 다시 해 보세요.': 'Could not join. Please try again shortly.',
+  '친구에게 다시 대국을 청했어요. 잠시만 기다려 주세요.': 'You asked your friend for a rematch. Please wait a moment.',
+  '방장이 다시 대국을 시작하면 선후공이 바뀌어 이어서 둘 수 있어요.': 'When the host starts a rematch, colours swap and you play on.',
+  '다시 대국을 준비하는 중이에요...': 'Setting up the rematch...',
+  '다시 대국을 시작하지 못했어요. 방을 새로 만들어 주세요.': 'Could not start the rematch. Please create a new room.',
+  '게임을 나갈까요?': 'Leave the game?',
+  '지금 판은 저장되어 있어요. 나중에 이어서 둘 수 있어요.': 'This game is saved. You can continue later.',
+  '이동 가능': 'Can move',
+  '첫 수 2칸': 'First move: 2 squares',
+  '대각선 잡기': 'Diagonal capture',
+  '끝까지 이동': 'Slides to the edge',
+  '가운데 냥이 주변 8칸으로 한 칸씩': '1 square in any of 8 directions',
+  '8방향으로 끝까지 (막힌 칸 전까지)': '8 directions, as far as it can go',
+  '가로·세로로 끝까지': 'Ranks and files, as far as it can go',
+  '대각선으로 끝까지': 'Diagonals, as far as it can go',
+  'L자 8곳 · 기물을 넘어가도 돼요': '8 L-shaped jumps · leaps over pieces',
+  '앞 1칸 · 첫 수는 2칸 · 대각선 앞 1칸만 잡기': '1 forward · 2 on the first move · captures diagonally',
+  '잡은 말 없음': 'No captures',
+  '무승부': 'Draw',
+  '스테일메이트': 'Stalemate',
+  '시간 초과!': 'Time out!',
+  '체크메이트!': 'Checkmate!',
+  '친구가 기권했어요': 'Your friend resigned',
+  '기권했어요': 'You resigned',
+  '내가 기권했어요. 다음 판에 다시 만나요!': 'You resigned. See you next game!',
+  '친구가 나갔어요': 'Your friend left',
+  '친구가 방을 떠나 판이 끝났어요. 새 방을 만들면 다시 둘 수 있어요.': 'Your friend left the room and the game ended. Create a new room to play again.',
+  '둘 수 있는 수가 없어요. 무승부로 끝났어요.': 'No legal moves. The game is a draw.',
+  '남은 말로는 승부를 낼 수 없어요. 무승부예요.': 'Not enough material to win. It is a draw.',
+  '50수가 지나 무승부가 되었어요.': 'Fifty moves passed without progress. It is a draw.',
+  '이번 판은 무승부예요.': 'This game is a draw.',
+  '🐾 체크메이트다 냥!!': '🐾 Checkmate, meow!!',
+  '🐾 체크메이트를 받아라 냥!!': '🐾 Checkmated, meow!!',
+  '왕을 꼭 지켜 주세요': 'Keep your king safe',
+  '친구 대전': 'Friend',
+  '나무': 'Wood',
+  '홀로': 'Holo',
+  '체스 말': 'Chess piece',
+  '고양이': 'Cat',
+  '한국어': 'Korean',
+  '📜 체스 기본 룰': '📜 Chess Rules',
+  '홈으로': 'Home',
+  '🐾 기물 움직임': '🐾 Pieces',
+  '🐾 기물 이동 소리': '🐾 Move sound',
+  '🌐 온라인 친구 대전': '🌐 Friend Battle',
+  '친구에게 4자리 코드만 알려 주면돼요. 서로 다른 폰에서 바로 둘 수 있어요.': 'Just share the 4-digit code and play from two phones.',
+  '퀸': 'Queen',
+  '룩': 'Rook',
+  '비숍': 'Bishop',
+  '나이트': 'Knight',
+  '킹': 'King',
+  '폰': 'Pawn'
+});
+
+/* 변수 섞인 문구 — { } 없이 $1 로 */
+var EN_RULES = [
+  [/^(\d+)수$/, 'Move $1'],
+  [/^(\d+)승 (\d+)패 (\d+)무$/, '$1W $2L $3D'],
+  [/^체크! (.+)이 위협받고 있어요$/, 'Check! $1 is under attack'],
+  [/^방 코드 (.+) · 친구에게 알려 주세요$/, 'Room code $1 · share it with your friend'],
+  [/^친구 대전 · (.+)$/, 'Friend · $1'],
+  [/^친구 · (.+)$/, 'Friend · $1'],
+  [/^(.+) 차례$/, "$1's turn"],
+  [/^(.+) 생각 중$/, '$1 is thinking'],
+  [/^(.+) 두는 중$/, '$1 is moving'],
+  [/^지금은 (.+)$/, 'Now: $1'],
+  [/^(.+) 움직임 보기$/, 'See how it moves · $1'],
+  [/^한 사람 (.+)$/, '$1 each'],
+  [/^코드 (.+) 를 복사했어요! 친구에게 붙여넣어 보내 주세요.$/, 'Copied code $1! Paste it to your friend.'],
+  [/^방 코드: (.+)$/, 'Room code: $1'],
+  [/^(.+) 승리! 내 냥이가 이번 판을 가져갔어요.$/, '$1 wins! Your cat takes this one.'],
+  [/^(.+) 승리! (.+) 냥이가 이번 판을 가져갔어요.$/, '$1 wins! $2 takes this one.'],
+  [/^(.+) 승리예요!$/, '$1 wins!'],
+  [/^(.+) 승리로 기록했어요. 다음 판에 다시 만나요!$/, '$1 wins. See you next game!'],
+  [/^친구가 기권했어요. 이번 판은 (.+) 승리예요!$/, 'Your friend resigned. $1 wins!'],
+  [/^내 시간이 먼저 다 됐어요. (.+) 승리!$/, 'Your clock ran out. $1 wins!'],
+  [/^상대 시간이 먼저 다 됐어요. (.+) 승리!$/, "Your friend's clock ran out. $1 wins!"]
+];
+
+/* 한국어 → 현재 언어 */
+function translateKo(s){
+  if (!isEn() || !s || !/[가-힣]/.test(s)) return s;
+  var t = s.trim();
+  if (Object.prototype.hasOwnProperty.call(EN_UI, t)){
+    return s.replace(t, function(){ return EN_UI[t]; });
+  }
+  var parts = t.split(' · ');
+  if (parts.length === 2 && EN_UI[parts[0]] && EN_UI[parts[1]]){
+    var joined = EN_UI[parts[0]] + ' · ' + EN_UI[parts[1]];
+    return s.replace(t, function(){ return joined; });
+  }
+  for (var i=0;i<EN_RULES.length;i++){
+    var m = t.match(EN_RULES[i][0]);
+    if (m){
+      var out = EN_RULES[i][1];
+      var rep = out.replace(/\$(\d)/g, function(_, d){ return m[+d] || ''; });
+      return s.replace(t, function(){ return rep; });
+    }
+  }
+  return s;
+}
+var L10N_SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+var L10N_FILTER = {
+  acceptNode: function(n){
+    var p = n.parentNode;
+    if (!p || L10N_SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }
+};
+/* 화면에 보이는 글자를 지금 언어로 바꾼다 (원래 한국어는 노드에 보관) */
+function applyLangToDom(root){
+  if (!isEn()) return;
+  var box = root || document.body;
+  if (!box) return;
+  var tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, L10N_FILTER);
+  var list = [], n;
+  while ((n = tw.nextNode())) list.push(n);
+  for (var i=0;i<list.length;i++){
+    var node = list[i], v = node.nodeValue;
+    if (!v || !/[가-힣]/.test(v)) continue;
+    var nv = translateKo(v);
+    if (nv !== v){
+      if (node.__ko === undefined) node.__ko = v;
+      node.nodeValue = nv;
+    }
+  }
+  var els = box.querySelectorAll('[placeholder],[aria-label],[title]');
+  var ATTRS = ['placeholder','aria-label','title'];
+  for (var j=0;j<els.length;j++){
+    var el = els[j];
+    for (var k=0;k<ATTRS.length;k++){
+      var a = ATTRS[k], val = el.getAttribute(a);
+      if (!val || !/[가-힣]/.test(val)) continue;
+      var tv = translateKo(val);
+      if (tv !== val){
+        el.__koAttr = el.__koAttr || {};
+        if (!(a in el.__koAttr)) el.__koAttr[a] = val;
+        el.setAttribute(a, tv);
+      }
+    }
+  }
+}
+/* 한국어로 되돌리기 */
+function restoreKoDom(){
+  var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, L10N_FILTER);
+  var list = [], n;
+  while ((n = tw.nextNode())) list.push(n);
+  for (var i=0;i<list.length;i++){
+    var node = list[i];
+    if (node.__ko !== undefined){ node.nodeValue = node.__ko; delete node.__ko; }
+  }
+  var els = document.querySelectorAll('*');
+  for (var j=0;j<els.length;j++){
+    var el = els[j];
+    if (!el.__koAttr) continue;
+    for (var a in el.__koAttr){ if (Object.prototype.hasOwnProperty.call(el.__koAttr, a)) el.setAttribute(a, el.__koAttr[a]); }
+    delete el.__koAttr;
+  }
+}
 /*ENGINE:BEGIN*/
 var OTHER = {w:'b', b:'w'};
 var N_DIRS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
@@ -2487,8 +2842,9 @@ function unpackState(o){
    ===================================================================== */
 var TYPE_FILE = {k:'king', q:'queen', r:'rook', b:'bishop', n:'knight', p:'pawn'};
 var LETTER = {k:'K', q:'Q', r:'R', b:'B', n:'N', p:'P'};
-var NAME_TAIL = {k:'킹', q:'퀸', r:'룩', b:'비숍', n:'나이트', p:'폰'};
-var MOVE_DESC = {
+var NAME_TAIL_KO = {k:'킹', q:'퀸', r:'룩', b:'비숍', n:'나이트', p:'폰'};
+var NAME_TAIL_EN = {k:'King', q:'Queen', r:'Rook', b:'Bishop', n:'Knight', p:'Pawn'};
+var MOVE_DESC_KO = {
   k:'사방 1칸',
   q:'직선·대각선 원하는 만큼',
   r:'가로·세로 원하는 만큼',
@@ -2496,7 +2852,15 @@ var MOVE_DESC = {
   n:'한 방향 2칸 + 옆 1칸 (점프 가능)',
   p:'앞쪽으로만 1칸(첫 수 최대 2칸) · 대각선 잡기'
 };
-var MOVE_DETAIL = {
+var MOVE_DESC_EN = {
+  k:'1 square any way',
+  q:'straight or diagonal, any distance',
+  r:'ranks and files, any distance',
+  b:'diagonals, any distance',
+  n:'2 + 1 in an L (can jump)',
+  p:'1 forward (2 on first move) · captures diagonally'
+};
+var MOVE_DETAIL_KO = {
   k:'가로·세로·대각선 어느 방향으로든 1칸씩 움직여요. 잡히면 지는 가장 소중한 기물!',
   q:'가로·세로·대각선 어느 방향으로든 원하는 만큼 움직여요.',
   r:'가로·세로 직선 방향으로 원하는 만큼 움직여요.',
@@ -2504,24 +2868,54 @@ var MOVE_DETAIL = {
   n:'L자 모양으로 한 방향으로 2칸, 옆으로 1칸 움직여요. 다른 기물을 뛰어넘을 수 있어요!',
   p:'앞쪽으로만 1칸씩 움직이고(뒤로는 못 가며), 첫 수는 최대 2칸까지 갈 수 있어요. 상대 기물을 잡을 때는 대각선 앞 1칸으로 가고, 상대 끝줄에 도착하면 퀸·룩·비숍·나이트 중 하나로 변신해요.'
 };
+var MOVE_DETAIL_EN = {
+  k:'Moves 1 square in any direction. The most precious piece — lose it and the game is over!',
+  q:'Moves any distance along ranks, files or diagonals.',
+  r:'Moves any distance along ranks and files.',
+  b:'Moves any distance along diagonals.',
+  n:'Moves 2 squares one way and 1 to the side, in an L. It can jump over other pieces!',
+  p:'Moves 1 square forward (never back), or 2 on its first move. It captures 1 square diagonally and becomes a Queen, Rook, Bishop or Knight on the last rank.'
+};
+var NAME_TAIL = NAME_TAIL_KO;
+var MOVE_DESC = MOVE_DESC_KO;
+var MOVE_DETAIL = MOVE_DETAIL_KO;
 
 /* ---------- 10품종 (5 + 5 두 줄) ---------- */
 var BREEDS = [
   /* 윗줄 5종 */
-  {id:'dust',       short:'브숏 먼지',  pre:'먼지',     name:'먼지 왕국',       subj:'먼지가',       note:'차콜 회색 브숏'},
-  {id:'ragdoll',    short:'랙돌',       pre:'랙돌',     name:'랙돌 왕국',       subj:'랙돌이',       note:'크림 + 갈색 포인트'},
-  {id:'ameshort',   short:'아메숏',     pre:'아메숏',   name:'아메숏 왕국',     subj:'아메숏이',     note:'실버 클래식 태비'},
-  {id:'persian',    short:'페르시안',   pre:'페르시안', name:'페르시안 왕국',   subj:'페르시안이',   note:'복슬복슬 크림 장모'},
-  {id:'abyssinian', short:'아비시니안', pre:'아비시니안', name:'아비시니안 왕국', subj:'아비시니안이', note:'적갈색 티키드'},
+  {id:'dust',       short:'브숏 먼지',  pre:'먼지',     name:'먼지 왕국',       subj:'먼지가',       note:'차콜 회색 브숏',
+   en:{short:'Brit. Shorthair', pre:'Munji', name:'British Shorthair (Munji)', subj:'Munji', note:'Charcoal grey British Shorthair'}},
+  {id:'ragdoll',    short:'랙돌',       pre:'랙돌',     name:'랙돌 왕국',       subj:'랙돌이',       note:'크림 + 갈색 포인트',
+   en:{short:'Ragdoll', pre:'Ragdoll', name:'Ragdoll', subj:'Ragdoll', note:'Cream with brown points'}},
+  {id:'ameshort',   short:'아메숏',     pre:'아메숏',   name:'아메숏 왕국',     subj:'아메숏이',     note:'실버 클래식 태비',
+   en:{short:'American SH', pre:'American SH', name:'American Shorthair', subj:'American Shorthair', note:'Silver classic tabby'}},
+  {id:'persian',    short:'페르시안',   pre:'페르시안', name:'페르시안 왕국',   subj:'페르시안이',   note:'복슬복슬 크림 장모',
+   en:{short:'Persian', pre:'Persian', name:'Persian', subj:'Persian', note:'Fluffy cream longhair'}},
+  {id:'abyssinian', short:'아비시니안', pre:'아비시니안', name:'아비시니안 왕국', subj:'아비시니안이', note:'적갈색 티키드',
+   en:{short:'Abyssinian', pre:'Abyssinian', name:'Abyssinian', subj:'Abyssinian', note:'Ruddy ticked coat'}},
   /* 아랫줄 5종 (벵갈 맨 앞) */
-  {id:'bengal',     short:'벵갈',       pre:'벵갈',     name:'벵갈 왕국',       subj:'벵갈이',       note:'황금빛 표범 무늬'},
-  {id:'calico',     short:'삼색이',     pre:'삼색이',   name:'삼색이 왕국',     subj:'삼색이가',     note:'흰 바탕 + 주황·검정'},
-  {id:'cheese',     short:'치즈',       pre:'치즈',     name:'치즈 왕국',       subj:'치즈가',       note:'살구빛 치즈 태비'},
-  {id:'mackerel',   short:'고등어',     pre:'고등어',   name:'고등어 왕국',     subj:'고등어가',     note:'회색 줄무늬 태비'},
-  {id:'tuxedo',     short:'턱시도',     pre:'턱시도',   name:'턱시도 왕국',     subj:'턱시도가',     note:'검정 + 흰 가슴'}
+  {id:'bengal',     short:'벵갈',       pre:'벵갈',     name:'벵갈 왕국',       subj:'벵갈이',       note:'황금빛 표범 무늬',
+   en:{short:'Bengal', pre:'Bengal', name:'Bengal', subj:'Bengal', note:'Golden leopard spots'}},
+  {id:'calico',     short:'삼색이',     pre:'삼색이',   name:'삼색이 왕국',     subj:'삼색이가',     note:'흰 바탕 + 주황·검정',
+   en:{short:'Calico', pre:'Calico', name:'Calico', subj:'Calico', note:'White with orange and black'}},
+  {id:'cheese',     short:'치즈',       pre:'치즈',     name:'치즈 왕국',       subj:'치즈가',       note:'살구빛 치즈 태비',
+   en:{short:'Cheese Tabby', pre:'Cheese', name:'Cheese Tabby', subj:'Cheese Tabby', note:'Apricot cheese tabby'}},
+  {id:'mackerel',   short:'고등어',     pre:'고등어',   name:'고등어 왕국',     subj:'고등어가',     note:'회색 줄무늬 태비',
+   en:{short:'Mackerel Tabby', pre:'Mackerel', name:'Mackerel Tabby', subj:'Mackerel Tabby', note:'Grey striped tabby'}},
+  {id:'tuxedo',     short:'턱시도',     pre:'턱시도',   name:'턱시도 왕국',     subj:'턱시도가',     note:'검정 + 흰 가슴',
+   en:{short:'Tuxedo', pre:'Tuxedo', name:'Tuxedo', subj:'Tuxedo', note:'Black with a white chest'}}
 ];
 var BREED_IDS = {};
-for (var bi = 0; bi < BREEDS.length; bi++) BREED_IDS[BREEDS[bi].id] = BREEDS[bi];
+function buildBreedTable(){
+  BREED_IDS = {};
+  for (var i=0;i<BREEDS.length;i++){
+    var b = BREEDS[i];
+    BREED_IDS[b.id] = (isEn() && b.en)
+      ? {id:b.id, short:b.en.short, pre:b.en.pre, name:b.en.name, subj:b.en.subj, note:b.en.note}
+      : b;
+  }
+}
+buildBreedTable();
 function breedById(id){ return BREED_IDS[id] || BREED_IDS.dust; }
 
 /* ---------- 상태 변수 ---------- */
@@ -2602,7 +2996,10 @@ function breedFor(col){
 function oppBreedId(){ return breedById(breedFor(opColor())).id; }
 function opp(){ return breedById(breedFor(opColor())); }
 function pieceSrc(breed, t){ return 'pieces/' + breed + '/' + (TYPE_FILE[t] || 'pawn') + '.webp'; }
-function kingLabel(col){ return breedById(breedFor(col)).pre + ' 킹'; }
+function kingLabel(col){
+  var b = breedById(breedFor(col));
+  return T(b.pre + ' 킹', b.pre + ' King');
+}
 function teamName(col){ return breedById(breedFor(col)).name; }
 function pieceLabel(col, t){ return breedById(breedFor(col)).pre + ' ' + NAME_TAIL[t]; }
 function setInk(img, breed, t){
@@ -2637,7 +3034,7 @@ function renderClocks(){
   if (!cm || !co) return;
   var on = (timerPick !== 'none');
   cm.hidden = !on; co.hidden = !on;
-  if (ic) ic.textContent = on ? (timerPick + '분') : '없음';
+  if (ic) ic.textContent = on ? T(timerPick + '분', timerPick + ' min') : T('없음', 'None');
   if (!on) return;
   var me = meColor(), op = OTHER[me];
   cm.textContent = fmtClock(clock[me]);
@@ -2925,6 +3322,7 @@ function showScreen(name){
   document.getElementById('game').hidden = (name !== 'game');
   try { window.scrollTo(0, 0); } catch(e){}
   if (inGame){
+    renderGame();
     fitBoard();
     setTimeout(fitBoard, 60);
     bgmStart();
@@ -2934,6 +3332,7 @@ function showScreen(name){
     if (name === 'home') refreshHome();
     bgmStart();
   }
+  applyLangToDom();
 }
 
 /* ---------- 품종 카드 ---------- */
@@ -2948,7 +3347,7 @@ function makeBreedGrid(gridId, which){
       b.className = 'kcard';
       b.setAttribute('data-breed', k.id);
       b.setAttribute('role','radio');
-      b.setAttribute('aria-label', k.name + ' 고르기');
+      b.setAttribute('aria-label', breedById(k.id).name + T(' 고르기', ' — pick'));
       var img = document.createElement('img');
       img.className = 'pc ' + (which === 'me' ? 'w' : 'b');
       img.setAttribute('data-t','k');
@@ -2959,7 +3358,7 @@ function makeBreedGrid(gridId, which){
       b.appendChild(img);
       var n = document.createElement('span');
       n.className = 'kn';
-      n.textContent = k.short;
+      n.textContent = breedById(k.id).short;
       b.appendChild(n);
       var tk = document.createElement('i');
       tk.className = 'tick';
@@ -3009,12 +3408,14 @@ function refreshSetup(){
   var pvWhite = (pv === 'w');
   var isRand = (mode === 'friend' && firstVal() === 'random');
   document.getElementById('mtMeNm').textContent = breedById(playerBreed).name;
-  document.getElementById('mtNm').textContent = (mode === 'friend' && NET.code) ? ('친구 · ' + opB.short) : opB.name;
-  document.getElementById('mtMeSb').textContent = (mode === 'friend' ? '내 편 · ' : (mode === '2p' ? '아래쪽 · ' : '내 편 · 아래쪽 · '))
-    + (isRand ? '🎲 선공 랜덤' : (pvWhite ? '♔ 선공' : '♚ 후공'));
-  document.getElementById('mtSb').textContent = (mode === 'ai') ? ('상대 · 위쪽 ' + (pvWhite ? '♚ 후공' : '♔ 선공'))
-    : (mode === 'friend' ? (isRand ? '친구 쪽 · 🎲 랜덤' : ('친구 쪽 · ' + (pvWhite ? '♚ 후공' : '♔ 선공')))
-    : ('위쪽 · ' + (pvWhite ? '♚ 후공' : '♔ 선공')));
+  document.getElementById('mtNm').textContent = (mode === 'friend' && NET.code) ? T('친구 · ' + opB.short, 'Friend · ' + opB.short) : opB.name;
+  var roleMine = isRand ? T('🎲 선공 랜덤', '🎲 Random first') : (pvWhite ? T('♔ 선공', '♔ First') : T('♚ 후공', '♚ Second'));
+  var roleOpp = isRand ? T('🎲 랜덤', '🎲 Random') : (pvWhite ? T('♚ 후공', '♚ Second') : T('♔ 선공', '♔ First'));
+  document.getElementById('mtMeSb').textContent = (mode === 'friend' ? T('내 편 · ', 'My side · ') : (mode === '2p' ? T('아래쪽 · ', 'Bottom · ') : T('내 편 · 아래쪽 · ', 'My side · ')))
+    + roleMine;
+  document.getElementById('mtSb').textContent = (mode === 'ai') ? T('상대 · 위쪽 ', 'Rival · ') + roleOpp
+    : (mode === 'friend' ? T('친구 쪽 · ', 'Friend · ') + roleOpp
+    : T('위쪽 · ', 'Top · ') + roleOpp);
   var cards = document.querySelectorAll('.kcard');
   for (var i=0;i<cards.length;i++){
     var grid = cards[i].parentNode;
@@ -3023,8 +3424,8 @@ function refreshSetup(){
     cards[i].className = 'kcard' + (on ? ' on' : '');
     cards[i].setAttribute('aria-checked', on ? 'true' : 'false');
   }
-  document.getElementById('meTip').textContent = (mode === 'friend' && NET.code) ? '코드로 만난 친구와 두는 판이에요' : '아래쪽에서 둘 냥이예요';
-  document.getElementById('opTip').textContent = '지금은 ' + opB.name;
+  document.getElementById('meTip').textContent = (mode === 'friend' && NET.code) ? T('코드로 만난 친구와 두는 판이에요', 'You are playing the friend you met by code') : T('아래쪽에서 둘 냥이예요', 'Your cat plays from the bottom');
+  document.getElementById('opTip').textContent = T('지금은 ' + opB.name, 'Now: ' + opB.name);
   var segs = document.querySelectorAll('.segbtn');
   for (var j=0;j<segs.length;j++){
     segs[j].className = 'segbtn' + (segs[j].getAttribute('data-mode') === mode ? ' active' : '');
@@ -3041,13 +3442,13 @@ function refreshSetup(){
   /* 선공 고르기 — 모드에 따라 이름이 달라진다 */
   var fv = firstVal();
   var FRL = {
-    me: (mode === 'friend') ? '♔ 방장 먼저' : (mode === '2p' ? '♔ 아래쪽 먼저' : '♔ 내가 먼저'),
-    opp: (mode === 'friend') ? '♚ 친구 먼저' : (mode === '2p' ? '♚ 위쪽 먼저' : '♚ AI 먼저')
+    me: (mode === 'friend') ? T('♔ 방장 먼저', '♔ Host first') : (mode === '2p' ? T('♔ 아래쪽 먼저', '♔ Bottom first') : T('♔ 내가 먼저', '♔ Me first')),
+    opp: (mode === 'friend') ? T('♚ 친구 먼저', '♚ Friend first') : (mode === '2p' ? T('♚ 위쪽 먼저', '♚ Top first') : T('♚ AI 먼저', '♚ AI first'))
   };
   var fbs = document.querySelectorAll('#firsts .pill');
   for (var fi=0; fi<fbs.length; fi++){
     var key = fbs[fi].getAttribute('data-first');
-    var lb = FRL[key] || '🎲 랜덤';
+    var lb = FRL[key] || T('🎲 랜덤', '🎲 Random');
     if (fbs[fi].textContent !== lb) fbs[fi].textContent = lb;
     fbs[fi].className = 'pill' + (key === fv ? ' active' : '');
     fbs[fi].setAttribute('aria-checked', key === fv ? 'true' : 'false');
@@ -3055,26 +3456,26 @@ function refreshSetup(){
   var fn = document.getElementById('firstNote');
   if (fn){
     fn.textContent = (mode === 'friend')
-      ? '방장이 정한 선공(♔)으로 시작해요. 다시 대국하면 선후공이 서로 바뀌어요.'
-      : (mode === '2p' ? '선공(♔)이 먼저 두고, 아래쪽 냥이가 늘 화면 아래에서 봐요.'
-      : '선공(♔)이 먼저 두고, 내 냥이는 늘 화면 아래에서 봐요.');
+      ? T('방장이 정한 선공(♔)으로 시작해요. 다시 대국하면 선후공이 서로 바뀌어요.', 'The host picks who is white (♔); a rematch swaps colours.')
+      : (mode === '2p' ? T('선공(♔)이 먼저 두고, 아래쪽 냥이가 늘 화면 아래에서 봐요.', 'White (♔) moves first; the bottom cat stays at the bottom.')
+      : T('선공(♔)이 먼저 두고, 내 냥이는 늘 화면 아래에서 봐요.', 'White (♔) moves first; your cat plays from the bottom.'));
   }
   var hint = document.getElementById('modeHint');
   if (mode === 'friend'){
-    hint.textContent = '4자리 코드만 주고받으면 서로 다른 폰에서 바로 둘 수 있어요.';
+    hint.textContent = T('4자리 코드만 주고받으면 서로 다른 폰에서 바로 둘 수 있어요.', 'Share the 4-digit code and play from two phones.');
   } else if (mode === '2p'){
-    hint.textContent = '한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.';
+    hint.textContent = T('한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.', 'Two players on one device, taking turns.');
   } else if (diff === 'easy'){
-    hint.textContent = '아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.';
+    hint.textContent = T('아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.', 'Kitten sometimes plays a silly move. Good for practice.');
   } else if (diff === 'hard'){
-    hint.textContent = '마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.';
+    hint.textContent = T('마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.', 'Master Cat reads five moves ahead and never misses a capture.');
   } else {
-    hint.textContent = '똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.';
+    hint.textContent = T('똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.', 'Smart Cat looks three moves ahead and never misses a free capture.');
   }
   syncSoundBtns();
-  document.getElementById('flipV').textContent = flip ? '켜짐' : '꺼짐';
+  document.getElementById('flipV').textContent = flip ? T('켜짐', 'On') : T('꺼짐', 'Off');
   document.getElementById('flipBtn').className = 'opt' + (flip ? ' on' : '');
-  document.getElementById('skinV').textContent = (skin === 'wood') ? '나무' : '홀로';
+  document.getElementById('skinV').textContent = (skin === 'wood') ? T('나무', 'Wood') : T('홀로', 'Holo');
   var n2 = readNums();
   document.getElementById('stW').textContent = String(n2.wins);
   document.getElementById('stL').textContent = String(n2.losses);
@@ -3085,6 +3486,7 @@ function refreshSetup(){
   applyTeamArt();
   renderFriendPanel();
   refreshHome();
+  applyLangToDom();
 }
 function syncSoundBtns(){
   var ic = soundOn ? '🔊' : '🔇';
@@ -3094,17 +3496,17 @@ function syncSoundBtns(){
     if (!sb2) continue;
     sb2.textContent = ic;
     sb2.className = 'iconbtn' + (soundOn ? '' : ' off');
-    sb2.setAttribute('aria-label', soundOn ? '효과음 끄기' : '효과음 켜기');
+    sb2.setAttribute('aria-label', soundOn ? T('효과음 끄기', 'Turn sound FX off') : T('효과음 켜기', 'Turn sound FX on'));
     sb2.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
   }
   document.getElementById('soundIc').textContent = soundOn ? '🔊' : '🔇';
-  document.getElementById('soundV').textContent = soundOn ? '켜짐' : '꺼짐';
+  document.getElementById('soundV').textContent = soundOn ? T('켜짐', 'On') : T('꺼짐', 'Off');
   document.getElementById('soundBtn2').className = 'opt' + (soundOn ? '' : ' on');
-  document.getElementById('setSound').textContent = '효과음 · ' + (soundOn ? '켜짐' : '꺼짐');
-  document.getElementById('setSkin').textContent = '판 색 · ' + ((skin === 'wood') ? '나무' : '홀로');
-  document.getElementById('setFlip').textContent = '판 뒤집기 · ' + (flip ? '켜짐' : '꺼짐');
+  document.getElementById('setSound').textContent = T('효과음 · ', 'Sound FX · ') + (soundOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
+  document.getElementById('setSkin').textContent = T('판 색 · ', 'Board theme · ') + ((skin === 'wood') ? T('나무', 'Wood') : T('홀로', 'Holo'));
+  document.getElementById('setFlip').textContent = T('판 뒤집기 · ', 'Flip board · ') + (flip ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   var sb = document.getElementById('setBubble');
-  if (sb) sb.textContent = '냥이 말풍선 · ' + (bubbleOn ? '켜짐' : '꺼짐');
+  if (sb) sb.textContent = T('냥이 말풍선 · ', 'Cat bubbles · ') + (bubbleOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   syncBgmBtns();
   syncMoveSfx();
 }
@@ -3116,7 +3518,7 @@ function syncMoveSfx(){
     ps[i].className = 'pill' + (ps[i].getAttribute('data-msfx') === moveSfxStyle ? ' active' : '');
   }
   var v = document.getElementById('moveSfxV');
-  if (v) v.textContent = (moveSfxStyle === 'cat') ? '고양이' : '체스 말';
+  if (v) v.textContent = (moveSfxStyle === 'cat') ? T('고양이', 'Cat') : T('체스 말', 'Chess piece');
 }
 function setMoveSfx(style, preview){
   moveSfxStyle = (style === 'cat') ? 'cat' : 'wood';
@@ -3136,7 +3538,7 @@ function toggleMoveSfx(){
    홈 (로비)
    ===================================================================== */
 var DIFF_LABEL = {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'};
-function timerLabel(){ return timerPick === 'none' ? '시간 없음' : ('한 사람 ' + timerPick + '분'); }
+function timerLabel(){ return timerPick === 'none' ? T('시간 없음', 'No timer') : T('한 사람 ' + timerPick + '분', timerPick + ' min each'); }
 function refreshHome(){
   if (!document.getElementById('heroMeNm')) return;
   var opB = breedById(oppBreedId());
@@ -3144,7 +3546,7 @@ function refreshHome(){
   setInk(document.getElementById('heroMeKing'), playerBreed, 'k');
   setInk(document.getElementById('heroOppKing'), oppBreedId(), 'k');
   document.getElementById('heroMeNm').textContent = breedById(playerBreed).name;
-  document.getElementById('heroOppNm').textContent = (mode === 'friend' && NET.code) ? ('친구 · ' + opB.short) : opB.name;
+  document.getElementById('heroOppNm').textContent = (mode === 'friend' && NET.code) ? T('친구 · ' + opB.short, 'Friend · ' + opB.short) : opB.name;
   var sub = document.getElementById('homeAiSub');
   if (sub) sub.textContent = DIFF_LABEL[diff] + ' · ' + timerLabel();
   var n = readNums();
@@ -3162,6 +3564,7 @@ function refreshHome(){
     for (var si=0; si<order.length; si++) strip.appendChild(mkPc(order[si], meColor()));
   }
   syncBgmBtns();
+  applyLangToDom();
 }
 function shuffleQuote(){
   var el = document.getElementById('homeQuote');
@@ -3236,10 +3639,10 @@ function syncBgmBtns(){
     if (!el) continue;
     el.textContent = ic;
     el.className = 'iconbtn' + (bgmOn ? '' : ' off');
-    el.setAttribute('aria-label', bgmOn ? '배경음악 끄기' : '배경음악 켜기');
+    el.setAttribute('aria-label', bgmOn ? T('배경음악 끄기', 'Turn music off') : T('배경음악 켜기', 'Turn music on'));
   }
   var sb = document.getElementById('setBgm');
-  if (sb) sb.textContent = '배경음악 · ' + (bgmOn ? '켜짐' : '꺼짐');
+  if (sb) sb.textContent = T('배경음악 · ', 'Music · ') + (bgmOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
 }
 
 /* =====================================================================
@@ -3400,7 +3803,7 @@ function hasSavedGame(){
 /* =====================================================================
    냥이 말풍선 대사
    ===================================================================== */
-var LINE_GIVEN = [
+var LINE_GIVEN_KO = [
   '츄르 먹고 싶다 냥',
   '집사랑 놀고 싶다 냥',
   '그루밍을 열심히 하자 냥',
@@ -3412,7 +3815,19 @@ var LINE_GIVEN = [
   '집사야 감자 치워라 냥',
   '내 맛동산 모양 어떠냐 냥'
 ];
-var CHATTER = [
+var LINE_GIVEN_EN = [
+  'I could really go for a churu, meow',
+  'I want to play with my human, meow',
+  'Time to do some serious grooming, meow',
+  'Just groomed. Feeling fabulous, meow',
+  'I need the litter box. Now, meow',
+  'Human! Scoop my litter, meow',
+  'I deserve a bigger litter box, meow',
+  'This fresh litter is excellent, meow',
+  'Human, move that thing off my desk, meow',
+  'How do you like my litter sculpture, meow'
+];
+var CHATTER_KO = [
   '오늘 간식은 연어맛이 좋겠다 냥','햇볕 자리 좀 비켜 달라 냥','이 판 끝나면 낮잠 자야겠다 냥',
   '집사 손가락이 제일 맛있다 냥','저기 먼지 하나 굴러간다 냥','탁자 위 컵은 내 거다 냥',
   '냉장고 문 좀 열어 달라 냥','참치캔 소리인 줄 알았다 냥','꼬리 밟지 말라 냥',
@@ -3443,7 +3858,38 @@ var CHATTER = [
   '발바닥 냄새 좀 맡아 봐라 냥','책상 위 서류는 이제 내 침대다 냥','물컵에 발 넣을 생각이다 냥',
   '한밤중에 우다다 할 예정이다 냥','조용히 걷는 법을 배웠다 냥','집사 몰래 문 열 줄 안다 냥'
 ];
-var SIT = {
+var CHATTER_EN = [
+  'Salmon flavour would hit the spot today, meow','Move over, that sunbeam is mine, meow','Nap time the moment this game ends, meow',
+  'Human fingers taste the best, meow','Something just rolled across the floor. Mine now, meow','The cup on the table is mine, meow',
+  'Open the fridge, meow','Thought I heard a tuna can, meow','Do not step on the tail, meow',
+  'Not hungry. Just bored in the mouth, meow','Should sharpen the claws, meow','The new cushion is my seat, meow',
+  'The blanket smells like my human, meow','I want to win today, for some reason, meow','Losing is boring, meow',
+  'One more move and I think I have this, meow','Do not think so long, meow','Why is my human still awake, meow',
+  'I see better at night, meow','Quiet is best, meow','A bird just landed outside, meow',
+  'I want to go catch that bird, meow','If only someone opened the door, meow','I heard the front door, meow',
+  'I smell a delivery box, meow','The box is my castle, meow','Shedding a lot today, meow',
+  'Brush me, please, meow','Do not forget my ears, meow','I hate drinking water but I am thirsty, meow',
+  'Only running water for me, meow','I saw the fish on the table, meow','Planning a secret snack raid, meow',
+  'If my human calls, I hear nothing, meow','Do not call my name. Show me a treat, meow','A lap is the warmest place, meow',
+  'One more scratch, meow','That is enough scratching, meow','Not the belly. Never the belly, meow',
+  'I only purr when I mean it, meow','Feeling excellent right now, meow','Sometimes I want to be alone, meow',
+  'But I do like my human, meow','Sneaking closer in a moment, meow','Saying hello with my tail, meow',
+  'Hunting games are fun today, meow','I like this knight piece, meow','Rooks are nice and solid, meow',
+  'The queen walks beautifully, meow','The king carries real weight, meow','Pawns, forward, meow',
+  'I designed this game, meow','Too easy is no fun, meow','Human, you may take a move off, meow',
+  'It is about time I won, meow','I do not like the word check, meow','I like checkmate much better, meow',
+  'Pretending to be dignified, meow','Actually I am sleepy, meow','Big yawn, meow',
+  'Closed my eyes and opened them, meow','Let out a sigh, meow','Your face is funny, meow',
+  'I can see you losing, meow','No mercy this time, meow','Move already and get me a treat, meow',
+  'Two churus if my human loses, meow','One churu on the table, meow','Just talking because I am bored, meow',
+  'Even talking is a chore now, meow','Still, chatting is fun, meow','The litter smells odd today, meow',
+  'Open the window, meow','The wind is nice, meow','Rainy days are for napping, meow',
+  'Inside the blanket is the whole world, meow','Come in here too, human, meow','Soon I will find the comfiest spot on earth, meow',
+  'I take payment in chess pieces, meow','I am adorable again today, meow','May I climb your shoulder, meow',
+  'Smell my paws, meow','The papers on the desk are my bed now, meow','Thinking about putting a paw in your glass, meow',
+  'Midnight zoomies are scheduled, meow','I have learned to walk silently, meow','I can open doors without you knowing, meow'
+];
+var SIT_KO = {
   start: ['어디 한번 놀아 보자 냥.','냥이 대 냥이 배틀 시작이다 냥!','판 준비 끝났다 냥!','집사, 긴장해라 냥.','오늘은 내가 이긴다 냥.'],
   aiCap: ['요건 몰랐지? 냥!','냥! 이건 내 몫이다 냥.','잡았다 냥!','한 마리 픽 냥!','냥냥, 잘 줬다 냥.','이런 게 맛이다 냥.'],
   playerCap: ['앗! 후퇴다! 냥!','아이, 내 나이트가! 냥...','그건 좀 아프다 냥.','흥, 아직 멀었다 냥.','대담하구나 냥!'],
@@ -3455,21 +3901,54 @@ var SIT = {
   mateLose: ['...졌다 냥. 다시 한 판 하자 냥.','억울하다 냥! 한 수만 봐줬다 냥.','이번엔 내가 실수했다 냥...','아직 따뜻한 츄르는 남아 있을 거다 냥.'],
   draw: ['무승부는 맛이 없다 냥.','비겼다고? 츄르는 반씩 나누자 냥.']
 };
+var SIT_EN = {
+  start: ['Let us play, meow.','Cat versus cat. Begin, meow!','The board is ready, meow!','Brace yourself, human, meow.','I am winning this one, meow.'],
+  aiCap: ['Did not see that coming, meow!','Mine, meow!','Got it, meow!','One cat down, meow!','Meow meow, thank you kindly.','This is the good stuff, meow.'],
+  playerCap: ['Hey! Retreat, meow!','My knight! Meow...','That actually hurt, meow.','Hmph, you are still far off, meow.','Bold move, meow!'],
+  streak: ['Hunting is fun, meow!','Two in a row, meow!','Plenty of prey today, meow!','This is why I play chess, meow.'],
+  checkGiven: ['Check, meow!','Run, king, run, meow.','Check, meow! What now?','One step away, meow.'],
+  checkTaken: ['Hmph. Trying to scare me, meow?','One little check will not shake me, meow!','Does not matter. I am strong, meow.','I will allow that check, meow.'],
+  promote: ['A new queen is born, meow!','The pawn is a queen, meow!','Promoted at last, meow.'],
+  mateWin: ['Checkmate, meow!!','Done, meow! Hand over the churu!','I win, meow! Today I am the best!'],
+  mateLose: ['...I lost, meow. One more game.','So unfair, meow! I gave you one move.','That was my mistake, meow...','There is still a warm churu somewhere, meow.'],
+  draw: ['Draws taste like nothing, meow.','A draw? We split the churu, meow.']
+};
 /* 조합 대사: [때/상황] × [하는 짓] × [하고 싶은 말] */
-var GEN_A = [
+var GEN_A_KO = [
   '아침에 눈 뜨자마자','해 질 무렵엔','집사가 나간 뒤엔','배가 고플 때는','심심할 때는','낮잠에서 깨어나면',
   '비 오는 날엔','창가에 볕이 들면','밤중에 깨어 보면','주말 아침엔','밥 먹고 나서','한참 멍하니 있다가'
 ];
-var GEN_B = [
+var GEN_A_EN = [
+  'Right after I wake up,','Around sunset,','Once my human leaves,','When I am hungry,','When I am bored,','Waking up from a nap,',
+  'On a rainy day,','When the sun hits the window,','Waking at midnight,','On a weekend morning,','Right after dinner,','After staring into space,'
+];
+var GEN_B_KO = [
   '창밖 참새를 보면서','츄르 봉지 소리를 들으며','화장실 모래를 밟아 보며','앞발을 쭉 뻗으며','그루밍을 하다가',
   '박스 안에 앉아서','식탁 위에 올라가서','집사 무릎을 밟으며','꼬리를 살랑이며','한숨을 쉬며',
   '이불 속에서 뒹굴며','간식 그릇을 톡톡 치며'
 ];
-var GEN_C = [
+var GEN_B_EN = [
+  'watching sparrows out the window,','hearing a treat bag crinkle,','stepping in fresh litter,','stretching my front paws,','in the middle of grooming,',
+  'sitting in a box,','up on the dining table,','walking across my human,','swishing my tail,','letting out a sigh,',
+  'rolling around in the blanket,','tapping the treat bowl,'
+];
+var GEN_C_KO = [
   '츄르 먹고 싶다 냥','집사랑 놀고 싶다 냥','사냥놀이 잼있다 냥','모래 갈아 줄 때가 됐다 냥','간식 좀 더 달라 냥',
   '창밖이 심심하다 냥','오늘은 왠지 기분이 좋다 냥','집사 냄새가 난다 냥','낮잠 자고 싶다 냥','꼬리 만지지 말라 냥',
   '머리 좀 쓰다듬어 달라 냥','새 장난감 갖고 싶다 냥','물그릇을 새로 바꿔 달라 냥','발바닥이 따뜻하다 냥'
 ];
+var GEN_C_EN = [
+  'I could really go for a churu, meow','I want to play with my human, meow','hunting games are the best, meow','the litter box needs changing, meow','a few more treats would be nice, meow',
+  'the window is boring today, meow','I feel oddly wonderful today, meow','I can smell my human, meow','I want a nap, meow','do not touch the tail, meow',
+  'a head scratch would be lovely, meow','I want a brand new toy, meow','the water bowl could be fresher, meow','my paws are pleasantly warm, meow'
+];
+
+var LINE_GIVEN = LINE_GIVEN_KO;
+var CHATTER = CHATTER_KO;
+var SIT = SIT_KO;
+var GEN_A = GEN_A_KO;
+var GEN_B = GEN_B_KO;
+var GEN_C = GEN_C_KO;
 
 var SPK = { all: [], bag: [], given: [], last: '', streak: 0, timer: 0 };
 function shuffle(a){
@@ -3503,6 +3982,58 @@ function chatterOnce(){
   SPK.last = line;
   return line;
 }
+
+/* 현재 언어에 맞춰 이름·기물·룰·대사 표를 갈아끼운다 */
+function buildLangTables(){
+  buildBreedTable();
+  NAME_TAIL = isEn()? NAME_TAIL_EN : NAME_TAIL_KO;
+  MOVE_DESC = isEn()? MOVE_DESC_EN : MOVE_DESC_KO;
+  MOVE_DETAIL = isEn()? MOVE_DETAIL_EN : MOVE_DETAIL_KO;
+  MD_NOTE = isEn()? MD_NOTE_EN : MD_NOTE_KO;
+  CHESS_RULES = isEn()? CHESS_RULES_EN : CHESS_RULES_KO;
+  LINE_GIVEN = isEn()? LINE_GIVEN_EN : LINE_GIVEN_KO;
+  CHATTER = isEn()? CHATTER_EN : CHATTER_KO;
+  SIT = isEn()? SIT_EN : SIT_KO;
+  GEN_A = isEn()? GEN_A_EN : GEN_A_KO;
+  GEN_B = isEn()? GEN_B_EN : GEN_B_KO;
+  GEN_C = isEn()? GEN_C_EN : GEN_C_KO;
+  DIFF_LABEL = isEn()
+    ? {easy:'Kitten', normal:'Smart Cat', hard:'Master Cat'}
+    : {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'};
+  buildChatter();
+}
+function syncLangBtns(){
+  var bs = document.querySelectorAll('.langbtn, #setLang .pill');
+  for (var i=0;i<bs.length;i++){
+    // 버튼 안의 b[data-l] 또는 버튼 자신의 data-lang
+    var self = bs[i].getAttribute('data-lang');
+    if (self) bs[i].className = 'pill' + (self === lang ? ' active' : '');
+    var parts = bs[i].querySelectorAll('b[data-l]');
+    for (var j=0;j<parts.length;j++){
+      parts[j].className = (parts[j].getAttribute('data-l') === lang) ? 'on' : '';
+    }
+    bs[i].setAttribute('aria-label', 'Language EN / KR');
+  }
+}
+function setLang(v){
+  var next = (v === 'ko') ? 'ko' : 'en';
+  lang = next;
+  lsSet(LANG_KEY, lang);
+  document.documentElement.setAttribute('lang', lang);
+  buildLangTables();
+  if (!isEn()) restoreKoDom();
+  hideBubble();
+  refreshSetup();
+  if (inGame) renderGame();
+  buildLegend();
+  shuffleQuote();
+  var rulesBox = document.getElementById('lgRules');
+  if (rulesBox){ rulesBox.removeAttribute('data-built'); rulesBox.innerHTML = ''; buildRules(); }
+  syncLangBtns();
+  applyLangToDom();
+  sfx('tap');
+}
+function toggleLang(){ setLang(isEn() ? 'ko' : 'en'); }
 function say(text, hold){
   if (!bubbleOn || mode !== 'ai' || !inGame || !text) return;
   /* 시작 선공 배너가 떠 있는 동안은 말풍선을 겹치지 않게 */
@@ -3518,6 +4049,7 @@ function say(text, hold){
   placeBubble();
   clearTimeout(SPK.timer);
   SPK.timer = setTimeout(function(){ el.hidden = true; }, hold || 5800);
+  applyLangToDom(el);
 }
 function hideBubble(){
   clearTimeout(SPK.timer);
@@ -3643,7 +4175,7 @@ function renderBoard(){
       cell.svg.style.display = 'none';
       cell.bdg.style.display = 'none';
       cell.ring.style.display = 'none';
-      cell.el.setAttribute('aria-label','빈 칸');
+      cell.el.setAttribute('aria-label', T('빈 칸', 'Empty square'));
     }
     var mv = selSet[i];
     if (mv){ cell.mk.style.display = ''; cell.mk.className = 'mk' + (p ? ' cap' : ''); }
@@ -3695,8 +4227,8 @@ function hideMateFlash(){
 var startFlashEl = null, startTimer = 0;
 function startBannerText(){
   var me = meColor();
-  if (mode === '2p') return (me === 'w') ? '🐾 아래쪽(♔) 선공! 먼저 두세요' : '🐾 위쪽(♔) 선공! 먼저 둡니다';
-  return (me === 'w') ? '🐾 내가 선공(♔)! 먼저 두세요' : '🐾 상대가 선공(♔)! 먼저 둡니다';
+  if (mode === '2p') return (me === 'w') ? T('🐾 아래쪽(♔) 선공! 먼저 두세요', '🐾 Bottom (♔) moves first — you start!') : T('🐾 위쪽(♔) 선공! 먼저 둡니다', '🐾 Top (♔) moves first — they start!');
+  return (me === 'w') ? T('🐾 내가 선공(♔)! 먼저 두세요', '🐾 You are white (♔) — move first!') : T('🐾 상대가 선공(♔)! 먼저 둡니다', '🐾 Rival is white (♔) — they move first!');
 }
 /* 배너 자리 — 위 hud 와 상대 명패 사이가 비면 그 틈에, 아니면 상대 명패 아래에 */
 function placeFlashTop(el){
@@ -3735,44 +4267,49 @@ function renderHud(){
   var el = document.getElementById('hud');
   var t1 = document.getElementById('st1'), t2 = document.getElementById('st2');
   var mvEl = document.getElementById('mvNum');
-  mvEl.textContent = Math.max(1, Math.ceil((hist.length+1)/2)) + '수';
+  var mvN = Math.max(1, Math.ceil((hist.length+1)/2));
+  mvEl.textContent = T(mvN + '수', 'Move ' + mvN);
   el.className = 'hud';
 
   if (mode === 'friend' && NET.code && (!NET.room || NET.room.status === 'waiting')){
     el.className = 'hud think';
-    t1.textContent = '친구를 기다리는 중';
-    t2.textContent = '방 코드 ' + NET.code + ' · 친구에게 알려 주세요';
+    t1.textContent = T('친구를 기다리는 중', 'Waiting for your friend');
+    t2.textContent = T('방 코드 ' + NET.code + ' · 친구에게 알려 주세요', 'Room code ' + NET.code + ' · share it with your friend');
     return;
   }
   if (thinking){
     el.className = 'hud think';
-    t1.textContent = breedById(breedFor(opColor())).subj + ' 생각 중';
-    t2.textContent = '잠깐만 기다려 주세요';
+    var thB = breedById(breedFor(opColor()));
+    t1.textContent = T(thB.subj + ' 생각 중', thB.name + ' is thinking');
+    t2.textContent = T('잠깐만 기다려 주세요', 'One moment');
     return;
   }
   if (inCheck(st)){
     el.className = 'hud warn';
-    t1.textContent = '체크! ' + kingLabel(st.turn) + '이 위협받고 있어요';
-    t2.textContent = '왕을 꼭 지켜 주세요';
+    var kl = kingLabel(st.turn);
+    t1.textContent = T('체크! ' + kl + '이 위협받고 있어요', 'Check! ' + kl + ' is under attack');
+    t2.textContent = T('왕을 꼭 지켜 주세요', 'Keep your king safe');
     return;
   }
   if (mode === 'friend'){
-    if (st.turn === meColor()){ t1.textContent = '내 차례예요'; t2.textContent = '냥이를 눌러 이동하세요'; }
-    else { t1.textContent = '친구 차례'; t2.textContent = '친구가 두는 중이에요'; }
+    if (st.turn === meColor()){ t1.textContent = T('내 차례예요', 'Your turn'); t2.textContent = T('냥이를 눌러 이동하세요', 'Tap a cat to move'); }
+    else { t1.textContent = T('친구 차례', "Friend's turn"); t2.textContent = T('친구가 두는 중이에요', 'Your friend is moving'); }
     return;
   }
   if (mode === 'ai'){
     var me2 = meColor(), op2 = opColor();
+    var opNm = breedById(breedFor(op2)).name;
     if (st.turn === me2){
-      t1.textContent = '내 차례예요';
-      t2.textContent = '내 냥이를 눌러 이동하세요';
+      t1.textContent = T('내 차례예요', 'Your turn');
+      t2.textContent = T('내 냥이를 눌러 이동하세요', 'Tap your cat to move');
     } else {
-      t1.textContent = breedById(breedFor(op2)).name + ' 차례';
-      t2.textContent = breedById(breedFor(op2)).subj + ' 두는 중';
+      t1.textContent = T(breedById(breedFor(op2)).name + ' 차례', opNm + "'s turn");
+      t2.textContent = T(breedById(breedFor(op2)).subj + ' 두는 중', opNm + ' is moving');
     }
   } else {
-    t1.textContent = breedById(breedFor(st.turn)).name + ' 차례';
-    t2.textContent = '번갈아 한 수씩 두세요';
+    var nm = breedById(breedFor(st.turn)).name;
+    t1.textContent = T(nm + ' 차례', nm + "'s turn");
+    t2.textContent = T('번갈아 한 수씩 두세요', 'Take turns, one move each');
   }
 }
 
@@ -3793,11 +4330,18 @@ function fillTray(id, list, pieceColor){
 function roleBadge(el, col){
   if (!el) return;
   var white = (col === 'w');
-  var txt = white ? '♔ 선공' : '♚ 후공';
+  var txt = white ? T('♔ 선공', '♔ First') : T('♚ 후공', '♚ Second');
   if (el.textContent !== txt) el.textContent = txt;
   var cls = 'rolebdg ' + (white ? 'kw' : 'kb');
   if (el.className !== cls) el.className = cls;
-  el.setAttribute('aria-label', white ? '백색 기물 · 선공' : '흑색 기물 · 후공');
+  el.setAttribute('aria-label', white ? T('백색 기물 · 선공', 'White pieces · moves first') : T('흑색 기물 · 후공', 'Black pieces · moves second'));
+}
+function roomSeatName(kind, b){
+  if (!isEn()) return b.name;
+  if (kind === 'me') return 'Me';
+  if (kind === 'friend') return 'Friend';
+  if (kind === 'ai') return 'AI';
+  return b.short;
 }
 function renderSeats(){
   var me = meColor(), op = OTHER[me];
@@ -3808,8 +4352,12 @@ function renderSeats(){
   document.getElementById('cntOpp').textContent = String((st.cap[op] || []).length);
   setInk(document.getElementById('meKing'), meB.id, 'k');
   setInk(document.getElementById('oppKing'), opB.id, 'k');
-  document.getElementById('meNm').textContent = meB.name;
-  document.getElementById('oppNm').textContent = (mode === 'friend') ? ('친구 · ' + opB.short) : opB.name;
+  var meKind = (mode === '2p') ? '2p' : 'me';
+  var opKind = (mode === 'friend') ? 'friend' : (mode === 'ai' ? 'ai' : '2p');
+  document.getElementById('meNm').textContent = roomSeatName(meKind, meB);
+  document.getElementById('oppNm').textContent = roomSeatName(opKind, opB);
+  document.getElementById('meNm').setAttribute('title', meB.name);
+  document.getElementById('oppNm').setAttribute('title', opB.name);
   roleBadge(document.getElementById('meRole'), me);
   roleBadge(document.getElementById('oppRole'), op);
   document.getElementById('meAva').style.borderColor = 'var(--team-me)';
@@ -3821,11 +4369,12 @@ function renderSeats(){
 function renderInfo(){
   var m = document.getElementById('infoMode');
   if (!m) return;
-  var dn = {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'}[diff] || '똑똑 냥이';
-  m.textContent = (mode === 'ai') ? ('AI · ' + dn) : (mode === 'friend' ? ('친구 대전 · ' + (NET.code || '')) : '한 화면 2인');
-  document.getElementById('infoOpp').textContent = ((mode === 'friend') ? '친구 · ' : '') + opp().name;
+  var dn = DIFF_LABEL[diff] || DIFF_LABEL.normal;
+  m.textContent = (mode === 'ai') ? T('AI · ' + dn, 'AI · ' + dn) : (mode === 'friend' ? T('친구 대전 · ' + (NET.code || ''), 'Friend · ' + (NET.code || '')) : T('한 화면 2인', '2P Local'));
+  document.getElementById('infoOpp').textContent = ((mode === 'friend') ? T('친구 · ', 'Friend · ') : '') + opp().name;
   var n = readNums();
-  document.getElementById('infoRec').textContent = n.wins + '승 ' + n.losses + '패 ' + n.draws + '무';
+  document.getElementById('infoRec').textContent = T(n.wins + '승 ' + n.losses + '패 ' + n.draws + '무',
+                                                        n.wins + 'W ' + n.losses + 'L ' + n.draws + 'D');
   var ln = document.getElementById('setNetLeave');
   if (ln) ln.hidden = (mode !== 'friend');
 }
@@ -3839,6 +4388,7 @@ function renderGame(){
   document.getElementById('undoBtn').disabled = (hist.length === 0 || mode === 'friend');
   document.getElementById('resignBtn').disabled = over;
   placeBubble();
+  applyLangToDom();
 }
 
 /* ---------- 두기 ---------- */
@@ -3954,19 +4504,23 @@ function openPromo(mv){
     })(opts[i][0], opts[i][1]);
   }
   document.getElementById('promoOvl').hidden = false;
+  applyLangToDom();
 }
 
 /* ---------- 끝 ---------- */
 function endGame(result, count, winOverride){
   if (over) return;
   over = true;
-  var title = '무승부', text = '', sound = 'draw', winner = null;
+  var title = T('무승부', 'Draw'), text = '', sound = 'draw', winner = null;
   var catLine = '';
+  var wn = function(col){ return teamName(col); };
 
   if (result === 'mate'){
     winner = winOverride || OTHER[st.turn];
-    title = '체크메이트!';
-    text = teamName(winner) + ' 승리! ' + (winner === meColor() ? '내 냥이가 이번 판을 가져갔어요.' : opp().pre + ' 냥이가 이번 판을 가져갔어요.');
+    title = T('체크메이트!', 'Checkmate!');
+    text = (winner === meColor())
+      ? T(wn(winner) + ' 승리! 내 냥이가 이번 판을 가져갔어요.', wn(winner) + ' wins! Your cat takes this one.')
+      : T(wn(winner) + ' 승리! ' + opp().pre + ' 냥이가 이번 판을 가져갔어요.', wn(winner) + ' wins! The rival cat takes this one.');
     catLine = pick(winner === meColor() ? SIT.mateLose : SIT.mateWin);
     if (count && mode === 'ai'){
       var n = readNums();
@@ -3976,24 +4530,26 @@ function endGame(result, count, winOverride){
   } else if (result === 'resign'){
     winner = winOverride || ((mode === '2p') ? OTHER[st.turn] : opColor());
     var mine = (mode === 'friend') ? !!count : true;
-    title = (mode === 'friend' && !count) ? '친구가 기권했어요' : '기권했어요';
+    title = (mode === 'friend' && !count) ? T('친구가 기권했어요', 'Your friend resigned') : T('기권했어요', 'You resigned');
     text = (mode === 'friend')
-      ? (mine ? '내가 기권했어요. 다음 판에 다시 만나요!' : '친구가 기권했어요. 이번 판은 ' + teamName(winner) + ' 승리예요!')
-      : teamName(winner) + ' 승리로 기록했어요. 다음 판에 다시 만나요!';
+      ? (mine ? T('내가 기권했어요. 다음 판에 다시 만나요!', 'You resigned. See you next game!')
+              : T('친구가 기권했어요. 이번 판은 ' + wn(winner) + ' 승리예요!', 'Your friend resigned. ' + wn(winner) + ' wins!'))
+      : T(wn(winner) + ' 승리로 기록했어요. 다음 판에 다시 만나요!', wn(winner) + ' wins. See you next game!');
     catLine = pick(SIT.mateWin);
     if (count && mode === 'ai'){
       var nr = readNums(); nr.losses++; lsSet('catchess_losses', String(nr.losses));
     }
   } else if (result === 'left'){
     winner = winOverride || opColor();
-    title = '친구가 나갔어요';
-    text = '친구가 방을 떠나 판이 끝났어요. 새 방을 만들면 다시 둘 수 있어요.';
+    title = T('친구가 나갔어요', 'Your friend left');
+    text = T('친구가 방을 떠나 판이 끝났어요. 새 방을 만들면 다시 둘 수 있어요.',
+             'Your friend left the room and the game ended. Create a new room to play again.');
   } else if (result === 'timeout'){
     winner = winOverride || OTHER[st.turn];
-    title = '시간 초과!';
+    title = T('시간 초과!', 'Time out!');
     text = (winner === meColor())
-      ? '상대 시간이 먼저 다 됐어요. ' + teamName(winner) + ' 승리!'
-      : '내 시간이 먼저 다 됐어요. ' + teamName(winner) + ' 승리!';
+      ? T('상대 시간이 먼저 다 됐어요. ' + wn(winner) + ' 승리!', "Your friend's clock ran out. " + wn(winner) + ' wins!')
+      : T('내 시간이 먼저 다 됐어요. ' + wn(winner) + ' 승리!', 'Your clock ran out. ' + wn(winner) + ' wins!');
     catLine = pick(winner === meColor() ? SIT.mateLose : SIT.mateWin);
     if (count && mode === 'ai'){
       var nt = readNums();
@@ -4001,23 +4557,23 @@ function endGame(result, count, winOverride){
       else { nt.losses++; lsSet('catchess_losses', String(nt.losses)); }
     }
   } else if (result === 'stale'){
-    title = '스테일메이트';
-    text = '둘 수 있는 수가 없어요. 무승부로 끝났어요.';
+    title = T('스테일메이트', 'Stalemate');
+    text = T('둘 수 있는 수가 없어요. 무승부로 끝났어요.', 'No legal moves. The game is a draw.');
     catLine = pick(SIT.draw);
     if (count && mode === 'ai'){ var n2 = readNums(); n2.draws++; lsSet('catchess_draws', String(n2.draws)); }
   } else if (result === 'material'){
-    title = '무승부';
-    text = '남은 말로는 승부를 낼 수 없어요. 무승부예요.';
+    title = T('무승부', 'Draw');
+    text = T('남은 말로는 승부를 낼 수 없어요. 무승부예요.', 'Not enough material to win. It is a draw.');
     catLine = pick(SIT.draw);
     if (count && mode === 'ai'){ var n3 = readNums(); n3.draws++; lsSet('catchess_draws', String(n3.draws)); }
   } else if (result === 'fifty'){
-    title = '무승부';
-    text = '50수가 지나 무승부가 되었어요.';
+    title = T('무승부', 'Draw');
+    text = T('50수가 지나 무승부가 되었어요.', 'Fifty moves passed without progress. It is a draw.');
     catLine = pick(SIT.draw);
     if (count && mode === 'ai'){ var n4 = readNums(); n4.draws++; lsSet('catchess_draws', String(n4.draws)); }
   } else {
-    title = '무승부';
-    text = '이번 판은 무승부예요.';
+    title = T('무승부', 'Draw');
+    text = T('이번 판은 무승부예요.', 'This game is a draw.');
     catLine = pick(SIT.draw);
     if (count && mode === 'ai'){ var n5 = readNums(); n5.draws++; lsSet('catchess_draws', String(n5.draws)); }
   }
@@ -4039,7 +4595,7 @@ function endGame(result, count, winOverride){
     if (isMate){
       var won = (winner === meColor());
       callEl.className = 'endcall' + (won ? ' win' : '');
-      callEl.textContent = won ? '🐾 체크메이트다 냥!!' : '🐾 체크메이트를 받아라 냥!!';
+      callEl.textContent = won ? T('🐾 체크메이트다 냥!!', '🐾 Checkmate, meow!!') : T('🐾 체크메이트를 받아라 냥!!', '🐾 Checkmated, meow!!');
       flashMate(callEl.textContent, won);
       setTimeout(function(){ meow(won ? 720 : 520); }, 260);
     }
@@ -4054,6 +4610,7 @@ function endGame(result, count, winOverride){
   runFinale(sound);
   renderGame();
   saveGame();
+  applyLangToDom();
 }
 
 /* ---------- 새 게임 / 무르기 ---------- */
@@ -4186,6 +4743,7 @@ function netMsg(text, isErr){
   el.hidden = !text;
   el.textContent = text || '';
   el.className = 'netmsg' + (isErr ? ' err' : '');
+  applyLangToDom(el);
 }
 function netProbe(cb){
   var done = function(ok, transport){
@@ -4446,7 +5004,10 @@ function peerOnData(msg){
     return;
   }
 }
-var NET_NOTE = '온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.';
+function netNote(){
+  return T('온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.',
+           'Friend Battle works inside the Pickle app: ⋯ → Share → Invite opens it together. Here you can enjoy AI Match and 2P Local.');
+}
 function renderFriendPanel(){
   var sec = document.getElementById('friendSec');
   if (!sec) return;
@@ -4458,7 +5019,7 @@ function renderFriendPanel(){
   if (mode !== 'friend') return;
   var note = stat ? stat.querySelector('.netstatic') : null;
   if (!NET.checked || !NET.available){
-    if (note) note.textContent = NET.checked ? NET_NOTE : '연결을 확인하는 중이에요...';
+    if (note) note.textContent = NET.checked ? netNote() : T('연결을 확인하는 중이에요...', 'Checking the connection...');
     stat.hidden = false;
     live.hidden = true;
     return;
@@ -4472,10 +5033,11 @@ function renderFriendPanel(){
     document.getElementById('netRoomCode').textContent = NET.code;
     var st2 = NET.room.status;
     document.getElementById('netRoomMsg').textContent =
-      (st2 === 'waiting') ? '친구에게 이 코드를 알려 주세요. 친구가 넣으면 바로 시작해요.'
-                          : (st2 === 'over' ? '이 방은 끝났어요. 새 방을 만들어 주세요.' : '친구가 들어왔어요!');
-    document.getElementById('netCancel').textContent = (st2 === 'over') ? '새 방 만들기' : '방 나가기';
+      (st2 === 'waiting') ? T('친구에게 이 코드를 알려 주세요. 친구가 넣으면 바로 시작해요.', 'Share this code with your friend. The game starts when they join.')
+                          : (st2 === 'over' ? T('이 방은 끝났어요. 새 방을 만들어 주세요.', 'This room is over. Create a new room.') : T('친구가 들어왔어요!', 'Your friend joined!'));
+    document.getElementById('netCancel').textContent = (st2 === 'over') ? T('새 방 만들기', 'New room') : T('방 나가기', 'Leave room');
   }
+  applyLangToDom(sec);
 }
 function netCreate(forceSide){
   if (NET.busy) return;
@@ -4781,6 +5343,7 @@ document.getElementById('homeBtn').addEventListener('click', function(){
   sfx('tap');
   if (over){ goHome(); return; }
   document.getElementById('leaveOvl').hidden = false;
+  applyLangToDom();
 });
 document.getElementById('leaveYes').addEventListener('click', goHome);
 document.getElementById('leaveNo').addEventListener('click', function(){
@@ -4816,7 +5379,21 @@ function toggleSound(){
   if (soundOn) sfx('tap');
 }
 document.getElementById('sSound').addEventListener('click', toggleSound);
-document.getElementById('soundBtn2').addEventListener('click', toggleSound);
+var langBtnEls = ['langBtn', 'langBtnHome'];
+for (var lbi=0; lbi<langBtnEls.length; lbi++){
+  (function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){ bgmKick(); toggleLang(); });
+  })(langBtnEls[lbi]);
+}
+var setLangPills = document.querySelectorAll('#setLang .pill');
+for (var lpi=0; lpi<setLangPills.length; lpi++){
+  setLangPills[lpi].addEventListener('click', function(){
+    var v = this.getAttribute('data-lang');
+    if (v === lang) return;
+    setLang(v);
+  });
+}document.getElementById('soundBtn2').addEventListener('click', toggleSound);
 document.getElementById('setSound').addEventListener('click', toggleSound);
 document.getElementById('moveSfxBtn').addEventListener('click', toggleMoveSfx);
 var msBtns = document.querySelectorAll('#setMoveSfx .pill');
@@ -4943,6 +5520,7 @@ document.getElementById('homeSet').addEventListener('click', function(){
   syncSoundBtns();
   syncSetTimers();
   document.getElementById('setOvl').hidden = false;
+  applyLangToDom();
 });document.getElementById('homeResume').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
 document.getElementById('homeBgm').addEventListener('click', toggleBgm);
 document.getElementById('homeSfx').addEventListener('click', toggleSound);
@@ -4985,7 +5563,7 @@ if (copyBtn) copyBtn.addEventListener('click', function(){
   sfx('tap');
   var el = document.getElementById('netRoomCode');
   var code = NET.code || (el ? el.textContent : '');
-  var done = function(){ netMsg('코드 ' + code + ' 를 복사했어요! 친구에게 붙여넣어 보내 주세요.'); };
+  var done = function(){ netMsg(T('코드 ' + code + ' 를 복사했어요! 친구에게 붙여넣어 보내 주세요.', 'Copied code ' + code + '! Paste it to your friend.')); };
   var fallback = function(){
     try {
       var ta = document.createElement('textarea');
@@ -4998,8 +5576,8 @@ if (copyBtn) copyBtn.addEventListener('click', function(){
       var ok = false;
       try { ok = document.execCommand('copy'); } catch(e){}
       document.body.removeChild(ta);
-      if (ok) done(); else netMsg('방 코드: ' + code, false);
-    } catch(e){ netMsg('방 코드: ' + code, false); }
+      if (ok) done(); else netMsg(T('방 코드: ' + code, 'Room code: ' + code), false);
+    } catch(e){ netMsg(T('방 코드: ' + code, 'Room code: ' + code), false); }
   };
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
@@ -5032,7 +5610,7 @@ function buildLegend(){
         img.alt = '';
         row.appendChild(img);
         var i2 = document.createElement('i');
-        i2.textContent = k.short;
+        i2.textContent = breedById(k.id).short;
         row.appendChild(i2);
         breeds.appendChild(row);
       })(BREEDS[b]);
@@ -5049,7 +5627,7 @@ function buildLegend(){
       var row2 = document.createElement('button');
       row2.type = 'button';
       row2.className = 'lgrow';
-      row2.setAttribute('aria-label', NAME_TAIL[t] + ' 움직임 보기');
+      row2.setAttribute('aria-label', NAME_TAIL[t] + T(' 움직임 보기', ' — see how it moves'));
       var pics = document.createElement('div');
       pics.className = 'pics';
       pics.appendChild(mkPc(t, meColor()));
@@ -5082,7 +5660,7 @@ function buildLegend(){
 }
 
 /* ---------- 도깜 2탭: 체스 기본 룰 ---------- */
-var CHESS_RULES = [
+var CHESS_RULES_KO = [
   { i:'🎯', t:'게임 목표 — 체크 & 체크메이트',
     p:'상대 킹을 공격하면 그게 바로 \'체크!\'예요. 체크를 받으면 킹을 피하거나, 공격하는 말을 잡거나, 사이를 막는 수만 둘 수 있어요. 도망갈 곳도 없고 막을 수도 없으면 \'체크메이트!\' 로 판이 끝나고 그때 이기는 거예요.',
     x:'내 킹 칸이 빨갱게 빛나고 빨간 테두리가 콩콩 뛰면, 지금 내 킹이 위험하다는 뜻!' },
@@ -5096,6 +5674,21 @@ var CHESS_RULES = [
     p:'폰이 상대 끝줄까지 가면 퀸·룩·비솝·나이트 중 하나로 변신해요(프로모션). 반대로 체크는 아닌데 둘 수 있는 수가 하나도 없으면 스테일메이트로 무승부가 돼요.',
     x:'골키퍼 폰을 끝줄까지 몰고 가서 퀸으로 변신시키면 대역전할 수 있어요!' }
 ];
+var CHESS_RULES_EN = [
+  { i:'🎯', t:'Goal — check & checkmate',
+    p:'Attack the enemy king and that is check! A checked king must move away, block the attack, or capture the attacker. If it can do none of those, it is checkmate, the game ends, and the checking side wins.',
+    x:'If your king square glows red and its border pulses, your king is in danger right now!' },
+  { i:'🔄', t:'Turns & captures',
+    p:'One move at a time, taking turns. The side with the white piece (♔) beside its name moves first. Before the game you can choose Me first, Rival first, or Random!',
+    x:'You cannot move onto your own piece. Tap a piece once and only its legal squares light up!' },
+  { i:'🏰', t:'Castling — a special king move',
+    p:'If neither the king nor the rook has moved and the squares between them are empty, you can slide the king 2 squares toward the rook and hop the rook over it — all in one move. It whisks the king to safety in one go.',
+    x:'No castling while the king is in check, or when the square it crosses or lands on is attacked.' },
+  { i:'👑', t:'Promotion & draws',
+    p:'A pawn that reaches the far rank becomes a Queen, Rook, Bishop or Knight (promotion). If a side is not in check but has no legal move at all, it is stalemate and the game is a draw.',
+    x:'Push a pawn all the way and make it a Queen — the classic comeback!' }
+];
+var CHESS_RULES = CHESS_RULES_KO;
 function buildRules(){
   var box = document.getElementById('lgRules');
   if (!box || box.getAttribute('data-built') === '1') return;
@@ -5128,12 +5721,13 @@ function showLegendTab(which){
   if (pieces) pieces.hidden = isRules;
   if (rules){ rules.hidden = !isRules; if (isRules) buildRules(); }
   var sub = document.getElementById('legendSub');
-  if (sub) sub.textContent = isRules ? '처음 두는 냥이도 바로 알 수 있는 체스 규칙이에요' : '기물을 누르면 움직일 수 있는 칸을 보여줘요';
+  if (sub) sub.textContent = isRules ? T('처음 두는 냥이도 바로 알 수 있는 체스 규칙이에요', 'Chess rules a first-time cat can follow') : T('기물을 누르면 움직일 수 있는 칸을 보여줘요', 'Tap a piece to see where it moves');
+  applyLangToDom();
 }
 
 /* ---------- 기물 이동 도해 ---------- */
 var BOARD_N = {k:5, q:7, r:7, b:7, n:5, p:5};
-var MD_NOTE = {
+var MD_NOTE_KO = {
   k:'가운데 냥이 주변 8칸으로 한 칸씩',
   q:'8방향으로 끝까지 (막힌 칸 전까지)',
   r:'가로·세로로 끝까지',
@@ -5141,6 +5735,15 @@ var MD_NOTE = {
   n:'L자 8곳 · 기물을 넘어가도 돼요',
   p:'앞 1칸 · 첫 수는 2칸 · 대각선 앞 1칸만 잡기'
 };
+var MD_NOTE_EN = {
+  k:'1 square around the cat',
+  q:'8 directions, as far as it can go',
+  r:'ranks and files, as far as it can go',
+  b:'diagonals, as far as it can go',
+  n:'8 L-shaped spots · jumps over pieces',
+  p:'1 forward · 2 on the first move · captures diagonally'
+};
+var MD_NOTE = MD_NOTE_KO;
 function pieceTargets(t, N){
   var mid = (N - 1) / 2, out = [], i, r, c;
   function inb(rr,cc){ return rr >= 0 && rr < N && cc >= 0 && cc < N; }
@@ -5241,6 +5844,7 @@ function toggleDexRow(item, dg, t){
   dg.hidden = false;
   item.className = 'lgitem open';
   sfx('tap');
+  applyLangToDom();
 }
 function openLegend(){
   buildLegend();
@@ -5249,6 +5853,7 @@ function openLegend(){
   document.getElementById('setOvl').hidden = true;
   clockHold = inGame && !over;
   clockLast = nowMs();
+  applyLangToDom();
 }
 document.getElementById('legendBtn').addEventListener('click', openLegend);
 document.getElementById('setLegend').addEventListener('click', openLegend);
@@ -5269,6 +5874,7 @@ document.getElementById('settingsBtn').addEventListener('click', function(){
   syncSoundBtns();
   renderInfo();
   document.getElementById('setOvl').hidden = false;
+  applyLangToDom();
 });
 document.getElementById('setClose').addEventListener('click', function(){
   document.getElementById('setOvl').hidden = true;
@@ -5276,6 +5882,10 @@ document.getElementById('setClose').addEventListener('click', function(){
 
 /* ---------- 시작 ---------- */
 function restore(){
+  var lg = lsGet(LANG_KEY, null);
+  lang = (lg === 'ko') ? 'ko' : 'en';      /* 처음 열면 EN */
+  lsSet(LANG_KEY, lang);
+  document.documentElement.setAttribute('lang', lang);
   var m = lsGet('catchess_mode', null);
   if (m === 'ai' || m === '2p') mode = m;
   var d = lsGet('catchess_diff', null);
@@ -5311,6 +5921,7 @@ function restore(){
 }
 
 restore();
+buildLangTables();
 buildChatter();
 applyTeamArt();
 resetClocks();
@@ -5323,6 +5934,8 @@ syncSetTimers();
 bgmInit();
 shuffleQuote();
 showScreen('home');
+syncLangBtns();
+applyLangToDom();
 
 /* 첫 터치에서 배경음악 재생 허용 (모바일 자동재생 정책) */
 document.addEventListener('pointerdown', function(){ if (bgmOn) bgmStart(); }, true);
