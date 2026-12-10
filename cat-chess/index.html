@@ -4532,8 +4532,8 @@ function endGame(result, count, winOverride){
     var mine = (mode === 'friend') ? !!count : true;
     title = (mode === 'friend' && !count) ? T('친구가 기권했어요', 'Your friend resigned') : T('기권했어요', 'You resigned');
     text = (mode === 'friend')
-      ? (mine ? T('내가 기권했어요. 다음 판에 다시 만나요!', 'You resigned. See you next game!')
-              : T('친구가 기권했어요. 이번 판은 ' + wn(winner) + ' 승리예요!', 'Your friend resigned. ' + wn(winner) + ' wins!'))
+      ? (mine ? T('내가 기권했어요. 다음 판에 다시 만나요!', 'See you next game!')
+              : T('친구가 기권했어요. 이번 판은 ' + wn(winner) + ' 승리예요!', wn(winner) + ' wins!'))
       : T(wn(winner) + ' 승리로 기록했어요. 다음 판에 다시 만나요!', wn(winner) + ' wins. See you next game!');
     catLine = pick(SIT.mateWin);
     if (count && mode === 'ai'){
