@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>한자·사자성어·중국어</title>
+<meta name="description" content="8급~5급 한자 100자와 사자성어 50개를 번체·간체·병음·중국어 발음까지 한 장에서 익히는 학습장.">
+<meta name="theme-color" content="#231C12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한자·사자성어">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* ============================================================
+   한자 · 사자성어 · 중국어
+   한지(韓紙) 위의 묵서(墨書)와 주인(朱印) — 종이빛 바탕, 먹빛 글씨,
+   주홍 도장 한 점. 서첩(書帖)을 넘기듯 쓰는 학습장.
+   ============================================================ */
+:root{
+  --paper:#F4EAD5;
+  --paper-2:#EDE0C4;
+  --card:#FCF6E7;
+  --card-2:#F7EDD8;
+  --ink:#231C12;
+  --ink-2:#5B5040;
+  --ink-3:#8B7E68;
+  --line:#DCCDAE;
+  --line-2:#EADFC6;
+  --joo:#B23A2C;
+  --joo-ink:#8E2B20;
+  --joo-soft:rgba(178,58,44,.10);
+  --jade:#3F6B57;
+  --jade-soft:rgba(63,107,87,.12);
+  --gold:#9A7A2E;
+  --shadow:0 12px 24px -18px rgba(60,45,20,.55), 0 1px 2px rgba(60,45,20,.10);
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR',ui-serif,Georgia,serif;
+  --hanja:'Hahmlet','Apple SD Gothic Neo','Noto Serif CJK KR','Source Han Serif KR','Nanum Myeongjo',serif;
+  --navH:56px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110C;
+    --paper-2:#1A1610;
+    --card:#211C14;
+    --card-2:#1B1711;
+    --ink:#F3E9D6;
+    --ink-2:#C2B69E;
+    --ink-3:#8B7F6A;
+    --line:#3A3125;
+    --line-2:#2B241A;
+    --joo:#E1705F;
+    --joo-ink:#F09080;
+    --joo-soft:rgba(225,112,95,.16);
+    --jade:#8FC7AC;
+    --jade-soft:rgba(143,199,172,.15);
+    --gold:#D9B267;
+    --shadow:0 12px 24px -18px rgba(0,0,0,.85), 0 1px 2px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{background:var(--paper)}
+body{
+  height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+  padding-top:env(safe-area-inset-top);
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+/* 한지 결 — 아주 옅은 섬유 질감 */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.16'/></svg>");
+  mix-blend-mode:multiply;
+}
+@media (prefers-color-scheme: dark){ body::before{mix-blend-mode:screen;opacity:.22} }
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--joo);outline-offset:2px}
+
+/* ============================================================
+   상단 50px 예약 슬롯 — 지금은 미니 제목, 나중에 AdMob 배너가
+   이 50px에 그대로 들어간다. 높이 고정 + flex-shrink:0 → 레이아웃 이동 0
+   ============================================================ */
+#ad-title-slot{
+  height:50px;
+  flex-shrink:0;
+  flex-grow:0;
+  flex-basis:50px;
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  position:relative;z-index:60;
+  background:linear-gradient(180deg,#2A2117 0%,#1F1912 55%,#191410 100%);
+  border-bottom:1px solid rgba(178,58,44,.55);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.05), 0 4px 14px -10px rgba(0,0,0,.7);
+  pointer-events:none;overflow:hidden;
+}
+#ad-title-slot .slotTitle{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;
+  color:#F5E8CE;white-space:nowrap;
+}
+#ad-title-slot .slotTitle .scroll{font-size:14px;line-height:1;letter-spacing:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+#ad-title-slot .slotTitle .dot{color:#C7664F;letter-spacing:0}
+#ad-title-slot .sealDot{
+  width:20px;height:20px;border-radius:4px;display:grid;place-items:center;
+  background:#B23A2C;color:#FBEFD8;font-family:var(--hanja);font-size:12px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+}
+
+/* ---------- 본문 ---------- */
+#app{
+  position:relative;z-index:1;flex:1;min-height:0;width:100%;
+  display:flex;flex-direction:column;margin:0 auto;
+}
+#stage{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:14px 14px 22px;
+}
+.page{display:none}
+.page.on{display:block}
+
+/* ---------- 탭 머리 ---------- */
+.tabhead{display:flex;align-items:center;gap:11px;margin:2px 2px 13px}
+.seal{
+  flex:none;width:34px;height:34px;border-radius:5px;display:grid;place-items:center;
+  background:var(--joo);color:#FDF3E0;font-family:var(--hanja);font-size:17px;line-height:1;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.30), 0 2px 6px -3px rgba(120,30,20,.55);
+  transform:rotate(-2deg);
+}
+.thtext{min-width:0;flex:1}
+.thtext h2{
+  margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25;
+}
+.thtext p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);letter-spacing:0;line-height:1.4}
+.starfilter{
+  flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-3);font-size:16px;line-height:1;
+  display:grid;place-items:center;
+}
+.starfilter[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:rgba(154,122,46,.10)}
+
+/* ---------- 필터 바 (스크롤해도 위에 붙음) ---------- */
+.filterbar{
+  position:sticky;top:0;z-index:30;
+  margin:0 -14px 10px;padding:8px 14px 9px;
+  background:linear-gradient(180deg,var(--paper) 72%,rgba(244,234,213,0));
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+@media (prefers-color-scheme: dark){
+  .filterbar{background:linear-gradient(180deg,var(--paper) 72%,rgba(20,17,12,0))}
+}
+.chips{
+  display:flex;gap:6px;overflow-x:auto;min-width:0;
+  padding-bottom:2px;margin-bottom:8px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);
+  white-space:nowrap;transition:background .14s,color .14s,border-color .14s;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{opacity:.55;font-size:11px;margin-left:3px;font-variant-numeric:tabular-nums}
+
+.searchwrap{position:relative;display:flex;align-items:center}
+.searchwrap svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
+.searchwrap input{
+  width:100%;height:40px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);padding:0 36px 0 33px;
+  font-size:13.5px;letter-spacing:-.01em;
+}
+.searchwrap input::placeholder{color:var(--ink-3)}
+.searchwrap input:focus{border-color:var(--ink-3);outline:none}
+.searchwrap .clr{
+  position:absolute;right:5px;width:28px;height:28px;border-radius:8px;
+  display:none;place-items:center;color:var(--ink-3);font-size:13px;
+}
+.searchwrap.has .clr{display:grid}
+
+/* ---------- 한자 그리드 ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hcard{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:13px 6px 9px;min-height:96px;
+  background:linear-gradient(180deg,var(--card),var(--card-2));
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);
+  transition:transform .12s ease,border-color .12s ease;
+}
+.hcard:active{transform:scale(.97)}
+.hcard .glyph{
+  position:relative;font-family:var(--hanja);font-size:35px;line-height:1.12;font-weight:500;
+  letter-spacing:0;color:var(--ink);
+}
+/* 연습 칸 — 카드 안쪽에 옅은 십자 점선 (글자 뒤) */
+.hcard::before{
+  content:'';position:absolute;left:9px;right:9px;top:8px;bottom:23px;
+  z-index:0;pointer-events:none;opacity:.85;
+  background:
+    repeating-linear-gradient(90deg,var(--line-2) 0 4px,transparent 4px 9px) center/100% 1px no-repeat,
+    repeating-linear-gradient(180deg,var(--line-2) 0 4px,transparent 4px 9px) center/1px 100% no-repeat;
+}
+.hcard .glyph,.hcard .say{position:relative;z-index:1}
+.hcard .tk,.hcard .ck,.hcard .gl{z-index:2}
+.hcard .say{font-size:10.5px;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
+.hcard .gl{position:absolute;right:6px;bottom:5px;font-size:9px;color:var(--ink-3);letter-spacing:0}
+.hcard .tk{position:absolute;left:6px;top:5px;font-size:10px;color:var(--gold);line-height:1}
+.hcard .ck{position:absolute;right:6px;top:5px;font-size:10.5px;color:var(--jade);line-height:1;font-weight:700}
+.hcard.learned{background:linear-gradient(180deg,rgba(63,107,87,.07),var(--card-2))}
+.hcard.learned .glyph{color:var(--jade)}
+
+.empty{
+  margin:26px auto 0;max-width:280px;text-align:center;color:var(--ink-3);
+  font-size:13px;line-height:1.6;
+}
+.empty svg{width:64px;height:64px;margin:0 auto 10px;display:block;opacity:.55}
+
+/* ---------- 사자성어 ---------- */
+.ilist{display:flex;flex-direction:column;gap:10px}
+.icard{
+  padding:12px 13px 11px;border-radius:13px;
+  background:linear-gradient(180deg,var(--card),var(--card-2));
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.ihead{display:flex;align-items:flex-start;gap:8px}
+.igas{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.igas .t{
+  font-family:var(--hanja);font-size:22px;line-height:1.25;letter-spacing:.10em;color:var(--ink);
+  font-weight:500;
+}
+.igas .s{font-family:var(--hanja);font-size:12.5px;line-height:1.2;letter-spacing:.08em;color:var(--ink-3)}
+.spk{
+  flex:none;display:inline-flex;align-items:center;gap:4px;
+  padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1;
+}
+.spk .py{font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink-3)}
+.spk:active{transform:scale(.96)}
+.spk.speaking{border-color:var(--joo);color:var(--joo);animation:spk .9s ease-in-out infinite}
+@keyframes spk{0%,100%{box-shadow:0 0 0 0 rgba(178,58,44,.35)}50%{box-shadow:0 0 0 5px rgba(178,58,44,0)}}
+.iread{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:7px}
+.iread .r{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.iread .p{font-size:11.5px;color:var(--jade);letter-spacing:0}
+.iread .cat{
+  font-size:10px;font-weight:700;color:var(--gold);letter-spacing:-.01em;
+  padding:2px 7px;border-radius:999px;background:rgba(154,122,46,.10);border:1px solid rgba(154,122,46,.30);
+}
+.imean{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+.iex{
+  margin:7px 0 0;padding-left:8px;border-left:2px solid var(--joo-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+.iex b{color:var(--joo);font-weight:700;font-size:11px;letter-spacing:0}
+
+/* ---------- 퀴즈 ---------- */
+.qcard{
+  padding:14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:var(--shadow);
+}
+.qcard + .qcard{margin-top:11px}
+.modes{display:flex;flex-direction:column;gap:7px}
+.mode{
+  display:flex;flex-direction:column;gap:2px;text-align:left;
+  padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  position:relative;
+}
+.mode b{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.mode span{font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.mode[aria-pressed="true"]{
+  border-color:var(--joo);background:var(--joo-soft);
+  box-shadow:inset 0 0 0 1px var(--joo);
+}
+.mode[aria-pressed="true"]::after{
+  content:'';position:absolute;right:11px;top:50%;width:8px;height:8px;border-radius:50%;
+  background:var(--joo);transform:translateY(-50%);
+}
+.qrow{display:flex;align-items:center;gap:9px;margin-top:12px}
+.qrow > .lab{flex:none;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em}
+.qrow .chips{margin:0;flex:1}
+.bigbtn{
+  width:100%;height:49px;margin-top:13px;border-radius:12px;
+  background:var(--ink);color:var(--paper);font-size:15px;font-weight:750;letter-spacing:-.01em;
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.65);
+}
+.bigbtn:active{transform:translateY(1px)}
+.modehint{margin:9px 2px 0;font-size:11.5px;color:var(--ink-3);line-height:1.5;letter-spacing:-.01em}
+.bestline{margin:9px 2px 0;font-size:11.5px;color:var(--ink-3);text-align:center;letter-spacing:0}
+
+.qbar{display:flex;align-items:center;gap:9px;margin:2px 2px 12px}
+.qbar .no{font-size:12px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.qprog{flex:1;height:5px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.qprog i{display:block;height:100%;width:0;background:var(--joo);border-radius:99px;transition:width .3s ease}
+.qbar .sc{font-size:12px;font-weight:700;color:var(--jade);font-variant-numeric:tabular-nums;letter-spacing:0}
+.qbar .quit{flex:none;font-size:11.5px;color:var(--ink-3);padding:4px 6px}
+
+.qask{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;text-align:center}
+.qprompt{
+  border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card-2));
+  box-shadow:var(--shadow);padding:18px 14px;text-align:center;margin-bottom:13px;
+  min-height:96px;display:flex;align-items:center;justify-content:center;
+}
+.qprompt .qglyph{
+  font-family:var(--hanja);font-size:58px;line-height:1.1;font-weight:500;letter-spacing:.06em;color:var(--ink);
+}
+.qprompt .qtext{
+  font-family:var(--serif);font-size:19px;line-height:1.55;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  word-break:keep-all;
+}
+.qprompt .qtext.long{font-size:14.5px;font-family:var(--sans);font-weight:600;line-height:1.6;color:var(--ink-2)}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.glyphs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  min-height:49px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);font-size:14.5px;font-weight:650;letter-spacing:-.02em;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:border-color .12s,background .12s;
+}
+.opt:active{transform:scale(.99)}
+.opt.g{font-family:var(--hanja);font-size:27px;font-weight:500;letter-spacing:.06em;min-height:60px;padding:8px 6px}
+.opt em{font-style:normal;font-family:var(--serif);font-size:11px;color:var(--ink-3);letter-spacing:0}
+.opt.right{border-color:var(--jade);background:var(--jade-soft);box-shadow:inset 0 0 0 1px var(--jade)}
+.opt.bad{border-color:var(--joo);background:var(--joo-soft);box-shadow:inset 0 0 0 1px var(--joo)}
+.opt:disabled{opacity:.92}
+
+.fb{margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.fb.ok{border-left:3px solid var(--jade)}
+.fb.no{border-left:3px solid var(--joo)}
+.fbhead{display:flex;align-items:center;gap:7px}
+.fbmark{
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:12px;line-height:1;font-weight:700;color:#FFF;
+}
+.fb.ok .fbmark{background:var(--jade)}
+.fb.no .fbmark{background:var(--joo)}
+.fbhead b{font-size:14px;font-weight:750;letter-spacing:-.02em}
+.fbhead .spk{margin-left:auto}
+.expl{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+.expl .hj{font-family:var(--hanja);font-weight:500}
+.nextbtn{
+  width:100%;height:45px;margin-top:11px;border-radius:11px;
+  background:var(--ink);color:var(--paper);font-size:14px;font-weight:750;
+}
+.confirmbar{
+  display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 11px;
+  border-radius:11px;border:1px dashed var(--joo);background:var(--joo-soft);
+  font-size:12px;color:var(--ink-2);
+}
+.confirmbar .cb{flex:1}
+.confirmbar button{
+  flex:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;
+  border:1px solid var(--line);background:var(--card);
+}
+.confirmbar button.danger{background:var(--joo);border-color:var(--joo);color:#FFF6EE}
+
+/* 결과 */
+.result{padding:20px 16px 16px;text-align:center}
+.rring{
+  width:104px;height:104px;margin:2px auto 10px;border-radius:50%;
+  display:grid;place-items:center;border:2px dashed var(--joo);
+  background:radial-gradient(circle at 50% 40%,var(--joo-soft),transparent 70%);
+}
+.rring .v{font-family:var(--serif);font-size:36px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.rring .v span{font-size:15px;color:var(--ink-3);font-weight:600}
+.rpct{font-size:12px;font-weight:700;color:var(--joo);letter-spacing:.02em}
+.rmsg{margin:7px 2px 16px;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.rbtns{display:flex;gap:8px}
+.rbtns button{
+  flex:1;height:45px;border-radius:11px;font-size:13.5px;font-weight:700;
+  border:1px solid var(--line);background:var(--card);
+}
+.rbtns button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rlist{margin:16px 0 0;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:7px}
+.rlist li{
+  display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:10px;
+  background:var(--card);border:1px solid var(--line-2);font-size:12.5px;line-height:1.5;
+}
+.rlist .m{flex:none;color:var(--joo);font-weight:700}
+.rlist .a{color:var(--ink-2)}
+.rlist .a b{color:var(--ink)}
+.rlist li.none{justify-content:center;color:var(--ink-3);border-style:dashed}
+
+/* ---------- 오답노트 ---------- */
+.wtools{display:flex;gap:7px;margin:0 2px 11px}
+.wtools button{
+  flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  font-size:12.5px;font-weight:700;color:var(--ink-2);
+}
+.wtools button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wtools button:disabled{opacity:.45}
+.witem{
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  box-shadow:var(--shadow);
+}
+.witem + .witem{margin-top:8px}
+.wtop{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.wtag{
+  font-size:9.5px;font-weight:700;letter-spacing:0;color:var(--joo);
+  padding:2px 6px;border-radius:999px;background:var(--joo-soft);border:1px solid rgba(178,58,44,.28);
+}
+.wtop .ask{font-size:11px;color:var(--ink-3);min-width:0;flex:1;letter-spacing:0}
+.wq{font-family:var(--hanja);font-size:21px;line-height:1.3;letter-spacing:.04em;color:var(--ink)}
+.wq .t{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.wa{margin-top:5px;font-size:12.5px;color:var(--ink-2);letter-spacing:-.01em}
+.wa s{color:var(--joo);text-decoration-thickness:1px;opacity:.85}
+.wa b{color:var(--ink)}
+.wbtns{display:flex;gap:7px;margin-top:8px;align-items:center}
+.wbtns .spk{margin-right:auto}
+.wbtns .retry{
+  padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  font-size:11.5px;font-weight:700;color:var(--ink-2);
+}
+
+/* ---------- 하단 탭 ---------- */
+#tabs{
+  flex:none;display:flex;align-items:stretch;position:relative;z-index:40;
+  height:calc(var(--navH) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--card-2);border-top:1px solid var(--line);
+  box-shadow:0 -6px 18px -14px rgba(60,45,20,.5);
+}
+@media (prefers-color-scheme: dark){ #tabs{background:#191510} }
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:var(--ink-3);position:relative;min-width:0;
+}
+.tab .ti{font-family:var(--hanja);font-size:16px;line-height:1.1;letter-spacing:0}
+.tab .tl{font-size:10px;font-weight:700;letter-spacing:-.01em}
+.tab.on{color:var(--joo)}
+.tab.on::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:26px;height:2px;border-radius:99px;background:var(--joo);
+}
+.tab .badge{
+  position:absolute;top:6px;left:calc(50% + 9px);min-width:15px;height:15px;padding:0 4px;
+  border-radius:99px;background:var(--joo);color:#FFF6EE;
+  font-size:9px;line-height:15px;font-weight:700;letter-spacing:0;text-align:center;
+}
+.tab .badge[hidden]{display:none}
+
+/* ---------- 상세 시트 ---------- */
+#sheetWrap{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+  visibility:hidden;
+}
+#sheetWrap.on{visibility:visible}
+#sheetWrap .veil{
+  position:absolute;inset:0;background:rgba(28,20,12,.46);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .22s ease;
+}
+#sheetWrap.on .veil{opacity:1}
+#sheet{
+  position:relative;width:100%;max-width:520px;max-height:88%;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:20px 20px 0 0;
+  border-top:1px solid var(--line);
+  box-shadow:0 -18px 40px -20px rgba(20,12,4,.6);
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.25,1);
+  padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+}
+#sheetWrap.on #sheet{transform:translateY(0)}
+body.sheet-open #stage{overflow:hidden}
+.grip{width:38px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 10px}
+.sheet-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sheet-top .gp{
+  font-size:10px;font-weight:700;color:var(--joo);padding:2px 7px;border-radius:999px;
+  background:var(--joo-soft);border:1px solid rgba(178,58,44,.28);
+}
+.sheet-top .c{font-size:10px;color:var(--ink-3)}
+.sheet-top .navbtn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-2);font-size:16px;line-height:1;
+}
+.sheet-top .spacer{flex:1}
+.sheet-top .x{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-3);font-size:13px;
+}
+.glyphrow{display:flex;gap:10px;align-items:stretch;margin:4px 0 12px}
+.gbox{
+  flex:1;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 6px 7px;position:relative;min-height:112px;
+}
+.gbox.main{flex:1.35}
+.gbox .ch{font-family:var(--hanja);font-size:62px;line-height:1.08;color:var(--ink);font-weight:500}
+.gbox.side .ch{font-size:46px;color:var(--joo)}
+.gbox .lb{font-size:10px;color:var(--ink-3);margin-top:5px;letter-spacing:.02em}
+.gbox.side{background:linear-gradient(180deg,var(--joo-soft),var(--card))}
+.readrow{display:flex;align-items:center;gap:9px;margin:0 0 10px;flex-wrap:wrap}
+.readrow .hun{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em}
+.readrow .py{font-size:13px;color:var(--jade);letter-spacing:0}
+.readrow .spk{margin-left:auto}
+.metagrid{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
+}
+.metagrid span{
+  font-size:11px;color:var(--ink-2);letter-spacing:0;
+  padding:4px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line-2);
+}
+.metagrid b{color:var(--ink);font-weight:700}
+.sech{display:flex;align-items:center;gap:6px;margin:14px 0 7px}
+.sech h3{
+  margin:0;font-size:11.5px;font-weight:750;letter-spacing:.02em;color:var(--ink-3);
+  text-transform:none;
+}
+.sech .line{flex:1;height:1px;background:var(--line-2)}
+.sech .hint{font-size:10px;color:var(--ink-3);letter-spacing:0}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.words li{
+  font-size:12.5px;color:var(--ink-2);letter-spacing:-.01em;
+  padding:5px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line-2);
+}
+.words b{font-family:var(--hanja);font-weight:500;color:var(--ink)}
+.zwords{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.zwords li{
+  display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;
+  background:var(--card);border:1px solid var(--line-2);
+}
+.zwords .zw{font-family:var(--hanja);font-size:17px;line-height:1.2;color:var(--ink);letter-spacing:.02em}
+.zwords .zp{font-size:11px;color:var(--jade);letter-spacing:0;white-space:nowrap}
+.zwords .zm{flex:1;font-size:12px;color:var(--ink-2);min-width:0;letter-spacing:-.01em}
+.zwords .spk{padding:5px 7px;font-size:11px}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts button{
+  flex:1;height:45px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.acts button[aria-pressed="true"]{border-color:var(--jade);color:var(--jade);background:var(--jade-soft)}
+.acts button.star[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:rgba(154,122,46,.10)}
+.idiom-sheet .big{
+  font-family:var(--hanja);font-size:33px;letter-spacing:.10em;line-height:1.3;color:var(--ink);
+  text-align:center;padding:14px 6px 10px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);margin-bottom:9px;
+}
+.idiom-sheet .small{
+  font-family:var(--hanja);font-size:15px;letter-spacing:.08em;text-align:center;color:var(--ink-3);
+  margin:-4px 0 10px;
+}
+.isheet-mean{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.isheet-ex{margin:8px 0 0;padding-left:9px;border-left:2px solid var(--joo-soft);font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+
+/* ---------- 토스트 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(var(--navH) + env(safe-area-inset-bottom) + 14px);
+  transform:translate(-50%,8px);z-index:120;
+  max-width:min(92vw,380px);padding:9px 13px;border-radius:11px;
+  background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5;letter-spacing:-.01em;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width:700px){
+  html{background:#DCCDAE}
+  @media (prefers-color-scheme: dark){ html{background:#0B0906} }
+  body{max-width:560px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);
+       box-shadow:0 0 60px -30px rgba(0,0,0,.6)}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #sheet{max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 50px 예약 슬롯 (지금: 미니 제목 / 나중: AdMob 배너) -->
+<div id="ad-title-slot" role="banner" aria-label="한자 · 사자성어 · 중국어">
+  <div class="slotTitle">
+    <span class="scroll" aria-hidden="true">📜</span>
+    <span>한자 <span class="dot">·</span> 사자성어 <span class="dot">·</span> 중국어</span>
+  </div>
+</div>
+
+<div id="app">
+  <main id="stage">
+
+    <!-- ========== 1. 한자 ========== -->
+    <section class="page on" id="page-hanja" aria-label="한자">
+      <div class="tabhead">
+        <span class="seal" aria-hidden="true">漢</span>
+        <div class="thtext">
+          <h2>한자 100자</h2>
+          <p id="hStat">8급~5급 · 익힌 0자</p>
+        </div>
+        <button class="starfilter" id="hStar" aria-pressed="false" aria-label="즐겨찾기만 보기">★</button>
+      </div>
+
+      <div class="filterbar">
+        <div class="chips" id="hGrades" role="group" aria-label="급수 선택"></div>
+        <div class="searchwrap" id="hSearchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
+          <input id="hSearch" type="search" inputmode="search" autocomplete="off" placeholder="한자·훈음·병음 검색 (예: 학, xue)" aria-label="한자 검색">
+          <button class="clr" id="hClear" aria-label="검색 지우기">✕</button>
+        </div>
+      </div>
+
+      <div class="grid" id="hGrid"></div>
+      <div class="empty" id="hEmpty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="27" cy="27" r="14"></circle><path d="M38 38l12 12"></path>
+        </svg>
+        찾는 한자가 없어요. 다른 훈음이나 병음으로 찾아보세요.
+      </div>
+    </section>
+
+    <!-- ========== 2. 사자성어 ========== -->
+    <section class="page" id="page-idiom" aria-label="사자성어">
+      <div class="tabhead">
+        <span class="seal" aria-hidden="true">四</span>
+        <div class="thtext">
+          <h2>사자성어 50</h2>
+          <p>번체·간체·병음·뜻·예문을 한 카드에</p>
+        </div>
+      </div>
+      <div class="filterbar">
+        <div class="chips" id="iCats" role="group" aria-label="갈래 선택"></div>
+        <div class="searchwrap" id="iSearchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
+          <input id="iSearch" type="search" inputmode="search" autocomplete="off" placeholder="한자·읽기·병음·뜻 검색" aria-label="사자성어 검색">
+          <button class="clr" id="iClear" aria-label="검색 지우기">✕</button>
+        </div>
+      </div>
+      <div class="ilist" id="iList"></div>
+      <div class="empty" id="iEmpty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="27" cy="27" r="14"></circle><path d="M38 38l12 12"></path>
+        </svg>
+        찾는 사자성어가 없어요.
+      </div>
+    </section>
+
+    <!-- ========== 3. 퀴즈 ========== -->
+    <section class="page" id="page-quiz" aria-label="퀴즈">
+      <div class="tabhead">
+        <span class="seal" aria-hidden="true">問</span>
+        <div class="thtext">
+          <h2>퀴즈</h2>
+          <p>10문제 한 판 · 틀리면 오답노트로</p>
+        </div>
+      </div>
+
+      <!-- 설정 -->
+      <div id="qSetup">
+        <div class="qcard">
+          <div class="modes" id="qModes" role="group" aria-label="퀴즈 종류">
+            <button class="mode" data-mode="hun" aria-pressed="true">
+              <b>한자 훈음 퀴즈</b>
+              <span>學 → 배울 학. 한자와 훈음을 서로 맞혀요</span>
+            </button>
+            <button class="mode" data-mode="idiom" aria-pressed="false">
+              <b>사자성어 퀴즈</b>
+              <span>뜻을 보고 사자성어를, 사자성어를 보고 뜻을</span>
+            </button>
+            <button class="mode" data-mode="trans" aria-pressed="false">
+              <b>번체 ↔ 간체 퀴즈</b>
+              <span>學 ↔ 学. 같은 글자의 두 얼굴을 익혀요</span>
+            </button>
+          </div>
+          <div class="qrow" id="qGradeRow">
+            <span class="lab">급수</span>
+            <div class="chips" id="qGrades" role="group" aria-label="퀴즈 급수"></div>
+          </div>
+          <p class="modehint" id="qModeHint" hidden></p>
+          <button class="bigbtn" id="qStart">10문제 시작</button>
+          <p class="bestline" id="qBest"></p>
+        </div>
+      </div>
+
+      <!-- 풀이 -->
+      <div id="qPlay" hidden>
+        <div class="qbar">
+          <span class="no" id="qNo">1 / 10</span>
+          <span class="qprog"><i id="qProgFill"></i></span>
+          <span class="sc" id="qScore">✓ 0</span>
+          <button class="quit" id="qQuit">그만</button>
+        </div>
+        <p class="qask" id="qAsk"></p>
+        <div class="qprompt" id="qPrompt"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb" hidden></div>
+      </div>
+
+      <!-- 결과 -->
+      <div id="qResult" hidden>
+        <div class="qcard result">
+          <div class="rring"><div class="v" id="rScore">0<span>/10</span></div></div>
+          <div class="rpct" id="rPct">0점</div>
+          <p class="rmsg" id="rMsg"></p>
+          <div class="rbtns">
+            <button id="rAgain">한 번 더</button>
+            <button id="rWrongBtn" class="primary">오답노트</button>
+          </div>
+          <ul class="rlist" id="rList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. 오답노트 ========== -->
+    <section class="page" id="page-wrong" aria-label="오답노트">
+      <div class="tabhead">
+        <span class="seal" aria-hidden="true">誤</span>
+        <div class="thtext">
+          <h2>오답노트</h2>
+          <p id="wStat">틀린 문제는 저절로 쌓여요</p>
+        </div>
+      </div>
+      <div class="wtools" id="wTools" hidden>
+        <button class="primary" id="wRetryAll">오답 10문제 풀기</button>
+        <button id="wClear">전체 삭제</button>
+      </div>
+      <div id="wConfirm" hidden></div>
+      <div id="wList"></div>
+      <div class="empty" id="wEmpty">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M14 12h26l10 10v30a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z"></path>
+          <path d="M40 12v10h10"></path><path d="M22 34h18M22 42h12"></path>
+        </svg>
+        아직 오답이 없어요.<br>퀴즈에서 틀린 문제가 여기에 모여요.
+      </div>
+    </section>
+
+  </main>
+
+  <nav id="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab on" data-tab="hanja" role="tab" aria-selected="true">
+      <span class="ti" aria-hidden="true">漢</span><span class="tl">한자</span>
+    </button>
+    <button class="tab" data-tab="idiom" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">四</span><span class="tl">사자성어</span>
+    </button>
+    <button class="tab" data-tab="quiz" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">問</span><span class="tl">퀴즈</span>
+    </button>
+    <button class="tab" data-tab="wrong" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">誤</span><span class="tl">오답노트</span>
+      <span class="badge" id="wBadge" hidden>0</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 상세 시트 -->
+<div id="sheetWrap" aria-hidden="true">
+  <div class="veil" data-close="1"></div>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="한자 상세">
+    <div class="grip"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* PWA 사본에서만 서비스워커를 켠다 (매니페스트 링크가 있을 때).
+   미니앱 사본은 링크가 없어 그대로 파일 하나로 돈다. */
+if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 데이터 ================= */
+const DATA = {"hanja":[{"trad":"一","simp":"一","hun":"한","eum":"일","grade":"8급","radical":"一","radicalKo":"한일","strokes":1,"pinyin":"yī","krWords":["일일(一日)","일생(一生)","일월(一月)"],"zhWords":[{"w":"一定","py":"yīdìng","mean":"반드시"},{"w":"一个","py":"yīgè","mean":"하나"}]},{"trad":"二","simp":"二","hun":"두","eum":"이","grade":"8급","radical":"二","radicalKo":"두이","strokes":2,"pinyin":"èr","krWords":["이월(二月)","이중(二重)","이인(二人)"],"zhWords":[{"w":"二月","py":"èryuè","mean":"이월"},{"w":"二十","py":"èrshí","mean":"스물"}]},{"trad":"三","simp":"三","hun":"석","eum":"삼","grade":"8급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"sān","krWords":["삼월(三月)","삼인(三人)","삼각(三角)"],"zhWords":[{"w":"三月","py":"sānyuè","mean":"삼월"},{"w":"三十","py":"sānshí","mean":"서른"}]},{"trad":"四","simp":"四","hun":"넉","eum":"사","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":5,"pinyin":"sì","krWords":["사계절(四季節)","사방(四方)","사월(四月)"],"zhWords":[{"w":"四季","py":"sìjì","mean":"사계절"},{"w":"四十","py":"sìshí","mean":"마흔"}]},{"trad":"五","simp":"五","hun":"다섯","eum":"오","grade":"8급","radical":"二","radicalKo":"두이","strokes":4,"pinyin":"wǔ","krWords":["오월(五月)","오색(五色)","오십(五十)"],"zhWords":[{"w":"五月","py":"wǔyuè","mean":"오월"},{"w":"五十","py":"wǔshí","mean":"쉰"}]},{"trad":"六","simp":"六","hun":"여섯","eum":"육","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":4,"pinyin":"liù","krWords":["육월(六月)","육감(六感)","육십(六十)"],"zhWords":[{"w":"六月","py":"liùyuè","mean":"유월"},{"w":"六十","py":"liùshí","mean":"예순"}]},{"trad":"七","simp":"七","hun":"일곱","eum":"칠","grade":"8급","radical":"一","radicalKo":"한일","strokes":2,"pinyin":"qī","krWords":["칠월(七月)","칠색(七色)","칠십(七十)"],"zhWords":[{"w":"七月","py":"qīyuè","mean":"칠월"},{"w":"七十","py":"qīshí","mean":"일흔"}]},{"trad":"八","simp":"八","hun":"여덟","eum":"팔","grade":"8급","radical":"八","radicalKo":"여덟팔","strokes":2,"pinyin":"bā","krWords":["팔월(八月)","팔방(八方)","팔십(八十)"],"zhWords":[{"w":"八月","py":"bāyuè","mean":"팔월"},{"w":"八十","py":"bāshí","mean":"여든"}]},{"trad":"九","simp":"九","hun":"아홉","eum":"구","grade":"8급","radical":"乙","radicalKo":"새을","strokes":2,"pinyin":"jiǔ","krWords":["구월(九月)","구십(九十)","구년(九年)"],"zhWords":[{"w":"九月","py":"jiǔyuè","mean":"구월"},{"w":"九十","py":"jiǔshí","mean":"아흔"}]},{"trad":"十","simp":"十","hun":"열","eum":"십","grade":"8급","radical":"十","radicalKo":"열십","strokes":2,"pinyin":"shí","krWords":["십년(十年)","십월(十月)","십분(十分)"],"zhWords":[{"w":"十月","py":"shíyuè","mean":"시월"},{"w":"十分","py":"shífēn","mean":"충분히"}]},{"trad":"年","simp":"年","hun":"해","eum":"년","grade":"8급","radical":"干","radicalKo":"방패간","strokes":6,"pinyin":"nián","krWords":["작년(昨年)","신년(新年)","연말(年末)"],"zhWords":[{"w":"今年","py":"jīnnián","mean":"올해"},{"w":"去年","py":"qùnián","mean":"작년"}]},{"trad":"月","simp":"月","hun":"달","eum":"월","grade":"8급","radical":"月","radicalKo":"달월","strokes":4,"pinyin":"yuè","krWords":["월요일(月曜日)","정월(正月)","월급(月給)"],"zhWords":[{"w":"月亮","py":"yuèliang","mean":"달"},{"w":"一月","py":"yīyuè","mean":"일월"}]},{"trad":"日","simp":"日","hun":"날","eum":"일","grade":"8급","radical":"日","radicalKo":"날일","strokes":4,"pinyin":"rì","krWords":["일요일(日曜日)","생일(生日)","일기(日記)"],"zhWords":[{"w":"日本","py":"Rìběn","mean":"일본"},{"w":"生日","py":"shēngrì","mean":"생일"}]},{"trad":"大","simp":"大","hun":"큰","eum":"대","grade":"8급","radical":"大","radicalKo":"큰대","strokes":3,"pinyin":"dà","krWords":["대문(大門)","대학(大學)","대왕(大王)"],"zhWords":[{"w":"大学","py":"dàxué","mean":"대학"},{"w":"大人","py":"dàren","mean":"어른"}]},{"trad":"小","simp":"小","hun":"작을","eum":"소","grade":"8급","radical":"小","radicalKo":"작을소","strokes":3,"pinyin":"xiǎo","krWords":["소학(小學)","소인(小人)","소수(小數)"],"zhWords":[{"w":"小学","py":"xiǎoxué","mean":"초등학교"},{"w":"小心","py":"xiǎoxīn","mean":"조심하다"}]},{"trad":"中","simp":"中","hun":"가운데","eum":"중","grade":"8급","radical":"丨","radicalKo":"뚫을곤","strokes":4,"pinyin":"zhōng","krWords":["중국(中國)","중간(中間)","중심(中心)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"中心","py":"zhōngxīn","mean":"중심"}]},{"trad":"上","simp":"上","hun":"윗","eum":"상","grade":"8급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"shàng","krWords":["상하(上下)","지상(地上)","상급(上級)"],"zhWords":[{"w":"上面","py":"shàngmiàn","mean":"위쪽"},{"w":"早上","py":"zǎoshang","mean":"아침"}]},{"trad":"下","simp":"下","hun":"아래","eum":"하","grade":"8급","radical":"一","radicalKo":"한일","strokes":3,"pinyin":"xià","krWords":["하반기(下半期)","지하(地下)","하급(下級)"],"zhWords":[{"w":"下面","py":"xiàmiàn","mean":"아래쪽"},{"w":"下课","py":"xiàkè","mean":"수업이 끝나다"}]},{"trad":"山","simp":"山","hun":"뫼","eum":"산","grade":"8급","radical":"山","radicalKo":"뫼산","strokes":3,"pinyin":"shān","krWords":["등산(登山)","산맥(山脈)","산수(山水)"],"zhWords":[{"w":"山水","py":"shānshuǐ","mean":"산수(풍경)"},{"w":"高山","py":"gāoshān","mean":"높은 산"}]},{"trad":"水","simp":"水","hun":"물","eum":"수","grade":"8급","radical":"水","radicalKo":"물수","strokes":4,"pinyin":"shuǐ","krWords":["수요일(水曜日)","홍수(洪水)","수영(水泳)"],"zhWords":[{"w":"水果","py":"shuǐguǒ","mean":"과일"},{"w":"开水","py":"kāishuǐ","mean":"끓인 물"}]},{"trad":"木","simp":"木","hun":"나무","eum":"목","grade":"8급","radical":"木","radicalKo":"나무목","strokes":4,"pinyin":"mù","krWords":["목요일(木曜日)","수목(樹木)","목재(木材)"],"zhWords":[{"w":"木头","py":"mùtou","mean":"나무(재목)"},{"w":"树木","py":"shùmù","mean":"수목"}]},{"trad":"天","simp":"天","hun":"하늘","eum":"천","grade":"8급","radical":"大","radicalKo":"큰대","strokes":4,"pinyin":"tiān","krWords":["천국(天國)","천재(天才)","천지(天地)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"今天","py":"jīntiān","mean":"오늘"}]},{"trad":"學","simp":"学","hun":"배울","eum":"학","grade":"8급","radical":"子","radicalKo":"아들자","strokes":16,"pinyin":"xué","krWords":["학교(學校)","학생(學生)","수학(數學)"],"zhWords":[{"w":"学习","py":"xuéxí","mean":"공부하다"},{"w":"学生","py":"xuésheng","mean":"학생"}]},{"trad":"國","simp":"国","hun":"나라","eum":"국","grade":"8급","radical":"囗","radicalKo":"큰입구몸","strokes":11,"pinyin":"guó","krWords":["국가(國家)","한국(韓國)","외국(外國)"],"zhWords":[{"w":"中国","py":"Zhōngguó","mean":"중국"},{"w":"国家","py":"guójiā","mean":"국가"}]},{"trad":"東","simp":"东","hun":"동녘","eum":"동","grade":"8급","radical":"木","radicalKo":"나무목","strokes":8,"pinyin":"dōng","krWords":["동방(東方)","동해(東海)","동양(東洋)"],"zhWords":[{"w":"东边","py":"dōngbian","mean":"동쪽"},{"w":"东西","py":"dōngxi","mean":"물건"}]},{"trad":"門","simp":"门","hun":"문","eum":"문","grade":"7급","radical":"門","radicalKo":"문문","strokes":8,"pinyin":"mén","krWords":["대문(大門)","출입문(出入門)","전문(專門)"],"zhWords":[{"w":"大门","py":"dàmén","mean":"대문"},{"w":"门口","py":"ménkǒu","mean":"문 어귀"}]},{"trad":"長","simp":"长","hun":"길","eum":"장","grade":"7급","radical":"長","radicalKo":"길장","strokes":8,"pinyin":"cháng · zhǎng","krWords":["장기(長期)","성장(成長)","교장(校長)"],"zhWords":[{"w":"很长","py":"hěn cháng","mean":"아주 길다"},{"w":"校长","py":"xiàozhǎng","mean":"교장"}]},{"trad":"時","simp":"时","hun":"때","eum":"시","grade":"7급","radical":"日","radicalKo":"날일","strokes":10,"pinyin":"shí","krWords":["시간(時間)","시대(時代)","시계(時計)"],"zhWords":[{"w":"时候","py":"shíhou","mean":"때"},{"w":"小时","py":"xiǎoshí","mean":"시간"}]},{"trad":"書","simp":"书","hun":"글","eum":"서","grade":"7급","radical":"曰","radicalKo":"가로왈","strokes":10,"pinyin":"shū","krWords":["서재(書齋)","도서(圖書)","서점(書店)"],"zhWords":[{"w":"书店","py":"shūdiàn","mean":"서점"},{"w":"看书","py":"kànshū","mean":"책을 보다"}]},{"trad":"馬","simp":"马","hun":"말","eum":"마","grade":"7급","radical":"馬","radicalKo":"말마","strokes":10,"pinyin":"mǎ","krWords":["마차(馬車)","경마(競馬)","목마(木馬)"],"zhWords":[{"w":"马上","py":"mǎshàng","mean":"곧"},{"w":"骑马","py":"qímǎ","mean":"말을 타다"}]},{"trad":"魚","simp":"鱼","hun":"물고기","eum":"어","grade":"7급","radical":"魚","radicalKo":"물고기어","strokes":11,"pinyin":"yú","krWords":["어류(魚類)","인어(人魚)","금어(金魚)"],"zhWords":[{"w":"金鱼","py":"jīnyú","mean":"금붕어"},{"w":"鱼肉","py":"yúròu","mean":"생선 살"}]},{"trad":"見","simp":"见","hun":"볼","eum":"견","grade":"7급","radical":"見","radicalKo":"볼견","strokes":7,"pinyin":"jiàn","krWords":["견문(見聞)","의견(意見)","발견(發見)"],"zhWords":[{"w":"看见","py":"kànjiàn","mean":"보다"},{"w":"意见","py":"yìjiàn","mean":"의견"}]},{"trad":"車","simp":"车","hun":"수레","eum":"차","grade":"7급","radical":"車","radicalKo":"수레차","strokes":7,"pinyin":"chē","krWords":["자동차(自動車)","기차(汽車)","주차(駐車)"],"zhWords":[{"w":"汽车","py":"qìchē","mean":"자동차"},{"w":"火车","py":"huǒchē","mean":"기차"}]},{"trad":"空","simp":"空","hun":"빌","eum":"공","grade":"7급","radical":"穴","radicalKo":"구멍혈","strokes":8,"pinyin":"kōng","krWords":["공기(空氣)","공항(空港)","공간(空間)"],"zhWords":[{"w":"空气","py":"kōngqì","mean":"공기"},{"w":"天空","py":"tiānkōng","mean":"하늘"}]},{"trad":"過","simp":"过","hun":"지날","eum":"과","grade":"7급","radical":"辵","radicalKo":"책받침","strokes":12,"pinyin":"guò","krWords":["과거(過去)","통과(通過)","과속(過速)"],"zhWords":[{"w":"过去","py":"guòqù","mean":"과거"},{"w":"经过","py":"jīngguò","mean":"지나가다"}]},{"trad":"記","simp":"记","hun":"기록할","eum":"기","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":10,"pinyin":"jì","krWords":["기록(記錄)","일기(日記)","기억(記憶)"],"zhWords":[{"w":"记得","py":"jìde","mean":"기억하다"},{"w":"日记","py":"rìjì","mean":"일기"}]},{"trad":"讀","simp":"读","hun":"읽을","eum":"독","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":22,"pinyin":"dú","krWords":["독서(讀書)","낭독(朗讀)","구독(購讀)"],"zhWords":[{"w":"读书","py":"dúshū","mean":"책을 읽다"},{"w":"朗读","py":"lǎngdú","mean":"소리 내어 읽다"}]},{"trad":"來","simp":"来","hun":"올","eum":"래","grade":"7급","radical":"人","radicalKo":"사람인","strokes":8,"pinyin":"lái","krWords":["미래(未來)","본래(本來)","왕래(往來)"],"zhWords":[{"w":"回来","py":"huílái","mean":"돌아오다"},{"w":"原来","py":"yuánlái","mean":"원래"}]},{"trad":"問","simp":"问","hun":"물을","eum":"문","grade":"7급","radical":"口","radicalKo":"입구","strokes":11,"pinyin":"wèn","krWords":["질문(質問)","문제(問題)","문답(問答)"],"zhWords":[{"w":"问题","py":"wèntí","mean":"문제"},{"w":"请问","py":"qǐngwèn","mean":"실례지만"}]},{"trad":"聞","simp":"闻","hun":"들을","eum":"문","grade":"7급","radical":"耳","radicalKo":"귀이","strokes":14,"pinyin":"wén","krWords":["신문(新聞)","견문(見聞)","풍문(風聞)"],"zhWords":[{"w":"新闻","py":"xīnwén","mean":"뉴스"},{"w":"闻名","py":"wénmíng","mean":"유명하다"}]},{"trad":"語","simp":"语","hun":"말씀","eum":"어","grade":"7급","radical":"言","radicalKo":"말씀언","strokes":14,"pinyin":"yǔ","krWords":["언어(言語)","어학(語學)","국어(國語)"],"zhWords":[{"w":"语言","py":"yǔyán","mean":"언어"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"面","simp":"面","hun":"낯","eum":"면","grade":"7급","radical":"面","radicalKo":"낯면","strokes":9,"pinyin":"miàn","krWords":["표면(表面)","면접(面接)","화면(畫面)"],"zhWords":[{"w":"见面","py":"jiànmiàn","mean":"만나다"},{"w":"面条","py":"miàntiáo","mean":"국수"}]},{"trad":"名","simp":"名","hun":"이름","eum":"명","grade":"7급","radical":"口","radicalKo":"입구","strokes":6,"pinyin":"míng","krWords":["성명(姓名)","명사(名詞)","유명(有名)"],"zhWords":[{"w":"名字","py":"míngzi","mean":"이름"},{"w":"有名","py":"yǒumíng","mean":"유명하다"}]},{"trad":"力","simp":"力","hun":"힘","eum":"력","grade":"7급","radical":"力","radicalKo":"힘력","strokes":2,"pinyin":"lì","krWords":["노력(努力)","체력(體力)","능력(能力)"],"zhWords":[{"w":"努力","py":"nǔlì","mean":"노력하다"},{"w":"力气","py":"lìqi","mean":"힘"}]},{"trad":"多","simp":"多","hun":"많을","eum":"다","grade":"7급","radical":"夕","radicalKo":"저녁석","strokes":6,"pinyin":"duō","krWords":["다수(多數)","과다(過多)","다량(多量)"],"zhWords":[{"w":"很多","py":"hěnduō","mean":"많다"},{"w":"多少","py":"duōshao","mean":"얼마"}]},{"trad":"方","simp":"方","hun":"모","eum":"방","grade":"7급","radical":"方","radicalKo":"모방","strokes":4,"pinyin":"fāng","krWords":["방향(方向)","방면(方面)","지방(地方)"],"zhWords":[{"w":"方向","py":"fāngxiàng","mean":"방향"},{"w":"地方","py":"dìfang","mean":"곳"}]},{"trad":"物","simp":"物","hun":"물건","eum":"물","grade":"7급","radical":"牛","radicalKo":"소우","strokes":8,"pinyin":"wù","krWords":["물건(物件)","동물(動物)","인물(人物)"],"zhWords":[{"w":"动物","py":"dòngwù","mean":"동물"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"事","simp":"事","hun":"일","eum":"사","grade":"7급","radical":"亅","radicalKo":"갈고리궐","strokes":8,"pinyin":"shì","krWords":["사건(事件)","사업(事業)","사정(事情)"],"zhWords":[{"w":"事情","py":"shìqing","mean":"일"},{"w":"故事","py":"gùshi","mean":"이야기"}]},{"trad":"使","simp":"使","hun":"부릴","eum":"사","grade":"7급","radical":"人","radicalKo":"사람인","strokes":8,"pinyin":"shǐ","krWords":["사용(使用)","사자(使者)","사절(使節)"],"zhWords":[{"w":"使用","py":"shǐyòng","mean":"사용하다"},{"w":"大使","py":"dàshǐ","mean":"대사"}]},{"trad":"近","simp":"近","hun":"가까울","eum":"근","grade":"7급","radical":"辵","radicalKo":"책받침","strokes":7,"pinyin":"jìn","krWords":["근처(近處)","최근(最近)","접근(接近)"],"zhWords":[{"w":"附近","py":"fùjìn","mean":"근처"},{"w":"最近","py":"zuìjìn","mean":"최근"}]},{"trad":"開","simp":"开","hun":"열","eum":"개","grade":"6급","radical":"門","radicalKo":"문문","strokes":12,"pinyin":"kāi","krWords":["개학(開學)","공개(公開)","개발(開發)"],"zhWords":[{"w":"打开","py":"dǎkāi","mean":"열다"},{"w":"开始","py":"kāishǐ","mean":"시작하다"}]},{"trad":"氣","simp":"气","hun":"기운","eum":"기","grade":"6급","radical":"气","radicalKo":"기운기","strokes":10,"pinyin":"qì","krWords":["공기(空氣)","기분(氣分)","인기(人氣)"],"zhWords":[{"w":"天气","py":"tiānqì","mean":"날씨"},{"w":"生气","py":"shēngqì","mean":"화나다"}]},{"trad":"老","simp":"老","hun":"늙을","eum":"로","grade":"6급","radical":"老","radicalKo":"늙을로","strokes":6,"pinyin":"lǎo","krWords":["노인(老人)","노화(老化)","원로(元老)"],"zhWords":[{"w":"老师","py":"lǎoshī","mean":"선생님"},{"w":"老人","py":"lǎorén","mean":"노인"}]},{"trad":"病","simp":"病","hun":"병","eum":"병","grade":"6급","radical":"疒","radicalKo":"병질엄","strokes":10,"pinyin":"bìng","krWords":["병원(病院)","질병(疾病)","병세(病勢)"],"zhWords":[{"w":"生病","py":"shēngbìng","mean":"병이 나다"},{"w":"病人","py":"bìngrén","mean":"환자"}]},{"trad":"死","simp":"死","hun":"죽을","eum":"사","grade":"6급","radical":"歹","radicalKo":"죽을사변","strokes":6,"pinyin":"sǐ","krWords":["사망(死亡)","사수(死守)","생사(生死)"],"zhWords":[{"w":"死","py":"sǐ","mean":"죽다"},{"w":"生死","py":"shēngsǐ","mean":"생사"}]},{"trad":"相","simp":"相","hun":"서로","eum":"상","grade":"6급","radical":"目","radicalKo":"눈목","strokes":9,"pinyin":"xiāng · xiàng","krWords":["상대(相對)","상담(相談)","이상(異常)"],"zhWords":[{"w":"相同","py":"xiāngtóng","mean":"같다"},{"w":"互相","py":"hùxiāng","mean":"서로"}]},{"trad":"石","simp":"石","hun":"돌","eum":"석","grade":"6급","radical":"石","radicalKo":"돌석","strokes":5,"pinyin":"shí","krWords":["석유(石油)","보석(寶石)","석공(石工)"],"zhWords":[{"w":"石头","py":"shítou","mean":"돌"},{"w":"石油","py":"shíyóu","mean":"석유"}]},{"trad":"手","simp":"手","hun":"손","eum":"수","grade":"6급","radical":"手","radicalKo":"손수","strokes":4,"pinyin":"shǒu","krWords":["가수(歌手)","수술(手術)","악수(握手)"],"zhWords":[{"w":"手机","py":"shǒujī","mean":"휴대전화"},{"w":"手表","py":"shǒubiǎo","mean":"손목시계"}]},{"trad":"食","simp":"食","hun":"먹을","eum":"식","grade":"6급","radical":"食","radicalKo":"밥식","strokes":9,"pinyin":"shí","krWords":["식사(食事)","음식(飮食)","식당(食堂)"],"zhWords":[{"w":"吃饭","py":"chīfàn","mean":"밥을 먹다"},{"w":"食物","py":"shíwù","mean":"음식"}]},{"trad":"市","simp":"市","hun":"저자","eum":"시","grade":"6급","radical":"巾","radicalKo":"수건건","strokes":5,"pinyin":"shì","krWords":["시장(市場)","도시(都市)","시민(市民)"],"zhWords":[{"w":"城市","py":"chéngshì","mean":"도시"},{"w":"市场","py":"shìchǎng","mean":"시장"}]},{"trad":"始","simp":"始","hun":"비로소","eum":"시","grade":"6급","radical":"女","radicalKo":"계집녀","strokes":8,"pinyin":"shǐ","krWords":["시작(始作)","시조(始祖)","원시(原始)"],"zhWords":[{"w":"开始","py":"kāishǐ","mean":"시작하다"},{"w":"始终","py":"shǐzhōng","mean":"시종일관"}]},{"trad":"式","simp":"式","hun":"법","eum":"식","grade":"6급","radical":"弋","radicalKo":"주살익","strokes":6,"pinyin":"shì","krWords":["방식(方式)","형식(形式)","공식(公式)"],"zhWords":[{"w":"方式","py":"fāngshì","mean":"방식"},{"w":"公式","py":"gōngshì","mean":"공식"}]},{"trad":"安","simp":"安","hun":"편안","eum":"안","grade":"6급","radical":"宀","radicalKo":"갓머리","strokes":6,"pinyin":"ān","krWords":["안전(安全)","안심(安心)","평안(平安)"],"zhWords":[{"w":"安全","py":"ānquán","mean":"안전"},{"w":"安心","py":"ānxīn","mean":"안심"}]},{"trad":"我","simp":"我","hun":"나","eum":"아","grade":"6급","radical":"戈","radicalKo":"창과","strokes":7,"pinyin":"wǒ","krWords":["자아(自我)","아국(我國)","아인(我人)"],"zhWords":[{"w":"我们","py":"wǒmen","mean":"우리"},{"w":"自我","py":"zìwǒ","mean":"자아"}]},{"trad":"熱","simp":"热","hun":"더울","eum":"열","grade":"6급","radical":"火","radicalKo":"불화","strokes":15,"pinyin":"rè","krWords":["열기(熱氣)","열정(熱情)","발열(發熱)"],"zhWords":[{"w":"热","py":"rè","mean":"덥다"},{"w":"热情","py":"rèqíng","mean":"열정"}]},{"trad":"同","simp":"同","hun":"한가지","eum":"동","grade":"6급","radical":"口","radicalKo":"입구","strokes":6,"pinyin":"tóng","krWords":["동의(同意)","공동(共同)","동시(同時)"],"zhWords":[{"w":"相同","py":"xiāngtóng","mean":"같다"},{"w":"同学","py":"tóngxué","mean":"학우"}]},{"trad":"冬","simp":"冬","hun":"겨울","eum":"동","grade":"6급","radical":"冫","radicalKo":"이수변","strokes":5,"pinyin":"dōng","krWords":["동복(冬服)","월동(越冬)","동절(冬節)"],"zhWords":[{"w":"冬天","py":"dōngtiān","mean":"겨울"},{"w":"冬季","py":"dōngjì","mean":"겨울철"}]},{"trad":"頭","simp":"头","hun":"머리","eum":"두","grade":"6급","radical":"頁","radicalKo":"머리혈","strokes":16,"pinyin":"tóu","krWords":["두통(頭痛)","선두(先頭)","두뇌(頭腦)"],"zhWords":[{"w":"头发","py":"tóufa","mean":"머리카락"},{"w":"开头","py":"kāitóu","mean":"시작 부분"}]},{"trad":"動","simp":"动","hun":"움직일","eum":"동","grade":"6급","radical":"力","radicalKo":"힘력","strokes":11,"pinyin":"dòng","krWords":["운동(運動)","활동(活動)","감동(感動)"],"zhWords":[{"w":"运动","py":"yùndòng","mean":"운동"},{"w":"动物","py":"dòngwù","mean":"동물"}]},{"trad":"品","simp":"品","hun":"물건","eum":"품","grade":"6급","radical":"口","radicalKo":"입구","strokes":9,"pinyin":"pǐn","krWords":["상품(商品)","물품(物品)","식품(食品)"],"zhWords":[{"w":"商品","py":"shāngpǐn","mean":"상품"},{"w":"产品","py":"chǎnpǐn","mean":"제품"}]},{"trad":"感","simp":"感","hun":"느낄","eum":"감","grade":"6급","radical":"心","radicalKo":"마음심","strokes":13,"pinyin":"gǎn","krWords":["감동(感動)","감정(感情)","감사(感謝)"],"zhWords":[{"w":"感谢","py":"gǎnxiè","mean":"감사하다"},{"w":"感觉","py":"gǎnjué","mean":"느낌"}]},{"trad":"計","simp":"计","hun":"셀","eum":"계","grade":"6급","radical":"言","radicalKo":"말씀언","strokes":9,"pinyin":"jì","krWords":["계산(計算)","계획(計劃)","설계(設計)"],"zhWords":[{"w":"计划","py":"jìhuà","mean":"계획"},{"w":"计算","py":"jìsuàn","mean":"계산"}]},{"trad":"高","simp":"高","hun":"높을","eum":"고","grade":"6급","radical":"高","radicalKo":"높을고","strokes":10,"pinyin":"gāo","krWords":["고도(高度)","최고(最高)","고등(高等)"],"zhWords":[{"w":"高兴","py":"gāoxìng","mean":"기쁘다"},{"w":"高中","py":"gāozhōng","mean":"고등학교"}]},{"trad":"電","simp":"电","hun":"번개","eum":"전","grade":"6급","radical":"雨","radicalKo":"비우","strokes":13,"pinyin":"diàn","krWords":["전화(電話)","전기(電氣)","발전(發電)"],"zhWords":[{"w":"电话","py":"diànhuà","mean":"전화"},{"w":"电脑","py":"diànnǎo","mean":"컴퓨터"}]},{"trad":"共","simp":"共","hun":"함께","eum":"공","grade":"6급","radical":"八","radicalKo":"여덟팔","strokes":6,"pinyin":"gòng","krWords":["공동(共同)","공유(共有)","공화(共和)"],"zhWords":[{"w":"共同","py":"gòngtóng","mean":"공동"},{"w":"公共","py":"gōnggòng","mean":"공공"}]},{"trad":"價","simp":"价","hun":"값","eum":"가","grade":"5급","radical":"人","radicalKo":"사람인","strokes":15,"pinyin":"jià","krWords":["가격(價格)","평가(評價)","가치(價値)"],"zhWords":[{"w":"价格","py":"jiàgé","mean":"가격"},{"w":"价钱","py":"jiàqian","mean":"값"}]},{"trad":"檢","simp":"检","hun":"검사할","eum":"검","grade":"5급","radical":"木","radicalKo":"나무목","strokes":17,"pinyin":"jiǎn","krWords":["검사(檢査)","점검(點檢)","검토(檢討)"],"zhWords":[{"w":"检查","py":"jiǎnchá","mean":"검사하다"},{"w":"体检","py":"tǐjiǎn","mean":"건강검진"}]},{"trad":"權","simp":"权","hun":"권세","eum":"권","grade":"5급","radical":"木","radicalKo":"나무목","strokes":21,"pinyin":"quán","krWords":["권리(權利)","권한(權限)","주권(主權)"],"zhWords":[{"w":"权利","py":"quánlì","mean":"권리"},{"w":"权力","py":"quánlì","mean":"권력"}]},{"trad":"農","simp":"农","hun":"농사","eum":"농","grade":"5급","radical":"辰","radicalKo":"별진","strokes":13,"pinyin":"nóng","krWords":["농업(農業)","농민(農民)","농촌(農村)"],"zhWords":[{"w":"农民","py":"nóngmín","mean":"농민"},{"w":"农业","py":"nóngyè","mean":"농업"}]},{"trad":"對","simp":"对","hun":"대할","eum":"대","grade":"5급","radical":"寸","radicalKo":"마디촌","strokes":14,"pinyin":"duì","krWords":["대답(對答)","반대(反對)","대상(對象)"],"zhWords":[{"w":"对","py":"duì","mean":"맞다"},{"w":"对面","py":"duìmiàn","mean":"맞은편"}]},{"trad":"單","simp":"单","hun":"홑","eum":"단","grade":"5급","radical":"口","radicalKo":"입구","strokes":12,"pinyin":"dān","krWords":["단어(單語)","단순(單純)","명단(名單)"],"zhWords":[{"w":"简单","py":"jiǎndān","mean":"간단하다"},{"w":"单元","py":"dānyuán","mean":"단원"}]},{"trad":"龍","simp":"龙","hun":"용","eum":"룡","grade":"5급","radical":"龍","radicalKo":"용룡","strokes":16,"pinyin":"lóng","krWords":["공룡(恐龍)","용궁(龍宮)","용왕(龍王)"],"zhWords":[{"w":"龙","py":"lóng","mean":"용"},{"w":"恐龙","py":"kǒnglóng","mean":"공룡"}]},{"trad":"滿","simp":"满","hun":"찰","eum":"만","grade":"5급","radical":"水","radicalKo":"물수","strokes":14,"pinyin":"mǎn","krWords":["만족(滿足)","충만(充滿)","만기(滿期)"],"zhWords":[{"w":"满","py":"mǎn","mean":"가득하다"},{"w":"满意","py":"mǎnyì","mean":"만족하다"}]},{"trad":"變","simp":"变","hun":"변할","eum":"변","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":23,"pinyin":"biàn","krWords":["변화(變化)","변경(變更)","변신(變身)"],"zhWords":[{"w":"变化","py":"biànhuà","mean":"변화"},{"w":"变成","py":"biànchéng","mean":"변하다"}]},{"trad":"藥","simp":"药","hun":"약","eum":"약","grade":"5급","radical":"艸","radicalKo":"초두머리","strokes":19,"pinyin":"yào","krWords":["약국(藥局)","의약(醫藥)","약효(藥效)"],"zhWords":[{"w":"药","py":"yào","mean":"약"},{"w":"药店","py":"yàodiàn","mean":"약국"}]},{"trad":"陽","simp":"阳","hun":"볕","eum":"양","grade":"5급","radical":"阜","radicalKo":"좌부변","strokes":12,"pinyin":"yáng","krWords":["태양(太陽)","양지(陽地)","음양(陰陽)"],"zhWords":[{"w":"太阳","py":"tàiyáng","mean":"해"},{"w":"阳光","py":"yángguāng","mean":"햇빛"}]},{"trad":"業","simp":"业","hun":"업","eum":"업","grade":"5급","radical":"木","radicalKo":"나무목","strokes":13,"pinyin":"yè","krWords":["산업(産業)","직업(職業)","학업(學業)"],"zhWords":[{"w":"作业","py":"zuòyè","mean":"숙제"},{"w":"毕业","py":"bìyè","mean":"졸업"}]},{"trad":"雲","simp":"云","hun":"구름","eum":"운","grade":"5급","radical":"雨","radicalKo":"비우","strokes":12,"pinyin":"yún","krWords":["운무(雲霧)","풍운(風雲)","성운(星雲)"],"zhWords":[{"w":"白云","py":"báiyún","mean":"흰 구름"},{"w":"云彩","py":"yúncai","mean":"구름"}]},{"trad":"銀","simp":"银","hun":"은","eum":"은","grade":"5급","radical":"金","radicalKo":"쇠금","strokes":14,"pinyin":"yín","krWords":["은행(銀行)","은화(銀貨)","수은(水銀)"],"zhWords":[{"w":"银行","py":"yínháng","mean":"은행"},{"w":"银子","py":"yínzi","mean":"은"}]},{"trad":"醫","simp":"医","hun":"의원","eum":"의","grade":"5급","radical":"酉","radicalKo":"닭유","strokes":18,"pinyin":"yī","krWords":["의사(醫師)","의학(醫學)","의원(醫院)"],"zhWords":[{"w":"医生","py":"yīshēng","mean":"의사"},{"w":"医院","py":"yīyuàn","mean":"병원"}]},{"trad":"場","simp":"场","hun":"마당","eum":"장","grade":"5급","radical":"土","radicalKo":"흙토","strokes":12,"pinyin":"chǎng","krWords":["시장(市場)","운동장(運動場)","장소(場所)"],"zhWords":[{"w":"机场","py":"jīchǎng","mean":"공항"},{"w":"广场","py":"guǎngchǎng","mean":"광장"}]},{"trad":"戰","simp":"战","hun":"싸울","eum":"전","grade":"5급","radical":"戈","radicalKo":"창과","strokes":16,"pinyin":"zhàn","krWords":["전쟁(戰爭)","전투(戰鬪)","도전(挑戰)"],"zhWords":[{"w":"战争","py":"zhànzhēng","mean":"전쟁"},{"w":"挑战","py":"tiǎozhàn","mean":"도전"}]},{"trad":"節","simp":"节","hun":"마디","eum":"절","grade":"5급","radical":"竹","radicalKo":"대죽","strokes":13,"pinyin":"jié","krWords":["계절(季節)","절약(節約)","명절(名節)"],"zhWords":[{"w":"节日","py":"jiérì","mean":"명절"},{"w":"季节","py":"jìjié","mean":"계절"}]},{"trad":"處","simp":"处","hun":"곳","eum":"처","grade":"5급","radical":"虍","radicalKo":"범호엄","strokes":11,"pinyin":"chù · chǔ","krWords":["처리(處理)","처방(處方)","처소(處所)"],"zhWords":[{"w":"处理","py":"chǔlǐ","mean":"처리하다"},{"w":"到处","py":"dàochù","mean":"곳곳"}]},{"trad":"鐵","simp":"铁","hun":"쇠","eum":"철","grade":"5급","radical":"金","radicalKo":"쇠금","strokes":21,"pinyin":"tiě","krWords":["철도(鐵道)","지하철(地下鐵)","철광(鐵鑛)"],"zhWords":[{"w":"地铁","py":"dìtiě","mean":"지하철"},{"w":"铁路","py":"tiělù","mean":"철도"}]},{"trad":"會","simp":"会","hun":"모일","eum":"회","grade":"5급","radical":"曰","radicalKo":"가로왈","strokes":13,"pinyin":"huì","krWords":["회의(會議)","사회(社會)","기회(機會)"],"zhWords":[{"w":"会议","py":"huìyì","mean":"회의"},{"w":"学会","py":"xuéhuì","mean":"배워 익히다"}]},{"trad":"風","simp":"风","hun":"바람","eum":"풍","grade":"5급","radical":"風","radicalKo":"바람풍","strokes":9,"pinyin":"fēng","krWords":["풍경(風景)","강풍(強風)","풍속(風俗)"],"zhWords":[{"w":"风","py":"fēng","mean":"바람"},{"w":"风景","py":"fēngjǐng","mean":"풍경"}]},{"trad":"漢","simp":"汉","hun":"한수","eum":"한","grade":"5급","radical":"水","radicalKo":"물수","strokes":14,"pinyin":"hàn","krWords":["한자(漢字)","한강(漢江)","한문(漢文)"],"zhWords":[{"w":"汉字","py":"Hànzì","mean":"한자"},{"w":"汉语","py":"Hànyǔ","mean":"중국어"}]},{"trad":"韓","simp":"韩","hun":"나라","eum":"한","grade":"5급","radical":"韋","radicalKo":"가죽위","strokes":17,"pinyin":"hán","krWords":["한국(韓國)","한반도(韓半島)","대한(大韓)"],"zhWords":[{"w":"韩国","py":"Hánguó","mean":"한국"},{"w":"韩语","py":"Hányǔ","mean":"한국어"}]},{"trad":"話","simp":"话","hun":"말씀","eum":"화","grade":"5급","radical":"言","radicalKo":"말씀언","strokes":13,"pinyin":"huà","krWords":["회화(會話)","전화(電話)","대화(對話)"],"zhWords":[{"w":"说话","py":"shuōhuà","mean":"말하다"},{"w":"电话","py":"diànhuà","mean":"전화"}]}],"idioms":[{"trad":"一石二鳥","simp":"一石二鸟","reading":"일석이조","pinyin":"yī shí èr niǎo","meaning":"돌 하나로 새 두 마리를 잡는다는 뜻. 한 번의 일로 두 가지 이득을 봄.","example":"버스로 가면 시간도 아끼고 돈도 아끼니 일석이조네.","category":"지혜·교훈"},{"trad":"塞翁之馬","simp":"塞翁之马","reading":"새옹지마","pinyin":"sài wēng zhī mǎ","meaning":"변방 노인의 말 이야기. 좋고 나쁜 일은 당장 알 수 없고 서로 바뀔 수 있음.","example":"시험에 떨어졌지만 새옹지마라고, 그 덕에 더 좋은 길을 찾았어.","category":"지혜·교훈"},{"trad":"自業自得","simp":"自业自得","reading":"자업자득","pinyin":"zì yè zì dé","meaning":"자기가 저지른 일의 결과를 자기가 받음.","example":"늦잠을 자고 지각한 건 자업자득이지.","category":"지혜·교훈"},{"trad":"因果應報","simp":"因果应报","reading":"인과응보","pinyin":"yīn guǒ yìng bào","meaning":"원인과 결과가 반드시 서로 맞게 돌아온다는 뜻.","example":"착한 일을 하면 좋은 일이 돌아오는 게 인과응보야.","category":"지혜·교훈"},{"trad":"他山之石","simp":"他山之石","reading":"타산지석","pinyin":"tā shān zhī shí","meaning":"다른 산의 돌도 나를 갈고닦는 데 쓸 수 있음. 남의 잘못이나 경험도 내게 도움이 됨.","example":"옆 반 친구의 실수를 보며 타산지석으로 삼았어.","category":"지혜·교훈"},{"trad":"溫故知新","simp":"温故知新","reading":"온고지신","pinyin":"wēn gù zhī xīn","meaning":"옛것을 익혀 새것을 앎.","example":"작년 문제집을 다시 풀며 온고지신을 실천했어.","category":"지혜·교훈"},{"trad":"青出於藍","simp":"青出于蓝","reading":"청출어람","pinyin":"qīng chū yú lán","meaning":"쪽빛이 남빛보다 더 푸르다는 뜻. 제자가 스승보다 나음.","example":"제자가 스승보다 나은 청출어람의 사례야.","category":"지혜·교훈"},{"trad":"過猶不及","simp":"过犹不及","reading":"과유불급","pinyin":"guò yóu bù jí","meaning":"지나친 것은 모자란 것과 같음.","example":"공부도 과유불급이라, 너무 몰아치면 몸부터 상해.","category":"지혜·교훈"},{"trad":"知足常樂","simp":"知足常乐","reading":"지족상락","pinyin":"zhī zú cháng lè","meaning":"만족할 줄 알면 늘 즐거움.","example":"가진 것에 감사하면 지족상락이라, 마음이 편해져.","category":"지혜·교훈"},{"trad":"亡羊補牢","simp":"亡羊补牢","reading":"망양보뢰","pinyin":"wáng yáng bǔ láo","meaning":"양을 잃고 나서 우리를 고침. 늦었지만 지금이라도 대비함.","example":"이번 시험은 망쳤지만 망양보뢰로 오답노트를 만들자.","category":"지혜·교훈"},{"trad":"一舉兩得","simp":"一举两得","reading":"일거양득","pinyin":"yī jǔ liǎng dé","meaning":"한 가지 일로 두 가지 이득을 봄.","example":"자전거로 통학하면 운동도 되고 교통비도 아끼니 일거양득이야.","category":"지혜·교훈"},{"trad":"愚公移山","simp":"愚公移山","reading":"우공이산","pinyin":"yú gōng yí shān","meaning":"우공이 산을 옮겼다는 뜻. 꾸준히 하면 못 할 일이 없음.","example":"매일 한 자씩 외우면 우공이산처럼 100자가 다 외워져.","category":"노력·끈기"},{"trad":"水滴石穿","simp":"水滴石穿","reading":"수적석천","pinyin":"shuǐ dī shí chuān","meaning":"물방울이 돌을 뚫음. 작은 노력도 계속하면 큰일을 이룸.","example":"하루 10분씩이라도 수적석천이라고 늘겠지.","category":"노력·끈기"},{"trad":"大器晚成","simp":"大器晚成","reading":"대기만성","pinyin":"dà qì wǎn chéng","meaning":"큰 그릇은 늦게 이루어짐. 늦게라도 크게 이룸.","example":"늦게 피는 꽃도 있으니 대기만성일 수 있어.","category":"노력·끈기"},{"trad":"千辛萬苦","simp":"千辛万苦","reading":"천신만고","pinyin":"qiān xīn wàn kǔ","meaning":"온갖 어려움과 고생.","example":"천신만고 끝에 대회에서 상을 받았어.","category":"노력·끈기"},{"trad":"苦盡甘來","simp":"苦尽甘来","reading":"고진감래","pinyin":"kǔ jìn gān lái","meaning":"고생 끝에 즐거움이 옴.","example":"시험 기간이 끝나면 고진감래, 마음껏 놀자.","category":"노력·끈기"},{"trad":"切磋琢磨","simp":"切磋琢磨","reading":"절차탁마","pinyin":"qiē cuō zhuó mó","meaning":"옥을 갈고닦듯 서로 배우고 닦음.","example":"친구와 문제를 서로 설명하며 절차탁마했어.","category":"노력·끈기"},{"trad":"百折不屈","simp":"百折不屈","reading":"백절불굴","pinyin":"bǎi zhé bù qū","meaning":"백 번 꺾여도 굽히지 않음.","example":"넘어져도 다시 일어나는 백절불굴의 마음이 필요해.","category":"노력·끈기"},{"trad":"始終一貫","simp":"始终一贯","reading":"시종일관","pinyin":"shǐ zhōng yī guàn","meaning":"처음부터 끝까지 한결같음.","example":"처음 마음먹은 대로 시종일관 공부했구나.","category":"노력·끈기"},{"trad":"有始有終","simp":"有始有终","reading":"유시유종","pinyin":"yǒu shǐ yǒu zhōng","meaning":"시작한 일은 끝까지 마무리함.","example":"숙제도 유시유종으로 끝까지 해 보자.","category":"노력·끈기"},{"trad":"自强不息","simp":"自强不息","reading":"자강불식","pinyin":"zì qiáng bù xī","meaning":"스스로 힘써 쉬지 않음.","example":"매일 조금씩 자강불식으로 나아가면 돼.","category":"노력·끈기"},{"trad":"螢雪之功","simp":"萤雪之功","reading":"형설지공","pinyin":"yíng xuě zhī gōng","meaning":"반딧불과 눈빛으로 공부해 이룬 공. 어려움 속에서도 쌓은 노력.","example":"형설지공의 마음으로 어려운 문제도 포기하지 않았어.","category":"노력·끈기"},{"trad":"手不釋卷","simp":"手不释卷","reading":"수불석권","pinyin":"shǒu bù shì juàn","meaning":"손에서 책을 놓지 않음. 늘 책을 읽고 공부함.","example":"그는 수불석권이라 할 만큼 책을 달고 살아.","category":"노력·끈기"},{"trad":"管鮑之交","simp":"管鲍之交","reading":"관포지교","pinyin":"guǎn bào zhī jiāo","meaning":"관중과 포숙의 우정. 서로를 깊이 이해하는 친구 사이.","example":"어려울 때 힘이 되어 준 그 친구가 관포지교 같은 사이지.","category":"인간관계"},{"trad":"伯牙絶絃","simp":"伯牙绝弦","reading":"백아절현","pinyin":"bó yá jué xián","meaning":"백아가 거문고 줄을 끊었다는 뜻. 참된 벗을 잃은 슬픔.","example":"좋은 친구를 잃은 마음이 백아절현 같았어.","category":"인간관계"},{"trad":"莫逆之友","simp":"莫逆之友","reading":"막역지우","pinyin":"mò nì zhī yǒu","meaning":"거스르는 데가 없는 아주 가까운 친구.","example":"우리는 막역지우로 지내는 단짝이야.","category":"인간관계"},{"trad":"竹馬故友","simp":"竹马故友","reading":"죽마고우","pinyin":"zhú mǎ gù yǒu","meaning":"대나무 말을 타고 놀던 어릴 적 친구.","example":"초등학교 때부터 함께한 죽마고우야.","category":"인간관계"},{"trad":"水魚之交","simp":"水鱼之交","reading":"수어지교","pinyin":"shuǐ yú zhī jiāo","meaning":"물과 물고기처럼 떨어질 수 없는 사이.","example":"둘은 수어지교처럼 늘 붙어 다녀.","category":"인간관계"},{"trad":"同苦同樂","simp":"同苦同乐","reading":"동고동락","pinyin":"tóng kǔ tóng lè","meaning":"괴로움도 즐거움도 함께함.","example":"가족은 동고동락하는 사이잖아.","category":"인간관계"},{"trad":"以心傳心","simp":"以心传心","reading":"이심전심","pinyin":"yǐ xīn chuán xīn","meaning":"말 없이 마음으로 마음을 전함.","example":"둘은 눈빛만 봐도 이심전심으로 통했어.","category":"인간관계"},{"trad":"肝膽相照","simp":"肝胆相照","reading":"간담상조","pinyin":"gān dǎn xiāng zhào","meaning":"간과 쓸개를 내보일 만큼 속마음을 터놓는 사이.","example":"간담상조로 지내 온 친구라 무슨 말이든 해.","category":"인간관계"},{"trad":"雪中送炭","simp":"雪中送炭","reading":"설중송탄","pinyin":"xuě zhōng sòng tàn","meaning":"눈 내리는 추위에 숯을 보냄. 어려울 때 도움을 줌.","example":"힘들 때 도와준 이웃이 설중송탄 같았어.","category":"인간관계"},{"trad":"錦上添花","simp":"锦上添花","reading":"금상첨화","pinyin":"jǐn shàng tiān huā","meaning":"비단 위에 꽃을 더함. 좋은 일에 좋은 일이 더해짐.","example":"합격 소식에 축하 파티까지, 금상첨화네.","category":"인간관계"},{"trad":"一諾千金","simp":"一诺千金","reading":"일낙천금","pinyin":"yī nuò qiān jīn","meaning":"한 번 한 약속이 천금처럼 무거움.","example":"약속을 꼭 지키는 그 친구는 일낙천금이야.","category":"인간관계"},{"trad":"結草報恩","simp":"结草报恩","reading":"결초보은","pinyin":"jié cǎo bào ēn","meaning":"풀을 묶어 은혜를 갚음. 은혜를 잊지 않고 갚음.","example":"도움을 받으면 꼭 결초보은하고 싶어.","category":"인간관계"},{"trad":"刮目相對","simp":"刮目相对","reading":"과목상대","pinyin":"guā mù xiāng duì","meaning":"눈을 비비고 다시 봄. 발전한 사람을 새롭게 평가함.","example":"한 달 만에 실력이 늘어 친구들이 과목상대했어.","category":"인간관계"},{"trad":"東奔西走","simp":"东奔西走","reading":"동분서주","pinyin":"dōng bēn xī zǒu","meaning":"이리저리 바쁘게 뛰어다님.","example":"시험 준비로 동분서주하다 보니 하루가 금방 가.","category":"상황·비유"},{"trad":"四面楚歌","simp":"四面楚歌","reading":"사면초가","pinyin":"sì miàn chǔ gē","meaning":"사방에서 초나라 노래가 들려옴. 도와주는 이 없이 사방이 적.","example":"도와주는 사람 하나 없이 사면초가가 됐어.","category":"상황·비유"},{"trad":"一觸即發","simp":"一触即发","reading":"일촉즉발","pinyin":"yī chù jí fā","meaning":"한 번 닿으면 곧 터질 듯한 긴장된 상태.","example":"둘 사이가 일촉즉발이라 말리느라 힘들었어.","category":"상황·비유"},{"trad":"有名無實","simp":"有名无实","reading":"유명무실","pinyin":"yǒu míng wú shí","meaning":"이름만 있고 실제 내용이나 실력은 없음.","example":"광고만 요란하고 실속은 유명무실이었어.","category":"상황·비유"},{"trad":"暗中摸索","simp":"暗中摸索","reading":"암중모색","pinyin":"àn zhōng mō suǒ","meaning":"어둠 속에서 더듬어 찾음. 실마리 없이 헤맴.","example":"답을 몰라 한참 암중모색했어.","category":"상황·비유"},{"trad":"隔岸觀火","simp":"隔岸观火","reading":"격안관화","pinyin":"gé àn guān huǒ","meaning":"강 건너에서 불 보듯, 남의 일을 멀리서 봄.","example":"친구가 다투는데 격안관화만 하지 말고 말려 줘.","category":"상황·비유"},{"trad":"走馬看山","simp":"走马看山","reading":"주마간산","pinyin":"zǒu mǎ kàn shān","meaning":"말을 달리며 산을 봄. 대충 흘겨봄.","example":"설명을 주마간산으로 훑기만 하면 안 돼.","category":"상황·비유"},{"trad":"畫蛇添足","simp":"画蛇添足","reading":"화사첨족","pinyin":"huà shé tiān zú","meaning":"뱀에 다리를 그려 넣음. 쓸데없는 짓으로 일을 그르침.","example":"잘 된 답안을 고치다가 화사첨족으로 틀렸어.","category":"상황·비유"},{"trad":"朝三暮四","simp":"朝三暮四","reading":"조삼모사","pinyin":"zhāo sān mù sì","meaning":"아침에 세 개, 저녁에 네 개. 잔꾀를 부려 속임.","example":"조삼모사 같은 말에 속으면 안 돼.","category":"상황·비유"},{"trad":"自繩自縛","simp":"自绳自缚","reading":"자승자박","pinyin":"zì shéng zì fù","meaning":"자기 줄로 자기를 묶음. 스스로 어려움을 만듦.","example":"괜한 걱정으로 자승자박하지 마.","category":"상황·비유"},{"trad":"雪上加霜","simp":"雪上加霜","reading":"설상가상","pinyin":"xuě shàng jiā shuāng","meaning":"눈 위에 서리. 어려운 일이 겹침.","example":"지갑을 잃은 데다 비까지 와서 설상가상이야.","category":"상황·비유"},{"trad":"東問西答","simp":"东问西答","reading":"동문서답","pinyin":"dōng wèn xī dá","meaning":"묻는 것과 상관없는 엉뚱한 대답.","example":"정신이 없어서 동문서답을 했네.","category":"상황·비유"},{"trad":"牛耳讀經","simp":"牛耳读经","reading":"우이독경","pinyin":"niú ěr dú jīng","meaning":"소 귀에 경 읽기. 아무리 가르쳐도 알아듣지 못함.","example":"아무리 설명해도 우이독경일 때가 있어.","category":"상황·비유"},{"trad":"三人成虎","simp":"三人成虎","reading":"삼인성호","pinyin":"sān rén chéng hǔ","meaning":"세 사람이 호랑이를 말하면 호랑이가 있다고 믿게 됨. 거짓도 되풀이되면 사실처럼 됨.","example":"말이 퍼지고 퍼져 삼인성호가 되면 큰일이야.","category":"상황·비유"}],"grades":["8급","7급","6급","5급"],"cats":["지혜·교훈","노력·끈기","인간관계","상황·비유"]};
+const HANJA = DATA.hanja, IDIOMS = DATA.idioms, GRADES = DATA.grades, CATS = DATA.cats;
+const ALL = '전체';
+
+/* ================= 도우미 ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (s) => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ü/g, 'u').replace(/\s+/g, '');
+function shuffled(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function sample(arr, n, skip){ const p = arr.filter((x) => skip ? !skip(x) : true); return shuffled(p).slice(0, n); }
+
+/* ================= 저장 ================= */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const learnedKey = (t) => 'hj.learned.' + t;
+const starKey = (t) => 'hj.star.' + t;
+const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
+const isStarred = (t) => store.get(starKey(t), 0) === 1;
+const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
+const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
+const WRONG_KEY = 'hj.wrong';
+const wrongList = () => { const v = store.get(WRONG_KEY, []); return Array.isArray(v) ? v : []; };
+
+/* ================= 중국어 발음 (TTS) ================= */
+const TTS = {
+  zh: null, warned: false,
+  pick(){
+    if (!('speechSynthesis' in window)) return;
+    let v = [];
+    try { v = speechSynthesis.getVoices() || []; } catch (e) { v = []; }
+    this.zh = v.find((x) => /^zh/i.test(x.lang)) || null;
+  },
+  speak(text, btn, py){
+    if (!text) return;
+    const label = py || (btn && btn.dataset.py) || '';
+    if (!('speechSynthesis' in window)) {
+      toast('이 기기에서는 중국어 발음을 재생할 수 없어요. 병음 ' + (label ? '(' + label + ')' : '') + '을 보고 따라 읽어 보세요.');
+      return;
+    }
+    this.pick();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.85;
+    if (this.zh) u.voice = this.zh;
+    const stop = () => { if (btn) btn.classList.remove('speaking'); };
+    u.onstart = () => { if (btn) btn.classList.add('speaking'); };
+    u.onend = stop;
+    u.onerror = stop;
+    setTimeout(stop, 4500);
+    try { speechSynthesis.speak(u); } catch (e) { stop(); }
+    if (!this.zh && !this.warned) {
+      this.warned = true;
+      toast('이 기기에는 중국어 음성(zh-CN)이 없어요 — 병음을 함께 봐 주세요.');
+    }
+  }
+};
+if ('speechSynthesis' in window) {
+  TTS.pick();
+  try { speechSynthesis.addEventListener('voiceschanged', () => TTS.pick()); } catch (e) {}
+}
+
+/* 토스트 */
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
+}
+
+/* 발음 버튼 공통 처리 */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-tts]');
+  if (!btn) return;
+  e.preventDefault();
+  TTS.speak(btn.dataset.tts, btn, btn.dataset.py);
+});
+
+/* ================= 화면 상태 ================= */
+const St = { tab: 'hanja', grade: ALL, cat: ALL, starOnly: false, q: '', iq: '', sheetList: [], sheetIdx: -1 };
+
+/* ================= 탭 ================= */
+function setTab(name){
+  St.tab = name;
+  $$('.tab').forEach((b) => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.page').forEach((p) => p.classList.toggle('on', p.id === 'page-' + name));
+  $('#stage').scrollTop = 0;
+  if (name === 'wrong') renderWrong();
+  if (name === 'idiom') renderIdioms();
+}
+$$('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+/* ================= 1) 한자 ================= */
+function renderHChips(){
+  const counts = {};
+  HANJA.forEach((h) => { counts[h.grade] = (counts[h.grade] || 0) + 1; });
+  const items = [ALL].concat(GRADES);
+  $('#hGrades').innerHTML = items.map((g) => {
+    const n = g === ALL ? HANJA.length : (counts[g] || 0);
+    return '<button class="chip" data-grade="' + g + '" aria-pressed="' + (St.grade === g) + '">' + g + '<span class="n">' + n + '</span></button>';
+  }).join('');
+}
+function filteredHanja(){
+  const q = norm(St.q);
+  return HANJA.filter((h) => {
+    if (St.grade !== ALL && h.grade !== St.grade) return false;
+    if (St.starOnly && !isStarred(h.trad)) return false;
+    if (!q) return true;
+    const hay = norm(h.trad + ' ' + h.simp + ' ' + h.hun + h.eum + ' ' + h.eum + ' ' + h.pinyin + ' ' + h.krWords.join(' '));
+    return hay.indexOf(q) !== -1;
+  });
+}
+function renderGrid(){
+  const list = filteredHanja();
+  $('#hGrid').innerHTML = list.map((h) => {
+    const cls = 'hcard' + (isLearned(h.trad) ? ' learned' : '');
+    return '<button class="' + cls + '" data-t="' + esc(h.trad) + '" aria-label="' + esc(h.trad + ' ' + h.hun + ' ' + h.eum) + '">' +
+      (isStarred(h.trad) ? '<span class="tk" aria-hidden="true">★</span>' : '') +
+      (isLearned(h.trad) ? '<span class="ck" aria-hidden="true">✓</span>' : '') +
+      '<span class="glyph">' + esc(h.trad) + '</span>' +
+      '<span class="say">' + esc(h.hun + ' ' + h.eum) + '</span>' +
+      '<span class="gl">' + esc(h.grade) + '</span>' +
+      '</button>';
+  }).join('');
+  $('#hEmpty').hidden = list.length > 0;
+  $('#hStat').textContent = '8급~5급 · 익힌 ' + learnedCount() + '자 · 즐겨찾기 ' + starCount() + '자';
+  St.sheetList = list.map((h) => h.trad);
+}
+$('#hGrades').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-grade]');
+  if (!b) return;
+  St.grade = b.dataset.grade;
+  renderHChips(); renderGrid();
+});
+$('#hStar').addEventListener('click', () => {
+  St.starOnly = !St.starOnly;
+  $('#hStar').setAttribute('aria-pressed', St.starOnly ? 'true' : 'false');
+  renderGrid();
+});
+$('#hSearch').addEventListener('input', (e) => {
+  St.q = e.target.value;
+  $('#hSearchWrap').classList.toggle('has', !!St.q);
+  renderGrid();
+});
+$('#hClear').addEventListener('click', () => {
+  St.q = ''; $('#hSearch').value = '';
+  $('#hSearchWrap').classList.remove('has');
+  renderGrid(); $('#hSearch').focus();
+});
+$('#hGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-t]');
+  if (b) openHanja(b.dataset.t);
+});
+
+/* ================= 상세 시트 ================= */
+function sheetClose(){
+  $('#sheetWrap').classList.remove('on');
+  $('#sheetWrap').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('sheet-open');
+  St.sheetIdx = -1;
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')) sheetClose();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheetClose(); });
+
+function openHanja(trad){
+  const h = HANJA.find((x) => x.trad === trad);
+  if (!h) return;
+  const list = St.sheetList.length ? St.sheetList : HANJA.map((x) => x.trad);
+  St.sheetIdx = list.indexOf(trad);
+  const star = isStarred(trad), learned = isLearned(trad);
+  const zw = h.zhWords.map((z) =>
+    '<li><span class="zw">' + esc(z.w) + '</span><span class="zp">' + esc(z.py) + '</span>' +
+    '<span class="zm">' + esc(z.mean) + '</span>' +
+    '<button class="spk" data-tts="' + esc(z.w) + '" data-py="' + esc(z.py) + '" aria-label="' + esc(z.w) + ' 중국어 발음 듣기">🔊</button></li>'
+  ).join('');
+  const kw = h.krWords.map((w) => {
+    const m = w.match(/^(.+?)\((.+)\)$/);
+    return '<li>' + (m ? '<b>' + esc(m[2]) + '</b> ' + esc(m[1]) : esc(w)) + '</li>';
+  }).join('');
+  $('#sheetBody').innerHTML =
+    '<div class="sheet-top">' +
+      '<span class="gp">' + esc(h.grade) + '</span>' +
+      '<span class="c">' + esc(h.radical) + '부 · ' + h.strokes + '획</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="navbtn" id="sPrev" aria-label="이전 글자">‹</button>' +
+      '<button class="navbtn" id="sNext" aria-label="다음 글자">›</button>' +
+      '<button class="x" data-close="1" aria-label="닫기">✕</button>' +
+    '</div>' +
+    '<div class="glyphrow">' +
+      '<div class="gbox main"><span class="ch">' + esc(h.trad) + '</span><span class="lb">번체 한자</span></div>' +
+      '<div class="gbox side"><span class="ch">' + esc(h.simp) + '</span><span class="lb">' + (h.trad === h.simp ? '간체 · 같음' : '간체 중국어') + '</span></div>' +
+    '</div>' +
+    '<div class="readrow">' +
+      '<span class="hun">' + esc(h.hun + ' ' + h.eum) + '</span>' +
+      '<span class="py">' + esc(h.pinyin) + '</span>' +
+      '<button class="spk" data-tts="' + esc(h.zhWords[0].w) + '" data-py="' + esc(h.zhWords[0].py) + '" aria-label="중국어 발음 듣기">🔊 발음</button>' +
+    '</div>' +
+    '<div class="metagrid">' +
+      '<span>부수 <b>' + esc(h.radical) + '</b> ' + esc(h.radicalKo) + '</span>' +
+      '<span>총획 <b>' + h.strokes + '획</b></span>' +
+      '<span>급수 <b>' + esc(h.grade) + '</b></span>' +
+      '<span>병음 <b>' + esc(h.pinyin) + '</b></span>' +
+    '</div>' +
+    '<div class="sech"><h3>한국어 활용</h3><span class="line"></span></div>' +
+    '<ul class="words">' + kw + '</ul>' +
+    '<div class="sech"><h3>중국어 활용</h3><span class="line"></span><span class="hint">🔊 로 발음</span></div>' +
+    '<ul class="zwords">' + zw + '</ul>' +
+    '<div class="acts">' +
+      '<button class="star" id="sStar" aria-pressed="' + star + '">' + (star ? '★ 즐겨찾기' : '☆ 즐겨찾기') + '</button>' +
+      '<button id="sLearn" aria-pressed="' + learned + '">' + (learned ? '✓ 외운 글자' : '외웠어요') + '</button>' +
+    '</div>';
+  $('#sheetWrap').classList.add('on');
+  $('#sheetWrap').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('sheet-open');
+  $('#sheet').scrollTop = 0;
+
+  $('#sStar').addEventListener('click', () => {
+    const on = !isStarred(trad);
+    store.set(starKey(trad), on ? 1 : 0);
+    openHanja(trad); renderGrid();
+  });
+  $('#sLearn').addEventListener('click', () => {
+    const on = !isLearned(trad);
+    store.set(learnedKey(trad), on ? 1 : 0);
+    openHanja(trad); renderGrid();
+    if (on) toast('외운 글자로 표시했어요.');
+  });
+  const go = (d) => {
+    const l = St.sheetList.length ? St.sheetList : HANJA.map((x) => x.trad);
+    let i = l.indexOf(trad) + d;
+    if (i < 0) i = l.length - 1;
+    if (i >= l.length) i = 0;
+    openHanja(l[i]);
+  };
+  $('#sPrev').addEventListener('click', () => go(-1));
+  $('#sNext').addEventListener('click', () => go(1));
+}
+
+/* ================= 2) 사자성어 ================= */
+function renderIChips(){
+  const counts = {};
+  IDIOMS.forEach((i) => { counts[i.category] = (counts[i.category] || 0) + 1; });
+  const items = [ALL].concat(CATS);
+  $('#iCats').innerHTML = items.map((c) => {
+    const n = c === ALL ? IDIOMS.length : (counts[c] || 0);
+    return '<button class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (St.cat === c) + '">' + esc(c) + '<span class="n">' + n + '</span></button>';
+  }).join('');
+}
+function renderIdioms(){
+  const q = norm(St.iq);
+  const list = IDIOMS.filter((i) => {
+    if (St.cat !== ALL && i.category !== St.cat) return false;
+    if (!q) return true;
+    return norm(i.trad + ' ' + i.simp + ' ' + i.reading + ' ' + i.pinyin + ' ' + i.meaning + ' ' + i.example).indexOf(q) !== -1;
+  });
+  $('#iList').innerHTML = list.map((i) =>
+    '<article class="icard">' +
+      '<div class="ihead">' +
+        '<div class="igas"><span class="t">' + esc(i.trad) + '</span>' +
+          (i.trad !== i.simp ? '<span class="s">간체 ' + esc(i.simp) + '</span>' : '<span class="s">간체 같음</span>') +
+        '</div>' +
+        '<button class="spk" data-tts="' + esc(i.simp) + '" data-py="' + esc(i.pinyin) + '" aria-label="' + esc(i.trad + ' ' + i.pinyin) + ' 중국어 발음 듣기">🔊 <span class="py">발음</span></button>' +
+      '</div>' +
+      '<div class="iread"><span class="r">' + esc(i.reading) + '</span><span class="p">' + esc(i.pinyin) + '</span><span class="cat">' + esc(i.category) + '</span></div>' +
+      '<p class="imean">' + esc(i.meaning) + '</p>' +
+      '<p class="iex"><b>예</b> ' + esc(i.example) + '</p>' +
+    '</article>'
+  ).join('');
+  $('#iEmpty').hidden = list.length > 0;
+}
+$('#iCats').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  St.cat = b.dataset.cat;
+  renderIChips(); renderIdioms();
+});
+$('#iSearch').addEventListener('input', (e) => {
+  St.iq = e.target.value;
+  $('#iSearchWrap').classList.toggle('has', !!St.iq);
+  renderIdioms();
+});
+$('#iClear').addEventListener('click', () => {
+  St.iq = ''; $('#iSearch').value = '';
+  $('#iSearchWrap').classList.remove('has');
+  renderIdioms(); $('#iSearch').focus();
+});
+
+/* ================= 3) 퀴즈 ================= */
+const Q = { mode: 'hun', grade: ALL, queue: [], i: 0, score: 0, wrong: [], locked: false, running: false, mixed: false };
+const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체' };
+
+/* 번체↔간체는 급수별로 간체가 다른 글자 수가 달라(8급은 3자뿐)
+   한 판을 10문제로 채우기 위해 100자 전체에서 낸다. */
+function transPool(){
+  return HANJA.filter((h) => h.trad !== h.simp);
+}
+function hanjaPool(){
+  return Q.grade === ALL ? HANJA.slice() : HANJA.filter((h) => h.grade === Q.grade);
+}
+function gradeOf(){ return Q.grade; }
+
+/* 한 문제 만들기 */
+function makeQuestion(mode, src){
+  if (mode === 'idiom') return makeIdiomQ(src);
+  if (mode === 'trans') return makeTransQ(src, mode);
+  return makeHunQ(src, mode);
+}
+function makeHunQ(h, mode){
+  const pool = hanjaPool().filter((x) => x.trad !== h.trad);
+  const glyphFirst = Math.random() < 0.6;
+  if (glyphFirst) {
+    const others = sample(pool, 3, (x) => x.hun === h.hun);
+    const opts = shuffled([h].concat(others)).map((x) => ({ label: x.hun + ' ' + x.eum, glyph: false }));
+    const answer = h.hun + ' ' + h.eum;
+    return {
+      id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
+      ask: '이 한자의 훈음은?', promptKind: 'glyph', prompt: h.trad,
+      options: opts, correct: opts.findIndex((o) => o.label === answer),
+      tts: h.zhWords[0].w, py: h.zhWords[0].py,
+      expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 번체 ' + h.trad + ' / 간체 ' + h.simp + ' · ' + h.krWords[0]
+    };
+  }
+  const others = sample(pool, 3);
+  const opts = shuffled([h].concat(others)).map((x) => ({ label: x.trad, glyph: true }));
+  return {
+    id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
+    ask: '이 훈음의 한자는?', promptKind: 'text', prompt: h.hun + ' ' + h.eum,
+    options: opts, correct: opts.findIndex((o) => o.label === h.trad),
+    tts: h.zhWords[0].w, py: h.zhWords[0].py,
+    expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 활용 ' + h.krWords[0]
+  };
+}
+function makeIdiomQ(it){
+  if (Math.random() < 0.5) {
+    const others = sample(IDIOMS, 3, (x) => x.trad === it.trad);
+    const opts = shuffled([it].concat(others)).map((x) => ({ label: x.trad, glyph: true, sub: x.reading }));
+    return {
+      id: 'i:' + it.trad, mode: 'idiom', src: it.trad,
+      ask: '이 뜻에 맞는 사자성어는?', promptKind: 'text', prompt: it.meaning, longPrompt: true,
+      options: opts, correct: opts.findIndex((o) => o.label === it.trad),
+      tts: it.simp, py: it.pinyin,
+      expl: it.trad + ' (' + it.simp + ') · ' + it.reading + ' · ' + it.pinyin + ' — ' + it.meaning
+    };
+  }
+  const others = sample(IDIOMS, 3, (x) => x.trad === it.trad);
+  const opts = shuffled([it].concat(others)).map((x) => ({ label: x.meaning, glyph: false }));
+  return {
+    id: 'i:' + it.trad, mode: 'idiom', src: it.trad,
+    ask: '이 사자성어의 뜻은?', promptKind: 'glyph', prompt: it.trad,
+    options: opts, correct: opts.findIndex((o) => o.label === it.meaning),
+    tts: it.simp, py: it.pinyin,
+    expl: it.trad + ' (' + it.simp + ') · ' + it.reading + ' · ' + it.pinyin + ' — 예) ' + it.example
+  };
+}
+function makeTransQ(h, mode){
+  const pool = transPool().filter((x) => x.trad !== h.trad);
+  const t2s = Math.random() < 0.5;
+  if (t2s) {
+    const others = sample(pool, 3, (x) => x.simp === h.simp);
+    const opts = shuffled([h].concat(others)).map((x) => ({ label: x.simp, glyph: true }));
+    return {
+      id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
+      ask: '이 번체자의 간체자는?', promptKind: 'glyph', prompt: h.trad,
+      options: opts, correct: opts.findIndex((o) => o.label === h.simp),
+      tts: h.zhWords[0].w, py: h.zhWords[0].py,
+      expl: h.trad + ' ↔ ' + h.simp + ' · ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · ' + h.grade
+    };
+  }
+  const others = sample(pool, 3, (x) => x.trad === h.trad);
+  const opts = shuffled([h].concat(others)).map((x) => ({ label: x.trad, glyph: true }));
+  return {
+    id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
+    ask: '이 간체자의 번체자는?', promptKind: 'glyph', prompt: h.simp,
+    options: opts, correct: opts.findIndex((o) => o.label === h.trad),
+    tts: h.zhWords[0].w, py: h.zhWords[0].py,
+    expl: h.simp + ' ↔ ' + h.trad + ' · ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · ' + h.grade
+  };
+}
+
+function showPanel(which){
+  $('#qSetup').hidden = which !== 'setup';
+  $('#qPlay').hidden = which !== 'play';
+  $('#qResult').hidden = which !== 'result';
+  if (which === 'setup') { Q.running = false; renderBest(); }
+}
+function renderBest(){
+  const b = store.get('hj.best.' + Q.mode, null);
+  $('#qBest').textContent = b ? ('이 모드 최고 기록 ' + b + '/10') : '아직 기록이 없어요 — 10문제부터 가볍게.';
+}
+function renderQChips(){
+  const list = [ALL].concat(GRADES);
+  $('#qGrades').innerHTML = list.map((g) =>
+    '<button class="chip" data-qgrade="' + g + '" aria-pressed="' + (Q.grade === g) + '">' + g + '</button>'
+  ).join('');
+}
+function selectMode(m, silent){
+  Q.mode = m;
+  $$('#qModes .mode').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'));
+  $('#qGradeRow').style.display = (m === 'hun') ? '' : 'none';
+  const hint = $('#qModeHint');
+  hint.textContent = m === 'idiom' ? '사자성어 50개 전체에서 냅니다.'
+    : (m === 'trans' ? '번체와 간체가 다른 50자 전체에서 냅니다.' : '');
+  hint.hidden = (m === 'hun');
+  renderBest();
+}
+$$('#qModes .mode').forEach((b) => b.addEventListener('click', () => selectMode(b.dataset.mode)));
+$('#qGrades').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-qgrade]');
+  if (!b) return;
+  Q.grade = b.dataset.qgrade;
+  renderQChips();
+});
+
+function startRound(sourceKeys){
+  const mode = Q.mode;
+  let srcs;
+  if (sourceKeys && sourceKeys.length) {
+    srcs = sourceKeys.map((k) => {
+      const parts = String(k).split('::');
+      const kind = parts[0], key = parts[1], m = parts[2] || mode;
+      Q.mode = m;
+      const src = (kind === 'i') ? IDIOMS.find((x) => x.trad === key) : HANJA.find((x) => x.trad === key);
+      return src ? { mode: m, src: src } : null;
+    }).filter(Boolean).slice(0, 10);
+    Q.mode = mode;
+  } else {
+    const pool = mode === 'idiom' ? IDIOMS.slice() : (mode === 'trans' ? transPool() : hanjaPool());
+    srcs = shuffled(pool).slice(0, 10).map((s) => ({ mode: mode, src: s }));
+  }
+  if (!srcs.length) { toast('이 급수에는 낼 문제가 없어요. 다른 급수를 골라 주세요.'); return; }
+  Q.mixed = srcs.some((s) => s.mode !== srcs[0].mode);
+  Q.queue = srcs.map((s) => makeQuestion(s.mode, s.src));
+  Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true;
+  setTab('quiz');
+  showPanel('play');
+  renderQuestion();
+}
+$('#qStart').addEventListener('click', () => startRound(null));
+
+function renderQuestion(){
+  const q = Q.queue[Q.i];
+  if (!q) return finishRound();
+  $('#qNo').textContent = (Q.i + 1) + ' / ' + Q.queue.length;
+  $('#qProgFill').style.width = ((Q.i) / Q.queue.length * 100) + '%';
+  $('#qScore').textContent = '✓ ' + Q.score;
+  $('#qAsk').textContent = q.ask;
+  const pr = $('#qPrompt');
+  pr.innerHTML = q.promptKind === 'glyph'
+    ? '<span class="qglyph">' + esc(q.prompt) + '</span>'
+    : '<span class="qtext' + (q.longPrompt ? ' long' : '') + '">' + esc(q.prompt) + '</span>';
+  const wrap = $('#qOpts');
+  const anyGlyph = q.options.some((o) => o.glyph);
+  wrap.className = 'opts' + (anyGlyph ? ' glyphs' : '');
+  wrap.innerHTML = q.options.map((o, idx) =>
+    '<button class="opt' + (o.glyph ? ' g' : '') + '" data-opt="' + idx + '">' +
+      '<span>' + esc(o.label) + '</span>' +
+      (o.sub ? '<em>' + esc(o.sub) + '</em>' : '') +
+    '</button>'
+  ).join('');
+  $('#qFb').hidden = true;
+  $('#qFb').innerHTML = '';
+  $('#qFb').className = 'fb';
+  Q.locked = false;
+  $('#stage').scrollTop = 0;
+}
+
+$('#qOpts').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-opt]');
+  if (!b || Q.locked) return;
+  answerQuestion(parseInt(b.dataset.opt, 10));
+});
+
+function answerQuestion(choice){
+  const q = Q.queue[Q.i];
+  if (!q || Q.locked) return;
+  Q.locked = true;
+  const ok = choice === q.correct;
+  if (ok) Q.score++;
+  $$('#qOpts .opt').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.correct) b.classList.add('right');
+    if (idx === choice && !ok) b.classList.add('bad');
+  });
+  if (!ok) saveWrong(q, q.options[choice] ? q.options[choice].label : '');
+  const fb = $('#qFb');
+  fb.hidden = false;
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML =
+    '<div class="fbhead">' +
+      '<span class="fbmark">' + (ok ? '✓' : '✕') + '</span>' +
+      '<b>' + (ok ? '정답!' : '아쉬워요') + '</b>' +
+      '<button class="spk" data-tts="' + esc(q.tts) + '" data-py="' + esc(q.py) + '">🔊 <span class="py">' + esc(q.py) + '</span></button>' +
+    '</div>' +
+    '<p class="expl">' + esc(q.expl) + '</p>' +
+    (ok ? '' : '<p class="expl">정답은 <b>' + esc(q.options[q.correct].label) + '</b> 이에요.</p>') +
+    '<button class="nextbtn" id="qNext">' + (Q.i + 1 >= Q.queue.length ? '결과 보기' : '다음 문제 →') + '</button>';
+  $('#qNext').addEventListener('click', nextQuestion);
+  // 피드백·다음 버튼이 화면 아래에 있으면 보이게 끌어 올린다
+  try {
+    const r = fb.getBoundingClientRect();
+    const stageR = $('#stage').getBoundingClientRect();
+    if (r.bottom > stageR.bottom - 6) {
+      $('#stage').scrollTo({ top: $('#stage').scrollTop + (r.bottom - stageR.bottom) + 14, behavior: 'smooth' });
+    }
+  } catch (e) {}
+}
+function nextQuestion(){
+  Q.i++;
+  if (Q.i >= Q.queue.length) return finishRound();
+  renderQuestion();
+}
+$('#qQuit').addEventListener('click', () => {
+  if ($('#qPlay').hidden) return;
+  const bar = document.createElement('div');
+  if ($('#qQuitBar')) return;
+  bar.id = 'qQuitBar';
+  bar.className = 'confirmbar';
+  bar.innerHTML = '<span class="cb">퀴즈를 그만둘까요? 푼 문제는 기록돼요.</span>' +
+    '<button id="qQuitNo">계속</button><button class="danger" id="qQuitYes">그만두기</button>';
+  $('#qPlay').insertBefore(bar, $('#qPlay').firstChild.nextSibling);
+  $('#qQuitNo').addEventListener('click', () => bar.remove());
+  $('#qQuitYes').addEventListener('click', () => { bar.remove(); showPanel('setup'); renderWrongBadge(); });
+});
+
+function finishRound(){
+  Q.running = false;
+  const n = Q.queue.length;
+  const sc = Q.score;
+  const pct = Math.round(sc / n * 100);
+  const best = store.get('hj.best.' + Q.mode, 0);
+  if (sc > best) store.set('hj.best.' + Q.mode, sc);
+  $('#rScore').innerHTML = sc + '<span>/' + n + '</span>';
+  $('#rPct').textContent = pct + '점';
+  let msg;
+  if (sc === n) msg = '완벽해요! 이 판은 다 맞혔어요.';
+  else if (pct >= 80) msg = '잘했어요. 틀린 문제만 한 번 더 보면 완벽해요.';
+  else if (pct >= 50) msg = '절반은 넘었어요. 오답노트로 다시 익혀 봐요.';
+  else msg = '괜찮아요, 틀린 문제가 오답노트에 모였어요. 한 문제씩 다시 풀어 봐요.';
+  $('#rMsg').textContent = msg;
+  $('#rList').innerHTML = Q.wrong.length
+    ? Q.wrong.map((w) =>
+        '<li><span class="m">✕</span><span class="a">' + esc(w.prompt) + ' — 정답 <b>' + esc(w.correct) + '</b></span></li>'
+      ).join('')
+    : '<li class="none">틀린 문제가 없어요 🎉</li>';
+  showPanel('result');
+  renderWrongBadge();
+  if (sc > best) toast('최고 기록! ' + sc + '/' + n);
+}
+$('#rAgain').addEventListener('click', () => { if (Q.mixed) startRound(null); else startRound(null); });
+$('#rWrongBtn').addEventListener('click', () => setTab('wrong'));
+
+/* 오답 저장 */
+function saveWrong(q, chosen){
+  const item = {
+    id: q.id, mode: q.mode, src: q.src,
+    prompt: q.prompt, ask: q.ask, correct: q.options[q.correct].label,
+    chosen: chosen, py: q.py, tts: q.tts, at: Date.now()
+  };
+  Q.wrong.push(item);
+  const list = wrongList().filter((x) => x.id !== item.id);
+  const next = [item].concat(list).slice(0, 60);
+  store.set(WRONG_KEY, next);
+}
+
+/* ================= 4) 오답노트 ================= */
+function wrongKeyOf(it){ return (it.mode === 'idiom' ? 'i' : 'h') + '::' + it.src + '::' + it.mode; }
+function renderWrongBadge(){
+  const n = wrongList().length;
+  const b = $('#wBadge');
+  b.hidden = n === 0;
+  b.textContent = n > 99 ? '99+' : String(n);
+}
+function renderWrong(){
+  const list = wrongList();
+  $('#wTools').hidden = list.length === 0;
+  $('#wEmpty').style.display = list.length ? 'none' : '';
+  $('#wStat').textContent = list.length ? (list.length + '문제 · 다시 풀면 지워져요') : '틀린 문제는 저절로 쌓여요';
+  $('#wList').innerHTML = list.map((it, idx) =>
+    '<div class="witem" data-idx="' + idx + '">' +
+      '<div class="wtop"><span class="wtag">' + esc(MODE_LABEL[it.mode] || '퀴즈') + '</span>' +
+        '<span class="ask">' + esc(it.ask || '') + '</span></div>' +
+      '<div class="wq">' + (it.mode === 'idiom' ? esc(it.prompt) : (String(it.prompt).length <= 1 ? esc(it.prompt) : '<span class="t">' + esc(it.prompt) + '</span>')) + '</div>' +
+      '<div class="wa">내 답 <s>' + esc(it.chosen || '—') + '</s> → 정답 <b>' + esc(it.correct) + '</b></div>' +
+      '<div class="wbtns">' +
+        (it.mode === 'idiom'
+          ? '<button class="spk" data-tts="' + esc(it.tts || '') + '" data-py="' + esc(it.py || '') + '">🔊 발음</button>'
+          : '<button class="spk" data-tts="' + esc(it.tts || '') + '" data-py="' + esc(it.py || '') + '">🔊 <span class="py">' + esc(it.py || '') + '</span></button>') +
+        '<button class="retry" data-retry="' + idx + '">다시 풀기</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+$('#wList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-retry]');
+  if (!b) return;
+  const it = wrongList()[parseInt(b.dataset.retry, 10)];
+  if (it) retryOne(it);
+});
+function retryOne(it){
+  const src = it.mode === 'idiom' ? IDIOMS.find((x) => x.trad === it.src) : HANJA.find((x) => x.trad === it.src);
+  if (!src) { toast('이 항목은 더 이상 없어요.'); return; }
+  Q.mode = it.mode;
+  selectMode(it.mode);
+  Q.queue = [makeQuestion(it.mode, src)];
+  Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true; Q.mixed = false;
+  setTab('quiz');
+  showPanel('play');
+  renderQuestion();
+}
+$('#wRetryAll').addEventListener('click', () => {
+  const list = wrongList();
+  if (!list.length) return;
+  Q.grade = ALL;
+  renderQChips();
+  startRound(list.slice(0, 10).map(wrongKeyOf));
+});
+$('#wClear').addEventListener('click', () => {
+  if ($('#wConfirm').hidden === false) return;
+  $('#wConfirm').hidden = false;
+  $('#wConfirm').innerHTML = '<div class="confirmbar"><span class="cb">오답노트를 전부 지울까요? 되돌릴 수 없어요.</span>' +
+    '<button id="wcNo">취소</button><button class="danger" id="wcYes">지우기</button></div>';
+  $('#wcNo').addEventListener('click', () => { $('#wConfirm').hidden = true; });
+  $('#wcYes').addEventListener('click', () => {
+    store.set(WRONG_KEY, []);
+    $('#wConfirm').hidden = true;
+    renderWrong(); renderWrongBadge();
+    toast('오답노트를 비웠어요.');
+  });
+});
+
+/* ================= 시작 ================= */
+renderHChips();
+renderGrid();
+renderIChips();
+renderIdioms();
+renderQChips();
+selectMode('hun');
+renderWrong();
+renderWrongBadge();
+showPanel('setup');
+
+/* 다른 탭의 발음 버튼이 겹치지 않도록 한 번만 재생 */
+window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch (e) {} });
+
+/* 검증용 (테스트에서만 읽음) */
+window.__hanjaApp = {
+  data: DATA,
+  state: St,
+  counts: () => ({ hanja: HANJA.length, idioms: IDIOMS.length, learned: learnedCount(), stars: starCount(), wrong: wrongList().length }),
+  quiz: Q,
+  startRound, makeQuestion, openHanja, sheetClose, setTab,
+  ttsHasZh: () => !!TTS.zh,
+  filterHanja: filteredHanja
+};
+})();
+</script>
+</body>
+</html>
