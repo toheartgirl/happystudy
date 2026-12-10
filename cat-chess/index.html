@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>고양이 체스</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --bg:#F2F0FA;
@@ -28,10 +29,18 @@
   --sq-l:#EFEDFA;
   --sq-d:#C7C5E2;
   --sq-line:rgba(255,255,255,.55);
-  --last:rgba(90,97,160,.16);
-  --last-ring:rgba(90,97,160,.44);
+  --last:rgba(124,131,188,.20);
+  --last-ring:rgba(94,101,170,.62);
+  --lastTo:rgba(140,148,220,.32);
+  --last-glow:rgba(150,158,235,.32);
   --mark:#4C5182;
   --danger:#E2586B;
+  /* 체크 경고 — 크림슨 */
+  --chk:#D8173C;
+  --chk-soft:rgba(216,23,60,.14);
+  --chk-soft2:rgba(216,23,60,.38);
+  --chk-ring:rgba(255,45,85,.92);
+  --chk-glow:rgba(255,45,85,.42);
   --shadow:0 12px 30px rgba(48,48,92,.10);
   --shadow-s:0 4px 12px rgba(48,48,92,.10);
   --r:20px;
@@ -61,9 +70,16 @@
     --sq-d:#2B2B44;
     --sq-line:rgba(255,255,255,.12);
     --last:rgba(200,205,255,.14);
-    --last-ring:rgba(200,205,255,.4);
+    --last-ring:rgba(200,205,255,.46);
+    --lastTo:rgba(200,205,255,.20);
+    --last-glow:rgba(210,214,255,.26);
     --mark:#E4E4FF;
     --danger:#FF7A8A;
+    --chk:#FF4D68;
+    --chk-soft:rgba(255,77,104,.18);
+    --chk-soft2:rgba(255,77,104,.42);
+    --chk-ring:rgba(255,96,124,.95);
+    --chk-glow:rgba(255,80,110,.48);
     --shadow:0 14px 34px rgba(0,0,0,.45);
     --shadow-s:0 4px 14px rgba(0,0,0,.4);
     --wfur:#E9EAF3; --wfur2:#C6C9DA; --wpat:#D8DAE8; --wpat2:#D8DAE8; --wcollar:#69B49D;
@@ -74,16 +90,20 @@ body[data-skin="wood"]{
   --sq-d:#C79A66;
   --sq-line:rgba(255,255,255,.4);
   --mark:#4A3418;
-  --last:rgba(120,78,26,.17);
-  --last-ring:rgba(120,78,26,.36);
+  --last:rgba(196,138,71,.16);
+  --last-ring:rgba(150,96,34,.5);
+  --lastTo:rgba(214,158,86,.26);
+  --last-glow:rgba(196,138,71,.3);
 }
 @media (prefers-color-scheme: dark){
   body[data-skin="wood"]{
     --sq-l:#A7855C;
     --sq-d:#6B5238;
     --mark:#FFF6E4;
-    --last:rgba(255,224,170,.2);
-    --last-ring:rgba(255,224,170,.42);
+    --last:rgba(255,224,170,.18);
+    --last-ring:rgba(255,224,170,.5);
+    --lastTo:rgba(255,224,170,.26);
+    --last-glow:rgba(255,214,150,.3);
   }
 }
 
@@ -426,6 +446,78 @@ button{font-family:inherit}
   background:var(--card); border:1px solid var(--line);
   box-shadow:var(--shadow), 0 0 0 1px rgba(143,228,225,.16) inset;
 }
+/* ---------- CHECK! 배지 ---------- */
+.chkbadge{
+  position:absolute; left:50%; top:8px; z-index:9;
+  transform:translateX(-50%);
+  pointer-events:none; opacity:0; visibility:hidden;
+  font-family:"Barlow Condensed","Jua",Pretendard,sans-serif;
+  font-size:17px; font-weight:700; letter-spacing:.14em; line-height:1;
+  padding:7px 10px 6px 13px; border-radius:8px;
+  color:#fff; background:linear-gradient(180deg,#FF3D5C 0%,#D81133 100%);
+  box-shadow:0 7px 18px rgba(170,0,32,.42), inset 0 0 0 1.5px rgba(255,255,255,.55);
+  text-shadow:0 1px 1px rgba(90,0,15,.45);
+  white-space:nowrap;
+  width:max-content;
+}
+.chkbadge.low{top:auto; bottom:8px}
+.chkbadge.on{visibility:visible; animation:chkpop 1.75s cubic-bezier(.2,.9,.25,1) both}
+
+/* ---------- 체크메이트 냥! 배너 (판 위로 잠깐) ---------- */
+.mateflash{
+  position:fixed; left:50%; z-index:70; top:calc(env(safe-area-inset-top, 0px) + 74px);
+  transform:translateX(-50%) scale(.7); opacity:0; pointer-events:none;
+  width:max-content; max-width:calc(100vw - 20px); text-align:center;
+  font-family:"Jua", Pretendard, sans-serif; font-weight:400;
+  font-size:17.5px; line-height:1.2; letter-spacing:-.5px;
+  padding:11px 13px 10px; border-radius:15px;
+  color:#3B2306; background:linear-gradient(180deg,#FFD874 0%,#E08A16 100%);
+  box-shadow:0 14px 34px rgba(150,84,6,.42), inset 0 0 0 3px rgba(255,255,255,.62);
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.mateflash.lose{
+  color:#FFF4E2; background:linear-gradient(180deg,#8E7BE0 0%,#4E3E9C 100%);
+  box-shadow:0 14px 34px rgba(40,28,110,.45), inset 0 0 0 3px rgba(245,183,79,.55);
+  text-shadow:0 1px 2px rgba(20,10,60,.5);
+}
+.mateflash.on{animation:matecall 2.6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes matecall{
+  0%{opacity:0; transform:translateX(-50%) translateY(-16px) scale(.72)}
+  9%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.1)}
+  16%{transform:translateX(-50%) translateY(0) scale(1)}
+  80%{opacity:1; transform:translateX(-50%) translateY(0) scale(1)}
+  100%{opacity:0; transform:translateX(-50%) translateY(-10px) scale(.96)}
+}
+
+/* 카드 맨 위에 붙는 큰 냥이 외침 */
+.endcall{
+  display:block; width:fit-content; margin:0 auto 9px;
+  font-family:"Jua", Pretendard, sans-serif; font-weight:400;
+  font-size:19px; line-height:1.2; letter-spacing:-.4px;
+  padding:8px 15px 7px; border-radius:14px;
+  color:#FFF7E6; background:linear-gradient(180deg,#7B6FD0 0%,#4B4189 100%);
+  box-shadow:0 8px 20px rgba(60,48,130,.34), inset 0 0 0 2px rgba(245,183,79,.55);
+  transform:rotate(-1.5deg);
+  animation:callpop .5s cubic-bezier(.2,1.6,.4,1) both;
+}
+.endcall[hidden]{display:none}
+.endcall.win{
+  color:#40270A; background:linear-gradient(180deg,#FFD874 0%,#DE8A13 100%);
+  box-shadow:0 8px 20px rgba(150,84,6,.32), inset 0 0 0 2px rgba(255,255,255,.6);
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+@keyframes callpop{from{transform:rotate(-1.5deg) scale(.8); opacity:0}to{transform:rotate(-1.5deg) scale(1); opacity:1}}
+@keyframes chkpop{
+  0%{opacity:0; transform:translateX(-50%) translateY(-10px) scale(.8)}
+  10%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.07)}
+  18%{transform:translateX(-50%) translateY(0) scale(1)}
+  70%{opacity:1; transform:translateX(-50%) translateY(0) scale(1)}
+  100%{opacity:0; transform:translateX(-50%) translateY(-6px) scale(.97)}
+}
+@media (prefers-reduced-motion: reduce){
+  .sq.chk, .sq.chk::after{animation:none; opacity:1}
+  .chkbadge.on{animation:none; opacity:1}
+}
 .board{
   position:relative; display:grid;
   grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);
@@ -436,8 +528,15 @@ button{font-family:inherit}
 .sq{position:relative; display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent}
 .sq.l{background:var(--sq-l)}
 .sq.d{background:var(--sq-d)}
+/* 마지막 수 — 출발 칸은 옅게, 도착 칸은 금빛 테두리로 또렷하게 */
 .sq.last::before{content:""; position:absolute; inset:0; background:var(--last); pointer-events:none}
-.sq.lastTo::before{background:var(--last); box-shadow:inset 0 0 0 3px var(--last-ring)}
+.sq.lastTo::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:var(--lastTo);
+  box-shadow:inset 0 0 0 2.5px var(--last-ring), inset 0 0 10px 1px var(--last-glow);
+  animation:lastflash .55s ease-out 1;
+}
+@keyframes lastflash{0%{opacity:.3}100%{opacity:1}}
 .sq .pc{
   position:absolute; left:1%; top:0.5%; width:98%; height:98%;
   z-index:2;
@@ -453,8 +552,18 @@ button{font-family:inherit}
 .sq.sel .pc{transform:scale(1.07)}
 .sq.sel{box-shadow:inset 0 0 0 3px var(--gray)}
 .sq.sel.c{box-shadow:inset 0 0 0 3px var(--opp)}
-.sq.chk{background:rgba(226,88,107,.32); animation:chkbg 1.15s ease-in-out infinite}
-@keyframes chkbg{0%,100%{background:rgba(226,88,107,.2)}50%{background:rgba(226,88,107,.42)}}
+/* 체크 경고 — 킹 칸에 크림슨 테두리가 콩콩 뛰며 깜박인다 */
+.sq.chk{background:var(--chk-soft2); animation:chkbg 1.05s ease-in-out infinite}
+.sq.chk::after{
+  content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+  border-radius:7px;
+  box-shadow:inset 0 0 0 3.5px var(--chk-ring),
+             inset 0 0 16px 3px var(--chk-glow),
+             0 0 12px 2px var(--chk-glow);
+  animation:chkring 1.05s ease-in-out infinite;
+}
+@keyframes chkbg{0%,100%{background:var(--chk-soft)}50%{background:var(--chk-soft2)}}
+@keyframes chkring{0%,100%{opacity:.7; transform:scale(.98)}50%{opacity:1; transform:scale(1)}}
 .sq.land .pc{animation:land .3s cubic-bezier(.3,1.5,.6,1)}
 @keyframes land{0%{transform:scale(.88)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .bdg{
@@ -692,6 +801,7 @@ button{font-family:inherit}
 .settm{display:grid; gap:6px; margin-bottom:10px}
 .settm .lbl{font-size:10.5px; font-weight:700; color:var(--ink-3); text-align:left; padding-left:2px}
 .settm .pills{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
+.settm .pills.two{grid-template-columns:repeat(2,1fr)}
 .settm .pill{font-size:11px; padding:7px 2px; text-align:center}
 
 /* 게임 바 컴팩트 아이콘 */
@@ -719,6 +829,25 @@ button{font-family:inherit}
 
 /* ---------- 도감 품종 줄 ---------- */
 .lgbreeds{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:0 0 12px}
+/* 도감 탭 */
+.lgtabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0 0 10px}
+.lgtab{
+  font-family:inherit; font-size:11.5px; font-weight:800; letter-spacing:-.3px;
+  padding:8px 4px; border-radius:11px; cursor:pointer;
+  background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-3);
+  -webkit-tap-highlight-color:transparent;
+}
+.lgtab.active{background:var(--gray-soft); border-color:var(--gray); color:var(--ink)}
+.rulecard{
+  display:flex; gap:9px; text-align:left;
+  padding:10px 11px; border-radius:14px;
+  background:var(--card-2); border:1px solid var(--line-2);
+}
+.rulecard .ri{flex:none; font-size:19px; line-height:1.15; filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
+.rulecard .rt{min-width:0}
+.rulecard b{display:block; font-size:12px; letter-spacing:-.25px; margin-bottom:3px}
+.rulecard p{margin:0; font-size:10.8px; line-height:1.55; color:var(--ink-2); text-align:left}
+.rulecard .ex{display:inline-block; margin-top:4px; font-size:10px; font-weight:700; color:var(--ink-3)}
 .lgb{display:flex; align-items:center; gap:4px; padding:4px 5px; border-radius:10px; background:var(--card-2); border:1px solid var(--line-2); min-width:0}
 .lgb .pc{width:25px;height:25px; flex:none}
 .lgb i{font-style:normal; font-size:9px; font-weight:700; color:var(--ink-2); letter-spacing:-.4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -767,15 +896,6 @@ button{font-family:inherit}
 .mdlegend .ring{width:8px; height:8px; border-radius:50%; border:2px solid var(--danger); display:inline-block}
 .mdlegend .arr{color:var(--team-me); font-weight:700}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3f5b45">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="고양이 체스">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
 </head>
 <body data-skin="holo" data-opp="cream">
 
@@ -906,13 +1026,16 @@ button{font-family:inherit}
   <section class="sec" id="friendSec" aria-label="온라인 친구 대전" hidden>
     <div class="sech"><b>🌐 온라인 친구 대전</b><span>4자리 코드로 만나요</span></div>
     <div id="netStatic" hidden>
-      <p class="netstatic">온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.</p>
+      <p class="netstatic">온라인 친구 대전을 쓰려면 인터넷 연결이 필요해요. 연결을 확인한 뒤 다시 열어 주세요.</p>
     </div>
     <div id="netLive" hidden>
       <div id="netRoom" hidden>
         <div class="netcode"><span>방 코드</span><b id="netRoomCode">0000</b></div>
         <p class="netmsg" id="netRoomMsg">친구가 코드를 넣으면 바로 시작해요.</p>
-        <div class="netfield"><button class="btn" id="netCancel" type="button">방 나가기</button></div>
+        <div class="netfield">
+          <button class="btn" id="netCopy" type="button">📋 코드 복사</button>
+          <button class="btn" id="netCancel" type="button">방 나가기</button>
+        </div>
       </div>
       <div id="netStart" hidden>
         <div class="netfield"><button class="btn primary" id="netCreate" type="button">🎲 방 만들기</button></div>
@@ -922,7 +1045,7 @@ button{font-family:inherit}
         </div>
       </div>
       <p class="netmsg" id="netMsg" hidden></p>
-      <p class="hint">친구는 피클 앱에서 이 앱을 ⋯ → 공유 → 초대 로 함께 연 다음, 위 코드를 넣으면 이어서 둘 수 있어요.</p>
+      <p class="hint">친구에게 4자리 코드만 알려 주면돼요. 서로 다른 폰에서 바로 둘 수 있어요.</p>
     </div>
   </section>
 
@@ -933,6 +1056,7 @@ button{font-family:inherit}
       <button class="opt" id="skinBtn" type="button"><span class="oi">🎨</span>판 색<span class="ov" id="skinV">홀로</span></button>
       <button class="opt" id="legendBtn" type="button"><span class="oi">📖</span>냥이 도감<span class="ov">보기</span></button>
       <button class="opt" id="soundBtn2" type="button"><span class="oi" id="soundIc">🔊</span>소리<span class="ov" id="soundV">켜짐</span></button>
+      <button class="opt" id="moveSfxBtn" type="button"><span class="oi">🐾</span>이동 소리<span class="ov" id="moveSfxV">체스 말</span></button>
     </div>
   </section>
 
@@ -965,6 +1089,7 @@ button{font-family:inherit}
     </div>
     <div class="boardbox">
       <div class="board" id="board" role="grid" aria-label="체스판"></div>
+      <div class="chkbadge" id="chkBadge" aria-hidden="true">CHECK!</div>
     </div>
     <div class="seatrow mine" id="seatMe">
       <div class="avatar" id="meAva"><img class="pc w" id="meKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
@@ -1014,12 +1139,14 @@ button{font-family:inherit}
   </div>
 </div>
 
+<div class="mateflash" id="mateFlash" aria-hidden="true"></div>
 <div class="ovl" id="endOvl" hidden>
   <div class="fxwrap" id="fxWrap" hidden><canvas id="fxCanvas"></canvas></div>
   <div class="ovlcard">
     <div class="endcrown" id="endCrown" aria-hidden="true">👑</div>
     <div class="ovlbanner" id="endBanner"></div>
     <div class="ovlbody">
+      <div class="endcall" id="endCall" hidden>🐾 체크메이트다 냥!!</div>
       <h2 id="endTitle">체크메이트</h2>
       <p id="endText">먼지 왕국 승리!</p>
       <p class="endline" id="endLine" hidden></p>
@@ -1034,9 +1161,16 @@ button{font-family:inherit}
   <div class="ovlcard">
     <div class="ovlbody">
       <h2>냥이 도감</h2>
-      <p>기물을 누르면 움직일 수 있는 칸을 보여줘요</p>
-      <div class="lgbreeds" id="lgBreeds"></div>
-      <div class="lglist" id="lgList"></div>
+      <p id="legendSub">기물을 누르면 움직일 수 있는 칸을 보여줘요</p>
+      <div class="lgtabs" role="tablist" aria-label="도감 탭">
+        <button class="lgtab active" type="button" data-lgt="pieces" role="tab" aria-selected="true">🐾 기물 움직임</button>
+        <button class="lgtab" type="button" data-lgt="rules" role="tab" aria-selected="false">📜 체스 기본 룰</button>
+      </div>
+      <div id="lgPieces">
+        <div class="lgbreeds" id="lgBreeds"></div>
+        <div class="lglist" id="lgList"></div>
+      </div>
+      <div id="lgRules" class="lglist" hidden></div>
       <button class="btn" id="legendClose" type="button">닫기</button>
     </div>
   </div>
@@ -1054,6 +1188,13 @@ button{font-family:inherit}
           <button class="pill" type="button" data-tm2="3">3분</button>
           <button class="pill" type="button" data-tm2="5">5분</button>
           <button class="pill" type="button" data-tm2="10">10분</button>
+        </div>
+      </div>
+      <div class="settm">
+        <div class="lbl">🐾 기물 이동 소리</div>
+        <div class="pills two" id="setMoveSfx">
+          <button class="pill" type="button" data-msfx="wood">🪵 체스 말 소리</button>
+          <button class="pill" type="button" data-msfx="cat">🐾 고양이 소리</button>
         </div>
       </div>
       <div class="setrow">
@@ -2245,6 +2386,7 @@ var clockLast = 0;
 var clockHold = false;           /* 규칙 보는 동안 시계 멈춤 */
 var bubbleOn = true;
 var bgmOn = true;
+var moveSfxStyle = 'wood';        /* 'wood' | 'cat' — 기물 이동 소리 */
 var screen = 'home';              /* 'home' | 'setup' | 'game' */
 var seat = 'w';                  /* 친구 대전에서 내 쪽 */
 
@@ -2258,7 +2400,10 @@ var NET = {
   movesApplied: 0,
   timer: 0,
   busy: false,
-  pending: null
+  pending: null,
+  transport: null,        /* 'api' (피클 백엔드) | 'peer' (WebRTC P2P) */
+  breeds: null,
+  joinTimer: 0
 };
 
 var cells = [];
@@ -2381,10 +2526,136 @@ function sfx(kind){
   else if (kind === 'capture'){ tone(330, 0, 0.10, 'triangle', 0.10); tone(190, 0.06, 0.16, 'sine', 0.09); }
   else if (kind === 'castle'){ tone(440, 0, 0.08, 'sine', 0.07); tone(590, 0.07, 0.12, 'sine', 0.07); }
   else if (kind === 'promote'){ tone(520, 0, 0.09, 'sine', 0.07); tone(700, 0.07, 0.09, 'sine', 0.07); tone(880, 0.14, 0.16, 'sine', 0.07); }
-  else if (kind === 'check'){ tone(760, 0, 0.11, 'square', 0.05); tone(920, 0.10, 0.14, 'square', 0.045); }
+  else if (kind === 'check'){
+    /* 경보 종 — 짧게 두 번 울리고 낮게 한 번 깔린다 */
+    tone(988, 0, 0.10, 'square', 0.055);
+    tone(1319, 0.09, 0.10, 'square', 0.05);
+    tone(988, 0.19, 0.17, 'square', 0.05);
+    tone(160, 0.19, 0.20, 'triangle', 0.055);
+  }
   else if (kind === 'win'){ tone(523, 0, 0.14, 'sine', 0.09); tone(659, 0.12, 0.14, 'sine', 0.09); tone(784, 0.24, 0.24, 'sine', 0.10); }
   else if (kind === 'lose'){ tone(392, 0, 0.16, 'sine', 0.08); tone(311, 0.14, 0.18, 'sine', 0.08); tone(233, 0.28, 0.28, 'sine', 0.08); }
   else if (kind === 'draw'){ tone(440, 0, 0.16, 'sine', 0.07); tone(440, 0.16, 0.22, 'sine', 0.06); }
+}
+
+/* ---------- 야옹~ (Web Audio로 만드는 고양이 울음) ---------- */
+function meow(base, vol, len){
+  if (!soundOn) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+  } catch(e){ return; }
+  var t0 = actx.currentTime + 0.015;
+  base = base || 640;
+  vol = (typeof vol === 'number') ? vol : 1;
+  len = (typeof len === 'number') ? len : 1;
+  var a1 = t0 + 0.09 * len, a2 = t0 + 0.24 * len, a3 = t0 + 0.48 * len, tEnd = t0 + 0.58 * len;
+  try {
+    var o = actx.createOscillator(), g = actx.createGain();
+    var lp = actx.createBiquadFilter();
+    var f1 = actx.createBiquadFilter();   /* '야' 하는 밝은 포먼트 */
+    var f2 = actx.createBiquadFilter();   /* '옹' 하는 둥근 포먼트 */
+    var lfo = actx.createOscillator(), lg = actx.createGain();
+
+    o.type = 'sawtooth';
+    var fr = o.frequency;
+    fr.setValueAtTime(base * 0.82, t0);
+    fr.exponentialRampToValueAtTime(base * 1.24, a1);          /* 야- */
+    fr.exponentialRampToValueAtTime(base * 1.05, a2);
+    fr.exponentialRampToValueAtTime(base * 0.72, a3);          /* -옹 */
+
+    lfo.frequency.setValueAtTime(18, t0);
+    lg.gain.setValueAtTime(base * 0.03, t0);                   /* 살짝 떨리는 목소리 */
+    lfo.connect(lg); lg.connect(fr);
+
+    f1.type = 'bandpass';
+    f1.frequency.setValueAtTime(base * 1.9, t0);
+    f1.frequency.linearRampToValueAtTime(base * 1.35, a3);
+    f1.Q.setValueAtTime(3.4, t0);
+    f2.type = 'bandpass';
+    f2.frequency.setValueAtTime(base * 1.15, t0);
+    f2.frequency.linearRampToValueAtTime(base * 0.85, a3);
+    f2.Q.setValueAtTime(5.5, t0);
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2400, t0);
+
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.085 * vol, t0 + 0.05 * len);
+    g.gain.exponentialRampToValueAtTime(0.055 * vol, a2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.53 * len);
+
+    o.connect(f1); o.connect(f2);
+    f1.connect(lp); f2.connect(lp);
+    lp.connect(g); g.connect(actx.destination);
+
+    o.start(t0); o.stop(tEnd);
+    lfo.start(t0); lfo.stop(tEnd);
+  } catch(e){}
+}
+
+/* ---------- 나무 체스 말 '톡' 소리 ---------- */
+var clackBuf = null;
+function clackNoise(){
+  if (!clackBuf){
+    var n = Math.floor(actx.sampleRate * 0.12) || 4000;
+    clackBuf = actx.createBuffer(1, n, actx.sampleRate);
+    var d = clackBuf.getChannelData(0);
+    for (var i=0;i<n;i++) d[i] = (Math.random()*2 - 1) * (1 - i/n);
+  }
+  return clackBuf;
+}
+function woodTap(freq, vol){
+  if (!soundOn) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+  } catch(e){ return; }
+  var t0 = actx.currentTime + 0.005;
+  vol = (typeof vol === 'number') ? vol : 0.10;
+  try {
+    var src = actx.createBufferSource(); src.buffer = clackNoise();
+    var bp = actx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(freq || 1800, t0);
+    bp.Q.setValueAtTime(1.1, t0);
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start(t0); src.stop(t0 + 0.10);
+
+    var o = actx.createOscillator(), og = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(185, t0);
+    o.frequency.exponentialRampToValueAtTime(120, t0 + 0.06);
+    og.gain.setValueAtTime(0.0001, t0);
+    og.gain.exponentialRampToValueAtTime(vol * 0.55, t0 + 0.005);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+    o.connect(og); og.connect(actx.destination);
+    o.start(t0); o.stop(t0 + 0.10);
+  } catch(e){}
+}
+
+/* ---------- 기물 이동 소리 — 설정에 따라 나무 소리 / 고양이 소리 ---------- */
+function moveSound(mv, captured){
+  if (moveSfxStyle === 'cat'){
+    if (mv.promo){ sfx('promote'); meow(700 + Math.random()*120, 0.55, 0.8); return; }
+    if (mv.castle){ meow(560 + Math.random()*80, 0.6, 1.05); return; }
+    if (captured){ meow(400 + Math.random()*70, 0.75, 0.9); return; }
+    /* 냐~ / 야옹~ 를 번갈아, 조금씩 다르게 */
+    if (Math.random() < 0.5) meow(520 + Math.random()*170, 0.55, 0.62);
+    else meow(600 + Math.random()*140, 0.5, 1.0);
+    return;
+  }
+  if (mv.castle){ sfx('castle'); woodTap(1750, 0.07); return; }
+  if (mv.promo){ sfx('promote'); return; }
+  if (captured){ sfx('capture'); woodTap(1350, 0.11); return; }
+  woodTap(1650 + Math.random()*600, 0.09);
 }
 
 /* ---------- 기물 이미지 도우미 ---------- */
@@ -2435,6 +2706,7 @@ function buildBoard(){
 }
 
 function onBoardClick(ev){
+  bgmKick();
   var t = ev.target;
   while (t && t !== elBoard && !(t.getAttribute && t.getAttribute('data-i') !== null)) t = t.parentNode;
   if (!t || t === elBoard) return;
@@ -2615,6 +2887,30 @@ function syncSoundBtns(){
   var sb = document.getElementById('setBubble');
   if (sb) sb.textContent = '냥이 말풍선 · ' + (bubbleOn ? '켜짐' : '꺼짐');
   syncBgmBtns();
+  syncMoveSfx();
+}
+
+/* ---------- 기물 이동 소리 설정 ---------- */
+function syncMoveSfx(){
+  var ps = document.querySelectorAll('#setMoveSfx .pill');
+  for (var i=0;i<ps.length;i++){
+    ps[i].className = 'pill' + (ps[i].getAttribute('data-msfx') === moveSfxStyle ? ' active' : '');
+  }
+  var v = document.getElementById('moveSfxV');
+  if (v) v.textContent = (moveSfxStyle === 'cat') ? '고양이' : '체스 말';
+}
+function setMoveSfx(style, preview){
+  moveSfxStyle = (style === 'cat') ? 'cat' : 'wood';
+  lsSet('catchess_movesfx', moveSfxStyle);
+  syncMoveSfx();
+  if (preview){
+    if (moveSfxStyle === 'cat') meow(560, 0.7, 0.85);
+    else woodTap(1750, 0.10);
+  }
+}
+function toggleMoveSfx(){
+  setMoveSfx(moveSfxStyle === 'cat' ? 'wood' : 'cat', true);
+  sfx('tap');
 }
 
 /* =====================================================================
@@ -2693,6 +2989,18 @@ function bgmStart(){
 function bgmPause(){
   if (!bgmEl) return;
   try { bgmEl.pause(); } catch(e){}
+}
+/* 모바일 WebView·Chrome 자동재생 정책: 탭 이벤트 안에서 곧바로 play()를 부른다 */
+function bgmKick(){
+  if (!bgmOn) return;
+  if (!bgmEl) bgmInit();
+  if (!bgmEl) return;
+  try {
+    if (bgmEl.paused){
+      var p = bgmEl.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+  } catch(e){}
 }
 function toggleBgm(){
   bgmOn = !bgmOn;
@@ -3101,6 +3409,44 @@ function renderBoard(){
   landSq = -1;
 }
 
+/* ---------- 체크 경고 배지 ---------- */
+var chkBadgeEl = null, chkBadgeTimer = 0;
+function flashCheck(){
+  if (!chkBadgeEl) chkBadgeEl = document.getElementById('chkBadge');
+  if (!chkBadgeEl) return;
+  /* 체크 당한 킹을 가리지 않도록 반대쪽 가장자리에 띄운다 */
+  var chkSq = document.querySelector('.sq.chk');
+  var row = chkSq ? (parseInt(chkSq.getAttribute('data-i'), 10) >> 3) : 7;
+  chkBadgeEl.classList.toggle('low', row < 4);
+  chkBadgeEl.classList.remove('on');
+  void chkBadgeEl.offsetWidth;   /* 애니메이션을 처음부터 다시 */
+  chkBadgeEl.classList.add('on');
+  clearTimeout(chkBadgeTimer);
+  chkBadgeTimer = setTimeout(function(){ chkBadgeEl.classList.remove('on'); }, 1800);
+  if (soundOn && navigator.vibrate){ try { navigator.vibrate([0, 42, 64, 42]); } catch(e){} }
+}
+function hideCheckBadge(){
+  clearTimeout(chkBadgeTimer);
+  if (chkBadgeEl) chkBadgeEl.classList.remove('on');
+}
+
+/* ---------- 체크메이트 냥! 배너 ---------- */
+var mateFlashEl = null, mateTimer = 0;
+function flashMate(text, win){
+  if (!mateFlashEl) mateFlashEl = document.getElementById('mateFlash');
+  if (!mateFlashEl) return;
+  mateFlashEl.textContent = text;
+  mateFlashEl.className = 'mateflash' + (win ? '' : ' lose');
+  void mateFlashEl.offsetWidth;
+  mateFlashEl.classList.add('on');
+  clearTimeout(mateTimer);
+  mateTimer = setTimeout(function(){ mateFlashEl.classList.remove('on'); }, 2700);
+}
+function hideMateFlash(){
+  clearTimeout(mateTimer);
+  if (mateFlashEl) mateFlashEl.classList.remove('on');
+}
+
 function renderHud(){
   var el = document.getElementById('hud');
   var t1 = document.getElementById('st1'), t2 = document.getElementById('st2');
@@ -3246,10 +3592,7 @@ function commitMove(mv, fromNet){
   landSq = mv.to;
   sel = -1; selMoves = [];
 
-  if (mv.castle) sfx('castle');
-  else if (mv.promo) sfx('promote');
-  else if (captured) sfx('capture');
-  else sfx('move');
+  moveSound(mv, captured);
 
   renderGame();
   if (!fromNet && mode !== 'friend') saveGame();
@@ -3258,7 +3601,7 @@ function commitMove(mv, fromNet){
   var res = statusOf(st);
   var checked = inCheck(st);
   if (res !== 'play'){ endGame(res, !fromNet); return; }
-  if (checked) sfx('check');
+  if (checked){ sfx('check'); flashCheck(); setTimeout(function(){ meow(560); }, 190); }
   if (!fromNet && mode === 'ai' && st.turn === 'b') scheduleAI();
   onMoveLine(mover, captured, checked, res);
 }
@@ -3388,6 +3731,18 @@ function endGame(result, count, winOverride){
   banner.appendChild(mkPc('p', bc));
   document.getElementById('endTitle').textContent = title;
   document.getElementById('endText').textContent = text;
+  var callEl = document.getElementById('endCall');
+  if (callEl){
+    var isMate = (result === 'mate');
+    callEl.hidden = !isMate;
+    if (isMate){
+      var won = (winner === meColor());
+      callEl.className = 'endcall' + (won ? ' win' : '');
+      callEl.textContent = won ? '🐾 체크메이트다 냥!!' : '🐾 체크메이트를 받아라 냥!!';
+      flashMate(callEl.textContent, won);
+      setTimeout(function(){ meow(won ? 720 : 520); }, 260);
+    }
+  }
   var lineEl = document.getElementById('endLine');
   if (lineEl){
     lineEl.hidden = !(mode === 'ai' && catLine);
@@ -3415,8 +3770,10 @@ function newGame(){
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
   fxStop();
+  hideCheckBadge();
+  hideMateFlash();
   resetClocks();
-  sfx('move');
+  sfx(moveSfxStyle === 'cat' ? 'tap' : 'move');
   renderGame();
   saveGame();
 }
@@ -3438,6 +3795,7 @@ function undo(){
   document.getElementById('endOvl').hidden = true;
   fxStop();
   renderGame();
+  if (inCheck(st) && !over) flashCheck();
   saveGame();
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
 }
@@ -3446,6 +3804,7 @@ function undo(){
 function startGame(){
   newGame();
   showScreen('game');
+  meow(620);
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
   if (mode === 'ai'){
     var tok = gameToken;
@@ -3483,6 +3842,7 @@ function resumeGame(){
   clockLast = nowMs();
   showScreen('game');
   renderGame();
+  if (inCheck(st)) flashCheck();
   if (mode === 'ai' && st.turn === 'b') scheduleAI();
 }
 
@@ -3519,9 +3879,10 @@ function netMsg(text, isErr){
   el.className = 'netmsg' + (isErr ? ' err' : '');
 }
 function netProbe(cb){
-  var done = function(ok){
+  var done = function(ok, transport){
     NET.available = ok;
     NET.checked = true;
+    if (ok) NET.transport = transport || 'api';
     renderFriendPanel();
     if (cb) cb(ok);
   };
@@ -3530,9 +3891,204 @@ function netProbe(cb){
   try {
     fetch('api/ping', {cache: 'no-store', signal: ctl ? ctl.signal : undefined})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-      .then(function(j){ clearTimeout(t); done(!!(j && j.ok)); })
-      .catch(function(){ clearTimeout(t); done(false); });
-  } catch(e){ clearTimeout(t); done(false); }
+      .then(function(j){
+        clearTimeout(t);
+        if (j && j.ok){ done(true, 'api'); return; }
+        loadPeerJS(function(pok){ done(pok, 'peer'); });
+      })
+      .catch(function(){ clearTimeout(t); loadPeerJS(function(pok){ done(pok, 'peer'); }); });
+  } catch(e){ clearTimeout(t); loadPeerJS(function(pok){ done(pok, 'peer'); }); }
+}
+
+/* ---------- WebRTC P2P (PeerJS) — 피클 밖 단독 배포용 ---------- */
+var PEER_PREFIX = 'catchess-v1-';
+var peerObj = null, peerConn = null, peerLoadState = 0;
+function loadPeerJS(cb){
+  if (window.Peer){ peerLoadState = 1; return cb(true); }
+  if (peerLoadState === 2) return cb(false);
+  if (peerLoadState === 3){
+    var waited = 0;
+    var iv = setInterval(function(){
+      waited += 150;
+      if (window.Peer){ clearInterval(iv); cb(true); }
+      else if (peerLoadState === 2 || waited > 9500){ clearInterval(iv); cb(!!window.Peer); }
+    }, 150);
+    return;
+  }
+  peerLoadState = 3;
+  var fired = false;
+  var done = function(ok){
+    if (fired) return;
+    fired = true;
+    peerLoadState = ok ? 1 : 0;    /* 실패하면 다음에 다시 시도 */
+    cb(ok);
+  };
+  var s = document.createElement('script');
+  s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  s.async = true;
+  s.onload = function(){ done(!!window.Peer); };
+  s.onerror = function(){ done(false); };
+  document.head.appendChild(s);
+  setTimeout(function(){ done(!!window.Peer); }, 9500);
+}
+function peerDestroy(){
+  clearTimeout(NET.joinTimer);
+  NET.joinTimer = 0;
+  try { if (peerConn) peerConn.close(); } catch(e){}
+  try { if (peerObj) peerObj.destroy(); } catch(e){}
+  peerConn = null; peerObj = null;
+}
+function peerSend(obj){
+  try { if (peerConn && peerConn.open) peerConn.send(obj); } catch(e){}
+}
+function peerNewCode(){
+  return String(Math.floor(1000 + Math.random() * 9000));
+}
+function peerCreate(tries){
+  tries = tries || 0;
+  if (NET.busy) return;
+  NET.busy = true;
+  netMsg('방을 준비하는 중이에요...');
+  loadPeerJS(function(ok){
+    if (!ok){
+      NET.busy = false;
+      netMsg('온라인 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      return;
+    }
+    peerDestroy();
+    var code = peerNewCode();
+    var id = PEER_PREFIX + code;
+    try { peerObj = new Peer(id, {debug: 0}); }
+    catch(e){ NET.busy = false; netMsg('방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.', true); return; }
+    peerObj.on('open', function(){
+      NET.transport = 'peer';
+      NET.code = code;
+      NET.seat = 'w';
+      NET.breeds = {w: playerBreed, b: opponent};
+      NET.room = {code: code, status: 'waiting', breeds: NET.breeds, moves: [], side: 'w'};
+      NET.movesApplied = 0;
+      NET.busy = false;
+      netMsg('');
+      refreshSetup();
+    });
+    peerObj.on('connection', function(conn){
+      if (peerConn && peerConn.open){ try { conn.close(); } catch(e){} return; }
+      peerConn = conn;
+      peerWire();
+    });
+    peerObj.on('error', function(err){
+      NET.busy = false;
+      var type = err && err.type;
+      if (type === 'unavailable-id' && tries < 4){ peerCreate(tries + 1); return; }
+      if (type === 'network' || type === 'server-error' || type === 'socket-error'){
+        netMsg('온라인 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      } else if (type !== 'peer-unavailable'){
+        netMsg('방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.', true);
+      }
+      if (!NET.code) peerDestroy();
+    });
+  });
+}
+function peerJoin(code){
+  if (NET.busy) return;
+  NET.busy = true;
+  netMsg('친구 방에 연결하는 중이에요...');
+  loadPeerJS(function(ok){
+    if (!ok){
+      NET.busy = false;
+      netMsg('온라인 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      return;
+    }
+    peerDestroy();
+    try { peerObj = new Peer(null, {debug: 0}); }
+    catch(e){ NET.busy = false; netMsg('연결하지 못했어요. 잠시 뒤 다시 해 보세요.', true); return; }
+    peerObj.on('open', function(){
+      NET.seat = 'b';
+      NET.transport = 'peer';
+      try { peerConn = peerObj.connect(PEER_PREFIX + code, {reliable: true}); }
+      catch(e){ NET.busy = false; netMsg('연결하지 못했어요. 잠시 뒤 다시 해 보세요.', true); return; }
+      peerWire();
+      NET.joinTimer = setTimeout(function(){
+        if (NET.code) return;
+        NET.busy = false;
+        netMsg('그 코드의 방을 찾지 못했어요. 코드를 다시 확인해 주세요.', true);
+        peerDestroy();
+        refreshSetup();
+      }, 12000);
+    });
+    peerObj.on('error', function(err){
+      NET.busy = false;
+      var type = err && err.type;
+      netMsg(type === 'peer-unavailable' ? '그 코드의 방이 없어요. 코드를 다시 확인해 주세요.'
+        : '들어가지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      peerDestroy();
+      refreshSetup();
+    });
+  });
+}
+function peerWire(){
+  var conn = peerConn;
+  if (!conn) return;
+  var hostBegin = function(){
+    if (NET.seat !== 'w' || !NET.code) return;
+    if (NET.room && NET.room.status === 'playing') return;
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: 'w'};
+    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds});
+    enterNetGame();
+  };
+  conn.on('open', hostBegin);
+  if (conn.open) setTimeout(hostBegin, 0);
+  conn.on('data', function(msg){ peerOnData(msg); });
+  conn.on('close', function(){
+    clearTimeout(NET.joinTimer);
+    var was = NET.code;
+    NET.code = null; NET.room = null; NET.movesApplied = 0; NET.busy = false;
+    if (was && inGame && !over){
+      endGame('left', false, null);
+    } else {
+      netMsg('친구와의 연결이 끝났어요.', true);
+      refreshSetup();
+    }
+  });
+  conn.on('error', function(){});
+}
+function peerOnData(msg){
+  if (!msg || !msg.t) return;
+  if (msg.t === 'welcome'){
+    clearTimeout(NET.joinTimer);
+    NET.joinTimer = 0;
+    NET.code = msg.code || NET.code;
+    NET.transport = 'peer';
+    NET.seat = 'b';
+    NET.breeds = msg.breeds || null;
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: 'b'};
+    NET.movesApplied = 0;
+    NET.busy = false;
+    netMsg('');
+    enterNetGame();
+    return;
+  }
+  if (msg.t === 'move'){
+    if (!inGame || over) return;
+    var mv = {from: msg.from, to: msg.to};
+    if (msg.promo) mv.promo = msg.promo;
+    commitMove(mv, true);
+    NET.movesApplied++;
+    return;
+  }
+  if (msg.t === 'finish'){
+    if (!over) endGame(msg.result || 'draw', false, msg.winner || null);
+    return;
+  }
+  if (msg.t === 'rematch'){
+    if (NET.code){ enterNetGame(); }
+    return;
+  }
+  if (msg.t === 'bye'){
+    if (!over) endGame('left', false, null);
+    else netMsg('친구가 방을 나갔어요.', true);
+    return;
+  }
 }
 var NET_NOTE = '온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.';
 function renderFriendPanel(){
@@ -3567,6 +4123,7 @@ function renderFriendPanel(){
 }
 function netCreate(){
   if (NET.busy) return;
+  if (NET.transport === 'peer'){ peerCreate(); return; }
   NET.busy = true;
   netMsg('');
   netPost('api/room/create', {wBreed: playerBreed, bBreed: opponent})
@@ -3586,6 +4143,7 @@ function netJoin(){
   var code = (input ? input.value : '').replace(/\D/g, '');
   if (code.length !== 4){ netMsg('4자리 코드를 넣어 주세요.', true); return; }
   if (NET.busy) return;
+  if (NET.transport === 'peer'){ peerJoin(code); return; }
   NET.busy = true;
   netMsg('');
   netPost('api/room/join', {code: code})
@@ -3608,6 +4166,18 @@ function netJoin(){
 }
 function netLeave(silent){
   stopNetPoll();
+  if (NET.transport === 'peer'){
+    peerSend({t: 'bye'});
+    peerDestroy();
+    NET.code = null;
+    NET.room = null;
+    NET.movesApplied = 0;
+    NET.seat = 'w';
+    NET.breeds = null;
+    NET.busy = false;
+    if (!silent) refreshSetup();
+    return;
+  }
   if (NET.code){
     netPost('api/room/leave', {code: NET.code}).catch(function(){});
   }
@@ -3618,6 +4188,12 @@ function netLeave(silent){
   if (!silent) refreshSetup();
 }
 function netRematch(){
+  if (NET.transport === 'peer'){
+    if (!NET.code){ peerCreate(); return; }
+    peerSend({t: 'rematch'});
+    enterNetGame();
+    return;
+  }
   var old = NET.code;
   stopNetPoll();
   if (old) netPost('api/room/leave', {code: old}).catch(function(){});
@@ -3647,6 +4223,7 @@ function enterNetGame(){
   document.getElementById('endOvl').hidden = true;
   showScreen('game');
   renderGame();
+  if (NET.transport === 'peer'){ netMsg(''); return; }
   startNetPoll();
   netSync();
 }
@@ -3661,6 +4238,10 @@ function netSendMove(mv){
   if (!NET.code) return;
   var ply = NET.movesApplied;
   NET.movesApplied = ply + 1;
+  if (NET.transport === 'peer'){
+    peerSend({t: 'move', from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply});
+    return;
+  }
   NET.busy = true;
   var p = netPost('api/room/move', {code: NET.code, from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply})
     .then(function(j){
@@ -3673,6 +4254,10 @@ function netSendMove(mv){
 }
 function netFinish(result, winner){
   if (!NET.code) return;
+  if (NET.transport === 'peer'){
+    peerSend({t: 'finish', result: result, winner: winner || null});
+    return;
+  }
   var code = NET.code;
   var send = function(){
     netPost('api/room/finish', {code: code, result: result, winner: winner || null}).catch(function(){});
@@ -3755,7 +4340,7 @@ function rebuildFromRoom(room){
 /* =====================================================================
    버튼 · 시작
    ===================================================================== */
-document.getElementById('startBtn').addEventListener('click', function(){ sfx('tap'); startGame(); });
+document.getElementById('startBtn').addEventListener('click', function(){ sfx('tap'); bgmKick(); startGame(); });
 document.getElementById('resumeBtn').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
 document.getElementById('undoBtn').addEventListener('click', undo);
 document.getElementById('resignBtn').addEventListener('click', function(){
@@ -3794,6 +4379,14 @@ function toggleSound(){
 document.getElementById('sSound').addEventListener('click', toggleSound);
 document.getElementById('soundBtn2').addEventListener('click', toggleSound);
 document.getElementById('setSound').addEventListener('click', toggleSound);
+document.getElementById('moveSfxBtn').addEventListener('click', toggleMoveSfx);
+var msBtns = document.querySelectorAll('#setMoveSfx .pill');
+for (var msi=0; msi<msBtns.length; msi++){
+  msBtns[msi].addEventListener('click', function(){
+    setMoveSfx(this.getAttribute('data-msfx'), true);
+    sfx('tap');
+  });
+}
 
 function toggleSkin(){
   skin = (skin === 'holo') ? 'wood' : 'holo';
@@ -3829,7 +4422,11 @@ var segBtns = document.querySelectorAll('.segbtn');
 for (var si=0; si<segBtns.length; si++){
   segBtns[si].addEventListener('click', function(){
     var m = this.getAttribute('data-mode');
-    if (m === mode) return;
+    bgmKick();
+    if (m === mode){
+      if (m === 'friend' && !NET.available) netProbe();   /* 연결이 실패했으면 다시 시도 */
+      return;
+    }
     if (mode === 'friend' && NET.code) netLeave(true);
     mode = m;
     if (mode === 'ai' || mode === '2p') lsSet('catchess_mode', mode);
@@ -3897,8 +4494,7 @@ document.getElementById('homeSet').addEventListener('click', function(){
   syncSoundBtns();
   syncSetTimers();
   document.getElementById('setOvl').hidden = false;
-});
-document.getElementById('homeResume').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
+});document.getElementById('homeResume').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
 document.getElementById('homeBgm').addEventListener('click', toggleBgm);
 document.getElementById('homeSfx').addEventListener('click', toggleSound);
 document.getElementById('bgmBtn').addEventListener('click', toggleBgm);
@@ -3934,6 +4530,33 @@ document.getElementById('netCancel').addEventListener('click', function(){
   sfx('tap');
   netLeave(false);
   netMsg('');
+});
+var copyBtn = document.getElementById('netCopy');
+if (copyBtn) copyBtn.addEventListener('click', function(){
+  sfx('tap');
+  var el = document.getElementById('netRoomCode');
+  var code = NET.code || (el ? el.textContent : '');
+  var done = function(){ netMsg('코드 ' + code + ' 를 복사했어요! 친구에게 붙여넣어 보내 주세요.'); };
+  var fallback = function(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      if (ok) done(); else netMsg('방 코드: ' + code, false);
+    } catch(e){ netMsg('방 코드: ' + code, false); }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else fallback();
+  } catch(e){ fallback(); }
 });
 var netLeaveBtn = document.getElementById('setNetLeave');
 if (netLeaveBtn) netLeaveBtn.addEventListener('click', function(){
@@ -4007,6 +4630,56 @@ function buildLegend(){
       list.appendChild(item);
     })(LG_ORDER[i]);
   }
+}
+
+/* ---------- 도깜 2탭: 체스 기본 룰 ---------- */
+var CHESS_RULES = [
+  { i:'🎯', t:'게임 목표 — 체크 & 체크메이트',
+    p:'상대 킹을 공격하면 그게 바로 \'체크!\'예요. 체크를 받으면 킹을 피하거나, 공격하는 말을 잡거나, 사이를 막는 수만 둘 수 있어요. 도망갈 곳도 없고 막을 수도 없으면 \'체크메이트!\' 로 판이 끝나고 그때 이기는 거예요.',
+    x:'내 킹 칸이 빨갱게 빛나고 빨간 테두리가 콩콩 뛰면, 지금 내 킹이 위험하다는 뜻!' },
+  { i:'🔄', t:'차례와 기물 잡기',
+    p:'한 번에 한 수씩, 번갈아서 둬요. 먼지 왕국(흰색)이 먼저 시작해요. 내 기물이 움직일 수 있는 칸에 상대 기물이 있으면 그 칸으로 가서 잡을 수 있어요.',
+    x:'내 기물이 있는 칸으로는 갈 수 없어요. 그리고 한 번 눌러 보면 갈 수 있는 칸만 동그랗게 보여요!' },
+  { i:'🏰', t:'캐슬링 — 킹을 지키는 특수 이동',
+    p:'킹과 룩이 둘 다 한 번도 움직이지 않았고 그 사이가 비어 있으면, 한 수에 킹을 룩 쪽으로 2칸 보내고 룩을 킹 너머로 옮겨요. 한 번에 킹을 안전한 곳으로 피신시키는 거예요.',
+    x:'킹이 체크 중이거나, 지나가는 칸·도착 칸이 상대에게 위협받으면 캐슬링을 할 수 없어요.' },
+  { i:'👑', t:'폰 변신 & 무승부',
+    p:'폰이 상대 끝줄까지 가면 퀸·룩·비솝·나이트 중 하나로 변신해요(프로모션). 반대로 체크는 아닌데 둘 수 있는 수가 하나도 없으면 스테일메이트로 무승부가 돼요.',
+    x:'골키퍼 폰을 끝줄까지 몰고 가서 퀸으로 변신시키면 대역전할 수 있어요!' }
+];
+function buildRules(){
+  var box = document.getElementById('lgRules');
+  if (!box || box.getAttribute('data-built') === '1') return;
+  box.innerHTML = '';
+  for (var i=0;i<CHESS_RULES.length;i++){
+    var r = CHESS_RULES[i];
+    var card = document.createElement('div');
+    card.className = 'rulecard';
+    var ic = document.createElement('span'); ic.className = 'ri'; ic.textContent = r.i;
+    var tx = document.createElement('div'); tx.className = 'rt';
+    var b = document.createElement('b'); b.textContent = r.t;
+    var p = document.createElement('p'); p.textContent = r.p;
+    var ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = r.x;
+    tx.appendChild(b); tx.appendChild(p); tx.appendChild(ex);
+    card.appendChild(ic); card.appendChild(tx);
+    box.appendChild(card);
+  }
+  box.setAttribute('data-built', '1');
+}
+function showLegendTab(which){
+  var pieces = document.getElementById('lgPieces');
+  var rules = document.getElementById('lgRules');
+  var tabs = document.querySelectorAll('.lgtab');
+  var isRules = (which === 'rules');
+  for (var i=0;i<tabs.length;i++){
+    var on = (tabs[i].getAttribute('data-lgt') === (isRules ? 'rules' : 'pieces'));
+    tabs[i].className = 'lgtab' + (on ? ' active' : '');
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (pieces) pieces.hidden = isRules;
+  if (rules){ rules.hidden = !isRules; if (isRules) buildRules(); }
+  var sub = document.getElementById('legendSub');
+  if (sub) sub.textContent = isRules ? '처음 두는 냥이도 바로 알 수 있는 체스 규칙이에요' : '기물을 누르면 움직일 수 있는 칸을 보여줘요';
 }
 
 /* ---------- 기물 이동 도해 ---------- */
@@ -4122,6 +4795,7 @@ function toggleDexRow(item, dg, t){
 }
 function openLegend(){
   buildLegend();
+  showLegendTab('pieces');
   document.getElementById('legendOvl').hidden = false;
   document.getElementById('setOvl').hidden = true;
   clockHold = inGame && !over;
@@ -4129,6 +4803,13 @@ function openLegend(){
 }
 document.getElementById('legendBtn').addEventListener('click', openLegend);
 document.getElementById('setLegend').addEventListener('click', openLegend);
+var lgTabs = document.querySelectorAll('.lgtab');
+for (var lti=0; lti<lgTabs.length; lti++){
+  lgTabs[lti].addEventListener('click', function(){
+    sfx('tap');
+    showLegendTab(this.getAttribute('data-lgt'));
+  });
+}
 document.getElementById('legendClose').addEventListener('click', function(){
   document.getElementById('legendOvl').hidden = true;
   clockHold = false;
@@ -4168,6 +4849,8 @@ function restore(){
   var bg = lsGet('catchess_bgm', null);
   if (bg === '0') bgmOn = false;
   if (bg === '1') bgmOn = true;
+  var ms = lsGet('catchess_movesfx', null);
+  if (ms === 'wood' || ms === 'cat') moveSfxStyle = ms;
   document.body.setAttribute('data-skin', skin);
   document.documentElement.setAttribute('data-wide', '');
 }
