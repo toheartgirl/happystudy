@@ -1706,7 +1706,7 @@ function openHanja(trad){
     '<div class="readrow">' +
       '<span class="hun">' + esc(h.hun + ' ' + h.eum) + '</span>' +
       '<span class="py">' + esc(h.pinyin) + '</span>' +
-      '<button class="spk" data-tts="' + esc(h.zhWords[0].w) + '" data-py="' + esc(h.zhWords[0].py) + '" aria-label="중국어 발음 듣기">🔊 발음</button>' +
+      '<button class="spk" data-tts="' + esc(h.simp) + '" data-py="' + esc(h.pinyin) + '" aria-label="' + esc(h.simp) + ' 중국어 발음 듣기">🔊 발음</button>' +
     '</div>' +
     '<div class="metagrid">' +
       '<span>부수 <b>' + esc(h.radical) + '</b> ' + esc(h.radicalKo) + '</span>' +
@@ -1875,7 +1875,7 @@ function makeHunQ(h, mode){
       id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
       ask: '이 한자의 훈음은?', promptKind: 'glyph', prompt: h.trad,
       options: opts, correct: opts.findIndex((o) => o.label === answer),
-      tts: h.zhWords[0].w, py: h.zhWords[0].py,
+      tts: h.simp, py: h.pinyin,
       expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 번체 ' + h.trad + ' / 간체 ' + h.simp + ' · ' + h.krWords[0]
     };
   }
@@ -1885,7 +1885,7 @@ function makeHunQ(h, mode){
     id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
     ask: '이 훈음의 한자는?', promptKind: 'text', prompt: h.hun + ' ' + h.eum,
     options: opts, correct: opts.findIndex((o) => o.label === h.trad),
-    tts: h.zhWords[0].w, py: h.zhWords[0].py,
+    tts: h.simp, py: h.pinyin,
     expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 활용 ' + h.krWords[0]
   };
 }
@@ -1921,7 +1921,7 @@ function makeTransQ(h, mode, poolOverride){
       id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
       ask: '이 번체자의 간체자는?', promptKind: 'glyph', prompt: h.trad,
       options: opts, correct: opts.findIndex((o) => o.label === h.simp),
-      tts: h.zhWords[0].w, py: h.zhWords[0].py,
+      tts: h.simp, py: h.pinyin,
       expl: h.trad + ' ↔ ' + h.simp + ' · ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · ' + h.grade
     };
   }
@@ -1931,7 +1931,7 @@ function makeTransQ(h, mode, poolOverride){
     id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
     ask: '이 간체자의 번체자는?', promptKind: 'glyph', prompt: h.simp,
     options: opts, correct: opts.findIndex((o) => o.label === h.trad),
-    tts: h.zhWords[0].w, py: h.zhWords[0].py,
+    tts: h.simp, py: h.pinyin,
     expl: h.simp + ' ↔ ' + h.trad + ' · ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · ' + h.grade
   };
 }
@@ -3299,20 +3299,24 @@ function renderWrong(){
   $('#wTools').hidden = list.length === 0;
   $('#wEmpty').style.display = list.length ? 'none' : '';
   $('#wStat').textContent = list.length ? (list.length + '문제 · 다시 풀면 지워져요') : '틀린 문제는 저절로 쌓여요';
-  $('#wList').innerHTML = list.map((it, idx) =>
-    '<div class="witem" data-idx="' + idx + '">' +
+  $('#wList').innerHTML = list.map((it, idx) => {
+    /* 한자 문제는 저장 시점과 상관없이 지금 글자 기준으로 발음한다(예전 저장분 포함) */
+    const hj = it.mode === 'idiom' ? null : HANJA.find((x) => x.trad === it.src);
+    const ttsText = hj ? hj.simp : (it.tts || '');
+    const pyText = hj ? hj.pinyin : (it.py || '');
+    return '<div class="witem" data-idx="' + idx + '">' +
       '<div class="wtop"><span class="wtag">' + esc(MODE_LABEL[it.mode] || '퀴즈') + '</span>' +
         '<span class="ask">' + esc(it.ask || '') + '</span></div>' +
       '<div class="wq">' + (it.mode === 'idiom' ? esc(it.prompt) : (String(it.prompt).length <= 1 ? esc(it.prompt) : '<span class="t">' + esc(it.prompt) + '</span>')) + '</div>' +
       '<div class="wa">내 답 <s>' + esc(it.chosen || '—') + '</s> → 정답 <b>' + esc(it.correct) + '</b></div>' +
       '<div class="wbtns">' +
         (it.mode === 'idiom'
-          ? '<button class="spk" data-tts="' + esc(it.tts || '') + '" data-py="' + esc(it.py || '') + '">🔊 발음</button>'
-          : '<button class="spk" data-tts="' + esc(it.tts || '') + '" data-py="' + esc(it.py || '') + '">🔊 <span class="py">' + esc(it.py || '') + '</span></button>') +
+          ? '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 발음</button>'
+          : '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 <span class="py">' + esc(pyText) + '</span></button>') +
         '<button class="retry" data-retry="' + idx + '">다시 풀기</button>' +
       '</div>' +
-    '</div>'
-  ).join('');
+    '</div>';
+  }).join('');
 }
 $('#wList').addEventListener('click', (e) => {
   const b = e.target.closest('[data-retry]');
