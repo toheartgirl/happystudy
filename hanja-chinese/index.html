@@ -1829,6 +1829,12 @@ function startWithWarmup(grade, fn){
 $('#stClose').addEventListener('click', () => closeStudy(SS.mode === 'warm'));
 $('#stSkip').addEventListener('click', () => closeStudy(SS.mode === 'warm'));
 document.addEventListener('click', (e) => { if (e.target.closest('[data-study-skip]')) closeStudy(SS.mode === 'warm'); });
+document.addEventListener('keydown', (e) => {
+  if (!SS.open) return;
+  if (e.key === 'Escape') closeStudy(SS.mode === 'warm');
+  else if (e.key === 'ArrowRight') studyNext(1);
+  else if (e.key === 'ArrowLeft') studyNext(-1);
+});
 $('#stPrev').addEventListener('click', () => studyNext(-1));
 $('#stNext').addEventListener('click', () => studyNext(1));
 $('#stMemo').addEventListener('click', () => {
