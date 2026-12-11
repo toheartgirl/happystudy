@@ -1117,6 +1117,72 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .netcode{display:flex; align-items:center; gap:9px; padding:10px 13px; border-radius:15px; background:var(--card); border:1.5px solid var(--team-me); margin-bottom:7px}
 .netcode span{font-size:11px; font-weight:700; color:var(--ink-3)}
 .netcode b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:26px; letter-spacing:.18em; color:var(--team-me); margin-left:auto; line-height:1}
+/* 닉네임 입력 */
+.nickwrap{display:flex; flex-direction:column; gap:3px; margin:2px 0 6px}
+.nickinput{
+  width:100%; box-sizing:border-box; font-family:inherit; font-size:12.5px; font-weight:700;
+  padding:9px 11px; border-radius:12px; border:1.5px solid var(--line);
+  background:var(--card-2); color:var(--ink); letter-spacing:-.2px;
+}
+.nickinput::placeholder{font-weight:600; color:var(--ink-3)}
+.nickinput:focus{outline:2px solid var(--team-me); outline-offset:-1px}
+.nickhint{font-size:9.5px; font-weight:600; color:var(--ink-3); padding-left:2px}
+
+/* ---------- 친구 대전 채팅 ---------- */
+.chatdock{order:4; flex:none; display:flex; flex-direction:column; min-width:0; margin-top:1px}
+.chatdock[hidden]{display:none}
+.chatbar{
+  display:flex; align-items:center; gap:7px; width:100%; min-width:0;
+  padding:8px 12px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); box-shadow:var(--shadow-s); color:var(--ink);
+  font:inherit; font-size:11.5px; font-weight:800; letter-spacing:-.2px; text-align:left; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.chatbar:active{transform:scale(.99)}
+.chatbar .cbi{flex:none; font-size:14px; line-height:1}
+.chatbar .cbt{flex:1; min-width:0; font-weight:600; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatbar .cbdg{flex:none; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:var(--danger); color:#fff; font-size:9.5px; font-weight:800; display:grid; place-items:center; line-height:1}
+.chatbar.on{background:var(--gray-soft); border-color:var(--gray)}
+.chatpanel{
+  position:fixed; left:8px; right:8px; bottom:calc(94px + env(safe-area-inset-bottom)); z-index:14;
+  max-height:min(44dvh, 292px); display:flex; flex-direction:column;
+  border-radius:16px; border:1px solid var(--line); background:var(--bg-b);
+  box-shadow:0 18px 44px rgba(10,10,30,.4); overflow:hidden; text-align:left;
+}
+.chatpanel[hidden]{display:none}
+.chathead{display:flex; align-items:center; gap:6px; padding:8px 8px 6px 11px; border-bottom:1px solid var(--line-2)}
+.chathead b{flex:1; min-width:0; font-size:11.5px; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatx{flex:none; width:22px; height:22px; border:0; border-radius:8px; background:transparent; color:var(--ink-3); font-size:12px; cursor:pointer}
+.chatlog{flex:1; min-height:40px; overflow-y:auto; overscroll-behavior:contain; padding:8px; display:flex; flex-direction:column; gap:4px}
+.chatmsg{max-width:84%; padding:5px 9px; border-radius:12px; font-size:11.5px; line-height:1.4; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; color:var(--ink)}
+.chatmsg.me{align-self:flex-end; background:var(--gray-soft); border-bottom-right-radius:4px}
+.chatmsg.them{align-self:flex-start; background:var(--card); border:1px solid var(--line-2); border-bottom-left-radius:4px}
+.chatmsg .who{display:block; font-size:8.6px; font-weight:800; color:var(--ink-3); margin-bottom:1px; letter-spacing:-.1px}
+.chatmsg.stamp{font-size:11.5px; font-weight:800; display:flex; align-items:center; gap:4px}
+.chatmsg.stamp em{font-style:normal; font-size:15px; line-height:1}
+.chatsys{align-self:center; font-size:9.5px; font-weight:700; color:var(--ink-3); background:var(--card-2); border-radius:8px; padding:2px 8px}
+.chatstamps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:0 8px 6px}
+.chatstamps button{
+  display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0;
+  padding:5px 2px 4px; border-radius:10px; border:1px solid var(--line-2);
+  background:var(--card); color:var(--ink-2); font:inherit; font-size:9px; font-weight:700;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.chatstamps button:active{transform:scale(.95)}
+.chatstamps button b{font-size:15px; line-height:1}
+.chatstamps button span{max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatinputrow{display:flex; gap:5px; padding:6px 8px 8px; border-top:1px solid var(--line-2)}
+.chatinput{flex:1; min-width:0; font:inherit; font-size:12px; padding:8px 10px; border-radius:11px; border:1.5px solid var(--line); background:var(--card); color:var(--ink)}
+.chatinput:focus{outline:2px solid var(--team-me); outline-offset:-1px}
+.chatsend{flex:none; width:38px; border:0; border-radius:11px; background:linear-gradient(180deg, var(--gray), var(--gray-deep)); color:#fff; font-size:15px; cursor:pointer}
+.chatsend:active{transform:scale(.95)}
+.chat-toast{
+  position:fixed; left:12px; right:12px; bottom:calc(146px + env(safe-area-inset-bottom)); z-index:13;
+  padding:7px 11px; border-radius:12px; background:var(--ink); color:var(--bg-b);
+  font-size:11px; font-weight:700; line-height:1.35; box-shadow:0 10px 26px rgba(0,0,0,.3);
+  opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease; pointer-events:none;
+}
+.chat-toast.on{opacity:.96; transform:translateY(0)}
 .netmsg{font-size:11.5px; font-weight:700; color:var(--ink-2); margin:7px 2px 0; line-height:1.45}
 .netmsg.err{color:var(--danger)}
 .cta.off{display:none}
@@ -1143,6 +1209,80 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .rulecard b{display:block; font-size:12px; letter-spacing:-.25px; margin-bottom:3px}
 .rulecard p{margin:0; font-size:10.8px; line-height:1.55; color:var(--ink-2); text-align:left}
 .rulecard .ex{display:inline-block; margin-top:4px; font-size:10px; font-weight:700; color:var(--ink-3)}
+
+/* ---------- 체스 기본 룰: 비주얼 가이드 ---------- */
+.rgwrap{display:grid; gap:8px; text-align:left}
+.rgintro{display:flex; gap:6px; align-items:flex-start; padding:8px 9px; border-radius:12px; background:var(--cream-soft); border:1px dashed rgba(196,138,71,.45); font-size:10.2px; line-height:1.45; color:var(--ink-2); font-weight:600}
+.rgintro span{flex:none; font-size:12px; line-height:1.15}
+.rgcard{border-radius:15px; background:var(--card-2); border:1px solid var(--line-2); padding:10px; overflow:hidden}
+.rgh{display:flex; align-items:center; gap:6px; margin:0 0 7px}
+.rgh .num{flex:none; width:17px; height:17px; border-radius:50%; display:grid; place-items:center; font-size:9px; font-weight:800; background:var(--gray-soft); color:var(--gray-deep); border:1px solid var(--line)}
+.rgh b{font-size:12px; letter-spacing:-.3px; line-height:1.25; min-width:0}
+.rgcard p{margin:7px 0 0; font-size:10.4px; line-height:1.5; color:var(--ink-2)}
+.rgcard p b{color:var(--ink); font-weight:800}
+.rgsec{display:flex; align-items:center; gap:7px; margin:3px 1px 0; font-size:10px; font-weight:800; color:var(--ink-3)}
+.rgsec::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 미니 보드 */
+.rbd{position:relative; display:grid; grid-template-columns:repeat(var(--n,8),minmax(0,1fr)); gap:1px; width:100%; margin:0 auto; padding:3px; box-sizing:border-box; border-radius:10px; background:var(--sq-l); box-shadow:inset 0 0 0 1px var(--sq-line)}
+.rbdc{position:relative; aspect-ratio:1/1; border-radius:2.5px; background:var(--sq-l); display:grid; place-items:center; overflow:hidden}
+.rbdc.d{background:var(--sq-d)}
+.rbdc img{width:86%; height:86%; object-fit:contain; pointer-events:none; position:relative; z-index:1}
+.rbdc.tgt::after{content:""; position:absolute; width:34%; height:34%; border-radius:50%; background:var(--mark); opacity:.45}
+.rbdc.cap::after{content:""; position:absolute; inset:7%; border-radius:50%; border:2.5px solid var(--mark); opacity:.6}
+.rbdc.chk{background:var(--chk-soft); box-shadow:inset 0 0 0 2px var(--chk-ring)}
+.rbdc.mate{background:var(--chk-soft2); box-shadow:inset 0 0 0 2px var(--chk-ring)}
+@media (prefers-color-scheme:dark){ .rbdc.chk{background:rgba(255,77,104,.26)} .rbdc.mate{background:rgba(255,77,104,.46)} }
+.rbdc.stale{background:rgba(124,131,188,.26); box-shadow:inset 0 0 0 2px var(--gray)}
+.rbdc.hl{background:rgba(196,138,71,.3); box-shadow:inset 0 0 0 1.5px rgba(196,138,71,.7)}
+.rbdc.qm::before{content:""; position:absolute; inset:11%; border-radius:50%; border:1.5px dashed var(--team-me); opacity:.8}
+.rbdc.gone img{opacity:.22; filter:grayscale(1)}
+.rbdc.gone::before{content:"✕"; position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:900; color:var(--danger); z-index:2; text-shadow:0 0 3px var(--bg-b)}
+.rbd.pulse .rbdc.chk{animation:chkring 1.8s ease-in-out infinite}
+.rbarw{position:absolute; inset:3px; width:calc(100% - 6px); height:calc(100% - 6px); pointer-events:none; overflow:visible; z-index:3}
+.rbarw path{fill:none; stroke:var(--gray-deep); stroke-width:2.4; stroke-linecap:round; opacity:.95}
+.rbarw path.b{stroke:var(--opp)}
+.rbarw path.dash{stroke-dasharray:2.8 2.2}
+.rbarw polygon.w{fill:var(--gray-deep)}
+.rbarw polygon.b{fill:var(--opp)}
+/* 값 칩 */
+.rgvals{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin-top:8px}
+.rgval{display:flex; flex-direction:column; align-items:center; padding:5px 1px 4px; border-radius:10px; background:var(--card); border:1px solid var(--line-2); min-width:0}
+.rgval img{width:24px; height:24px; object-fit:contain}
+.rgval b{font-size:11px; font-weight:800; color:var(--ink); line-height:1.2}
+.rgval i{font-style:normal; font-size:8.5px; font-weight:700; color:var(--ink-3); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+/* 3단 예시 */
+.rgtrio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.rgtrio .rc{min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px}
+.rgtrio .lab{font-size:9.6px; font-weight:800; letter-spacing:-.2px; text-align:center; line-height:1.2}
+.rgtrio .lab.chk,.rgtrio .lab.mate{color:var(--chk)}
+.rgtrio .lab.stale{color:var(--gray-deep)}
+.rgkeys{display:grid; gap:5px; margin-top:9px}
+.rgkey{display:flex; gap:6px; align-items:flex-start; font-size:10.2px; line-height:1.45; color:var(--ink-2)}
+.rgkey i{flex:none; margin-top:3px; width:9px; height:9px; border-radius:3px; background:var(--chk-soft2); border:1px solid var(--chk-ring)}
+.rgkey i.stale{background:rgba(124,131,188,.35); border-color:var(--gray)}
+.rgkey b{color:var(--ink); font-weight:800; margin-right:1px}
+/* 두기 전 / 둔 뒤 */
+.rgstep{display:grid; gap:6px; justify-items:center}
+.rgstage{position:relative; width:100%}
+.rgstage .rbd{cursor:pointer}
+.rgtog{display:inline-flex; gap:2px; padding:2px; border-radius:10px; background:var(--gray-soft)}
+.rgtog button{border:0; background:transparent; font:inherit; font-size:9.8px; font-weight:800; color:var(--ink-3); padding:4px 10px; border-radius:8px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.rgtog button.on{background:var(--card); color:var(--ink); box-shadow:var(--shadow-s)}
+.rgnote{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
+.rgnote span{flex:1 1 44%; min-width:0; font-size:9.6px; font-weight:700; color:var(--ink-2); background:var(--card); border:1px solid var(--line-2); border-radius:9px; padding:5px 6px; line-height:1.35}
+.rgpromo{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:8px}
+.rgpromo div{display:flex; flex-direction:column; align-items:center; padding:4px 1px 3px; border-radius:9px; background:var(--card); border:1px solid var(--line-2); min-width:0}
+.rgpromo img{width:22px; height:22px; object-fit:contain}
+.rgpromo span{font-size:8.6px; font-weight:800; color:var(--ink-3); white-space:nowrap}
+/* 전략 */
+.rgtips{display:grid; gap:6px}
+.rgtip{display:flex; gap:7px; align-items:flex-start; padding:7px 8px; border-radius:11px; background:var(--card); border:1px solid var(--line-2)}
+.rgtip.withboard{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center}
+.rgtip .tx{min-width:0}
+.rgtip .ti{flex:none; font-size:13px; line-height:1.1}
+.rgtip b{display:block; font-size:10.8px; letter-spacing:-.2px; line-height:1.3}
+.rgtip span{font-size:9.8px; color:var(--ink-2); line-height:1.4}
+.rgtip.withboard .rbd{width:74px; padding:2px; gap:1px; border-radius:7px}
 .lgb{display:flex; flex-direction:column; align-items:center; gap:1px; padding:4px 2px 3px; border-radius:10px; background:var(--card-2); border:1px solid var(--line-2); min-width:0}
 .lgb .pc{width:26px;height:26px; flex:none}
 .lgb i{font-style:normal; font-size:8.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
@@ -1379,7 +1519,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       </div>
     </div>
     <p class="firstnote" id="firstNote">선공(♔)이 먼저 두고, 내 냥이는 늘 아래쪽에서 봐요.</p>
-    <p class="hint" id="modeHint">똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.</p>
+    <p class="hint" id="modeHint">똑똑 냥이는 두 수 앞을 내다보고, 가끔 실수도 해요.</p>
   </section>
 
   <section class="sec" id="friendSec" aria-label="온라인 친구 대전" hidden>
@@ -1397,6 +1537,10 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
         </div>
       </div>
       <div id="netStart" hidden>
+        <div class="nickwrap">
+          <input id="nickInput" class="nickinput" type="text" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="닉네임 (선택)" aria-label="닉네임 (선택)">
+          <span class="nickhint" id="nickHint">친구 화면에 이 이름이 보여요</span>
+        </div>
         <div class="netfield"><button class="btn primary" id="netCreate" type="button">🎲 방 만들기</button></div>
         <div class="netfield">
           <input id="netCode" type="text" inputmode="numeric" maxlength="4" placeholder="친구 코드 4자리" autocomplete="off" aria-label="친구 방 코드">
@@ -1412,6 +1556,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     <div class="sech"><b>옵션</b><span>언제든 바꿀 수 있어요</span></div>
     <div class="opts">
       <button class="opt" id="flipBtn" type="button"><span class="oi">⇅</span>판 뒤집기<span class="ov" id="flipV">꺼짐</span></button>
+      <button class="opt" id="hintOpt" type="button"><span class="oi">💡</span>이동 힌트<span class="ov" id="hintV">켜짐</span></button>
       <button class="opt" id="skinBtn" type="button"><span class="oi">🎨</span>판 색<span class="ov" id="skinV">홀로</span></button>
       <button class="opt" id="legendBtn" type="button"><span class="oi">📖</span>냥이 도감<span class="ov">보기</span></button>
       <button class="opt" id="soundBtn2" type="button"><span class="oi" id="soundIc">🔊</span>소리<span class="ov" id="soundV">켜짐</span></button>
@@ -1467,6 +1612,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <button class="iconbtn" id="homeBtn" type="button" aria-label="홈으로">🏠</button>
       <button class="iconbtn" id="bgmBtn" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
       <button class="iconbtn" id="ruleBtn" type="button" aria-label="기물 규칙 보기">📖</button>
+      <button class="iconbtn" id="hintBtn" type="button" aria-label="이동 힌트 켜기/끄기" aria-pressed="true">💡</button>
       <div class="htxt">
         <div class="t1" id="st1">먼지 왕국 차례</div>
         <div class="t2" id="st2">냥이를 눌러 이동할 칸을 확인하세요</div>
@@ -1485,6 +1631,26 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <button class="btn" id="settingsBtn" type="button">⚙ 설정</button>
     </div>
   </aside>
+  <div class="chatdock" id="chatDock" hidden>
+    <div class="chatpanel" id="chatPanel" hidden>
+      <div class="chathead">
+        <b id="chatTitle">친구와 채팅</b>
+        <button class="chatx" id="chatClose" type="button" aria-label="채팅 닫기">✕</button>
+      </div>
+      <div class="chatlog" id="chatLog" role="log" aria-live="polite" data-nol10n></div>
+      <div class="chatstamps" id="chatStamps"></div>
+      <div class="chatinputrow">
+        <input id="chatInput" class="chatinput" type="text" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기" aria-label="채팅 메시지">
+        <button class="chatsend" id="chatSend" type="button" aria-label="보내기">➤</button>
+      </div>
+    </div>
+    <button class="chatbar" id="chatBar" type="button" aria-expanded="false">
+      <span class="cbi" aria-hidden="true">💬</span>
+      <span class="cbt" id="chatPreview">친구와 채팅</span>
+      <span class="cbdg" id="chatBadge" hidden>1</span>
+    </button>
+  </div>
+
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><span class="paw" aria-hidden="true">🐾</span><span id="bubbleTx"></span></div>
 </main>
 
@@ -1564,6 +1730,13 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
         <div class="pills two" id="setMoveSfx">
           <button class="pill" type="button" data-msfx="wood">🪵 체스 말 소리</button>
           <button class="pill" type="button" data-msfx="cat">🐾 고양이 소리</button>
+        </div>
+      </div>
+      <div class="settm">
+        <div class="lbl">💡 이동 힌트</div>
+        <div class="pills two" id="setHints">
+          <button class="pill" type="button" data-hint="on">켜짐</button>
+          <button class="pill" type="button" data-hint="off">꺼짐</button>
         </div>
       </div>
       <div class="setrow">
@@ -1674,6 +1847,12 @@ Object.assign(EN_UI, {
   '♔ 아래쪽 먼저': '♔ Bottom first',
   '♚ 위쪽 먼저': '♚ Top first',
   '4자리 코드로 만나요': 'Meet with a 4-digit code',
+  '닉네임 (선택)': 'Nickname (optional)',
+  '친구 화면에 이 이름이 보여요': 'Your friend sees this name',
+  '친구와 채팅': 'Chat with friend',
+  '메시지 보내기': 'Send a message',
+  '채팅 닫기': 'Close chat',
+  '친구와 채팅 열기': 'Open chat with friend',
   '방 코드': 'Room code',
   '📋 코드 복사': '📋 Copy code',
   '방 나가기': 'Leave room',
@@ -1682,6 +1861,10 @@ Object.assign(EN_UI, {
   '옵션': 'Options',
   '언제든 바꿀 수 있어요': 'Change anytime',
   '판 뒤집기': 'Flip board',
+  '이동 힌트': 'Move Hints',
+  '💡 이동 힌트': '💡 Move Hints',
+  '이동 힌트 끄기': 'Turn move hints off',
+  '이동 힌트 켜기': 'Turn move hints on',
   '꺼짐': 'Off',
   '판 색': 'Board theme',
   '혼로': 'Holo',
@@ -1772,9 +1955,9 @@ Object.assign(EN_UI, {
   '방장이 정한 선공(♔)으로 시작해요. 다시 대국하면 선후공이 서로 바뀌어요.': 'The host picks who is white (♔); a rematch swaps colours.',
   '4자리 코드만 주고받으면 서로 다른 폰에서 바로 둘 수 있어요.': 'Share the 4-digit code and play from two phones.',
   '한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.': 'Two players on one device, taking turns.',
-  '아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.': 'Kitten sometimes plays a silly move. Good for practice.',
+  '아기 냥이는 한 수만 보고, 가끔 엉뚱한 수도 둬요. 처음 배우기 딱 좋아요.': 'Kitten sees just one move ahead and sometimes plays a silly move — perfect for learning.',
   '마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.': 'Master Cat reads five moves ahead and never misses a capture.',
-  '똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.': 'Smart Cat looks three moves ahead and never misses a free capture.',
+  '똑똑 냥이는 두 수 앞을 내다보고, 가끔 실수도 해요. 가볍게 즐기기 좋아요.': 'Smart Cat looks two moves ahead and slips up now and then — a relaxed game.',
   '처음 두는 냥이도 바로 알 수 있는 체스 규칙이에요': 'Chess rules a first-time cat can follow',
   '코드로 만난 친구와 두는 판이에요': 'You are playing the friend you met by code',
   '친구에게 이 코드를 알려 주세요. 친구가 넣으면 바로 시작해요.': 'Share this code with your friend. The game starts when they join.',
@@ -1904,6 +2087,8 @@ var L10N_FILTER = {
   acceptNode: function(n){
     var p = n.parentNode;
     if (!p || L10N_SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
+    /* 사용자가 쓴 글(채팅·닉네임)은 번역하지 않는다 */
+    if (p.closest && p.closest('[data-nol10n]')) return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT;
   }
 };
@@ -2956,8 +3141,14 @@ function bookMove(s, objMoves){
   return null;
 }
 
-var LEVEL_TIME = {easy: 140, normal: 320, hard: 1050};
-var LEVEL_DEPTH = {easy: 1, normal: 3, hard: 5};
+/* 난이도
+   아기 냥이   — 1수 얕은 평가(되잡기·정적 탐색 없음) + 40%는 아무 수나
+   똑똑 냥이   — 2수 탐색 + 22%는 2~4순위 수 중 아무거나
+   마스터 냥이 — 예전 그대로(5수 반복 심화 + PVS) */
+var LEVEL_TIME = {easy: 40, normal: 150, hard: 1050};
+var LEVEL_DEPTH = {easy: 1, normal: 2, hard: 5};
+var EASY_RANDOM = 0.40;     /* 아기 냥이가 완전히 엉뚱한 수를 두는 비율 */
+var NORMAL_RANDOM = 0.22;   /* 똑똑 냥이가 상위 3~4수 중 아무거나 고르는 비율 */
 
 function pickAIMove(s, level){
   var objMoves = legalMoves(s);
@@ -2987,24 +3178,44 @@ function pickAIMove(s, level){
   }
   if (!rootMoves.length) return null;
 
+  var pick = 0, q, cands;
+
+  /* ---------- 아기 냥이: 1수만 보는 얕은 평가 ---------- */
   if (level === 'easy'){
+    /* 되잡기(qsearch)를 안 하니 내 말이 잡히는 걸 못 보고, 실수를 벌하지 않는다 */
+    if (Math.random() < EASY_RANDOM){
+      return matchUiMove(objMoves, rootMoves[(Math.random() * rootMoves.length) | 0]);
+    }
     for (i = 0; i < rootMoves.length; i++){
       mkMove(rootMoves[i]);
-      rootScores[i] = -qsearch(-INF, INF, 0, 1);
+      rootScores[i] = -evaluate() + (Math.random() * 36 - 18);
       unmkMove();
       if (STOPPED) break;
     }
     if (!STOPPED) orderRoot(rootMoves, rootScores);
-    var pick = 0;
-    if (Math.random() < 0.34 && rootMoves.length > 1){
-      var cands = [];
-      for (var q = 1; q < rootMoves.length && q <= 3; q++){
-        if (rootScores[q] >= rootScores[0] - 130) cands.push(q);
+    return matchUiMove(objMoves, rootMoves[0]);
+  }
+
+  /* ---------- 똑똑 냥이: 2수 탐색 + 가끔 차선수 ---------- */
+  if (level === 'normal'){
+    for (i = 0; i < rootMoves.length; i++){
+      mkMove(rootMoves[i]);
+      rootScores[i] = -negamax(maxDepth - 1, -INF, INF, 1);
+      unmkMove();
+      if (STOPPED) break;
+    }
+    if (!STOPPED) orderRoot(rootMoves, rootScores);
+    if (Math.random() < NORMAL_RANDOM && rootMoves.length > 1){
+      cands = [];
+      for (q = 1; q < rootMoves.length && q <= 3; q++){
+        if (rootScores[q] >= rootScores[0] - 110) cands.push(q);
       }
       if (cands.length) pick = cands[(Math.random() * cands.length) | 0];
     }
     return matchUiMove(objMoves, rootMoves[pick]);
   }
+
+  /* ---------- 마스터 냥이: 기존 탐색 그대로 ---------- */
 
   var bestMv = rootMoves[0], bestSc = -INF;
   for (var depth = 1; depth <= maxDepth; depth++){
@@ -3172,6 +3383,7 @@ var clock = {w:0, b:0};          /* 남은 초 */
 var clockLast = 0;
 var clockHold = false;           /* 규칙 보는 동안 시계 멈춤 */
 var bubbleOn = true;
+var hintsOn = true;                /* 클릭했을 때 갈 수 있는 칸 점/링 보여 주기 */
 var bgmOn = true;
 var moveSfxStyle = 'wood';        /* 'wood' | 'cat' — 기물 이동 소리 */
 var screen = 'home';              /* 'home' | 'setup' | 'game' */
@@ -3561,6 +3773,7 @@ function showScreen(name){
   } else {
     hideBubble();
     refreshSetup();
+    syncChatDock();
     if (name === 'home') refreshHome();
     bgmStart();
   }
@@ -3698,13 +3911,14 @@ function refreshSetup(){
   } else if (mode === '2p'){
     hint.textContent = T('한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.', 'Two players on one device, taking turns.');
   } else if (diff === 'easy'){
-    hint.textContent = T('아기 냥이는 가끔 엉뚱한 수를 둬요. 연습하기 좋아요.', 'Kitten sometimes plays a silly move. Good for practice.');
+    hint.textContent = T('아기 냥이는 한 수만 보고, 가끔 엉뚱한 수도 둬요. 처음 배우기 딱 좋아요.', 'Kitten sees just one move ahead and sometimes plays a silly move — perfect for learning.');
   } else if (diff === 'hard'){
     hint.textContent = T('마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.', 'Master Cat reads five moves ahead and never misses a capture.');
   } else {
-    hint.textContent = T('똑똑 냥이는 세 수 앞을 내다보고, 잡을 수 있는 말은 놓치지 않아요.', 'Smart Cat looks three moves ahead and never misses a free capture.');
+    hint.textContent = T('똑똑 냥이는 두 수 앞을 내다보고, 가끔 실수도 해요. 가볍게 즐기기 좋아요.', 'Smart Cat looks two moves ahead and slips up now and then — a relaxed game.');
   }
   syncSoundBtns();
+  syncHintBtns();
   document.getElementById('flipV').textContent = flip ? T('켜짐', 'On') : T('꺼짐', 'Off');
   document.getElementById('flipBtn').className = 'opt' + (flip ? ' on' : '');
   document.getElementById('skinV').textContent = (skin === 'wood') ? T('나무', 'Wood') : T('홀로', 'Holo');
@@ -3750,6 +3964,7 @@ function syncSoundBtns(){
   if (sb) sb.textContent = T('냥이 말풍선 · ', 'Cat bubbles · ') + (bubbleOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   syncBgmBtns();
   syncMoveSfx();
+  syncHintBtns();
 }
 
 /* ---------- 기물 이동 소리 설정 ---------- */
@@ -4231,7 +4446,6 @@ function buildLangTables(){
   MOVE_DESC = isEn()? MOVE_DESC_EN : MOVE_DESC_KO;
   MOVE_DETAIL = isEn()? MOVE_DETAIL_EN : MOVE_DETAIL_KO;
   MD_NOTE = isEn()? MD_NOTE_EN : MD_NOTE_KO;
-  CHESS_RULES = isEn()? CHESS_RULES_EN : CHESS_RULES_KO;
   LINE_GIVEN = isEn()? LINE_GIVEN_EN : LINE_GIVEN_KO;
   CHATTER = isEn()? CHATTER_EN : CHATTER_KO;
   SIT = isEn()? SIT_EN : SIT_KO;
@@ -4268,6 +4482,9 @@ function setLang(v){
   refreshSetup();
   if (inGame) renderGame();
   buildLegend();
+  buildStamps();
+  chatRerender();
+  if (chatToastEl && chatToastEl.classList.contains('on')) chatToastEl.classList.remove('on');
   shuffleQuote();
   var rulesBox = document.getElementById('lgRules');
   if (rulesBox){ rulesBox.removeAttribute('data-built'); rulesBox.innerHTML = ''; buildRules(); }
@@ -4429,7 +4646,7 @@ function renderBoard(){
       cell.el.setAttribute('aria-label', T('빈 칸', 'Empty square'));
     }
     var mv = selSet[i];
-    if (mv){ cell.mk.style.display = ''; cell.mk.className = 'mk' + (p ? ' cap' : ''); }
+    if (hintsOn && mv){ cell.mk.style.display = ''; cell.mk.className = 'mk' + (p ? ' cap' : ''); }
     else { cell.mk.style.display = 'none'; }
   }
   landSq = -1;
@@ -4605,8 +4822,10 @@ function renderSeats(){
   setInk(document.getElementById('oppKing'), opB.id, 'k');
   var meKind = (mode === '2p') ? '2p' : 'me';
   var opKind = (mode === 'friend') ? 'friend' : (mode === 'ai' ? 'ai' : '2p');
-  document.getElementById('meNm').textContent = roomSeatName(meKind, meB);
-  document.getElementById('oppNm').textContent = roomSeatName(opKind, opB);
+  var meLabel = (mode === 'friend') ? myNickLabel() : roomSeatName(meKind, meB);
+  var opLabel = (mode === 'friend') ? theirNickLabel() : roomSeatName(opKind, opB);
+  document.getElementById('meNm').textContent = meLabel;
+  document.getElementById('oppNm').textContent = opLabel;
   document.getElementById('meNm').setAttribute('title', meB.name);
   document.getElementById('oppNm').setAttribute('title', opB.name);
   roleBadge(document.getElementById('meRole'), me);
@@ -4622,7 +4841,7 @@ function renderInfo(){
   if (!m) return;
   var dn = DIFF_LABEL[diff] || DIFF_LABEL.normal;
   m.textContent = (mode === 'ai') ? T('AI · ' + dn, 'AI · ' + dn) : (mode === 'friend' ? T('친구 대전 · ' + (NET.code || ''), 'Friend · ' + (NET.code || '')) : T('한 화면 2인', '2P Local'));
-  document.getElementById('infoOpp').textContent = ((mode === 'friend') ? T('친구 · ', 'Friend · ') : '') + opp().name;
+  document.getElementById('infoOpp').textContent = ((mode === 'friend') ? T('친구 · ', 'Friend · ') + theirNickLabel() : opp().name);
   var n = readNums();
   document.getElementById('infoRec').textContent = T(n.wins + '승 ' + n.losses + '패 ' + n.draws + '무',
                                                         n.wins + 'W ' + n.losses + 'L ' + n.draws + 'D');
@@ -4639,6 +4858,7 @@ function renderGame(){
   document.getElementById('undoBtn').disabled = (hist.length === 0 || mode === 'friend');
   document.getElementById('resignBtn').disabled = over;
   placeBubble();
+  syncChatDock();
   applyLangToDom();
 }
 
@@ -5195,7 +5415,7 @@ function peerWire(){
     if (NET.room && NET.room.status === 'playing') return;
     var hs = NET.hostSide || 'w';
     NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
-    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs});
+    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs, nick: myNick || ''});
     enterNetGame();
   };
   conn.on('open', hostBegin);
@@ -5230,7 +5450,17 @@ function peerOnData(msg){
     NET.movesApplied = 0;
     NET.busy = false;
     netMsg('');
+    setPeerNick(msg.nick || '');
+    peerSend({t: 'hello', nick: myNick || ''});
     enterNetGame();
+    return;
+  }
+  if (msg.t === 'hello'){
+    setPeerNick(msg.nick || '');
+    return;
+  }
+  if (msg.t === 'chat'){
+    chatPeerIn(msg.k === 'stamp' ? 'stamp' : 'text', msg.v);
     return;
   }
   if (msg.t === 'move'){
@@ -5272,6 +5502,281 @@ function peerOnData(msg){
     return;
   }
 }
+/* =====================================================================
+   친구 대전 — 임시 닉네임 & 미니 채팅
+   · 닉네임은 localStorage 에만 두고, 연결할 때 PeerJS/방 문서로 주고받는다.
+   · 메시지는 전부 textContent 로만 그려서 HTML 이 섞여도 글자로만 보인다.
+   ===================================================================== */
+var NICK_KEY = 'catchess_nick';
+var myNick = '';
+var peerNick = '';
+var chatMsgs = [];
+var chatSeen = {};
+var chatOpen = false;
+var chatUnread = 0;
+var chatRoomCode = '';
+var CHAT_MAX = 60;
+var CHAT_STAMPS = [
+  { id: 'hi',    ic: '👋', ko: '안녕 냥!',      en: 'Hi meow!' },
+  { id: 'nice',  ic: '👏', ko: '잘 뒀다 냥!',   en: 'Nice move!' },
+  { id: 'think', ic: '🤔', ko: '잠깐 생각 중!', en: 'Thinking...' },
+  { id: 'haha',  ic: '😹', ko: 'ㅋㅋㅋ',        en: 'Haha' },
+  { id: 'again', ic: '🔁', ko: '한 판 더!',     en: 'Rematch!' }
+];
+function stampById(id){
+  for (var i = 0; i < CHAT_STAMPS.length; i++) if (CHAT_STAMPS[i].id === id) return CHAT_STAMPS[i];
+  return null;
+}
+function cleanNick(v){
+  if (typeof v !== 'string') return '';
+  var out = '';
+  for (var i = 0; i < v.length; i++){
+    var ch = v.charAt(i);
+    if (ch < ' ') continue;
+    out += ch;
+  }
+  return out.replace(/^\s+|\s+$/g, '').slice(0, 12);
+}
+function myNickLabel(){ return myNick || T('나', 'Me'); }
+function theirNickLabel(){ return peerNick || T('친구', 'Friend'); }
+function setMyNick(v, save){
+  myNick = cleanNick(v);
+  if (save) lsSet(NICK_KEY, myNick);
+  var input = document.getElementById('nickInput');
+  if (input && document.activeElement !== input && input.value !== myNick) input.value = myNick;
+  chatTitleSync();
+  if (inGame){ renderSeats(); renderInfo(); }
+}
+function setPeerNick(v){
+  peerNick = cleanNick(v);
+  chatTitleSync();
+  if (inGame){ renderSeats(); renderInfo(); }
+}
+function chatTitleSync(){
+  var t = document.getElementById('chatTitle');
+  if (t) t.textContent = isEn() ? ('Chat with ' + theirNickLabel()) : (theirNickLabel() + '님과 채팅');
+  var bar = document.getElementById('chatBar');
+  if (bar) bar.setAttribute('aria-label', T('친구와 채팅 열기', 'Open the chat with your friend'));
+}
+/* ---------- 말풍선 그리기 ---------- */
+function chatRenderMsg(m){
+  var log = document.getElementById('chatLog');
+  if (!log) return;
+  var isStamp = (m.k === 'stamp');
+  var d = document.createElement('div');
+  d.className = 'chatmsg ' + (m.side === 'me' ? 'me' : 'them') + (isStamp ? ' stamp' : '');
+  if (m.side !== 'me'){
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = theirNickLabel();
+    d.appendChild(who);
+  }
+  if (isStamp){
+    var st = stampById(m.v);
+    var em = document.createElement('em');
+    em.textContent = st ? st.ic : '🐾';
+    d.appendChild(em);
+    d.appendChild(document.createTextNode(st ? T(st.ko, st.en) : ''));
+  } else {
+    d.appendChild(document.createTextNode(m.v));
+  }
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+function chatRerender(){
+  var log = document.getElementById('chatLog');
+  if (!log) return;
+  log.innerHTML = '';
+  for (var i = 0; i < chatMsgs.length; i++) chatRenderMsg(chatMsgs[i]);
+  chatPreviewSync();
+}
+function chatReset(){
+  chatMsgs = [];
+  chatSeen = {};
+  chatUnread = 0;
+  chatRoomCode = NET.code || '';
+  var log = document.getElementById('chatLog');
+  if (log) log.innerHTML = '';
+  chatBadgeSync();
+  chatPreviewSync();
+}
+function chatAppend(side, kind, value){
+  chatMsgs.push({ side: side, k: kind, v: value });
+  if (chatMsgs.length > CHAT_MAX) chatMsgs.shift();
+  chatRenderMsg(chatMsgs[chatMsgs.length - 1]);
+  if (side === 'them' && !chatOpen){
+    chatUnread++;
+    chatBadgeSync();
+    chatToast(chatMsgs[chatMsgs.length - 1]);
+  }
+  chatPreviewSync();
+}
+function chatBadgeSync(){
+  var b = document.getElementById('chatBadge');
+  if (!b) return;
+  b.hidden = !(chatUnread > 0);
+  b.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
+}
+function chatPreviewSync(){
+  var el = document.getElementById('chatPreview');
+  if (!el) return;
+  if (!chatMsgs.length){ el.textContent = T('친구와 채팅', 'Chat with friend'); return; }
+  var last = chatMsgs[chatMsgs.length - 1];
+  var st = (last.k === 'stamp') ? stampById(last.v) : null;
+  var body = st ? (st.ic + ' ' + T(st.ko, st.en)) : last.v;
+  el.textContent = (last.side === 'me' ? myNickLabel() : theirNickLabel()) + ': ' + body;
+}
+var chatToastEl = null, chatToastT = 0;
+function chatToast(m){
+  if (!chatToastEl){
+    chatToastEl = document.createElement('div');
+    chatToastEl.className = 'chat-toast';
+    chatToastEl.setAttribute('data-nol10n', '');
+    var host = document.getElementById('game');
+    (host || document.body).appendChild(chatToastEl);
+  }
+  var st = (m.k === 'stamp') ? stampById(m.v) : null;
+  chatToastEl.textContent = theirNickLabel() + ': ' + (st ? (st.ic + ' ' + T(st.ko, st.en)) : m.v);
+  chatToastEl.classList.add('on');
+  clearTimeout(chatToastT);
+  chatToastT = setTimeout(function(){ if (chatToastEl) chatToastEl.classList.remove('on'); }, 2400);
+}
+/* ---------- 열기/닫기 ---------- */
+function chatSetOpen(on){
+  chatOpen = !!on;
+  if (chatOpen){
+    chatUnread = 0;
+    chatBadgeSync();
+    if (chatToastEl && chatToastEl.classList.contains('on')) chatToastEl.classList.remove('on');
+  }
+  syncChatDock();
+  if (chatOpen){
+    var log = document.getElementById('chatLog');
+    if (log) log.scrollTop = log.scrollHeight;
+    var dock = document.getElementById('chatDock');
+    if (dock) applyLangToDom(dock);
+  }
+}
+function syncChatDock(){
+  var dock = document.getElementById('chatDock');
+  if (!dock) return;
+  var on = (mode === 'friend' && inGame && !!NET.code);
+  dock.hidden = !on;
+  if (!on){ chatOpen = false; }
+  if (on && chatRoomCode !== (NET.code || '')) chatReset();
+  var bar = document.getElementById('chatBar');
+  if (bar){
+    bar.className = 'chatbar' + (chatOpen ? ' on' : '');
+    bar.setAttribute('aria-expanded', chatOpen ? 'true' : 'false');
+  }
+  var panel = document.getElementById('chatPanel');
+  if (panel) panel.hidden = !chatOpen;
+  chatTitleSync();
+  if (on) applyLangToDom(dock);
+}
+/* ---------- 보내기 ---------- */
+function chatSendMsg(kind, value){
+  if (!NET.code) return;
+  if (kind === 'stamp'){
+    var st = stampById(value);
+    if (!st) return;
+    chatAppend('me', 'stamp', st.id);
+    if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'stamp', v: st.id });
+    else netPost('api/room/say', { code: NET.code, k: 'stamp', v: st.id }).catch(function(){});
+  } else {
+    var v = String(value == null ? '' : value).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (!v) return;
+    v = v.slice(0, 80);
+    chatAppend('me', 'text', v);
+    if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'text', v: v });
+    else netPost('api/room/say', { code: NET.code, k: 'text', v: v }).catch(function(){});
+  }
+  sfx('tap');
+}
+function chatSendInput(){
+  var inp = document.getElementById('chatInput');
+  if (!inp) return;
+  var v = inp.value;
+  inp.value = '';
+  chatSendMsg('text', v);
+}
+/* ---------- 받기 ---------- */
+function chatPeerIn(kind, v){
+  if (kind === 'stamp'){
+    if (!stampById(v)) return;
+    chatAppend('them', 'stamp', v);
+    return;
+  }
+  var t = String(v == null ? '' : v).slice(0, 80);
+  if (!t) return;
+  chatAppend('them', 'text', t);
+}
+function applyRoomNicks(room){
+  if (!room || !room.nicks) return;
+  var seat = NET.seat || 'w';
+  var mine = cleanNick(room.nicks[seat] || '');
+  var theirs = cleanNick(room.nicks[OTHER[seat]] || '');
+  if (mine && mine !== myNick){ myNick = mine; lsSet(NICK_KEY, myNick); }
+  if (theirs !== peerNick) peerNick = theirs;
+  var input = document.getElementById('nickInput');
+  if (input && document.activeElement !== input && input.value !== myNick) input.value = myNick;
+  chatTitleSync();
+}
+function chatSyncRoom(room){
+  var list = (room && room.chat) || [];
+  var seat = NET.seat || 'w';
+  for (var i = 0; i < list.length; i++){
+    var m = list[i];
+    if (!m || !m.k) continue;
+    var key = i + ':' + m.ts + ':' + m.v;
+    if (chatSeen[key]) continue;
+    chatSeen[key] = 1;
+    if (m.s === seat) continue;
+    if (m.k === 'stamp') chatPeerIn('stamp', m.v);
+    else chatPeerIn('text', m.v);
+  }
+}
+/* ---------- 스탬프 · 입력 연결 ---------- */
+function buildStamps(){
+  var box = document.getElementById('chatStamps');
+  if (!box) return;
+  box.innerHTML = '';
+  for (var i = 0; i < CHAT_STAMPS.length; i++){
+    (function(st){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', T(st.ko + ' 보내기', 'Send ' + st.en));
+      var ic = document.createElement('b');
+      ic.textContent = st.ic;
+      var lb = document.createElement('span');
+      lb.textContent = T(st.ko, st.en);
+      b.appendChild(ic); b.appendChild(lb);
+      b.addEventListener('click', function(){ chatSendMsg('stamp', st.id); });
+      box.appendChild(b);
+    })(CHAT_STAMPS[i]);
+  }
+}
+var chatBarEl = document.getElementById('chatBar');
+if (chatBarEl) chatBarEl.addEventListener('click', function(){
+  sfx('tap');
+  chatSetOpen(!chatOpen);
+});
+var chatCloseEl = document.getElementById('chatClose');
+if (chatCloseEl) chatCloseEl.addEventListener('click', function(){ sfx('tap'); chatSetOpen(false); });
+var chatSendEl = document.getElementById('chatSend');
+if (chatSendEl) chatSendEl.addEventListener('click', chatSendInput);
+var chatInputEl = document.getElementById('chatInput');
+if (chatInputEl){
+  chatInputEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); chatSendInput(); }
+  });
+}
+var nickInputEl = document.getElementById('nickInput');
+if (nickInputEl){
+  nickInputEl.addEventListener('input', function(){ setMyNick(this.value, true); });
+  nickInputEl.addEventListener('change', function(){ setMyNick(this.value, true); });
+}
+
 function netNote(){
   return T('온라인 친구 대전은 피클 앱 안에서 ⋯ → 공유 → 초대로 함께 열면 바로 돼요! 여기서는 AI 대전과 한 화면 2인 대전을 즐기세요.',
            'Friend Battle works inside the Pickle app: ⋯ → Share → Invite opens it together. Here you can enjoy AI Match and 2P Local.');
@@ -5313,7 +5818,7 @@ function netCreate(forceSide){
   if (NET.transport === 'peer'){ peerCreate(0, hs); return; }
   NET.busy = true;
   netMsg('');
-  netPost('api/room/create', {hostSide: hs,
+  netPost('api/room/create', {hostSide: hs, nick: myNick || '',
       wBreed: (hs === 'w') ? playerBreed : opponent,
       bBreed: (hs === 'b') ? playerBreed : opponent})
     .then(function(j){
@@ -5342,7 +5847,7 @@ function netJoin(){
   if (NET.transport === 'peer'){ peerJoin(code); return; }
   NET.busy = true;
   netMsg('');
-  netPost('api/room/join', {code: code})
+  netPost('api/room/join', {code: code, nick: myNick || ''})
     .then(function(j){
       if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
       NET.code = code;
@@ -5458,6 +5963,7 @@ function enterNetGame(){
   }
   seat = NET.seat || 'w';
   flip = (seat === 'b');
+  if (NET.room) applyRoomNicks(NET.room);
   resetClocks();
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
@@ -5534,6 +6040,8 @@ function applyRoom(room){
   NET.room = room;
   if (room.side) NET.seat = room.side;
   seat = NET.seat || seat;
+  applyRoomNicks(room);
+  chatSyncRoom(room);
   if (room.breeds){
     if (room.breeds.w) playerBreed = room.breeds[seat] || playerBreed;
     opponent = room.breeds[OTHER[seat]] || opponent;
@@ -5701,6 +6209,48 @@ function toggleBubble(){
 }
 var sbBtn = document.getElementById('setBubble');
 if (sbBtn) sbBtn.addEventListener('click', toggleBubble);
+
+/* ---------- 이동 힌트 켜기/끄기 ---------- */
+function setHints(on, silent){
+  hintsOn = !!on;
+  lsSet('catchess_hints', hintsOn ? '1' : '0');
+  syncHintBtns();
+  if (!silent) sfx('tap');
+  if (inGame) renderBoard();
+}
+function toggleHints(){ setHints(!hintsOn); }
+function syncHintBtns(){
+  var hb = document.getElementById('hintBtn');
+  if (hb){
+    hb.className = 'iconbtn' + (hintsOn ? '' : ' off');
+    hb.setAttribute('aria-label', hintsOn ? T('이동 힌트 끄기', 'Turn move hints off') : T('이동 힌트 켜기', 'Turn move hints on'));
+    hb.setAttribute('aria-pressed', hintsOn ? 'true' : 'false');
+  }
+  var hv = document.getElementById('hintV');
+  if (hv) hv.textContent = hintsOn ? T('켜짐', 'On') : T('꺼짐', 'Off');
+  var ho = document.getElementById('hintOpt');
+  if (ho){
+    ho.className = 'opt' + (hintsOn ? ' on' : '');
+    ho.setAttribute('aria-pressed', hintsOn ? 'true' : 'false');
+  }
+  var hs = document.querySelectorAll('#setHints .pill');
+  for (var hi=0; hi<hs.length; hi++){
+    var on = (hs[hi].getAttribute('data-hint') === 'on') === hintsOn;
+    hs[hi].className = 'pill' + (on ? ' active' : '');
+    hs[hi].setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+}
+var hintBtnEl = document.getElementById('hintBtn');
+if (hintBtnEl) hintBtnEl.addEventListener('click', function(){ bgmKick(); toggleHints(); });
+var hintOptEl = document.getElementById('hintOpt');
+if (hintOptEl) hintOptEl.addEventListener('click', toggleHints);
+var setHintBtns = document.querySelectorAll('#setHints .pill');
+for (var shi=0; shi<setHintBtns.length; shi++){
+  setHintBtns[shi].addEventListener('click', function(){
+    setHints(this.getAttribute('data-hint') === 'on', true);
+    sfx('tap');
+  });
+}
 
 var segBtns = document.querySelectorAll('.segbtn');
 for (var si=0; si<segBtns.length; si++){
@@ -5934,54 +6484,429 @@ function buildLegend(){
 }
 
 /* ---------- 도깜 2탭: 체스 기본 룰 ---------- */
-var CHESS_RULES_KO = [
-  { i:'🎯', t:'게임 목표 — 체크 & 체크메이트',
-    p:'상대 킹을 공격하면 그게 바로 \'체크!\'예요. 체크를 받으면 킹을 피하거나, 공격하는 말을 잡거나, 사이를 막는 수만 둘 수 있어요. 도망갈 곳도 없고 막을 수도 없으면 \'체크메이트!\' 로 판이 끝나고 그때 이기는 거예요.',
-    x:'내 킹 칸이 빨갱게 빛나고 빨간 테두리가 콩콩 뛰면, 지금 내 킹이 위험하다는 뜻!' },
-  { i:'🔄', t:'차례와 기물 잡기',
-    p:'한 번에 한 수씩, 번갈아서 둬요. 이름표 옆에 백 기물(♔)이 붙은 선공이 먼저 시작해요. 대국 전에 내가 먼저·상대 먼저·랜덤을 고를 수 있어요!',
-    x:'내 기물이 있는 칸으로는 갈 수 없어요. 그리고 한 번 눌러 보면 갈 수 있는 칸만 동그랗게 보여요!' },
-  { i:'🏰', t:'캐슬링 — 킹을 지키는 특수 이동',
-    p:'킹과 룩이 둘 다 한 번도 움직이지 않았고 그 사이가 비어 있으면, 한 수에 킹을 룩 쪽으로 2칸 보내고 룩을 킹 너머로 옮겨요. 한 번에 킹을 안전한 곳으로 피신시키는 거예요.',
-    x:'킹이 체크 중이거나, 지나가는 칸·도착 칸이 상대에게 위협받으면 캐슬링을 할 수 없어요.' },
-  { i:'👑', t:'폰 변신 & 무승부',
-    p:'폰이 상대 끝줄까지 가면 퀸·룩·비솝·나이트 중 하나로 변신해요(프로모션). 반대로 체크는 아닌데 둘 수 있는 수가 하나도 없으면 스테일메이트로 무승부가 돼요.',
-    x:'골키퍼 폰을 끝줄까지 몰고 가서 퀸으로 변신시키면 대역전할 수 있어요!' }
-];
-var CHESS_RULES_EN = [
-  { i:'🎯', t:'Goal — check & checkmate',
-    p:'Attack the enemy king and that is check! A checked king must move away, block the attack, or capture the attacker. If it can do none of those, it is checkmate, the game ends, and the checking side wins.',
-    x:'If your king square glows red and its border pulses, your king is in danger right now!' },
-  { i:'🔄', t:'Turns & captures',
-    p:'One move at a time, taking turns. The side with the white piece (♔) beside its name moves first. Before the game you can choose Me first, Rival first, or Random!',
-    x:'You cannot move onto your own piece. Tap a piece once and only its legal squares light up!' },
-  { i:'🏰', t:'Castling — a special king move',
-    p:'If neither the king nor the rook has moved and the squares between them are empty, you can slide the king 2 squares toward the rook and hop the rook over it — all in one move. It whisks the king to safety in one go.',
-    x:'No castling while the king is in check, or when the square it crosses or lands on is attacked.' },
-  { i:'👑', t:'Promotion & draws',
-    p:'A pawn that reaches the far rank becomes a Queen, Rook, Bishop or Knight (promotion). If a side is not in check but has no legal move at all, it is stalemate and the game is a draw.',
-    x:'Push a pawn all the way and make it a Queen — the classic comeback!' }
-];
-var CHESS_RULES = CHESS_RULES_KO;
+/* ---------- 도감 2탭: 체스 기본 룰 (비주얼 가이드) ----------
+   미니 보드는 실제 기물 그림을 그대로 쓰고, 특수 규칙은
+   「두기 전 / 둔 뒤」 두 상태를 오가며 움직임을 보여 준다. */
+function rgBreed(col){ return breedFor(col === 'b' ? 'b' : 'w'); }
+function rgPieceImg(t, col){
+  var img = document.createElement('img');
+  img.src = pieceSrc(rgBreed(col), t);
+  img.alt = '';
+  img.setAttribute('aria-hidden', 'true');
+  img.setAttribute('draggable', 'false');
+  return img;
+}
+function rgArrowPts(a, cols, rows){
+  var cw = 100 / cols, ch = 100 / rows, unit = Math.min(cw, ch);
+  var x1 = (a.fr[1] + 0.5) * cw, y1 = (a.fr[0] + 0.5) * ch;
+  var x2 = (a.to[1] + 0.5) * cw, y2 = (a.to[0] + 0.5) * ch;
+  var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var ux = dx / len, uy = dy / len, px = -uy, py = ux;
+  var sh = unit * 0.42, eh = unit * 0.46;
+  var sx = x1 + ux * sh, sy = y1 + uy * sh, ex = x2 - ux * eh, ey = y2 - uy * eh;
+  var bulge = a.arc ? (a.arc === 'up' ? -1 : 1) * unit * 1.9 : 0;
+  var mx = (sx + ex) / 2 + px * bulge, my = (sy + ey) / 2 + py * bulge;
+  var tx = ex - mx, ty = ey - my, tl = Math.sqrt(tx * tx + ty * ty) || 1;
+  tx /= tl; ty /= tl;
+  var hx = -ty, hy = tx, hw = unit * 0.095, hl = unit * 0.2;
+  var b1x = ex - tx * hl + hx * hw, b1y = ey - ty * hl + hy * hw;
+  var b2x = ex - tx * hl - hx * hw, b2y = ey - ty * hl - hy * hw;
+  return {
+    d: 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1),
+    head: ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' + b1x.toFixed(1) + ',' + b1y.toFixed(1) + ' ' + b2x.toFixed(1) + ',' + b2y.toFixed(1)
+  };
+}
+var SVGNS = 'http://www.w3.org/2000/svg';
+function ruleBoard(o){
+  var rows = o.rows, cols = o.cols;
+  var wrap = document.createElement('div');
+  wrap.className = 'rbd' + (o.cls ? ' ' + o.cls : '');
+  wrap.style.setProperty('--n', String(cols));
+  if (o.w) wrap.style.maxWidth = o.w + 'px';
+  wrap.setAttribute('role', 'img');
+  wrap.setAttribute('aria-label', o.label || '');
+  var bySq = {};
+  var cells = o.cells || [];
+  for (var i = 0; i < cells.length; i++) bySq[cells[i].r + '-' + cells[i].c] = cells[i];
+  for (var r = 0; r < rows; r++){
+    for (var c = 0; c < cols; c++){
+      var d = document.createElement('div');
+      d.className = 'rbdc' + (((r + c) % 2) ? ' d' : '');
+      var cl = bySq[r + '-' + c];
+      if (cl){
+        if (cl.cls) d.className += ' ' + cl.cls;
+        if (cl.t) d.appendChild(rgPieceImg(cl.t, cl.side || 'w'));
+      }
+      wrap.appendChild(d);
+    }
+  }
+  if (o.arrows && o.arrows.length){
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('class', 'rbarw');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    for (var a = 0; a < o.arrows.length; a++){
+      var ar = o.arrows[a], p = rgArrowPts(ar, cols, rows);
+      var side = (ar.side === 'b') ? 'b' : 'w';
+      var path = document.createElementNS(SVGNS, 'path');
+      path.setAttribute('d', p.d);
+      path.setAttribute('class', side + (ar.dash ? ' dash' : ''));
+      svg.appendChild(path);
+      var head = document.createElementNS(SVGNS, 'polygon');
+      head.setAttribute('points', p.head);
+      head.setAttribute('class', side);
+      svg.appendChild(head);
+    }
+    wrap.appendChild(svg);
+  }
+  return wrap;
+}
+function ruleHead(num, title){
+  var h = document.createElement('div');
+  h.className = 'rgh';
+  var n = document.createElement('span');
+  n.className = 'num';
+  n.textContent = String(num);
+  var b = document.createElement('b');
+  b.textContent = title;
+  h.appendChild(n); h.appendChild(b);
+  return h;
+}
+function rulePara(html){
+  var p = document.createElement('p');
+  p.innerHTML = html;      /* 호출하는 쪽에서 만든 고정 문자열만 넣는다 */
+  return p;
+}
+function ruleTxt(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.textContent = text;
+  return e;
+}
+/* 두기 전 / 둔 뒤 보기 */
+function ruleStep(states, labels, noteText){
+  var box = document.createElement('div');
+  box.className = 'rgstep';
+  var tog = document.createElement('div');
+  tog.className = 'rgtog';
+  tog.setAttribute('role', 'group');
+  var stage = document.createElement('div');
+  stage.className = 'rgstage';
+  var btns = [], idx = 0;
+  function paint(){
+    stage.innerHTML = '';
+    stage.appendChild(ruleBoard(states[idx]));
+    for (var i = 0; i < btns.length; i++) btns[i].className = (i === idx) ? 'on' : '';
+  }
+  for (var i = 0; i < states.length; i++){
+    (function(k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = labels[k];
+      b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        if (idx === k) return;
+        idx = k;
+        for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', j === k ? 'true' : 'false');
+        paint();
+        sfx('tap');
+      });
+      btns.push(b);
+      tog.appendChild(b);
+    })(i);
+  }
+  stage.addEventListener('click', function(){
+    idx = (idx + 1) % states.length;
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', j === idx ? 'true' : 'false');
+    paint();
+    sfx('tap');
+  });
+  paint();
+  box.appendChild(tog);
+  box.appendChild(stage);
+  if (noteText){
+    var n = document.createElement('div');
+    n.className = 'rgnote';
+    for (var k = 0; k < noteText.length; k++) n.appendChild(ruleTxt('span', '', noteText[k]));
+    box.appendChild(n);
+  }
+  return box;
+}
+function ruleValChip(t, name, val){
+  var d = document.createElement('div');
+  d.className = 'rgval';
+  d.appendChild(rgPieceImg(t, 'w'));
+  d.appendChild(ruleTxt('b', '', String(val)));
+  d.appendChild(ruleTxt('i', '', name));
+  return d;
+}
+function ruleCardSetup(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(1, T('체스판과 기물 값', 'The board & piece values')));
+  var cells = [], back = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
+  for (var c = 0; c < 8; c++){
+    cells.push({ r: 0, c: c, t: back[c], side: 'b', cls: (c === 3) ? 'qm' : '' });
+    cells.push({ r: 1, c: c, t: 'p', side: 'b' });
+    cells.push({ r: 6, c: c, t: 'p', side: 'w' });
+    cells.push({ r: 7, c: c, t: back[c], side: 'w', cls: (c === 3) ? 'qm' : '' });
+  }
+  var bd = ruleBoard({
+    rows: 8, cols: 8, w: 226, cells: cells,
+    label: T('체스판 처음 배치', 'Starting position')
+  });
+  card.appendChild(bd);
+  card.appendChild(rulePara(T(
+    '킹(♚)과 퀸(♛)은 가운데 두 칸에 나란히 서고, <b>퀸은 자기 색 칸</b>에 앉아요 — 점선으로 표시한 것처럼 흰 퀸은 흰 칸, 검은 퀸은 검은 칸이에요.',
+    'The king and queen stand side by side on the two middle files, and <b>each queen sits on her own colour</b> — the dashed ones: white queen on a light square, black queen on a dark one.'
+  )));
+  var vals = document.createElement('div');
+  vals.className = 'rgvals';
+  vals.appendChild(ruleValChip('p', T('폰', 'Pawn'), 1));
+  vals.appendChild(ruleValChip('n', T('나이트', 'Knight'), 3));
+  vals.appendChild(ruleValChip('b', T('비숍', 'Bishop'), 3));
+  vals.appendChild(ruleValChip('r', T('룩', 'Rook'), 5));
+  vals.appendChild(ruleValChip('q', T('퀸', 'Queen'), 9));
+  card.appendChild(vals);
+  card.appendChild(rulePara(T(
+    '숫자는 기물의 값이에요. <b>킹은 값이 없어요</b> — 잡히면 바로 게임이 끝나니까요!',
+    'The numbers are what each piece is worth. <b>The king has no price</b> — losing it ends the game at once!'
+  )));
+  return card;
+}
+function ruleCardEnd(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(2, T('체크 · 체크메이트 · 스테일메이트', 'Check · Checkmate · Stalemate')));
+  var trio = document.createElement('div');
+  trio.className = 'rgtrio';
+  function mini(title, cls, cells, lbl){
+    var box = document.createElement('div');
+    box.className = 'rc';
+    box.appendChild(ruleBoard({ rows: 3, cols: 3, cells: cells, label: lbl }));
+    box.appendChild(ruleTxt('span', 'lab ' + cls, title));
+    return box;
+  }
+  trio.appendChild(mini(T('체크', 'Check'), 'chk', [
+    { r: 0, c: 1, t: 'k', side: 'b', cls: 'chk' },
+    { r: 2, c: 1, t: 'r', side: 'w' }
+  ], T('체크: 룩이 검은 킹을 노려요', 'Check: the rook attacks the black king')));
+  trio.appendChild(mini(T('체크메이트', 'Checkmate'), 'mate', [
+    { r: 0, c: 0, t: 'k', side: 'b', cls: 'mate' },
+    { r: 1, c: 1, t: 'q', side: 'w' },
+    { r: 2, c: 2, t: 'k', side: 'w' }
+  ], T('체크메이트: 킹이 갇혔어요', 'Checkmate: the king is trapped')));
+  trio.appendChild(mini(T('스테일메이트', 'Stalemate'), 'stale', [
+    { r: 0, c: 0, t: 'k', side: 'b', cls: 'stale' },
+    { r: 1, c: 2, t: 'q', side: 'w' }
+  ], T('스테일메이트: 둘 수 있는 수가 없어요', 'Stalemate: no legal move left')));
+  card.appendChild(trio);
+  var keys = document.createElement('div');
+  keys.className = 'rgkeys';
+  function key(cls, name, desc){
+    var k = document.createElement('div');
+    k.className = 'rgkey';
+    var i = document.createElement('i');
+    if (cls) i.className = cls;
+    var tx = document.createElement('div');
+    var b = ruleTxt('b', '', name);
+    tx.appendChild(b);
+    tx.appendChild(document.createTextNode(desc));
+    k.appendChild(i); k.appendChild(tx);
+    return k;
+  }
+  keys.appendChild(key('', T('체크', 'Check'), T(' — 킹이 공격받는 중! 피하거나, 막거나, 공격하는 말을 잡으면 계속 둘 수 있어요.', ' — your king is attacked! Move it, block the attack or take the attacker, and play goes on.')));
+  keys.appendChild(key('', T('체크메이트', 'Checkmate'), T(' — 피할 곳도, 막을 수도, 잡을 수도 없어요. 그때 바로 게임이 끝나요.', ' — nowhere to run, nothing to block with, no way to take the attacker, so the game ends right there.')));
+  keys.appendChild(key('stale', T('스테일메이트', 'Stalemate'), T(' — 공격받지는 않는데 둘 수 있는 수가 하나도 없어요. 이때는 무승부예요.', ' — not in check, but no legal move at all, so it is a draw, not a loss.')));
+  card.appendChild(keys);
+  card.appendChild(rulePara(T(
+    '내 킹 칸이 빨갛게 빛나면 지금 체크를 받고 있다는 뜻이에요.',
+    'If your king square glows red, your king is in check right now.'
+  )));
+  return card;
+}
+function ruleCardCastle(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(3, T('캐슬링 — 킹을 지키는 특수 이동', 'Castling — a safe move for the king')));
+  var before = {
+    rows: 3, cols: 4, w: 172, label: T('캐슬링 두기 전', 'Before castling'),
+    cells: [
+      { r: 1, c: 0, t: 'k', side: 'w' },
+      { r: 1, c: 3, t: 'r', side: 'w' }
+    ]
+  };
+  var after = {
+    rows: 3, cols: 4, w: 172, label: T('캐슬링 둔 뒤', 'After castling'),
+    cells: [
+      { r: 1, c: 2, t: 'k', side: 'w' },
+      { r: 1, c: 1, t: 'r', side: 'w' }
+    ],
+    arrows: [
+      { fr: [1, 0], to: [1, 2], side: 'w', arc: 'up' }
+    ]
+  };
+  card.appendChild(ruleStep([before, after], [T('두기 전', 'Before'), T('둔 뒤', 'After')], [
+    T('킹은 룩 쪽으로 두 칸', 'king slides two squares'),
+    T('룩은 킹을 넘어 옆 칸', 'rook hops to its far side')
+  ]));
+  card.appendChild(rulePara(T(
+    '한 수로 킹을 구석에서 빼내는 마법 같은 수예요. 세 가지 조건을 모두 채워야 해요.',
+    'One move that whisks the king out of the corner. All three conditions must be met.'
+  )));
+  var note = document.createElement('div');
+  note.className = 'rgnote';
+  note.appendChild(ruleTxt('span', '', T('✓ 킹과 룩이 아직 안 움직였어요', '✓ king and rook never moved')));
+  note.appendChild(ruleTxt('span', '', T('✓ 사이 칸이 모두 비었어요', '✓ squares between are empty')));
+  note.appendChild(ruleTxt('span', '', T('✗ 체크 중이거나 지나는 칸·도착 칸이 위험하면 안 돼요', '✗ not in check, nor crossing or landing on an attacked square')));
+  card.appendChild(note);
+  return card;
+}
+function ruleCardEp(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(4, T('앙파상 — 지나가는 폰 잡기', 'En passant — catch a passing pawn')));
+  var before = {
+    rows: 3, cols: 3, w: 152, label: T('앙파상 두기 전', 'Before en passant'),
+    cells: [
+      { r: 0, c: 2, t: 'p', side: 'b' },
+      { r: 2, c: 1, t: 'p', side: 'w' }
+    ],
+    arrows: [{ fr: [0, 2], to: [2, 2], side: 'b', dash: true }]
+  };
+  var after = {
+    rows: 3, cols: 3, w: 152, label: T('앙파상 둔 뒤', 'After en passant'),
+    cells: [
+      { r: 1, c: 2, t: 'p', side: 'w' },
+      { r: 2, c: 2, t: 'p', side: 'b', cls: 'gone' }
+    ],
+    arrows: [{ fr: [2, 1], to: [1, 2], side: 'w' }]
+  };
+  card.appendChild(ruleStep([before, after], [T('두기 전', 'Before'), T('둔 뒤', 'After')], [
+    T('상대 폰이 내 옆으로 두 칸', 'enemy pawn slides two squares'),
+    T('바로 다음 수에만 대각선 뒤로 잡기', 'capture diagonally behind, only on the next move')
+  ]));
+  card.appendChild(rulePara(T(
+    '상대 폰이 내 폰 바로 옆 칸으로 두 칸 지나가면, <b>바로 다음 차례에만</b> 그 폰의 대각선 뒤 칸으로 잡을 수 있어요. 이 기회는 그 한 수뿐이에요!',
+    'When an enemy pawn runs two squares to land right beside yours, you may capture it <b>only on your very next turn</b>, moving diagonally behind it. Miss that turn and the chance is gone!'
+  )));
+  return card;
+}
+function ruleCardPromo(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(5, T('프로모션 — 폰의 변신', 'Promotion — a pawn\'s upgrade')));
+  var before = {
+    rows: 3, cols: 3, w: 152, label: T('프로모션 두기 전', 'Before promotion'),
+    cells: [{ r: 2, c: 1, t: 'p', side: 'w' }],
+    arrows: [{ fr: [2, 1], to: [0, 1], side: 'w' }]
+  };
+  var after = {
+    rows: 3, cols: 3, w: 152, label: T('프로모션 둔 뒤', 'After promotion'),
+    cells: [{ r: 0, c: 1, t: 'q', side: 'w' }]
+  };
+  card.appendChild(ruleStep([before, after], [T('두기 전', 'Before'), T('둔 뒤', 'After')], [
+    T('폰이 끝줄에 닿으면', 'pawn reaches the far edge'),
+    T('퀸·룩·비숍·나이트로 변신', 'it becomes a queen, rook, bishop or knight')
+  ]));
+  card.appendChild(rulePara(T(
+    '보통은 가장 강한 <b>퀸</b>을 골라요. 끝줄에 몰고 간 폰 하나가 대역전의 주인공이 돼요!',
+    'Usually you pick the strongest, the <b>queen</b>. One pawn pushed to the end can turn the whole game around!'
+  )));
+  var prom = document.createElement('div');
+  prom.className = 'rgpromo';
+  var choices = [['q', T('퀸', 'Queen')], ['r', T('룩', 'Rook')], ['b', T('비숍', 'Bishop')], ['n', T('나이트', 'Knight')]];
+  for (var i = 0; i < choices.length; i++){
+    var d = document.createElement('div');
+    d.appendChild(rgPieceImg(choices[i][0], 'w'));
+    d.appendChild(ruleTxt('span', '', choices[i][1]));
+    prom.appendChild(d);
+  }
+  card.appendChild(prom);
+  return card;
+}
+function ruleCardTips(){
+  var card = document.createElement('div');
+  card.className = 'rgcard';
+  card.appendChild(ruleHead(6, T('초보 필승 기본 전략', 'Beginner winning tips')));
+  var tips = document.createElement('div');
+  tips.className = 'rgtips';
+
+  var t1 = document.createElement('div');
+  t1.className = 'rgtip withboard';
+  var tx1 = document.createElement('div');
+  tx1.className = 'tx';
+  tx1.appendChild(ruleTxt('b', '', T('가운데를 차지해요', 'Take the centre')));
+  tx1.appendChild(ruleTxt('span', '', T('가운데 4칸에 선 말은 사방으로 더 멀리 움직여요.', 'Pieces on the four centre squares reach much further.')));
+  t1.appendChild(tx1);
+  t1.appendChild(ruleBoard({
+    rows: 4, cols: 4, w: 74,
+    cells: [
+      { r: 1, c: 1, cls: 'hl' }, { r: 1, c: 2, cls: 'hl' },
+      { r: 2, c: 1, cls: 'hl' }, { r: 2, c: 2, cls: 'hl' }
+    ],
+    label: T('가운데 4칸', 'The four centre squares')
+  }));
+  tips.appendChild(t1);
+
+  var t2 = document.createElement('div');
+  t2.className = 'rgtip';
+  t2.appendChild(ruleTxt('span', 'ti', '🐴'));
+  var tx2 = document.createElement('div');
+  tx2.className = 'tx';
+  tx2.appendChild(ruleTxt('b', '', T('나이트·비숍을 먼저 꺼내요', 'Develop knights and bishops early')));
+  tx2.appendChild(ruleTxt('span', '', T('구석에 갇힌 말은 힘을 못 써요. 가운데 쪽으로 하나씩 꺼내 주세요.', 'A piece stuck in the corner does nothing — bring them out toward the centre.')));
+  t2.appendChild(tx2);
+  tips.appendChild(t2);
+
+  var t3 = document.createElement('div');
+  t3.className = 'rgtip';
+  t3.appendChild(ruleTxt('span', 'ti', '🏰'));
+  var tx3 = document.createElement('div');
+  tx3.className = 'tx';
+  tx3.appendChild(ruleTxt('b', '', T('일찍 캐슬링해요', 'Castle early')));
+  tx3.appendChild(ruleTxt('span', '', T('킹을 구석의 안전한 곳으로 옮기고 룩까지 꺼내는 일석이조!', 'Tuck the king somewhere safe and bring a rook into play at the same time.')));
+  t3.appendChild(tx3);
+  tips.appendChild(t3);
+
+  card.appendChild(tips);
+  return card;
+}
+function ruleSection(title){
+  var d = document.createElement('div');
+  d.className = 'rgsec';
+  d.appendChild(document.createTextNode(title));
+  return d;
+}
 function buildRules(){
   var box = document.getElementById('lgRules');
   if (!box || box.getAttribute('data-built') === '1') return;
   box.innerHTML = '';
-  for (var i=0;i<CHESS_RULES.length;i++){
-    var r = CHESS_RULES[i];
-    var card = document.createElement('div');
-    card.className = 'rulecard';
-    var ic = document.createElement('span'); ic.className = 'ri'; ic.textContent = r.i;
-    var tx = document.createElement('div'); tx.className = 'rt';
-    var b = document.createElement('b'); b.textContent = r.t;
-    var p = document.createElement('p'); p.textContent = r.p;
-    var ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = r.x;
-    tx.appendChild(b); tx.appendChild(p); tx.appendChild(ex);
-    card.appendChild(ic); card.appendChild(tx);
-    box.appendChild(card);
-  }
+  var wrap = document.createElement('div');
+  wrap.className = 'rgwrap';
+
+  var intro = document.createElement('div');
+  intro.className = 'rgintro';
+  intro.appendChild(ruleTxt('span', '', '🐾'));
+  intro.appendChild(ruleTxt('div', '', T(
+    '특수 규칙 미니 보드를 누르면 「두기 전 → 둔 뒤」로 바뀌어, 말이 어떻게 움직이는지 한눈에 보여요.',
+    'Tap a special-move mini board to flip Before → After and see exactly how the move works.'
+  )));
+  wrap.appendChild(intro);
+
+  wrap.appendChild(ruleCardSetup());
+  wrap.appendChild(ruleCardEnd());
+  wrap.appendChild(ruleSection(T('특수 규칙 세 가지', 'Three special moves')));
+  wrap.appendChild(ruleCardCastle());
+  wrap.appendChild(ruleCardEp());
+  wrap.appendChild(ruleCardPromo());
+  wrap.appendChild(ruleCardTips());
+
+  box.appendChild(wrap);
   box.setAttribute('data-built', '1');
 }
+
 function showLegendTab(which){
   var pieces = document.getElementById('lgPieces');
   var rules = document.getElementById('lgRules');
@@ -6189,6 +7114,11 @@ function restore(){
   if (op) opponent = BREED_IDS[op] ? op : 'calico';   /* 사라진 옛 왕국은 삼색이로 */
   var bub = lsGet('catchess_bubble', null);
   if (bub === '0') bubbleOn = false;
+  var nk = lsGet(NICK_KEY, null);
+  if (nk) myNick = cleanNick(nk);
+  var hg = lsGet('catchess_hints', null);
+  if (hg === '0') hintsOn = false;
+  if (hg === '1') hintsOn = true;
   var tp = lsGet('catchess_timer', null);
   if (tp === 'none' || tp === '3' || tp === '5' || tp === '10') timerPick = tp;
   var f1 = lsGet('catchess_first_ai', null);
@@ -6217,6 +7147,8 @@ buildBreedCards();
 buildLegend();
 refreshSetup();
 syncSetTimers();
+buildStamps();
+syncChatDock();
 bgmInit();
 shuffleQuote();
 showScreen('title');
