@@ -9193,6 +9193,11 @@ function init(){
   applyStaticLang();          /* EN(기본) 글자로 화면을 먼저 채운다 */
   loadStats();
   try{ seedStatsFromRecords(); }catch(e){}
+  /* 이전 버전에서 고른 색이 아직 열려 있으면 그 차의 색으로 이어 쓴다(업데이트 직후 색이 바뀌지 않게) */
+  try{
+    var _c0=carOf(CFG.car);
+    if(!COLBYCAR[CFG.car] && colorUnlocked(_c0,CFG.color)) COLBYCAR[CFG.car]=CFG.color;
+  }catch(e){}
   fixHapCfg();
   /* 마스터 난이도를 없애면서 저장된 값은 '고'로 옮긴다 */
   if(CFG.level==='master'){ CFG.level='high'; saveCfg('level'); }
