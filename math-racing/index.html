@@ -590,8 +590,11 @@ h1 em{
 .sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:transform .12s,outline-color .12s;outline:2px solid transparent;outline-offset:2px;position:relative}
 .sw button.on{outline-color:#fff;transform:scale(1.08);border-color:rgba(0,0,0,.3)}
 .sw button.prev{outline-color:#ffd166;transform:scale(1.08)}
+/* 잠긴 차 미리보기에서 그 차의 시그니처 색 — 잠금 표시 대신 실제 색으로 보여 준다 */
 .sw button.lock{opacity:.4;filter:grayscale(.85)}
 .sw button.lock::after{content:'🔒';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;filter:none;opacity:1}
+.sw button.lock.sig{opacity:1;filter:none;outline-color:#ffd166;transform:scale(1.06);border-color:rgba(0,0,0,.3)}
+.sw button.lock.sig::after{content:'★';font-size:11px;color:#2a1a02;text-shadow:0 1px 2px rgba(255,255,255,.6)}
 .togRow{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;margin-top:6px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:700}
 .tog{min-width:52px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.6px;background:rgba(255,255,255,.1);color:#b8afd0;border:1px solid rgba(255,255,255,.14)}
 .tog.on{background:linear-gradient(180deg,#43e6b0,#0b9166);color:#02241a;border-color:transparent}
@@ -1664,6 +1667,30 @@ function fixHapCfg(){
 }
 function saveCfg(k){ try{ localStorage.setItem(KEYS[k], String(CFG[k])); }catch(e){} }
 
+/* ---------- 차별 색 기억: 고른 차마다 다른 색을 쓰게 한다 ----------
+   · 한 번도 색을 고르지 않은 차는 그 차의 시그니처 색으로 보인다(차마다 확실히 다른 색).
+   · 색을 직접 고르면 그 차에만 기억되고, 차를 바꿔도 그 차의 색은 그대로다. */
+var COLBYCAR={};
+function loadCarColors(){
+  try{
+    var raw=localStorage.getItem('mdr.colors');
+    if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object') COLBYCAR=o; }
+  }catch(e){}
+}
+function saveCarColor(carId,colId){
+  if(!carId||!colId) return;
+  COLBYCAR[carId]=colId;
+  try{ localStorage.setItem('mdr.colors',JSON.stringify(COLBYCAR)); }catch(e){}
+}
+/* 이 차에서 보여 줄 색 — 기억된 색이 열려 있으면 그 색, 아니면 시그니처 색 */
+function unlockedColorFor(car){
+  var c=car||CFG.car, id=(c&&c.id)||c, n=colorsOn(c);
+  if(n<=0) return signatureColorId(c);
+  var want=COLBYCAR[id], idx=want?colorIndexIn(c,want):-1;
+  if(idx>=0 && idx<n) return want;
+  return signatureColorId(c);
+}
+
 /* ---------- 누적 기록(해금용): 항목마다 따로 저장 ---------- */
 var STAT_KEYS={ solved:'stat.totalSolved', races:'stat.racesFinished', combo:'stat.bestCombo', perfect:'stat.perfectRuns' };
 var ST={ solved:0, races:0, combo:0, perfect:0 };
@@ -1753,6 +1780,26 @@ var COLORS=[
 var CAR_COLOR_ORDER={
   goldf1:['amber','orange','red','pink','lime','mint','cyan','violet','pearl','midnight']
 };
+/* 차종별 시그니처 색 — 잠긴 샘플차를 미리 볼 때 차마다 확실히 다른 색으로 보이게 한다.
+   해금 순서도 이 색부터 시작하므로, 그 차에서 처음 열리는 색이 곧 시그니처 색이다. */
+var CAR_SIGNATURE={
+  cat:'pink', truck:'midnight', suv:'mint', sedan:'pearl', coupe:'red',
+  sports:'orange', race:'cyan', muscle:'lime', ship:'violet', goldf1:'amber'
+};
+(function(){
+  var base=['pink','red','orange','amber','lime','mint','cyan','violet','pearl','midnight'];
+  for(var id in CAR_SIGNATURE){
+    if(!Object.prototype.hasOwnProperty.call(CAR_SIGNATURE,id)) continue;
+    if(CAR_COLOR_ORDER[id]) continue;
+    var sig=CAR_SIGNATURE[id], ord=[sig], i;
+    for(i=0;i<base.length;i++) if(base[i]!==sig) ord.push(base[i]);
+    CAR_COLOR_ORDER[id]=ord;
+  }
+})();
+function signatureColorId(car){
+  var id=(car&&car.id)?car.id:car;
+  return CAR_SIGNATURE[id]||'pink';
+}
 /* 해금 규칙
    · 완주 1회 = 1크레딧 (HALF 1판 = 1, FULL 1판 = 2)
    · 1번 고양이 카트는 10색 모두, 2번 트럭은 2색부터 시작
@@ -1837,10 +1884,10 @@ function nextColorLocked(car){
 }
 /* 고른 색이 이 차에서 아직 잠겨 있으면 열린 마지막 색으로 맞춘다 */
 function fitColor(car){
-  var p=paletteOf(car||CFG.car), n=colorsOn(car||CFG.car);
-  var idx=colorIndexIn(car||CFG.car,CFG.color);
-  var want=(n>0)?p[Math.min(n,p.length)-1].id:p[0].id;
-  if(idx<0 || idx>=n){ if(CFG.color!==want){ CFG.color=want; saveCfg('color'); } }
+  var c=car||CFG.car, n=colorsOn(c);
+  if(n<=0) return;                          /* 아직 색이 없는 차(잠김) — 무대는 시그니처 색으로 */
+  var want=unlockedColorFor(c);
+  if(CFG.color!==want){ CFG.color=want; saveCfg('color'); }
 }
 
 /* ---------- 칭호 ---------- */
@@ -3318,12 +3365,16 @@ function roadYAt(z){
 
 var cv=$('#cv'), ctx=cv.getContext('2d');
 var W=360, H=640, DPR=1, PANEL_H=190;
+/* 레이스 캔버스는 움직임이 빠른 화면이라 프레임을 우선한다 — 화면 배율 그대로 올리되 2.5배까지.
+   (3배로 올리면 버퍼 픽셀이 1.5배로 늘어 프레임이 떨어지고, 빠르게 흐르는 화면에서는 차이가 잘 안 보인다) */
 function sizeCanvas(){
-  DPR=Math.min(2.5, window.devicePixelRatio||1);
   W=Math.max(1,Math.round(cv.clientWidth));
   H=Math.max(1,Math.round(cv.clientHeight));
+  var dpr=Math.min(2.5, window.devicePixelRatio||1);
+  DPR=Math.max(1,dpr);
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
 }
 
 function ensureProj(s){
@@ -7444,7 +7495,7 @@ function openReview(){
 function openGarage(){
   openSheet('garageSheet');
   var body=$('#garageSheet .shBody'); if(body) body.scrollTop=0;
-  sizeShowCanvas(document.getElementById('gcv2'),MINI,2);
+  sizeShowCanvas(document.getElementById('gcv2'),MINI);
 }
 function openSetup(){
   openSheet('setupSheet');
@@ -7480,6 +7531,15 @@ var GW=0, GH=0, GDPR=0;
 var PREV_CAR=null, PREV_COLOR=null;
 function stageCar(){ return PREV_CAR?carOf(PREV_CAR):carOf(CFG.car); }
 function clearPreview(){ PREV_CAR=null; PREV_COLOR=null; }
+/* 무대에 그릴 색 — 잠긴 색 미리보기 → 그 색 · 아직 색이 없는 차(잠긴 차) → 차 시그니처 색 · 그 밖 → 고른 색 */
+function stageColorId(car){
+  if(PREV_COLOR) return PREV_COLOR;
+  var c=car||stageCar();
+  if(colorsOn(c)<=0) return signatureColorId(c);
+  if(PREV_CAR===c.id && !carUnlocked(c)) return signatureColorId(c);
+  if(colorIndexIn(c,CFG.color)<0) return signatureColorId(c);
+  return CFG.color;
+}
 function buildHome(){
   var cc=$('#carChips'); cc.innerHTML='';
   for(var i=0;i<CAR_TYPES.length;i++){
@@ -7514,9 +7574,10 @@ function buildHome(){
     (function(cl,jj){
       var cu=jj<onCnt;
       var isPrev=(PREV_COLOR===cl.id), isOn=(!isPrev && !PREV_COLOR && CFG.color===cl.id && !PREV_CAR);
+      var isSig=(!isPrev && !isOn && (onCnt<=0 || !carUnlocked(shCar)) && signatureColorId(shCar)===cl.id);
       var b=document.createElement('button');
       b.type='button';
-      b.className=(isOn?'on ':'')+(cu?'':'lock')+(isPrev?' prev':'');
+      b.className=(isOn?'on ':'')+(cu?'':'lock')+(isPrev?' prev':'')+(isSig?' sig':'');
       b.setAttribute('aria-label',tf('aria_color',colorName(cl),jj+1)+(cu?'':T('aria_color_locked'))+(isPrev?T('aria_color_preview'):''));
       b.style.background='radial-gradient(circle at 34% 28%,'+shade(cl.hex,0.5)+','+cl.hex+' 52%,'+shade(cl.hex,-0.5)+')';
       b.addEventListener('click',function(){
@@ -7526,7 +7587,7 @@ function buildHome(){
           hap('wrong'); buildHome(); return;
         }
         PREV_COLOR=null; PREV_CAR=null;
-        CFG.color=cl.id; saveCfg('color'); colorHint(''); buildHome();
+        CFG.color=cl.id; saveCfg('color'); saveCarColor(shCar.id,cl.id); colorHint(''); buildHome();
       },false);
       cr.appendChild(b);
     })(pal[j],j);
@@ -7584,7 +7645,7 @@ function buildHome(){
   var curCar=carOf(CFG.car);
   if(!carUnlocked(curCar)){ curCar=highestUnlockedCar(); CFG.car=curCar.id; saveCfg('car'); }
   fitColor(curCar);
-  var shCar=stageCar(), shCol=colorOf(PREV_COLOR||CFG.color);
+  var shCar=stageCar(), shCol=colorOf(stageColorId(shCar));
   $('#carName').textContent=carName(shCar)+(shCar.icon?' '+shCar.icon:'')+(carUnlocked(shCar)?'':' 🔒');
   $('#carColor').textContent=colorName(shCol);
   var ct=$('#carTag');
@@ -8561,18 +8622,24 @@ var ROLE_RGB={
 var SHOW={ yaw:-0.62, last:0, W:0, H:0, dpr:0 };   /* 로비 무대 */
 var MINI={ yaw:-0.62, last:0, W:0, H:0, dpr:0 };   /* 차고 시트 위 미니 무대 */
 var CONE_CVS={}, CONE_KEY='';
+/* 고해상도 기준 — Android 폰(dpr 3)에서도 계단이 남지 않게 버퍼를 화면 배율 그대로(최대 3배) 키운다 */
+function hidpiCap(){
+  return Math.max(2,Math.min(window.devicePixelRatio||2,3));
+}
 function sizeShowCanvas(cv,ST,maxDpr){
   if(!cv) return;
   var w=Math.max(1,Math.round(cv.clientWidth));
   var h=Math.max(1,Math.round(cv.clientHeight));
-  var dpr=Math.max(1,Math.min(maxDpr||2.4,window.devicePixelRatio||1));
+  var dpr=Math.max(1,Math.min(maxDpr||hidpiCap(),window.devicePixelRatio||1));
+  var g=cv.getContext('2d');
+  if(g){ g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; }
   if(w===ST.W&&h===ST.H&&dpr===ST.dpr) return;
   ST.W=w; ST.H=h; ST.dpr=dpr;
   cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
 }
 function sizeShowcase(){
-  sizeShowCanvas(gcv,SHOW,2.4);
-  sizeShowCanvas(document.getElementById('gcv2'),MINI,2);
+  sizeShowCanvas(gcv,SHOW);
+  sizeShowCanvas(document.getElementById('gcv2'),MINI);
 }
 /* 스포트라이트 콘은 매 프레임 그리지 않고 크기별로 한 번 만들어 둔다(가장자리 페이드 포함) */
 function coneCanvas(W,H){
@@ -8601,25 +8668,18 @@ function coneCanvas(W,H){
   return c;
 }
 
-/* 무대 한 판 그리기 — 로비(gcv)와 차고 미니 무대(gcv2)가 같은 코드를 쓴다 */
-function paintShowcase(g,W,H,ST,t,opt){
-  if(!g||!W||!H) return;
-  g.setTransform(ST.dpr,0,0,ST.dpr,0,0);
-  g.clearRect(0,0,W,H);
-
-  if(!ST.last) ST.last=t;
-  var sdt=Math.min(.06,Math.max(0,t-ST.last)); ST.last=t;
-  ST.yaw+=sdt*0.62;
-
-  var bare=!!(opt&&opt.bare);
-  var car=carOf((opt&&opt.car)||CFG.car);
-  var hex=colorOf((opt&&opt.color)||CFG.color).hex;
-  var M=buildMesh(car.id);
-  var cx=W*0.5, pedY=(opt&&opt.pedY!==undefined)?opt.pedY:H*0.70;
-  var rx=Math.min(W*0.40,H*1.02), ry=rx*0.31, th=ry*0.62;
-
-  if(!bare){
-  /* 배경 */
+/* 무대 바탕 한 장 — 배경 그라데이션·스포트라이트·받침. 크기(dpr 포함)마다 한 번만 만든다 */
+var STAGE_BG={}, STAGE_BG_N=0;
+function stageBase(W,H,dpr,pedY,rx,ry,th){
+  var key=W+'x'+H+'x'+dpr+'x'+Math.round(pedY)+'x'+Math.round(rx)+'x'+Math.round(ry)+'x'+Math.round(th);
+  if(STAGE_BG[key]) return STAGE_BG[key];
+  if(STAGE_BG_N>4){ STAGE_BG={}; STAGE_BG_N=0; }
+  var c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(W*dpr)); c.height=Math.max(1,Math.round(H*dpr));
+  var g=c.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+  var cx=W*0.5;
   var bg=g.createRadialGradient(cx,H*0.38,4,cx,H*0.58,Math.max(W,H)*0.84);
   bg.addColorStop(0,'#3c1755'); bg.addColorStop(0.44,'#1b0b31'); bg.addColorStop(1,'#080411');
   g.fillStyle=bg; g.fillRect(0,0,W,H);
@@ -8667,6 +8727,32 @@ function paintShowcase(g,W,H,ST,t,opt){
   g.beginPath(); g.ellipse(cx,pedY,rx,ry,0,0,TAU); g.stroke();
   g.strokeStyle='rgba(120,240,255,.26)'; g.lineWidth=1;
   g.beginPath(); g.ellipse(cx,pedY,rx*0.86,ry*0.86,0,0,TAU); g.stroke();
+
+  STAGE_BG[key]=c; STAGE_BG_N++;
+  return c;
+}
+
+/* 무대 한 판 그리기 — 로비(gcv)와 차고 미니 무대(gcv2)가 같은 코드를 쓴다 */
+function paintShowcase(g,W,H,ST,t,opt){
+  if(!g||!W||!H) return;
+  g.setTransform(ST.dpr,0,0,ST.dpr,0,0);
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+  g.clearRect(0,0,W,H);
+
+  if(!ST.last) ST.last=t;
+  var sdt=Math.min(.06,Math.max(0,t-ST.last)); ST.last=t;
+  ST.yaw+=sdt*0.62;
+
+  var bare=!!(opt&&opt.bare);
+  var car=carOf((opt&&opt.car)||CFG.car);
+  var hex=colorOf((opt&&opt.color)||CFG.color).hex;
+  var M=buildMesh(car.id);
+  var cx=W*0.5, pedY=(opt&&opt.pedY!==undefined)?opt.pedY:H*0.70;
+  var rx=Math.min(W*0.40,H*1.02), ry=rx*0.31, th=ry*0.62;
+
+  if(!bare){
+  /* 배경·스포트라이트·받침은 회전과 무관하다 — 크기별로 한 번만 그려 두고 매 프레임 복사한다 */
+  g.drawImage(stageBase(W,H,ST.dpr,pedY,rx,ry,th),0,0,W,H);
 
   /* 회전하는 무대 조명·눈금 */
   g.save();
@@ -8832,7 +8918,7 @@ var TST={ yaw:-0.62, last:0, W:0, H:0, dpr:0, heroY:0, heroS:0, bob:0 };
 function sizeTitleCanvas(){
   var cv=$('#tscv'); if(!cv) return null;
   var w=Math.max(1,Math.round(cv.clientWidth)), h=Math.max(1,Math.round(cv.clientHeight));
-  var dpr=Math.max(1,Math.min(2.2,window.devicePixelRatio||1));
+  var dpr=Math.max(1,Math.min(hidpiCap(),window.devicePixelRatio||1));
   if(w!==TST.W||h!==TST.H||dpr!==TST.dpr){
     TST.W=w; TST.H=h; TST.dpr=dpr; cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
     TST.heroY=0;
@@ -8853,6 +8939,7 @@ function drawTitle(t){
   if(!TST.last) TST.last=t;
   var dt=Math.min(.06,Math.max(0,t-TST.last)); TST.last=t;
   g.setTransform(TST.dpr,0,0,TST.dpr,0,0);
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
   g.clearRect(0,0,Wt,Ht);
   var cy=TST.heroY, s=TST.heroS, i;
   /* 관중석 불빛 (위쪽 띠에 반짝임) */
@@ -8912,7 +8999,7 @@ function enterGame(){
   },400);
 }
 function drawShowcase(t){
-  sizeShowCanvas(gcv,SHOW,2.4);
+  sizeShowCanvas(gcv,SHOW);
   if(!gctx||!SHOW.W||!SHOW.H) return;
   paintShowcase(gctx,SHOW.W,SHOW.H,SHOW,t);
 }
@@ -8922,8 +9009,8 @@ function garageCarOpen(){ return garageOpen()&&!!($('#paneCar')&&$('#paneCar').c
 function drawMiniShow(t){
   var cv=document.getElementById('gcv2');
   if(!cv||!garageCarOpen()) return;
-  sizeShowCanvas(cv,MINI,2);
-  paintShowcase(cv.getContext('2d'),MINI.W,MINI.H,MINI,t,{ car:PREV_CAR||CFG.car, color:PREV_COLOR||CFG.color });
+  sizeShowCanvas(cv,MINI);
+  paintShowcase(cv.getContext('2d'),MINI.W,MINI.H,MINI,t,{ car:PREV_CAR||CFG.car, color:stageColorId() });
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -9102,6 +9189,7 @@ function loop(ts){
 /* ---------- 초기화 ---------- */
 function init(){
   loadCfg();
+  loadCarColors();
   applyStaticLang();          /* EN(기본) 글자로 화면을 먼저 채운다 */
   loadStats();
   try{ seedStatsFromRecords(); }catch(e){}
