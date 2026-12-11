@@ -9259,7 +9259,7 @@ function init(){
       for(var k in BGM_STYLES) o.bgms.push({ id:k, label:BGM_STYLES[k].label, bpm:BGM_STYLES[k].bpm });
       return o;
     },
-    audio:function(){ return { hasCtx:!!Snd.ctx, state:Snd.ctx?Snd.ctx.state:null, bgmOn:bgm.on, mode:bgm.mode, src:bgm.src, loaded:bgm.loadedSrc, bufDur:bgm.buf?Math.round(bgm.buf.duration*1000)/1000:0, loop:!!(bgm.node&&bgm.node.loop), loopStart:bgm.node?bgm.node.loopStart:0, loopEnd:bgm.node?Math.round(bgm.node.loopEnd*1000)/1000:0, playing:!!bgm.node, headTrimMs:bgm.info.headMs, tailTrimMs:bgm.info.tailMs, xfadeMs:bgm.info.xfMs, bgmGain:Snd.bgm?Math.round(Snd.bgm.gain.value*1000)/1000:0, duck:!!bgm.duckT, sfxGain:Snd.sfx?Math.round(Snd.sfx.gain.value*100)/100:0, style:Snd.style, sfx:Snd.on, rate:Snd.ctx?Snd.ctx.sampleRate:0 }; },
+    audio:function(){ return { hasCtx:!!Snd.ctx, state:Snd.ctx?Snd.ctx.state:null, bgmOn:bgm.on, mode:bgm.mode, src:bgm.src, loaded:bgm.loadedSrc, bufDur:bgm.buf?Math.round(bgm.buf.duration*1000)/1000:0, loop:!!(bgm.node&&bgm.node.loop), loopStart:bgm.node?bgm.node.loopStart:0, wow:!!Snd.wowBuf.mid, wowBig:!!Snd.wowBuf.big, lastWow:Snd.lastWow, lastCheer:Snd.lastCheer, loopEnd:bgm.node?Math.round(bgm.node.loopEnd*1000)/1000:0, playing:!!bgm.node, headTrimMs:bgm.info.headMs, tailTrimMs:bgm.info.tailMs, xfadeMs:bgm.info.xfMs, bgmGain:Snd.bgm?Math.round(Snd.bgm.gain.value*1000)/1000:0, duck:!!bgm.duckT, sfxGain:Snd.sfx?Math.round(Snd.sfx.gain.value*100)/100:0, style:Snd.style, sfx:Snd.on, rate:Snd.ctx?Snd.ctx.sampleRate:0 }; },
     finishNow:function(){ if(S.phase!=='run'&&S.phase!=='count') return false; S.phase='run'; S.pIdx=S.gates.length; S.qIdx=S.gates.length; finishRace(); return true; },
     start:function(){ startRace(); },
     sample:function(kind,level,n){
