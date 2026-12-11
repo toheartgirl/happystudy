@@ -14,6 +14,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Race 100 mental-math gates against the clock — install it and play offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math Drill Racing 100">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 /* 상단 예약 슬롯(타이틀 바 → 나중에 AdMob 배너) 높이. 이 값만 50px로 고정한다. */
 :root{--adH:50px}
@@ -7949,24 +7956,26 @@ function sphere(M,cx,cy,cz,rx,ry,rz,role,seg,rows){
     addF(M,pi,[grid[grid.length-1][k],grid[grid.length-1][k4],top],role,cx,cy,cz);
   }
 }
-/* 바퀴 — x축 방향. 타이어 + 림 + 허브 */
+/* 바퀴 — x축 방향. 타이어 + 림 + 허브
+   원형 실루엣이 각지지 않도록 방사 세그먼트를 넉넉히 준다 (타이어 32 · 림 28 · 허브 20) */
+var SEG_TIRE=32, SEG_RIM=28, SEG_HUB=20;
 function wheelX(M,x,y,z,rad,hw,rimR){
   pBegin(M,x,y,z);
-  latheX(M,y,z,[{u:x-hw,r:rad*0.80},{u:x-hw*0.58,r:rad},{u:x+hw*0.58,r:rad},{u:x+hw,r:rad*0.80}],'tire',10);
+  latheX(M,y,z,[{u:x-hw,r:rad*0.80},{u:x-hw*0.58,r:rad},{u:x+hw*0.58,r:rad},{u:x+hw,r:rad*0.80}],'tire',SEG_TIRE);
   rimR=rimR||rad*0.62;
-  discX(M,x+hw+0.006,y,z,rimR,'rim',10,1);
-  discX(M,x-hw-0.006,y,z,rimR,'rim',10,-1);
-  discX(M,x+hw+0.014,y,z,rimR*0.30,'trim',8,1);
-  discX(M,x-hw-0.014,y,z,rimR*0.30,'trim',8,-1);
+  discX(M,x+hw+0.006,y,z,rimR,'rim',SEG_RIM,1);
+  discX(M,x-hw-0.006,y,z,rimR,'rim',SEG_RIM,-1);
+  discX(M,x+hw+0.014,y,z,rimR*0.30,'trim',SEG_HUB,1);
+  discX(M,x-hw-0.014,y,z,rimR*0.30,'trim',SEG_HUB,-1);
   pEnd();
 }
 /* z축 방향 바퀴 (SUV 뒷문 스페어) */
 function wheelZ(M,x,y,z,rad,hw){
   pBegin(M,x,y,z);
-  latheZ(M,x,y,[{u:z-hw,r:rad*0.80},{u:z-hw*0.58,r:rad},{u:z+hw*0.58,r:rad},{u:z+hw,r:rad*0.80}],'tire',10);
-  discZ(M,x,y,z+hw+0.006,rad*0.62,'rim',10,1);
-  discZ(M,x,y,z-hw-0.006,rad*0.62,'rim',10,-1);
-  discZ(M,x,y,z+hw+0.014,rad*0.20,'trim',8,1);
+  latheZ(M,x,y,[{u:z-hw,r:rad*0.80},{u:z-hw*0.58,r:rad},{u:z+hw*0.58,r:rad},{u:z+hw,r:rad*0.80}],'tire',SEG_TIRE);
+  discZ(M,x,y,z+hw+0.006,rad*0.62,'rim',SEG_RIM,1);
+  discZ(M,x,y,z-hw-0.006,rad*0.62,'rim',SEG_RIM,-1);
+  discZ(M,x,y,z+hw+0.014,rad*0.20,'trim',SEG_HUB,1);
   pEnd();
 }
 function wheels4(M,rad,hw,fz,rz,xo,rimR){
@@ -8001,7 +8010,8 @@ function carBody(M,secsIn,opt){
   for(i=0;i<secs.length;i++) zs.push(secs[i].z);
   for(i=0;i<wheels.length;i++){
     var w=wheels[i], RR=(w.r||0.4)+clear;
-    for(j=0;j<5;j++) zs.push(w.z+Math.cos(j*Math.PI/4)*RR);
+    /* 휠 아치 곡선 — 15° 간격 13점으로 쪼개야 흙받이 둘레가 다각형으로 보이지 않는다 */
+    for(j=0;j<13;j++) zs.push(w.z+Math.cos(j*Math.PI/12)*RR);
   }
   zs.sort(function(a,b){ return a-b; });
   var use=[];
@@ -8129,8 +8139,8 @@ function carCat(M){
   bx(M,-0.24,0.24,0.66,1.06,-0.74,-0.60,'seat');
   bx(M,-0.18,0.18,1.06,1.14,-0.72,-0.64,'pink');
   /* 핸들 */
-  discZ(M,0,0.84,0.02,0.14,'trim',10,1);
-  discZ(M,0,0.84,0.03,0.09,'grille',10,1);
+  discZ(M,0,0.84,0.02,0.14,'trim',20,1);
+  discZ(M,0,0.84,0.03,0.09,'grille',20,1);
   bx(M,-0.03,0.03,0.62,0.86,-0.02,0.06,'metal');
   /* 고양이 머리 — 목 + 큰 머리 */
   latheY(M,0,-0.04,[{u:0.60,r:0.14},{u:0.82,r:0.16}],'body',8);
@@ -8164,10 +8174,10 @@ function carCat(M){
   wedge(M,-0.055,0.055,-1.60,-1.48,1.36, -0.055,0.055,-1.56,-1.52,1.62,'pink');
   /* 범퍼 · 램프 */
   bx(M,-0.52,0.52,0.20,0.32,-1.30,-1.20,'trim');
-  discY(M,0.34,0.32,1.28,0.06,'light',8,1);
-  discY(M,-0.34,0.32,1.28,0.06,'light',8,1);
-  discZ(M,0.24,0.50,-1.23,0.055,'tail',8,1);
-  discZ(M,-0.24,0.50,-1.23,0.055,'tail',8,1);
+  discY(M,0.34,0.32,1.28,0.06,'light',20,1);
+  discY(M,-0.34,0.32,1.28,0.06,'light',20,1);
+  discZ(M,0.24,0.50,-1.23,0.055,'tail',20,1);
+  discZ(M,-0.24,0.50,-1.23,0.055,'tail',20,1);
   /* 작은 앞바퀴 · 굵은 뒷바퀴 (카트) */
   wheelX(M,XW,FR,FZ,FR,HW,FR*0.60);
   wheelX(M,-XW,FR,FZ,FR,HW,FR*0.60);
@@ -8220,8 +8230,8 @@ function carTruck(M){
   bx(M,0.52,0.78,1.04,1.24,2.04,2.09,'light');
   bx(M,-0.78,-0.52,1.04,1.24,2.04,2.09,'light');
   /* 옆 연료탱크 */
-  latheZ(M,0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',10);
-  latheZ(M,-0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',10);
+  latheZ(M,0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',24);
+  latheZ(M,-0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',24);
   /* 세로 배기 스택 */
   latheY(M,0.94,1.155,[{u:0.58,r:0.055},{u:2.04,r:0.055}],'metal',8);
   latheY(M,-0.94,1.155,[{u:0.58,r:0.055},{u:2.04,r:0.055}],'metal',8);
@@ -8522,10 +8532,10 @@ function carShip(M){
   /* 꼬리 핀 */
   wedge(M,-0.04,0.04,-1.72,-1.40,0.58, -0.03,0.03,-1.66,-1.46,1.24,'body');
   /* 트윈 추진구 */
-  latheZ(M,0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',10);
-  latheZ(M,-0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',10);
-  discZ(M,0.28,0.60,-2.05,0.13,'glow',10,1);
-  discZ(M,-0.28,0.60,-2.05,0.13,'glow',10,1);
+  latheZ(M,0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',24);
+  latheZ(M,-0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',24);
+  discZ(M,0.28,0.60,-2.05,0.13,'glow',20,1);
+  discZ(M,-0.28,0.60,-2.05,0.13,'glow',20,1);
   /* 기수 센서 · 등 */
   bx(M,-0.05,0.05,0.46,0.50,2.06,2.28,'glow');
   bx(M,0.30,0.38,0.44,0.50,1.30,1.44,'light');
@@ -9431,6 +9441,14 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 else init();
 
 })();
+</script>
+<script>
+  // PWA: 오프라인 플레이용 서비스워커
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
