@@ -69,6 +69,93 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   filter:drop-shadow(0 1px 5px rgba(255,180,40,.45));
 }
 
+
+/* ================================================================
+   1단계 타이틀 화면 — 50px 광고 슬롯 아래를 가득 채운다
+   ================================================================ */
+#titleScreen{
+  position:fixed;inset:0;z-index:26;display:none;flex-direction:column;
+  padding-top:var(--adH);overflow:hidden;
+  background:
+    radial-gradient(72% 40% at 50% 22%,rgba(255,150,60,.30) 0%,rgba(255,150,60,0) 68%),
+    radial-gradient(96% 56% at 50% 46%,rgba(180,38,96,.42) 0%,rgba(180,38,96,0) 72%),
+    linear-gradient(180deg,#2a0b2e 0%,#180626 34%,#0c0316 70%,#06020c 100%);
+}
+body[data-screen="title"] #titleScreen{display:flex}
+#titleScreen.out{animation:tsOut .42s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes tsOut{to{opacity:0;transform:scale(1.06)}}
+.tsBg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.tsRays{
+  position:absolute;left:50%;top:18%;width:760px;height:760px;margin-left:-380px;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,
+    rgba(255,214,150,.085) 0deg 4deg,rgba(255,214,150,0) 4deg 18deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 24%,rgba(0,0,0,.4) 46%,rgba(0,0,0,0) 66%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 24%,rgba(0,0,0,.4) 46%,rgba(0,0,0,0) 66%);
+  animation:tsSpin 80s linear infinite;
+}
+@keyframes tsSpin{to{transform:rotate(360deg)}}
+.tsGrid{
+  position:absolute;left:-25%;right:-25%;bottom:-6%;height:46%;
+  background-image:linear-gradient(rgba(255,90,160,.20) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,90,160,.20) 1px,transparent 1px);
+  background-size:34px 34px;
+  transform:perspective(340px) rotateX(64deg);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 58%,#000 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 58%,#000 100%);
+  animation:tsGrid 5.2s linear infinite;
+}
+@keyframes tsGrid{to{background-position:0 34px,0 0}}
+.tsFlag{
+  position:absolute;left:0;right:0;top:calc(var(--adH) + 6px);height:14px;opacity:.5;
+  background-image:repeating-linear-gradient(90deg,#fff 0 10px,#12141f 10px 20px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+}
+.tsTop{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 16px 0}
+.tsTop .sp{flex:1}
+.tsBadge{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(160deg,rgba(255,214,110,.95),rgba(255,120,60,.9));
+  box-shadow:0 4px 14px rgba(255,140,60,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.tsLang{display:flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.tsLang button{border:0;background:transparent;color:#e6d7ff;font:700 11.5px/1 'Pretendard',sans-serif;
+  padding:8px 11px;letter-spacing:.6px}
+.tsLang button.on{background:linear-gradient(180deg,#ffe7a3,#ffb52e);color:#3a1d00}
+.tsHero{position:relative;z-index:1;flex:1 1 auto;min-height:120px;display:flex;align-items:flex-end;justify-content:center}
+#tscv{position:absolute;left:0;right:0;top:var(--adH);bottom:0;width:100%;height:calc(100% - var(--adH));
+  z-index:1;display:block;pointer-events:none}
+.tsHalo{position:absolute;left:50%;top:44%;width:230px;height:230px;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,170,90,.30) 0%,rgba(255,90,140,.10) 46%,rgba(255,90,140,0) 70%);
+  filter:blur(6px)}
+.tsCopy{position:relative;z-index:2;text-align:center;padding:10px 18px 0}
+.tsKicker{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10.5px;font-weight:700;
+  letter-spacing:3.4px;text-transform:uppercase;color:#ffc78a;opacity:.95}
+.tsTitle{margin:4px 0 0;font-family:'Black Han Sans','Barlow Condensed',sans-serif;font-weight:400;
+  font-size:clamp(30px,9.4vw,44px);line-height:.94;letter-spacing:-1.2px;color:#fff;
+  text-shadow:0 3px 0 rgba(120,10,60,.65),0 0 26px rgba(255,120,170,.45)}
+.tsTitle em{font-style:normal;
+  background:linear-gradient(176deg,#fff7c8 4%,#ffcf4a 46%,#ff8f1f 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(255,180,40,.55))}
+.tsSub{margin:7px 0 0;font-size:11.5px;font-weight:700;color:#d9c6ff;opacity:.9}
+.tsEnterWrap{position:relative;z-index:2;padding:12px 18px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.tsEnter{
+  position:relative;width:100%;border:0;border-radius:16px;padding:15px 10px;
+  font-family:'Black Han Sans','Barlow Condensed',sans-serif;font-size:19px;letter-spacing:1.2px;color:#3a0a12;
+  background:linear-gradient(180deg,#ffe9a8,#ffc23c 46%,#ff8a1f);
+  box-shadow:0 6px 0 rgba(130,20,40,.55),0 12px 26px rgba(255,120,40,.42),inset 0 2px 0 rgba(255,255,255,.75);
+  animation:tsPulse 1.9s ease-in-out infinite;
+}
+.tsEnter:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(130,20,40,.55),0 8px 18px rgba(255,120,40,.4)}
+@keyframes tsPulse{0%,100%{transform:scale(1);box-shadow:0 6px 0 rgba(130,20,40,.55),0 12px 26px rgba(255,120,40,.42),inset 0 2px 0 rgba(255,255,255,.75)}
+  50%{transform:scale(1.025);box-shadow:0 8px 0 rgba(130,20,40,.5),0 16px 34px rgba(255,150,50,.62),inset 0 2px 0 rgba(255,255,255,.85)}}
+.tsHint{text-align:center;font-size:10px;font-weight:700;letter-spacing:.4px;color:#a996c9}
+@media (max-height:640px){
+  .tsTitle{font-size:clamp(26px,8.6vw,36px)}
+  .tsEnter{padding:13px 10px;font-size:17px}
+  .tsSub{display:none}
+}
+
 /* ---------- game canvas ---------- */
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
@@ -201,6 +288,7 @@ body[data-screen="race"] #ansPanel{display:flex}
 .ans.no{background:linear-gradient(180deg,#ff6b93,#a30f36);border-color:#ffc9d7;color:#2a0410}
 .ans .fr i{height:2px;min-width:.5em}
 .ans[disabled]{opacity:.5}
+.ans[disabled],#choices.lock2 .ans{filter:grayscale(.92) brightness(.72);opacity:.62;transition:filter .12s,opacity .12s}
 
 /* ---------- floaters / countdown ---------- */
 #floaters{position:fixed;left:0;right:0;top:46%;z-index:14;display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
@@ -283,6 +371,23 @@ body[data-screen="race"] #confetti{display:block}
 #bigBan .bb em{
   font-style:normal;font-family:'Black Han Sans',sans-serif;font-size:clamp(16px,5.2vw,24px);color:#2a0410;
   background:#ffe066;padding:2px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(120,10,60,.4),inset 0 1px 0 #fff;
+}
+#bigBan.champ .bb{
+  background:linear-gradient(96deg,#ffd24a,#ffb01f 52%,#fff3b0);
+  border-color:#fffbe6;
+  box-shadow:0 8px 0 rgba(120,70,0,.55),0 0 44px rgba(255,208,90,.85),inset 0 2px 0 #fff;
+  animation:bbChamp 4.2s cubic-bezier(.2,1.6,.4,1) forwards;
+}
+#bigBan.champ .bb b{color:#3a2100;text-shadow:0 2px 0 #fff6c9,0 0 22px rgba(255,240,170,.9)}
+#bigBan.champ .bb em{background:#2a1500;color:#ffe27a}
+@keyframes bbChamp{
+  0%{opacity:0;transform:scale(.4) rotate(-6deg)}
+  14%{opacity:1;transform:scale(1.14) rotate(2deg)}
+  24%{transform:scale(.98) rotate(-1deg)}
+  34%{transform:scale(1.03) rotate(.5deg)}
+  44%{opacity:1;transform:scale(1) rotate(0)}
+  86%{opacity:1;transform:scale(1) rotate(0)}
+  100%{opacity:0;transform:scale(1.06) translateY(-10px)}
 }
 @keyframes bbPop{
   0%{opacity:0;transform:skewX(-7deg) scale(.5) translateY(14px)}
@@ -857,10 +962,38 @@ h1 em{
 
 </style>
 </head>
-<body data-screen="home">
+<body data-screen="title">
 <!-- 상단 50px 예약 슬롯. 광고를 넣을 때는 이 안에 배너 요소만 추가한다(높이 50px 고정, 그 요소에 pointer-events:auto). -->
 <div id="ad-title-slot" role="banner" aria-label="Math Drill Racing 100">
   <div class="adTitle"><span class="aflag" aria-hidden="true">🏎️</span><span>Math Drill Racing</span><span class="anum">100</span></div>
+</div>
+
+<div id="titleScreen" class="translate-no">
+  <div class="tsBg" aria-hidden="true">
+    <div class="tsRays"></div>
+    <div class="tsGrid"></div>
+    <div class="tsFlag"></div>
+  </div>
+  <div class="tsTop">
+    <span class="tsBadge" aria-hidden="true">🏎️</span>
+    <span class="sp"></span>
+    <span class="tsLang" id="tsLang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KR</button>
+    </span>
+  </div>
+  <canvas id="tscv" aria-label="고양이 카트 360도 쇼케이스"></canvas>
+  <div class="tsHero">
+    <div class="tsHalo" aria-hidden="true"></div>
+  </div>
+  <div class="tsCopy">
+    <div class="tsKicker" id="tsKicker">수학 연산 드릴 레이싱</div>
+    <h1 class="tsTitle">MATH DRILL<br>RACING <em>100</em></h1>
+    <p class="tsSub" id="tsSub">문제 게이트를 뚫고 결승선까지</p>
+  </div>
+  <div class="tsEnterWrap">
+    <button type="button" class="tsEnter" id="tsEnter"><span id="tsEnterTx">ENTER</span> 🏁</button>
+    <div class="tsHint" id="tsHint">TAP TO ENTER · 최고 기록에 도전</div>
+  </div>
 </div>
 <canvas id="cv" aria-label="매쓰드릴레이싱 주행 화면"></canvas>
 
@@ -1126,6 +1259,10 @@ var DICT={
   setup_aria:['Open course & problems','코스 · 문제 선택 열기'],
   /* ---------- 홈 버튼·HUD ---------- */
   btn_start:['RACE START','레이스 시작'],
+  ts_kicker:['MATH DRILL RACING','수학 연산 드릴 레이싱'],
+  ts_sub:['Blast through the gates to the finish','문제 게이트를 뚫고 결승선까지'],
+  ts_enter:['ENTER','입장하기'],
+  ts_hint:['TAP TO ENTER · Beat your record','탭해서 입장 · 최고 기록에 도전'],
   btn_car:['🚗 SELECT CAR','🚗 차 고르기'],
   btn_board:['🏆 RANKING','🏆 순위'],
   btn_review:['📝 REVIEW','📝 오답 복습'],
@@ -1144,13 +1281,13 @@ var DICT={
   tog_on:['ON','켜짐'],
   tog_off:['OFF','꺼짐'],
   /* ---------- 한 단어 피드백 ---------- */
-  word_nice:['NICE!','정답!'],
-  word_good:['GOOD!','좋아!'],
-  word_great:['GREAT!','멋져!'],
-  word_perfect:['PERFECT!','완벽해!'],
-  word_miss:['MISS!','틀림!'],
-  word_oops:['OOPS!','아차!'],
-  word_combo:['{1} COMBO!','{1} 콤보!'],
+  word_nice:['NICE!','NICE!'],
+  word_good:['GOOD!','GOOD!'],
+  word_great:['GREAT!','GREAT!'],
+  word_perfect:['PERFECT!','PERFECT!'],
+  word_miss:['MISS!','MISS!'],
+  word_oops:['OOPS!','OOPS!'],
+  word_combo:['{1} COMBO!','{1} COMBO!'],
   finish_flash:['FINISH!','완주!'],
   qtag_finish:['FINISH LINE','결승선'],
   res_t60_title:['🏁 {1} GATES!','🏁 {1} 게이트!'],
@@ -1320,6 +1457,10 @@ var STATIC_TXT=[
   ['#hLabSpeed','hud_speed'],
   ['#courseChipLbl','chip_course'],
   ['#startLbl','btn_start'],
+  ['#tsKicker','ts_kicker'],
+  ['#tsSub','ts_sub'],
+  ['#tsEnterTx','ts_enter'],
+  ['#tsHint','ts_hint'],
   ['#garageLbl','btn_car'],
   ['#boardLbl','btn_board'],
   ['#reviewLbl','btn_review'],
@@ -1403,12 +1544,15 @@ function applyStaticLang(){
   paintLangSeg();
 }
 function paintLangSeg(){
-  var seg=$('#langSeg'); if(!seg) return;
-  var bs=seg.querySelectorAll('button');
-  for(var i=0;i<bs.length;i++){
-    var on=(bs[i].getAttribute('data-l')===LANG);
-    bs[i].classList.toggle('on',on);
-    bs[i].setAttribute('aria-pressed',on?'true':'false');
+  var segs=[$('#langSeg'),$('#tsLang')], si;
+  for(si=0;si<segs.length;si++){
+    var seg=segs[si]; if(!seg) continue;
+    var bs=seg.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++){
+      var on=(bs[i].getAttribute('data-l')===LANG);
+      bs[i].classList.toggle('on',on);
+      bs[i].setAttribute('aria-pressed',on?'true':'false');
+    }
   }
 }
 function sheetOn(id){
@@ -1457,13 +1601,14 @@ function sceneName(p){ return p?(isKR()?(p.ko||p.name):(p.en||p.name)):''; }
    같은 세기라도 울리는 시간과 쉬는 시간의 비율로 가볍게/묵직하게 느껴진다. */
 var HAP_LEVELS={ off:{ label:'꺼짐' }, normal:{ label:'보통' }, strong:{ label:'강' } };
 /* 콤보 진동은 5·10·20·50·80·100 모두 같은 '일곱 박' 리듬 하나로 통일했다. */
-var HAP_COMBO={ normal:[40,40,55,40,75,40,95], strong:[65,40,85,40,110,40,140] };
+var HAP_COMBO={ normal:[62,34,84,34,108,34,130], strong:[92,34,124,34,158,34,190] };
 var HAP_PATTERNS={
-  correct:{ normal:[18],                            strong:[36] },
+  correct:{ normal:[55],                            strong:[95] },
   wrong:  { normal:[45,70,55],                      strong:[95,80,120] },
   combo5: HAP_COMBO, combo10: HAP_COMBO, combo20: HAP_COMBO,
   combo50: HAP_COMBO, combo80: HAP_COMBO, combo100: HAP_COMBO,
-  finish: { normal:[260,60,360,80,100,50,100,50,520], strong:[360,60,480,80,150,55,150,55,700] }
+  finish: { normal:[320,70,320,80,320,80,240,60,240,60,680],
+            strong:[430,80,430,90,430,90,320,70,320,70,980] }
 };
 var HAP_INFO={
   correct:{ name:'hap_name_correct', desc:'hap_desc_correct' },
@@ -1497,7 +1642,7 @@ function hapNoteMsg(){
 
 /* ---------- settings ---------- */
 var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower' };
-var CFG={ car:'truck', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
+var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -1562,16 +1707,16 @@ function seedStatsFromRecords(){
 
 /* 차 10종 — 앞 차의 색 10개를 다 채우면 다음 차가 열린다(아래 CAR_THRESHOLD 참고). */
 var CAR_TYPES=[
-  { id:'truck',  label:'Truck',      ko:'트럭',     icon:'🚚', note:'적재함 + 이중 뒷바퀴 · 처음부터 색 10개' },
-  { id:'suv',    label:'SUV',        ko:'SUV',      icon:'🚙', note:'높은 차체 + 루프랙·스페어 · 처음부터 색 2개' },
+  { id:'cat',    label:'Cat Kart',   ko:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀 · 처음부터 색 10개' },
+  { id:'truck',  label:'Truck',      ko:'트럭',     icon:'🚚', note:'적재함 + 이중 뒷바퀴 · 처음부터 색 2개' },
+  { id:'suv',    label:'SUV',        ko:'SUV',      icon:'🚙', note:'높은 차체 + 루프랙·스페어' },
   { id:'sedan',  label:'Sedan',      ko:'세단',     icon:'🚗', note:'깔끔한 3박스 루프' },
   { id:'coupe',  label:'Coupe',      ko:'쿠페',     icon:'🚘', note:'흐르는 지붕선 + 듀얼 머플러' },
   { id:'sports', label:'Sports Car', ko:'스포츠카', icon:'🏎️', note:'낮고 넓은 차체 + 대형 리어윙' },
-  { id:'race',   label:'Race Car',   ko:'레이싱카', icon:'🏎️', note:'오픈휠 F1 · 휠 노출' },
-  { id:'muscle', label:'Muscle Car', ko:'머슬카',   icon:'🚘', note:'묵직한 차체 + 트윈 스트라이프' },
-  { id:'cat',    label:'Cat Kart',   ko:'고양이 카트', icon:'🐱', note:'포실포실 수염 + 고양이 귀' },
-  { id:'ship',   label:'Spaceship',  ko:'우주선',   icon:'🚀', note:'은하수 부스터 + 별빛 꼬리' },
-  { id:'goldf1', label:'Gold F1',    ko:'황금 F1',  icon:'👑', note:'전설의 황금 머신 · 1번 색이 골드' }
+  { id:'race',   label:'Race Car',   ko:'레이싱카', icon:'🏁', note:'닫힌 캐빈 GT · 펜더가 바퀴를 감싼다' },
+  { id:'muscle', label:'Muscle Car', ko:'머슬카',   icon:'🚘', note:'긴 후드 + 슈퍼차저 블로워' },
+  { id:'ship',   label:'Spaceship',  ko:'우주선',   icon:'🚀', note:'델타 날개 + 청록 콕핏 돔' },
+  { id:'goldf1', label:'Gold F1',    ko:'황금 F1',  icon:'👑', note:'오픈휠 F1 · 1번 색이 골드' }
 ];
 /* 차 버튼 아이콘 — 이모지로 구분이 안 되는 두 대는 작은 인라인 SVG 실루엣을 쓴다 */
 var CAR_ICONS={
@@ -1610,12 +1755,12 @@ var CAR_COLOR_ORDER={
 };
 /* 해금 규칙
    · 완주 1회 = 1크레딧 (HALF 1판 = 1, FULL 1판 = 2)
-   · 1번 트럭은 10색 모두, 2번 SUV는 2색부터 시작
+   · 1번 고양이 카트는 10색 모두, 2번 트럭은 2색부터 시작
    · 앞 차의 남은 색을 완주 1회마다 1색씩 채우고(10색이 되면) 다음 차가 1색과 함께 열린다 */
 var CAR_THRESHOLD=[0,0];   /* 1번 트럭 · 2번 SUV는 처음부터 열려 있다 */
 (function(){
   var i;
-  for(i=2;i<CAR_TYPES.length;i++) CAR_THRESHOLD[i]=8+9*(i-2);   /* 8,17,26,35,44,53,62,71 */
+  for(i=2;i<CAR_TYPES.length;i++) CAR_THRESHOLD[i]=8+9*(i-2);   /* SUV 8 · 세단 17 … 황금F1 71 */
 })();
 function creditsNow(){ return ST.races||0; }
 function carIndex(c){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i]===c) return i; return 0; }
@@ -2087,6 +2232,7 @@ var PG=(function(){
 var Snd={
   ctx:null, master:null, lim:null, sfx:null, bgm:null, noise:null, eng:null, engF:null, engG:null,
   cheerBuf:{}, cheerHead:{}, cheerReq:{}, lastCheer:null,
+  wowBuf:{}, wowHead:{}, wowReq:{}, lastWow:null,
   on:true, bgmOn:true, style:'exciting', started:false,
   sfxLevel:1.45,
   ensure:function(){
@@ -2375,32 +2521,63 @@ var Snd={
     this.applause(1);
   },
   /* 10·20콤보: 입모양 '와우' 포먼트 글라이드 */
-  wow:function(level){
-    var c=this.ensure(); if(!c) return;
-    level=level||1;
-    var t=c.currentTime+0.02, dur=level>=2?1.25:0.75, big=(level>=2);
-    var g=c.createGain();
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(big?0.98:0.84,t+0.07);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    g.connect(this.sfx);
-    var oscs=[['sawtooth',big?0.55:0.7,big?185:205],['triangle',big?0.5:0.6,big?95:105]];
-    for(var i=0;i<oscs.length;i++){
-      var o=c.createOscillator(), f=c.createBiquadFilter(), gg=c.createGain();
-      o.type=oscs[i][0];
-      o.frequency.setValueAtTime(oscs[i][2],t);
-      o.frequency.exponentialRampToValueAtTime(oscs[i][2]*(big?2.4:2.0),t+dur*0.45);
-      o.frequency.exponentialRampToValueAtTime(oscs[i][2]*(big?1.55:1.35),t+dur);
-      f.type='bandpass'; f.Q.value=5.5;
-      f.frequency.setValueAtTime(680,t);
-      f.frequency.linearRampToValueAtTime(big?1250:1100,t+dur*0.45);
-      f.frequency.linearRampToValueAtTime(820,t+dur);
-      gg.gain.value=oscs[i][1];
-      o.connect(f); f.connect(gg); gg.connect(g);
-      o.start(t); o.stop(t+dur+0.05);
+  /* 실제 사람 목소리 "Wow!" MP3 (sfx/wow.mp3 · sfx/wow_big.mp3) */
+  wowSrc:{ mid:'sfx/wow.mp3', big:'sfx/wow_big.mp3' },
+  preloadWow:function(){
+    if(!this.ctx) return;
+    for(var k in this.wowSrc){
+      if(this.wowReq[k]) continue;
+      this.wowReq[k]=1;
+      this.loadWow(k,this.wowSrc[k]);
     }
-    this.tone(big?1568:1318.5,t+dur*0.55,0.4,'sine',0.16);
-    if(big) this.tone(2093,t+dur*0.62,0.5,'sine',0.13);
+  },
+  loadWow:function(k,src){
+    var self=this;
+    fetch(src,{cache:'force-cache'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.arrayBuffer();
+    }).then(function(ab){
+      return new Promise(function(res,rej){ try{ self.ctx.decodeAudioData(ab,res,rej); }catch(e){ rej(e); } });
+    }).then(function(buf){
+      var tr=bgmTrim(buf,0.004);
+      self.wowBuf[k]=buf;
+      self.wowHead[k]=Math.max(0,(tr.start-2))/Math.max(1,buf.sampleRate);
+      self.wowReq[k]=2;
+    }).catch(function(){ self.wowReq[k]=3; });
+  },
+  playWow:function(k,g){
+    var c=this.ensure(), buf=this.wowBuf[k];
+    if(!c||!buf) return false;
+    try{
+      var src=c.createBufferSource(); src.buffer=buf;
+      var gn=c.createGain(), t=c.currentTime+0.004;
+      gn.gain.setValueAtTime(0.0001,t);
+      gn.gain.exponentialRampToValueAtTime(Math.max(0.02,g==null?0.95:g),t+0.010);
+      src.connect(gn); gn.connect(this.sfx);
+      src.start(t,this.wowHead[k]||0);
+      this.lastWow={ kind:k, at:Math.round(t*100)/100, via:'buffer' };
+      return true;
+    }catch(e){ return false; }
+  },
+  wowAudio:function(k,g){
+    try{
+      if(!this._wowEl) this._wowEl={};
+      var el=this._wowEl[k];
+      if(!el){ el=new Audio(this.wowSrc[k]); el.preload='auto'; el.setAttribute('playsinline',''); this._wowEl[k]=el; }
+      el.volume=Math.max(0,Math.min(1,g==null?0.95:g));
+      try{ el.currentTime=0; }catch(e){}
+      var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){});
+      this.lastWow={ kind:k, via:'audio' };
+      return true;
+    }catch(e){ return false; }
+  },
+  /* 콤보 10·20: 진짜 사람 목소리 "와우!" — 합성 오실레이터 없음 */
+  wow:function(level){
+    var c=this.ensure(); if(!c) return false;
+    this.preloadWow();
+    var k=(level>=2)?'big':'mid';
+    if(this.playWow(k,(level>=2)?0.98:0.90)) return true;
+    return this.wowAudio(k,(level>=2)?0.98:0.90);
   },
   /* 함성: 관중 소리 (단계별 규모) */
   crowdRoar:function(level){
@@ -2422,9 +2599,8 @@ var Snd={
       this.tone(note[i],t+i*0.11,0.60,'triangle',0.24);
       this.tone(note[i]/2,t+i*0.11,0.7,'sine',0.10);
     }
-    /* 실제 관중 환호성(MP3)이 있으면 그것이 주인공, 없을 때만 합성 함성 */
-    var real=this.playCrowd('big',1.0);
-    if(!real){ this.applause(5); this.crowdRoar(3); }
+    /* 실제 관중 환호성(MP3)이 주인공 — 합성 함성은 쓰지 않는다 */
+    this.playCrowd('big',1.0);
     this.fanfare(5);
     this.fireworkSound(t+0.15,0.20);
     this.fireworkSound(t+0.65,0.16);
@@ -2507,15 +2683,11 @@ var Snd={
     if(level>=4){ this.tone(1046.5,t0+0.12,1.6,'sine',0.10); this.tone(1568,t0+0.30,1.5,'sine',0.08); }
   },
   /* 콤보 축하: 실제 관중 환호성 + 팡파르 (로딩 전이면 합성 함성으로 대체) */
-  celebrate:function(level){
+  celebrate:function(level,gain){
     var c=this.ensure(); if(!c) return;
-    var big=level>=4;
-    var ok=this.playCrowd(big?'big':'mid', big?0.95:0.88);
-    if(!ok){
-      if(big){ this.crowdRoar(3); this.applause(4); }
-      else if(level>=3){ this.crowdRoar(2); this.applause(3); }
-      else { this.crowdRoar(1); this.applause(2); }
-    }
+    var big=level>=4, g=(gain==null?1:gain)*(big?0.95:0.88);
+    /* 실제 관중·박수 녹음만 쓴다 (합성 함성 없음) */
+    this.playCrowd(big?'big':'mid', g);
     this.fanfare(level);
   },
   /* 출발 신호: 삐 · 삐 · 삐 */
@@ -3992,6 +4164,69 @@ function pSports(g,s,hex,hx,hd,dk,o){
   plate(g,s,-s*0.148);
 }
 
+/* --- 레이싱카: 닫힌 캐빈 GT / 르망 — 펜더가 바퀴를 감싸고 트윈 스트라이프 + 큰 리어윙 --- */
+function pRacing(g,s,hex,hx,hd,dk,o){
+  /* 타이어(아래로 살짝 보임) */
+  g.fillStyle='#0a0912';
+  rr(g,-s*0.545,-s*0.20,s*0.26,s*0.19,s*0.03); g.fill();
+  rr(g, s*0.285,-s*0.20,s*0.26,s*0.19,s*0.03); g.fill();
+  /* 리어 펜더 (바퀴를 감싸는 넓은 어깨) */
+  var fg=g.createLinearGradient(-s*0.60,-s*0.52,s*0.60,-s*0.12);
+  fg.addColorStop(0,hx); fg.addColorStop(.5,hex); fg.addColorStop(1,hd);
+  g.fillStyle=fg;
+  g.beginPath();
+  g.moveTo(-s*0.60,-s*0.10);
+  g.quadraticCurveTo(-s*0.62,-s*0.40,-s*0.42,-s*0.50);
+  g.lineTo(-s*0.20,-s*0.545);
+  g.lineTo(s*0.20,-s*0.545);
+  g.lineTo(s*0.42,-s*0.50);
+  g.quadraticCurveTo(s*0.62,-s*0.40,s*0.60,-s*0.10);
+  g.closePath(); g.fill();
+  g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=Math.max(1,s*0.010); g.stroke();
+  /* 본체 · 트윈 스트라이프 */
+  var bg=g.createLinearGradient(0,-s*0.56,0,-s*0.06);
+  bg.addColorStop(0,shade(hx,0.16)); bg.addColorStop(.45,hex); bg.addColorStop(1,hd);
+  g.fillStyle=bg;
+  rr(g,-s*0.455,-s*0.545,s*0.91,s*0.47,s*0.05); g.fill();
+  g.fillStyle='rgba(246,244,250,.92)';
+  g.fillRect(-s*0.155,-s*0.545,s*0.075,s*0.20);
+  g.fillRect( s*0.080,-s*0.545,s*0.075,s*0.20);
+  /* 리어 글라스 */
+  var wg=g.createLinearGradient(0,-s*0.60,0,-s*0.40);
+  wg.addColorStop(0,'rgba(140,205,255,.55)'); wg.addColorStop(.55,'rgba(12,18,38,.95)'); wg.addColorStop(1,'rgba(46,66,108,.75)');
+  g.fillStyle=wg;
+  g.beginPath();
+  g.moveTo(-s*0.315,-s*0.455); g.lineTo(-s*0.245,-s*0.60);
+  g.lineTo(s*0.245,-s*0.60); g.lineTo(s*0.315,-s*0.455);
+  g.closePath(); g.fill();
+  /* 큰 리어윙 (스트럿 + 메인 플레인 + 플랩) */
+  g.fillStyle=shade(hex,-0.62);
+  g.fillRect(-s*0.30,-s*0.72,Math.max(2,s*0.045),s*0.18);
+  g.fillRect( s*0.255,-s*0.72,Math.max(2,s*0.045),s*0.18);
+  g.fillStyle=shade(hex,-0.55);
+  rr(g,-s*0.50,-s*0.80,s*1.00,s*0.052,s*0.016); g.fill();
+  g.fillStyle='rgba(255,255,255,.20)';
+  g.fillRect(-s*0.50,-s*0.80,s*1.00,Math.max(1,s*0.012));
+  g.fillStyle=shade(hex,-0.30);
+  rr(g,-s*0.46,-s*0.745,s*0.92,s*0.040,s*0.012); g.fill();
+  /* 테일램프 · 디퓨저 · 배기 */
+  g.save(); g.shadowColor='rgba(255,46,80,.95)'; g.shadowBlur=s*0.11;
+  g.fillStyle='#ff2e50';
+  rr(g,-s*0.44,-s*0.335,s*0.30,s*0.058,s*0.014); g.fill();
+  rr(g, s*0.14,-s*0.335,s*0.30,s*0.058,s*0.014); g.fill();
+  g.restore();
+  plate(g,s,-s*0.225);
+  g.fillStyle='rgba(10,10,16,.85)';
+  rr(g,-s*0.40,-s*0.15,s*0.80,s*0.075,s*0.012); g.fill();
+  for(var i=0;i<5;i++){
+    g.fillStyle='rgba(196,206,230,.35)';
+    g.fillRect(-s*0.36+i*s*0.15,-s*0.145,Math.max(1,s*0.015),s*0.062);
+  }
+  g.fillStyle='#2a2734';
+  rr(g,-s*0.12,-s*0.075,s*0.10,s*0.045,s*0.014); g.fill();
+  rr(g, s*0.02,-s*0.075,s*0.10,s*0.045,s*0.014); g.fill();
+}
+
 /* --- 레이싱카: 오픈휠 F1 · 노출된 광폭 슬릭 + 높은 리어윙 --- */
 function pRace(g,s,hex,hx,hd,dk,o){
   g.fillStyle='#0a0910';
@@ -4270,7 +4505,8 @@ function pShip(g,s,hex,hx,hd,dk,o){
   g.beginPath(); g.arc( s*0.545,-s*0.105,Math.max(1.2,s*0.022),0,7); g.fill();
 }
 function pGoldF1(g,s,hex,hx,hd,dk,o){
-  pRace(g,s,hex,hx,hd,dk,o);
+  var gh='#f2c042';
+  pRace(g,s,gh,shade(gh,0.20),shade(gh,-0.45),shade(gh,-0.70),o);
   var cy=-s*0.845, cw=s*0.235;
   g.save();
   g.shadowColor='rgba(255,214,80,.95)'; g.shadowBlur=s*0.12;
@@ -4381,7 +4617,7 @@ function pMuscle(g,s,hex,hx,hd,dk,o){
   for(xi=0;xi<4;xi++){ rr(g,xs[xi]*s,-s*0.078,s*0.082,s*0.05,s*0.016); g.fill(); }
 }
 
-var PAINTERS={ sports:pSports, race:pRace, sedan:pSedan, suv:pSuv, truck:pTruck,
+var PAINTERS={ sports:pSports, race:pRacing, sedan:pSedan, suv:pSuv, truck:pTruck,
                 coupe:pCoupe, muscle:pMuscle,
                 cat:pCat, ship:pShip, goldf1:pGoldF1 };
 function paintCar(g,cx,by,w,type,hex,opt){
@@ -5851,6 +6087,7 @@ function drawScene(t){
     VGW=W; VGH=H;
   }
   ctx.fillStyle=VG; ctx.fillRect(0,0,W,H);
+  drawVictory(t);
   drawFireworks();
 }
 
@@ -6129,12 +6366,86 @@ function drawTurbo(cx,by,w,t){
   }
   ctx.restore();
 }
+function drawJoltDust(cx,by,w,k,t){
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  for(var i=0;i<10;i++){
+    var a=(i/10)*Math.PI*2+t*6;
+    var rr=w*(0.30+0.42*(1-k));
+    var px=cx+Math.cos(a)*rr, py=by-w*0.10+Math.sin(a)*rr*0.30;
+    ctx.globalAlpha=k*0.55;
+    ctx.fillStyle=(i%3===0)?'#ffe9a8':'#c9d4e8';
+    ctx.beginPath(); ctx.arc(px,py,Math.max(1.2,w*0.018*k),0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+  for(var j=0;j<7;j++){
+    var ph=(j/7+t*1.6)%1;
+    ctx.globalAlpha=k*(1-ph)*0.45;
+    ctx.fillStyle='rgba(180,186,204,1)';
+    ctx.beginPath();
+    ctx.arc(cx+(j-3)*w*0.11*(1+ph),by-w*0.02-ph*w*0.16,Math.max(1,w*(0.02+0.05*ph)),0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function drawVictory(t){
+  if(!S.crossed) return;
+  var k=clamp(((S.finishT||0)-0.6)/0.6,0,1);
+  if(k<=0) return;
+  ctx.save();
+  /* 황금 스포트라이트 광선 */
+  ctx.globalCompositeOperation='lighter';
+  var gx=W*0.5, gy=-H*0.08;
+  for(var i=0;i<7;i++){
+    var a=-Math.PI/2+(i-3)*0.21+Math.sin(t*1.3+i)*0.035;
+    var lg=ctx.createLinearGradient(gx,gy,gx+Math.cos(a)*H*0.95,gy+Math.sin(a)*H*0.95);
+    lg.addColorStop(0,'rgba(255,226,150,'+(0.15*k).toFixed(3)+')');
+    lg.addColorStop(1,'rgba(255,190,80,0)');
+    ctx.fillStyle=lg;
+    ctx.beginPath();
+    ctx.moveTo(gx,gy);
+    ctx.lineTo(gx+Math.cos(a-0.055)*H*0.95,gy+Math.sin(a-0.055)*H*0.95);
+    ctx.lineTo(gx+Math.cos(a+0.055)*H*0.95,gy+Math.sin(a+0.055)*H*0.95);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+  /* 좌우 체커기 */
+  drawChequerFlag(W*0.15,H*0.46,H*0.30,t,-1,k);
+  drawChequerFlag(W*0.85,H*0.46,H*0.30,t, 1,k);
+  ctx.restore();
+}
+function drawChequerFlag(x,y,size,t,dir,k){
+  var fw=size*0.60, fh=size*0.42, cols=6, rows=4, r, c;
+  ctx.save();
+  ctx.globalAlpha=0.96*k;
+  ctx.strokeStyle='#dbe4f2'; ctx.lineWidth=Math.max(2,size*0.028);
+  ctx.beginPath(); ctx.moveTo(x,y-size*0.34); ctx.lineTo(x,y+size*0.30); ctx.stroke();
+  for(r=0;r<rows;r++){
+    for(c=0;c<cols;c++){
+      var u=c/cols;
+      var wave=Math.sin(t*4.4+u*3.4+dir)*fh*0.10*u;
+      var px=x+dir*u*fw;
+      var py=y-fh*0.5+r*(fh/rows)+wave;
+      ctx.fillStyle=((r+c)%2)?'#f8fbff':'#141821';
+      ctx.fillRect(px,py,fw/cols*1.04,fh/rows*1.04);
+    }
+  }
+  ctx.restore();
+}
 function carBaseY(){ return H - PANEL_H - Math.max(8,H*0.018); }
 function drawPlayerCar(t){
   var sp=clamp(P.speed/SPEED.seg,0,1.2);
   var w=clamp(Math.min(W,H)*0.32,92,200);
   var by=carBaseY()+Math.sin(t*17)*1.6*sp;
   var cx=W*0.5+P.x*W*0.11;
+  /* 오답 임팩트: 팅-팅- 옆으로 흔들리고 차체가 튄다 */
+  var jolt=clamp(S.jolt||0,0,1), wob=0;
+  if(jolt>0){
+    var phase=(0.55-jolt);
+    wob=Math.sin(phase*52)*jolt*0.9;
+    cx+=wob*w*0.055;
+    by-=Math.abs(Math.sin(phase*34))*jolt*w*0.055;
+  }
   if(S.turbo>0) drawTurbo(cx,by,w,t);
   /* 헤드라이트 빛 */
   var tw=tunnelW(clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-1));
@@ -6159,7 +6470,8 @@ function drawPlayerCar(t){
     }
     ctx.restore();
   }
-  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170, brake:P.brake, t:t });
+  if(jolt>0) drawJoltDust(cx,by,w,jolt,t);
+  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05, brake:P.brake, t:t });
 }
 
 /* ================================================================
@@ -6216,7 +6528,10 @@ function startRace(){
   buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
   S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.combo=0; S.bestCombo=0; S.stops=0;
   S.timeLeft=isTime60()?TIME60_LIMIT:0; S.timeCut=0; S.passed=0; S.finalGates=0; S.finalTimeLeft=0;
-  S.stopFlag=false; S.lastRec=null; S.lastHud=0; S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
+  S.stopFlag=false; S.lastRec=null; S.lastHud=0;
+  S.crossed=false; S.slowT=0; S.jolt=0; S.fwWave=0; S.hapFin=false;
+  S.lockUntil=0; if(S.lockT){ clearTimeout(S.lockT); S.lockT=null; } lockChoices(false);
+  S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
@@ -6243,7 +6558,7 @@ function startRace(){
   showProblem();
   updateHud(true);
   paintSceneTag(PRESETS[SCENES[0].pi],0);
-  Snd.ensure(); Snd.startEngine(); Snd.preloadCheer();
+  Snd.ensure(); Snd.startEngine(); Snd.preloadCheer(); Snd.preloadWow();
   if(CFG.bgm==='1'){ Snd.style=CFG.style; bgmStart(true); }
   else bgmStop();
 }
@@ -6296,6 +6611,7 @@ function warpToNextGate(i){
     다음 문제를 가리거나 늦추지 않는다) */
 function answerTap(idx){
   if(S.phase!=='run'||S.paused) return;
+  if(S.lockUntil&&performance.now()<S.lockUntil) return;   /* 오답 후 2초 잠금 */
   var g=currentGate();
   if(!g||g.solved) return;
   var ch=g.problem.choices[idx];
@@ -6321,7 +6637,7 @@ function answerTap(idx){
       S.passed=(S.passed||0)+1;                                   /* 게이트 1개 돌파 */
       if(S.qIdx>S.gates.length-4) addGates(TIME60_BATCH);          /* 남은 게이트를 계속 채운다 */
     }
-    if(S.qIdx>=S.gates.length){ celebrateFinish(); }
+    if(S.qIdx>=S.gates.length){ hap('finish'); S.hapFin=true; celebrateFinish(); }
     else {
       warpToNextGate(S.qIdx); /* ★ 다음 게이트 앞까지 터보 대시 */
       updateHud(true);
@@ -6331,6 +6647,8 @@ function answerTap(idx){
     g.attempts++;
     S.combo=0;
     S.wrongs++;
+    S.lockUntil=performance.now()+2000;
+    lockChoices(true);
     if(isTime60()){
       /* 타임어택: 틀리면 남은 시간에서 1초를 깎는다(0초 아래로는 내려가지 않음) */
       var cut=Math.min(1,Math.max(0,S.timeLeft||0));
@@ -6342,8 +6660,12 @@ function answerTap(idx){
     }
     logWrong(g,idx);
     wordMiss();
-    P.speed*=0.32; P.brake=true;
-    setTimeout(function(){ P.brake=false; },240);
+    /* 오답 임팩트: 크롤 속도로 뚝 떨어지고 2.2초에 걸쳐 천천히 회복 */
+    P.speed=SPEED.seg*0.18;
+    S.slowT=2.2;
+    S.jolt=0.55;
+    P.brake=true;
+    setTimeout(function(){ P.brake=false; },320);
     Snd.wrong();
     hap('wrong');
     var card=$('#qBanner');
@@ -6412,7 +6734,12 @@ function celebrateCombo(cbo,b){
   S.turbo=Math.max(S.turbo||0, tier>=2?1.55:1.05);
   hap('combo5');   /* 5·10·20·50·80·100 모두 같은 일곱 박 리듬 */
   /* 100콤보는 바로 결승 연출(Snd.finish)이 이어서 환호성을 터뜨린다 → 소리 중복 방지 */
-  if(cbo<100) Snd.celebrate(tier);
+  if(cbo<100){
+    if(cbo===10||cbo===20){
+      Snd.wow(cbo>=20?2:1);            /* 진짜 사람 목소리 "와우!" */
+      Snd.celebrate(tier,0.55);        /* 그 아래로 관중 소리는 조금만 */
+    } else Snd.celebrate(tier);
+  }
   if(cbo>=80) spawnFireworks();
   duckBgm(cbo>=50?2.6:2.0);
 }
@@ -6490,18 +6817,19 @@ function burstConfetti(n){
 }
 function clearConfetti(){ var r=$('#confetti'); if(r) r.innerHTML=''; }
 var banT=null;
-function bigBanner(title,sub){
+function bigBanner(title,sub,ms,champ){
   var b=$('#bigBan');
   if(!b) return;
   if(document.body.getAttribute('data-screen')!=='race') return;
   var t=b.querySelector('b'), s=b.querySelector('em');
   if(t) t.textContent=title;
   if(s){ s.textContent=sub||''; s.style.display=sub?'':'none'; }
+  b.classList.toggle('champ',!!champ);
   b.classList.remove('on');
   void b.offsetWidth;
   b.classList.add('on');
   if(banT) clearTimeout(banT);
-  banT=setTimeout(function(){ banT=null; b.classList.remove('on'); },1500);
+  banT=setTimeout(function(){ banT=null; b.classList.remove('on'); b.classList.remove('champ'); },ms||1500);
 }
 function clearBanner(){
   var b=$('#bigBan');
@@ -6509,6 +6837,21 @@ function clearBanner(){
   if(banT){ clearTimeout(banT); banT=null; }
 }
 
+/* 오답 직후 2초 동안 네 보기를 회색으로 잠근다 */
+function lockChoices(on){
+  var box=$('#choices');
+  if(!box) return;
+  if(on===undefined) on=true;
+  box.classList.toggle('lock2',on);
+  var bs=box.querySelectorAll('.ans'), i;
+  for(i=0;i<bs.length;i++) bs[i].disabled=!!on;
+  if(on){
+    if(S.lockT) clearTimeout(S.lockT);
+    S.lockT=setTimeout(function(){
+      S.lockT=null; S.lockUntil=0; lockChoices(false);
+    },Math.max(0,(S.lockUntil||0)-performance.now()));
+  }
+}
 function showProblem(){
   var g=currentGate();
   var tag=$('#qTag');
@@ -6539,6 +6882,7 @@ function showProblem(){
       box.appendChild(b);
     })(i);
   }
+  if(S.lockUntil&&performance.now()<S.lockUntil) lockChoices(true);
   measurePanel();
   paintPauseBtn();
 }
@@ -6591,17 +6935,32 @@ function celebrateFinish(){
   P.speed=Math.min(S.boostRate/SEG, SPEED.seg*7);
   spawnFireworks();
   Snd.finish();
-  hap('finish');
+  if(!S.hapFin) hap('finish');       /* 인게임 탭 안에서 이미 울렸으면 두 번 울리지 않는다 */
+  S.hapFin=false;
   duckBgm(2.8);
   flt(T('finish_flash'),'gold',0);
   burstConfetti(160);
-  setTimeout(function(){ if(S.phase==='finish') bigBanner(L('🏁 FINISH!','🏁 완주!'),T('banner_finished')); },1100);
+  setTimeout(function(){ if(S.phase==='finish'&&!S.crossed) bigBanner(L('🏁 FINISH!','🏁 완주!'),T('banner_finished')); },1100);
   var bn=$('#qBanner');
   if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
   updateHud(true);
   /* 결승 연출 동안에는 다음 문제 대신 FINISH 패널 — 타임어택은 다음 게이트가 남아 있어도 같이 비운다 */
   S.qIdx=S.gates.length;
   showProblem();
+}
+
+/* 결승선을 실제로 지나가는 순간 — 5초 챔피언 세리머니의 시작 */
+function crossFinishLine(){
+  if(S.crossed) return;
+  S.crossed=true; S.fwWave=0;
+  spawnFireworks();
+  burstConfetti(170);
+  Snd.celebrate(5);
+  try{ Snd.playCrowd('big',1.0); }catch(e){}
+  duckBgm(3.4);
+  hap('finish');
+  var net=S.finalElapsed+(S.finalPen||0)-(S.finalBonus||0);
+  bigBanner(L('🏆 FINISH!','🏆 완주!'), L('Official time ','공식 기록 ')+fmtT(net), 4200, true);
 }
 
 function finishRace(){
@@ -6663,17 +7022,31 @@ function update(dt){
       S.celebrate=Math.max(0,S.celebrate-dt);
       P.z+=S.boostRate*dt;
       P.speed=S.boostRate/SEG;
-      if(P.z>=fz){ P.z=fz; showResult(); return; }
-    } else {
+      if(P.z>=fz){ P.z=fz; crossFinishLine(); }
+    } else if(!S.crossed){
       P.speed*=Math.pow(0.12,dt);
       P.z+=P.speed*SEG*dt;
-      if(P.z>=fz){ showResult(); return; }
+      if(P.z>=fz){ P.z=fz; crossFinishLine(); }
+    } else {
+      /* 결승선을 지난 뒤 5초 동안은 느린 승리의 랩 — 폭죽·콘페티·깃발 */
+      P.speed=SPEED.seg*0.55;
+      P.z=Math.min(TRACK_SEGS*SEG-12*SEG,P.z+P.speed*SEG*dt);
     }
-    if(S.finishT>3.5){ showResult(); return; }
+    if(S.crossed){
+      S.fwWave=(S.fwWave||0)+dt;
+      if(S.fwWave>0.80){ S.fwWave=0; spawnFireworks(); burstConfetti(56); }
+    }
+    if(S.finishT>5.0){ showResult(); return; }
   }
   if(S.phase==='run'){
+    if(S.jolt>0) S.jolt=Math.max(0,S.jolt-dt);
     var target=SPEED.seg;
     if(S.hold!==null) P.speed=Math.max(0,P.speed-7*dt);
+    else if(S.slowT>0){
+      /* 오답 임팩트: 크롤(18%)에서 2.2초 동안 크루즈까지 천천히 회복 */
+      S.slowT=Math.max(0,S.slowT-dt);
+      P.speed=target*(0.18+0.82*(1-S.slowT/2.2));
+    }
     else if(P.speed<target) P.speed=Math.min(target,P.speed+SPEED.accel*dt);
     else P.speed=Math.max(target,P.speed-SPEED.accel*0.8*dt);
     var boost=S.surge>0?(S.surge/0.30)*0.95:0;
@@ -7377,293 +7750,809 @@ function hexRGB(h){
   if(!isFinite(n)) return [255,46,126];
   return [(n>>16)&255,(n>>8)&255,n&255];
 }
-/* 8정점 박스/사다리꼴: 아래 사각형 → 위 사각형. 면마다 도형 중심을 두고 바깥 법선을 판정한다 */
-function mHull(M,bx0,bx1,bz0,bz1,by,tx0,tx1,tz0,tz1,ty,role){
-  var b=M.v.length, r=role||'body';
-  var c=[(bx0+bx1+tx0+tx1)/4,(by+ty)/2,(bz0+bz1+tz0+tz1)/4];
+/* ---------- 저폴리 3D 메시 빌더 ----------
+   차량은 '서로 파고들지 않는 볼록 조각(part)'의 모음으로 만든다.
+   조각은 경계면에서 딱 맞닿기만 하므로 깊이 정렬이 정확해지고,
+   렌더러가 뒤를 향한 면을 잘라내므로 360° 어디서도 찢어진 삼각형이 없다. */
+var CURP=null;                        /* 조각을 묶어 만들 때 쓰는 현재 조각 번호 */
+function partNew(M,cx,cy,cz){
+  M.p.push({c:[cx,cy,cz],c2:[cx,cy,cz],f0:M.f.length,f1:M.f.length});
+  return M.p.length-1;
+}
+function pBegin(M,cx,cy,cz){ CURP=partNew(M,cx,cy,cz); return CURP; }
+function pEnd(){ CURP=null; }
+function pGet(M,cx,cy,cz){ return (CURP===null)?partNew(M,cx,cy,cz):CURP; }
+function faceNormal(M,idx){
+  var a=M.v[idx[0]], b=M.v[idx[1]], c=M.v[idx[2]];
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+  var wx=c[0]-a[0],wy=c[1]-a[1],wz=c[2]-a[2];
+  var nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
+  var l=Math.sqrt(nx*nx+ny*ny+nz*nz);
+  if(!(l>1e-9)) return [0,1,0];
+  return [nx/l,ny/l,nz/l];
+}
+/* 면 하나 추가 — 법선은 감김으로 구하고 기준점 반대쪽을 향하도록 뒤집는다 */
+function addF(M,pi,idx,role,rx,ry,rz){
+  var n=faceNormal(M,idx), i, mx=0,my=0,mz=0;
+  for(i=0;i<idx.length;i++){ var v=M.v[idx[i]]; mx+=v[0]; my+=v[1]; mz+=v[2]; }
+  mx/=idx.length; my/=idx.length; mz/=idx.length;
+  if(n[0]*(mx-rx)+n[1]*(my-ry)+n[2]*(mz-rz)<0){ n[0]=-n[0]; n[1]=-n[1]; n[2]=-n[2]; }
+  var p=M.p[pi];
+  M.f.push({v:idx,r:role||'body',p:pi,n:n,c:[mx,my,mz]});
+  p.f1=M.f.length;
+}
+/* 상자 · 사다리꼴 상자(밑면 사각형 → 윗면 사각형) */
+function wedge(M,bx0,bx1,bz0,bz1,by,tx0,tx1,tz0,tz1,ty,role){
+  var cx=(bx0+bx1+tx0+tx1)/4, cy=(by+ty)/2, cz=(bz0+bz1+tz0+tz1)/4;
+  var pi=pGet(M,cx,cy,cz), i=M.v.length;
   M.v.push([bx0,by,bz0],[bx1,by,bz0],[bx1,by,bz1],[bx0,by,bz1],
            [tx0,ty,tz0],[tx1,ty,tz0],[tx1,ty,tz1],[tx0,ty,tz1]);
-  M.f.push({v:[b,b+1,b+2,b+3],r:r,c:c});
-  M.f.push({v:[b+4,b+5,b+6,b+7],r:r,c:c});
-  M.f.push({v:[b,b+1,b+5,b+4],r:r,c:c});
-  M.f.push({v:[b+1,b+2,b+6,b+5],r:r,c:c});
-  M.f.push({v:[b+2,b+3,b+7,b+6],r:r,c:c});
-  M.f.push({v:[b+3,b,b+4,b+7],r:r,c:c});
+  addF(M,pi,[i,i+1,i+2,i+3],role,cx,cy,cz);
+  addF(M,pi,[i+4,i+5,i+6,i+7],role,cx,cy,cz);
+  addF(M,pi,[i+3,i+2,i+6,i+7],role,cx,cy,cz);
+  addF(M,pi,[i+1,i+0,i+4,i+5],role,cx,cy,cz);
+  addF(M,pi,[i+2,i+1,i+5,i+6],role,cx,cy,cz);
+  addF(M,pi,[i+0,i+3,i+7,i+4],role,cx,cy,cz);
 }
-function mBox(M,cx,cy,cz,w,h,d,role,opt){
-  opt=opt||{};
-  var tw=(opt.tw!==undefined?opt.tw:w), td=(opt.td!==undefined?opt.td:d);
-  mHull(M,cx-w/2,cx+w/2,cz-d/2,cz+d/2,cy-h/2,cx-tw/2,cx+tw/2,cz-td/2,cz+td/2,cy+h/2,role);
-}
-function mWheel(M,x,y,z,rad,w,axis,role){
-  var n=14,b=M.v.length,i,j,a,c=[x,y,z],r=role||'tire',off=0.008;
-  var c1=[],c2=[];
-  if(axis==='z'){
-    for(i=0;i<n;i++){ a=i/n*TAU; M.v.push([x+Math.sin(a)*rad,y+Math.cos(a)*rad,z-w/2]); }
-    for(i=0;i<n;i++){ a=i/n*TAU; M.v.push([x+Math.sin(a)*rad,y+Math.cos(a)*rad,z+w/2]); }
-  } else {
-    for(i=0;i<n;i++){ a=i/n*TAU; M.v.push([x-w/2,y+Math.sin(a)*rad,z+Math.cos(a)*rad]); }
-    for(i=0;i<n;i++){ a=i/n*TAU; M.v.push([x+w/2,y+Math.sin(a)*rad,z+Math.cos(a)*rad]); }
+function bx(M,x0,x1,y0,y1,z0,z1,role){ wedge(M,x0,x1,z0,z1,y0,x0,x1,z0,z1,y1,role); }
+/* 축 방향 회전체 — 고리 목록으로 병·원뿔까지 */
+function latheZ(M,cx,cy,rings,role,seg){
+  seg=seg||10;
+  var pi=pGet(M,cx,cy,(rings[0].u+rings[rings.length-1].u)/2), k, ri;
+  for(ri=0;ri<rings.length;ri++){
+    var rg=rings[ri], ids=[];
+    for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([cx+Math.cos(a)*rg.r, cy+Math.sin(a)*rg.r, rg.u]); ids.push(M.v.length-1); }
+    rings[ri].ids=ids;
   }
-  for(i=0;i<n;i++){ j=(i+1)%n; M.f.push({v:[b+i,b+j,b+n+j,b+n+i],r:r,c:c}); }
-  for(i=0;i<n;i++){ c1.push(b+i); c2.push(b+n+i); }
-  M.f.push({v:c1,r:r,c:c});
-  M.f.push({v:c2,r:r,c:c});
-  /* 휠 허브(은색 원판) */
-  var hub=rad*0.52, hb=M.v.length, k;
-  if(axis==='z'){
-    for(k=0;k<8;k++){ a=k/8*TAU; M.v.push([x+Math.sin(a)*hub,y+Math.cos(a)*hub,z-w/2-off]); }
-    for(k=0;k<8;k++){ a=k/8*TAU; M.v.push([x+Math.sin(a)*hub,y+Math.cos(a)*hub,z+w/2+off]); }
-  } else {
-    for(k=0;k<8;k++){ a=k/8*TAU; M.v.push([x-w/2-off,y+Math.sin(a)*hub,z+Math.cos(a)*hub]); }
-    for(k=0;k<8;k++){ a=k/8*TAU; M.v.push([x+w/2+off,y+Math.sin(a)*hub,z+Math.cos(a)*hub]); }
+  for(ri=0;ri<rings.length-1;ri++){
+    var A=rings[ri].ids, B=rings[ri+1].ids, zm=(rings[ri].u+rings[ri+1].u)/2;
+    for(k=0;k<seg;k++){ var k2=(k+1)%seg; addF(M,pi,[A[k],A[k2],B[k2],B[k]],role,cx,cy,zm); }
   }
-  var h1=[],h2=[];
-  for(k=0;k<8;k++){ h1.push(hb+k); h2.push(hb+8+k); }
-  M.f.push({v:h1,r:'rim',c:c});
-  M.f.push({v:h2,r:'rim',c:c});
+  addF(M,pi,rings[0].ids.slice().reverse(),role,cx,cy,rings[0].u);
+  addF(M,pi,rings[rings.length-1].ids,role,cx,cy,rings[rings.length-1].u);
 }
-function mWheels(M,rad,w,fz,rz,xo){
-  mWheel(M,xo,rad,fz,rad,w);
-  mWheel(M,-xo,rad,fz,rad,w);
-  mWheel(M,xo,rad,rz,rad,w);
-  mWheel(M,-xo,rad,rz,rad,w);
+function latheX(M,cy,cz,rings,role,seg){
+  seg=seg||10;
+  var pi=pGet(M,(rings[0].u+rings[rings.length-1].u)/2,cy,cz), k, ri;
+  for(ri=0;ri<rings.length;ri++){
+    var rg=rings[ri], ids=[];
+    for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([rg.u, cy+Math.cos(a)*rg.r, cz+Math.sin(a)*rg.r]); ids.push(M.v.length-1); }
+    rings[ri].ids=ids;
+  }
+  for(ri=0;ri<rings.length-1;ri++){
+    var A=rings[ri].ids, B=rings[ri+1].ids, xm=(rings[ri].u+rings[ri+1].u)/2;
+    for(k=0;k<seg;k++){ var k2=(k+1)%seg; addF(M,pi,[A[k],A[k2],B[k2],B[k]],role,xm,cy,cz); }
+  }
+  addF(M,pi,rings[0].ids,role,rings[0].u,cy,cz);
+  addF(M,pi,rings[rings.length-1].ids.slice().reverse(),role,rings[rings.length-1].u,cy,cz);
+}
+function latheY(M,cx,cz,rings,role,seg){
+  seg=seg||10;
+  var pi=pGet(M,cx,(rings[0].u+rings[rings.length-1].u)/2,cz), k, ri;
+  for(ri=0;ri<rings.length;ri++){
+    var rg=rings[ri], ids=[];
+    for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([cx+Math.cos(a)*rg.r, rg.u, cz+Math.sin(a)*rg.r]); ids.push(M.v.length-1); }
+    rings[ri].ids=ids;
+  }
+  for(ri=0;ri<rings.length-1;ri++){
+    var A=rings[ri].ids, B=rings[ri+1].ids, ym=(rings[ri].u+rings[ri+1].u)/2;
+    for(k=0;k<seg;k++){ var k2=(k+1)%seg; addF(M,pi,[A[k],A[k2],B[k2],B[k]],role,cx,ym,cz); }
+  }
+  addF(M,pi,rings[0].ids.slice().reverse(),role,cx,rings[0].u,cz);
+  addF(M,pi,rings[rings.length-1].ids,role,cx,rings[rings.length-1].u,cz);
+}
+/* 납작한 원판 — dir 방향을 향한다 */
+function discX(M,x,cy,cz,r,role,seg,dir){
+  var pi=pGet(M,x,cy,cz), ids=[], k;
+  for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([x, cy+Math.cos(a)*r, cz+Math.sin(a)*r]); ids.push(M.v.length-1); }
+  addF(M,pi,ids,role,x-dir*0.02,cy,cz);
+}
+function discY(M,cx,y,cz,r,role,seg,dir){
+  var pi=pGet(M,cx,y,cz), ids=[], k;
+  for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([cx+Math.cos(a)*r, y, cz+Math.sin(a)*r]); ids.push(M.v.length-1); }
+  addF(M,pi,ids,role,cx,y-dir*0.02,cz);
+}
+function discZ(M,cx,cy,z,r,role,seg,dir){
+  var pi=pGet(M,cx,cy,z), ids=[], k;
+  for(k=0;k<seg;k++){ var a=k/seg*TAU; M.v.push([cx+Math.cos(a)*r, cy+Math.sin(a)*r, z]); ids.push(M.v.length-1); }
+  addF(M,pi,ids,role,cx,cy,z-dir*0.02);
+}
+/* 위경도 구 — 남극부터 북극까지 고리로 쌓는다 */
+function sphere(M,cx,cy,cz,rx,ry,rz,role,seg,rows){
+  seg=seg||10; rows=rows||5;
+  var pi=pGet(M,cx,cy,cz), r, k, grid=[];
+  M.v.push([cx,cy-ry,cz]);
+  for(r=1;r<rows;r++){
+    var ph=r/rows*Math.PI, ring=[];
+    for(k=0;k<seg;k++){
+      var a=k/seg*TAU;
+      M.v.push([cx+Math.sin(ph)*Math.cos(a)*rx, cy-Math.cos(ph)*ry, cz+Math.sin(ph)*Math.sin(a)*rz]);
+      ring.push(M.v.length-1);
+    }
+    grid.push(ring);
+  }
+  M.v.push([cx,cy+ry,cz]);
+  var top=M.v.length-1, south=top-grid.length*seg-1;
+  for(k=0;k<seg;k++){
+    var k2=(k+1)%seg;
+    addF(M,pi,[south,grid[0][k2],grid[0][k]],role,cx,cy,cz);
+  }
+  for(r=0;r<grid.length-1;r++){
+    for(k=0;k<seg;k++){
+      var k3=(k+1)%seg;
+      addF(M,pi,[grid[r][k],grid[r][k3],grid[r+1][k3],grid[r+1][k]],role,cx,cy,cz);
+    }
+  }
+  for(k=0;k<seg;k++){
+    var k4=(k+1)%seg;
+    addF(M,pi,[grid[grid.length-1][k],grid[grid.length-1][k4],top],role,cx,cy,cz);
+  }
+}
+/* 바퀴 — x축 방향. 타이어 + 림 + 허브 */
+function wheelX(M,x,y,z,rad,hw,rimR){
+  pBegin(M,x,y,z);
+  latheX(M,y,z,[{u:x-hw,r:rad*0.80},{u:x-hw*0.58,r:rad},{u:x+hw*0.58,r:rad},{u:x+hw,r:rad*0.80}],'tire',10);
+  rimR=rimR||rad*0.62;
+  discX(M,x+hw+0.006,y,z,rimR,'rim',10,1);
+  discX(M,x-hw-0.006,y,z,rimR,'rim',10,-1);
+  discX(M,x+hw+0.014,y,z,rimR*0.30,'trim',8,1);
+  discX(M,x-hw-0.014,y,z,rimR*0.30,'trim',8,-1);
+  pEnd();
+}
+/* z축 방향 바퀴 (SUV 뒷문 스페어) */
+function wheelZ(M,x,y,z,rad,hw){
+  pBegin(M,x,y,z);
+  latheZ(M,x,y,[{u:z-hw,r:rad*0.80},{u:z-hw*0.58,r:rad},{u:z+hw*0.58,r:rad},{u:z+hw,r:rad*0.80}],'tire',10);
+  discZ(M,x,y,z+hw+0.006,rad*0.62,'rim',10,1);
+  discZ(M,x,y,z-hw-0.006,rad*0.62,'rim',10,-1);
+  discZ(M,x,y,z+hw+0.014,rad*0.20,'trim',8,1);
+  pEnd();
+}
+function wheels4(M,rad,hw,fz,rz,xo,rimR){
+  wheelX(M,xo,rad,fz,rad,hw,rimR);
+  wheelX(M,-xo,rad,fz,rad,hw,rimR);
+  wheelX(M,xo,rad,rz,rad,hw,rimR);
+  wheelX(M,-xo,rad,rz,rad,hw,rimR);
 }
 
-/* 단면 10점 로프트: 차체를 매끈한 덩어리로 만든다 */
-function mLoft(M,st,yb,roleFn){
-  var rings=[],i,k,n=st.length,P=10;
-  var prof=[[-0.76,0],[-1,0.10],[-1,0.46],[-0.86,0.84],[-0.48,1],
-            [0.48,1],[0.86,0.84],[1,0.46],[1,0.10],[0.76,0]];
-  for(i=0;i<n;i++){
-    var z=st[i][0], w=st[i][1], yt=st[i][2], hh=yt-yb, ids=[];
-    for(k=0;k<P;k++){
-      M.v.push([prof[k][0]*w, yb+prof[k][1]*hh, z]);
+/* ---------- 차체 로프트 ---------- */
+/* 단면 10점 — 아래는 평평하고 옆면은 곧게, 지붕은 넓게 */
+var PROF=[[-0.60,0.00],[-0.99,0.16],[-1.00,0.55],[-0.86,0.84],[-0.50,0.98],
+          [ 0.50,0.98],[ 0.86,0.84],[ 1.00,0.55],[ 0.99,0.16],[ 0.60,0.00]];
+function secAt(secs,z,field){
+  var i, n=secs.length;
+  if(z<=secs[0].z) return secs[0][field];
+  if(z>=secs[n-1].z) return secs[n-1][field];
+  for(i=0;i<n-1;i++){
+    if(z>=secs[i].z && z<=secs[i+1].z){
+      var t=(z-secs[i].z)/((secs[i+1].z-secs[i].z)||1);
+      return secs[i][field]+(secs[i+1][field]-secs[i][field])*t;
+    }
+  }
+  return secs[n-1][field];
+}
+/* sections: [{z,w,yb,yt}] — z 오름차순. opts.wheels 로 휠 아치를 자동으로 파낸다 */
+function carBody(M,secsIn,opt){
+  opt=opt||{};
+  var secs=secsIn.slice().sort(function(a,b){ return a.z-b.z; });
+  var wheels=opt.wheels||[], clear=(opt.arch===undefined?0.075:opt.arch);
+  var zs=[], i, j;
+  for(i=0;i<secs.length;i++) zs.push(secs[i].z);
+  for(i=0;i<wheels.length;i++){
+    var w=wheels[i], RR=(w.r||0.4)+clear;
+    for(j=0;j<5;j++) zs.push(w.z+Math.cos(j*Math.PI/4)*RR);
+  }
+  zs.sort(function(a,b){ return a-b; });
+  var use=[];
+  for(i=0;i<zs.length;i++) if(!use.length || zs[i]-use[use.length-1]>0.004) use.push(zs[i]);
+  var rings=[], maxY=0;
+  for(i=0;i<use.length;i++){
+    var z=use[i], wd=secAt(secs,z,'w'), yt=secAt(secs,z,'yt'), yb=secAt(secs,z,'yb');
+    for(j=0;j<wheels.length;j++){
+      var ww=wheels[j], RR2=(ww.r||0.4)+clear, dz=z-ww.z;
+      if(Math.abs(dz)<RR2-0.0005){
+        var yy=ww.r+Math.sqrt(RR2*RR2-dz*dz);
+        if(yy>yb) yb=yy;
+      }
+    }
+    if(yb>yt-0.03) yb=yt-0.03;
+    rings.push({z:z,w:wd,yb:yb,yt:yt});
+    if(yt>maxY) maxY=yt;
+  }
+  var pi=partNew(M,0,maxY*0.5,(rings[0].z+rings[rings.length-1].z)*0.5);
+  var P=PROF.length, rid=[];
+  for(i=0;i<rings.length;i++){
+    var R=rings[i], h=R.yt-R.yb, ids=[];
+    for(j=0;j<P;j++){
+      M.v.push([PROF[j][0]*R.w, R.yb+PROF[j][1]*h, R.z]);
       ids.push(M.v.length-1);
     }
-    rings.push({ids:ids,z:z,w:w,yt:yt,ym:(yb+yt)/2});
+    R.ids=ids;
+    R.topY=R.yb+0.98*h;
   }
-  for(i=0;i<n-1;i++){
-    var a=rings[i], b=rings[i+1], zm=(a.z+b.z)/2;
-    for(k=0;k<P;k++){
-      var k2=(k+1)%P;
-      var role=roleFn?roleFn(zm,k):'body';
-      if(!role) continue;
-      M.f.push({v:[a.ids[k],a.ids[k2],b.ids[k2],b.ids[k]],r:role,c:[0,(yb+a.yt+b.yt)/3,zm]});
+  var gTop=(opt.glass&&opt.glass.top)||[], gSide=(opt.glass&&opt.glass.side)||[];
+  function gHit(list,z){
+    for(var gi=0;gi<list.length;gi++) if(z>=list[gi][0]&&z<=list[gi][1]) return true;
+    return false;
+  }
+  function bandRole(k,zm){
+    if(gSide.length && (k===2||k===3||k===6||k===7) && gHit(gSide,zm)) return 'glass';
+    if(gTop.length && k>=3 && k<=6 && gHit(gTop,zm)) return 'glass';
+    return 'body';
+  }
+  for(i=0;i<rings.length-1;i++){
+    var A=rings[i], B=rings[i+1], zm=(A.z+B.z)/2, ym=(A.yb+A.yt+B.yb+B.yt)/4;
+    for(j=0;j<P;j++){
+      var j2=(j+1)%P;
+      addF(M,pi,[A.ids[j],A.ids[j2],B.ids[j2],B.ids[j]],bandRole(j,zm),0,ym,zm);
     }
   }
-  M.f.push({v:rings[0].ids.slice().reverse(),r:'body',c:[0,rings[0].ym,rings[0].z+0.5]});
-  M.f.push({v:rings[n-1].ids,r:'body',c:[0,rings[n-1].ym,rings[n-1].z-0.5]});
+  addF(M,pi,rings[0].ids.slice().reverse(),'body',0,(rings[0].yb+rings[0].yt)/2,rings[0].z);
+  addF(M,pi,rings[rings.length-1].ids,'body',0,
+       (rings[rings.length-1].yb+rings[rings.length-1].yt)/2,rings[rings.length-1].z);
+  M.p[pi].rings=rings;
+  return {pi:pi,rings:rings};
 }
-function sideGlass(z,k,range){
-  if(z<range[0]||z>range[1]) return false;
-  return (k===2||k===3||k===5||k===6);
+/* 지붕·후드 위 스트라이프 — 같은 조각에 넣어 8mm만 띄운다 */
+function ribbon(M,pi,rings,z0,z1,x0,x1,role){
+  var i, lift=0.008, on=[], lo=Math.min(z0,z1), hi=Math.max(z0,z1);
+  for(i=0;i<rings.length;i++) if(rings[i].z>=lo-0.001 && rings[i].z<=hi+0.001) on.push(rings[i]);
+  if(on.length<2) return;
+  for(i=0;i<on.length-1;i++){
+    var A=on[i], B=on[i+1], a=M.v.length;
+    var ya=A.topY+lift, yb=B.topY+lift;
+    M.v.push([x0,ya,A.z],[x1,ya,A.z],[x1,yb,B.z],[x0,yb,B.z]);
+    addF(M,pi,[a,a+1,a+2,a+3],role,0,Math.min(ya,yb)-0.4,(A.z+B.z)/2);
+  }
+}
+/* 색칠 영역 — 유리창 등을 면 중심으로 판정한다 */
+function paintRegions(M,regions){
+  var i, j, f, c;
+  for(i=0;i<M.f.length;i++){
+    f=M.f[i];
+    if(f.r!=='body') continue;
+    c=f.c;
+    for(j=0;j<regions.length;j++){
+      var b=regions[j].b;
+      if(c[0]>=b[0]&&c[0]<=b[1]&&c[1]>=b[2]&&c[1]<=b[3]&&c[2]>=b[4]&&c[2]<=b[5]){ f.r=regions[j].r; break; }
+    }
+  }
+}
+/* 전체를 위로 들어 올린다 (우주선) */
+function liftMesh(M,dy){
+  var i;
+  for(i=0;i<M.v.length;i++) M.v[i][1]+=dy;
+  for(i=0;i<M.f.length;i++) M.f[i].c[1]+=dy;
+  for(i=0;i<M.p.length;i++){ M.p[i].c[1]+=dy; M.p[i].c2[1]+=dy; }
+}
+/* 조각마다 경계 상자 중심을 기록 — 정렬 기준 */
+function finalizeMesh(M){
+  var i, j, p, v, vv;
+  for(i=0;i<M.p.length;i++){ M.p[i].mn=[1e9,1e9,1e9]; M.p[i].mx=[-1e9,-1e9,-1e9]; }
+  for(i=0;i<M.f.length;i++){
+    p=M.p[M.f[i].p]; vv=M.f[i].v;
+    for(j=0;j<vv.length;j++){
+      v=M.v[vv[j]];
+      if(v[0]<p.mn[0]) p.mn[0]=v[0];
+      if(v[1]<p.mn[1]) p.mn[1]=v[1];
+      if(v[2]<p.mn[2]) p.mn[2]=v[2];
+      if(v[0]>p.mx[0]) p.mx[0]=v[0];
+      if(v[1]>p.mx[1]) p.mx[1]=v[1];
+      if(v[2]>p.mx[2]) p.mx[2]=v[2];
+    }
+  }
+  for(i=0;i<M.p.length;i++){
+    p=M.p[i];
+    p.c2=[(p.mn[0]+p.mx[0])/2,(p.mn[1]+p.mx[1])/2,(p.mn[2]+p.mx[2])/2];
+  }
+}
+
+/* ================================================================
+   10종 차량
+   ================================================================ */
+
+/* 1. 고양이 카트 — 오픈탑 카트 + 3D 고양이 머리·귀 + 수염 그릴 + 꼬리 스포일러 */
+function carCat(M){
+  var FR=0.27, RR=0.31, HW=0.15, XW=0.74, FZ=0.84, RZ=-0.88;
+  carBody(M,[
+    {z:1.30,w:0.36,yb:0.22,yt:0.50},
+    {z:1.14,w:0.48,yb:0.18,yt:0.60},
+    {z:0.72,w:0.54,yb:0.18,yt:0.66},
+    {z:0.14,w:0.55,yb:0.18,yt:0.68},
+    {z:-0.48,w:0.55,yb:0.18,yt:0.70},
+    {z:-1.00,w:0.50,yb:0.20,yt:0.64},
+    {z:-1.22,w:0.40,yb:0.24,yt:0.56}
+  ],{});
+  /* 운전석 · 등받이 */
+  bx(M,-0.24,0.24,0.66,0.78,-0.60,-0.18,'seat');
+  bx(M,-0.24,0.24,0.66,1.06,-0.74,-0.60,'seat');
+  bx(M,-0.18,0.18,1.06,1.14,-0.72,-0.64,'pink');
+  /* 핸들 */
+  discZ(M,0,0.84,0.02,0.14,'trim',10,1);
+  discZ(M,0,0.84,0.03,0.09,'grille',10,1);
+  bx(M,-0.03,0.03,0.62,0.86,-0.02,0.06,'metal');
+  /* 고양이 머리 — 목 + 큰 머리 */
+  latheY(M,0,-0.04,[{u:0.60,r:0.14},{u:0.82,r:0.16}],'body',8);
+  sphere(M,0,1.12,0.30,0.32,0.30,0.30,'body',12,5);
+  /* 주둥이 · 코 · 눈 */
+  sphere(M,0,1.00,0.54,0.17,0.13,0.10,'body',10,4);
+  sphere(M,0,1.02,0.62,0.045,0.034,0.03,'pink',8,3);
+  sphere(M,0.13,1.16,0.55,0.050,0.060,0.040,'glass',8,3);
+  sphere(M,-0.13,1.16,0.55,0.050,0.060,0.040,'glass',8,3);
+  /* 귀 — 네모뿔 */
+  latheY(M,0.235,0.34,[{u:1.30,r:0.155},{u:1.56,r:0.065},{u:1.68,r:0.006}],'body',4);
+  latheY(M,-0.235,0.34,[{u:1.30,r:0.155},{u:1.56,r:0.065},{u:1.68,r:0.006}],'body',4);
+  latheY(M,0.235,0.34,[{u:1.33,r:0.100},{u:1.52,r:0.042}],'pink',4);
+  latheY(M,-0.235,0.34,[{u:1.33,r:0.100},{u:1.52,r:0.042}],'pink',4);
+  /* 수염 — 가느다란 막대 */
+  var wy=[1.06,1.00,0.94], k;
+  for(k=0;k<3;k++){
+    wedge(M,0.15,0.17,0.50,0.52,wy[k], 0.40,0.42,0.50,0.52,wy[k]+0.05,'stripe');
+    wedge(M,-0.17,-0.15,0.50,0.52,wy[k], -0.42,-0.40,0.50,0.52,wy[k]+0.05,'stripe');
+  }
+  /* 앞 수염 그릴 */
+  bx(M,-0.34,0.34,0.26,0.42,1.24,1.34,'trim');
+  for(k=0;k<3;k++) bx(M,-0.28,0.28,0.29+k*0.04,0.305+k*0.04,1.34,1.36,'metal');
+  /* 꼬리 스포일러 — 둥근 마디가 이어지며 위로 감긴다 */
+  var tx=[0,0,-1.18], ty=[0,0.72,0], i, kk;
+  var path=[[0,0.74,-1.14],[0,0.78,-1.26],[0,0.88,-1.36],[0,1.02,-1.42],[0,1.16,-1.45],
+            [0,1.30,-1.47],[0,1.42,-1.50]];
+  var rr=[0.088,0.084,0.078,0.072,0.066,0.060,0.054];
+  for(i=0;i<path.length;i++) sphere(M,path[i][0],path[i][1],path[i][2],rr[i],rr[i],rr[i],'body',8,4);
+  /* 꼬리 끝 깃 */
+  wedge(M,-0.055,0.055,-1.60,-1.48,1.36, -0.055,0.055,-1.56,-1.52,1.62,'pink');
+  /* 범퍼 · 램프 */
+  bx(M,-0.52,0.52,0.20,0.32,-1.30,-1.20,'trim');
+  discY(M,0.34,0.32,1.28,0.06,'light',8,1);
+  discY(M,-0.34,0.32,1.28,0.06,'light',8,1);
+  discZ(M,0.24,0.50,-1.23,0.055,'tail',8,1);
+  discZ(M,-0.24,0.50,-1.23,0.055,'tail',8,1);
+  /* 작은 앞바퀴 · 굵은 뒷바퀴 (카트) */
+  wheelX(M,XW,FR,FZ,FR,HW,FR*0.60);
+  wheelX(M,-XW,FR,FZ,FR,HW,FR*0.60);
+  wheelX(M,XW,RR,RZ,RR,HW+0.02,RR*0.58);
+  wheelX(M,-XW,RR,RZ,RR,HW+0.02,RR*0.58);
+}
+
+/* 2. 트럭 — 운전실 + 골진 적재함 + 앞 그릴 + 옆 연료탱크 + 6바퀴 */
+function carTruck(M){
+  var FLOOR=0.92, WR=0.40, HWW=0.16, XW=0.88;
+  /* 섀시 프레임 */
+  bx(M,0.50,0.70,0.50,FLOOR,-2.02,2.02,'chassis');
+  bx(M,-0.70,-0.50,0.50,FLOOR,-2.02,2.02,'chassis');
+  bx(M,-0.50,0.50,0.50,0.62,-2.02,2.02,'chassis');
+  /* 차축 */
+  latheX(M,WR,1.62,[{u:-0.72,r:0.055},{u:0.72,r:0.055}],'metal',8);
+  latheX(M,WR,-1.00,[{u:-0.74,r:0.055},{u:0.74,r:0.055}],'metal',8);
+  latheX(M,WR,-1.66,[{u:-0.74,r:0.055},{u:0.74,r:0.055}],'metal',8);
+  /* 운전실 */
+  carBody(M,[
+    {z:2.04,w:0.84,yb:FLOOR,yt:1.34},
+    {z:1.98,w:0.87,yb:FLOOR,yt:1.54},
+    {z:1.54,w:0.87,yb:FLOOR,yt:2.00},
+    {z:1.16,w:0.87,yb:FLOOR,yt:2.04},
+    {z:1.14,w:0.84,yb:FLOOR,yt:2.00}
+  ],{glass:{top:[[1.56,1.96]],side:[[1.14,1.50]]}});
+  /* 적재함 */
+  bx(M,-0.97,0.97,FLOOR,2.02,-2.04,1.14,'body');
+  bx(M,-0.99,0.99,2.02,2.06,-2.05,1.15,'trim');
+  /* 골진 세로 리브 */
+  var rzs=[-1.86,-1.26,-0.62,0.02,0.66], i;
+  for(i=0;i<rzs.length;i++){
+    bx(M,0.97,1.01,FLOOR+0.06,1.94,rzs[i]-0.06,rzs[i]+0.06,'trim');
+    bx(M,-1.01,-0.97,FLOOR+0.06,1.94,rzs[i]-0.06,rzs[i]+0.06,'trim');
+  }
+  /* 뒷문 경첩·손잡이 · 뒷 범퍼 · 등 */
+  bx(M,-0.86,-0.78,FLOOR+0.12,FLOOR+0.92,-2.08,-2.04,'trim');
+  bx(M,0.78,0.86,FLOOR+0.12,FLOOR+0.92,-2.08,-2.04,'trim');
+  bx(M,-0.88,0.88,0.58,0.80,-2.16,-2.04,'metal');
+  bx(M,0.52,0.74,FLOOR+0.04,FLOOR+0.30,-2.08,-2.04,'tail');
+  bx(M,-0.74,-0.52,FLOOR+0.04,FLOOR+0.30,-2.08,-2.04,'tail');
+  /* 흙받이 */
+  bx(M,0.66,1.06,0.80,FLOOR-0.01,-2.02,-0.66,'trim');
+  bx(M,-1.06,-0.66,0.80,FLOOR-0.01,-2.02,-0.66,'trim');
+  /* 앞 범퍼 · 그릴 · 헤드램프 */
+  bx(M,-0.90,0.90,0.66,0.94,2.04,2.18,'metal');
+  bx(M,-0.48,0.48,1.00,1.26,2.04,2.07,'grille');
+  bx(M,-0.46,0.46,1.02,1.06,2.07,2.09,'metal');
+  bx(M,-0.46,0.46,1.12,1.16,2.07,2.09,'metal');
+  bx(M,0.52,0.78,1.04,1.24,2.04,2.09,'light');
+  bx(M,-0.78,-0.52,1.04,1.24,2.04,2.09,'light');
+  /* 옆 연료탱크 */
+  latheZ(M,0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',10);
+  latheZ(M,-0.90,0.68,[{u:0.46,r:0.10},{u:0.52,r:0.16},{u:1.02,r:0.16},{u:1.08,r:0.12}],'metal',10);
+  /* 세로 배기 스택 */
+  latheY(M,0.94,1.155,[{u:0.58,r:0.055},{u:2.04,r:0.055}],'metal',8);
+  latheY(M,-0.94,1.155,[{u:0.58,r:0.055},{u:2.04,r:0.055}],'metal',8);
+  latheY(M,0.94,1.155,[{u:1.88,r:0.075},{u:1.94,r:0.07}],'chrome',8);
+  latheY(M,-0.94,1.155,[{u:1.88,r:0.075},{u:1.94,r:0.07}],'chrome',8);
+  /* 사이드 미러 */
+  bx(M,0.86,0.94,1.58,1.66,1.86,1.96,'trim');
+  bx(M,0.94,1.06,1.42,1.78,1.84,1.96,'trim');
+  bx(M,-0.94,-0.86,1.58,1.66,1.86,1.96,'trim');
+  bx(M,-1.06,-0.94,1.42,1.78,1.84,1.96,'trim');
+  /* 바퀴 6개 */
+  wheelX(M,XW,WR,1.62,WR,HWW);
+  wheelX(M,-XW,WR,1.62,WR,HWW);
+  wheelX(M,XW,WR,-1.00,WR,HWW);
+  wheelX(M,-XW,WR,-1.00,WR,HWW);
+  wheelX(M,XW,WR,-1.66,WR,HWW);
+  wheelX(M,-XW,WR,-1.66,WR,HWW);
+}
+
+/* 3. SUV — 높은 4×4 + 루프랙 + 뒷문 스페어 + 두꺼운 범퍼 */
+function carSuv(M){
+  var WR=0.40, HW=0.16, XW=0.88, FZ=1.42, RZ=-1.42;
+  carBody(M,[
+    {z:2.04,w:0.82,yb:0.42,yt:0.94},
+    {z:1.94,w:0.92,yb:0.34,yt:1.10},
+    {z:1.30,w:0.95,yb:0.34,yt:1.16},
+    {z:1.16,w:0.95,yb:0.34,yt:1.20},
+    {z:0.74,w:0.95,yb:0.34,yt:1.56},
+    {z:-0.10,w:0.96,yb:0.34,yt:1.60},
+    {z:-1.20,w:0.96,yb:0.34,yt:1.58},
+    {z:-1.52,w:0.95,yb:0.34,yt:1.54},
+    {z:-1.86,w:0.92,yb:0.40,yt:1.14},
+    {z:-2.04,w:0.82,yb:0.46,yt:0.96}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.76,1.14],[-1.84,-1.54]],side:[[-1.48,0.72]]}});
+  /* 루프랙 */
+  bx(M,0.30,0.38,1.60,1.66,-1.46,0.50,'trim');
+  bx(M,-0.38,-0.30,1.60,1.66,-1.46,0.50,'trim');
+  bx(M,-0.44,0.44,1.66,1.70,-1.30,-1.20,'metal');
+  bx(M,-0.44,0.44,1.66,1.70,-0.60,-0.50,'metal');
+  bx(M,-0.44,0.44,1.66,1.70,0.10,0.20,'metal');
+  /* 앞·뒤 범퍼 + 스키드 플레이트 */
+  bx(M,-0.92,0.92,0.42,0.62,2.04,2.16,'trim');
+  bx(M,-0.62,0.62,0.34,0.44,2.10,2.18,'metal');
+  bx(M,-0.70,0.70,0.62,0.72,2.04,2.12,'trim');
+  bx(M,-0.94,0.94,0.42,0.76,-2.20,-2.04,'trim');
+  bx(M,-0.62,0.62,0.34,0.44,-2.24,-2.12,'metal');
+  /* 헤드램프 · 테일램프 */
+  bx(M,0.50,0.78,0.80,0.98,2.04,2.09,'light');
+  bx(M,-0.78,-0.50,0.80,0.98,2.04,2.09,'light');
+  bx(M,0.62,0.86,0.86,1.16,-2.08,-2.04,'tail');
+  bx(M,-0.86,-0.62,0.86,1.16,-2.08,-2.04,'tail');
+  /* 뒷문 스페어 타이어 */
+  wheelZ(M,0,1.20,-2.14,0.32,0.10);
+  /* 펜더 플레어 · 사이드 스텝 */
+  bx(M,0.96,1.04,0.72,0.92,FZ-0.58,FZ+0.58,'trim');
+  bx(M,-1.04,-0.96,0.72,0.92,FZ-0.58,FZ+0.58,'trim');
+  bx(M,0.96,1.04,0.72,0.92,RZ-0.58,RZ+0.58,'trim');
+  bx(M,-1.04,-0.96,0.72,0.92,RZ-0.58,RZ+0.58,'trim');
+  bx(M,0.84,0.98,0.34,0.44,-1.00,1.00,'trim');
+  bx(M,-0.98,-0.84,0.34,0.44,-1.00,1.00,'trim');
+  /* 미러 */
+  bx(M,0.92,1.02,1.14,1.22,0.92,1.02,'trim');
+  bx(M,1.02,1.12,1.06,1.30,0.88,1.00,'trim');
+  bx(M,-1.02,-0.92,1.14,1.22,0.92,1.02,'trim');
+  bx(M,-1.12,-1.02,1.06,1.30,0.88,1.00,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 4. 세단 — 고전적인 3박스 (후드 · 캐빈 · 트렁크) */
+function carSedan(M){
+  var WR=0.37, HW=0.15, XW=0.87, FZ=1.40, RZ=-1.40;
+  carBody(M,[
+    {z:2.05,w:0.74,yb:0.42,yt:0.80},
+    {z:1.92,w:0.86,yb:0.34,yt:0.86},
+    {z:1.30,w:0.91,yb:0.32,yt:0.90},
+    {z:1.08,w:0.91,yb:0.32,yt:0.94},
+    {z:0.60,w:0.90,yb:0.32,yt:1.36},
+    {z:-0.44,w:0.90,yb:0.32,yt:1.38},
+    {z:-0.90,w:0.91,yb:0.32,yt:0.96},
+    {z:-1.56,w:0.92,yb:0.32,yt:0.92},
+    {z:-2.04,w:0.78,yb:0.40,yt:0.84}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.58,1.06],[-0.89,-0.46]],side:[[-0.60,0.56]]}});
+  bx(M,-0.92,0.92,0.34,0.60,2.05,2.16,'trim');
+  bx(M,-0.92,0.92,0.36,0.62,-2.16,-2.04,'trim');
+  bx(M,0.42,0.72,0.60,0.74,2.05,2.09,'light');
+  bx(M,-0.72,-0.42,0.60,0.74,2.05,2.09,'light');
+  bx(M,0.46,0.76,0.62,0.76,-2.09,-2.04,'tail');
+  bx(M,-0.76,-0.46,0.62,0.76,-2.09,-2.04,'tail');
+  bx(M,-0.55,0.55,0.34,0.42,2.12,2.18,'metal');
+  bx(M,0.90,0.96,0.92,0.98,-0.10,0.02,'metal');
+  bx(M,-0.96,-0.90,0.92,0.98,-0.10,0.02,'metal');
+  bx(M,0.90,1.02,1.02,1.10,0.62,0.72,'trim');
+  bx(M,1.02,1.10,0.96,1.14,0.58,0.70,'trim');
+  bx(M,-1.02,-0.90,1.02,1.10,0.62,0.72,'trim');
+  bx(M,-1.10,-1.02,0.96,1.14,0.58,0.70,'trim');
+  bx(M,0.94,1.00,0.62,0.70,1.22,1.34,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 5. 쿠페 — 흐르는 패스트백 + 넓은 뒤 펜더 + 듀얼 머플러 */
+function carCoupe(M){
+  var WR=0.38, HW=0.15, XW=0.89, FZ=1.38, RZ=-1.38;
+  carBody(M,[
+    {z:2.06,w:0.72,yb:0.40,yt:0.74},
+    {z:1.94,w:0.86,yb:0.32,yt:0.82},
+    {z:1.36,w:0.92,yb:0.30,yt:0.86},
+    {z:1.04,w:0.92,yb:0.30,yt:0.92},
+    {z:0.56,w:0.91,yb:0.30,yt:1.26},
+    {z:-0.22,w:0.92,yb:0.30,yt:1.28},
+    {z:-1.02,w:0.96,yb:0.30,yt:1.18},
+    {z:-1.58,w:0.99,yb:0.30,yt:1.04},
+    {z:-2.02,w:0.86,yb:0.36,yt:0.90}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.55,1.02],[-1.00,-0.24]],side:[[-0.95,0.54]]}});
+  wedge(M,-0.78,0.78,-2.02,-1.66,0.90, -0.84,0.84,-1.99,-1.72,0.955,'trim');
+  bx(M,-0.92,0.92,0.32,0.56,2.02,2.14,'trim');
+  bx(M,-0.94,0.94,0.34,0.62,-2.14,-2.02,'trim');
+  bx(M,0.44,0.72,0.62,0.74,2.02,2.07,'light');
+  bx(M,-0.72,-0.44,0.62,0.74,2.02,2.07,'light');
+  bx(M,-0.50,0.50,0.66,0.78,-2.10,-2.04,'tail');
+  bx(M,0.20,0.34,0.28,0.38,-2.14,-2.04,'metal');
+  bx(M,-0.34,-0.20,0.28,0.38,-2.14,-2.04,'metal');
+  bx(M,0.98,1.02,0.86,0.94,-0.10,0.02,'metal');
+  bx(M,-1.02,-0.98,0.86,0.94,-0.10,0.02,'metal');
+  bx(M,0.90,1.00,0.96,1.04,0.60,0.70,'trim');
+  bx(M,1.00,1.08,0.90,1.08,0.56,0.68,'trim');
+  bx(M,-1.00,-0.90,0.96,1.04,0.60,0.70,'trim');
+  bx(M,-1.08,-1.00,0.90,1.08,0.56,0.68,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 6. 스포츠카 — 낮은 쐐기형 + 앞 스플리터 + 큰 리어윙 */
+function carSports(M){
+  var WR=0.38, HW=0.16, XW=0.91, FZ=1.34, RZ=-1.34;
+  carBody(M,[
+    {z:2.08,w:0.64,yb:0.34,yt:0.62},
+    {z:1.86,w:0.88,yb:0.28,yt:0.72},
+    {z:1.34,w:0.94,yb:0.26,yt:0.82},
+    {z:0.96,w:0.95,yb:0.26,yt:1.02},
+    {z:0.54,w:0.95,yb:0.26,yt:1.20},
+    {z:-0.16,w:0.96,yb:0.26,yt:1.22},
+    {z:-0.90,w:0.99,yb:0.26,yt:1.10},
+    {z:-1.58,w:1.00,yb:0.26,yt:0.94},
+    {z:-2.02,w:0.90,yb:0.32,yt:0.78}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.53,0.94],[-0.88,-0.18]],side:[[-0.85,0.52]]}});
+  bx(M,-0.94,0.94,0.20,0.28,1.92,2.14,'trim');
+  bx(M,-0.60,0.60,0.24,0.30,2.14,2.18,'metal');
+  bx(M,0.52,0.60,0.92,1.28,-1.86,-1.78,'trim');
+  bx(M,-0.60,-0.52,0.92,1.28,-1.86,-1.78,'trim');
+  bx(M,-0.98,0.98,1.28,1.34,-2.02,-1.74,'trim');
+  bx(M,-0.98,-0.90,1.20,1.36,-2.02,-1.74,'trim');
+  bx(M,0.90,0.98,1.20,1.36,-2.02,-1.74,'trim');
+  bx(M,-0.94,0.94,0.32,0.56,-2.10,-2.02,'trim');
+  bx(M,0.46,0.72,0.56,0.70,2.02,2.07,'light');
+  bx(M,-0.72,-0.46,0.56,0.70,2.02,2.07,'light');
+  bx(M,-0.60,0.60,0.58,0.74,-2.08,-2.02,'tail');
+  bx(M,-0.86,0.86,0.26,0.40,-2.10,-2.00,'grille');
+  bx(M,0.26,0.40,0.26,0.36,-2.12,-2.04,'metal');
+  bx(M,-0.40,-0.26,0.26,0.36,-2.12,-2.04,'metal');
+  bx(M,0.96,1.04,0.80,0.88,0.62,0.72,'trim');
+  bx(M,1.04,1.12,0.74,0.94,0.58,0.70,'trim');
+  bx(M,-1.04,-0.96,0.80,0.88,0.62,0.72,'trim');
+  bx(M,-1.12,-1.04,0.74,0.94,0.58,0.70,'trim');
+  bx(M,0.95,1.02,0.30,0.40,-1.20,0.90,'trim');
+  bx(M,-1.02,-0.95,0.30,0.40,-1.20,0.90,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 7. 레이싱카 — 닫힌 캐빈 GT / 르망 (펜더가 바퀴를 감싼다 + 트윈 스트라이프 + 큰 리어윙) */
+function carRacing(M){
+  var WR=0.40, HW=0.17, XW=0.93, FZ=1.42, RZ=-1.42;
+  var b=carBody(M,[
+    {z:2.04,w:0.76,yb:0.32,yt:0.64},
+    {z:1.90,w:0.96,yb:0.26,yt:0.76},
+    {z:1.40,w:1.03,yb:0.24,yt:0.96},
+    {z:1.10,w:1.00,yb:0.24,yt:1.00},
+    {z:0.62,w:0.97,yb:0.24,yt:1.30},
+    {z:-0.46,w:0.97,yb:0.24,yt:1.32},
+    {z:-1.18,w:1.04,yb:0.24,yt:1.24},
+    {z:-1.74,w:1.06,yb:0.26,yt:1.00},
+    {z:-2.02,w:0.94,yb:0.34,yt:0.86}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.60,1.08],[-1.16,-0.48]],side:[[-1.10,0.60]]}});
+  /* 트윈 레이싱 스트라이프 — 후드·지붕·테일 */
+  ribbon(M,b.pi,b.rings,1.06,1.92,-0.26,-0.10,'stripe');
+  ribbon(M,b.pi,b.rings,1.06,1.92,0.10,0.26,'stripe');
+  ribbon(M,b.pi,b.rings,-0.44,0.58,-0.26,-0.10,'stripe');
+  ribbon(M,b.pi,b.rings,-0.44,0.58,0.10,0.26,'stripe');
+  ribbon(M,b.pi,b.rings,-2.00,-1.20,-0.26,-0.10,'stripe');
+  ribbon(M,b.pi,b.rings,-2.00,-1.20,0.10,0.26,'stripe');
+  /* 프론트 스플리터 · 카나드 */
+  bx(M,-0.96,0.96,0.18,0.26,1.94,2.10,'trim');
+  bx(M,0.86,1.02,0.28,0.44,1.96,2.08,'trim');
+  bx(M,-1.02,-0.86,0.28,0.44,1.96,2.08,'trim');
+  /* 큰 리어윙 */
+  bx(M,0.50,0.58,0.98,1.38,-1.90,-1.82,'trim');
+  bx(M,-0.58,-0.50,0.98,1.38,-1.90,-1.82,'trim');
+  bx(M,-1.04,1.04,1.38,1.46,-2.06,-1.78,'trim');
+  bx(M,-1.04,1.04,1.30,1.38,-2.04,-1.98,'trim');
+  bx(M,-1.06,-0.98,1.24,1.48,-2.08,-1.76,'trim');
+  bx(M,0.98,1.06,1.24,1.48,-2.08,-1.76,'trim');
+  /* 앞 범퍼 · 그릴 · 램프 */
+  bx(M,-0.92,0.92,0.30,0.46,2.04,2.11,'trim');
+  bx(M,-0.54,0.54,0.44,0.60,2.02,2.05,'grille');
+  bx(M,0.50,0.76,0.48,0.62,2.02,2.07,'light');
+  bx(M,-0.76,-0.50,0.48,0.62,2.02,2.07,'light');
+  /* 리어 디퓨저 · 테일램프 */
+  bx(M,-0.88,0.88,0.28,0.44,-2.08,-2.00,'grille');
+  bx(M,-0.66,0.66,0.62,0.76,-2.10,-2.02,'tail');
+  /* 펜더 통풍구 · 사이드 스커트 */
+  bx(M,1.03,1.06,0.56,0.72,0.98,1.28,'grille');
+  bx(M,-1.06,-1.03,0.56,0.72,0.98,1.28,'grille');
+  bx(M,0.96,1.04,0.30,0.42,-1.20,-0.60,'trim');
+  bx(M,-1.04,-0.96,0.30,0.42,-1.20,-0.60,'trim');
+  /* 미러 */
+  bx(M,0.97,1.05,1.00,1.08,0.66,0.76,'trim');
+  bx(M,1.05,1.13,0.94,1.12,0.62,0.74,'trim');
+  bx(M,-1.05,-0.97,1.00,1.08,0.66,0.76,'trim');
+  bx(M,-1.13,-1.05,0.94,1.12,0.62,0.74,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 8. 머슬카 — 긴 후드 + 솟은 슈퍼차저 블로워 + 쿼드 머플러 */
+function carMuscle(M){
+  var WR=0.41, HW=0.17, XW=0.94, FZ=1.40, RZ=-1.40;
+  var mb=carBody(M,[
+    {z:2.06,w:0.86,yb:0.36,yt:0.88},
+    {z:1.94,w:0.97,yb:0.30,yt:0.94},
+    {z:1.24,w:1.00,yb:0.30,yt:0.96},
+    {z:0.98,w:1.00,yb:0.30,yt:1.02},
+    {z:0.54,w:1.00,yb:0.30,yt:1.32},
+    {z:-0.34,w:1.00,yb:0.30,yt:1.34},
+    {z:-0.76,w:1.00,yb:0.30,yt:1.12},
+    {z:-1.56,w:1.02,yb:0.30,yt:0.96},
+    {z:-2.04,w:0.92,yb:0.36,yt:0.86}
+  ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
+     glass:{top:[[0.52,0.96],[-0.74,-0.36]],side:[[-0.72,0.52]]}});
+  /* 슈퍼차저 블로워 스쿠프 */
+  bx(M,-0.30,0.30,0.96,1.16,1.34,1.76,'metal');
+  bx(M,-0.26,0.26,1.16,1.21,1.40,1.72,'grille');
+  bx(M,-0.20,0.20,1.21,1.25,1.44,1.68,'metal');
+  bx(M,-0.34,0.34,0.98,1.10,1.72,1.78,'metal');
+  /* 트윈 스트라이프 (후드 · 트렁크) — 지붕 곡선을 따라간다 */
+  ribbon(M,mb.pi,mb.rings,0.60,1.92,-0.20,-0.06,'stripe');
+  ribbon(M,mb.pi,mb.rings,0.60,1.92,0.06,0.20,'stripe');
+  ribbon(M,mb.pi,mb.rings,-2.02,-0.80,-0.20,-0.06,'stripe');
+  ribbon(M,mb.pi,mb.rings,-2.02,-0.80,0.06,0.20,'stripe');
+  /* 크롬 범퍼 · 램프 · 쿼드 머플러 */
+  bx(M,-0.98,0.98,0.34,0.56,2.04,2.16,'metal');
+  bx(M,-0.98,0.98,0.36,0.62,-2.16,-2.04,'trim');
+  bx(M,-0.52,0.52,0.34,0.42,2.14,2.19,'chrome');
+  bx(M,0.46,0.74,0.66,0.82,2.04,2.09,'light');
+  bx(M,-0.74,-0.46,0.66,0.82,2.04,2.09,'light');
+  bx(M,0.42,0.72,0.68,0.84,-2.09,-2.04,'tail');
+  bx(M,-0.72,-0.42,0.68,0.84,-2.09,-2.04,'tail');
+  bx(M,0.12,0.24,0.26,0.36,-2.16,-2.04,'metal');
+  bx(M,-0.24,-0.12,0.26,0.36,-2.16,-2.04,'metal');
+  bx(M,0.42,0.54,0.26,0.36,-2.16,-2.04,'metal');
+  bx(M,-0.54,-0.42,0.26,0.36,-2.16,-2.04,'metal');
+  bx(M,0.94,1.02,0.88,0.96,0.60,0.70,'trim');
+  bx(M,1.02,1.10,0.82,1.02,0.56,0.68,'trim');
+  bx(M,-1.02,-0.94,0.88,0.96,0.60,0.70,'trim');
+  bx(M,-1.10,-1.02,0.82,1.02,0.56,0.68,'trim');
+  wheels4(M,WR,HW,FZ,RZ,XW);
+}
+
+/* 9. 우주선 — 별전투기형 (뾰족한 기수 · 청록 콕핏 돔 · 델타 날개 · 트윈 추진구) */
+function carShip(M){
+  carBody(M,[
+    {z:2.32,w:0.05,yb:0.44,yt:0.52},
+    {z:2.02,w:0.16,yb:0.40,yt:0.60},
+    {z:1.66,w:0.30,yb:0.34,yt:0.72},
+    {z:1.14,w:0.44,yb:0.30,yt:0.84},
+    {z:0.52,w:0.50,yb:0.28,yt:0.92},
+    {z:-0.24,w:0.50,yb:0.28,yt:0.94},
+    {z:-0.94,w:0.44,yb:0.30,yt:0.88},
+    {z:-1.54,w:0.36,yb:0.34,yt:0.78},
+    {z:-1.92,w:0.28,yb:0.40,yt:0.68}
+  ],{});
+  /* 콕핏 돔 */
+  sphere(M,0,0.93,0.18,0.22,0.19,0.26,'glow',10,5);
+  discY(M,0,0.935,0.18,0.223,'metal',10,1);
+  /* 델타 날개 — 뿌리는 두껍고 끝으로 갈수록 얇게 */
+  wedge(M,-1.02,-0.40,-1.16,0.26,0.54, -1.00,-0.40,-1.10,0.10,0.70,'body');
+  wedge(M,-1.52,-1.00,-1.30,-0.10,0.60, -1.50,-1.00,-1.26,-0.16,0.66,'body');
+  wedge(M,0.40,1.02,-1.16,0.26,0.54, 0.40,1.00,-1.10,0.10,0.70,'body');
+  wedge(M,1.00,1.52,-1.30,-0.10,0.60, 1.00,1.50,-1.26,-0.16,0.66,'body');
+  /* 날개 끝 항법등 */
+  bx(M,1.44,1.52,0.60,0.68,-1.28,-1.18,'glow');
+  bx(M,-1.52,-1.44,0.60,0.68,-1.28,-1.18,'glow');
+  /* 꼬리 핀 */
+  wedge(M,-0.04,0.04,-1.72,-1.40,0.58, -0.03,0.03,-1.66,-1.46,1.24,'body');
+  /* 트윈 추진구 */
+  latheZ(M,0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',10);
+  latheZ(M,-0.28,0.60,[{u:-1.80,r:0.17},{u:-1.94,r:0.19},{u:-2.04,r:0.15}],'metal',10);
+  discZ(M,0.28,0.60,-2.05,0.13,'glow',10,1);
+  discZ(M,-0.28,0.60,-2.05,0.13,'glow',10,1);
+  /* 기수 센서 · 등 */
+  bx(M,-0.05,0.05,0.46,0.50,2.06,2.28,'glow');
+  bx(M,0.30,0.38,0.44,0.50,1.30,1.44,'light');
+  bx(M,-0.38,-0.30,0.44,0.50,1.30,1.44,'light');
+  liftMesh(M,0.10);
+}
+
+/* 10. 황금 F1 — 진짜 오픈휠 (바늘 코 + 넓은 앞날개 + 노출된 4 슬릭 + 헤일로) */
+function carGoldF1(M){
+  var FR=0.36, RR=0.40, FW=0.17, RW=0.21, FX=0.92, RX=0.90, FZ=1.72, RZ=-1.46;
+  carBody(M,[
+    {z:2.60,w:0.022,yb:0.38,yt:0.42},
+    {z:2.16,w:0.055,yb:0.34,yt:0.46},
+    {z:1.78,w:0.10,yb:0.32,yt:0.54},
+    {z:1.46,w:0.15,yb:0.30,yt:0.62},
+    {z:1.14,w:0.21,yb:0.30,yt:0.70},
+    {z:0.86,w:0.27,yb:0.30,yt:0.82},
+    {z:0.50,w:0.30,yb:0.30,yt:0.88},
+    {z:-0.20,w:0.28,yb:0.30,yt:0.86},
+    {z:-0.72,w:0.22,yb:0.32,yt:0.80},
+    {z:-1.24,w:0.16,yb:0.34,yt:0.72},
+    {z:-1.66,w:0.11,yb:0.36,yt:0.64}
+  ],{});
+  var i;
+  for(i=0;i<M.f.length;i++) if(M.f[i].r==='body') M.f[i].r='gold';
+  /* 콕핏 · 헤일로 */
+  bx(M,-0.20,0.20,0.70,0.74,-0.30,0.26,'grille');
+  wedge(M,-0.31,-0.24,0.20,0.30,0.74, -0.17,-0.07,0.06,0.16,1.10,'gold');
+  wedge(M,0.24,0.31,0.20,0.30,0.74, 0.07,0.17,0.06,0.16,1.10,'gold');
+  wedge(M,-0.17,0.17,0.06,0.16,1.10, -0.10,0.10,0.10,0.20,1.16,'gold');
+  /* 에어박스 · 엔진커버 */
+  wedge(M,-0.13,0.13,-0.42,-0.10,0.84, -0.10,0.10,-0.34,-0.18,1.06,'gold');
+  bx(M,-0.09,0.09,0.84,0.99,-0.42,-0.36,'grille');
+  /* 사이드포드 */
+  wedge(M,0.26,0.52,0.20,0.86,0.32, 0.28,0.48,0.26,0.78,0.62,'gold');
+  wedge(M,-0.52,-0.26,0.20,0.86,0.32, -0.48,-0.28,0.26,0.78,0.62,'gold');
+  /* 앞날개 — 메인 플레인 + 플랩 + 엔드플레이트 */
+  bx(M,-1.04,1.04,0.18,0.25,2.30,2.60,'gold');
+  bx(M,-0.96,0.96,0.25,0.31,2.40,2.60,'gold');
+  bx(M,-1.06,-1.00,0.16,0.42,2.28,2.62,'gold');
+  bx(M,1.00,1.06,0.16,0.42,2.28,2.62,'gold');
+  /* 앞 서스펜션 암 */
+  bx(M,0.14,0.75,0.40,0.44,1.68,1.76,'gold');
+  bx(M,-0.75,-0.14,0.40,0.44,1.68,1.76,'gold');
+  bx(M,0.14,0.70,0.52,0.56,1.60,1.66,'gold');
+  bx(M,-0.70,-0.14,0.52,0.56,1.60,1.66,'gold');
+  /* 뒤 서스펜션 · 기어박스 */
+  bx(M,0.13,0.68,0.38,0.42,-1.52,-1.42,'gold');
+  bx(M,-0.68,-0.13,0.38,0.42,-1.52,-1.42,'gold');
+  bx(M,0.12,0.64,0.52,0.56,-1.58,-1.50,'gold');
+  bx(M,-0.64,-0.12,0.52,0.56,-1.58,-1.50,'gold');
+  /* 리어윙 — 메인 + 플랩 + 엔드플레이트 + 스트럿 */
+  bx(M,-0.10,0.10,0.62,1.06,-1.64,-1.54,'gold');
+  bx(M,-0.10,0.10,0.62,1.06,-1.16,-1.08,'gold');
+  bx(M,-0.52,0.52,1.04,1.10,-1.78,-1.52,'gold');
+  bx(M,-0.50,0.50,0.94,0.99,-1.72,-1.52,'gold');
+  bx(M,-0.54,-0.48,0.80,1.14,-1.80,-1.50,'gold');
+  bx(M,0.48,0.54,0.80,1.14,-1.80,-1.50,'gold');
+  /* 디퓨저 */
+  bx(M,-0.34,0.34,0.28,0.40,-1.70,-1.56,'gold');
+  /* 바퀴 4개 — 완전히 노출된 광폭 슬릭 */
+  wheelX(M,FX,FR,FZ,FR,FW,FR*0.60);
+  wheelX(M,-FX,FR,FZ,FR,FW,FR*0.60);
+  wheelX(M,RX,RR,RZ,RR,RW,RR*0.58);
+  wheelX(M,-RX,RR,RZ,RR,RW,RR*0.58);
 }
 
 function buildMesh(type){
   if(MESH_CACHE[type]) return MESH_CACHE[type];
-  var M={v:[],f:[]}
-
-  if(type==='race'||type==='goldf1'){
-    var bd=(type==='goldf1')?'gold':'body';
-    mLoft(M,[[-1.95,0.24,0.56],[-1.62,0.30,0.62],[-1.00,0.34,0.66],[-0.20,0.32,0.58],
-             [0.70,0.26,0.48],[1.60,0.17,0.42],[2.12,0.10,0.36]],0.26,null);
-    M.f.forEach(function(f){ if(f.r==='body') f.r=bd; });
-    mHull(M,-0.26,0.26,-0.44,0.52,0.50, -0.18,0.18,-0.36,0.44,0.72,bd);      /* 콕핏 */
-    mHull(M,-0.19,0.19,-0.10,0.40,0.66, -0.15,0.15,-0.04,0.30,0.74,'glass');
-    mHull(M,-0.20,0.20,-1.02,-0.52,0.56, -0.14,0.14,-0.92,-0.62,0.86,bd);    /* 에어박스 */
-    mBox(M,0,0.23,2.18,1.92,0.05,0.34,'trim');
-    mBox(M,0.91,0.32,2.18,0.05,0.20,0.40,'trim');
-    mBox(M,-0.91,0.32,2.18,0.05,0.20,0.40,'trim');
-    mBox(M,0,1.00,-1.94,1.46,0.05,0.30,'trim');
-    mBox(M,0.72,0.90,-1.94,0.05,0.24,0.40,'trim');
-    mBox(M,-0.72,0.90,-1.94,0.05,0.24,0.40,'trim');
-    mBox(M,0.88,0.40,0.20,0.06,0.11,2.10,'trim');
-    mBox(M,-0.88,0.40,0.20,0.06,0.11,2.10,'trim');
-    mBox(M,0,0.72,-1.98,0.36,0.14,0.06,'tail');
-    mWheels(M,0.44,0.32,1.36,-1.36,1.00);
-    if(type==='goldf1'){
-      mBox(M,-0.16,1.14,0.34,0.09,0.18,0.09,'light');
-      mBox(M,0,1.20,0.34,0.09,0.18,0.09,'light');
-      mBox(M,0.16,1.14,0.34,0.09,0.18,0.09,'light');
-    }
-  } else if(type==='sedan'){
-    mLoft(M,[[-2.10,0.72,0.64],[-1.88,0.86,0.74],[-1.55,0.92,0.82],[-1.18,0.92,1.04],
-             [-0.72,0.90,1.30],[0.12,0.89,1.34],[0.62,0.88,1.16],[1.12,0.92,0.86],
-             [1.72,0.88,0.78],[2.10,0.72,0.62]],0.20,
-      function(z,k){
-        if(sideGlass(z,k,[-1.50,0.66])) return 'glass';
-        if(z>0.66&&z<1.06&&k>=3&&k<=5) return 'glass';
-        if(z>-1.34&&z<-1.02&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0,0.34,2.10,1.52,0.26,0.10,'trim');
-    mBox(M,0,0.36,-2.10,1.52,0.28,0.10,'trim');
-    mBox(M,0.52,0.52,2.08,0.32,0.12,0.06,'light');
-    mBox(M,-0.52,0.52,2.08,0.32,0.12,0.06,'light');
-    mBox(M,0.52,0.54,-2.08,0.32,0.11,0.06,'tail');
-    mBox(M,-0.52,0.54,-2.08,0.32,0.11,0.06,'tail');
-    mBox(M,0.94,0.60,1.44,0.24,0.30,1.00,'body');
-    mBox(M,-0.94,0.60,1.44,0.24,0.30,1.00,'body');
-    mBox(M,0.94,0.60,-1.44,0.24,0.30,1.00,'body');
-    mBox(M,-0.94,0.60,-1.44,0.24,0.30,1.00,'body');
-    mWheels(M,0.38,0.26,1.44,-1.44,0.92);
-  } else if(type==='suv'){
-    mLoft(M,[[-2.06,0.78,0.78],[-1.86,0.92,0.92],[-1.56,0.96,1.04],[-1.20,0.95,1.40],
-             [-0.62,0.93,1.56],[0.16,0.92,1.58],[0.72,0.92,1.42],[1.14,0.95,1.02],
-             [1.78,0.92,0.90],[2.06,0.78,0.76]],0.30,
-      function(z,k){
-        if(sideGlass(z,k,[-1.52,0.80])) return 'glass';
-        if(z>0.78&&z<1.18&&k>=3&&k<=5) return 'glass';
-        if(z>-1.38&&z<-1.06&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0.58,1.62,-0.25,0.08,0.08,1.70,'trim');
-    mBox(M,-0.58,1.62,-0.25,0.08,0.08,1.70,'trim');
-    mBox(M,0,0.44,2.06,1.56,0.28,0.10,'trim');
-    mBox(M,0,0.46,-2.06,1.56,0.30,0.10,'trim');
-    mBox(M,0.54,0.78,2.04,0.30,0.14,0.06,'light');
-    mBox(M,-0.54,0.78,2.04,0.30,0.14,0.06,'light');
-    mBox(M,0.56,0.80,-2.04,0.24,0.26,0.06,'tail');
-    mBox(M,-0.56,0.80,-2.04,0.24,0.26,0.06,'tail');
-    mWheel(M,0,1.06,-2.14,0.32,0.20,'z');
-    mWheels(M,0.44,0.30,1.36,-1.36,0.95);
-  } else if(type==='truck'){
-    mBox(M,0,0.44,0.10,1.60,0.20,4.20,'trim');
-    mLoft(M,[[0.34,0.80,0.62],[0.62,0.92,0.80],[1.16,0.96,1.02],[1.62,0.96,1.46],
-             [2.04,0.92,1.34],[2.16,0.78,0.72]],0.34,
-      function(z,k){
-        if(z>0.66&&z<1.24&&k>=2&&k<=6) return 'glass';
-        if(z>1.32&&z<1.70&&k>=2&&k<=6) return 'glass';
-        return 'body';
-      });
-    mBox(M,0,1.12,-1.18,1.92,1.34,1.78,'body');
-    mBox(M,0,1.50,1.06,1.50,0.10,0.78,'body');
-    mBox(M,0,0.52,2.16,1.70,0.26,0.10,'trim');
-    mBox(M,0.54,0.66,2.18,0.30,0.16,0.05,'light');
-    mBox(M,-0.54,0.66,2.18,0.30,0.16,0.05,'light');
-    mBox(M,0.78,0.86,-2.10,0.26,0.22,0.05,'tail');
-    mBox(M,-0.78,0.86,-2.10,0.26,0.22,0.05,'tail');
-    mWheel(M,0.96,0.46,1.34,0.46,0.28);
-    mWheel(M,-0.96,0.46,1.34,0.46,0.28);
-    mWheel(M,0.96,0.46,-0.98,0.46,0.26);
-    mWheel(M,-0.96,0.46,-0.98,0.46,0.26);
-    mWheel(M,0.96,0.46,-1.56,0.46,0.26);
-    mWheel(M,-0.96,0.46,-1.56,0.46,0.26);
-  } else if(type==='cat'){
-    mLoft(M,[[-2.00,0.72,0.62],[-1.78,0.86,0.70],[-1.46,0.92,0.78],[-1.10,0.92,0.96],
-             [-0.66,0.90,1.18],[0.06,0.89,1.22],[0.54,0.88,1.08],[0.98,0.92,0.80],
-             [1.56,0.88,0.72],[2.02,0.72,0.56]],0.20,
-      function(z,k){
-        if(sideGlass(z,k,[-1.42,0.60])) return 'glass';
-        if(z>0.60&&z<1.00&&k>=3&&k<=5) return 'glass';
-        if(z>-1.30&&z<-0.98&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mHull(M,0.24,0.56,0.18,0.34,0.92, 0.38,0.46,0.24,0.29,1.32,'body');
-    mHull(M,-0.56,-0.24,0.18,0.34,0.92, -0.46,-0.38,0.24,0.29,1.32,'body');
-    mHull(M,-0.10,0.10,-1.94,-1.76,0.80, -0.08,0.08,-1.98,-1.80,1.08,'body');
-    mHull(M,-0.08,0.08,-1.98,-1.80,1.08, -0.05,0.05,-1.94,-1.84,1.24,'body');
-    mBox(M,0,0.62,2.02,0.24,0.16,0.08,'pink');
-    mBox(M,0.32,0.64,1.96,0.34,0.022,0.022,'light');
-    mBox(M,0.32,0.58,1.96,0.34,0.022,0.022,'light');
-    mBox(M,-0.32,0.64,1.96,0.34,0.022,0.022,'light');
-    mBox(M,-0.32,0.58,1.96,0.34,0.022,0.022,'light');
-    mBox(M,0,0.36,2.04,1.46,0.24,0.10,'trim');
-    mBox(M,0.48,0.50,2.00,0.26,0.11,0.06,'light');
-    mBox(M,-0.48,0.50,2.00,0.26,0.11,0.06,'light');
-    mBox(M,0.50,0.52,-2.00,0.28,0.10,0.06,'tail');
-    mBox(M,-0.50,0.52,-2.00,0.28,0.10,0.06,'tail');
-    mWheels(M,0.36,0.25,1.30,-1.30,0.90);
-  } else if(type==='ship'){
-    mLoft(M,[[-1.96,0.58,0.50],[-1.70,0.80,0.58],[-1.32,0.88,0.70],[-0.86,0.90,0.94],
-             [-0.40,0.88,1.08],[0.10,0.87,1.10],[0.56,0.86,0.96],[1.02,0.88,0.72],
-             [1.52,0.80,0.62],[1.96,0.56,0.46]],0.34,
-      function(z,k){
-        if(sideGlass(z,k,[-0.92,0.56])) return 'glass';
-        if(z>0.52&&z<1.00&&k>=3&&k<=5) return 'glass';
-        if(z>-1.28&&z<-0.92&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0,0.36,0.0,1.10,0.10,2.40,'glow');
-    mBox(M,0.36,0.52,-1.98,0.30,0.26,0.10,'glow');
-    mBox(M,-0.36,0.52,-1.98,0.30,0.26,0.10,'glow');
-    mBox(M,0,0.34,1.98,0.90,0.20,0.10,'trim');
-    mBox(M,0.50,0.46,1.94,0.26,0.10,0.05,'light');
-    mBox(M,-0.50,0.46,1.94,0.26,0.10,0.05,'light');
-  } else if(type==='coupe'){
-    /* 쿠페: 낮고 길게 흐르는 패스트백 지붕 + 덕테일 + 듀얼 머플러 */
-    mLoft(M,[[-2.10,0.70,0.56],[-1.90,0.86,0.62],[-1.54,0.93,0.66],[-1.12,0.94,0.84],
-             [-0.62,0.92,1.10],[0.02,0.90,1.16],[0.46,0.88,0.98],[0.92,0.90,0.74],
-             [1.54,0.85,0.64],[2.06,0.70,0.50]],0.19,
-      function(z,k){
-        if(z>-1.16&&z<0.44&&(k===2||k===3||k===5||k===6)) return 'glass';
-        if(z>0.46&&z<0.94&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0,0.955,-1.80,1.44,0.045,0.26,'trim');          /* 덕테일 스포일러 */
-    mBox(M,0,0.36,2.04,1.42,0.22,0.10,'trim');
-    mBox(M,0,0.38,-2.04,1.38,0.24,0.10,'trim');
-    mBox(M,0,0.60,-2.02,1.06,0.075,0.06,'tail');            /* 일자형 리어램프 */
-    mBox(M,0.50,0.47,2.02,0.28,0.10,0.05,'light');
-    mBox(M,-0.50,0.47,2.02,0.28,0.10,0.05,'light');
-    mBox(M,0.34,0.20,-2.06,0.14,0.11,0.05,'rim');           /* 듀얼 머플러 */
-    mBox(M,-0.34,0.20,-2.06,0.14,0.11,0.05,'rim');
-    mWheels(M,0.37,0.26,1.34,-1.34,0.92);
-  } else if(type==='muscle'){
-    /* 머슬카: 넓고 묵직한 박스 차체 + 트렁크 트윈 스트라이프 + 쿼드 머플러 */
-    mLoft(M,[[-2.06,0.84,0.62],[-1.88,0.97,0.68],[-1.50,1.00,0.72],[-1.06,1.00,0.84],
-             [-0.56,0.98,0.98],[0.06,0.97,1.00],[0.58,0.96,0.90],[1.04,0.98,0.80],
-             [1.56,0.96,0.72],[2.06,0.84,0.60]],0.24,
-      function(z,k){
-        if(z>-1.02&&z<0.54&&(k===2||k===3||k===5||k===6)) return 'glass';
-        if(z>0.56&&z<1.02&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0.18,1.008,-1.44,0.20,0.016,1.24,'stripe');     /* 트링크 트윈 스트라이프 */
-    mBox(M,-0.18,1.008,-1.44,0.20,0.016,1.24,'stripe');
-    mBox(M,0,1.05,-1.92,1.52,0.06,0.28,'trim');            /* 덕테일 */
-    mBox(M,0,0.36,2.06,1.52,0.24,0.10,'trim');
-    mBox(M,0,0.38,-2.06,1.48,0.26,0.10,'trim');
-    mBox(M,0,0.62,-2.04,0.50,0.10,0.06,'tail');
-    mBox(M,0.70,0.62,-2.04,0.46,0.10,0.06,'tail');
-    mBox(M,-0.70,0.62,-2.04,0.46,0.10,0.06,'tail');
-    mBox(M,0.52,0.50,2.04,0.30,0.11,0.05,'light');
-    mBox(M,-0.52,0.50,2.04,0.30,0.11,0.05,'light');
-    mBox(M,0.20,0.20,-2.07,0.11,0.10,0.05,'rim');
-    mBox(M,-0.20,0.20,-2.07,0.11,0.10,0.05,'rim');
-    mBox(M,0.56,0.20,-2.07,0.11,0.10,0.05,'rim');
-    mBox(M,-0.56,0.20,-2.07,0.11,0.10,0.05,'rim');
-    mWheels(M,0.40,0.30,1.36,-1.36,0.94);
-  } else {
-    mLoft(M,[[-2.06,0.70,0.56],[-1.86,0.84,0.62],[-1.50,0.91,0.67],[-1.10,0.93,0.82],
-             [-0.62,0.91,1.02],[0.02,0.90,1.09],[0.50,0.89,0.93],[0.96,0.92,0.70],
-             [1.56,0.87,0.62],[2.06,0.70,0.50]],0.19,
-      function(z,k){
-        if(sideGlass(z,k,[-1.06,0.48])) return 'glass';
-        if(z>0.50&&z<0.96&&k>=3&&k<=5) return 'glass';
-        if(z>-1.30&&z<-0.96&&k>=3&&k<=5) return 'glass';
-        return 'body';
-      });
-    mBox(M,0,0.98,-1.90,1.46,0.05,0.26,'trim');
-    mBox(M,0.56,0.90,-1.90,0.05,0.20,0.14,'trim');
-    mBox(M,-0.56,0.90,-1.90,0.05,0.20,0.14,'trim');
-    mBox(M,0,0.34,2.04,1.50,0.24,0.10,'trim');
-    mBox(M,0,0.36,-2.04,1.50,0.26,0.10,'trim');
-    mBox(M,0.50,0.47,2.02,0.30,0.11,0.06,'light');
-    mBox(M,-0.50,0.47,2.02,0.30,0.11,0.06,'light');
-    mBox(M,0.50,0.49,-2.02,0.30,0.10,0.06,'tail');
-    mBox(M,-0.50,0.49,-2.02,0.30,0.10,0.06,'tail');
-    mWheels(M,0.38,0.26,1.34,-1.34,0.92);
-  }
+  var M={v:[],f:[],p:[]};
+  if(type==='cat') carCat(M);
+  else if(type==='truck') carTruck(M);
+  else if(type==='suv') carSuv(M);
+  else if(type==='sedan') carSedan(M);
+  else if(type==='coupe') carCoupe(M);
+  else if(type==='sports') carSports(M);
+  else if(type==='race') carRacing(M);
+  else if(type==='muscle') carMuscle(M);
+  else if(type==='ship') carShip(M);
+  else if(type==='goldf1') carGoldF1(M);
+  else carSports(M);
+  finalizeMesh(M);
   MESH_CACHE[type]=M;
   return M;
 }
 
 var ROLE_RGB={
-  body:[255,46,126], glass:[22,30,54], tire:[20,20,26], rim:[206,212,232],
-  trim:[40,36,52], light:[255,246,214], gold:[255,201,60], pink:[255,112,162],
-  glow:[110,240,255], tail:[255,64,96], stripe:[246,244,250]
+  body:[255,46,126], glass:[42,60,100], tire:[24,24,30], rim:[210,216,236],
+  trim:[54,50,70], light:[255,248,222], gold:[255,201,60], pink:[255,112,162],
+  glow:[96,236,255], tail:[255,64,96], stripe:[246,244,250],
+  chassis:[38,36,48], metal:[150,158,178], chrome:[228,234,246],
+  grille:[20,20,28], seat:[70,48,84]
 };
 var SHOW={ yaw:-0.62, last:0, W:0, H:0, dpr:0 };   /* 로비 무대 */
 var MINI={ yaw:-0.62, last:0, W:0, H:0, dpr:0 };   /* 차고 시트 위 미니 무대 */
@@ -7718,9 +8607,14 @@ function paintShowcase(g,W,H,ST,t,opt){
   var sdt=Math.min(.06,Math.max(0,t-ST.last)); ST.last=t;
   ST.yaw+=sdt*0.62;
 
-  var cx=W*0.5, pedY=H*0.70;
+  var bare=!!(opt&&opt.bare);
+  var car=carOf((opt&&opt.car)||CFG.car);
+  var hex=colorOf((opt&&opt.color)||CFG.color).hex;
+  var M=buildMesh(car.id);
+  var cx=W*0.5, pedY=(opt&&opt.pedY!==undefined)?opt.pedY:H*0.70;
   var rx=Math.min(W*0.40,H*1.02), ry=rx*0.31, th=ry*0.62;
 
+  if(!bare){
   /* 배경 */
   var bg=g.createRadialGradient(cx,H*0.38,4,cx,H*0.58,Math.max(W,H)*0.84);
   bg.addColorStop(0,'#3c1755'); bg.addColorStop(0.44,'#1b0b31'); bg.addColorStop(1,'#080411');
@@ -7737,10 +8631,6 @@ function paintShowcase(g,W,H,ST,t,opt){
   g.globalCompositeOperation='lighter';
   g.drawImage(coneCanvas(W,H),0,0,W,H);
   g.restore();
-
-  var car=carOf((opt&&opt.car)||CFG.car);
-  var hex=colorOf((opt&&opt.color)||CFG.color).hex;
-  var M=buildMesh(car.id);
 
   /* 무대 받침 */
   var flo=g.createRadialGradient(cx,pedY+th*0.5,2,cx,pedY+th*0.5,rx*1.3);
@@ -7794,15 +8684,18 @@ function paintShowcase(g,W,H,ST,t,opt){
     g.stroke();
   }
 
+  }
   /* 차량 그림자 */
-  g.save();
-  g.translate(cx,pedY+3); g.scale(1,ry/rx*1.5);
-  var sg=g.createRadialGradient(0,0,1,0,0,rx*0.70);
-  sg.addColorStop(0,'rgba(2,0,8,.58)'); sg.addColorStop(.55,'rgba(2,0,8,.30)'); sg.addColorStop(1,'rgba(2,0,8,0)');
-  g.fillStyle=sg; g.beginPath(); g.arc(0,0,rx*0.70,0,TAU); g.fill();
-  g.restore();
+  if(!bare){
+    g.save();
+    g.translate(cx,pedY+3); g.scale(1,ry/rx*1.5);
+    var sg=g.createRadialGradient(0,0,1,0,0,rx*0.70);
+    sg.addColorStop(0,'rgba(2,0,8,.58)'); sg.addColorStop(.55,'rgba(2,0,8,.30)'); sg.addColorStop(1,'rgba(2,0,8,0)');
+    g.fillStyle=sg; g.beginPath(); g.arc(0,0,rx*0.70,0,TAU); g.fill();
+    g.restore();
+  }
 
-  if(car.id==='ship'){
+  if(!bare && car.id==='ship'){
     g.save(); g.globalCompositeOperation='lighter';
     var hg=g.createRadialGradient(cx,pedY-2,2,cx,pedY-2,rx*0.62);
     hg.addColorStop(0,'rgba(120,240,255,.26)'); hg.addColorStop(1,'rgba(120,240,255,0)');
@@ -7813,10 +8706,10 @@ function paintShowcase(g,W,H,ST,t,opt){
 
   var pitch=0.25;
   var cY=Math.cos(ST.yaw), sY=Math.sin(ST.yaw), cP=Math.cos(pitch), sP=Math.sin(pitch);
-  var camD=13, scale=Math.min(W*0.185,H*0.262);
+  var camD=13, scale=(opt&&opt.scale)?opt.scale:Math.min(W*0.185,H*0.262);
   var cy0=pedY-4;
 
-  var pts=[], i, q, p;
+  var pts=[], i, j, p;
   for(i=0;i<M.v.length;i++){
     p=M.v[i];
     var vx=p[0]*cY - p[2]*sY;
@@ -7828,67 +8721,80 @@ function paintShowcase(g,W,H,ST,t,opt){
     pts.push([cx+vx*scale*kk, cy0-upv*scale*kk, dep]);
   }
 
-  var Lx=-0.40,Ly=0.86,Lz=0.20, ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz);
-  Lx/=ll; Ly/=ll; Lz/=ll;
-  var Hx=Lx, Hy=Ly, Hz=Lz-1, hl=Math.sqrt(Hx*Hx+Hy*Hy+Hz*Hz);
+  /* 조명: 왼쪽 위 앞에서 오는 키 라이트 + 오른쪽 뒤 필 라이트 */
+  var L1x=-0.30,L1y=0.92,L1z=0.26, ll=Math.sqrt(L1x*L1x+L1y*L1y+L1z*L1z);
+  L1x/=ll; L1y/=ll; L1z/=ll;
+  var L2x=0.62,L2y=0.52,L2z=-0.58, l2=Math.sqrt(L2x*L2x+L2y*L2y+L2z*L2z);
+  L2x/=l2; L2y/=l2; L2z/=l2;
+  var Hx=L1x, Hy=L1y, Hz=L1z-1, hl=Math.sqrt(Hx*Hx+Hy*Hy+Hz*Hz);
   Hx/=hl; Hy/=hl; Hz/=hl;
 
-  var faces=[];
-  for(i=0;i<M.f.length;i++){
-    var f=M.f[i], vv=f.v;
-    var p0=M.v[vv[0]], p1=M.v[vv[1]], p2=M.v[vv[2]];
-    var ux=p1[0]-p0[0],uy=p1[1]-p0[1],uz=p1[2]-p0[2];
-    var wx=p2[0]-p0[0],wy=p2[1]-p0[1],wz=p2[2]-p0[2];
-    var nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
-    var nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1; nx/=nl; ny/=nl; nz/=nl;
-    var mx=0,my=0,mz=0;
-    for(q=0;q<vv.length;q++){ var pm=M.v[vv[q]]; mx+=pm[0]; my+=pm[1]; mz+=pm[2]; }
-    mx/=vv.length; my/=vv.length; mz/=vv.length;
-    var fc=f.c;
-    if(nx*(mx-fc[0])+ny*(my-fc[1])+nz*(mz-fc[2])<0){ nx=-nx; ny=-ny; nz=-nz; }
-    var rnx=nx*cY-nz*sY, rnz=nx*sY+nz*cY, rny=ny;
-    var vnx=rnx, vny=rny*cP+rnz*sP, vnz=rnz*cP-rny*sP;
-    var dd=0, sxs=0, sys=0;
-    for(q=0;q<vv.length;q++){ var pq=pts[vv[q]]; dd+=pq[2]; sxs+=pq[0]; sys+=pq[1]; }
-    faces.push({v:vv,r:f.r,n:[vnx,vny,vnz],d:dd/vv.length,sx:sxs/vv.length,sy:sys/vv.length,my:my});
+  /* 1) 조각(part)을 뒤에서 앞으로 정렬 — 조각끼리 파고들지 않으므로 이 순서가 곧 정답이다 */
+  var pord=[];
+  for(i=0;i<M.p.length;i++){
+    var pc=M.p[i].c2;
+    var pcx=pc[0]*cY-pc[2]*sY, pcz=pc[0]*sY+pc[2]*cY, pcy=pc[1];
+    pord.push({i:i,d:pcz*cP-pcy*sP});
   }
-  faces.sort(function(a,b){ return b.d-a.d; });
+  pord.sort(function(a,b){ return b.d-a.d; });
+
+  /* 2) 조각 안에서는 뒤를 향한 면을 버리고(backface culling) 앞에서부터 그린다 */
+  var vis=[];
+  for(var oi=0;oi<pord.length;oi++){
+    var pp=M.p[pord[oi].i], fl=[];
+    for(i=pp.f0;i<pp.f1;i++){
+      var fa=M.f[i], n=fa.n;
+      var nx=n[0]*cY-n[2]*sY, nz=n[0]*sY+n[2]*cY, ny=n[1];
+      var vnx=nx, vny=ny*cP+nz*sP, vnz=nz*cP-ny*sP;
+      var fc=fa.c;
+      var fcx=fc[0]*cY-fc[2]*sY, fcz=fc[0]*sY+fc[2]*cY, fcy=fc[1];
+      var fdep=fcz*cP-fcy*sP, fup=fcy*cP+fcz*sP;
+      if(vnx*fcx+vny*fup+vnz*(fdep+camD)>-0.00001) continue;   /* 카메라 반대쪽 면 */
+      var vv=fa.v, dd=0;
+      for(j=0;j<vv.length;j++) dd+=pts[vv[j]][2];
+      fl.push({f:fa,d:dd/vv.length});
+    }
+    fl.sort(function(a,b){ return b.d-a.d; });
+    for(j=0;j<fl.length;j++) vis.push(fl[j].f);
+  }
 
   function faceFill(fa){
     var base=(fa.r==='body')?hexRGB(hex):(ROLE_RGB[fa.r]||ROLE_RGB.body);
-    var lam=Math.max(0, fa.n[0]*Lx+fa.n[1]*Ly+fa.n[2]*Lz);
-    var sh=0.26+0.80*lam;
-    if(fa.my<0.5) sh*=0.86+0.28*clamp(fa.my/0.5,0,1);   /* 아래쪽은 살짝 어둡게 */
-    if(fa.r==='light'||fa.r==='glow'||fa.r==='tail') sh=Math.max(sh,0.92);
+    var n=fa.n;
+    var lam=n[0]*L1x+n[1]*L1y+n[2]*L1z;
+    var fil=n[0]*L2x+n[1]*L2y+n[2]*L2z;
+    var sh=0.55+0.50*Math.max(0,lam)+0.17*Math.max(0,fil)+0.06*Math.max(0,-lam);
+    var yy=fa.c[1];
+    if(yy<0.55) sh*=0.92+0.12*clamp(yy/0.55,0,1);      /* 아래쪽은 살짝 어둡게 */
+    if(fa.r==='light'||fa.r==='glow'||fa.r==='tail') sh=Math.max(sh,0.98);
     var rr=base[0]*sh, gg=base[1]*sh, bb=base[2]*sh;
-    var hdot=fa.n[0]*Hx+fa.n[1]*Hy+fa.n[2]*Hz;
+    var hdot=Math.max(0,n[0]*Hx+n[1]*Hy+n[2]*Hz);
     if(fa.r==='glass'){
-      var s2=Math.pow(Math.max(0,hdot),12)*0.85;
-      rr+=190*s2; gg+=222*s2; bb+=255*s2;
-    } else if(fa.r!=='tire'&&fa.r!=='trim'){
-      var s1=Math.pow(Math.max(0,hdot),24)*0.60;
-      rr+=255*s1; gg+=250*s1; bb+=235*s1;
+      var s2=Math.pow(hdot,14)*120;
+      rr+=s2*0.82; gg+=s2; bb+=s2*1.05;
+    } else if(fa.r!=='tire'&&fa.r!=='trim'&&fa.r!=='grille'&&fa.r!=='seat'&&fa.r!=='chassis'){
+      var s1=Math.pow(hdot,26)*90;
+      rr+=s1; gg+=s1*0.98; bb+=s1*0.92;
     }
-    var rim=Math.pow(1-Math.abs(fa.n[2]),3)*0.30;
-    rr+=28*rim; gg+=180*rim*0.7; bb+=250*rim*0.8;
-    return {
-      fill:'rgb('+clamp(Math.round(rr),0,255)+','+clamp(Math.round(gg),0,255)+','+clamp(Math.round(bb),0,255)+')',
-      edge:(fa.r==='glass')?'rgba(190,232,255,.16)':'rgba(6,3,12,.22)'
-    };
+    var rim=Math.pow(1-Math.abs(n[2]),4)*0.22;          /* 윤곽을 살짝 살리는 림 라이트 */
+    rr+=40*rim; gg+=122*rim; bb+=200*rim;
+    return 'rgb('+clamp(Math.round(rr),0,255)+','+clamp(Math.round(gg),0,255)+','+
+           clamp(Math.round(bb),0,255)+')';
   }
-  function paintFaces(alpha,mirror){
+  function paintVis(alpha,mirror){
     g.globalAlpha=alpha;
-    for(var fi=0;fi<faces.length;fi++){
-      var fa=faces[fi], col=faceFill(fa);
-      g.fillStyle=col.fill;
+    g.lineJoin='round';
+    g.lineWidth=1;
+    for(var fi=0;fi<vis.length;fi++){
+      var fa=vis[fi], col=faceFill(fa), vv=fa.v, qi, pt;
+      g.fillStyle=col; g.strokeStyle=col;
       g.beginPath();
-      for(var qi=0;qi<fa.v.length;qi++){
-        var pt=pts[fa.v[qi]];
+      for(qi=0;qi<vv.length;qi++){
+        pt=pts[vv[qi]];
         var yy=mirror?(cy0+(cy0-pt[1])):pt[1];
         if(qi===0) g.moveTo(pt[0],yy); else g.lineTo(pt[0],yy);
       }
-      g.closePath(); g.fill();
-      if(!mirror){ g.strokeStyle=col.edge; g.lineWidth=.55; g.stroke(); }
+      g.closePath(); g.fill(); g.stroke();
     }
     g.globalAlpha=1;
   }
@@ -7896,11 +8802,11 @@ function paintShowcase(g,W,H,ST,t,opt){
   /* 받침 위 반사 */
   g.save();
   g.beginPath(); g.ellipse(cx,pedY,rx*0.98,ry*0.98,0,0,TAU); g.clip();
-  paintFaces(0.17,true);
+  paintVis(0.16,true);
   g.restore();
 
   /* 차량 */
-  paintFaces(1,false);
+  paintVis(1,false);
 
   /* 무대 앞쪽 테두리 하이라이트 */
   g.save();
@@ -7918,6 +8824,89 @@ function paintShowcase(g,W,H,ST,t,opt){
   }
 }
 
+var TST={ yaw:-0.62, last:0, W:0, H:0, dpr:0, heroY:0, heroS:0, bob:0 };
+function sizeTitleCanvas(){
+  var cv=$('#tscv'); if(!cv) return null;
+  var w=Math.max(1,Math.round(cv.clientWidth)), h=Math.max(1,Math.round(cv.clientHeight));
+  var dpr=Math.max(1,Math.min(2.2,window.devicePixelRatio||1));
+  if(w!==TST.W||h!==TST.H||dpr!==TST.dpr){
+    TST.W=w; TST.H=h; TST.dpr=dpr; cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    TST.heroY=0;
+  }
+  if(!TST.heroY){
+    var hero=document.querySelector('#titleScreen .tsHero'), cr=cv.getBoundingClientRect(), r=hero?hero.getBoundingClientRect():null;
+    if(r&&r.height>10){
+      TST.heroY=Math.max(70,(r.top-cr.top)+r.height*0.60);
+      TST.heroS=Math.max(46,Math.min(r.width*0.47,r.height*0.60));
+    } else { TST.heroY=h*0.44; TST.heroS=Math.min(w,h)*0.30; }
+  }
+  return cv;
+}
+/* 타이틀 화면 — 네온 스피드 라인 · 반짝이는 관중석 불빛 · 튀는 불티 · 살아 움직이는 3D 고양이 카트 */
+function drawTitle(t){
+  var cv=sizeTitleCanvas(); if(!cv) return;
+  var g=cv.getContext('2d'), Wt=TST.W, Ht=TST.H;
+  if(!TST.last) TST.last=t;
+  var dt=Math.min(.06,Math.max(0,t-TST.last)); TST.last=t;
+  g.setTransform(TST.dpr,0,0,TST.dpr,0,0);
+  g.clearRect(0,0,Wt,Ht);
+  var cy=TST.heroY, s=TST.heroS, i;
+  /* 관중석 불빛 (위쪽 띠에 반짝임) */
+  for(i=0;i<34;i++){
+    var lx=((i*97.3)%100)/100*Wt, ly=((i*57.7)%100)/100*Ht*0.30+12;
+    var tw=0.35+0.65*Math.max(0,Math.sin(t*2.1+i*1.7));
+    g.fillStyle='rgba(255,'+(210+((i*13)%40))+',150,'+(0.34*tw).toFixed(3)+')';
+    g.fillRect(lx,ly,2.2,2.2);
+  }
+  /* 원근 스피드 라인 — 소실점에서 밖으로 */
+  g.save();
+  g.globalCompositeOperation='lighter';
+  var vx=Wt*0.5, vy=cy-s*0.10;
+  for(i=0;i<30;i++){
+    var ang=(i/30)*TAU+0.21;
+    var ph=(t*0.62+i*0.41)%1;
+    var r0=18+ph*ph*Math.max(Wt,Ht)*0.95, len=26+ph*120;
+    var x0=vx+Math.cos(ang)*r0, y0=vy+Math.sin(ang)*r0*0.72;
+    var x1=vx+Math.cos(ang)*(r0+len), y1=vy+Math.sin(ang)*(r0+len)*0.72;
+    var al=(1-ph)*(0.10+0.30*ph);
+    var lg=g.createLinearGradient(x0,y0,x1,y1);
+    lg.addColorStop(0,'rgba(255,120,190,0)');
+    lg.addColorStop(.5,'rgba(255,140,205,'+al.toFixed(3)+')');
+    lg.addColorStop(1,'rgba(150,235,255,0)');
+    g.strokeStyle=lg; g.lineWidth=1.6+ph*2.2;
+    g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1,y1); g.stroke();
+  }
+  /* 튀는 불티 */
+  for(i=0;i<14;i++){
+    var sp=((t*0.45+i*0.137)%1);
+    var px=Wt*(0.10+0.80*((i*0.618)%1))+Math.sin(t*1.4+i)*8;
+    var py=Ht*0.82-sp*Ht*0.62;
+    g.globalAlpha=(1-sp)*0.7;
+    g.fillStyle=(i%3===0)?'#9ff2ff':'#ffd88a';
+    g.beginPath(); g.arc(px,py,1.4+1.6*sp,0,TAU); g.fill();
+    g.globalAlpha=1;
+  }
+  g.restore();
+  /* 무대 그림자 */
+  g.save();
+  g.translate(Wt*0.5,cy+s*0.30); g.scale(1,0.26);
+  var sg=g.createRadialGradient(0,0,1,0,0,s*0.72);
+  sg.addColorStop(0,'rgba(2,0,8,.62)'); sg.addColorStop(.55,'rgba(2,0,8,.30)'); sg.addColorStop(1,'rgba(2,0,8,0)');
+  g.fillStyle=sg; g.beginPath(); g.arc(0,0,s*0.72,0,TAU); g.fill();
+  g.restore();
+  /* 살아 있는 3D 고양이 카트 — 천천히 돌고 살짝 떠오른다 */
+  TST.bob=Math.sin(t*1.5)*3.2;
+  paintShowcase(g,Wt,Ht,TST,t,{car:'cat',bare:true,pedY:cy+TST.bob,scale:s*0.56});
+}
+function enterGame(){
+  var el=$('#titleScreen');
+  if(el) el.classList.add('out');
+  setTimeout(function(){
+    if(el) el.classList.remove('out');
+    document.body.setAttribute('data-screen','home');
+    sizeShowcase();
+  },400);
+}
 function drawShowcase(t){
   sizeShowCanvas(gcv,SHOW,2.4);
   if(!gctx||!SHOW.W||!SHOW.H) return;
@@ -8096,6 +9085,8 @@ function loop(ts){
   } else if(scr==='result'){
     drawScene(t);
     drawPlayerCar(t);
+  } else if(scr==='title'){
+    drawTitle(t);
   } else if(garageOpen()){
     drawMiniShow(t);
   } else {
@@ -8120,7 +9111,7 @@ function init(){
   for(i=0;i<PG.LEVELS.length;i++) if(PG.LEVELS[i].id===CFG.level) okLv=true;
   for(i in SPEEDS) if(i===CFG.speed) okSp=true;
   for(i in BGM_STYLES) if(i===CFG.style) okSt=true;
-  if(!okCar) CFG.car='truck';
+  if(!okCar) CFG.car='cat';
   if(!okCol) CFG.color='pink';
   if(!okKind) CFG.kind='add';
   if(!okLv) CFG.level='mid';
@@ -8139,6 +9130,19 @@ function init(){
   buildHome();
   sizeCanvas(); measurePanel(); sizeShowcase();
 
+  $('#tsEnter').addEventListener('click',function(){ Snd.ensure(); Snd.tick(true); enterGame(); },false);
+  var tsLang=$('#tsLang');
+  if(tsLang){
+    tsLang.addEventListener('click',function(e){
+      var b=e.target;
+      while(b&&b!==tsLang&&b.tagName!=='BUTTON') b=b.parentNode;
+      if(!b||b.tagName!=='BUTTON') return;
+      setLang(b.getAttribute('data-l'));
+      var bt=tsLang.querySelectorAll('button'), i2;
+      for(i2=0;i2<bt.length;i2++) bt[i2].classList.toggle('on',bt[i2].getAttribute('data-l')===LANG);
+      TST.last=0; TST.heroY=0;
+    },false);
+  }
   $('#startBtn').addEventListener('click',function(){ Snd.ensure(); startRace(); },false);
   $('#garageBtn').addEventListener('click',function(){ Snd.ensure(); openGarage(); },false);
   var prevOffBtn=$('#prevOff');
