@@ -460,9 +460,10 @@
   }
   .note-line b{color:var(--ink-2);font-weight:600}
   .toast{
-    margin:-14px 0 26px;padding:11px 14px;border-radius:9px;
+    margin:12px 0 10px;padding:11px 14px;border-radius:9px;
     background:var(--navy-tint);color:var(--navy);
     font-size:12.5px;line-height:1.6;border:1px solid var(--line);
+    overflow-wrap:anywhere;
   }
 
   /* ---------- quiz ---------- */
@@ -675,6 +676,7 @@
   .break-row span{font-family:var(--mono);font-size:12px;color:var(--muted)}
   .acts{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:18px}
   .acts .primary{margin-top:0}
+  .acts .primary.wide{grid-column:1 / -1}
   .ghost{
     padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);
     cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);
@@ -920,9 +922,112 @@
   .pick-acts .primary{margin-top:0}
   .pick-acts .ghost{font-size:13px;padding:13px 8px}
 
+  /* ---------- 실전 모의고사 ---------- */
+  .etop{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:10px}
+  .emeta{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px}
+  .emeta b{
+    font-size:13.5px;font-weight:700;letter-spacing:.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .emeta span{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+  .etimer{
+    flex:0 0 auto;min-width:66px;text-align:center;font-family:var(--mono);font-size:14.5px;font-weight:600;
+    letter-spacing:.02em;color:var(--ink-2);padding:5px 8px;border:1px solid var(--line);
+    border-radius:8px;background:var(--card);font-variant-numeric:tabular-nums;
+  }
+  .etimer.warn{color:#A8551F;border-color:#F0C4A8;background:#FDF2E9}
+  .etimer.danger{color:#fff;border-color:#C0392B;background:#C0392B}
+  .etimer.score{color:var(--navy);border-color:var(--navy-tint);background:var(--navy-tint)}
+  @media (prefers-color-scheme: dark){
+    .etimer.warn{color:#F0B27A;border-color:#5E4326;background:#2A2118}
+    .etimer.danger{color:#12161F;border-color:#E7A2AA;background:#E7A2AA}
+  }
+  .lvl.ok{color:var(--good);border-color:var(--good-line);background:var(--good-bg)}
+  .lvl.no{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
+  .choice.picked{border-color:var(--navy-2);background:var(--navy-tint)}
+  .choice.picked .num{color:var(--navy)}
+  .efoot{
+    position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;
+    margin:16px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(248,249,251,0),var(--paper) 36%);
+  }
+  #exam:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 68px)}
+  #exam .efoot{margin-top:auto}
+  @media (prefers-color-scheme: dark){ .efoot{background:linear-gradient(180deg,rgba(18,22,31,0),var(--paper) 36%)} }
+  .ebtn{
+    padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink-2);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;
+    font-family:var(--sans);letter-spacing:-.01em;box-shadow:0 10px 20px -18px rgba(30,36,48,.8);
+  }
+  .ebtn:active{transform:translateY(1px)}
+  .ebtn:disabled{opacity:.38;cursor:default}
+  .ebtn.mid{background:var(--navy-tint);border-color:var(--navy-tint);color:var(--navy);font-family:var(--mono);font-size:12.5px;letter-spacing:0}
+  .ebtn.mid b{font-weight:700}
+  .ebtn.next{background:var(--navy);border-color:var(--navy);color:#fff}
+  .ebtn.next.submit{background:#C0392B;border-color:#C0392B;color:#fff}
+  @media (prefers-color-scheme: dark){ .ebtn.next{color:#12161F} .ebtn.next.submit{color:#12161F;background:#E7A2AA;border-color:#E7A2AA} }
+
+  .omr-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+  .omr-b{
+    aspect-ratio:1 / 1;border-radius:9px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;
+    display:grid;place-items:center;padding:0;
+  }
+  .omr-b.done{background:var(--navy-tint);border-color:var(--navy-2);color:var(--navy)}
+  .omr-b.cur{box-shadow:inset 0 0 0 2px var(--navy)}
+  .omr-b.ok{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
+  .omr-b.no{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+  .omr-b.none{opacity:.55}
+  .omr-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin:0 0 12px}
+  .omr-legend .lg{width:10px;height:10px;border-radius:3px;border:1px solid var(--line);display:inline-block;margin-left:7px}
+  .omr-legend .lg:first-child{margin-left:0}
+  .omr-legend .lg.done{background:var(--navy-tint);border-color:var(--navy-2)}
+  .omr-legend .lg.ok{background:var(--good-bg);border-color:var(--good-line)}
+  .omr-legend .lg.no{background:var(--bad-bg);border-color:var(--bad-line)}
+  .omr-warn{
+    border:1px solid #F0C4A8;background:#FDF2E9;color:#8A4517;border-radius:10px;
+    padding:10px 12px;font-size:12.5px;line-height:1.65;margin:0 0 10px;overflow-wrap:anywhere;
+  }
+  @media (prefers-color-scheme: dark){ .omr-warn{border-color:#5E4326;background:#2A2118;color:#F0B27A} }
+  .ex-cap{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);margin:14px 0 5px}
+  .ex-seg{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+  .ex-seg button{
+    flex:1 1 0;min-width:0;padding:9px 2px;border:0;border-radius:6px;background:none;
+    color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--sans);
+  }
+  .ex-seg button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(30,36,48,.10)}
+  .ex-sum{
+    margin:14px 0 4px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+    background:linear-gradient(135deg,var(--navy-tint),var(--card) 78%);
+  }
+  .ex-sum b{display:block;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+  .ex-sum p{margin:4px 0 10px;font-size:12.5px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+  .ex-bar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--line)}
+  .ex-bar i{display:block;height:100%;transition:width .2s ease}
+  .ex-bar i.b{background:var(--navy-2)}
+  .ex-bar i.d{background:#C0392B}
+  .ex-sum small{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .ex-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .ex-single{
+    margin:2px 0 0;padding:12px 14px;border-radius:10px;border:1px dashed var(--navy-2);
+    background:var(--navy-tint);color:var(--navy);font-size:13px;font-weight:700;line-height:1.5;
+  }
+  .ex-single[hidden]{display:none}
+  .ex-resume{
+    border:1px solid var(--navy-tint);background:var(--navy-tint);border-radius:12px;
+    padding:12px 14px;margin:0 0 6px;
+  }
+  .ex-resume[hidden]{display:none}
+  .ex-resume b{font-size:13px;color:var(--navy)}
+  .ex-resume p{margin:3px 0 9px;font-family:var(--mono);font-size:11.5px;color:var(--navy);line-height:1.5;overflow-wrap:anywhere}
+  .ex-resume-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ex-resume-acts .primary{margin-top:0;padding:11px;font-size:13.5px}
+  .ex-resume-acts .ghost{padding:11px;font-size:13px}
+
   /* ---------- wide ---------- */
   @media (min-width:760px){
     .app{padding:26px 24px 0}
+    #exam .efoot{margin:16px auto 0;max-width:760px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:none}
     .home-hero{height:230px;margin:-26px -24px 0}
     .home-hero>img{object-position:50% 72%}
     .areas{grid-template-columns:1fr 1fr;column-gap:34px}
@@ -1013,7 +1118,7 @@
 
     <!-- 벤토 컬러 타일 -->
     <div class="bento" id="areas">
-      <button class="bc coral wide" type="button" data-act="mock" aria-label="오늘의 10문제 시작">
+      <button class="bc coral wide" type="button" data-act="quick" aria-label="오늘의 10문제 시작">
         <span class="wm" aria-hidden="true">10</span>
         <span class="seal" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1109,10 +1214,10 @@
         </button>
       </div>
 
-      <button class="home-play" id="ctaStart" type="button" aria-label="랜덤 모의고사 시작">
+      <button class="home-play" id="ctaStart" type="button" aria-label="실전 모의고사 45문항 80분 시작">
         <span class="orb" aria-hidden="true"><svg viewBox="0 0 12 12" fill="#FFC258"><path d="M2.4 1.3l8.2 4.7-8.2 4.7z"/></svg></span>
-        <span class="tt">랜덤 모의고사 시작</span>
-        <span class="hint"><span id="ctaN">10</span>문제</span>
+        <span class="tt" id="ctaTT">실전 모의고사 시작</span>
+        <span class="hint" id="ctaHint">45문항 · 80분</span>
       </button>
     </div>
 
@@ -1191,6 +1296,54 @@
     </div>
   </section>
 
+  <section id="exam" class="view" hidden>
+    <div class="etop">
+      <button class="qback" id="exQuit" type="button" aria-label="모의고사 나가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="emeta"><b id="exLabel">실전 모의고사</b><span id="exPos">1 / 45</span></div>
+      <div class="etimer" id="exTimer">80:00</div>
+    </div>
+    <div class="track"><i id="exFill"></i></div>
+
+    <div class="split" id="exSplit">
+      <article class="passage" id="exPassage">
+        <div class="passage-head">
+          <span class="ptag">지문</span>
+          <span class="ptype" id="exPType">설명문</span>
+          <button class="pexpand" id="exExpand" type="button">전체 보기</button>
+        </div>
+        <div class="passage-inner">
+          <h3 id="exPTitle"></h3>
+          <p class="psource" id="exPSource"></p>
+          <div class="pbody" id="exPBody"></div>
+        </div>
+      </article>
+
+      <div class="qpanel">
+        <div class="qhead">
+          <span class="qbadge" id="exQType">주제</span>
+          <span class="lvl" id="exQLevel">기본</span>
+          <span class="qno" id="exQNo">Q01</span>
+        </div>
+        <h3 class="qtext" id="exQText"></h3>
+        <ol class="choices" id="exChoices"></ol>
+        <div class="feedback" id="exFeedback" hidden>
+          <div class="verdict" id="exVerdict"></div>
+          <div class="fb-row"><span class="fb-tag">정답 근거</span><p id="exWhy"></p></div>
+          <div class="fb-row"><span class="fb-tag soft">오답 정리</span><p id="exNote"></p></div>
+          <div class="fb-more" id="exMore" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="efoot">
+      <button class="ebtn" id="exPrev" type="button">이전</button>
+      <button class="ebtn mid" id="exOmr" type="button" aria-label="답안지 열기">답안지 <b id="exDone">0</b> / 45</button>
+      <button class="ebtn next" id="exNext" type="button">다음</button>
+    </div>
+  </section>
+
   <section id="result" class="view" hidden>
     <div class="result-card">
       <p class="eyebrow">CHART · 채점</p>
@@ -1202,6 +1355,7 @@
       <p class="score-msg" id="scoreMsg"></p>
       <div id="breakdown"></div>
       <div class="acts">
+        <button class="primary wide" id="reviewBtn" type="button" hidden>해설 보기</button>
         <button class="primary" id="againBtn" type="button">같은 영역 다시</button>
         <button class="ghost" id="wrongBtn" type="button">틀린 문제 다시</button>
         <button class="ghost wide" id="homeBtn" type="button">홈으로</button>
@@ -1263,6 +1417,61 @@
       <button class="sheet-x" id="pickClose" type="button" aria-label="닫기">×</button>
     </div>
     <div id="pickBody"></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="examSheet" hidden>
+  <div class="sheet-bd" data-close="exam"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exSheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <span class="cat-chip">실전 모의고사</span>
+      <button class="sheet-x" id="exSheetClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <h2 id="exSheetTitle">실전 모의고사</h2>
+    <p class="pick-sub">45문항 · 80분 · 실제 모의고사와 같은 영역 구성<br>어휘·한자성어 6 · 문법·어법 7 · 비문학 독서 16 · 문학 16</p>
+
+    <div class="ex-resume" id="exResume" hidden>
+      <b>이어 풀던 모의고사가 있습니다</b>
+      <p id="exResumeMeta"></p>
+      <div class="ex-resume-acts">
+        <button class="primary" id="exResumeGo" type="button">이어서 풀기</button>
+        <button class="ghost" id="exResumeDrop" type="button">새로 시작</button>
+      </div>
+    </div>
+
+    <p class="ex-cap">학년</p>
+    <div class="ex-seg" id="exGradeSeg" role="group" aria-label="학년"></div>
+
+    <p class="ex-cap">시행 월 · 수준</p>
+    <div class="ex-seg" id="exRoundSeg" role="group" aria-label="시행 월 수준"></div>
+
+    <div class="ex-sum">
+      <b id="exSumTitle"></b>
+      <p id="exSumSub"></p>
+      <div class="ex-bar"><i class="b" id="exBarB"></i><i class="d" id="exBarD"></i></div>
+      <small id="exSumRatio"></small>
+    </div>
+
+    <button class="primary" id="exStartBtn" type="button">45문항 시작하기</button>
+    <p class="ex-note">제출하면 한 번에 채점하고, 틀린 문항은 오답 노트에 담깁니다.</p>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="omrSheet" hidden>
+  <div class="sheet-bd" data-close="omr"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="omrTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <span class="cat-chip" id="omrKicker">OMR</span>
+      <button class="sheet-x" id="omrClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <h2 id="omrTitle">답안지</h2>
+    <p class="pick-sub" id="omrSub"></p>
+    <div class="omr-grid" id="omrGrid"></div>
+    <div class="omr-legend" id="omrLegend"></div>
+    <p class="omr-warn" id="omrWarn" hidden></p>
+    <button class="primary" id="omrSubmit" type="button">채점하기</button>
   </div>
 </div>
 
@@ -4602,14 +4811,29 @@ const STUDY = [
   var scoreNum = $('scoreNum'), scoreTotal = $('scoreTotal'), scoreTime = $('scoreTime'), scoreMsg = $('scoreMsg');
   var breakdown = $('breakdown'), missWrap = $('missWrap'), missList = $('missList'), missCount = $('missCount');
   var againBtn = $('againBtn'), wrongBtn = $('wrongBtn'), homeBtn = $('homeBtn'), quitBtn = $('quitBtn');
+  var reviewBtn = $('reviewBtn');
+  /* 실전 모의고사 요소 */
+  var examView = $('exam');
+  var exLabel = $('exLabel'), exPos = $('exPos'), exTimerEl = $('exTimer'), exFill = $('exFill'), exSplit = $('exSplit');
+  var exPassage = $('exPassage'), exPType = $('exPType'), exPTitle = $('exPTitle'), exPSource = $('exPSource'), exPBody = $('exPBody'), exExpand = $('exExpand');
+  var exQType = $('exQType'), exQLevel = $('exQLevel'), exQNo = $('exQNo'), exQText = $('exQText'), exChoices = $('exChoices');
+  var exFeedback = $('exFeedback'), exVerdict = $('exVerdict'), exWhy = $('exWhy'), exNote = $('exNote'), exMore = $('exMore');
+  var exPrev = $('exPrev'), exNext = $('exNext'), exOmrBtn = $('exOmr'), exDoneEl = $('exDone'), exQuit = $('exQuit');
+  var examSheet = $('examSheet'), exGradeSeg = $('exGradeSeg'), exRoundSeg = $('exRoundSeg');
+  var exSumTitle = $('exSumTitle'), exSumSub = $('exSumSub'), exBarB = $('exBarB'), exBarD = $('exBarD'), exSumRatio = $('exSumRatio');
+  var exResume = $('exResume'), exResumeMeta = $('exResumeMeta'), exResumeGo = $('exResumeGo'), exResumeDrop = $('exResumeDrop');
+  var omrSheet = $('omrSheet'), omrGrid = $('omrGrid'), omrSub = $('omrSub'), omrTitle = $('omrTitle'),
+      omrLegend = $('omrLegend'), omrWarn = $('omrWarn'), omrSubmit = $('omrSubmit'), omrKicker = $('omrKicker');
 
   /* ============================================================
      난이도 · 용어 사전 · 형광펜 · 개념 공부방 · 단원 고르기
      ============================================================ */
   var LEVEL_KEY = 'mid_kor_level';
   var HL_PREFIX = 'mid_kor_hl_';
-  var level = lsGet(LEVEL_KEY) || 'all';
-  if(level !== '기본' && level !== '심화') level = 'all';
+  /* 난이도는 이 화면에서 고른 동안만 쓴다. 앱을 열면 언제나 '전체'에서 시작한다.
+     (예전에 저장된 값이 남아 '심화'로 열리던 문제를 없앴다) */
+  var level = 'all';
+  try { window.localStorage.removeItem(LEVEL_KEY); } catch(e){}
 
   var hubView = $('hub'), hubBody = $('hubBody'), hubSearch = $('hubSearch'), hubClear = $('hubClear');
   var hubTabs = $('hubTabs'), hubCard = $('hubCard'), hubBack = $('hubBack');
@@ -4693,7 +4917,11 @@ const STUDY = [
   $('pickClose').addEventListener('click', closePicker);
   Array.prototype.forEach.call(document.querySelectorAll('.sheet-bd'), function(bd){
     bd.addEventListener('click', function(){
-      if(bd.getAttribute('data-close') === 'term') closeTerm(); else closePicker();
+      var which = bd.getAttribute('data-close');
+      if(which === 'term') closeTerm();
+      else if(which === 'unit') closePicker();
+      else if(which === 'exam') closeExamSheet();
+      else if(which === 'omr') closeOmr();
     });
   });
   document.addEventListener('keydown', function(e){
@@ -4785,7 +5013,6 @@ const STUDY = [
   }
   function setLevel(v){
     level = (v === '기본' || v === '심화') ? v : 'all';
-    lsSet(LEVEL_KEY, level);
     renderLevelSeg();
     renderHome();
   }
@@ -5021,10 +5248,10 @@ const STUDY = [
     var ws = $('wrongSub');
     if(ws) ws.textContent = wn ? wn + '문항이 기다리고 있어요' : '틀린 문항 다시 풀기';
 
-    /* 랜덤 모의고사 */
+    /* 오늘의 10문제 */
     var mockCount = Math.min(10, AREAS.reduce(function(n, a){ return n + LIST_BY_AREA[a.id].filter(matchLevel).length; }, 0));
     var ms = $('mockSub');
-    if(ms) ms.textContent = '네 영역 고루 섞은 ' + (level === 'all' ? '' : level + ' ') + mockCount + '문제';
+    if(ms) ms.textContent = '네 영역 고루 섞은 ' + (level === 'all' ? '' : level + ' ') + mockCount + '문제 · 바로 채점';
     var mst = state.stats.mock || {s:0,c:0};
     paintAcc($('mockAcc'), rateOf(mst.s, mst.c));
 
@@ -5038,9 +5265,17 @@ const STUDY = [
       paintAcc($(t.acc), rateOf(st.s, st.c));
     });
 
-    /* CTA 문항 수 */
-    var cn = $('ctaN');
-    if(cn) cn.textContent = mockCount;
+    /* 홈 CTA — 실전 모의고사 (이어 풀던 시험이 있으면 이어서) */
+    var ctaT = $('ctaTT'), ctaH = $('ctaHint');
+    if(ctaT && ctaH){
+      if(savedExam){
+        ctaT.textContent = '모의고사 이어서 풀기';
+        ctaH.textContent = examAnsweredCount(savedExam) + '/' + savedExam.list.length;
+      } else {
+        ctaT.textContent = '실전 모의고사 시작';
+        ctaH.textContent = '45문항 · 80분';
+      }
+    }
   }
 
   areasEl.addEventListener('click', function(e){
@@ -5049,7 +5284,7 @@ const STUDY = [
     unlockAudio();
     var act = btn.getAttribute('data-act');
     if(act === 'area') openPicker(btn.getAttribute('data-arg'));
-    else if(act === 'mock') startMock();
+    else if(act === 'quick' || act === 'mock') startQuick10();
     else if(act === 'wrong'){
       var items = wrongItems();
       if(!items.length){ toast('아직 오답이 없습니다. 영역 학습에서 틀린 문항이 여기에 모입니다.'); return; }
@@ -5070,6 +5305,7 @@ const STUDY = [
   function showView(name){
     homeView.hidden = name !== 'home';
     quizView.hidden = name !== 'quiz';
+    examView.hidden = name !== 'exam';
     resultView.hidden = name !== 'result';
     hubView.hidden = name !== 'hub';
     window.scrollTo(0,0);
@@ -5103,10 +5339,10 @@ const STUDY = [
     if(!list.length){ toast('이 난이도의 문항이 없습니다.'); return; }
     startSession({kind:'area', areaId:areaId, label:area.name, list:list});
   }
-  function startMock(){
+  function startQuick10(){
     var list = buildMock();
     if(!list.length){ toast('이 난이도의 문항이 없습니다.'); return; }
-    startSession({kind:'mock', label:'실전 모의 ' + list.length + '문제', list:list});
+    startSession({kind:'mock', label:'오늘의 10문제', list:list});
   }
   function startWrong(list){
     startSession({kind:'wrong', label:'오답 노트', list:list});
@@ -5161,19 +5397,14 @@ const STUDY = [
   function escHTML(s){
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function showFurther(q){
+  function furtherHTML(q){
     var f = q.passage && q.passage.further;
-    if(!f || !f.points || !f.points.length){
-      fbMore.innerHTML = '';
-      fbMore.hidden = true;
-      return;
-    }
+    if(!f || !f.points || !f.points.length) return '';
     var chips = (f.concepts || []).map(function(c){
       if(GL_BY_TERM[c]) return '<button type="button" class="f-chip term-link" data-term="' + escAttr(c) + '">' + escHTML(c) + '</button>';
       return '<span class="f-chip">' + escHTML(c) + '</span>';
     }).join('');
-    fbMore.innerHTML =
-      '<details class="further">' +
+    return '<details class="further">' +
         '<summary><span class="f-ico">🔎</span>배경지식 더 알아보기<span class="f-arrow">▸</span></summary>' +
         '<div class="f-body">' +
           '<p class="f-title">' + escHTML(f.title || '') + '</p>' +
@@ -5181,7 +5412,11 @@ const STUDY = [
           (chips ? '<div class="f-concepts"><span class="f-clabel">이어 볼 개념</span>' + chips + '</div>' : '') +
         '</div>' +
       '</details>';
-    fbMore.hidden = false;
+  }
+  function showFurther(q){
+    var h = furtherHTML(q);
+    fbMore.innerHTML = h;
+    fbMore.hidden = !h;
   }
 
   /* ---------- 문제 ---------- */
@@ -5343,7 +5578,8 @@ const STUDY = [
     missCount.textContent = missed.length ? missed.length + '문항' : '';
 
     wrongBtn.hidden = missed.length === 0;
-    againBtn.textContent = (session.kind === 'mock') ? '모의고사 다시' :
+    reviewBtn.hidden = true;
+    againBtn.textContent = (session.kind === 'mock') ? '10문제 다시' :
       (session.kind === 'wrong' ? '오답 노트 다시' :
       (session.kind === 'unit' ? '같은 단원 다시' :
       (session.kind === 'random' ? '랜덤 다시' : '같은 영역 다시')));
@@ -5358,7 +5594,8 @@ const STUDY = [
     if(!session) return;
     var cfg = session.replay;
     if(cfg.kind === 'area') startArea(cfg.areaId);
-    else if(cfg.kind === 'mock') startMock();
+    else if(cfg.kind === 'mock') startQuick10();
+    else if(cfg.kind === 'exam') startExam(cfg.gi, cfg.round);
     else if(cfg.kind === 'unit') startUnit(cfg.areaId, cfg.gi);
     else if(cfg.kind === 'random') startAreaRandom(cfg.areaId, cfg.n || 5);
     else {
@@ -5380,10 +5617,678 @@ const STUDY = [
 
   function goHome(){
     stopTimer();
+    stopExamTimer();
     session = null;
+    if(reviewBtn) reviewBtn.hidden = true;
     showView('home');
     renderHome();
   }
+
+  /* ============================================================
+     실전 모의고사 — 45문항 · 80분 (학년 · 시행 월 수준)
+     영역 구성: 어휘·한자성어 6 · 문법·어법 7 · 비문학 독서 16 · 문학 16
+     ============================================================ */
+  var EXAM_KEY = 'mid_kor_exam';
+  var EXAM_COUNT = 45, EXAM_MS = 80 * 60 * 1000;
+  var EXAM_ROUNDS = {
+    '예비중1': {line:'초6→중1 입학 대비 진단'},
+    '3월':    {line:'진단·기초 다지기'},
+    '6월':    {line:'1학기 핵심 정리'},
+    '9월':    {line:'2학기 응용'},
+    '11월':   {line:'학년 총정리·심화'},
+    '예비고1': {line:'중3 수료→고1 3월 첫 전국연합학력평가 대비'}
+  };
+  var EXAM_GRADES = [
+    {id:'중1', rounds:['예비중1','3월','6월','9월','11월'], deep:{'예비중1':0.06,'3월':0.14,'6월':0.20,'9월':0.27,'11월':0.33}},
+    {id:'중2', rounds:['3월','6월','9월','11월'], deep:{'3월':0.32,'6월':0.38,'9월':0.45,'11월':0.52}},
+    {id:'중3', rounds:['3월','6월','9월','11월','예비고1'], deep:{'3월':0.46,'6월':0.52,'9월':0.58,'11월':0.64,'예비고1':0.68}}
+  ];
+  var examSetup = { grade:2, round:'6월' };   /* 기본값: 중3 · 6월 */
+  var exam = null, examTick = null, savedExam = null, omrConfirming = false;
+
+  function examGrade(gi){ return EXAM_GRADES[gi] || EXAM_GRADES[2]; }
+  function examPlanDeep(gi, round){
+    var v = examGrade(gi).deep[round];
+    return (typeof v === 'number') ? v : 0.4;
+  }
+  function examLabel(gi, round){
+    if(round === '예비중1') return '예비중1 · 입학 대비 진단';
+    if(round === '예비고1') return '예비고1 · 고1 3월 첫 학평 대비';
+    return examGrade(gi).id + ' · ' + round;
+  }
+  function examRoundSub(gi, round){
+    if(round === '예비중1') return '초6→중1 입학 대비 진단 모의고사';
+    if(round === '예비고1') return '중3 수료→고1 3월 첫 전국연합학력평가 대비';
+    return examGrade(gi).id + ' ' + round + ' 수준 · ' + ((EXAM_ROUNDS[round] || {}).line || '');
+  }
+  function nullArray(n){ var a = [], i; for(i = 0; i < n; i++) a.push(null); return a; }
+  /* 실제로 짜인 시험의 심화 비중 (지문 묶음 때문에 목표치와 조금 다를 수 있어 실제값을 보여 준다) */
+  var examRatioCache = {};
+  function examAchievedPct(gi, round){
+    var key = gi + '|' + round;
+    if(examRatioCache[key] === undefined){
+      var deep = 0, i;
+      for(i = 0; i < 3; i++){ deep += buildExamList(gi, round).filter(qDeep).length; }
+      examRatioCache[key] = Math.round(deep / 3 / EXAM_COUNT * 100);
+    }
+    return examRatioCache[key];
+  }
+
+  /* ---------- 문항 고르기 ---------- */
+  function qDeep(q){ return q.level === '심화'; }
+  function deepCount(groups){
+    var n = 0;
+    groups.forEach(function(g){ g.questions.forEach(function(q){ if(qDeep(q)) n++; }); });
+    return n;
+  }
+  /* 한 영역의 문항에서 k개를 고른다. wantDeep개는 심화, 나머지는 기본, 단원은 가급적 겹치지 않게 */
+  function takeDiverse(pool, k, wantDeep, used){
+    used = used || {};
+    var deep = shuffle(pool.filter(qDeep));
+    var basic = shuffle(pool.filter(function(q){ return !qDeep(q); }));
+    var out = [];
+    function key(q){ return q.area + '#' + q.groupIndex; }
+    function pull(list, n){
+      var i, q;
+      for(i = 0; i < list.length && n > 0; i++){
+        q = list[i];
+        if(used[key(q)]) continue;
+        used[key(q)] = 1; out.push(q); n--;
+      }
+      for(i = 0; i < list.length && n > 0; i++){
+        q = list[i];
+        if(out.indexOf(q) > -1) continue;
+        used[key(q)] = 1; out.push(q); n--;
+      }
+    }
+    pull(deep, Math.min(wantDeep, k));
+    pull(basic, k - out.length);
+    if(out.length < k){
+      var rest = shuffle(pool);
+      for(var j = 0; j < rest.length && out.length < k; j++){ if(out.indexOf(rest[j]) < 0) out.push(rest[j]); }
+    }
+    return out;
+  }
+  /* 어휘·한자성어: 한자성어 2 · 관용·속담 2 · 어휘·맞춤법 2 */
+  var VOCAB_CATS = [[0,7,10],[2,5,6,9,12],[1,3,4,8,11,13]];
+  function pickVocab(wantDeep){
+    var used = {}, out = [], left = wantDeep;
+    VOCAB_CATS.forEach(function(idxs){
+      var pool = [];
+      idxs.forEach(function(gi){
+        var g = AREA_BY_ID.vocab.groups[gi];
+        if(g) pool = pool.concat(g.questions);
+      });
+      var deepHave = pool.filter(qDeep).length;
+      var want = Math.min(left, deepHave, 2);
+      left -= want;
+      out = out.concat(takeDiverse(pool, 2, want, used));
+    });
+    return out.slice(0, 6);
+  }
+  /* 문법·어법: 단원을 고루 섞어 7문항 */
+  function pickGrammar(wantDeep){
+    var pool = [];
+    AREA_BY_ID.grammar.groups.forEach(function(g){ pool = pool.concat(g.questions); });
+    return takeDiverse(pool, 7, wantDeep, {});
+  }
+  function kCombos(list, k){
+    var res = [];
+    (function walk(start, acc){
+      if(acc.length === k){ res.push(acc.slice()); return; }
+      for(var i = start; i < list.length; i++){ acc.push(list[i]); walk(i + 1, acc); acc.pop(); }
+    })(0, []);
+    return res;
+  }
+  function pickClosest(cands, wantDeep){
+    if(!cands.length) return null;
+    var scored = cands.map(function(gs){ return {gs:gs, score:Math.abs(deepCount(gs) - wantDeep)}; });
+    scored.sort(function(a, b){ return a.score - b.score; });
+    var best = scored[0].score;
+    var near = scored.filter(function(s){ return s.score <= best + 2; });
+    return near[Math.floor(Math.random() * near.length)].gs;
+  }
+  /* 비문학: 지문 4개로 16문항 (지문 묶음은 그대로) */
+  function pickReading(wantDeep){
+    var groups = AREA_BY_ID.reading.groups;
+    var idx = groups.map(function(g, i){ return i; });
+    var cands = [];
+    kCombos(idx, 4).forEach(function(ci){
+      var gs = ci.map(function(i){ return groups[i]; });
+      var n = 0;
+      gs.forEach(function(g){ n += g.questions.length; });
+      if(n === 16) cands.push(gs);
+    });
+    var pick = pickClosest(cands, wantDeep);
+    return pick || [groups[8], groups[9], groups[10], groups[11]];
+  }
+  /* 문학: 시 1 + 시조 1 + 고전 소설 1 + 수필·고려가요 1 = 16문항 */
+  var LIT_CATS = [['시'], ['시조'], ['고전 소설'], ['수필', '고려가요']];
+  function pickLiterature(wantDeep){
+    var groups = AREA_BY_ID.literature.groups;
+    var byType = {};
+    groups.forEach(function(g){
+      var t = (g.passage && g.passage.type) || '';
+      if(!byType[t]) byType[t] = [];
+      byType[t].push(g);
+    });
+    var cands = [];
+    (function walk(ci, acc){
+      if(ci === LIT_CATS.length){
+        var n = 0;
+        acc.forEach(function(g){ n += g.questions.length; });
+        if(n === 16) cands.push(acc.slice());
+        return;
+      }
+      LIT_CATS[ci].forEach(function(t){
+        (byType[t] || []).forEach(function(g){ acc.push(g); walk(ci + 1, acc); acc.pop(); });
+      });
+    })(0, []);
+    return pickClosest(cands, wantDeep);
+  }
+  function buildExamList(gi, round){
+    var ratio = examPlanDeep(gi, round);
+    /* 어휘·문법(13문항)의 심화 목표를 비율에 맞춰 나눈다 */
+    var ind = Math.round(13 * ratio);
+    var dVocab = Math.min(6, Math.round(ind * 6 / 13));
+    var dGram = Math.min(7, Math.max(0, ind - dVocab));
+    var vocab = pickVocab(dVocab);
+    var grammar = pickGrammar(dGram);
+    var readGS = pickReading(Math.round(16 * ratio));
+    var litGS = pickLiterature(Math.round(16 * ratio));
+    if(!readGS || !litGS) return [];
+    var list = [];
+    shuffle(vocab).forEach(function(q){ list.push(q); });
+    shuffle(grammar).forEach(function(q){ list.push(q); });
+    shuffle(readGS).forEach(function(g){ g.questions.forEach(function(q){ list.push(q); }); });
+    litGS.forEach(function(g){ g.questions.forEach(function(q){ list.push(q); }); });
+    if(list.length !== EXAM_COUNT){
+      var have = {};
+      list.forEach(function(q){ have[q.id] = 1; });
+      var rest = shuffle(Object.keys(Q_BY_ID).map(function(id){ return Q_BY_ID[id]; }));
+      for(var i = 0; i < rest.length && list.length < EXAM_COUNT; i++){
+        if(!have[rest[i].id]){ have[rest[i].id] = 1; list.push(rest[i]); }
+      }
+      if(list.length > EXAM_COUNT) list = list.slice(0, EXAM_COUNT);
+    }
+    return list;
+  }
+
+  /* ---------- 시험 상태 · 저장 ---------- */
+  function examAnsweredCount(obj){
+    var o = obj || exam;
+    if(!o || !o.answers) return 0;
+    var n = 0, i;
+    for(i = 0; i < o.answers.length; i++){ if(o.answers[i] !== null && o.answers[i] !== undefined) n++; }
+    return n;
+  }
+  function examRemainText(startedAt){
+    var t0 = startedAt || (exam ? exam.startedAt : Date.now());
+    var ms = Math.max(0, t0 + EXAM_MS - Date.now());
+    var s = Math.ceil(ms / 1000);
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function saveExamState(){
+    if(!exam || exam.mode !== 'exam' || exam.submitted) return;
+    try {
+      lsSet(EXAM_KEY, JSON.stringify({
+        ids: exam.list.map(function(q){ return q.id; }),
+        answers: exam.answers,
+        gi: exam.gi, round: exam.round, startedAt: exam.startedAt
+      }));
+    } catch(e){}
+  }
+  function clearSavedExam(){ try { window.localStorage.removeItem(EXAM_KEY); } catch(e){} }
+  function loadSavedExam(){
+    var d = json(EXAM_KEY, null);
+    if(!d || !Array.isArray(d.ids) || d.ids.length !== EXAM_COUNT) return null;
+    if(typeof d.startedAt !== 'number' || Date.now() - d.startedAt >= EXAM_MS) return null;
+    var list = [], answers = [], i, q, a;
+    for(i = 0; i < d.ids.length; i++){ q = Q_BY_ID[d.ids[i]]; if(!q) return null; list.push(q); }
+    for(i = 0; i < list.length; i++){
+      a = (Array.isArray(d.answers) && typeof d.answers[i] === 'number') ? d.answers[i] : null;
+      answers.push(a);
+    }
+    var gi = (typeof d.gi === 'number' && EXAM_GRADES[d.gi]) ? d.gi : 2;
+    var round = d.round || '6월';
+    if(examGrade(gi).rounds.indexOf(round) < 0) round = '6월';
+    return { list:list, answers:answers, gi:gi, round:round, startedAt:d.startedAt, label:examLabel(gi, round) };
+  }
+
+  /* ---------- 시험 화면 ---------- */
+  function examRenderPassage(p){
+    if(!p){ exPassage.hidden = true; return; }
+    exPassage.hidden = false;
+    exPType.innerHTML = linkTerms(p.type || '지문');
+    exPTitle.textContent = p.title || '';
+    exPSource.textContent = p.source || '';
+    exPSource.hidden = !p.source;
+    sidSeq = 0;
+    if(p.verse){
+      exPBody.className = 'pbody verse';
+      exPBody.innerHTML = verseHTML(p.body);
+    } else {
+      exPBody.className = 'pbody';
+      exPBody.innerHTML = p.body.split(/\n\s*\n/).map(function(par){
+        return '<p>' + sentHTML(par.replace(/\n/g, ' ')) + '</p>';
+      }).join('');
+    }
+    exPBody.scrollTop = 0;
+    exPassage.classList.remove('expanded');
+    exExpand.textContent = '전체 보기';
+  }
+  function updateExamNav(){
+    if(!exam) return;
+    var review = exam.mode === 'review';
+    var n = examAnsweredCount(exam);
+    exDoneEl.textContent = n;
+    exPrev.disabled = exam.i === 0;
+    if(exam.i >= exam.list.length - 1){
+      exNext.textContent = review ? '결과로' : '제출';
+      exNext.classList.add('submit');
+    } else {
+      exNext.textContent = '다음';
+      exNext.classList.remove('submit');
+    }
+    exOmrBtn.setAttribute('aria-label', '답안지 열기, ' + n + '문항 답함');
+    exFill.style.width = (n / exam.list.length * 100) + '%';
+  }
+  function renderExamQuestion(){
+    if(!exam) return;
+    var q = exam.list[exam.i], review = exam.mode === 'review', pick = exam.answers[exam.i];
+    exLabel.textContent = exam.label;
+    exPos.textContent = (exam.i + 1) + ' / ' + exam.list.length;
+    exQNo.textContent = 'Q' + String(exam.i + 1).padStart(2, '0');
+    exSplit.classList.toggle('solo', !q.passage);
+    examRenderPassage(q.passage);
+    exQType.textContent = q.tag;
+    if(review){
+      var ok = (pick !== null && pick === q.a);
+      exQLevel.textContent = (pick === null) ? '미응답' : (ok ? '정답' : '오답');
+      exQLevel.className = 'lvl' + ((pick === null) ? '' : (ok ? ' ok' : ' no'));
+    } else {
+      exQLevel.textContent = q.level || '기본';
+      exQLevel.className = 'lvl' + (q.level === '심화' ? ' deep' : '');
+    }
+    exQText.innerHTML = linkTerms(q.q);
+
+    exChoices.innerHTML = '';
+    q.choices.forEach(function(text, idx){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      b.innerHTML = '<span class="num">' + (LETTERS[idx] || (idx + 1)) + '</span><span class="txt">' + linkTerms(text) + '</span>';
+      if(review){
+        if(idx === q.a) b.classList.add('correct');
+        if(idx === pick && pick !== q.a) b.classList.add('wrong');
+        if(idx !== q.a && idx !== pick) b.classList.add('dim');
+        b.disabled = true;
+      } else {
+        if(idx === pick) b.classList.add('picked');
+        b.addEventListener('click', function(){ pickExamChoice(idx); });
+      }
+      exChoices.appendChild(b);
+    });
+    exChoices.classList.toggle('locked', review);
+
+    if(review){
+      var good = (pick !== null && pick === q.a);
+      exVerdict.className = 'verdict ' + (good ? 'ok' : 'no');
+      exVerdict.innerHTML = '<span class="dot"></span>' +
+        (good ? '정답입니다' : (pick === null ? '풀지 않았습니다' : '오답입니다')) +
+        '<span class="ans">내 답 ' + (pick === null ? '—' : (LETTERS[pick] || (pick + 1))) +
+        ' · 정답 ' + (LETTERS[q.a] || (q.a + 1)) + '</span>';
+      exWhy.innerHTML = linkTerms(q.why);
+      exNote.innerHTML = linkTerms(q.note);
+      var fh = furtherHTML(q);
+      exMore.innerHTML = fh;
+      exMore.hidden = !fh;
+      exFeedback.hidden = false;
+    } else {
+      exFeedback.hidden = true;
+      exMore.innerHTML = '';
+    }
+    updateExamNav();
+  }
+  function pickExamChoice(idx){
+    if(!exam || exam.mode !== 'exam' || exam.submitted) return;
+    exam.answers[exam.i] = idx;
+    saveExamState();
+    Array.prototype.forEach.call(exChoices.querySelectorAll('.choice'), function(b, i){
+      b.classList.toggle('picked', i === idx);
+    });
+    chime(true);
+    updateExamNav();
+  }
+
+  /* ---------- 타이머 ---------- */
+  function examTimerTick(){
+    if(!exam) return;
+    if(exam.mode === 'review'){
+      exTimerEl.className = 'etimer score';
+      exTimerEl.textContent = exam.correct + '/' + exam.list.length;
+      return;
+    }
+    var ms = exam.startedAt + EXAM_MS - Date.now();
+    if(ms < 0) ms = 0;
+    var s = Math.ceil(ms / 1000);
+    exTimerEl.className = 'etimer' + (ms <= 5 * 60000 ? ' danger' : (ms <= 10 * 60000 ? ' warn' : ''));
+    exTimerEl.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    if(ms <= 0 && !exam.submitted) submitExam(true);
+  }
+  function startExamTimer(){
+    stopExamTimer();
+    examTimerTick();
+    examTick = setInterval(examTimerTick, 1000);
+  }
+  function stopExamTimer(){ if(examTick){ clearInterval(examTick); examTick = null; } }
+
+  /* ---------- 시작 · 이어 풀기 ---------- */
+  function startExam(gi, round){
+    if(typeof gi !== 'number') gi = examSetup.grade;
+    if(!EXAM_GRADES[gi]) gi = 2;
+    if(typeof round !== 'string') round = examSetup.round;
+    if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
+    var list = buildExamList(gi, round);
+    if(list.length !== EXAM_COUNT){ toast('문항을 준비하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+    examSetup.grade = gi;
+    examSetup.round = round;
+    clearSavedExam();
+    savedExam = null;
+    exam = {
+      mode:'exam', list:list, i:0, answers:nullArray(list.length),
+      gi:gi, round:round, label:examLabel(gi, round),
+      startedAt:Date.now(), submitted:false, correct:0, missed:[], byArea:{}
+    };
+    closeExamSheet();
+    closeOmr();
+    showView('exam');
+    renderExamQuestion();
+    startExamTimer();
+    saveExamState();
+  }
+  function resumeExam(){
+    if(!savedExam){ startExam(); return; }
+    exam = {
+      mode:'exam', list:savedExam.list, i:0, answers:savedExam.answers,
+      gi:savedExam.gi, round:savedExam.round, label:savedExam.label,
+      startedAt:savedExam.startedAt, submitted:false, correct:0, missed:[], byArea:{}
+    };
+    var first = exam.answers.indexOf(null);
+    exam.i = (first > -1) ? first : 0;
+    closeExamSheet();
+    showView('exam');
+    renderExamQuestion();
+    startExamTimer();
+  }
+
+  /* ---------- 채점 · 결과 ---------- */
+  function examApply(got, byArea){
+    var total = exam.list.length, i, q, a, ok, at;
+    state.solved += total;
+    state.correct += got;
+    lsSet(LS.solved, String(state.solved));
+    lsSet(LS.correct, String(state.correct));
+    Object.keys(byArea).forEach(function(k){
+      if(!state.stats[k]) state.stats[k] = {s:0, c:0};
+      state.stats[k].s += byArea[k].s;
+      state.stats[k].c += byArea[k].c;
+    });
+    if(!state.stats.exam) state.stats.exam = {s:0, c:0};
+    state.stats.exam.s += total;
+    state.stats.exam.c += got;
+    lsSet(LS.stats, JSON.stringify(state.stats));
+    for(i = 0; i < exam.list.length; i++){
+      q = exam.list[i];
+      a = exam.answers[i];
+      ok = (a !== null && a === q.a);
+      at = state.wrong.indexOf(q.id);
+      if(ok){ if(at > -1) state.wrong.splice(at, 1); }
+      else if(at < 0){ state.wrong.push(q.id); }
+    }
+    lsSet(LS.wrong, JSON.stringify(state.wrong));
+    var today = todayStr();
+    if(state.last !== today){
+      var y = yesterdayStr();
+      state.streak = (state.last === y) ? (state.streak + 1) : 1;
+      state.last = today;
+      lsSet(LS.streak, String(state.streak));
+      lsSet(LS.last, today);
+    }
+  }
+  function submitExam(auto){
+    if(!exam || exam.mode !== 'exam' || exam.submitted) return;
+    exam.submitted = true;
+    stopExamTimer();
+    closeOmr();
+    var got = 0, missed = [], byArea = {};
+    exam.list.forEach(function(q, i){
+      var a = exam.answers[i], ok = (a !== null && a === q.a);
+      if(ok) got++; else missed.push(q.id);
+      if(!byArea[q.area]) byArea[q.area] = {s:0, c:0};
+      byArea[q.area].s++;
+      if(ok) byArea[q.area].c++;
+    });
+    exam.correct = got;
+    exam.missed = missed;
+    exam.byArea = byArea;
+    examApply(got, byArea);
+    clearSavedExam();
+    savedExam = null;
+    showExamResult(auto);
+  }
+  function showExamResult(auto){
+    var total = exam.list.length, got = exam.correct;
+    var acc = total ? Math.round(got / total * 100) : 0;
+    var used = Math.min(EXAM_MS, Date.now() - exam.startedAt);
+    var s = Math.floor(used / 1000);
+    scoreTime.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    scoreNum.textContent = got;
+    scoreTotal.textContent = '/ ' + total;
+    var msg;
+    if(acc >= 90) msg = '실전 감각이 좋습니다. 틀린 문항의 해설만 다시 읽어도 충분합니다.';
+    else if(acc >= 70) msg = '기본기가 잡혀 있습니다. 틀린 문항이 나온 영역을 한 번 더 풀어 보세요.';
+    else if(acc >= 50) msg = '절반을 넘겼습니다. 오답 노트로 정답 근거를 다시 확인해 보세요.';
+    else msg = '지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어 보세요.';
+    scoreMsg.textContent = (auto ? '시간이 끝나 자동으로 채점했습니다. ' : '') +
+      exam.label + ' · 정답률 ' + acc + '% · ' + msg;
+    var keys = Object.keys(exam.byArea);
+    breakdown.innerHTML = keys.map(function(k){
+      var area = AREA_BY_ID[k], a = exam.byArea[k];
+      return '<div class="break-row"><b>' + (area ? area.name : k) + '</b><span>' + a.c + ' / ' + a.s + '</span></div>';
+    }).join('');
+    var missed = exam.missed.map(function(id){ return Q_BY_ID[id]; }).filter(Boolean);
+    missList.innerHTML = missed.map(function(q, i){
+      var area = AREA_BY_ID[q.area];
+      return '<div class="miss"><span class="mnum">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="mtxt"><b>' + stripTags(q.q) + '</b>' +
+        '<em>' + (area ? area.name : '') + ' · ' + q.tag + ' · 정답 ' + (LETTERS[q.a] || (q.a + 1)) + '</em></span></div>';
+    }).join('');
+    missWrap.hidden = missed.length === 0;
+    missCount.textContent = missed.length ? missed.length + '문항' : '';
+    reviewBtn.hidden = false;
+    againBtn.textContent = '모의고사 다시';
+    wrongBtn.textContent = '틀린 문항 다시';
+    wrongBtn.hidden = missed.length === 0;
+    session = {
+      kind:'exam', label:exam.label, list:exam.list, correct:got, missed:exam.missed.slice(),
+      answers:[], replay:{kind:'exam', gi:exam.gi, round:exam.round}, startedAt:exam.startedAt
+    };
+    showView('result');
+    renderHome();
+  }
+  function openExamReview(){
+    if(!exam || !exam.submitted) return;
+    exam.mode = 'review';
+    exam.i = 0;
+    showView('exam');
+    renderExamQuestion();
+    startExamTimer();
+  }
+
+  /* ---------- 답안지 (OMR) ---------- */
+  function renderOmr(){
+    if(!exam) return;
+    var review = exam.mode === 'review';
+    var n = examAnsweredCount(exam);
+    omrKicker.textContent = review ? '채점 결과' : 'OMR';
+    omrTitle.textContent = review ? '답안지 · 채점 결과' : '답안지';
+    if(review){
+      var right = 0, wrong = 0, blank = 0;
+      exam.list.forEach(function(q, i){
+        var a = exam.answers[i];
+        if(a === null) blank++;
+        else if(a === q.a) right++;
+        else wrong++;
+      });
+      omrSub.textContent = '45문항 · 정답 ' + right + ' · 오답 ' + wrong + ' · 미응답 ' + blank;
+      omrLegend.innerHTML = '<span class="lg ok"></span>정답 <span class="lg no"></span>오답 <span class="lg"></span>미응답';
+    } else {
+      omrSub.textContent = n + ' / ' + exam.list.length + '문항 답함 · 남은 시간 ' + examRemainText(exam.startedAt);
+      omrLegend.innerHTML = '<span class="lg done"></span>답함 <span class="lg"></span>안 함';
+    }
+    omrGrid.innerHTML = exam.list.map(function(q, i){
+      var a = exam.answers[i], cls = 'omr-b';
+      if(review){ cls += (a === null) ? ' none' : (a === q.a ? ' ok' : ' no'); }
+      else if(a !== null){ cls += ' done'; }
+      if(i === exam.i) cls += ' cur';
+      return '<button type="button" class="' + cls + '" data-oi="' + i + '" aria-label="' +
+        (i + 1) + '번 ' + (a === null ? '미응답' : '답함') + '">' + (i + 1) + '</button>';
+    }).join('');
+    omrWarn.hidden = true;
+    omrWarn.textContent = '';
+    omrSubmit.hidden = review;
+    omrSubmit.textContent = '채점하기';
+    omrConfirming = false;
+  }
+  function openOmr(withConfirm){
+    if(!exam) return;
+    renderOmr();
+    omrSheet.hidden = false;
+    if(withConfirm && exam.mode === 'exam') askSubmit();
+  }
+  function closeOmr(){ omrSheet.hidden = true; omrConfirming = false; }
+  function askSubmit(){
+    if(!exam || exam.mode !== 'exam') return;
+    var left = exam.list.length - examAnsweredCount(exam);
+    omrConfirming = true;
+    omrWarn.hidden = false;
+    omrWarn.textContent = left
+      ? ('아직 ' + left + '문항이 비어 있습니다. 비운 채로 채점하면 그 문항은 오답으로 담깁니다. 한 번 더 누르면 채점합니다.')
+      : '모두 답했습니다. 한 번 더 누르면 채점하고 해설이 열립니다.';
+    omrSubmit.textContent = left ? '비운 채로 채점하기' : '채점하기';
+  }
+
+  /* ---------- 시험 고르기 시트 ---------- */
+  function openExamSheet(){
+    renderExamSheet();
+    examSheet.hidden = false;
+  }
+  function closeExamSheet(){ examSheet.hidden = true; }
+  function renderExamSheet(){
+    var gi = examSetup.grade, round = examSetup.round;
+    var g = examGrade(gi);
+    if(g.rounds.indexOf(round) < 0){
+      round = (g.rounds.indexOf('6월') > -1) ? '6월' : g.rounds[0];
+      examSetup.round = round;
+    }
+    exGradeSeg.innerHTML = EXAM_GRADES.map(function(gr, i){
+      return '<button type="button" data-eg="' + i + '" class="' + (i === gi ? 'on' : '') + '">' + gr.id + '</button>';
+    }).join('');
+    exRoundSeg.innerHTML = g.rounds.map(function(r){
+      return '<button type="button" data-er="' + r + '" class="' + (r === round ? 'on' : '') + '">' + r + '</button>';
+    }).join('');
+    var pct = examAchievedPct(gi, round);
+    exSumTitle.textContent = examLabel(gi, round);
+    exSumSub.textContent = examRoundSub(gi, round);
+    exBarD.style.width = pct + '%';
+    exBarB.style.width = (100 - pct) + '%';
+    exSumRatio.textContent = '기본 ' + (100 - pct) + '% · 심화 ' + pct + '% · 45문항 · 80분';
+    savedExam = loadSavedExam();
+    if(savedExam){
+      exResume.hidden = false;
+      exResumeMeta.textContent = savedExam.label + ' · ' + examAnsweredCount(savedExam) + '/' + savedExam.list.length +
+        ' · 남은 ' + examRemainText(savedExam.startedAt);
+    } else {
+      exResume.hidden = true;
+    }
+  }
+
+  /* ---------- 시험 화면 이벤트 ---------- */
+  exGradeSeg.addEventListener('click', function(e){
+    var b = e.target.closest('[data-eg]');
+    if(!b) return;
+    examSetup.grade = parseInt(b.getAttribute('data-eg'), 10);
+    renderExamSheet();
+  });
+  exRoundSeg.addEventListener('click', function(e){
+    var b = e.target.closest('[data-er]');
+    if(!b) return;
+    examSetup.round = b.getAttribute('data-er');
+    renderExamSheet();
+  });
+  $('exStartBtn').addEventListener('click', function(){ unlockAudio(); startExam(examSetup.grade, examSetup.round); });
+  $('exSheetClose').addEventListener('click', closeExamSheet);
+  exResumeGo.addEventListener('click', function(){ unlockAudio(); resumeExam(); });
+  exResumeDrop.addEventListener('click', function(){
+    clearSavedExam();
+    savedExam = null;
+    renderExamSheet();
+    toast('새 모의고사로 시작합니다.');
+  });
+  exPrev.addEventListener('click', function(){
+    if(!exam || exam.i === 0) return;
+    exam.i--;
+    renderExamQuestion();
+    window.scrollTo(0, 0);
+  });
+  exNext.addEventListener('click', function(){
+    if(!exam) return;
+    if(exam.i >= exam.list.length - 1){
+      if(exam.mode === 'review'){ stopExamTimer(); showView('result'); return; }
+      openOmr(true);
+      return;
+    }
+    exam.i++;
+    renderExamQuestion();
+    window.scrollTo(0, 0);
+  });
+  exOmrBtn.addEventListener('click', function(){ openOmr(false); });
+  omrGrid.addEventListener('click', function(e){
+    var b = e.target.closest('[data-oi]');
+    if(!b || !exam) return;
+    exam.i = parseInt(b.getAttribute('data-oi'), 10);
+    closeOmr();
+    renderExamQuestion();
+    window.scrollTo(0, 0);
+  });
+  $('omrClose').addEventListener('click', closeOmr);
+  omrSubmit.addEventListener('click', function(){
+    if(!exam || exam.mode !== 'exam') return;
+    if(!omrConfirming){ askSubmit(); return; }
+    submitExam(false);
+  });
+  exExpand.addEventListener('click', function(){
+    var open = exPassage.classList.toggle('expanded');
+    exExpand.textContent = open ? '접기' : '전체 보기';
+  });
+  exQuit.addEventListener('click', function(){
+    if(exam && exam.mode === 'review'){
+      stopExamTimer();
+      showView('result');
+      return;
+    }
+    if(exam && !exam.submitted){
+      stopExamTimer();
+      saveExamState();
+      savedExam = loadSavedExam();
+    }
+    exam = null;
+    showView('home');
+    renderHome();
+    toast('모의고사를 잠시 내려놓았습니다. 이어서 풀 수 있어요.');
+  });
+  reviewBtn.addEventListener('click', function(){ openExamReview(); });
 
   /* ---------- 효과음 버튼 ---------- */
   var soundBtns = [$('soundBtn'), $('soundBtn2')].filter(Boolean);
@@ -5424,9 +6329,12 @@ const STUDY = [
 
   /* ---------- 홈 CTA ---------- */
   var ctaStart = $('ctaStart');
-  if(ctaStart) ctaStart.addEventListener('click', function(){ unlockAudio(); startMock(); });
+  if(ctaStart) ctaStart.addEventListener('click', function(){ unlockAudio(); openExamSheet(); });
 
   /* ---------- 시작 ---------- */
+  savedExam = loadSavedExam();
+  if(!savedExam) clearSavedExam();
+  if(reviewBtn) reviewBtn.hidden = true;
   renderHome();
   renderSound();
   renderLevelSeg();
