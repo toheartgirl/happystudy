@@ -415,7 +415,8 @@ body[data-screen="race"] #countdown.on{display:flex}
 @keyframes cdPopGo{0%{transform:scale(.45);opacity:0}14%{transform:scale(1.18);opacity:1}26%{transform:scale(1)}72%{transform:scale(1.04);opacity:1}100%{transform:scale(1.25);opacity:0}}
 
 /* ---------- 콤보 축하: 콘페티 · 대형 배너 ---------- */
-#confetti{position:fixed;inset:0;z-index:15;display:none;pointer-events:none;overflow:hidden}
+/* 콘페티는 답 버튼 패널(z-index 12)보다 아래, 3D 도로 위에 그린다 → 숫자를 절대 가리지 않는다 */
+#confetti{position:fixed;left:0;right:0;top:0;height:100%;z-index:9;display:none;pointer-events:none;overflow:hidden}
 body[data-screen="race"] #confetti{display:block}
 .cfp{
   position:absolute;top:0;left:0;width:9px;height:15px;border-radius:2px;opacity:0;
@@ -1404,7 +1405,7 @@ var DICT={
   lab_kind:['Question Type','문제 종류'],
   lab_level:['Difficulty','문제 수준'],
   lab_speed:['Gate Speed','문제 속도'],
-  rule_combo:['<b>Combo Bonus</b> 5·10·20·50·80·100 streak → −5·−10·−20·−30·−60·−100s<br><b>Pause</b> 1 per 10-streak','<b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회'],
+  rule_combo:['<b>Combo Bonus</b> 2s off per 10-streak (max −20s)<br><b>Pause</b> 1 per 10-streak','<b>콤보 보너스</b> 10연속마다 −2초 (최대 −20초)<br><b>일시정지</b> 10·20·30… 콤보당 1회'],
   rule_t60:['<b>TIME 60s</b> Clear as many gates as you can in 60s · 1 correct = 1 gate · Wrong −1s<br><b>Bonus mode</b> No car or color unlocks (unlock in HALF/FULL)','<b>타임 60초</b> 60초 동안 게이트 최대한 많이 · 정답 1개 = 게이트 1개 · 틀리면 −1초<br><b>보너스 모드</b> 차·색상 오픈 없음 (하프·풀에서 해금)'],
   /* ---------- ⚙️ 설정 ---------- */
   set_title:['⚙️ SETTINGS','⚙️ 소리 · 진동 설정'],
@@ -2653,7 +2654,8 @@ var Snd={
   },
   /* 10·20콤보: 입모양 '와우' 포먼트 글라이드 */
   /* 실제 사람 목소리 "Wow!" MP3 (sfx/wow.mp3 · sfx/wow_big.mp3) */
-  wowSrc:{ mid:'sfx/wow.mp3', big:'sfx/wow_big.mp3' },
+  /* 실제 사람 목소리 "Wow!" — edge-tts 신경망 음성으로 새로 구운 파일(이전 합성 노이즈 파일 폐기) */
+  wowSrc:{ mid:'sfx/voice_wow.mp3', big:'sfx/voice_wow_big.mp3' },
   preloadWow:function(){
     if(!this.ctx) return;
     for(var k in this.wowSrc){
@@ -2731,6 +2733,7 @@ var Snd={
       this.tone(note[i]/2,t+i*0.11,0.7,'sine',0.10);
     }
     /* 실제 관중 환호성(MP3)이 주인공 — 합성 함성은 쓰지 않는다 */
+    this.wow(2);                    /* 결승 순간에도 사람 목소리 "와우!" */
     this.playCrowd('big',1.0);
     this.fanfare(5);
     this.fireworkSound(t+0.15,0.20);
@@ -2740,7 +2743,8 @@ var Snd={
   /* ================================================================
      실제 관중 환호성 · 박수 MP3 (sfx/*.mp3)
      ================================================================ */
-  cheerSrc:{ mid:'sfx/cheer_mid.mp3', big:'sfx/cheer_big.mp3' },
+  /* 관중 함성 — 여러 사람 목소리("Woohoo! Yeah! Amazing!")가 주인공, 박수는 배경 */
+  cheerSrc:{ mid:'sfx/voice_cheer_mid.mp3', big:'sfx/voice_cheer_big.mp3' },
   /* 첫 탭에서 바로 디코드해 두고, 콤보 순간에는 지연 없이 터뜨린다 */
   preloadCheer:function(){
     if(!this.ctx) return;
@@ -5189,7 +5193,22 @@ var S={
   wrongLog:[], turbo:0, cdStep:0, cheerCount:0
 };
 var SPEED=SPEEDS.mid;
-var COMBO_BONUS={ 5:5, 10:10, 20:20, 50:30, 80:60, 100:100 };
+/* 콤보 보너스: 10연속마다 −2초 (5 → −1초 · 50 → −10초 · 100연속 총 −20초)
+   · 주행 시간의 35%를 넘지 않게 막고, 최종 기록은 1초 아래로 내려가지 않는다 */
+var COMBO_BONUS_RATE=0.2;        /* 콤보 1당 0.2초 */
+var COMBO_BONUS_CAP=0.35;        /* 주행 시간 대비 보너스 상한(비율) */
+var COMBO_BONUS={};              /* 마일스톤 → 그 시점의 누적 보너스(초) */
+(function(){ var ms=[5,10,20,50,80,100],i; for(i=0;i<ms.length;i++) COMBO_BONUS[ms[i]]=Math.round(ms[i]*COMBO_BONUS_RATE*10)/10; })();
+function comboBonusFor(combo,elapsed){
+  var raw=Math.max(0,(combo||0)*COMBO_BONUS_RATE);
+  var cap=Math.max(0,(elapsed||0)*COMBO_BONUS_CAP);
+  return Math.round(Math.min(raw,cap)*10)/10;
+}
+/* 최종 기록 = 주행 + 오답 벌점 − 콤보 보너스 (정상 완주는 1초 밑으로 안 내려감) */
+function netTimeOf(elapsed,pen,bonus){
+  var e=elapsed||0, v=e+(pen||0)-(bonus||0);
+  return Math.max(e>0?1:0,v);
+}
 var CD_TOTAL=1.72, CD_STEP=0.55;   /* 3 · 2 · 1 · GO! 총 1.7초 */
 
 
@@ -6917,7 +6936,8 @@ function logWrong(g,idx){
 function checkCombo(){
   var b=COMBO_BONUS[S.combo];
   if(b){
-    if(!isTime60()) S.bonus+=b;      /* 타임어택은 시간이 줄어드는 모드 — 콤보 초 보너스 없음 */
+    /* 타임어택은 시간이 줄어드는 모드 — 콤보 초 보너스 없음 */
+    if(!isTime60()) S.bonus=Math.max(S.bonus,comboBonusFor(S.combo,S.elapsed));
     var cbo=S.combo;
     celebrateCombo(cbo,b);
     var chip=$('#hBonus');
@@ -6963,10 +6983,9 @@ function celebrateCombo(cbo,b){
   hap('combo5');   /* 5·10·20·50·80·100 모두 같은 일곱 박 리듬 */
   /* 100콤보는 바로 결승 연출(Snd.finish)이 이어서 환호성을 터뜨린다 → 소리 중복 방지 */
   if(cbo<100){
-    if(cbo===10||cbo===20){
-      Snd.wow(cbo>=20?2:1);            /* 진짜 사람 목소리 "와우!" */
-      Snd.celebrate(tier,0.55);        /* 그 아래로 관중 소리는 조금만 */
-    } else Snd.celebrate(tier);
+    /* 모든 마일스톤에 진짜 사람 목소리("와우!")를 올리고 관중 함성은 그 아래로 */
+    Snd.wow(cbo>=20?2:1);
+    Snd.celebrate(tier, cbo>=50?0.70:(cbo>=10?0.55:0.60));
   }
   if(cbo>=80) spawnFireworks();
   duckBgm(cbo>=50?2.6:2.0);
@@ -7021,6 +7040,14 @@ function burstConfetti(n){
   var root=$('#confetti');
   if(!root) return;
   var vw=window.innerWidth||360, vh=window.innerHeight||720;
+  /* 답 버튼 패널 위쪽까지만 뿌린다 — 숫자 위로 꽃가루가 절대 내려오지 않게 */
+  var floorY=vh;
+  var panel=$('#ansPanel');
+  if(panel){
+    var pr=panel.getBoundingClientRect();
+    if(pr && pr.height>8) floorY=Math.min(floorY,Math.max(vh*0.42,pr.top-4));
+  }
+  root.style.height=Math.max(120,Math.round(floorY))+'px';
   n=Math.max(6,n||40);
   for(var i=0;i<n;i++){
     (function(k){
@@ -7028,12 +7055,14 @@ function burstConfetti(n){
       var el=document.createElement('i');
       el.className='cfp';
       el.style.left=(side<0?-10:vw+10)+'px';
-      el.style.top=(vh*(0.28+0.36*Math.random()))+'px';
+      var y0=Math.min(vh*(0.28+0.36*Math.random()),Math.max(8,floorY-26));
+      el.style.top=y0+'px';
       el.style.background=CONF_COLS[k%CONF_COLS.length];
       el.style.setProperty('--x0',(-side*vw*0.02).toFixed(0)+'px');
       el.style.setProperty('--y0',(-vh*0.03).toFixed(0)+'px');
       el.style.setProperty('--dx',(-side*vw*(0.16+0.62*Math.random())).toFixed(0)+'px');
-      el.style.setProperty('--dy',(vh*(0.12+0.46*Math.random())).toFixed(0)+'px');
+      var dyMax=Math.max(10,floorY-y0-16);
+      el.style.setProperty('--dy',Math.min(vh*(0.12+0.46*Math.random()),dyMax).toFixed(0)+'px');
       el.style.setProperty('--rot',(Math.random()*1080-540).toFixed(0)+'deg');
       el.style.setProperty('--d',(0.95+Math.random()*0.65).toFixed(2)+'s');
       if(k%3===0) el.style.borderRadius='50%';
@@ -7043,7 +7072,7 @@ function burstConfetti(n){
     })(i);
   }
 }
-function clearConfetti(){ var r=$('#confetti'); if(r) r.innerHTML=''; }
+function clearConfetti(){ var r=$('#confetti'); if(r){ r.innerHTML=''; r.style.height=''; } }
 var banT=null;
 function bigBanner(title,sub,ms,champ){
   var b=$('#bigBan');
@@ -7143,7 +7172,8 @@ function celebrateFinish(){
   if(S.phase!=='run') return;
   S.phase='finish';
   S.finalElapsed=S.elapsed;
-  S.finalBonus=S.bonus;
+  /* 보너스는 주행 시간의 35%까지만 인정 — 0:00.0 같은 기록은 나오지 않는다 */
+  S.finalBonus=Math.min(S.bonus,Math.max(0,S.elapsed*COMBO_BONUS_CAP));
   S.finalPen=S.pen;
   S.finalWrongs=S.wrongs;
   S.finalCombo=S.bestCombo;
@@ -7187,7 +7217,7 @@ function crossFinishLine(){
   try{ Snd.playCrowd('big',1.0); }catch(e){}
   duckBgm(3.4);
   hap('finish');
-  var net=S.finalElapsed+(S.finalPen||0)-(S.finalBonus||0);
+  var net=netTimeOf(S.finalElapsed,S.finalPen,S.finalBonus);
   bigBanner(L('🏆 FINISH!','🏆 완주!'), L('Official time ','공식 기록 ')+fmtT(net), 4200, true);
 }
 
@@ -7419,7 +7449,7 @@ function showResult(repaint){
   var elapsed=S.finalElapsed||S.elapsed;
   var bonus=S.finalBonus||0;
   var pen=S.finalPen||0;
-  var net=Math.max(0,elapsed+pen-bonus);
+  var net=netTimeOf(elapsed,pen,bonus);
   $('#rNet').textContent=fmtT(net);
   $('#rElapsed').textContent=fmtT(elapsed);
   $('#rPen').textContent=tf('res_pen',(S.finalWrongs||0),Math.round(pen));
@@ -10115,7 +10145,9 @@ function init(){
       return Snd.lastCheer;
     },
     peak:function(reset){ var p=Snd.peak(); var m=Snd.pmax||0; if(reset) Snd.pmax=0; return { now:p, max:Math.round(m*1000)/1000 }; },
-    bonusTable:function(){ var o={}; for(var k in COMBO_BONUS) o[k]=COMBO_BONUS[k]; return o; },
+    bonusTable:function(){ var o={}; for(var k in COMBO_BONUS) o[k]=COMBO_BONUS[k]; o.rate=COMBO_BONUS_RATE; o.cap=COMBO_BONUS_CAP; return o; },
+    bonusFor:function(combo,elapsed){ return comboBonusFor(combo,elapsed); },
+    netFor:function(elapsed,pen,bonus){ return netTimeOf(elapsed,pen,bonus); },
     garage:function(){
       return { cars:CAR_TYPES.map(function(c,i){ return { id:c.id, label:c.label, unlocked:carUnlocked(c), threshold:carThreshold(i), colors:colorsOnIdx(i), colorsMax:COLORS.length }; }),
                colors:COLORS.map(function(c){ return { id:c.id, label:c.label }; }),
