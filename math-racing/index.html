@@ -32,6 +32,7 @@
 @font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
 @font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabolditalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
 @font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-blackitalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+
 /* 상단 예약 슬롯(타이틀 바 → 나중에 AdMob 배너) 높이. 이 값만 50px로 고정한다. */
 :root{--adH:50px}
 *{box-sizing:border-box}
@@ -2013,17 +2014,51 @@ function nextTitle(){
   for(var i=0;i<TITLES.length;i++) if(!titleUnlocked(TITLES[i])) return TITLES[i];
   return null;
 }
+/* seg = 초당 세그먼트(주행 속도) · gap = 게이트 사이 거리(세그먼트)
+   win = 0콤보일 때 게이트에서 다음 게이트까지 걸리는 시간(초).
+   0콤보 느림 30 · 보통 15 · 빠름 9초 → 10콤보 최고속(+50%) 20 · 10 · 6초 */
 var SPEEDS={
-  low:  { id:'low',  label:'Slow',   name:'Slow',   seg:3.5, gap:56, accel:1.09 },
-  mid:  { id:'mid',  label:'Normal', name:'Normal', seg:5.0, gap:54, accel:1.56 },
-  high: { id:'high', label:'Fast',   name:'Fast',   seg:8.0, gap:56, accel:2.50 }
+  low:  { id:'low',  label:'Slow',   name:'Slow',   seg:45,  gap:1350, win:30.0, accel:16 },
+  mid:  { id:'mid',  label:'Normal', name:'Normal', seg:72,  gap:1080, win:15.0, accel:24 },
+  high: { id:'high', label:'Fast',   name:'Fast',   seg:100, gap:900,  win:9.0,  accel:32 }
 };
-/* 출발·재출발 가속: 정지한 자리에서 다음 게이트까지 크루즈 속도를 서서히 올린다.
-   RAMP_MIN = 출발 순간 속도(크루즈 대비), 도착(게이트)에서 100%가 된다.
-   곡선은 1-(1-p)^2 — 초반에 힘 있게 붙고 끝에서 부드럽게 만나는 실제 차의 가속 느낌. */
+/* 출발·재출발 가속: 정지한 자리에서 RAMP_SEC 초 안에 크루즈 100%까지 올린다.
+   RAMP_MIN = 출발 순간 속도(크루즈 대비). 곡선은 1-(1-p)^2 — 초반에 힘 있게 붙고
+   끝에서 부드럽게 만나는 실제 차의 가속 느낌. (예전에는 '다음 게이트까지' 거리 전체에
+   걸쳐 올려서 출발이 10초 넘게 느릿했다 — 이제 시간 기준이라 2초면 붙는다) */
 var RAMP_MIN=0.18;
 var RAMP_CURVE=2.0;
-var KMH=45;
+var RAMP_SEC={ launch:2.0, resume:1.9 };
+/* 연속 정답(콤보) 가속: 콤보 1당 +1.7%, 최대 +35%까지 기본 주행 속도 자체가 올라간다.
+   틀리거나 멈추면 콤보가 0으로 돌아가 서서히 원래 속도로 내려온다. */
+var COMBO_PER=0.05;
+var COMBO_MAX=0.50;         /* 10콤보에서 최고속(+50%) — 그 뒤로는 더 빨라지지 않고 유지 */
+var COMBO_EASE_UP=4.5;      /* 올라갈 때 1초당 접근률(약 0.5초에 붙는다) */
+var COMBO_EASE_DN=7.0;      /* 내려올 때 */
+/* 정답 순간 부스트: SURGE_T 초 동안 밀어 주고, 끝에서 기울기 0으로 잦아들어
+   '게이트 지나면 뚝 느려지는' 느낌이 없다. SURGE_SHOW는 계기판 표시용(최대 +32%). */
+var SURGE_T=0.85;
+var SURGE_A=0.0;            /* 위치를 미는 부스터는 게이트 대시가 담당(간격 시간이 정확해야 함) */
+var SURGE_SHOW=0.18;
+/* 정답 직후 부스터 대시(방금 푼 게이트까지 슈웅) 길이 — 짧으면 순간이동처럼 보인다 */
+var WARP_T=0.42;
+/* km/h = 세그먼트/초 × KMH → 보통 260km/h · 빠름 338km/h · 느림 182km/h
+   (콤보 최고속이면 보통 359km/h — 계기판·게이트 거리 표시도 같은 기준을 쓴다) */
+var KMH=3.6;
+var M_PER_SEG=1;            /* 1세그먼트 = 1m — 속도계와 거리 표시가 같은 척도 */
+/* 그 순간의 크루즈 속도(콤보 가속 포함) */
+function comboWant(){ return Math.min(COMBO_MAX,Math.max(0,(S.combo||0))*COMBO_PER); }
+function cruiseNow(){ var base=(SPEED&&SPEED.seg)?SPEED.seg:SPEEDS.mid.seg; return base*(1+(S.comboBoost||0)); }
+function stepComboBoost(dt){
+  var want=comboWant(), cb=S.comboBoost||0;
+  var k=Math.min(1,(want>cb?COMBO_EASE_UP:COMBO_EASE_DN)*(dt||0));
+  cb+=(want-cb)*k;
+  if(Math.abs(want-cb)<0.002) cb=want;
+  S.comboBoost=cb;
+}
+function surgeK(){ return (S.surge>0)?clamp(S.surge/SURGE_T,0,1):0; }
+function surgeBoost(){ var k=surgeK(); return SURGE_A*k*k; }   /* 도로 진행 속도 배수 */
+function surgeShow(){ var k=surgeK(); return SURGE_SHOW*k*k; } /* 계기판 표시 배수 */
 function carOf(id){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===id) return CAR_TYPES[i]; return CAR_TYPES[0]; }
 function colorOf(id){ for(var i=0;i<COLORS.length;i++) if(COLORS[i].id===id) return COLORS[i]; return COLORS[0]; }
 function speedOf(id){ return SPEEDS[id]||SPEEDS.mid; }
@@ -3029,8 +3064,10 @@ function bgmTick(){}
    트랙 · 3D 원근 렌더러
    ================================================================ */
 var SEG=200, ROAD_W=2000, CAM_H=1050, DRAW=170, FOV=100;
+/* 트랙 길이: 게이트 간격이 10배 넓어져(약 540조각) 100게이트가 들어가려면
+   세그먼트도 그만큼 길어야 한다(54,000~56,000 + 결승 여유). */
+var TRACK_SEGS=150000;
 var camDepth=1/Math.tan((FOV/2)*Math.PI/180);
-var TRACK_SEGS=5800;
 /* ================================================================
    배경 100 프리셋 · 장면(약 10초) 배치 · 직선/급커브 도로
    ================================================================ */
@@ -3394,6 +3431,8 @@ function layoutScenes(endSeg){
   BIOME_A.push(a);
   BIOME_A.push(TRACK_SEGS);
   SCENE_XF=Math.max(8, Math.min(26, Math.round(scnLen*0.32)));
+  UP_SCENES.length=0;
+  for(var q=0;q<SCENES.length;q++) if(PRESETS[SCENES[q].pi].up) UP_SCENES.push(q);
 }
 function sceneIdxAt(seg){
   var lo=0, hi=SCENES.length-1;
@@ -3426,18 +3465,21 @@ function tunnelW(i){
   return clamp(Math.min((i-s.a)/12,(s.b-i)/12),0,1);
 }
 function zoneOf(i){ return sceneFamAt(i); }
+/* 고도가 있는 장면만 추려 둔다 — 트랙이 길어져도(58,000조각) 트랙 생성이 느려지지 않게 */
+var UP_SCENES=[];
 function elevAt(i){
   var y=620*Math.sin(i*0.0041+0.4)+340*Math.sin(i*0.0113+1.9)+150*Math.sin(i*0.0271+0.6);
-  for(var k=0;k<SCENES.length;k++){
-    var up=PRESETS[SCENES[k].pi].up;
-    if(!up) continue;
-    var w=winAt(i,k);
-    if(w>0) y+=up*w;
+  var k=0;
+  for(;k<UP_SCENES.length;k++){
+    var win=winAt(i,UP_SCENES[k]);
+    if(win>0) y+=PRESETS[SCENES[UP_SCENES[k]].pi].up*win;
   }
   return y;
 }
-/* 직선 → 좌커브 → 직선 → 우커브 … 확실하게 휘는 구간 */
-var CURVE_MAX=22;
+/* 직선 → 좌커브 → 직선 → 우커브 … 확실히 휘는 구간
+   · CURVE_MAX는 세그먼트당 옆 이동량(월드 단위). 주행 속도가 10배가 되었으니
+     같은 '초당 휨'을 위해 1/10로 내렸다(도로 모양·카메라 흔들림은 예전과 동일). */
+var CURVE_MAX=2.2;
 function curveAt(i){
   var L=Math.max(26, Math.round(SPEED.seg*8));      /* 한 구간 약 8초 */
   var sec=Math.floor(i/L), t=(i-sec*L)/L;
@@ -3449,20 +3491,36 @@ function curveAt(i){
   return dir*CURVE_MAX*prof*prof;                    /* 크게 휘는 곡선 */
 }
 var segs=[];
+/* 장면 색은 장면마다 한 번만 만들어 세그먼트가 공유한다(트랙 13만조각 대비) */
+var SEGPAL={};
+function segPal(pi){
+  var o=SEGPAL[pi]; if(o) return o;
+  var P1=PRESETS[pi];
+  o={ gcol:[P1.ground[0],P1.ground[1]], rcol:[P1.road[0],P1.road[1]],
+      rmb:[P1.rumble[0],P1.rumble[1]], lane:P1.lane };
+  SEGPAL[pi]=o; return o;
+}
 function buildTrack(){
   var end=(S.finishSeg||TRACK_SEGS-60);
   layoutScenes(end);
   segs.length=0;
   for(var i=0;i<TRACK_SEGS;i++){
-    var mx=biomeMix(i), A=PRESETS[SCENES[mx.a].pi], B=PRESETS[SCENES[mx.b].pi], t=mx.t;
+    var mx=biomeMix(i), sA=SCENES[mx.a], sB=SCENES[mx.b], t=mx.t;
     var cur=PRESETS[SCENES[t<0.5?mx.a:mx.b].pi];
+    var pal;
+    if(t<=0) pal=segPal(sA.pi);
+    else if(t>=1) pal=segPal(sB.pi);
+    else {
+      var A=PRESETS[sA.pi], B=PRESETS[sB.pi];
+      pal={ gcol:[mixHex(A.ground[0],B.ground[0],t), mixHex(A.ground[1],B.ground[1],t)],
+            rcol:[mixHex(A.road[0],B.road[0],t), mixHex(A.road[1],B.road[1],t)],
+            rmb:[mixHex(A.rumble[0],B.rumble[0],t), mixHex(A.rumble[1],B.rumble[1],t)],
+            lane:mixHex(A.lane,B.lane,t) };
+    }
     segs.push({
       i:i, curve:curveAt(i), y:elevAt(i),
       biome:cur.fam, pi:cur.i,
-      gcol:[mixHex(A.ground[0],B.ground[0],t), mixHex(A.ground[1],B.ground[1],t)],
-      rcol:[mixHex(A.road[0],B.road[0],t), mixHex(A.road[1],B.road[1],t)],
-      rmb:[mixHex(A.rumble[0],B.rumble[0],t), mixHex(A.rumble[1],B.rumble[1],t)],
-      lane:mixHex(A.lane,B.lane,t),
+      gcol:pal.gcol, rcol:pal.rcol, rmb:pal.rmb, lane:pal.lane,
       p1:null, p2:null, clip:0
     });
   }
@@ -5214,7 +5272,7 @@ var S={
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
   pauseCharges:0, pauseUsed:0,
   pen:0, wrongs:0, finalPen:0, finalWrongs:0, surge:0, biomeIdx:-1, warpD:0, warpD0:0, warpDt:0, warpDone:0, celebrate:0, boostRate:0,
-  rampOn:false, rampFrom:0, rampTo:0, rampTag:'',
+  rampOn:false, rampFrom:0, rampTo:0, rampTag:'', rampT:0, comboBoost:0, warpV:0,
   wrongLog:[], turbo:0, cdStep:0, cheerCount:0
 };
 var SPEED=SPEEDS.mid;
@@ -6350,7 +6408,7 @@ function drawScene(t){
     ctx.fillStyle=wg2; ctx.fillRect(W*0.80,0,W*0.20,H);
   }
   drawAtmos(t,baseIdx);
-  drawSpeedLines(t,sp);
+  drawSpeedLines(t,clamp(sp+(S.warpD>0?0.85:0),0,1.4));
   drawSurge();
   /* 은은한 비네트로 시선 집중 */
   if(!VG || VGW!==W || VGH!==H){
@@ -6446,7 +6504,7 @@ function drawSpeedLines(t,sp){
 /* 정답 순간의 터보 돌진 연출 */
 function drawSurge(){
   if(!S.surge||S.surge<=0) return;
-  var k=clamp(S.surge/0.30,0,1);
+  var k=clamp(S.surge/(SURGE_T*0.45),0,1);   /* 연출은 부스트 앞부분만 짧게 */
   ctx.save();
   ctx.globalCompositeOperation='lighter';
   glow(W*0.5,H*0.52,H*0.66,'rgba(190,245,255,'+(0.20*k)+')','rgba(120,200,255,0)');
@@ -6743,7 +6801,45 @@ function drawPlayerCar(t){
     ctx.restore();
   }
   if(jolt>0) drawJoltDust(cx,by,w,jolt,t);
+  if(S.warpD>0) drawBoostFlame(cx,by,w,t);        /* 부스터 대시: 배기구 불꽃 */
   paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05, brake:P.brake, t:t });
+}
+
+/* 정답 직후 부스터 대시 — 차 뒤 배기구에서 청록 불꽃이 좌우로 터진다 */
+function drawBoostFlame(cx,by,w,t){
+  var k=clamp((S.warpV||0)/Math.max(1,cruiseNow()*1.2),0,1);
+  if(k<=0.02) return;
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  /* 차체 뒤 잔불 */
+  glow(cx,by-w*0.26,w*1.18,'rgba(150,235,255,'+(0.55*k)+')','rgba(60,140,255,0)');
+  for(var s=-1;s<=1;s+=2){
+    var ex=cx+s*w*0.56, ey=by-w*0.10;
+    var fl=w*(0.36+0.10*Math.sin(t*44+s));
+    var tx=ex+s*w*0.46, ty=ey-fl*0.52;
+    var g=ctx.createLinearGradient(ex,ey,tx,ty);
+    g.addColorStop(0,'rgba(255,255,255,'+k+')');
+    g.addColorStop(0.45,'rgba(120,235,255,'+(0.92*k)+')');
+    g.addColorStop(1,'rgba(40,120,255,'+(0.18*k)+')');
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.moveTo(ex,ey+w*0.13);
+    ctx.quadraticCurveTo(ex+s*w*0.38,ey-fl*0.30,tx,ty);
+    ctx.quadraticCurveTo(ex+s*w*0.30,ey+fl*0.14,ex,ey-w*0.13);
+    ctx.closePath(); ctx.fill();
+    /* 심지(백색 코어) */
+    ctx.strokeStyle='rgba(255,255,255,'+(0.85*k)+')';
+    ctx.lineWidth=Math.max(1.3,w*0.022);
+    ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(ex,ey);
+    ctx.quadraticCurveTo(ex+s*w*0.26,ey-fl*0.20,tx-s*w*0.03,ty+fl*0.06);
+    ctx.stroke();
+  }
+  /* 출발 순간 섬광 */
+  var fl2=clamp(1-(S.warpDt||0)/0.12,0,1);
+  if(fl2>0) glow(cx,by-w*0.10,w*0.95,'rgba(255,255,255,'+(0.55*fl2)+')','rgba(180,240,255,0)');
+  ctx.restore();
 }
 
 /* ================================================================
@@ -6761,7 +6857,12 @@ var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 *
 function gateTotal(){ return (CFG.course==='50')?50:100; }
 function isTime60(){ return CFG.course==='time60'; }
 function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
-function gateSeg(i){ return Math.round(SPEED.gap+6+(i-1)*SPEED.gap); }
+/* 게이트 사이 거리 = 한 번에 답할 수 있는 거리(gap). 방금 푼 게이트를 지나
+   다음 게이트 정지선까지 이 거리를 그대로 달린다 — 게이트당 30/15/9초(0콤보),
+   콤보가 차면 20/10/6초. gap은 처음 버전의 25배 가까이 길고 속도도 20배 넘게 빠르다. */
+function gateSeg(i){ return Math.round(6+i*SPEED.gap); }
+/* 정지 지점은 시간이 아니라 거리로 고정 — 어떤 속도에서도 게이트가 같은 크기로 보이는 자리 */
+var HOLD_BACK_SEG=26;
 
 /* 타임어택용: 다음 게이트를 만들어 뒤에 붙인다 — 60초 동안 게이트가 끊기지 않는다 */
 function addGates(n){
@@ -6779,7 +6880,7 @@ function addGates(n){
 function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
-  S.holdBack=Math.round(SPEED.seg*2.6*SEG);   /* 정지 지점: 게이트 약 2.6초 앞 */
+  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 약 2.6도로폭 앞 */
   if(isTime60()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
@@ -6806,8 +6907,8 @@ function startRace(){
   S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
-  S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
-  S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag='';
+  S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0; S.warpV=0;
+  S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag=''; S.rampT=0; S.comboBoost=0;
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
@@ -6867,25 +6968,27 @@ function currentGate(){
   return (g&&!g.solved)?g:null;
 }
 
-/* 정답 직후: 다음 게이트가 코앞에 크게 보이도록 트랙 위 위치를 앞으로 당긴다 */
+/* 정답 직후: 방금 푼 게이트를 뚫고 지나가는 부스터 대시.
+   다음 게이트 직전으로 순간이동시키지 않고, '직전 게이트 + 6조각'까지만 앞으로 보낸다.
+   → 그러면 방금 푼 게이트부터 다음 게이트까지 전 구간을 그대로 달리므로
+     게이트 사이 시간과 콤보 가속이 자연스럽게 유지된다.
+   이미 그 지점을 지나쳤으면 워프하지 않고 그대로 주행한다. */
 function warpToNextGate(i){
-  if(!(i>=0)||i>=S.gates.length) return;
-  var nxt=S.gates[i];
-  var approach=Math.round(SPEED.seg*SEG*5.70);   /* 도착까지 약 5.7초 (이전 1.55초 → 접근 거리 2배) */
-  var want=nxt.z-S.holdBack-approach;
-  /* 직전 게이트를 지나친 뒤로는 착지하지 않는다(최소 8조각 여유) */
-  if(i>0){ var floorZ=S.gates[i-1].z+8*SEG; if(want<floorZ) want=floorZ; }
+  if(!(i>0)||i>S.gates.length) return;
+  var prev=S.gates[i-1];
+  if(!prev) return;
+  var want=prev.z+6*SEG;                  /* 방금 푼 게이트를 막 통과한 지점 */
   var d=want-P.z;
-  if(d>40){ S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; }
+  if(d>SEG*2){ S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; S.warpV=0; }
 }
 
 /* ── 출발·재출발 점진 가속 ───────────────────────────────────────
-   게이트에서 멈췄다가 다시 달릴 때 크루즈 속도로 곧바로 튀지 않고,
-   지금 자리에서 다음 게이트까지 속도를 서서히 올린다. 게이트에 닿을 때쯤
-   비로소 100%가 되므로, 다음 게이트에서 또 멈추면 끝까지 크루즈에 못 미친다. */
+   멈춰 있던 차가 크루즈 속도까지 올라가는 구간. 거리가 아니라 시간 기준이라
+   출발(GO) · 오답 뒤 · 정지 뒤 재출발 모두 2~2.3초면 100%에 붙는다.
+   거리 상한(S.rampTo)은 넘지 않는다 — 게이트를 지나쳐 가속하지 않는다. */
 function startRamp(fromZ,toZ,tag){
   if(!isFinite(fromZ)||!isFinite(toZ)||toZ-fromZ<SEG*4){ S.rampOn=false; return; }
-  S.rampFrom=fromZ; S.rampTo=toZ; S.rampOn=true; S.rampTag=tag||'';
+  S.rampFrom=fromZ; S.rampTo=toZ; S.rampOn=true; S.rampTag=tag||''; S.rampT=0;
 }
 /* 레이스 출발: 0 → 1번 게이트 */
 function startLaunchRamp(){
@@ -6896,18 +6999,22 @@ function startLaunchRamp(){
 function startResumeRamp(){
   var ng=S.gates[S.qIdx];
   var land=P.z+(S.warpD>0?S.warpD0:0);
-  P.speed=Math.min(P.speed,SPEED.seg*RAMP_MIN);
+  P.speed=Math.min(P.speed,cruiseNow()*RAMP_MIN);
   S.slowT=0;
   startRamp(land, ng?ng.z:(land+SPEED.seg*SEG*6), 'resume');
 }
 /* 그 순간의 목표 속도(세그먼트/초) */
 function rampTarget(){
-  if(!S.rampOn) return SPEED.seg;
+  var cruise=cruiseNow();
+  if(!S.rampOn) return cruise;
   var span=Math.max(SEG*4, S.rampTo-S.rampFrom);
-  var pr=clamp((P.z-S.rampFrom)/span,0,1);
-  if(pr>=1){ S.rampOn=false; return SPEED.seg; }
+  var pDist=clamp((P.z-S.rampFrom)/span,0,1);
+  var dur=RAMP_SEC[S.rampTag]||RAMP_SEC.launch;
+  var pTime=clamp((S.rampT||0)/dur,0,1);
+  var pr=Math.max(pDist,pTime);
+  if(pr>=1){ S.rampOn=false; return cruise; }
   var ease=1-Math.pow(1-pr,RAMP_CURVE);
-  return SPEED.seg*(RAMP_MIN+(1-RAMP_MIN)*ease);
+  return cruise*(RAMP_MIN+(1-RAMP_MIN)*ease);
 }
 
 /* 정답을 맞히면 그 자리에서 즉시 다음 게이트 문제로 넘어간다.
@@ -6925,7 +7032,7 @@ function answerTap(idx){
     var first=(g.attempts===0)&&S.hold===null;
     g.solved=true; g.pick=idx;
     g.shatter=performance.now();
-    S.surge=0.30;
+    S.surge=SURGE_T;
     if(first){ S.combo++; if(S.combo>S.bestCombo) S.bestCombo=S.combo; }
     else S.combo=0;
     var wasHeld=(S.hold!==null);
@@ -6967,7 +7074,7 @@ function answerTap(idx){
     logWrong(g,idx);
     wordMiss();
     /* 오답 임팩트: 크롤 속도로 뚝 떨어지고 2.2초에 걸쳐 천천히 회복 */
-    P.speed=SPEED.seg*0.18;
+    P.speed=cruiseNow()*0.18;
     S.slowT=2.2;
     S.jolt=0.55;
     P.brake=true;
@@ -7184,7 +7291,7 @@ function showProblem(){
   $('#qExpr').innerHTML=PG.toHTML(g.problem.tokens);
   fitExpr();
   if(tag){ tag.classList.remove('stopped'); tag.textContent=tf('qtag',g.g,PG.kindLabel(g.problem.kind)); }
-  $('#qDist').textContent=Math.max(0,Math.round((g.z-P.z)/SEG*20))+' m';
+  $('#qDist').textContent=Math.max(0,Math.round((g.z-P.z)/SEG*M_PER_SEG/10)*10)+' m';
   if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
   setState(T('qstate_run'));
   var box=$('#choices');
@@ -7307,6 +7414,8 @@ function update(dt){
   if(S.paused) return;
   if(S.surge>0) S.surge=Math.max(0,S.surge-dt);
   if(S.turbo>0) S.turbo=Math.max(0,S.turbo-dt);
+  if(S.rampOn) S.rampT=(S.rampT||0)+dt;
+  if(S.phase==='run') stepComboBoost(dt);
   if(S.phase==='count'){
     S.countT-=dt;
     var cel=CD_TOTAL-S.countT;
@@ -7360,22 +7469,32 @@ function update(dt){
     var target=rampTarget();
     if(S.hold!==null) P.speed=Math.max(0,P.speed-7*dt);
     else if(S.slowT>0){
-      /* 오답 임팩트: 크롤(18%)에서 2.2초 동안 크루즈까지 천천히 회복 */
+      /* 오답 임팩트: 크롤(18%)에서 2.2초 동안 크루즈까지 힘있게 회복 */
       S.slowT=Math.max(0,S.slowT-dt);
-      P.speed=target*(0.18+0.82*(1-S.slowT/2.2));
+      var rk=1-Math.pow(clamp(S.slowT/2.2,0,1),1.5);
+      P.speed=target*(0.18+0.82*rk);
     }
-    else if(P.speed<target) P.speed=Math.min(target,P.speed+SPEED.accel*dt);
+    else if(P.speed<target){
+      /* 목표가 오르면(출발·재출발·콤보 가속) 곧바로 붙는다 — 답답한 지연 없음 */
+      P.speed=Math.min(target,P.speed+Math.max(SPEED.accel,(target-P.speed)*9.0)*dt);
+    }
     else P.speed=Math.max(target,P.speed-SPEED.accel*0.8*dt);
-    var boost=S.surge>0?(S.surge/0.30)*0.95:0;
+    var boost=surgeBoost();
     P.z+=P.speed*SEG*dt*(1+boost);
     if(S.warpD>0){
+      /* 부스터 대시: 시작·끝 속도가 지금 크루즈와 같아서 덜컹임이 없는 속도 곡선.
+         속도(u) = 크루즈 × (1 + kk×(1-cos2πu)) — 가운데가 가장 빠르고
+         게이트를 뚫으며 자연스럽게 크루즈로 돌아온다. */
       S.warpDt+=dt;
-      var wp=Math.min(1,S.warpDt/0.26);
-      var we=1-Math.pow(1-wp,2.2);
-      var wt=S.warpD0*we;
+      var u=Math.min(1,S.warpDt/WARP_T);
+      var v0=Math.max(1,P.speed);
+      var kk=Math.max(0.4,(S.warpD0/SEG)/(v0*WARP_T)-1);
+      var pr=(u+kk*(u-Math.sin(2*Math.PI*u)/(2*Math.PI)))/(1+kk);
+      var wt=S.warpD0*pr;
       P.z+=wt-S.warpDone;
       S.warpDone=wt;
-      if(wp>=1) S.warpD=0;
+      S.warpV=v0*(1+kk*(1-Math.cos(2*Math.PI*u)));
+      if(u>=1){ S.warpD=0; S.warpV=0; }
     }
     if(S.hold!==null && P.z>S.hold) P.z=S.hold;
     var seg=segs[clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-1)];
@@ -7405,9 +7524,9 @@ function update(dt){
       if(!g.blocked){ g.blocked=true; onGateStop(g); }
     }
     var dd=currentGate();
-    if(dd) $('#qDist').textContent=Math.max(0,Math.round((dd.z-P.z)/SEG*20))+' m';
+    if(dd) $('#qDist').textContent=Math.max(0,Math.round((dd.z-P.z)/SEG*M_PER_SEG/10)*10)+' m';
   }
-  Snd.engine(P.speed/SPEED.seg, S.phase==='run');
+  Snd.engine(clamp(Math.max(P.speed,dashSeg())/SPEED.seg,0,1.7), S.phase==='run');
 }
 
 function updateHud(force){
@@ -10571,15 +10690,23 @@ function setCam(m,quiet){
 }
 
 /* ---------- 속도계 눈금 ---------- */
-/* 크루즈 속도의 1.25배가 들어가는 가장 작은 "예쁜" 최대값(1/3이 딱 떨어지는 수) */
+/* 크루즈 속도의 1.25배가 들어가는 가장 작은 "예쁜" 최대값(1/3이 딱 떨어지는 수)
+   · 콤보 가속(+35%)과 정답 부스트 표시(+32%)까지 바늘 안에 들어오게 여유를 둔다 */
 function dialMaxKmh(){
-  var need=(SPEED.seg||5)*KMH*1.25, i;
+  var need=(SPEED.seg||5)*KMH*(1+COMBO_MAX)*(1+SURGE_SHOW)*1.02, i;
   for(i=0;i<DIAL_STEPS.length;i++) if(DIAL_STEPS[i]>=need) return DIAL_STEPS[i];
   return 720;
 }
-/* 정답 부스터(0.3초)까지 반영한 지금의 표시 속도 — HUD 숫자와 계기판 바늘이 같은 값을 쓴다 */
-function surgeFactor(){ return (S.surge>0)?(S.surge/0.30)*0.95:0; }
-function speedKmhNow(){ return Math.max(0,P.speed*KMH*(1+surgeFactor())); }
+/* 지금의 표시 속도 — 실제 주행 속도(콤보 가속 포함) + 정답 부스트를 부드럽게싣는다.
+   HUD 숫자와 계기판 바늘이 같은 값을 쓴다. */
+function surgeFactor(){ return surgeShow(); }
+/* 부스터 대시 중이면 그 순간의 주행 속도 — 속도계 숫자와 바늘이 같이 치솟는다.
+   표시는 크루즈의 1.65배까지만(바늘이 레드존을 찍는 정도) */
+function dashSeg(){
+  if(!(S.warpD>0)||!(S.warpV>0)) return 0;
+  return Math.min(S.warpV,cruiseNow()*1.65);
+}
+function speedKmhNow(){ return Math.max(0,Math.max(P.speed,dashSeg())*KMH*(1+surgeFactor())); }
 function dialTargetKmh(){ return speedKmhNow(); }
 /* 바늘은 조금 늦게 따라와야 손맛이 난다 — 올라갈 때 빠르게, 떨어질 때 살짝 천천히 */
 function stepDial(dt){
@@ -10664,7 +10791,7 @@ function drawDial(cx,cy,R,max,val,opt){
   opt=opt||{};
   var F=gaugeFace(R,max), side=F.side;
   ctx.drawImage(F.cv,0,0,F.cv.width,F.cv.height,cx-side/2,cy-side/2,side,side);
-  var boost=(S.surge>0)?clamp(S.surge/0.30,0,1):0;
+  var boost=(S.surge>0)?clamp(S.surge/(SURGE_T*0.45),0,1):0;
   if(boost>0.02){
     /* 부스터: 베젤 안쪽 링이 네온으로 타오른다 */
     ctx.save();
@@ -11212,7 +11339,7 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
     frontGate:function(){ for(var i=S.pIdx;i<S.gates.length;i++){ var g2=S.gates[i]; if(g2.passed) continue; if(g2.shatter) continue; return g2.g; } return null; },
     biomes:function(){ return PRESETS.map(function(b){ return { id:b.id, n:b.i+1, label:b.name, icon:b.icon, fam:b.fam, pal:b.pal, weather:b.weather }; }); },
     presetCount:function(){ return PRESETS.length; },
@@ -11249,7 +11376,7 @@ function init(){
     freeze:function(v){ S.frozen=!!v; },
     diag:function(seg){ return { zone:zoneOf(seg), tw:tunnelW(seg), curve:segs[seg].curve, y:segs[seg].y, scene:PRESETS[SCENES[sceneIdxAt(seg)].pi].name, segBiome:segs[seg].biome, segPi:segs[seg].pi, sx:segs[seg].p1?Math.round(segs[seg].p1.screen.x):null, sw:segs[seg].p1?Math.round(segs[seg].p1.screen.w):null }; },
     gatesCount:function(){ return S.gates.length; },
-    modes:function(){ var o={}; for(var k in SPEEDS){ o[k]={ seg:SPEEDS[k].seg, gap:SPEEDS[k].gap, accel:SPEEDS[k].accel, perGate:Math.round(SPEEDS[k].gap/SPEEDS[k].seg*100)/100 }; } return o; },
+    modes:function(){ var o={}; for(var k in SPEEDS){ o[k]={ seg:SPEEDS[k].seg, gap:SPEEDS[k].gap, win:SPEEDS[k].win, accel:SPEEDS[k].accel, perGate:Math.round(SPEEDS[k].gap/SPEEDS[k].seg*100)/100 }; } return o; },
     catalog:function(){
       var o={ levels:[], cars:[], bgms:[], kinds:[] }, i;
       for(i=0;i<PG.LEVELS.length;i++) o.levels.push({ id:PG.LEVELS[i].id, label:PG.LEVELS[i].label });
