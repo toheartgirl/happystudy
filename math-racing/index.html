@@ -5014,7 +5014,7 @@ function drawGate(gt,now,scr){
     if(!s.p1) return;
     a=s.p1.screen; clipY=s.clip;
     if(a.w<1.4 || s.p1.cam.z<2 || a.w>W*1.7) return;
-    /* 가까운데도 너무 작으면(가시거리 근처) 같은 최소 폭으로 올려 경계에서 튀지 않게 */
+    /* 가까운 데도 너무 작으면(가시거리 근처) 같은 최소 폭으로 올려 경계에서 튀지 않게 */
     if(a.w<W*GATE_MINS){
       var wk=W*GATE_MINS;
       a={ x:a.x, y:a.y, w:wk, scale:a.scale*(wk/a.w), camZ:s.p1.cam.z, clip:s.clip };
@@ -5263,7 +5263,7 @@ function drawGate(gt,now,scr){
   }
   /* --- 멀리서도 '게이트'로 또렷하게: 네온 문틀 + 은은한 내부 발광 ---
      크기가 작을수록 진하고(먼 거리), 커지면 사라진다.
-     shadowBlur 대신 여러 겹 얇은 선으로 발광을 흔내 소프트웨어 렌더에서도 프레임 저하가 없다. */
+     shadowBlur 대신 여러 겹 얇은 선으로 발광을 흉내 소프트웨어 렌더에서도 프레임 저하가 없다. */
   var nearK=clamp((a.w-W*0.030)/(W*0.045),0,1);
   if(nearK<0.98){
     var ga=1-nearK;
