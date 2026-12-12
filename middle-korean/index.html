@@ -949,11 +949,11 @@
   .efoot{
     position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;
     margin:16px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(248,249,251,0),var(--paper) 36%);
+    background:var(--paper);border-top:1px solid var(--line);
+    box-shadow:0 -12px 22px -20px rgba(30,36,48,.8);
   }
   #exam:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 68px)}
   #exam .efoot{margin-top:auto}
-  @media (prefers-color-scheme: dark){ .efoot{background:linear-gradient(180deg,rgba(18,22,31,0),var(--paper) 36%)} }
   .ebtn{
     padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);
     color:var(--ink-2);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;
@@ -1027,7 +1027,7 @@
   /* ---------- wide ---------- */
   @media (min-width:760px){
     .app{padding:26px 24px 0}
-    #exam .efoot{margin:16px auto 0;max-width:760px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:none}
+    #exam .efoot{margin:16px auto 0;max-width:760px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:none;border-top:0;box-shadow:none}
     .home-hero{height:230px;margin:-26px -24px 0}
     .home-hero>img{object-position:50% 72%}
     .areas{grid-template-columns:1fr 1fr;column-gap:34px}
