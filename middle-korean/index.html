@@ -5016,7 +5016,21 @@ const STUDY = [
     renderLevelSeg();
     renderHome();
   }
+  /* 스크롤하려다 스친 손가락으로 난이도가 바뀌지 않게 한다 */
+  var lvTouch = null, lvGuardUntil = 0;
+  lvSeg.addEventListener('touchstart', function(e){
+    var t = e.touches && e.touches[0];
+    lvTouch = t ? {x:t.clientX, y:t.clientY} : null;
+  }, {passive:true});
+  lvSeg.addEventListener('touchend', function(e){
+    var t = e.changedTouches && e.changedTouches[0];
+    if(lvTouch && t && (Math.abs(t.clientX - lvTouch.x) + Math.abs(t.clientY - lvTouch.y)) > 12){
+      lvGuardUntil = Date.now() + 500;
+    }
+    lvTouch = null;
+  }, {passive:true});
   lvSeg.addEventListener('click', function(e){
+    if(Date.now() < lvGuardUntil) return;
     var b = e.target.closest('[data-lv]');
     if(b) setLevel(b.getAttribute('data-lv'));
   });
