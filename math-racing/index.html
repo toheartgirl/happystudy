@@ -281,7 +281,7 @@ body.t60 #hBonus{display:none}
   font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0;
 }
 #pauseBtn{
-  margin-left:auto;pointer-events:auto;position:relative;width:32px;height:30px;border-radius:10px;
+  margin-left:6px;pointer-events:auto;position:relative;width:32px;height:30px;border-radius:10px;
   background:rgba(9,5,20,.7);border:1px solid rgba(255,255,255,.14);
   display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
@@ -295,6 +295,16 @@ body.t60 #hBonus{display:none}
 #pauseBtn.locked i{background:#615a7c}
 #pauseBtn.ready{border-color:rgba(255,201,60,.8);color:#ffe066;box-shadow:0 0 12px rgba(255,201,60,.5)}
 #pauseBtn.ready i{background:#ffb02e;color:#3a1c00}
+/* 경기 중 시점 전환 (📷) — 일시정지 버튼 왼쪽 */
+#camBtn{
+  margin-left:auto;pointer-events:auto;width:32px;height:30px;border-radius:10px;flex:none;
+  background:rgba(9,5,20,.7);border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#fff;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .2s,box-shadow .2s,background .2s,transform .12s;
+}
+#camBtn:active{transform:scale(.93)}
+#camBtn.on{border-color:rgba(120,240,255,.7);background:rgba(10,32,54,.82);box-shadow:0 0 12px rgba(38,231,255,.42)}
 
 /* 상단 중앙 문제 배너 */
 #qBanner{
@@ -503,6 +513,8 @@ body[data-screen="race"] #wordHit.on{display:flex}
   animation:tipIn .34s cubic-bezier(.2,1.1,.35,1);
 }
 #gateTip.on{display:flex}
+/* 운전석 시점에서는 계기판을 가리지 않게 대시보드 높이만큼 더 띄운다 */
+body.cam-cockpit #gateTip{ bottom:calc(100% + var(--dashH,92px) + 6px) }
 #gateTip.out{opacity:0;transform:translateY(7px);transition:opacity .3s,transform .3s}
 #gateTip .gtTxt{font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:-.2px;color:#fff4de;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #gateTip .gtTxt b{color:#ffd166}
@@ -1084,6 +1096,7 @@ h1 em{
   <div id="comboRow">
     <span id="hCombo" class="cchip">STREAK 0</span>
     <span id="hBonus" class="cchip bonus">Bonus 0s</span>
+    <button id="camBtn" aria-label="시점 전환"><span aria-hidden="true">📷</span></button>
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
   <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i></div>
@@ -1229,6 +1242,7 @@ h1 em{
     <div class="shBody">
       <section class="pane on" id="paneSound">
         <div class="togRow"><span id="langLab">Language</span><span class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KR</button></span></div>
+        <div class="togRow"><span id="camLab">📷 Camera View</span><span class="seg" id="camSeg" role="group" aria-label="Camera view"><button type="button" data-c="3rd" aria-pressed="true">3rd</button><button type="button" data-c="cockpit" aria-pressed="false">Cockpit</button></span></div>
         <div class="togRow"><span id="sfxLab">SFX</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
         <div class="togRow"><span id="bgmLab">BGM</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
         <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
@@ -1410,6 +1424,13 @@ var DICT={
   gcv_aria:['Your car · 360° showcase','내 차 360도 회전 쇼케이스'],
   gcv2_aria:['Your car · 360° preview','내 차 360도 미리보기'],
   set_sfx:['SFX','효과음 (박수·함성)'],
+  set_cam:['📷 Camera View','📷 시점'],
+  cam_seg_3rd:['3rd Person','외부'],
+  cam_seg_cockpit:['Cockpit','운전석'],
+  cam_tip_3rd:['Switch to cockpit view','운전석 시점으로 전환'],
+  cam_tip_cockpit:['Switch to 3rd-person view','외부 시점으로 전환'],
+  cam_flt_3rd:['📷 3rd Person','📷 외부 시점'],
+  cam_flt_cockpit:['📷 Cockpit','📷 운전석 시점'],
   set_bgm:['BGM','배경음악'],
   set_vib:['Vibration','진동 세기'],
   set_vib_test:['Test Vibration <small>Feel each pattern right away</small>','진동 테스트 <small>패턴을 바로 느껴보기</small>'],
@@ -1567,6 +1588,7 @@ var STATIC_TXT=[
   ['#labSpeed','lab_speed'],
   ['#soundSheet .shHead h3','set_title'],
   ['#langLab','set_lang'],
+  ['#camLab','set_cam'],
   ['#sfxLab','set_sfx'],
   ['#bgmLab','set_bgm'],
   ['#vibLab','set_vib'],
@@ -1598,6 +1620,7 @@ var STATIC_ARIA=[
   ['#setupClose','close'],
   ['#soundSheet','set_aria'],
   ['#langSeg','set_lang'],
+  ['#camSeg','set_cam'],
   ['#soundClose','close'],
   ['#hapPow','set_vib'],
   ['#hapSeg','set_vib'],
@@ -1624,6 +1647,7 @@ function applyStaticLang(){
     bs[i].textContent=T('hap_'+bs[i].getAttribute('data-p'));
   }
   paintLangSeg();
+  paintCamSeg();
 }
 function paintLangSeg(){
   var segs=[$('#langSeg'),$('#tsLang')], si;
@@ -1724,8 +1748,8 @@ function hapNoteMsg(){
 }
 
 /* ---------- settings ---------- */
-var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower' };
-var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal' };
+var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam' };
+var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -7405,7 +7429,7 @@ function updateHud(force){
     $('#hGate').innerHTML=Math.min(tot,(S.qIdx||0)+1)+'<i>/'+tot+'</i>';
     $('#hFill').style.width=((S.pIdx||0)/tot*100)+'%';
   }
-  $('#hSpd').innerHTML=Math.round(P.speed*KMH)+'<i>km/h</i>';
+  $('#hSpd').innerHTML=Math.round(speedKmhNow())+'<i>km/h</i>';
   var cc=$('#hCombo');
   cc.textContent=tf('streak',S.combo);
   cc.classList.toggle('on',S.combo>0);
@@ -7756,6 +7780,11 @@ function measurePanel(){
   if(!el) return;
   var h=el.offsetHeight||0;
   if(h>0) PANEL_H=h;
+  /* 운전석 대시보드 기준선 — 버튼(#choices) 위쪽은 안내 카드가 뜨거나 사라져도 움직이지 않는다 */
+  var ch=$('#choices');
+  var ct=ch?ch.getBoundingClientRect().top:0;
+  CPT.bt=(ct>H*0.4)?ct:(H-(h||PANEL_H));
+  CPT_CACHE=null;
 }
 function chip(label,on,fn,sub){
   var b=document.createElement('button');
@@ -9910,8 +9939,504 @@ function selfTest(per){
   return { total:total, fails:fails.length, sample:fails.slice(0,12) };
 }
 
+/* ================================================================
+   시점 · 계기판 — 3인칭(외부) / 1인칭(운전석)
+   ----------------------------------------------------------------
+   · CFG.cam = '3rd' | 'cockpit'  (⚙️ 설정 · 경기 중 📷 버튼, localStorage 저장)
+   · 3인칭: 차 왼쪽 아래 구석에 작은 원형 아날로그 속도계
+   · 1인칭: 전면창은 비워 두고, 버튼 바로 위 슬림 대시보드에
+            핸들(도로 커브 따라 회전) + 원형 계기판 + 기어/시프트 라이트
+   ================================================================ */
+var PI2=Math.PI*2;
+var CKG_A0=Math.PI*0.75, CKG_SW=Math.PI*1.5;   /* 135° 에서 시계방향 270° */
+var CKG_RED=0.78;                               /* 레드존 시작 비율 */
+var DIAL_STEPS=[180,240,300,360,420,480,600,720];
+var DIALV=0;
+var CPT={ bt:0 };
+var CPT_CACHE=null, GAUGE_CACHE=[];
+
+function camIsCockpit(){ return CFG.cam==='cockpit'; }
+function paintCamSeg(){
+  document.body.classList.toggle('cam-cockpit',camIsCockpit());
+  var seg=$('#camSeg');
+  if(seg){
+    var bs=seg.querySelectorAll('button'), i, on;
+    for(i=0;i<bs.length;i++){
+      on=(bs[i].getAttribute('data-c')===(camIsCockpit()?'cockpit':'3rd'));
+      bs[i].classList.toggle('on',on);
+      bs[i].setAttribute('aria-pressed',on?'true':'false');
+      bs[i].textContent=T(bs[i].getAttribute('data-c')==='cockpit'?'cam_seg_cockpit':'cam_seg_3rd');
+    }
+  }
+  var cb=$('#camBtn');
+  if(cb){
+    cb.classList.toggle('on',camIsCockpit());
+    var lab=camIsCockpit()?T('cam_tip_3rd'):T('cam_tip_cockpit');
+    cb.setAttribute('aria-label',lab);
+    cb.setAttribute('title',lab);
+  }
+}
+function setCam(m,quiet){
+  CFG.cam=(m==='cockpit')?'cockpit':'3rd';
+  saveCfg('cam');
+  CPT_CACHE=null;
+  paintCamSeg();
+  try{ Snd.ensure(); Snd.tick(true); }catch(e){}
+  if(!quiet && document.body.getAttribute('data-screen')==='race'){
+    flt(camIsCockpit()?'📷':'📷','small');
+  }
+}
+
+/* ---------- 속도계 눈금 ---------- */
+/* 크루즈 속도의 1.25배가 들어가는 가장 작은 "예쁜" 최대값(1/3이 딱 떨어지는 수) */
+function dialMaxKmh(){
+  var need=(SPEED.seg||5)*KMH*1.25, i;
+  for(i=0;i<DIAL_STEPS.length;i++) if(DIAL_STEPS[i]>=need) return DIAL_STEPS[i];
+  return 720;
+}
+/* 정답 부스터(0.3초)까지 반영한 지금의 표시 속도 — HUD 숫자와 계기판 바늘이 같은 값을 쓴다 */
+function surgeFactor(){ return (S.surge>0)?(S.surge/0.30)*0.95:0; }
+function speedKmhNow(){ return Math.max(0,P.speed*KMH*(1+surgeFactor())); }
+function dialTargetKmh(){ return speedKmhNow(); }
+/* 바늘은 조금 늦게 따라와야 손맛이 난다 — 올라갈 때 빠르게, 떨어질 때 살짝 천천히 */
+function stepDial(dt){
+  var tgt=dialTargetKmh();
+  var k=Math.min(1,(tgt>DIALV+0.5?11:6.5)*(dt||0.016));
+  DIALV+=(tgt-DIALV)*k;
+  if(Math.abs(tgt-DIALV)<0.7) DIALV=tgt;
+  if(DIALV<0) DIALV=0;
+}
+function gearOf(kmh,max){
+  if(kmh<2) return 'N';
+  return String(clamp(Math.ceil(kmh/(max/6)),1,6));
+}
+
+/* ---------- 원형 다이얼 판(정적) — 캐시해 두고 바늘만 매 프레임 ---------- */
+function gaugeFace(R,max){
+  var key=Math.round(R*4)+'|'+max, i;
+  for(i=0;i<GAUGE_CACHE.length;i++) if(GAUGE_CACHE[i].key===key) return GAUGE_CACHE[i];
+  var pad=Math.ceil(R*0.36), side=Math.ceil((R+pad)*2), ss=2;
+  var c=document.createElement('canvas');
+  c.width=side*ss; c.height=side*ss;
+  var g=c.getContext('2d');
+  g.setTransform(ss,0,0,ss,0,0);
+  var cx=side/2, cyy=side/2, a, v, r1, r2, major;
+  g.save(); g.translate(cx,cyy);
+  /* 바깥 네온 헤일로 */
+  var halo=g.createRadialGradient(0,0,R*0.86,0,0,R*1.32);
+  halo.addColorStop(0,'rgba(38,231,255,.24)');
+  halo.addColorStop(.55,'rgba(38,231,255,.09)');
+  halo.addColorStop(1,'rgba(38,231,255,0)');
+  g.beginPath(); g.arc(0,0,R*1.32,0,PI2); g.fillStyle=halo; g.fill();
+  /* 판 뒤 그림자(캐시에 구워 둔다) */
+  var shd=g.createRadialGradient(0,R*0.10,R*0.80,0,R*0.14,R*1.30);
+  shd.addColorStop(0,'rgba(0,0,0,.55)'); shd.addColorStop(1,'rgba(0,0,0,0)');
+  g.beginPath(); g.arc(0,R*0.14,R*1.30,0,PI2); g.fillStyle=shd; g.fill();
+  /* 금속 베젤 */
+  var bz=g.createLinearGradient(-R*0.9,-R*0.9,R*0.9,R*0.9);
+  bz.addColorStop(0,'#8f96b0'); bz.addColorStop(.30,'#2a2c3c'); bz.addColorStop(.55,'#606880');
+  bz.addColorStop(.80,'#1e2029'); bz.addColorStop(1,'#767d94');
+  g.beginPath(); g.arc(0,0,R*0.995,0,PI2); g.fillStyle=bz; g.fill();
+  g.beginPath(); g.arc(0,0,R*0.885,0,PI2); g.fillStyle='#04040a'; g.fill();
+  /* 다이얼 판 */
+  var fc=g.createRadialGradient(-R*0.22,-R*0.34,R*0.05,0,0,R*0.92);
+  fc.addColorStop(0,'#1c1e34'); fc.addColorStop(.55,'#0c0d18'); fc.addColorStop(1,'#04040a');
+  g.beginPath(); g.arc(0,0,R*0.878,0,PI2); g.fillStyle=fc; g.fill();
+  /* 판 유리 반사 */
+  var gl=g.createLinearGradient(-R*0.72,-R*0.82,R*0.18,R*0.22);
+  gl.addColorStop(0,'rgba(200,230,255,.14)'); gl.addColorStop(.5,'rgba(200,230,255,.03)'); gl.addColorStop(1,'rgba(200,230,255,0)');
+  g.beginPath(); g.arc(0,0,R*0.872,0,PI2); g.fillStyle=gl; g.fill();
+  /* 레드존 */
+  g.beginPath(); g.arc(0,0,R*0.802,CKG_A0+CKG_SW*CKG_RED,CKG_A0+CKG_SW);
+  g.lineWidth=R*0.058; g.strokeStyle='rgba(255,44,76,.88)'; g.stroke();
+  /* 눈금 — 큰 눈금 6개 + 5분할 소눈금 */
+  for(i=0;i<=30;i++){
+    v=i/30;
+    a=CKG_A0+CKG_SW*v;
+    major=(i%5===0);
+    r1=major?R*0.700:R*0.752; r2=R*0.848;
+    g.beginPath();
+    g.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);
+    g.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);
+    g.lineWidth=major?R*0.040:R*0.016;
+    g.strokeStyle=major?'rgba(228,238,255,.95)':'rgba(176,190,226,.50)';
+    g.stroke();
+  }
+  /* 숫자 (0 · 1/3 · 2/3 · 최대) */
+  g.textAlign='center'; g.textBaseline='middle';
+  g.font='700 '+Math.max(6.5,Math.round(R*0.200))+'px "Barlow Condensed","Pretendard",sans-serif';
+  g.fillStyle='rgba(232,242,255,.94)';
+  for(i=0;i<=3;i++){
+    v=i/3; a=CKG_A0+CKG_SW*v;
+    g.fillText(String(Math.round(max*v)),Math.cos(a)*R*0.600,Math.sin(a)*R*0.600);
+  }
+  g.restore();
+  var item={ key:key, cv:c, side:side, pad:pad };
+  GAUGE_CACHE.push(item);
+  if(GAUGE_CACHE.length>4) GAUGE_CACHE.shift();
+  return item;
+}
+/* ---------- 다이얼 + 바늘 + 디지털 숫자 (매 프레임) ---------- */
+function drawDial(cx,cy,R,max,val,opt){
+  opt=opt||{};
+  var F=gaugeFace(R,max), side=F.side;
+  ctx.drawImage(F.cv,0,0,F.cv.width,F.cv.height,cx-side/2,cy-side/2,side,side);
+  var boost=(S.surge>0)?clamp(S.surge/0.30,0,1):0;
+  if(boost>0.02){
+    /* 부스터: 베젤 안쪽 링이 네온으로 타오른다 */
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,R*0.905,CKG_A0,CKG_A0+CKG_SW);
+    ctx.lineWidth=R*0.075; ctx.lineCap='round';
+    ctx.strokeStyle='rgba(140,248,255,'+(0.25+0.60*boost).toFixed(3)+')';
+    ctx.shadowColor='rgba(38,231,255,.95)'; ctx.shadowBlur=R*0.55; ctx.stroke();
+    ctx.restore();
+  }
+  /* 바늘 */
+  var a=CKG_A0+CKG_SW*clamp(val/max,0,1);
+  ctx.save();
+  ctx.translate(cx,cy); ctx.rotate(a);
+  ctx.shadowColor='rgba(255,46,78,.95)'; ctx.shadowBlur=R*0.42;
+  var ng=ctx.createLinearGradient(-R*0.14,0,R*0.80,0);
+  ng.addColorStop(0,'#ff9b6a'); ng.addColorStop(.35,'#ff2e4e'); ng.addColorStop(1,'#ff8f7a');
+  ctx.fillStyle=ng;
+  ctx.beginPath();
+  ctx.moveTo(-R*0.145,-R*0.052);
+  ctx.lineTo(R*0.80,-R*0.011);
+  ctx.lineTo(R*0.825,0);
+  ctx.lineTo(R*0.80,R*0.011);
+  ctx.lineTo(-R*0.145,R*0.052);
+  ctx.closePath(); ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(255,244,238,.85)'; ctx.lineWidth=Math.max(.6,R*0.013);
+  ctx.beginPath(); ctx.moveTo(R*0.03,0); ctx.lineTo(R*0.795,0); ctx.stroke();
+  ctx.restore();
+  /* 축 캡 */
+  var cap=ctx.createRadialGradient(cx-R*0.03,cy-R*0.035,0,cx,cy,R*0.115);
+  cap.addColorStop(0,'#767d97'); cap.addColorStop(1,'#15161f');
+  ctx.beginPath(); ctx.arc(cx,cy,R*0.108,0,PI2); ctx.fillStyle=cap; ctx.fill();
+  ctx.lineWidth=Math.max(.7,R*0.012); ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,R*0.036,0,PI2); ctx.fillStyle='#ff3b5c'; ctx.fill();
+  /* 디지털 숫자 — 바늘은 관성이 있어도 숫자는 지금 속도 그대로(HUD와 같게) */
+  ctx.save();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 '+Math.max(9,Math.round(R*0.275))+'px "JetBrains Mono","Pretendard",monospace';
+  ctx.fillStyle='#eaf4ff';
+  ctx.shadowColor='rgba(38,231,255,.55)'; ctx.shadowBlur=R*0.16;
+  ctx.fillText(String(Math.min(Math.round(speedKmhNow()),max)),cx,cy+R*0.465);
+  ctx.shadowBlur=0;
+  ctx.font='700 '+Math.max(6,Math.round(R*0.140))+'px "Barlow Condensed",sans-serif';
+  ctx.fillStyle='rgba(176,196,224,.85)';
+  ctx.fillText('km/h',cx,cy+R*0.690);
+  ctx.restore();
+}
+
+/* ---------- 3인칭: 차 옆 작은 속도계 ---------- */
+function drawSpeedDial(t){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var R=clamp(W*0.112,34,52);
+  var cx=13+R*0.96;
+  var cy=carBaseY()-R-Math.max(10,H*0.016);
+  drawDial(cx,cy,R,dialMaxKmh(),DIALV,{ small:true });
+}
+
+/* ---------- 1인칭 운전석 ---------- */
+function cockpitGeom(){
+  var bt=(CPT.bt>H*0.4)?CPT.bt:(H-PANEL_H);
+  var dashH=clamp(H*0.142,80,116);
+  var dashTop=bt-dashH;
+  var minTop=H*0.35;
+  if(dashTop<minTop){ dashTop=minTop; dashH=Math.max(64,bt-dashTop); }
+  return { bt:bt, dashTop:dashTop, dashH:dashH };
+}
+/* 전면창 틴트 + A필러 — 가벼운 path라 매 프레임 그린다 */
+function drawWindshield(G,col){
+  var y0=G.dashTop, s;
+  var tH=Math.min(y0,H*0.30);
+  var wg=ctx.createLinearGradient(0,0,0,tH);
+  wg.addColorStop(0,'rgba(5,8,20,.30)');
+  wg.addColorStop(1,'rgba(5,8,20,0)');
+  ctx.fillStyle=wg; ctx.fillRect(0,0,W,tH);
+  for(s=0;s<2;s++){
+    var sx=(s===0)?0:W, dir=(s===0)?1:-1;
+    var wt=6.5, wb=15;
+    ctx.beginPath();
+    ctx.moveTo(sx,0);
+    ctx.lineTo(sx+dir*wt,0);
+    ctx.lineTo(sx+dir*(wb+7),y0+3);
+    ctx.lineTo(sx,y0+13);
+    ctx.closePath();
+    var pg=ctx.createLinearGradient(sx,0,sx+dir*(wb+7),0);
+    pg.addColorStop(0,'#06040c'); pg.addColorStop(.60,'#141021'); pg.addColorStop(1,'rgba(18,14,32,.30)');
+    ctx.fillStyle=pg; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(sx+dir*wt,0); ctx.lineTo(sx+dir*(wb+7),y0+3);
+    ctx.lineWidth=1.1; ctx.strokeStyle='rgba(160,198,255,.18)'; ctx.stroke();
+  }
+}
+/* 대시보드 판(정적) — 대시보드·기어판 틀·계기 하우징만 한 번 그려 캐시 */
+function cockpitStatic(G,car,col){
+  var ss=Math.min(2,DPR||1);
+  var y0=G.dashTop, ctop=y0-26;
+  var cvs=document.createElement('canvas');
+  cvs.width=Math.max(1,Math.round(W*ss));
+  cvs.height=Math.max(1,Math.round((H-ctop)*ss));
+  var g=cvs.getContext('2d');
+  g.setTransform(ss,0,0,ss,0,0);
+  g.translate(0,-ctop);
+  var i;
+  var dk=shadeHex(col,-0.60);
+  /* --- 대시보드 --- */
+  g.beginPath();
+  g.moveTo(0,H);
+  g.lineTo(0,y0+16);
+  g.quadraticCurveTo(W*0.16,y0+5,W*0.5,y0);
+  g.quadraticCurveTo(W*0.84,y0+5,W,y0+16);
+  g.lineTo(W,H);
+  g.closePath();
+  var dg=g.createLinearGradient(0,y0-6,0,H);
+  dg.addColorStop(0,dk);
+  dg.addColorStop(.07,'#171225');
+  dg.addColorStop(.22,'#0c0916');
+  dg.addColorStop(1,'#04030a');
+  g.fillStyle=dg; g.fill();
+  /* 대시보드 위면 그림자 */
+  g.save(); g.beginPath();
+  g.moveTo(0,y0+16); g.quadraticCurveTo(W*0.16,y0+5,W*0.5,y0); g.quadraticCurveTo(W*0.84,y0+5,W,y0+16);
+  g.lineTo(W,y0+30); g.quadraticCurveTo(W*0.84,y0+19,W*0.5,y0+14); g.quadraticCurveTo(W*0.16,y0+19,0,y0+30);
+  g.closePath();
+  var sg=g.createLinearGradient(0,y0,0,y0+30);
+  sg.addColorStop(0,'rgba(0,0,0,.42)'); sg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=sg; g.fill(); g.restore();
+  /* 차 색 트림 라인 + 글로우 */
+  g.save(); g.beginPath();
+  g.moveTo(0,y0+16); g.quadraticCurveTo(W*0.16,y0+5,W*0.5,y0); g.quadraticCurveTo(W*0.84,y0+5,W,y0+16);
+  g.lineWidth=2; g.strokeStyle=col; g.globalAlpha=.62;
+  g.shadowColor=col; g.shadowBlur=11; g.stroke();
+  g.restore();
+  /* 유리 반사광 */
+  g.save(); g.beginPath();
+  g.moveTo(0,y0+11); g.quadraticCurveTo(W*0.16,y0+1,W*0.5,y0-4); g.quadraticCurveTo(W*0.84,y0+1,W,y0+11);
+  g.lineWidth=1; g.strokeStyle='rgba(255,255,255,.16)'; g.stroke(); g.restore();
+  /* 스티치 */
+  g.save(); g.setLineDash([4,5]); g.beginPath();
+  g.moveTo(0,y0+27); g.quadraticCurveTo(W*0.16,y0+16,W*0.5,y0+11); g.quadraticCurveTo(W*0.84,y0+16,W,y0+27);
+  g.lineWidth=1; g.strokeStyle='rgba(255,255,255,.13)'; g.stroke(); g.restore();
+  /* --- 왼쪽 기어·시프트 라이트 판 --- */
+  var plX=13, plW=Math.min(78,W*0.222), plY=y0+22, plH=44;
+  g.beginPath(); rr(g,plX,plY,plW,plH,11);
+  var plg=g.createLinearGradient(0,plY,0,plY+plH);
+  plg.addColorStop(0,'rgba(30,28,46,.94)'); plg.addColorStop(1,'rgba(7,6,13,.95)');
+  g.fillStyle=plg; g.fill();
+  g.lineWidth=1; g.strokeStyle='rgba(150,180,255,.20)'; g.stroke();
+  /* --- 오른쪽 계기 하우징 --- */
+  var gr=clamp(W*0.100,26,40), gx=W-gr-13, gy=G.dashTop+gr+10;
+  g.beginPath(); g.arc(gx,gy,gr*1.24,0,PI2);
+  var hg=g.createRadialGradient(gx,gy-gr*0.3,gr*0.2,gx,gy,gr*1.24);
+  hg.addColorStop(0,'#1a1728'); hg.addColorStop(1,'#050409');
+  g.fillStyle=hg; g.fill();
+  g.lineWidth=1; g.strokeStyle='rgba(160,190,255,.14)'; g.stroke();
+  return cvs;
+}
+/* 차종별 핸들 — F1·우주선은 오픈휠 요크, 고양이 카트는 발바닥, 트럭은 두꺼운 크롬 링 */
+function drawWheelBody(g,R,car,col){
+  var ctx=g;
+  var id=car?car.id:'sports';
+  var yoke=(id==='goldf1'||id==='ship');
+  var paw=(id==='cat');
+  var thick=(id==='truck')?0.200:((id==='suv'||id==='sedan')?0.190:0.178);
+  var i;
+  if(yoke){
+    /* --- 오픈휠 요크 --- */
+    var bw=R*1.92, bh=R*0.32;
+    var bg=ctx.createLinearGradient(0,-bh,0,bh);
+    bg.addColorStop(0,'#3a3e53'); bg.addColorStop(.42,'#1d1e2b'); bg.addColorStop(1,'#0a0a12');
+    ctx.fillStyle=bg;
+    ctx.beginPath(); rr(ctx,-bw/2,-bh,bw,bh*2,R*0.13); ctx.fill();
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.stroke();
+    /* 양쪽 그립 — 가로 바 끝에 감기는 손잡이 */
+    for(i=-1;i<=1;i+=2){
+      var gx=i*R*0.845;
+      var gg=ctx.createLinearGradient(gx-R*0.16,0,gx+R*0.16,0);
+      gg.addColorStop(0,'#1d1e2a'); gg.addColorStop(.45,'#4f5469'); gg.addColorStop(1,'#111119');
+      ctx.beginPath(); rr(ctx,gx-R*0.155,-R*0.47,R*0.31,R*0.94,R*0.15); ctx.fillStyle=gg; ctx.fill();
+      ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,.15)'; ctx.stroke();
+      /* 차 색 그립 밴드 */
+      ctx.beginPath(); rr(ctx,gx-R*0.155,-R*0.11,R*0.31,R*0.22,R*0.08);
+      ctx.fillStyle=col; ctx.globalAlpha=.88; ctx.fill(); ctx.globalAlpha=1;
+    }
+    /* 아래쪽 차 색 라인 */
+    ctx.beginPath(); rr(ctx,-bw*0.28,bh*0.60,bw*0.56,Math.max(1.4,R*0.045),R*0.02);
+    ctx.fillStyle=col; ctx.globalAlpha=.55; ctx.fill(); ctx.globalAlpha=1;
+    /* 중앙 디스플레이 (라이트·기어 숫자는 매 프레임 drawYokeLive) */
+    ctx.beginPath(); rr(ctx,-R*0.27,-R*0.10,R*0.54,R*0.30,R*0.06);
+    ctx.fillStyle='#04050b'; ctx.fill();
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(120,240,255,.38)'; ctx.stroke();
+    return;
+  }
+  /* --- 둥근 링 --- */
+  var rimW=R*thick;
+  var steel=(id==='truck');
+  var rg=ctx.createLinearGradient(-R*0.9,-R*0.9,R*0.6,R);
+  if(steel){
+    rg.addColorStop(0,'#9aa2b8'); rg.addColorStop(.22,'#3a3d4d'); rg.addColorStop(.55,'#767e94'); rg.addColorStop(.78,'#23252f'); rg.addColorStop(1,'#8b93a9');
+  } else {
+    rg.addColorStop(0,'#565b72'); rg.addColorStop(.26,'#262734'); rg.addColorStop(.62,'#14141d'); rg.addColorStop(1,'#454a5f');
+  }
+  ctx.beginPath(); ctx.arc(0,0,R,0,PI2); ctx.lineWidth=rimW; ctx.strokeStyle=rg; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,R*0.995,-Math.PI*0.88,-Math.PI*0.10);
+  ctx.lineWidth=rimW*0.30; ctx.strokeStyle=steel?'rgba(255,255,255,.30)':'rgba(255,255,255,.17)'; ctx.lineCap='round'; ctx.stroke();
+  /* 아래쪽은 어둠게 — 위에서 빛이 온다 */
+  ctx.beginPath(); ctx.arc(0,0,R,Math.PI*0.15,Math.PI*0.85);
+  ctx.lineWidth=rimW*0.55; ctx.strokeStyle='rgba(0,0,0,.28)'; ctx.lineCap='round'; ctx.stroke();
+  if(steel){
+    ctx.beginPath(); ctx.arc(0,0,R*0.985,0,PI2);
+    ctx.lineWidth=1.4; ctx.strokeStyle='rgba(220,232,255,.42)'; ctx.stroke();
+  }
+  /* 12시 방향 차 색 마커 */
+  ctx.beginPath(); ctx.arc(0,0,R,-Math.PI/2-0.15,-Math.PI/2+0.15);
+  ctx.lineWidth=rimW*0.90; ctx.strokeStyle=col; ctx.globalAlpha=.88; ctx.lineCap='butt'; ctx.stroke(); ctx.globalAlpha=1;
+  /* 스포크 — 트럭은 좌우 두 갈래 */
+  var sp=(id==='truck')?[[-1,0],[1,0]]:[[-1,0],[1,0],[0,1]];
+  for(i=0;i<sp.length;i++){
+    var dx=sp[i][0], dy=sp[i][1];
+    var sw=(dx===0)?R*0.145:(steel?R*0.185:R*0.155);
+    ctx.beginPath();
+    ctx.moveTo(dx*R*0.10,dy*R*0.10);
+    ctx.lineTo(dx*R*0.90,dy*R*0.90);
+    ctx.lineWidth=sw; ctx.strokeStyle='#1c1d29'; ctx.lineCap='round'; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(dx*R*0.10,dy*R*0.10);
+    ctx.lineTo(dx*R*0.90,dy*R*0.90);
+    ctx.lineWidth=sw*0.34; ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.stroke();
+  }
+  /* 허브 */
+  var hr=steel?R*0.325:R*0.295;
+  var hub=ctx.createRadialGradient(-R*0.05,-R*0.06,R*0.02,0,0,hr);
+  hub.addColorStop(0,'#565c72'); hub.addColorStop(1,'#0e0e17');
+  ctx.beginPath(); ctx.arc(0,0,hr,0,PI2); ctx.fillStyle=hub; ctx.fill();
+  ctx.lineWidth=1.2; ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.stroke();
+  if(paw){
+    /* 발바닥 엠블럼 — 큰 패드 + 위로 벌어지는 네 발가락 */
+    ctx.fillStyle=col;
+    ctx.beginPath(); ctx.ellipse(0,R*0.075,R*0.105,R*0.088,0,0,PI2); ctx.fill();
+    for(i=0;i<4;i++){
+      var ang=-Math.PI/2+(i-1.5)*0.62, rr2=R*0.170;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(ang)*rr2,Math.sin(ang)*rr2-R*0.015,R*0.038,R*0.048,ang+Math.PI/2,0,PI2);
+      ctx.fill();
+    }
+  } else {
+    ctx.beginPath(); ctx.arc(0,0,R*0.155,0,PI2);
+    ctx.fillStyle=col; ctx.globalAlpha=.9; ctx.fill(); ctx.globalAlpha=1;
+    ctx.beginPath(); ctx.arc(0,0,R*0.068,0,PI2);
+    ctx.fillStyle='rgba(255,255,255,.55)'; ctx.fill();
+  }
+}
+function drawCockpitPlate(G,col){
+  var plX=13, plW=Math.min(78,W*0.222), plY=G.dashTop+22, plH=44;
+  var max=dialMaxKmh(), k=clamp(DIALV/max,0,1), kmh=speedKmhNow();
+  ctx.save();
+  ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.font='700 '+Math.max(6,Math.round(W*0.023))+'px "Barlow Condensed","Pretendard",sans-serif';
+  ctx.fillStyle='rgba(158,182,216,.88)';
+  ctx.fillText(L('GEAR','기어'),plX+9,plY+10);
+  ctx.font='800 '+Math.round(W*0.055)+'px "Barlow Condensed","JetBrains Mono",sans-serif';
+  ctx.fillStyle=(kmh<2)?'#ffc93c':'#eaf6ff';
+  ctx.fillText(gearOf(kmh,max),plX+9,plY+27);
+  /* 시프트 라이트 */
+  var n=6, lit=Math.round(k*n), sw=(plW-20-(n-1)*3)/n;
+  for(var i=0;i<n;i++){
+    var x=plX+10+i*(sw+3);
+    ctx.beginPath(); rr(ctx,x,plY+plH-14,sw,5,2.5);
+    ctx.fillStyle=(i<lit)?(i>=4?'#ff3a5c':(i>=2?'#ffc93c':'#4df0ad')):'rgba(255,255,255,.10)';
+    ctx.fill();
+  }
+  ctx.restore();
+}
+/* 핸들은 회전만 한다 → 한 번 그려 두고 돌려 쓴다(매 프레임 path·shadowBlur 비용 제거) */
+var WHEEL_CACHE=null;
+function wheelCanvas(R,car,col){
+  var key=Math.round(R*2)+'|'+CFG.car+'|'+CFG.color;
+  if(WHEEL_CACHE&&WHEEL_CACHE.key===key) return WHEEL_CACHE;
+  var pad=Math.ceil(R*0.34), side=Math.ceil((R+pad)*2), ss=2;
+  var c=document.createElement('canvas');
+  c.width=side*ss; c.height=side*ss;
+  var g=c.getContext('2d');
+  g.setTransform(ss,0,0,ss,0,0);
+  var cx=side/2, cyy=side/2;
+  /* 바퀴 뒤 그림자 — 회전해도 틀어지지 않게 원형으로 판에 달아 둠 */
+  var sh=g.createRadialGradient(cx,cyy,R*0.62,cx,cyy,R*1.28);
+  sh.addColorStop(0,'rgba(0,0,0,.50)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+  g.beginPath(); g.arc(cx,cyy,R*1.28,0,PI2); g.fillStyle=sh; g.fill();
+  g.save(); g.translate(cx,cyy);
+  drawWheelBody(g,R,car,col);
+  g.restore();
+  WHEEL_CACHE={ key:key, cv:c, side:side };
+  return WHEEL_CACHE;
+}
+/* 요크의 시프트 라이트·기어 숫자 — 매 프레임 (ctx는 이미 핸들 좌표계) */
+function drawYokeLive(R,col){
+  var max=dialMaxKmh(), k=clamp(DIALV/max,0,1), lit=Math.round(k*6), i;
+  var kmh=speedKmhNow();
+  for(i=0;i<6;i++){
+    var lx=-R*0.21+i*R*0.084;
+    ctx.beginPath(); ctx.arc(lx,-R*0.225,R*0.022,0,PI2);
+    ctx.fillStyle=(i<lit)?(i>=4?'#ff3a5c':(i>=2?'#ffc93c':'#4df0ad')):'rgba(255,255,255,.12)';
+    ctx.fill();
+  }
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 '+Math.round(R*0.175)+'px "JetBrains Mono",monospace';
+  ctx.fillStyle=(kmh<2?'#ffc93c':'#8df7ff');
+  ctx.fillText(gearOf(kmh,max),0,R*0.045);
+}
+function drawCockpit(t){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var G=cockpitGeom(), car=carOf(CFG.car), col=colorOf(CFG.color).hex;
+  var key=Math.round(W)+'x'+Math.round(H)+'|'+Math.round(G.dashTop)+'|'+CFG.car+'|'+CFG.color+'|'+Math.round(DPR*10);
+  if(!CPT_CACHE||CPT_CACHE.key!==key) CPT_CACHE={ key:key, cv:cockpitStatic(G,car,col), y0:G.dashTop-26 };
+  if(CPT.dashH!==Math.round(G.dashH)){
+    CPT.dashH=Math.round(G.dashH);
+    try{ document.body.style.setProperty('--dashH',CPT.dashH+'px'); }catch(e){}
+  }
+  var sp=clamp(P.speed/SPEED.seg,0,1.3);
+  var jolt=clamp(S.jolt||0,0,1);
+  var shk=(Math.sin(t*23)*1.6+Math.sin(t*7.7)*1.1)*sp*0.5;
+  var ox=0, oy=shk;
+  if(jolt>0){
+    var ph=(0.55-jolt);
+    ox+=Math.sin(ph*52)*jolt*2.6;
+    oy-=Math.abs(Math.sin(ph*34))*jolt*1.8;
+  }
+  ctx.save();
+  ctx.translate(ox,oy);
+  /* 전면창 틴트 · A필러 (가벼운 path라 매 프레임) */
+  drawWindshield(G,col);
+  var cy0=CPT_CACHE.y0;
+  ctx.drawImage(CPT_CACHE.cv,0,0,CPT_CACHE.cv.width,CPT_CACHE.cv.height,0,cy0,W,H-cy0);
+  /* 왼쪽 기어 · 시프트 라이트 */
+  drawCockpitPlate(G,col);
+  /* 오른쪽 원형 계기판 */
+  var gr=clamp(W*0.100,26,40), gx=W-gr-13, gy=G.dashTop+gr+10;
+  drawDial(gx,gy,gr,dialMaxKmh(),DIALV,{});
+  /* 핸들 — 도로 커브에 맞춰 돌아간다 */
+  var R=clamp(W*0.168,48,80);
+  var wx=W*0.45, wy=G.dashTop+R*0.66;
+  var turn=clamp(P.lean,-1,1)*0.62+Math.sin(t*1.7)*0.008+ox*0.004;
+  var WC=wheelCanvas(R,car,col);
+  ctx.save();
+  ctx.translate(wx,wy); ctx.rotate(turn);
+  ctx.drawImage(WC.cv,0,0,WC.cv.width,WC.cv.height,-WC.side/2,-WC.side/2,WC.side,WC.side);
+  if(car&&(car.id==='goldf1'||car.id==='ship')) drawYokeLive(R,col);
+  ctx.restore();
+  ctx.restore();
+}
+
 /* ---------- 루프 ---------- */
 var prevTs=0;
+/* 시점에 따라 차(3인칭) 또는 운전석(1인칭)을 그린다 */
+function drawCarLayer(t){
+  if(camIsCockpit()){ drawCockpit(t); }
+  else { drawPlayerCar(t); drawSpeedDial(t); }
+}
 function loop(ts){
   requestAnimationFrame(loop);
   if(!prevTs) prevTs=ts;
@@ -9921,12 +10446,14 @@ function loop(ts){
   var scr=document.body.getAttribute('data-screen');
   if(scr==='race'){
     if(!S.frozen) update(dt);
+    stepDial(dt);
     drawScene(t);
-    drawPlayerCar(t);
+    drawCarLayer(t);
     updateHud(false);
   } else if(scr==='result'){
+    stepDial(dt);
     drawScene(t);
-    drawPlayerCar(t);
+    drawCarLayer(t);
   } else if(scr==='title'){
     drawTitle(t);
   } else if(garageOpen()){
@@ -10058,6 +10585,18 @@ function init(){
     if(!b||b.tagName!=='BUTTON') return;
     Snd.ensure();
     setLang(b.getAttribute('data-l'));
+  },false);
+
+  var camSeg=$('#camSeg');
+  if(camSeg) camSeg.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==camSeg&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b.tagName!=='BUTTON') return;
+    setCam(b.getAttribute('data-c'));
+  },false);
+  var camBtn=$('#camBtn');
+  if(camBtn) camBtn.addEventListener('click',function(){
+    setCam(camIsCockpit()?'3rd':'cockpit');
   },false);
 
   $('#sfxTog').addEventListener('click',function(){
@@ -10195,6 +10734,7 @@ function init(){
     setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
     cfg:function(){ return CFG; },
+    camGeo:function(){ var G=cockpitGeom(); return { bt:Math.round(G.bt), dashTop:Math.round(G.dashTop), dashH:Math.round(G.dashH), panelH:PANEL_H, mode:CFG.cam }; },
     lang:function(l){ if(l==='en'||l==='ko') setLang(l); return LANG; },
     sceneNames:function(){ return PRESETS.map(function(b){ return { ko:b.ko, en:b.en, icon:b.icon }; }); },
     colorNames:function(){ return COLORS.map(function(c){ return { id:c.id, ko:c.label, en:c.en }; }); }
