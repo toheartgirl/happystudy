@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v21';
+const CACHE = 'math-racing-v22';
 const ASSETS = [
   BASE,
   BASE + 'index.html',
@@ -22,6 +22,18 @@ const ASSETS = [
   BASE + 'sfx/voice_cheer_mid.mp3',
   BASE + 'sfx/voice_wow.mp3',
   BASE + 'sfx/voice_wow_big.mp3',
+  // 2026-12-12: 홈화면 앱에서도 제목·본문 폰트가 나오도록 폰트 파일을 함께 받아 둔다
+  BASE + 'fonts/pretendard-var.woff2',
+  BASE + 'fonts/black-han-sans.woff2',
+  BASE + 'fonts/jetbrains-mono.woff2',
+  BASE + 'fonts/barlow-condensed-regular.woff2',
+  BASE + 'fonts/barlow-condensed-semibold.woff2',
+  BASE + 'fonts/barlow-condensed-bold.woff2',
+  BASE + 'fonts/barlow-condensed-extrabold.woff2',
+  BASE + 'fonts/barlow-condensed-black.woff2',
+  BASE + 'fonts/barlow-condensed-bolditalic.woff2',
+  BASE + 'fonts/barlow-condensed-extrabolditalic.woff2',
+  BASE + 'fonts/barlow-condensed-blackitalic.woff2',
 ];
 
 async function precache() {
