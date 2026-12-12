@@ -10130,11 +10130,16 @@ function drawDial(cx,cy,R,max,val,opt){
   ctx.restore();
 }
 
+/* 화면이 넓어도(HUD와 같은) 가운데 기둥 안에 계기를 모은다 */
+function hudCol(){
+  var cw=Math.min(W,540);
+  return { w:cw, x:(W-cw)/2 };
+}
 /* ---------- 3인칭: 차 옆 작은 속도계 ---------- */
 function drawSpeedDial(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  var R=clamp(W*0.112,34,52);
-  var cx=13+R*0.96;
+  var R=clamp(W*0.112,34,52), hc=hudCol();
+  var cx=hc.x+13+R*0.96;
   var cy=carBaseY()-R-Math.max(10,H*0.016);
   drawDial(cx,cy,R,dialMaxKmh(),DIALV,{ small:true });
 }
@@ -10146,7 +10151,8 @@ function cockpitGeom(){
   var dashTop=bt-dashH;
   var minTop=H*0.35;
   if(dashTop<minTop){ dashTop=minTop; dashH=Math.max(64,bt-dashTop); }
-  return { bt:bt, dashTop:dashTop, dashH:dashH };
+  var hc=hudCol();
+  return { bt:bt, dashTop:dashTop, dashH:dashH, cw:hc.w, x0:hc.x };
 }
 /* 전면창 틴트 + A필러 — 가벼운 path라 매 프레임 그린다 */
 function drawWindshield(G,col){
@@ -10221,14 +10227,14 @@ function cockpitStatic(G,car,col){
   g.moveTo(0,y0+27); g.quadraticCurveTo(W*0.16,y0+16,W*0.5,y0+11); g.quadraticCurveTo(W*0.84,y0+16,W,y0+27);
   g.lineWidth=1; g.strokeStyle='rgba(255,255,255,.13)'; g.stroke(); g.restore();
   /* --- 왼쪽 기어·시프트 라이트 판 --- */
-  var plX=13, plW=Math.min(78,W*0.222), plY=y0+22, plH=44;
+  var plX=G.x0+13, plW=Math.min(78,W*0.222), plY=y0+22, plH=44;
   g.beginPath(); rr(g,plX,plY,plW,plH,11);
   var plg=g.createLinearGradient(0,plY,0,plY+plH);
   plg.addColorStop(0,'rgba(30,28,46,.94)'); plg.addColorStop(1,'rgba(7,6,13,.95)');
   g.fillStyle=plg; g.fill();
   g.lineWidth=1; g.strokeStyle='rgba(150,180,255,.20)'; g.stroke();
   /* --- 오른쪽 계기 하우징 --- */
-  var gr=clamp(W*0.100,26,40), gx=W-gr-13, gy=G.dashTop+gr+10;
+  var gr=clamp(G.cw*0.100,26,48), gx=G.x0+G.cw-gr-13, gy=G.dashTop+gr+10;
   g.beginPath(); g.arc(gx,gy,gr*1.24,0,PI2);
   var hg=g.createRadialGradient(gx,gy-gr*0.3,gr*0.2,gx,gy,gr*1.24);
   hg.addColorStop(0,'#1a1728'); hg.addColorStop(1,'#050409');
@@ -10332,16 +10338,16 @@ function drawWheelBody(g,R,car,col){
   }
 }
 function drawCockpitPlate(G,col){
-  var plX=13, plW=Math.min(78,W*0.222), plY=G.dashTop+22, plH=44;
+  var plX=G.x0+13, plW=Math.min(78,W*0.222), plY=G.dashTop+22, plH=44;
   var max=dialMaxKmh(), k=clamp(DIALV/max,0,1), kmh=speedKmhNow();
   ctx.save();
   ctx.textAlign='left'; ctx.textBaseline='middle';
-  ctx.font='700 '+Math.max(6,Math.round(W*0.023))+'px "Barlow Condensed","Pretendard",sans-serif';
+  ctx.font='700 '+Math.max(6,Math.round(plW*0.098))+'px "Barlow Condensed","Pretendard",sans-serif';
   ctx.fillStyle='rgba(158,182,216,.88)';
-  ctx.fillText(L('GEAR','기어'),plX+9,plY+10);
-  ctx.font='800 '+Math.round(W*0.055)+'px "Barlow Condensed","JetBrains Mono",sans-serif';
+  ctx.fillText(L('GEAR','기어'),plX+9,plY+11);
+  ctx.font='800 '+Math.round(plW*0.235)+'px "Barlow Condensed","JetBrains Mono",sans-serif';
   ctx.fillStyle=(kmh<2)?'#ffc93c':'#eaf6ff';
-  ctx.fillText(gearOf(kmh,max),plX+9,plY+27);
+  ctx.fillText(gearOf(kmh,max),plX+9,plY+28);
   /* 시프트 라이트 */
   var n=6, lit=Math.round(k*n), sw=(plW-20-(n-1)*3)/n;
   for(var i=0;i<n;i++){
@@ -10415,11 +10421,11 @@ function drawCockpit(t){
   /* 왼쪽 기어 · 시프트 라이트 */
   drawCockpitPlate(G,col);
   /* 오른쪽 원형 계기판 */
-  var gr=clamp(W*0.100,26,40), gx=W-gr-13, gy=G.dashTop+gr+10;
+  var gr=clamp(G.cw*0.100,26,48), gx=G.x0+G.cw-gr-13, gy=G.dashTop+gr+10;
   drawDial(gx,gy,gr,dialMaxKmh(),DIALV,{});
   /* 핸들 — 도로 커브에 맞춰 돌아간다 */
-  var R=clamp(W*0.168,48,80);
-  var wx=W*0.45, wy=G.dashTop+R*0.66;
+  var R=clamp(G.cw*0.168,48,88);
+  var wx=G.x0+G.cw*0.45, wy=G.dashTop+R*0.66;
   var turn=clamp(P.lean,-1,1)*0.62+Math.sin(t*1.7)*0.008+ox*0.004;
   var WC=wheelCanvas(R,car,col);
   ctx.save();
