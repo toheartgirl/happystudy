@@ -3077,7 +3077,7 @@ function bgmTick(){}
 /* ================================================================
    트랙 · 3D 원근 렌더러
    ================================================================ */
-var SEG=200, ROAD_W=2000, CAM_H=1050, DRAW=170, FOV=100;
+var SEG=200, ROAD_W=2000, CAM_H=1050, DRAW=340, FOV=100;
 /* 트랙 길이: 게이트 간격이 10배 넓어져(약 540조각) 100게이트가 들어가려면
    세그먼트도 그만큼 길어야 한다(54,000~56,000 + 결승 여유). */
 var TRACK_SEGS=150000;
@@ -5002,10 +5002,21 @@ function drawTokensFit(toks,cx,cy,maxW,size,color){
 
 /* ---------- 게이트: 3D 레이싱 갠트리 (정답 순간 섬광과 함께 사라진다) ---------- */
 var GATE_FADE=290;
+/* ---------- 게이트는 실제 3D 위치에만 세운다 ----------
+   v27의 '도로 끝에 강제로 세우던 원거리 게이트(farGateScr)'는 걷어냈다.
+   대신 가시거리(DRAW=340조각)를 늘려, 게이트가 340m 앞부터 실제 도로의
+   커브·고저차를 따라 자연스럽게 시야에 들어오고 다가올수록 커진다.
+   GATE_MINS는 아주 먼 곳에서 폭이 0에 붙어 깜빡이지 않게 하는 바닥값일 뿐이다. */
+var GATE_MINS=0.014;
 function drawGate(gt,now){
   var s=segs[gt.seg]; if(!s||!s.p1) return;
-  var a=s.p1.screen;
-  if(a.w<1.4 || s.p1.cam.z<2 || a.w>W*1.7) return;
+  var a=s.p1.screen, clipY=s.clip;
+  if(a.w<0.7 || s.p1.cam.z<2 || a.w>W*1.7) return;
+  /* 폭이 0에 붙는 아주 먼 곳만 최소 폭까지 올린다(경계에서 튀지 않게) */
+  if(a.w<W*GATE_MINS){
+    var wk=W*GATE_MINS;
+    a={ x:a.x, y:a.y, w:wk, scale:a.scale*(wk/a.w), camZ:s.p1.cam.z, clip:s.clip };
+  }
   var fade=1;
   if(a.w>W*0.85) fade=clamp(1-(a.w-W*0.85)/(W*0.85),0,1);
   if(fade<=0.02) return;
@@ -5015,14 +5026,14 @@ function drawGate(gt,now){
     if(sh>=1) return;
     sh=clamp(sh,0,1);
   }
-  var sc=s.p1.screen.scale;
+  var sc=a.scale;
   var grow=1+sh*0.5;
   var cx=a.x, y=a.y;
   var span=a.w*1.075*grow;
   var gh=Math.min(vpx(sc,1150)*grow,H*0.60);
   if(gh<3) return;
   var top=y-gh;
-  if(top>s.clip+2) return;
+  if(top>clipY+2) return;
 
   var solved=gt.solved||sh>0;
   var acc=sh>0?'#ffffff':(solved?'#3dffb8':'#ffb42a');
@@ -5162,7 +5173,7 @@ function drawGate(gt,now){
     rr(ctx,sx0+sw*0.015,sy0+shh*0.06,sw*0.97,shh*0.22,Math.min(shh*0.14,3)); ctx.fill();
   }
   if(shh>6){
-    drawTokensFit(gt.problem.tokens,cx,sy0+shh*0.54,sw*0.90,Math.min(shh*0.66,15),solved?'#cbffe8':'#ffffff');
+    drawTokensFit(gt.problem.tokens,cx,sy0+shh*0.54,sw*0.90,Math.min(shh*0.70,17),solved?'#cbffe8':'#ffffff');
   }
 
   /* 상단 크로스빔 (트러스) */
@@ -5246,6 +5257,34 @@ function drawGate(gt,now){
         ctx.restore();
       }
     }
+  }
+  /* --- 멀리서도 '게이트'로 또렷하게: 네온 문틀 + 은은한 내부 발광 ---
+     크기가 작을수록 진하고(먼 거리), 커지면 사라진다.
+     shadowBlur 대신 여러 겹 얇은 선으로 발광을 흉내 소프트웨어 렌더에서도 프레임 저하가 없다. */
+  var nearK=clamp((a.w-W*0.030)/(W*0.045),0,1);
+  if(nearK<0.98){
+    var ga=1-nearK;
+    ctx.save();
+    ctx.globalAlpha*=ga;
+    var lw=Math.max(1.2,span*0.085);
+    var ig=ctx.createLinearGradient(0,top,0,y);
+    ig.addColorStop(0,'rgba(255,198,112,.26)');
+    ig.addColorStop(1,'rgba(255,150,60,.05)');
+    ctx.fillStyle=ig;
+    ctx.beginPath();
+    ctx.moveTo(cx-span+lw,y); ctx.lineTo(cx-span+lw,top+lw*0.5);
+    ctx.lineTo(cx+span-lw,top+lw*0.5); ctx.lineTo(cx+span-lw,y);
+    ctx.closePath(); ctx.fill();
+    var gpl=[[lw*5.2,0.09],[lw*2.6,0.22],[lw,0.95]];
+    for(var gi=0;gi<3;gi++){
+      ctx.strokeStyle='rgba(255,186,76,'+gpl[gi][1]+')';
+      ctx.lineWidth=Math.max(1,gpl[gi][0]);
+      ctx.beginPath();
+      ctx.moveTo(cx-span,y); ctx.lineTo(cx-span,top+lw*0.5);
+      ctx.lineTo(cx+span,top+lw*0.5); ctx.lineTo(cx+span,y);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
   ctx.restore();
 
@@ -6392,16 +6431,16 @@ function drawScene(t){
     maxy=s.p2.screen.y;
   }
 
-  drawFinish();
-
-  /* 게이트 (뒤→앞) */
   var visMax=baseIdx+DRAW, now=performance.now();
+  drawFinish(S.finishSeg>=baseIdx && S.finishSeg<=visMax);
+
+  /* 게이트 (뒤→앞) — 가시거리(DRAW=340조각) 안의 실제 3D 게이트만 그린다 */
   for(var k=S.gates.length-1;k>=0;k--){
     var gt=S.gates[k];
     if(gt.seg<baseIdx) break;
-    if(gt.seg>visMax) continue;
     if(gt.passed) continue;
     if(gt.shatter && now-gt.shatter>GATE_FADE) continue;
+    if(gt.seg>visMax) continue;
     drawGate(gt,now);
   }
   /* 터널: 천장·벽으로 화면을 감싼다 */
@@ -6435,15 +6474,20 @@ function drawScene(t){
   drawFireworks();
 }
 
-function drawFinish(){
-  var s=segs[S.finishSeg];
+function drawFinish(nearOK){
+  if(!nearOK) return;            /* 가시거리 밖·이미 지난 결승선은 그리지 않는다(묵은 좌표 방지) */
+  var s=segs[S.finishSeg], a, clipY;
   if(!s||!s.p1||!s.p1.screen) return;
-  var a=s.p1.screen;
+  a=s.p1.screen; clipY=s.clip;
   if(a.w<1.5||s.p1.cam.z<2) return;
-  var sc=s.p1.screen.scale;
+  if(a.w<W*GATE_MINS){
+    var wk=W*GATE_MINS;
+    a={ x:a.x, y:a.y, w:wk, scale:a.scale*(wk/a.w), camZ:s.p1.cam.z, clip:s.clip };
+  }
+  var sc=a.scale;
   var cx=a.x, y=a.y, span=a.w*1.12;
   var gh=Math.min(vpx(sc,1300),H*0.66), top=y-gh;
-  if(top>s.clip+3) return;
+  if(top>clipY+3) return;
   var pw=Math.max(1.5,vpx(sc,160));
   var now=performance.now();
 
@@ -6876,7 +6920,7 @@ function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); 
    콤보가 차면 20/10/6초. gap은 처음 버전의 25배 가까이 길고 속도도 20배 넘게 빠르다. */
 function gateSeg(i){ return Math.round(6+i*SPEED.gap); }
 /* 정지 지점은 시간이 아니라 거리로 고정 — 어떤 속도에서도 게이트가 같은 크기로 보이는 자리 */
-var HOLD_BACK_SEG=26;
+var HOLD_BACK_SEG=13;
 
 /* 타임어택용: 다음 게이트를 만들어 뒤에 붙인다 — 60초 동안 게이트가 끊기지 않는다 */
 function addGates(n){
@@ -6894,7 +6938,7 @@ function addGates(n){
 function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
-  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 약 2.6도로폭 앞 */
+  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 약 1.3도로폭 앞(전광판이 원래 비율 그대로 읽히는 거리) */
   if(isTime60()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
