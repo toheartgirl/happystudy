@@ -1427,8 +1427,8 @@ var DICT={
   set_cam:['📷 Camera View','📷 시점'],
   cam_seg_3rd:['3rd Person','외부'],
   cam_seg_cockpit:['Cockpit','운전석'],
-  cam_tip_3rd:['Switch to cockpit view','운전석 시점으로 전환'],
-  cam_tip_cockpit:['Switch to 3rd-person view','외부 시점으로 전환'],
+  cam_tip_to_3rd:['Switch to 3rd-person view','외부 시점으로 전환'],
+  cam_tip_to_cockpit:['Switch to cockpit view','운전석 시점으로 전환'],
   cam_flt_3rd:['📷 3rd Person','📷 외부 시점'],
   cam_flt_cockpit:['📷 Cockpit','📷 운전석 시점'],
   set_bgm:['BGM','배경음악'],
@@ -9971,7 +9971,7 @@ function paintCamSeg(){
   var cb=$('#camBtn');
   if(cb){
     cb.classList.toggle('on',camIsCockpit());
-    var lab=camIsCockpit()?T('cam_tip_3rd'):T('cam_tip_cockpit');
+    var lab=camIsCockpit()?T('cam_tip_to_3rd'):T('cam_tip_to_cockpit');
     cb.setAttribute('aria-label',lab);
     cb.setAttribute('title',lab);
   }
