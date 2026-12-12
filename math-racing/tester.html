@@ -9,13 +9,6 @@
 <title>Math Drill Racing 100 · 테스터 모드</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Math Drill Racing 100 테스터 모드 — 콤보·해금·배경을 바로 확인하는 개발용 페이지.">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="Race 100 mental-math gates against the clock — install it and play offline.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" as="image" href="title-circuit.webp">
 <script>
 /* 테스터 페이지 전용 저장소
@@ -36,8 +29,24 @@
   }catch(e){}
 })();
 </script>
-
 <style>
+/* ── PWA 전용: 폰트 파일 직접 불러오기 ─────────────────────────────
+   미니앱에서는 Pickle 앱이 Pretendard·Black Han Sans·Barlow Condensed·
+   JetBrains Mono 를 이름으로 제공하지만, GitHub Pages 앱에는 그런 공급이
+   없어 기본 폰트로 떨어졌다. 필요한 글자만 잘라 담은 woff2 를 여기서 건다.
+   (용량 388KB · 오프라인에서도 그대로 나온다) */
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-var.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabolditalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-blackitalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+
 /* 상단 예약 슬롯(타이틀 바 → 나중에 AdMob 배너) 높이. 이 값만 50px로 고정한다. */
 :root{--adH:50px}
 *{box-sizing:border-box}
@@ -1999,6 +2008,11 @@ var SPEEDS={
   mid:  { id:'mid',  label:'Normal', name:'Normal', seg:5.0, gap:54, accel:1.56 },
   high: { id:'high', label:'Fast',   name:'Fast',   seg:8.0, gap:56, accel:2.50 }
 };
+/* 출발·재출발 가속: 정지한 자리에서 다음 게이트까지 크루즈 속도를 서서히 올린다.
+   RAMP_MIN = 출발 순간 속도(크루즈 대비), 도착(게이트)에서 100%가 된다.
+   곡선은 1-(1-p)^2 — 초반에 힘 있게 붙고 끝에서 부드럽게 만나는 실제 차의 가속 느낌. */
+var RAMP_MIN=0.18;
+var RAMP_CURVE=2.0;
 var KMH=45;
 function carOf(id){ for(var i=0;i<CAR_TYPES.length;i++) if(CAR_TYPES[i].id===id) return CAR_TYPES[i]; return CAR_TYPES[0]; }
 function colorOf(id){ for(var i=0;i<COLORS.length;i++) if(COLORS[i].id===id) return COLORS[i]; return COLORS[0]; }
@@ -5190,6 +5204,7 @@ var S={
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
   pauseCharges:0, pauseUsed:0,
   pen:0, wrongs:0, finalPen:0, finalWrongs:0, surge:0, biomeIdx:-1, warpD:0, warpD0:0, warpDt:0, warpDone:0, celebrate:0, boostRate:0,
+  rampOn:false, rampFrom:0, rampTo:0, rampTag:'',
   wrongLog:[], turbo:0, cdStep:0, cheerCount:0
 };
 var SPEED=SPEEDS.mid;
@@ -6782,6 +6797,7 @@ function startRace(){
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0;
+  S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag='';
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
@@ -6853,6 +6869,37 @@ function warpToNextGate(i){
   if(d>40){ S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; }
 }
 
+/* ── 출발·재출발 점진 가속 ───────────────────────────────────────
+   게이트에서 멈췄다가 다시 달릴 때 크루즈 속도로 곧바로 튀지 않고,
+   지금 자리에서 다음 게이트까지 속도를 서서히 올린다. 게이트에 닿을 때쯤
+   비로소 100%가 되므로, 다음 게이트에서 또 멈추면 끝까지 크루즈에 못 미친다. */
+function startRamp(fromZ,toZ,tag){
+  if(!isFinite(fromZ)||!isFinite(toZ)||toZ-fromZ<SEG*4){ S.rampOn=false; return; }
+  S.rampFrom=fromZ; S.rampTo=toZ; S.rampOn=true; S.rampTag=tag||'';
+}
+/* 레이스 출발: 0 → 1번 게이트 */
+function startLaunchRamp(){
+  var g=S.gates[0];
+  startRamp(P.z, g?g.z:(P.z+SPEED.seg*SEG*8), 'launch');
+}
+/* 오답·정지 뒤 재출발: 워프 착지점 → 다음 게이트 */
+function startResumeRamp(){
+  var ng=S.gates[S.qIdx];
+  var land=P.z+(S.warpD>0?S.warpD0:0);
+  P.speed=Math.min(P.speed,SPEED.seg*RAMP_MIN);
+  S.slowT=0;
+  startRamp(land, ng?ng.z:(land+SPEED.seg*SEG*6), 'resume');
+}
+/* 그 순간의 목표 속도(세그먼트/초) */
+function rampTarget(){
+  if(!S.rampOn) return SPEED.seg;
+  var span=Math.max(SEG*4, S.rampTo-S.rampFrom);
+  var pr=clamp((P.z-S.rampFrom)/span,0,1);
+  if(pr>=1){ S.rampOn=false; return SPEED.seg; }
+  var ease=1-Math.pow(1-pr,RAMP_CURVE);
+  return SPEED.seg*(RAMP_MIN+(1-RAMP_MIN)*ease);
+}
+
 /* 정답을 맞히면 그 자리에서 즉시 다음 게이트 문제로 넘어간다.
    (통과 중인 게이트의 3D 간판은 초록으로 열린 채 작게 지나갈 뿐,
     다음 문제를 가리거나 늦추지 않는다) */
@@ -6871,7 +6918,8 @@ function answerTap(idx){
     S.surge=0.30;
     if(first){ S.combo++; if(S.combo>S.bestCombo) S.bestCombo=S.combo; }
     else S.combo=0;
-    if(S.hold!==null){ S.hold=null; g.blocked=false; S.stopFlag=false; }
+    var wasHeld=(S.hold!==null);
+    if(wasHeld){ S.hold=null; g.blocked=false; S.stopFlag=false; }
     Snd.correct(); Snd.gateBurst();
     hap('correct');
     addStat('solved',1);
@@ -6887,6 +6935,7 @@ function answerTap(idx){
     if(S.qIdx>=S.gates.length){ hap('finish'); S.hapFin=true; celebrateFinish(); }
     else {
       warpToNextGate(S.qIdx); /* ★ 다음 게이트 앞까지 터보 대시 */
+      if(wasHeld) startResumeRamp();   /* 정지했다가 다시 출발 — 다음 게이트까지 서서히 가속 */
       updateHud(true);
       showProblem();
     }
@@ -7255,7 +7304,7 @@ function update(dt){
     if(cst!==S.cdN){
       S.cdN=cst;
       if(cst>0){ cdShow(String(cst)); Snd.cdBeep(cst); }
-      else { cdShow('GO!'); Snd.cdGo(); S.phase='run'; S.elapsed=0; if(S.tut) showGateTip(); }
+      else { cdShow('GO!'); Snd.cdGo(); S.phase='run'; S.elapsed=0; startLaunchRamp(); if(S.tut) showGateTip(); }
     }
     return;
   }
@@ -7298,7 +7347,7 @@ function update(dt){
   }
   if(S.phase==='run'){
     if(S.jolt>0) S.jolt=Math.max(0,S.jolt-dt);
-    var target=SPEED.seg;
+    var target=rampTarget();
     if(S.hold!==null) P.speed=Math.max(0,P.speed-7*dt);
     else if(S.slowT>0){
       /* 오답 임팩트: 크롤(18%)에서 2.2초 동안 크루즈까지 천천히 회복 */
@@ -10049,7 +10098,7 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
     frontGate:function(){ for(var i=S.pIdx;i<S.gates.length;i++){ var g2=S.gates[i]; if(g2.passed) continue; if(g2.shatter) continue; return g2.g; } return null; },
     biomes:function(){ return PRESETS.map(function(b){ return { id:b.id, n:b.i+1, label:b.name, icon:b.icon, fam:b.fam, pal:b.pal, weather:b.weather }; }); },
     presetCount:function(){ return PRESETS.length; },
