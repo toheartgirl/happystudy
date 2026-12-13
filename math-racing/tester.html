@@ -1598,6 +1598,7 @@ var DICT={
   mode_solo_sub:['Race alone','나 혼자 달리기'],
   mode_ghost_sub:['Your best run','최고 기록과 함께'],
   gh_none:['After your first run','첫 완주 후 등장'],
+  gh_none_rec:['With your next best','다음 최고 기록에'],
   gh_best:['BEST {1}','최고 {1}'],
   gh_saved:['👻 Ghost saved — your best run joins the next race.','👻 고스트 저장 — 다음 레이스에 최고 기록이 함께 달려요.'],
   gh_label:['👻 BEST','👻 최고'],
@@ -8690,7 +8691,18 @@ function paintModeSeg(){
   if(s1) s1.textContent=T('mode_solo_sub');
   if(s2){
     var g=loadGhost();
-    if(!g) s2.textContent=T('gh_none');
+    if(!g){
+      /* 기록은 있는데 고스트가 아직 없는 조합(예전 버전 기록) — 다음 최고 기록에서 등장 */
+      var hasRec=false;
+      try{
+        var rs=loadRecords();
+        for(var ri=0;ri<rs.length;ri++){
+          var rr=rs[ri];
+          if(rr.kind===CFG.kind&&rr.level===CFG.level&&rr.speed===CFG.speed&&(rr.course||'100')===CFG.course){ hasRec=true; break; }
+        }
+      }catch(e){}
+      s2.textContent=hasRec?T('gh_none_rec'):T('gh_none');
+    }
     else if(CFG.course==='time60') s2.textContent=tf('gh_best',nGatesTxt(g.net||0));
     else s2.textContent=tf('gh_best',fmtT(g.net||0));
   }
