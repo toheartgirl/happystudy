@@ -1992,5 +1992,13 @@ body{padding-top:50px;}
   show('home');
 })();
 </script>
+<script>
+  // PWA: 오프라인 공부용 서비스워커
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

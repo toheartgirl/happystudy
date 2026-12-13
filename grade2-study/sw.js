@@ -10,7 +10,7 @@ const PRECACHE = [
   BASE + 'munji-study.webp',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-192.png',
-  BASE + 'icons/icon-512.png',,
+  BASE + 'icons/icon-512.png',
   BASE + 'fonts/pretendard-var.woff2',
   BASE + 'fonts/jua-400.woff2',
   BASE + 'fonts/gaegu-400.woff2'
