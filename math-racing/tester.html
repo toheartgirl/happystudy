@@ -1849,6 +1849,8 @@ var HAP_COMBO={ normal:[62,34,84,34,108,34,130], strong:[92,34,124,34,158,34,190
 var HAP_PATTERNS={
   correct:{ normal:[55],                            strong:[95] },
   wrong:  { normal:[45,70,55],                      strong:[95,80,120] },
+  /* v31: 게이트 통과 — 짧게 한 번(휙) 긁히고 지나간다 */
+  gatePass:{ normal:[40],                           strong:[70] },
   combo5: HAP_COMBO, combo10: HAP_COMBO, combo20: HAP_COMBO,
   combo50: HAP_COMBO, combo80: HAP_COMBO, combo100: HAP_COMBO,
   finish: { normal:[320,70,320,80,320,80,240,60,240,60,680],
@@ -2178,6 +2180,24 @@ var SURGE_A=0.0;            /* 위치를 미는 부스터는 게이트 대시가
 var SURGE_SHOW=0.18;
 /* 정답 직후 부스터 대시(방금 푼 게이트까지 슈웅) 길이 — 짧으면 순간이동처럼 보인다 */
 var WARP_T=0.42;
+/* ── v31: 3차선 조향 · 노면 숫자 따라다니기 · 포트홀 ──────────────────
+   3차선 중앙은 도로 폭(P.x 단위) ±2/3 — 가운데 0, 왼쪽 -0.66, 오른쪽 +0.66 */
+var LANE_X=0.66;          /* 차선 중앙 좌표(P.x) */
+var LANE_EASE=3.4;        /* 차선 변경 보간 속도(1/s) — 약 0.6초에 붙는다 */
+var FOLL_SEG=28;          /* 노면 3숫자가 차 앞에 따라다니는 거리(m) */
+var POT_T=0.90;           /* 포트홀 덜컹거림 길이(초) */
+var POT_HZ=7.2;           /* 초당 튐 횟수 */
+function laneXOf(i){ return (i===0)?-LANE_X:((i===2)?LANE_X:0); }
+var POT_V={x:0,y:0,r:0};
+/* 오답 포트홀: 차체·카메라가 통통 튀는 좌우/상하 흔들림 (0~1) */
+function potholeOff(){
+  if(!(S.pothole>0)){ POT_V.x=0; POT_V.y=0; POT_V.r=0; return POT_V; }
+  var p=clamp(S.pothole/POT_T,0,1), ph=(1-p)*POT_HZ*Math.PI*2, k=Math.pow(p,1.1);
+  POT_V.x=Math.sin(ph)*k*0.030;
+  POT_V.y=Math.abs(Math.sin(ph*0.5))*k;
+  POT_V.r=Math.sin(ph*1.3)*k*0.55;
+  return POT_V;
+}
 /* km/h = 세그먼트/초 × KMH → 보통 260km/h · 빠름 338km/h · 느림 182km/h
    (콤보 최고속이면 보통 359km/h — 계기판·게이트 거리 표시도 같은 기준을 쓴다) */
 var KMH=3.6;
@@ -2672,6 +2692,17 @@ var Snd={
     var t=c.currentTime+0.005;
     this.noiseHit(t,0.30,700,0.8,0.09);
     this.tone(320,t,0.28,'sine',0.07,this.sfx,1400);
+  },
+  /* v31: 게이트를 뚫고 지나가는 순간 — 휙 지나가는 바람 + 유리 같은 통과음 */
+  passGate:function(){
+    var c=this.ensure(); if(!c) return;
+    var t=c.currentTime+0.005;
+    this.noiseHit(t,0.34,900,0.55,0.12,'bandpass');
+    this.noiseHit(t+0.01,0.10,2800,0.9,0.06,'highpass');
+    this.tone(523,t,0.26,'sine',0.10,this.sfx,1560);
+    this.tone(1046,t+0.05,0.30,'triangle',0.07,this.sfx,2600);
+    this.tone(1568,t+0.10,0.26,'sine',0.045,this.sfx,3200);
+    this.tone(196,t,0.16,'triangle',0.05,this.sfx,320);
   },
   gateBurst:function(){
     var c=this.ensure(); if(!c) return;
@@ -3199,7 +3230,7 @@ function bgmTick(){}
 /* ================================================================
    트랙 · 3D 원근 렌더러
    ================================================================ */
-var SEG=200, ROAD_W=2000, CAM_H=1050, DRAW=340, FOV=100;
+var SEG=200, ROAD_W=2000, CAM_H=1050, DRAW=550, FOV=100;   /* v31: 가시거리 340→550m — 게이트가 멈추기 직전이 아니라 여유 있게 다가온다 */
 /* 트랙 길이: 게이트 간격이 10배 넓어져(약 540조각) 100게이트가 들어가려면
    세그먼트도 그만큼 길어야 한다(54,000~56,000 + 결승 여유). */
 var TRACK_SEGS=150000;
@@ -5122,12 +5153,13 @@ function drawTokensFit(toks,cx,cy,maxW,size,color){
   drawTokens(toks,cx,cy,size,color);
 }
 
-/* ---------- 게이트: 3D 레이싱 갠트리 (정답 순간 섬광과 함께 사라진다) ---------- */
+/* ---------- 게이트: 3D 레이싱 갠트리 (정답 뒤에도 서 있다가 차가 뚫고 지나간다) ---------- */
 var GATE_FADE=290;
 /* ---------- 게이트는 실제 3D 위치에만 세운다 ----------
-   v27의 '도로 끝에 강제로 세우던 원거리 게이트(farGateScr)'는 걷어냈다.
-   대신 가시거리(DRAW=340조각)를 늘려, 게이트가 340m 앞부터 실제 도로의
-   커브·고저차를 따라 자연스럽게 시야에 들어오고 다가올수록 커진다.
+   지평선에 억지로 그려 넣던 '원거리 게이트(farGateScr)'는 v27에서 걷어냈다.
+   대신 도로 가시거리를 DRAW=550조각(550m)으로 늘려, 게이트가 커브·오르막 뒤에서
+   자연스럽게 나타나 여유 있게 다가온다. 정답을 맞혀도 게이트는 부서지지 않고
+   초록 PASS로 서 있다가, 차가 실제로 그 z를 지나가는 순간 통과 연출이 터진다.
    GATE_MINS는 아주 먼 곳에서 폭이 0에 붙어 깜빡이지 않게 하는 바닥값일 뿐이다. */
 var GATE_MINS=0.014;
 
@@ -5269,71 +5301,85 @@ function drawGateSignal(cx,span,pilW,top,y,gh,gt){
   ctx.shadowBlur=0;
   ctx.restore();
 }
-/* 노면: 각 차선 중앙에 보기 숫자(원근) — 게이트 문 안쪽과 바로 앞, 두 곳에 도색
-   · K=-9: 게이트를 지나간 노면(열린 문 너머로 보인다) · K=9: 게이트 바로 앞
-   · 다가올수록 커지며 지나가고, 오답 차선은 흐린 빨강 ✕, 정답 후엔 청록 발광
-   · 오답 차선은 흐린 빨강 ✕, 정답 후에는 청록 발광 */
-function drawRoadNums(gt,span){
-  var st=gateState(gt), ch=(gt&&gt.problem&&gt.problem.choices)||[], nums=[], i, bi;
+/* ── v31: 노면 3차선 보기 숫자는 '내 차 앞'에 따라다닌다 ──────────────
+   · 게이트에 고정하지 않고 차 앞 FOLL_SEG(28m) 도로 위에 늘 떠 있어서,
+     게이트가 1,000m 앞이어도 주행 중에 보기 숫자를 읽고 아래 버튼을 누를 수 있다.
+   · 게이트가 가까워지면 게이트 안쪽 9m 앞 노면으로 미끄러지듯 붙고,
+     아주 가까워지면(차 앞 9m 이내) 옅어져 게이트 전광판에 자리를 넘긴다.
+   · 오답 차선은 흐린 빨강 ✕, 정답 후엔 청록 발광. */
+function drawLaneNumsAt(idx,gt,alpha){
+  if(!(alpha>0.02)) return;
+  if(idx<2||idx>=TRACK_SEGS-2) return;
+  var s=segs[idx]; if(!s||!s.p1||!s.p1.screen||!s.p2||!s.p2.screen) return;
+  var a=s.p1.screen, b=s.p2.screen;
+  if(a.w<16||a.y>H*0.98||a.y<0) return;
+  var st=gateState(gt), ch=(gt&&gt.problem&&gt.problem.choices)||[], nums=[], i;
   for(i=0;i<3;i++) nums.push(gLaneTxt(ch[i]));
-  var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
-  var ml=gateMissLane(gt), pass=(st==='pass');
-  var off=[-2/3,0,2/3], capW=(span||W*0.2)*0.46, bands=[-9,9];
-  for(bi=0;bi<bands.length;bi++){
-    var idx=gt.seg-bands[bi];
-    if(idx<=baseIdx+3||idx>baseIdx+DRAW-2||idx<2) continue;
-    var s=segs[idx]; if(!s||!s.p1||!s.p1.screen) continue;
-    var a=s.p1.screen, b=s.p2.screen;
-    if(a.w<16||a.y>H*0.95||a.y<0) continue;
-    for(i=0;i<3;i++){
-      var xn=a.x+a.w*off[i], xf=b.x+b.w*off[i];
-      var yn=a.y, laneW=a.w*2/3;
-      var txt=nums[i];
-      var alarm=(st==='miss'&&i===ml);
-      ctx.save();
+  var ml=gateMissLane(gt), pass=(st==='pass'), off=[-2/3,0,2/3];
+  for(i=0;i<3;i++){
+    var xn=a.x+a.w*off[i], xf=b.x+b.w*off[i];
+    var yn=a.y, laneW=a.w*2/3;
+    var txt=nums[i];
+    var alarm=(st==='miss'&&i===ml);
+    var targetW=clamp(laneW*0.60,10,W*0.140), targetH=targetW*0.58;
+    if(xn-targetW*0.62<-2||xn+targetW*0.62>W+2) continue;
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.beginPath();
+    ctx.ellipse(xn,yn-laneW*0.10,laneW*0.46,laneW*0.17,0,0,Math.PI*2);
+    var g=ctx.createRadialGradient(xn,yn-laneW*0.10,0,xn,yn-laneW*0.10,laneW*0.52);
+    g.addColorStop(0,alarm?'rgba(255,60,44,.34)':(pass?'rgba(80,255,200,.28)':'rgba(255,196,90,.24)'));
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.fill();
+    ctx.font='900 100px "JetBrains Mono",monospace';
+    var tw=Math.max(1,ctx.measureText(txt).width);
+    var kx=targetW/tw, ky=targetH/72;
+    ctx.transform(kx,0,(xf-xn)/100,ky,xn,yn);
+    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+    ctx.lineJoin='round';
+    ctx.shadowColor=alarm?'rgba(255,60,40,.95)':(pass?'rgba(70,255,200,.95)':'rgba(255,186,70,.95)');
+    ctx.shadowBlur=11;
+    /* 어두운 테두리를 먼저 둘러 어떤 노면(모래·풀·터널)에서도 숫자가 읽힌다 */
+    ctx.lineWidth=7;
+    ctx.strokeStyle='rgba(12,10,6,.55)';
+    ctx.strokeText(txt,0,0);
+    ctx.fillStyle=alarm?'rgba(255,150,132,.92)':(pass?'rgba(186,255,232,.96)':'rgba(255,232,176,.97)');
+    ctx.fillText(txt,0,0);
+    ctx.shadowBlur=0;
+    if(alarm){
+      var ex=tw*0.42, ey=52;
+      ctx.strokeStyle='rgba(255,150,132,.72)'; ctx.lineWidth=7; ctx.lineCap='round';
       ctx.beginPath();
-      ctx.ellipse(xn,yn-laneW*0.10,laneW*0.44,laneW*0.16,0,0,Math.PI*2);
-      var g=ctx.createRadialGradient(xn,yn-laneW*0.10,0,xn,yn-laneW*0.10,laneW*0.5);
-      g.addColorStop(0,alarm?'rgba(255,60,44,.32)':(pass?'rgba(80,255,200,.26)':'rgba(255,196,90,.22)'));
-      g.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.fillStyle=g; ctx.fill();
-      ctx.font='900 100px "JetBrains Mono",monospace';
-      var tw=Math.max(1,ctx.measureText(txt).width);
-      var targetW=Math.min(laneW*0.40,capW), targetH=targetW*0.55;
-      var kx=targetW/tw, ky=targetH/72;
-      if(xn-targetW*0.6<-2||xn+targetW*0.6>W+2){ ctx.restore(); continue; }
-      ctx.transform(kx,0,(xf-xn)/100,ky,xn,yn);
-      ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-      ctx.lineJoin='round';
-      ctx.shadowColor=alarm?'rgba(255,60,40,.9)':(pass?'rgba(70,255,200,.9)':'rgba(255,186,70,.9)');
-      ctx.shadowBlur=14;
-      ctx.fillStyle=alarm?'rgba(255,126,110,.60)':(pass?'rgba(160,255,226,.85)':'rgba(255,226,164,.84)');
-      ctx.fillText(txt,0,0);
-      ctx.shadowBlur=0;
-      if(alarm){
-        var ex=tw*0.42, ey=52;
-        ctx.strokeStyle='rgba(255,150,132,.66)'; ctx.lineWidth=7; ctx.lineCap='round';
-        ctx.beginPath();
-        ctx.moveTo(-ex,-ey); ctx.lineTo(ex,0);
-        ctx.moveTo(ex,-ey); ctx.lineTo(-ex,0);
-        ctx.stroke();
-      }
-      ctx.restore();
+      ctx.moveTo(-ex,-ey); ctx.lineTo(ex,0);
+      ctx.moveTo(ex,-ey); ctx.lineTo(-ex,0);
+      ctx.stroke();
     }
+    ctx.restore();
   }
+}
+function drawRoadNums(gt,span){
+  var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
+  var cur=currentGate();
+  /* 따라다니는 숫자(현재 게이트) · 지나간 노면 숫자(게이트 9m 뒤) */
+  var near=(gt===cur)?Math.min(baseIdx+FOLL_SEG, gt.seg-9):(gt.seg-9);
+  var d=near-baseIdx;
+  if(d>4 && near<=baseIdx+DRAW-2) drawLaneNumsAt(near,gt,clamp(0.35+0.65*(d-4)/10,0,1));
+  if(gt.seg+9>baseIdx+2 && gt.seg+9<=baseIdx+DRAW-2) drawLaneNumsAt(gt.seg+9,gt,0.9);
 }
 
 function drawGate(gt,now){
   var s=segs[gt.seg]; if(!s||!s.p1) return;
   var a=s.p1.screen, clipY=s.clip;
-  if(a.w<0.7 || s.p1.cam.z<2 || a.w>W*1.7) return;
+  /* 정답 후 열린 게이트는 차가 뚫고 지나갈 때까지 크게 남는다 — 기둥이 화면 밖으로 휙 지나간다 */
+  var maxW=gt.solved?W*2.6:W*1.7;
+  if(a.w<0.7 || s.p1.cam.z<2 || a.w>maxW) return;
   /* 폭이 0에 붙는 아주 먼 곳만 최소 폭까지 올린다(경계에서 튀지 않게) */
   if(a.w<W*GATE_MINS){
     var wk=W*GATE_MINS;
     a={ x:a.x, y:a.y, w:wk, scale:a.scale*(wk/a.w), camZ:s.p1.cam.z, clip:s.clip };
   }
   var fade=1;
-  if(a.w>W*0.85) fade=clamp(1-(a.w-W*0.85)/(W*0.85),0,1);
+  if(!gt.solved && a.w>W*0.85) fade=clamp(1-(a.w-W*0.85)/(W*0.85),0,1);
   if(fade<=0.02) return;
   var sh=0;
   if(gt.shatter){
@@ -5506,6 +5552,19 @@ function drawGate(gt,now){
 
   drawGateSignal(cx,span,pilW,top,y,gh,gt);
   drawRoadNums(gt,span);
+  /* v31: 정답 후에는 게이트 아래 노면이 청록으로 발광하며 열린 문을 알린다 */
+  if(gt.solved){
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    var pa=0.30+0.12*Math.sin(now/150);
+    var gg2=ctx.createLinearGradient(0,y-gh*0.34,0,y+gh*0.10);
+    gg2.addColorStop(0,'rgba(60,255,196,0)');
+    gg2.addColorStop(0.55,'rgba(70,255,202,'+(pa*0.55).toFixed(3)+')');
+    gg2.addColorStop(1,'rgba(120,255,226,0)');
+    ctx.fillStyle=gg2;
+    ctx.fillRect(cx-span*1.08,y-gh*0.34,span*2.16,gh*0.44);
+    ctx.restore();
+  }
 
   /* 상태 스트립: 상태 칩 + LED */
   var stY=top+bh*0.715, stH=Math.max(1,bh*0.205);
@@ -5644,10 +5703,11 @@ function drawShatter(cx,y,gh,span,sh){
 /* ================================================================
    게임 상태
    ================================================================ */
-var P={ z:0, x:0, speed:0, lean:0, bounce:0, sky:0, brake:false };
+var P={ z:0, x:0, speed:0, lean:0, bounce:0, sky:0, brake:false, steer:0 };
 var S={
   screen:'home', phase:'idle', paused:false, tut:false, resumeT:0, resumeN:0,
   gates:[], qIdx:0, pIdx:0, hold:null, holdBack:1200, finishSeg:0,
+  laneX:0, laneT:0, laneHold:0, laneBackT:0, pothole:0,
   elapsed:0, bonus:0, combo:0, bestCombo:0, stops:0, finalElapsed:0,
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
   pauseCharges:0, pauseUsed:0,
@@ -6734,8 +6794,10 @@ function drawScene(t){
   var sp=clamp(P.speed/SPEED.seg,0,1.4);
   var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
   var basePct=(P.z%SEG)/SEG;
-  var camY=roadYAt(P.z)+CAM_H+P.bounce;
-  var camX=P.x*ROAD_W;
+  var po=potholeOff();
+  /* v31: 포트홀 — 카메라가 통통 튀어 오르내리고 좌우로 흔들린다 */
+  var camY=roadYAt(P.z)+CAM_H+P.bounce-po.y*90;
+  var camX=P.x*ROAD_W+po.x*ROAD_W*2.0;
   var maxy=H+4;
   var x=0, dx=-(segs[baseIdx].curve*basePct);
   var i,n,s;
@@ -6774,7 +6836,7 @@ function drawScene(t){
   var gdrawn=false;
   window.__ghostDiag={ raw:Math.round((GHOST.data?ghostZAt(S.elapsed):-1)*10)/10, gz:gz, base:baseIdx, vis:visMax, phase:S.phase, on:ghostOn(), has:!!GHOST.data, el:Math.round(S.elapsed*100)/100 };
 
-  /* 게이트 (뒤→앞) — 가시거리(DRAW=340조각) 안의 실제 3D 게이트만 그린다 */
+  /* 게이트 (뒤→앞) — 가시거리(DRAW=550조각) 안의 실제 3D 게이트만 그린다 */
   for(var k=S.gates.length-1;k>=0;k--){
     var gt=S.gates[k];
     if(gt.seg<baseIdx) break;
@@ -6814,6 +6876,113 @@ function drawScene(t){
   ctx.fillStyle=VG; ctx.fillRect(0,0,W,H);
   drawVictory(t);
   drawFireworks();
+  drawPassFX(t);      /* v31: 게이트 통과 빛줄기·링·불티 (차 뒤 → 월드 조명) */
+}
+
+/* ── v31: 게이트 통과 연출 ─────────────────────────────────────────
+   차가 게이트 z를 실제로 지나가는 순간 터진다:
+   초록·골드 섬광 → 퍼지는 링 → 차선 방향 빛줄기 → 불티,
+   그리고 양쪽 기둥이 화면 밖으로 휙 스치는 두 줄기 + 통과음 + 진동. */
+var PASSFX=[];
+function spawnPassFX(g){
+  PASSFX.push({ t0:performance.now(), seed:Math.random()*6.283 });
+  if(PASSFX.length>3) PASSFX.shift();
+  Snd.passGate();
+  hap('gatePass');
+  S.turbo=Math.max(S.turbo||0,0.45);
+}
+function drawPassFX(t){
+  if(!PASSFX.length) return;
+  var now=performance.now(), i;
+  for(i=PASSFX.length-1;i>=0;i--) if((now-PASSFX[i].t0)/1000>1.05) PASSFX.splice(i,1);
+  if(!PASSFX.length) return;
+  var cx=W*0.5, cy=H*0.44;
+  ctx.save();
+  for(i=0;i<PASSFX.length;i++){
+    var f=PASSFX[i], age=(now-f.t0)/1000;
+    if(age<0||age>1.05) continue;
+    var k=clamp(1-age/1.05,0,1);
+    ctx.globalCompositeOperation='lighter';
+    /* 2) 퍼지는 링 */
+    var rr=H*(0.04+age*1.55);
+    ctx.globalAlpha=k*0.5;
+    ctx.strokeStyle='rgba(150,255,222,.9)';
+    ctx.lineWidth=Math.max(1,6*k);
+    ctx.beginPath(); ctx.ellipse(cx,cy,rr*1.16,rr*0.86,0,0,Math.PI*2); ctx.stroke();
+    /* 3) 빛줄기 — 화면 바깥으로 쏨 */
+    ctx.globalAlpha=k*0.55;
+    for(var j=0;j<12;j++){
+      var ang=f.seed+j*(Math.PI*2/12);
+      var r0=H*(0.04+age*0.95), r1=r0+H*(0.10+0.52*k);
+      ctx.strokeStyle=(j%2)?'rgba(190,255,234,.9)':'rgba(255,230,152,.85)';
+      ctx.lineWidth=Math.max(1,2.6*k);
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(ang)*r0,cy+Math.sin(ang)*r0*0.82);
+      ctx.lineTo(cx+Math.cos(ang)*r1,cy+Math.sin(ang)*r1*0.82);
+      ctx.stroke();
+    }
+    /* 4) 불티 */
+    for(var s2=0;s2<14;s2++){
+      var a2=f.seed+s2*2.399, spd=H*(0.22+0.55*(((s2*37)%100)/100));
+      var px=cx+Math.cos(a2)*spd*age*1.05;
+      var py=cy+Math.sin(a2)*spd*age*0.72+age*age*H*0.16;
+      var sz=Math.max(1.2,3.6*k);
+      ctx.globalAlpha=k*0.95;
+      ctx.fillStyle=(s2%3===0)?'#fff8da':((s2%3===1)?'#8dffd4':'#ffe28e');
+      ctx.beginPath(); ctx.arc(px,py,sz,0,Math.PI*2); ctx.fill();
+    }
+    /* 5) 양쪽 기둥이 화면 밖으로 휙 — 좌우 빛기둥 */
+    var ba=Math.max(0,1-age/0.55);
+    if(ba>0){
+      for(var side=-1;side<=1;side+=2){
+        var bx=cx+side*(W*0.40+age*W*1.55);
+        var bg=ctx.createLinearGradient(bx,0,bx,H);
+        bg.addColorStop(0,'rgba(140,255,215,0)');
+        bg.addColorStop(0.45,'rgba(170,255,228,'+(ba*0.62).toFixed(3)+')');
+        bg.addColorStop(1,'rgba(120,240,200,0)');
+        ctx.globalAlpha=1;
+        ctx.fillStyle=bg;
+        ctx.fillRect(bx-Math.max(1.5,W*0.008*k),0,Math.max(3,W*0.016*k),H);
+        ctx.globalAlpha=ba*0.45;
+        ctx.fillStyle='rgba(255,236,170,.85)';
+        ctx.fillRect(bx+side*W*0.014,0,Math.max(1,W*0.004),H);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/* 섬광은 차 위까지 덮는다 — 차를 그린 뒤에 한 번 더.
+   매 프레임 그라디언트를 다시 만드는 대신, 한 번 구운 스프라이트를 늘려 그린다(프레임 유지). */
+var FLASH_SPR=null;
+function flashSprite(){
+  if(FLASH_SPR) return FLASH_SPR;
+  var n=128, c=document.createElement('canvas');
+  c.width=c.height=n;
+  var g=c.getContext('2d');
+  var rg=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
+  rg.addColorStop(0,'rgba(186,255,228,1)');
+  rg.addColorStop(0.36,'rgba(60,232,182,0.5)');
+  rg.addColorStop(0.74,'rgba(255,214,120,0.18)');
+  rg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=rg; g.fillRect(0,0,n,n);
+  FLASH_SPR=c; return c;
+}
+function drawPassFlash(t){
+  if(!PASSFX.length) return;
+  var now=performance.now(), spr=flashSprite();
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  for(var i=0;i<PASSFX.length;i++){
+    var age=(now-PASSFX[i].t0)/1000;
+    if(age<0||age>0.36) continue;
+    var fa=Math.max(0,1-age/0.34);
+    if(fa<=0) continue;
+    var rr=H*0.66;
+    ctx.globalAlpha=0.34*fa;
+    ctx.drawImage(spr,W*0.5-rr,H*0.44-rr,rr*2,rr*2);
+  }
+  ctx.restore();
 }
 
 function drawFinish(nearOK){
@@ -7165,9 +7334,12 @@ function drawChequerFlag(x,y,size,t,dir,k){
 function carBaseY(){ return H - PANEL_H - Math.max(8,H*0.018); }
 function drawPlayerCar(t){
   var sp=clamp(P.speed/SPEED.seg,0,1.2);
+  var po=potholeOff();
   var w=clamp(Math.min(W,H)*0.32,92,200);
-  var by=carBaseY()+Math.sin(t*17)*1.6*sp;
-  var cx=W*0.5+P.x*W*0.11;
+  var by=carBaseY()+Math.sin(t*17)*1.6*sp-po.y*H*0.016;
+  /* 차선 조향: 차선 오프셋은 카메라가 따라가므로 스프라이트는 곱게 따라만 가고
+     커브·조향 흔들림만 크게 반응한다 */
+  var cx=W*0.5+(P.x-S.laneX)*W*0.11+S.laneX*W*0.02+po.x*W*0.5;
   /* 오답 임팩트: 팅-팅- 옆으로 흔들리고 차체가 튄다 */
   var jolt=clamp(S.jolt||0,0,1), wob=0;
   if(jolt>0){
@@ -7202,7 +7374,7 @@ function drawPlayerCar(t){
   }
   if(jolt>0) drawJoltDust(cx,by,w,jolt,t);
   if(S.warpD>0) drawBoostFlame(cx,by,w,t);        /* 부스터 대시: 배기구 불꽃 */
-  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05, brake:P.brake, t:t });
+  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05+po.r*0.10, brake:P.brake, t:t });
 }
 
 /* ── v30: 👻 고스트 차량 ──────────────────────────────────────────────
@@ -7225,7 +7397,9 @@ function drawGhostCar(gz){
   var al=clamp((gz-(P.z/SEG+GH_MIN_GAP))/9,0,1)*clamp((cw-6)/8,0,1)*0.68;
   if(al<=0.02) return;
   var tt=performance.now()/1000;
-  var cx=a.x+a.w*0.62;
+  /* 고스트는 내 차가 탄 차선을 피해 옆 차선으로 비켜 달린다 */
+  var gside=(S.laneX>0.30)?-0.62:((S.laneX<-0.30)?0.0:0.62);
+  var cx=a.x+a.w*gside;
   var by=a.y+Math.sin(tt*16)*cw*0.012;
   window.__ghostDraw={ seg:Math.round(gz*10)/10, cx:Math.round(cx), by:Math.round(by), w:Math.round(cw), a:Math.round(al*100)/100 };
   var hex=GHOST.hex||'#ff7ab8';
@@ -7369,6 +7543,7 @@ function startRace(){
   S.stopFlag=false; S.lastRec=null; S.lastHud=0;
   S.crossed=false; S.slowT=0; S.jolt=0; S.fwWave=0; S.hapFin=false;
   S.lockUntil=0; if(S.lockT){ clearTimeout(S.lockT); S.lockT=null; } lockChoices(false);
+  S.laneX=0; S.laneT=0; S.laneHold=0; S.laneBackT=0; S.pothole=0; P.steer=0; PASSFX.length=0;
   S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
@@ -7498,7 +7673,9 @@ function answerTap(idx){
   if(PG.eq(ch,g.problem.ans)){
     var first=(g.attempts===0)&&S.hold===null;
     g.solved=true; g.pick=idx;
-    g.shatter=performance.now();
+    /* v31: 게이트는 부수지 않는다 — 초록 PASS로 그 자리에 서서,
+       차가 실제로 게이트 z를 뚫고 지나갈 때까지 기다린다(checkPass→spawnPassFX) */
+    S.laneT=laneXOf(idx); S.laneBackT=0;   /* 누른 차선으로 부드럽게 차선 변경 */
     S.surge=SURGE_T;
     if(first){ S.combo++; if(S.combo>S.bestCombo) S.bestCombo=S.combo; }
     else S.combo=0;
@@ -7526,6 +7703,11 @@ function answerTap(idx){
   } else {
     g.attempts++;
     g.lastPick=idx;                       /* v29: 게이트 전광판·노면에 MISS ✕ 로 표시 */
+    /* v31: 누른 차선 쪽으로 살짝 틀었다가(차선 진입 시도) → 포트홀에 걸린 듯 튕겨 돌아온다 */
+    S.laneHold=S.laneX;
+    var nd=(laneXOf(idx)-S.laneX)*0.35;
+    if(Math.abs(nd)>0.24) nd=(nd>0?0.24:-0.24);
+    S.laneT=S.laneX+nd; S.laneBackT=0.26;
     S.combo=0;
     S.wrongs++;
     S.lockUntil=performance.now()+2000;
@@ -7832,7 +8014,8 @@ function checkPass(){
     var g=S.gates[S.pIdx];
     if(!g.solved || P.z<g.z) break;
     g.passed=true; S.pIdx++;
-    Snd.whoosh();
+    /* v31: 게이트를 실제로 뚫는 순간 — 빛줄기 · 스파크 · 휙 소리 · 진동 */
+    spawnPassFX(g);
     updateHud(true);
   }
   if(!isTime60() && S.pIdx>=S.gates.length && S.phase==='run') finishRace();
@@ -8006,9 +8189,29 @@ function update(dt){
     var sp=clamp(P.speed/SPEED.seg,0,1.3);
     P.sky+=seg.curve*P.speed*dt*0.32;
     var cr=seg.curve/CURVE_MAX;
-    var xT=clamp(-cr*0.32*sp+Math.sin(S.elapsed*1.9)*0.045*sp,-0.58,0.58);
+    /* ── v31: 차선 조향 ───────────────────────────────────
+       정답 → 누른 차선 중앙(LANE_X)으로 부드럽게 이동.
+       오답 → 그 차선으로 살짝 틀었다가(0.26초) 포트홀에 걸린 듯 덜컹이며 원래 차선으로 돌아온다. */
+    if(S.laneBackT>0){
+      S.laneBackT=Math.max(0,S.laneBackT-dt);
+      if(S.laneBackT<=0){
+        S.laneT=S.laneHold;                 /* 원래 차선으로 튕기며 복귀 */
+        S.pothole=POT_T;                    /* 포트홀: 차체·카메라 덜컹덜컹 */
+        S.jolt=Math.max(S.jolt||0,0.55);
+      }
+    }
+    var lv0=S.laneX;
+    S.laneX+=(S.laneT-S.laneX)*Math.min(1,dt*LANE_EASE);
+    if(Math.abs(S.laneT-S.laneX)<0.003) S.laneX=S.laneT;
+    var laneVel=(S.laneX-lv0)/Math.max(1e-4,dt);      /* 차선 변경 속도 → 핸들·롤 */
+    if(S.pothole>0) S.pothole=Math.max(0,S.pothole-dt);
+    var po=potholeOff();
+    var curveX=clamp(-cr*0.32*sp+Math.sin(S.elapsed*1.9)*0.045*sp,-0.58,0.58)*0.62;
+    var xT=clamp(curveX+S.laneX+po.x,-0.97,0.97);
     P.x=lerp(P.x,xT,Math.min(1,dt*2.4));
-    P.lean=lerp(P.lean,clamp(cr*0.95*sp-P.x*0.55,-1,1),Math.min(1,dt*4.6));
+    var steerT=clamp(laneVel*1.15,-1,1)+po.r;
+    P.steer=lerp(P.steer,steerT,Math.min(1,dt*6.5));
+    P.lean=lerp(P.lean,clamp(cr*0.95*sp-curveX*0.55-P.steer*0.62,-1,1),Math.min(1,dt*4.6));
     var wgt=(CART[CFG.car]||CART.sports).bounce;
     P.bounce=(Math.sin(S.elapsed*23)*3.2+Math.sin(S.elapsed*7.7)*2.4)*sp*wgt;
 
@@ -11730,8 +11933,9 @@ function drawCockpit(t){
   }
   var sp=clamp(P.speed/SPEED.seg,0,1.3);
   var jolt=clamp(S.jolt||0,0,1);
+  var po=potholeOff();
   var shk=(Math.sin(t*23)*1.6+Math.sin(t*7.7)*1.1)*sp*0.5;
-  var ox=0, oy=shk;
+  var ox=po.x*W*0.55, oy=shk-po.y*H*0.016;
   if(jolt>0){
     var ph=(0.55-jolt);
     ox+=Math.sin(ph*52)*jolt*2.6;
@@ -11767,6 +11971,7 @@ var prevTs=0;
 function drawCarLayer(t){
   if(camIsCockpit()){ drawCockpit(t); }
   else { drawPlayerCar(t); drawSpeedDial(t); }
+  drawPassFlash(t);     /* v31: 게이트 통과 섬광은 차 위까지 덮는다 */
 }
 function loop(ts){
   requestAnimationFrame(loop);
@@ -11956,7 +12161,10 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length, playerX:Math.round(P.x*1000)/1000, laneX:Math.round(S.laneX*1000)/1000, laneT:Math.round(S.laneT*1000)/1000, steer:Math.round(P.steer*1000)/1000, pothole:Math.round((S.pothole||0)*100)/100, passFX:PASSFX.length, frontSeg:(S.gates[S.qIdx]?S.gates[S.qIdx].seg:null) }; },
+    fxRewind:function(ms){ if(!PASSFX.length) return 0; PASSFX[0].t0=performance.now()-(+ms||0); return 1; },
+    /* 검수용: 차선만 바꿔 본다(정답 처리 없이) */
+    laneTo:function(i){ S.laneT=laneXOf(i); S.laneBackT=0; return S.laneT; },
     frontGate:function(){ for(var i=S.pIdx;i<S.gates.length;i++){ var g2=S.gates[i]; if(g2.passed) continue; if(g2.shatter) continue; return g2.g; } return null; },
     biomes:function(){ return PRESETS.map(function(b){ return { id:b.id, n:b.i+1, label:b.name, icon:b.icon, fam:b.fam, pal:b.pal, weather:b.weather }; }); },
     presetCount:function(){ return PRESETS.length; },
@@ -12076,6 +12284,18 @@ function init(){
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
     cfg:function(){ return CFG; },
     camGeo:function(){ var G=cockpitGeom(); return { bt:Math.round(G.bt), dashTop:Math.round(G.dashTop), dashH:Math.round(G.dashH), panelH:PANEL_H, mode:CFG.cam }; },
+    /* 검수용: 지금 화면의 차선 중앙 좌표(px)와 차 스프라이트 중심 */
+    laneGeom:function(){
+      var out=[], base=Math.floor(P.z/SEG), k, s, sx, sw;
+      for(k=4;k<=16;k+=2){
+        s=segs[base+k]; if(!s||!s.p1||!s.p1.screen) continue;
+        sx=s.p1.screen.x; sw=s.p1.screen.w;
+        out.push({ m:k, y:Math.round(s.p1.screen.y), x:Math.round(sx), w:Math.round(sw),
+                   lanes:[Math.round(sx-sw*2/3),Math.round(sx),Math.round(sx+sw*2/3)] });
+      }
+      return { carX:Math.round(W*0.5+(P.x-S.laneX)*W*0.11+S.laneX*W*0.02),
+               carBottomY:Math.round(carBaseY()), laneX:Math.round(S.laneX*1000)/1000, segs:out };
+    },
     lang:function(l){ if(l==='en'||l==='ko') setLang(l); return LANG; },
     sceneNames:function(){ return PRESETS.map(function(b){ return { ko:b.ko, en:b.en, icon:b.icon }; }); },
     colorNames:function(){ return COLORS.map(function(c){ return { id:c.id, ko:c.label, en:c.en }; }); }
