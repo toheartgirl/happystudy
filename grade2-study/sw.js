@@ -3,14 +3,17 @@
    · 페이지(index.html)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 아이콘·매니페스트 등 정적 파일은 캐시 우선 + 뒤에서 갱신. */
 const BASE = '/happystudy/grade2-study/';
-const CACHE = 'grade2-study-v4';
+const CACHE = 'grade2-study-v5';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
   BASE + 'munji-study.webp',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-192.png',
-  BASE + 'icons/icon-512.png',
+  BASE + 'icons/icon-512.png',,
+  BASE + 'fonts/pretendard-var.woff2',
+  BASE + 'fonts/jua-400.woff2',
+  BASE + 'fonts/gaegu-400.woff2'
 ];
 
 async function precache() {

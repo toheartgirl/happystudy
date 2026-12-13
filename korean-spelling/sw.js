@@ -4,7 +4,7 @@
    · data.js·아이콘·매니페스트는 캐시를 바로 주고, 뒤에서 새 파일로 갱신합니다
      (문장·문제를 고쳐 올려도 다음에 열 때 새 내용이 됩니다). */
 const BASE = '/happystudy/korean-spelling/';
-const CACHE = 'korean-spelling-v6';
+const CACHE = 'korean-spelling-v7';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
@@ -12,7 +12,10 @@ const PRECACHE = [
   BASE + 'munji-study.webp',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-192.png',
-  BASE + 'icons/icon-512.png',
+  BASE + 'icons/icon-512.png',,
+  BASE + 'fonts/pretendard-var.woff2',
+  BASE + 'fonts/jua-400.woff2',
+  BASE + 'fonts/gaegu-400.woff2'
 ];
 
 async function precache() {
