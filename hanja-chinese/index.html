@@ -5096,6 +5096,7 @@ function trOpen(mode){
 }
 function trClose(){
   TR.open = false;
+  if (HJE && HJE.timer){ clearInterval(HJE.timer); HJE.timer = null; }
   if (TR.mem && TR.mem.timer){ clearInterval(TR.mem.timer); TR.mem.timer = null; }
   $('#train').classList.remove('on');
   $('#train').setAttribute('aria-hidden', 'true');
