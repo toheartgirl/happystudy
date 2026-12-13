@@ -1555,7 +1555,7 @@ var DICT={
   hap_name_correct:['Correct tap!','정답 톡!'],
   hap_desc_correct:['Short and crisp, once','짧고 또렷한 한 번'],
   hap_name_wrong:['Wrong thud!','오답 쿵!'],
-  hap_desc_wrong:['Two heavy beats','무겁게 두 번'],
+  hap_desc_wrong:['Three heavy thuds','묵직하게 세 번'],
   hap_name_combo:['Combo Rhythm','콤보 리듬'],
   hap_desc_combo:['Seven beats — the same for 5·10·20·50·80·100','5·10·20·50·80·100 모두 같은 일곱 박'],
   hap_name_finish:['Finish Line','결승선 통과'],
@@ -1833,10 +1833,11 @@ var HAP_LEVELS={ off:{ label:'꺼짐' }, normal:{ label:'보통' }, strong:{ lab
 /* 콤보 진동은 5·10·20·50·80·100 모두 같은 '일곱 박' 리듬 하나로 통일했다. */
 var HAP_COMBO={ normal:[62,34,84,34,108,34,130], strong:[92,34,124,34,158,34,190] };
 var HAP_PATTERNS={
-  correct:{ normal:[55],                            strong:[95] },
-  wrong:  { normal:[45,70,55],                      strong:[95,80,120] },
-  /* v31: 게이트 통과 — 짧게 한 번(휙) 긁히고 지나간다 */
-  gatePass:{ normal:[40],                           strong:[70] },
+  /* v32: 정답은 '톡' 한 번, 오답은 포트홀 덜컹처럼 묵직하게 세 번.
+     (예전엔 정답 [55] + 게이트 통과 [40]이 겹쳐 두 번 울리고 오답도 두 번 울려
+      정답·오답이 손끝에서 거의 똑같이 느껴졌다 — 정답=한 번, 오답=묵직한 세 번으로 갈랐다.) */
+  correct:{ normal:[45],                            strong:[80] },
+  wrong:  { normal:[130,55,130,55,190],             strong:[185,65,185,65,260] },
   combo5: HAP_COMBO, combo10: HAP_COMBO, combo20: HAP_COMBO,
   combo50: HAP_COMBO, combo80: HAP_COMBO, combo100: HAP_COMBO,
   finish: { normal:[320,70,320,80,320,80,240,60,240,60,680],
@@ -5345,12 +5346,22 @@ function drawLaneNumsAt(idx,gt,alpha){
 }
 function drawRoadNums(gt,span){
   var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
-  var cur=currentGate();
-  /* 따라다니는 숫자(현재 게이트) · 지나간 노면 숫자(게이트 9m 뒤) */
-  var near=(gt===cur)?Math.min(baseIdx+FOLL_SEG, gt.seg-9):(gt.seg-9);
+  /* v32: '따라다니는' 숫자(현재 게이트, 차 앞 28m)는 drawFollowRoadNums()가 메인 루프에서 따로 그린다 —
+     여기서 또 그리면 중복이 되고, 무엇보다 게이트가 가시거리(DRAW) 밖이면
+     drawGate 자체를 건너뛰어 숫자가 한참 늦게 나타났다. 여기선 '지나간 노면 숫자'만 그린다. */
+  if(gt.seg+9>baseIdx+2 && gt.seg+9<=baseIdx+DRAW-2) drawLaneNumsAt(gt.seg+9,gt,0.9);
+}
+/* ── v32: 현재 풀고 있는 게이트의 노면 3숫자는 게이트 거리와 상관없이 항상 그린다 ──
+   정답을 미리 맞히면 S.qIdx가 다음 게이트(1,000m 앞)로 넘어가는데, 그 게이트가
+   가시거리 550m 안으로 들어올 때까지만 기다리면 새 문제의 3숫자가 한참 뒤에야 나타난다.
+   → 차 앞 FOLL_SEG(28m) 도로 위 숫자를 메인 렌더 루프에서 늘 그려, showProblem() 직후 바로 보인다. */
+function drawFollowRoadNums(){
+  var gt=currentGate();
+  if(!gt) return;
+  var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
+  var near=Math.min(baseIdx+FOLL_SEG, gt.seg-9);
   var d=near-baseIdx;
   if(d>4 && near<=baseIdx+DRAW-2) drawLaneNumsAt(near,gt,clamp(0.35+0.65*(d-4)/10,0,1));
-  if(gt.seg+9>baseIdx+2 && gt.seg+9<=baseIdx+DRAW-2) drawLaneNumsAt(gt.seg+9,gt,0.9);
 }
 
 function drawGate(gt,now){
@@ -6833,6 +6844,8 @@ function drawScene(t){
     drawGate(gt,now);
   }
   if(gz!==null && !gdrawn) drawGhostCar(gz);
+  /* v32: 현재 문제의 노면 3숫자는 게이트 가시거리와 무관하게 차 앞 28m에 바로 그린다 */
+  drawFollowRoadNums();
   /* 터널: 천장·벽으로 화면을 감싼다 */
   var tw=tunnelW(baseIdx);
   if(tw>0.02){
@@ -6868,13 +6881,15 @@ function drawScene(t){
 /* ── v31: 게이트 통과 연출 ─────────────────────────────────────────
    차가 게이트 z를 실제로 지나가는 순간 터진다:
    초록·골드 섬광 → 퍼지는 링 → 차선 방향 빛줄기 → 불티,
-   그리고 양쪽 기둥이 화면 밖으로 휙 스치는 두 줄기 + 통과음 + 진동. */
+   그리고 양쪽 기둥이 화면 밖으로 휙 스치는 두 줄기 + 통과음.
+   (v32: 여기서 진동을 또 울리지 않는다 — 정답 진동은 누를 때 톡 한 번뿐) */
 var PASSFX=[];
 function spawnPassFX(g){
   PASSFX.push({ t0:performance.now(), seed:Math.random()*6.283 });
   if(PASSFX.length>3) PASSFX.shift();
   Snd.passGate();
-  hap('gatePass');
+  /* v32: 정답 진동은 누르는 순간 '톡' 한 번뿐 — 통과 순간에 한 번 더 울리면
+     정답이 두 번 울리는 것처럼 느껴져 게이트 통과 진동은 없앴다(소리·섬광은 그대로). */
   S.turbo=Math.max(S.turbo||0,0.45);
 }
 function drawPassFX(t){
@@ -7597,15 +7612,15 @@ function currentGate(){
 }
 
 /* 정답 직후: 방금 푼 게이트를 뚫고 지나가는 부스터 대시.
-   다음 게이트 직전으로 순간이동시키지 않고, '직전 게이트 + 6조각'까지만 앞으로 보낸다.
-   → 그러면 방금 푼 게이트부터 다음 게이트까지 전 구간을 그대로 달리므로
-     게이트 사이 시간과 콤보 가속이 자연스럽게 유지된다.
-   이미 그 지점을 지나쳤으면 워프하지 않고 그대로 주행한다. */
+   v32: 게이트를 이미 '6m 지나친' 지점까지가 아니라, 방금 푼 게이트 **22m 앞**까지만 보낸다.
+   → 대시가 끝나면 초록 PASS 게이트가 바로 앞에 크게 서 있고,
+     차가 그 22m를 평소 주행 속도로 뚫고 지나가므로 통과하는 장면이 눈에 보인다.
+   이미 그 지점 안쪽이면(정지선 13m 앞에서 맞힌 경우 등) 워프하지 않고 그대로 주행한다. */
 function warpToNextGate(i){
   if(!(i>0)||i>S.gates.length) return;
   var prev=S.gates[i-1];
   if(!prev) return;
-  var want=prev.z+6*SEG;                  /* 방금 푼 게이트를 막 통과한 지점 */
+  var want=prev.z-22*SEG;                 /* 방금 푼 게이트 22m 앞 */
   var d=want-P.z;
   if(d>SEG*2){ S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; S.warpV=0; }
 }
@@ -8154,11 +8169,12 @@ function update(dt){
     }
     else P.speed=Math.max(target,P.speed-SPEED.accel*0.8*dt);
     var boost=surgeBoost();
-    P.z+=P.speed*SEG*dt*(1+boost);
     if(S.warpD>0){
       /* 부스터 대시: 시작·끝 속도가 지금 크루즈와 같아서 덜컹임이 없는 속도 곡선.
          속도(u) = 크루즈 × (1 + kk×(1-cos2πu)) — 가운데가 가장 빠르고
-         게이트를 뚫으며 자연스럽게 크루즈로 돌아온다. */
+         게이트를 뚫으며 자연스럽게 크루즈로 돌아온다.
+         v32: 대시 중에는 이 곡선이 이동을 전담한다. 일반 주행 이동을 같이 더하면
+         (0.42초 × 크루즈 ≈ 30m) 목표 지점을 지나쳐 게이트를 스쳐 지나가 버린다. */
       S.warpDt+=dt;
       var u=Math.min(1,S.warpDt/WARP_T);
       var v0=Math.max(1,P.speed);
@@ -8169,6 +8185,8 @@ function update(dt){
       S.warpDone=wt;
       S.warpV=v0*(1+kk*(1-Math.cos(2*Math.PI*u)));
       if(u>=1){ S.warpD=0; S.warpV=0; }
+    } else {
+      P.z+=P.speed*SEG*dt*(1+boost);
     }
     if(S.hold!==null && P.z>S.hold) P.z=S.hold;
     var seg=segs[clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-1)];
