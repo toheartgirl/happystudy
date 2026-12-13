@@ -284,7 +284,7 @@ body.t60 #hBonus{display:none}
   display:flex;gap:6px;align-items:center;margin-top:4px;pointer-events:none;
   font-size:10px;font-weight:800;color:#eae4ff;letter-spacing:-.2px;
 }
-#sceneRow b{
+#sceneName{
   display:inline-flex;gap:4px;align-items:center;max-width:75%;
   padding:2px 8px;border-radius:999px;background:rgba(9,5,20,.55);
   border:1px solid rgba(255,255,255,.14);
@@ -294,6 +294,38 @@ body.t60 #hBonus{display:none}
   font-style:normal;font-weight:800;color:#9b93b8;
   font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0;
 }
+/* ── v30: 다음 게이트까지 남은 거리 칩 (바이옴 배지 줄 오른쪽) ─────────── */
+#distChip{
+  position:relative;overflow:hidden;flex:none;margin-left:auto;
+  display:inline-flex;align-items:center;gap:4px;
+  height:21px;padding:0 8px 0 7px;border-radius:999px;
+  background:rgba(9,5,20,.64);border:1px solid rgba(120,240,255,.42);
+  color:#e9fbff;line-height:1;
+  box-shadow:0 2px 10px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09);
+  transition:border-color .2s,background .2s,color .2s,box-shadow .2s,transform .2s;
+}
+#distChip .dflag{font-size:10px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+#distChip .dlab{
+  font-family:'Pretendard',sans-serif;font-size:7.5px;font-weight:900;letter-spacing:.55px;
+  line-height:1;color:rgba(198,214,246,.82);
+}
+#distChip .dnum{
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;letter-spacing:-.4px;
+  line-height:1;font-variant-numeric:tabular-nums;min-width:2.1ch;text-align:right;
+}
+#distChip .dunit{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:800;line-height:1;opacity:.66}
+#distChip .dbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.10)}
+#distChip .dbar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(120,240,255,.85),#ffffff)}
+#distChip.near{border-color:rgba(255,201,60,.80);color:#ffe9ad;background:rgba(46,29,4,.74);box-shadow:0 2px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10),0 0 12px rgba(255,201,60,.18)}
+#distChip.near .dlab{color:rgba(255,225,160,.9)}
+#distChip.near .dbar>span{background:linear-gradient(90deg,rgba(255,201,60,.85),#ffe066)}
+#distChip.close{border-color:rgba(255,80,110,.92);color:#ffdfe4;background:rgba(58,6,20,.80);box-shadow:0 2px 14px rgba(255,60,100,.30),inset 0 1px 0 rgba(255,255,255,.10);animation:dchip 0.6s ease-in-out infinite}
+#distChip.close .dlab{color:rgba(255,182,196,.92)}
+#distChip.close .dbar>span{background:linear-gradient(90deg,#ff3d6e,#ffb3c4)}
+@keyframes dchip{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#distChip.fin{border-color:rgba(255,201,60,.85);color:#ffe066;background:rgba(44,28,2,.82)}
+#distChip.fin .dlab{color:#ffe066;letter-spacing:1.1px}
+#distChip.fin .dbar>span{width:100%!important;background:linear-gradient(90deg,#ffd166,#fff3c4)}
 #pauseBtn{
   margin-left:6px;pointer-events:auto;position:relative;width:32px;height:30px;border-radius:10px;
   background:rgba(9,5,20,.7);border:1px solid rgba(255,255,255,.14);
@@ -337,7 +369,6 @@ body[data-screen="race"] #qBanner{display:block}
 #qTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0}
 #qTag{font-size:10px;font-weight:800;letter-spacing:.7px;color:#63f0ff}
 #qTag.stopped{color:#ff8fa8}
-#qDist{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:var(--dim)}
 #qExpr{
   display:flex;align-items:center;justify-content:center;gap:.24em;
   font-family:'JetBrains Mono','Pretendard',sans-serif;font-weight:800;
@@ -978,6 +1009,32 @@ h1 em{
 }
 .setupBtn:active{transform:translateY(2px)}
 .secRow{display:flex;gap:9px;margin-top:1px}
+/* ── v30: 오리지날 / 👻 고스트 모드 세그먼트 (홈) ─────────────────────── */
+#modeSegRow{display:flex;gap:8px;width:100%}
+#modeSegRow button{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;
+  padding:5px 9px;border-radius:13px;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  transition:transform .08s,background .16s,border-color .16s,box-shadow .16s;
+}
+#modeSegRow button:active{transform:scale(.98)}
+#modeSegRow .mi{font-size:15px;line-height:1;flex:none;filter:grayscale(.6);opacity:.7;transition:filter .16s,opacity .16s}
+#modeSegRow .mt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.1}
+#modeSegRow .mt b{
+  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:1.2px;color:#cfc6e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#modeSegRow .mt i{
+  font-style:normal;font-size:8px;font-weight:800;letter-spacing:-.1px;color:#8d84a8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#modeSegRow button.on .mi{filter:none;opacity:1}
+#modeSegRow button.on .mt b{color:#fff}
+#modeSolo.on{background:linear-gradient(180deg,rgba(255,79,155,.34),rgba(255,46,126,.10));border-color:rgba(255,79,155,.70);box-shadow:0 3px 14px rgba(255,46,126,.24),inset 0 1px 0 rgba(255,255,255,.14)}
+#modeSolo.on .mt i{color:#ffb3cd}
+#modeGhost.on{background:linear-gradient(180deg,rgba(38,231,255,.30),rgba(40,120,230,.10));border-color:rgba(120,240,255,.68);box-shadow:0 3px 14px rgba(38,231,255,.24),inset 0 1px 0 rgba(255,255,255,.14)}
+#modeGhost.on .mt b{color:#eafcff}
+#modeGhost.on .mt i{color:#8ee9ff}
 .secBtn{
   flex:1;padding:11px 8px;border-radius:13px;font-size:13px;font-weight:800;letter-spacing:-.2px;color:#d6cdf0;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
@@ -1055,7 +1112,7 @@ h1 em{
 /* 상단 50px 슬롯이 있어도 작은 화면(≤640px 높이)에서 홈이 스크롤 없이 들어가도록 살짝 조인다 */
 @media (max-height:640px){
   .lobby{gap:6px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .stage{height:clamp(170px,38vh,240px)}
+  .stage{height:clamp(150px,31vh,200px)}
 }
 
 /* ================================================================
@@ -1083,8 +1140,8 @@ h1 em{
 #pauseBtn i{position:static;background:none;min-width:0;height:auto;line-height:1;padding:0;font-size:9.5px;font-weight:900;border-radius:0}
 #pauseBtn.ready i{background:none;color:inherit}
 #pauseBtn.locked i{display:none}
-#sceneRow{margin-top:0;min-height:20px;justify-content:space-between;font-size:9.5px;gap:8px}
-#sceneRow b{padding:3px 9px;border-radius:8px;border-color:rgba(255,255,255,.11);background:rgba(9,5,20,.52);max-width:76%;font-size:9.5px}
+#sceneRow{margin-top:0;min-height:20px;justify-content:space-between;font-size:9.5px;gap:6px}
+#sceneName{padding:3px 9px;border-radius:8px;border-color:rgba(255,255,255,.11);background:rgba(9,5,20,.52);max-width:none;flex:0 1 auto;font-size:9.5px}
 #sceneRow i{font-size:8.5px;color:rgba(172,184,216,.72)}
 #qBanner{margin-top:0}
 
@@ -1151,9 +1208,11 @@ h1 em{
     <button id="camBtn" aria-label="시점 전환"><span aria-hidden="true">📷</span></button>
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
-  <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i></div>
+  <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i>
+    <span id="distChip"><span class="dflag" aria-hidden="true">🏁</span><span class="dlab" id="distLab">GATE</span><span class="dnum" id="distNum">0</span><span class="dunit">m</span><span class="dbar" aria-hidden="true"><span id="distFill"></span></span></span>
+  </div>
   <div id="qBanner">
-    <div id="qTop"><span id="qTag">NEXT GATE</span><span id="qDist">400 m</span></div>
+    <div id="qTop"><span id="qTag">NEXT GATE</span></div>
     <div id="qExpr" class="expr"></div>
   </div>
 </div>
@@ -1219,6 +1278,17 @@ h1 em{
     <button type="button" class="setupChip" id="setupChip" aria-label="코스 · 문제 선택 열기">
       <span class="gi">🏁</span><b class="cn" id="courseChipLbl">COURSE</b><i>·</i><b id="setupKind">+</b><i>·</i><span id="setupLevel">Normal</span><i>·</i><span id="setupSpeed">Normal</span><i>·</i><span id="setupCourse">HALF</span><i class="cv">▾</i>
     </button>
+
+    <div id="modeSegRow" role="group" aria-label="Race mode">
+      <button type="button" id="modeSolo" aria-pressed="false">
+        <span class="mi" aria-hidden="true">🏁</span>
+        <span class="mt"><b id="modeSoloLb">ORIGINAL</b><i id="modeSoloSub">Race alone</i></span>
+      </button>
+      <button type="button" id="modeGhost" aria-pressed="true">
+        <span class="mi" aria-hidden="true">👻</span>
+        <span class="mt"><b id="modeGhostLb">GHOST</b><i id="modeGhostSub">Your best run</i></span>
+      </button>
+    </div>
 
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span><span id="startLbl">RACE START</span></button>
     <button type="button" class="setupBtn" id="garageBtn"><span id="garageLbl">🚗 SELECT CAR</span></button>
@@ -1518,6 +1588,19 @@ var DICT={
   resume:['Keep Driving','계속 달리기'],
   quit:['Quit to Garage','그만두고 차고로'],
   qtag:['GATE {1} · {2}','게이트 {1} · {2}'],
+  dist_next:['GATE','게이트'],
+  dist_finish:['FINISH','결승선'],
+  dist_aria:['Distance to the next gate','다음 게이트까지 남은 거리'],
+  /* ---------- 오리지날 / 고스트 모드 ---------- */
+  mode_solo:['ORIGINAL','오리지날'],
+  mode_ghost:['GHOST','고스트'],
+  mode_aria:['Race mode — original or ghost','레이싱 모드 — 오리지날 또는 고스트'],
+  mode_solo_sub:['Race alone','나 혼자 달리기'],
+  mode_ghost_sub:['Your best run','최고 기록과 함께'],
+  gh_none:['After your first run','첫 완주 후 등장'],
+  gh_best:['BEST {1}','최고 {1}'],
+  gh_saved:['👻 Ghost saved — your best run joins the next race.','👻 고스트 저장 — 다음 레이스에 최고 기록이 함께 달려요.'],
+  gh_label:['👻 BEST','👻 최고'],
   qtag_stop:['STOP · GATE {1} · {2}','정지 · 게이트 {1} · {2}'],
   qstate_run:['Tap the answer before the gate!','정답을 고르면 게이트를 그대로 통과!'],
   qstate_stop:['<b>Stop!</b> Solve it to open the gate','<b>정지!</b> 정답을 풀면 게이트가 열립니다'],
@@ -1801,8 +1884,8 @@ function hapNoteMsg(){
 }
 
 /* ---------- settings ---------- */
-var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam' };
-var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd' };
+var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam', ghost:'cfg.ghost' };
+var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd', ghost:'1' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -5572,6 +5655,8 @@ var S={
   wrongLog:[], turbo:0, cdStep:0, cheerCount:0
 };
 var SPEED=SPEEDS.mid;
+/* 이번 레이스에 함께 달릴 👻 고스트 (오리지날 모드·기록 없음이면 data:null) */
+var GHOST={ data:null, car:'cat', color:'pink', hex:'#ff7ab8' };
 /* 콤보 보너스: 10연속마다 −2초 (5 → −1초 · 50 → −10초 · 100연속 총 −20초)
    · 주행 시간의 35%를 넘지 않게 막고, 최종 기록은 1초 아래로 내려가지 않는다 */
 var COMBO_BONUS_RATE=0.2;        /* 콤보 1당 0.2초 */
@@ -6682,15 +6767,23 @@ function drawScene(t){
   var visMax=baseIdx+DRAW, now=performance.now();
   drawFinish(S.finishSeg>=baseIdx && S.finishSeg<=visMax);
 
+  /* 👻 고스트 차량 — 게이트와 앞뒤 순서를 맞춰 그린다 */
+  var gz=ghostLiveSeg();
+  if(gz!==null && (gz<baseIdx+GH_MIN_GAP || gz>visMax-2)) gz=null;
+  var gdrawn=false;
+  window.__ghostDiag={ raw:Math.round((GHOST.data?ghostZAt(S.elapsed):-1)*10)/10, gz:gz, base:baseIdx, vis:visMax, phase:S.phase, on:ghostOn(), has:!!GHOST.data, el:Math.round(S.elapsed*100)/100 };
+
   /* 게이트 (뒤→앞) — 가시거리(DRAW=340조각) 안의 실제 3D 게이트만 그린다 */
   for(var k=S.gates.length-1;k>=0;k--){
     var gt=S.gates[k];
     if(gt.seg<baseIdx) break;
+    if(gz!==null && !gdrawn && gt.seg<gz){ drawGhostCar(gz); gdrawn=true; }
     if(gt.passed) continue;
     if(gt.shatter && now-gt.shatter>GATE_FADE) continue;
     if(gt.seg>visMax) continue;
     drawGate(gt,now);
   }
+  if(gz!==null && !gdrawn) drawGhostCar(gz);
   /* 터널: 천장·벽으로 화면을 감싼다 */
   var tw=tunnelW(baseIdx);
   if(tw>0.02){
@@ -7111,6 +7204,71 @@ function drawPlayerCar(t){
   paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05, brake:P.brake, t:t });
 }
 
+/* ── v30: 👻 고스트 차량 ──────────────────────────────────────────────
+   최고 기록 때 탔던 차종·색 그대로, 내 차 옆 차선에 반투명 홀로그램으로 달린다.
+   위치는 내 경과 시간에 맞춘 고스트 z — 내가 빠르면 뒤로 사라지고, 느리면 앞서 간다. */
+var GH_MIN_GAP=14;          /* 너무 가까우면(내 차와 겹침) 그리지 않는다 */
+function ghostLiveSeg(){
+  if(!GHOST.data||!ghostOn()) return null;
+  if(S.phase!=='run') return null;
+  return ghostZAt(S.elapsed);
+}
+function drawGhostCar(gz){
+  var segI=clamp(Math.floor(gz),0,TRACK_SEGS-2);
+  var s=segs[segI]; if(!s||!s.p1||!s.p1.screen) return;
+  var a=s.p1.screen;
+  if(s.p1.cam.z<2||a.w<=0) return;
+  var cw=a.w*0.62;
+  if(cw<6) return;
+  if(cw>W*0.46) cw=W*0.46;
+  var al=clamp((gz-(P.z/SEG+GH_MIN_GAP))/9,0,1)*clamp((cw-6)/8,0,1)*0.68;
+  if(al<=0.02) return;
+  var tt=performance.now()/1000;
+  var cx=a.x+a.w*0.62;
+  var by=a.y+Math.sin(tt*16)*cw*0.012;
+  window.__ghostDraw={ seg:Math.round(gz*10)/10, cx:Math.round(cx), by:Math.round(by), w:Math.round(cw), a:Math.round(al*100)/100 };
+  var hex=GHOST.hex||'#ff7ab8';
+  var type=PAINTERS[GHOST.car]?GHOST.car:'sports';
+  var fn=PAINTERS[type]||PAINTERS.sports;
+  var hx=shade(hex,0.18), dk=shade(hex,-0.5), dk2=shade(hex,-0.72);
+  ctx.save();
+  /* 바닥 홀로그램 빛 */
+  ctx.globalCompositeOperation='lighter';
+  var gr=ctx.createRadialGradient(cx,by,cw*0.05,cx,by,cw*0.90);
+  gr.addColorStop(0,'rgba(140,246,255,'+(0.34*al)+')');
+  gr.addColorStop(0.55,'rgba(70,180,255,'+(0.14*al)+')');
+  gr.addColorStop(1,'rgba(40,140,255,0.0)');
+  ctx.fillStyle=gr;
+  ctx.beginPath(); ctx.ellipse(cx,by,cw*0.90,cw*0.24,0,0,Math.PI*2); ctx.fill();
+  ctx.globalCompositeOperation='source-over';
+  /* 반투명 차체 — 지금 내 차보다 한 차선 오른쪽 */
+  ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,by);
+  fn(ctx,cw,hex,hx,dk,dk2,{ brake:false, t:tt });
+  ctx.restore();
+  /* 시안 홀로그램 생광 */
+  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al*0.26; ctx.translate(cx,by);
+  fn(ctx,cw,'#8ff6ff','#d8fdff','#35dcff','#22b0ee',{ brake:false, t:tt });
+  ctx.restore();
+  ctx.restore();
+  /* 👻 BEST 라벨 */
+  if(cw>13){
+    var fs=clamp(cw*0.21,7,11);
+    var txt=T('gh_label');
+    ctx.save();
+    ctx.font='900 '+fs.toFixed(1)+'px "Pretendard",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    var tw=Math.min(cw*1.9,ctx.measureText(txt).width+fs*1.5);
+    var ly=by-cw*0.80-fs*1.5;
+    ctx.globalAlpha=Math.min(1,al*1.7);
+    ctx.fillStyle='rgba(5,26,42,.78)';
+    rr(ctx,cx-tw/2,ly,tw,fs*1.9,fs); ctx.fill();
+    ctx.strokeStyle='rgba(120,240,255,.82)'; ctx.lineWidth=Math.max(0.7,fs*0.11); ctx.stroke();
+    ctx.fillStyle='#d9fbff';
+    ctx.fillText(txt,cx,ly+fs*0.98);
+    ctx.restore();
+  }
+}
+
 /* 정답 직후 부스터 대시 — 차 뒤 배기구에서 청록 불꽃이 좌우로 터진다 */
 function drawBoostFlame(cx,by,w,t){
   var k=clamp((S.warpV||0)/Math.max(1,cruiseNow()*1.2),0,1);
@@ -7216,6 +7374,8 @@ function startRace(){
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0; S.warpV=0;
   S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag=''; S.rampT=0; S.comboBoost=0;
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
+  S.ghSamples=[0]; S.ghT=0;
+  GHOST=loadRaceGhost()||{ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
   hideGateTip(false);
@@ -7501,6 +7661,39 @@ function paintSceneTag(pr,k){
   if(nm) nm.textContent=pr?(pr.icon+' '+sceneName(pr)):'';
   if(ct) ct.textContent='';
 }
+/* ── v30: 다음 게이트까지 남은 거리 칩 ──────────────────────────────
+   가까워질수록 색이 물든다: 시안(멀 때) → 앰버(60m 이하) → 코랄(20m 이하).
+   결승선을 향해 달릴 때는 FINISH로 바뀐다. */
+function paintGateDist(){
+  var chip=$('#distChip'); if(!chip) return;
+  var num=$('#distNum'), lab=$('#distLab'), bar=$('#distFill');
+  var unit=chip.querySelector('.dunit');
+  var g=currentGate(), m=0, cls;
+  if(g){ m=Math.max(0,(g.z-P.z)/SEG*M_PER_SEG); cls=(m<=20)?'close':((m<=60)?'near':''); }
+  else cls='fin';
+  if(chip._cls!==cls){
+    chip._cls=cls;
+    chip.classList.remove('near','close','fin');
+    if(cls) chip.classList.add(cls);
+    chip.setAttribute('aria-label',T('dist_aria'));
+  }
+  if(cls==='fin'){
+    if(lab.textContent!==T('dist_finish')) lab.textContent=T('dist_finish');
+    if(num.style.display!=='none') num.style.display='none';
+    if(unit&&unit.style.display!=='none') unit.style.display='none';
+    if(bar&&chip._pw!==100){ chip._pw=100; bar.style.width='100%'; }
+    return;
+  }
+  if(num.style.display==='none'){ num.style.display=''; if(unit) unit.style.display=''; }
+  if(lab.textContent!==T('dist_next')) lab.textContent=T('dist_next');
+  var v=String(Math.round(m));
+  if(num.textContent!==v) num.textContent=v;
+  if(bar){
+    var gap=Math.max(1,SPEED.gap*M_PER_SEG);
+    var pw=Math.round(clamp((1-m/gap)*100,2,100));
+    if(chip._pw!==pw){ chip._pw=pw; bar.style.width=pw+'%'; }
+  }
+}
 function flt(txt,cls,delay){
   var root=$('#floaters');
   var el=document.createElement('div');
@@ -7593,7 +7786,7 @@ function showProblem(){
   if(!g){
     $('#qExpr').innerHTML='<span class="tk">🏁</span>';
     if(tag){ tag.classList.remove('stopped'); tag.textContent=T('qtag_finish'); }
-    $('#qDist').textContent='';
+    paintGateDist();
     $('#choices').innerHTML='';
     setState(T('qstate_finish'));
     if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
@@ -7602,7 +7795,7 @@ function showProblem(){
   $('#qExpr').innerHTML=PG.toHTML(g.problem.tokens);
   fitExpr();
   if(tag){ tag.classList.remove('stopped'); tag.textContent=tf('qtag',g.g,PG.kindLabel(g.problem.kind)); }
-  $('#qDist').textContent=Math.max(0,Math.round((g.z-P.z)/SEG*M_PER_SEG/10)*10)+' m';
+  paintGateDist();
   if(bn){ bn.classList.remove('pop'); void bn.offsetWidth; bn.classList.add('pop'); }
   setState(T('qstate_run'));
   var box=$('#choices');
@@ -7835,7 +8028,8 @@ function update(dt){
       if(!g.blocked){ g.blocked=true; onGateStop(g); }
     }
     var dd=currentGate();
-    if(dd) $('#qDist').textContent=Math.max(0,Math.round((dd.z-P.z)/SEG*M_PER_SEG/10)*10)+' m';
+    paintGateDist();
+    ghostSample();
   }
   Snd.engine(clamp(Math.max(P.speed,dashSeg())/SPEED.seg,0,1.7), S.phase==='run');
 }
@@ -7912,6 +8106,60 @@ function dateLabel(ts){
   }catch(e){ return ''; }
 }
 
+/* ================================================================
+   👻 고스트 모드 — 내 최고 기록 때의 차·색·주행 위치를 그대로 다시 달리게 한다
+   · 같은 조건(연산·난이도·속도·코스)에서 최고 기록을 세울 때마다
+     0.25초 간격의 z(미터) 샘플과 그때 탔던 차종·색을 함께 저장한다.
+   · 저장 키가 기록 조합 그대로라 다른 조건의 기록과 섞이지 않는다.
+   · 오리지날 모드는 이 데이터를 아예 읽지 않는다(혼자 깔끔하게).
+   ================================================================ */
+var GH_PRE='gh.', GH_DT=0.25, GH_MAX=6000;   /* 0.25초 × 6000 = 최대 1500초(25분) */
+function ghostOn(){ return CFG.ghost!=='0'; }
+function ghostKeyOf(o){ return GH_PRE+o.kind+'.'+o.level+'.'+o.speed+'.'+(o.course||'100'); }
+function ghostKeyNow(){ return ghostKeyOf(CFG); }
+function loadGhost(o){
+  try{
+    var s=localStorage.getItem(o?ghostKeyOf(o):ghostKeyNow());
+    if(!s) return null;
+    var g=JSON.parse(s);
+    if(!g||!g.z||g.z.length<2||!(g.dt>0)) return null;
+    return g;
+  }catch(e){ return null; }
+}
+function saveGhost(g){
+  try{
+    if(!g||!g.z||g.z.length<2) return false;
+    localStorage.setItem(ghostKeyOf(g),JSON.stringify(g));
+    return true;
+  }catch(e){ return false; }
+}
+/* 경과 시간 t초에서의 고스트 z(미터) — 샘플 사이는 선형 보간, 고스트가 끝나면 null */
+function ghostZAt(t){
+  var d=GHOST.data;
+  if(!d) return null;
+  var z=d.z, f=t/d.dt;
+  if(f<=0) return z[0];
+  if(f>=z.length-1) return null;
+  var i=Math.floor(f), k=f-i;
+  return z[i]+(z[i+1]-z[i])*k;
+}
+/* 이번 주행에 함께 달릴 고스트 (모드 OFF·기록 없음이면 null) */
+function loadRaceGhost(){
+  var g=ghostOn()?loadGhost():null;
+  if(!g) return null;
+  var car=PAINTERS[g.car]?g.car:CFG.car;
+  return { data:g, car:car, color:g.color, hex:colorOf(g.color).hex };
+}
+/* 고스트 샘플 한 칸 — 0.25초마다 지금 위치(미터)를 남긴다 */
+function ghostSample(){
+  if(!S.ghSamples) return;
+  while(S.elapsed-S.ghT>=GH_DT){
+    S.ghT+=GH_DT;
+    if(S.ghSamples.length>=GH_MAX) return;
+    S.ghSamples.push(Math.round(P.z/SEG));
+  }
+}
+
 /* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
 function resetResultCard(){
   var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
@@ -7955,6 +8203,13 @@ function showResult(repaint){
   for(var i=0;i<before.length;i++) if(before[i].net<rec.net) rank++;
   var key=repaint ? S.lastRec : saveRecord(rec);
   S.lastRec=key;
+  /* 👻 최고 기록을 세우면 그 주행을 고스트로 저장 — 다음 판에 같은 차·색으로 함께 달린다 */
+  var newGhost=false;
+  if(!repaint && (prevBest===null || rec.net<prevBest)){
+    newGhost=saveGhost({ kind:rec.kind, level:rec.level, speed:rec.speed, course:rec.course,
+                         car:CFG.car, color:CFG.color, net:rec.net, secs:Math.round(elapsed*100)/100,
+                         dt:GH_DT, z:(S.ghSamples||[]).slice(0,GH_MAX), date:Date.now() });
+  }
   if(!repaint){
     saveLastReview();
     /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
@@ -7973,6 +8228,8 @@ function showResult(repaint){
   else line=tf('rank_mode',(same.findIndex(function(r){ return r._k===key; })+1),same.length);
   if(myAll>0) line+=tf('rank_all',myAll);
   $('#rRank').textContent=line;
+  var note=$('#rNote');
+  if(note && !repaint && newGhost){ note.textContent=T('gh_saved'); note.classList.add('on'); }
   var nrb=$('#rNewRec');
   if(nrb && !repaint) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
   renderUnlocks();
@@ -8019,6 +8276,13 @@ function showResultTime60(repaint){
   for(var i=0;i<mine.length;i++) if(mine[i]._k!==key && (mine[i].passed||0)>prevBest) prevBest=mine[i].passed||0;
   mine.sort(time60Order);
   var rank=mine.findIndex(function(r){ return r._k===key; })+1;
+  /* 👻 타임어택 고스트: 게이트를 가장 많이 돌파한 주행을 저장 */
+  var newGhost=false;
+  if(!repaint && passed>0 && passed>prevBest){
+    newGhost=saveGhost({ kind:rec.kind, level:rec.level, speed:rec.speed, course:'time60',
+                         car:CFG.car, color:CFG.color, net:passed, secs:TIME60_LIMIT,
+                         dt:GH_DT, z:(S.ghSamples||[]).slice(0,GH_MAX), date:Date.now() });
+  }
   $('#rRank').textContent=mine.length<=1
     ? T('rank_first_t60')
     : tf('rank_mode',rank,mine.length);
@@ -8026,7 +8290,7 @@ function showResultTime60(repaint){
   if(nrb && !repaint) nrb.classList.toggle('on', mine.length>1 && passed>prevBest);
   var un=$('#rUnlock'); if(un){ un.classList.remove('on'); un.innerHTML=''; }
   var note=$('#rNote');
-  if(note){ note.textContent=T('res_t60_note'); note.classList.add('on'); }
+  if(note){ note.textContent=T('res_t60_note')+(newGhost?(' '+T('gh_saved')):''); note.classList.add('on'); }
   renderReview();
   refreshBest();
 }
@@ -8374,6 +8638,7 @@ function buildHome(){
   bt.setAttribute('aria-pressed',CFG.bgm==='1'?'true':'false');
   bc.style.display=(CFG.bgm==='1')?'flex':'none';
   paintHapSegs();
+  paintModeSeg();
   renderTitleChips();
   refreshBest();
 }
@@ -8404,6 +8669,33 @@ function paintHapSegs(){
       bs[j].setAttribute('aria-pressed',on?'true':'false');
     }
   }
+}
+/* ── v30: 오리지날 / 👻 고스트 모드 세그먼트 ──────────────────────────────
+   고스트 쪽에는 지금 조건의 최고 기록(있으면)을, 없으면 "첫 완주 후 등장"을 보여 준다. */
+function setGhostMode(on){
+  CFG.ghost=on?'1':'0';
+  saveCfg('ghost');
+  buildHome();
+}
+function paintModeSeg(){
+  var solo=$('#modeSolo'), gh=$('#modeGhost');
+  if(!solo||!gh) return;
+  var on=ghostOn();
+  solo.classList.toggle('on',!on); solo.setAttribute('aria-pressed',!on?'true':'false');
+  gh.classList.toggle('on',on);    gh.setAttribute('aria-pressed',on?'true':'false');
+  var l1=$('#modeSoloLb'), l2=$('#modeGhostLb');
+  if(l1) l1.textContent=T('mode_solo');
+  if(l2) l2.textContent=T('mode_ghost');
+  var s1=$('#modeSoloSub'), s2=$('#modeGhostSub');
+  if(s1) s1.textContent=T('mode_solo_sub');
+  if(s2){
+    var g=loadGhost();
+    if(!g) s2.textContent=T('gh_none');
+    else if(CFG.course==='time60') s2.textContent=tf('gh_best',nGatesTxt(g.net||0));
+    else s2.textContent=tf('gh_best',fmtT(g.net||0));
+  }
+  var row=$('#modeSegRow');
+  if(row) row.setAttribute('aria-label',T('mode_aria'));
 }
 function syncHapNote(){
   var n=$('#hapNote');
@@ -11574,6 +11866,8 @@ function init(){
   if(prevOffBtn) prevOffBtn.addEventListener('click',function(e){ e.stopPropagation(); clearPreview(); colorHint(''); carHint(''); buildHome(); },false);
   $('#setupChip').addEventListener('click',function(){ Snd.ensure(); openSetup(); },false);
   $('#homeGear').addEventListener('click',function(){ Snd.ensure(); openSound(); },false);
+  $('#modeSolo').addEventListener('click',function(){ setGhostMode(false); },false);
+  $('#modeGhost').addEventListener('click',function(){ setGhostMode(true); },false);
   $('#soundClose').addEventListener('click',function(){ closeSheet('soundSheet'); },false);
   $('#boardBtn').addEventListener('click',function(){ Snd.ensure(); showBoard(); },false);
   $('#reviewBtn').addEventListener('click',function(){ Snd.ensure(); openReview(); },false);
@@ -11687,6 +11981,14 @@ function init(){
     freeze:function(v){ S.frozen=!!v; },
     diag:function(seg){ return { zone:zoneOf(seg), tw:tunnelW(seg), curve:segs[seg].curve, y:segs[seg].y, scene:PRESETS[SCENES[sceneIdxAt(seg)].pi].name, segBiome:segs[seg].biome, segPi:segs[seg].pi, sx:segs[seg].p1?Math.round(segs[seg].p1.screen.x):null, sw:segs[seg].p1?Math.round(segs[seg].p1.screen.w):null }; },
     gatesCount:function(){ return S.gates.length; },
+    ghost:function(){
+      return { on:ghostOn(), has:!!GHOST.data, car:GHOST.car, color:GHOST.color, hex:GHOST.hex,
+               n:GHOST.data?GHOST.data.z.length:0, net:GHOST.data?GHOST.data.net:null,
+               dt:GHOST.data?GHOST.data.dt:null, saved:!!loadGhost(),
+               samples:(S.ghSamples||[]).length, at:ghostZAt(S.elapsed), drawn:window.__ghostDraw||null };
+    },
+    ghostMode:function(v){ if(v===undefined) return ghostOn(); CFG.ghost=v?'1':'0'; saveCfg('ghost'); return CFG.ghost; },
+    ghostRaw:function(){ return loadGhost(); },
     modes:function(){ var o={}; for(var k in SPEEDS){ o[k]={ seg:SPEEDS[k].seg, gap:SPEEDS[k].gap, win:SPEEDS[k].win, accel:SPEEDS[k].accel, perGate:Math.round(SPEEDS[k].gap/SPEEDS[k].seg*100)/100 }; } return o; },
     catalog:function(){
       var o={ levels:[], cars:[], bgms:[], kinds:[] }, i;
