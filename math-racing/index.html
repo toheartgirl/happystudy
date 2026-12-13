@@ -1044,6 +1044,41 @@ h1 em{
   .stage{height:clamp(170px,38vh,240px)}
 }
 
+/* ================================================================
+   v29 상단 HUD 정리 — 3칸 계기판 한 줄 · 칩/버튼 한 줄 · 장면 배지
+   ================================================================ */
+#hudTop{padding:6px 8px 0;gap:6px}
+#topHud{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:6px;align-items:stretch}
+#topHud .hudBox{
+  min-height:50px;border-radius:13px;padding:5px 8px 6px;gap:0;
+  align-items:center;justify-content:center;text-align:center;
+  border-color:rgba(255,255,255,.11);
+  background:linear-gradient(180deg,rgba(11,7,24,.74),rgba(6,3,14,.80));
+  box-shadow:0 3px 14px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.05);
+}
+#topHud .hl{font-size:8.5px;letter-spacing:1.7px;line-height:1;color:rgba(198,208,238,.72)}
+#topHud .hudBox b{font-size:16px;line-height:1.05;margin-top:3px;letter-spacing:-.3px}
+#topHud .hudBox b i{font-size:8.5px;margin-left:2px;letter-spacing:0}
+#topHud .gbar{margin-top:5px;height:3px;max-width:84%}
+#comboRow{gap:6px;align-items:center}
+#comboRow .cchip{height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9px;font-size:10.5px;letter-spacing:.1px}
+#comboRow .hudGap{flex:1 1 auto;min-width:2px}
+#camBtn{margin-left:0;width:34px;height:28px;border-radius:9px;font-size:12px;flex:none}
+#pauseBtn{margin-left:0;width:34px;height:28px;border-radius:9px;font-size:10px;flex:none}
+#pauseBtn i{right:3px;top:3px;min-width:11px;height:11px;line-height:11px;font-size:7.5px;padding:0 2px;border-radius:6px}
+#pauseBtn.locked i{display:none}
+#sceneRow{margin-top:0;min-height:20px;justify-content:space-between;font-size:9.5px;gap:8px}
+#sceneRow b{padding:3px 9px;border-radius:8px;border-color:rgba(255,255,255,.11);background:rgba(9,5,20,.52);max-width:76%;font-size:9.5px}
+#sceneRow i{font-size:8.5px;color:rgba(172,184,216,.72)}
+#qBanner{margin-top:0}
+
+/* 하단 보기: 3지선다 한 줄 · 틀린 칸 잠금(×) */
+#choices{grid-template-columns:1fr 1fr 1fr}
+.ans{min-height:50px;font-size:20px}
+#choices .ans.cxlock{background:linear-gradient(180deg,#5c1420,#2a0a13);border-color:rgba(255,96,78,.8);color:#a4525a;opacity:1;filter:none}
+#choices .ans.cxlock:after{content:'✕';position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:13px;color:#ff6a5a;font-weight:900}
+#choices.lock2 .ans.cxlock{filter:none;opacity:1}
+@media (min-width:760px){ #choices{grid-template-columns:1fr 1fr 1fr} }
 </style>
 </head>
 <body data-screen="title">
@@ -1096,6 +1131,7 @@ h1 em{
   <div id="comboRow">
     <span id="hCombo" class="cchip">STREAK 0</span>
     <span id="hBonus" class="cchip bonus">Bonus 0s</span>
+    <span class="hudGap" aria-hidden="true"></span>
     <button id="camBtn" aria-label="시점 전환"><span aria-hidden="true">📷</span></button>
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
@@ -2352,12 +2388,12 @@ var PG=(function(){
       }
     }
     for(i=pool.length-1;i>0;i--){ var j=ri(0,i); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-    for(var k=0;k<pool.length && out.length<4;k++){
+    for(var k=0;k<pool.length && out.length<3;k++){
       var c=pool[k], dup=false;
       for(var m=0;m<out.length;m++) if(eq(out[m],c)){ dup=true; break; }
       if(!dup) out.push(c);
     }
-    /* 예비: 그래도 4개가 안 되면 가까운 값으로 채운다 */
+    /* 예비: 그래도 3개가 안 되면 가까운 값으로 채운다 */
     var fb=[], kk;
     for(kk=1;kk<=8;kk++){
       if(isFrac){
@@ -2367,7 +2403,7 @@ var PG=(function(){
         fb.push([ans.n+kk,1],[ans.n-kk,1]);
       }
     }
-    for(kk=0;kk<fb.length && out.length<4;kk++){
+    for(kk=0;kk<fb.length && out.length<3;kk++){
       var cd=rat(fb[kk][0],fb[kk][1]);
       if(!ok(cd)) continue;
       var dup2=false;
@@ -4994,6 +5030,199 @@ var GATE_FADE=290;
    커브·고저차를 따라 자연스럽게 시야에 들어오고 다가올수록 커진다.
    GATE_MINS는 아주 먼 곳에서 폭이 0에 붙어 깜빡이지 않게 하는 바닥값일 뿐이다. */
 var GATE_MINS=0.014;
+
+/* ================================================================
+   v29 3차선 게이트 — 전광판 3지선다 칸 · 세로 3구 신호등 · 노면 숫자
+   상태는 실제 게임 상태에서 읽는다:
+     gt.solved → PASS(녹색) · gt.attempts>0 → MISS(황색) · 그 외 → STOP(적색)
+   ================================================================ */
+function gLaneTxt(c){ if(!c) return '–'; return (c.d===1)?String(c.n):(c.n+'/'+c.d); }
+function gateState(gt){ if(!gt) return 'stop'; if(gt.solved) return 'pass'; return (gt.attempts>0)?'miss':'stop'; }
+function gateMissLane(gt){
+  if(gt&&gt.attempts>0&&typeof gt.lastPick==='number'&&gt.lastPick>=0&&gt.lastPick<3) return gt.lastPick;
+  return -1;
+}
+/* 전광판 화면: 3차선 보기 칸 (L1 · L2 · L3) */
+function drawGateCells(gt,cx,sy0,sw,shh){
+  var st=gateState(gt), ch=(gt&&gt.problem&&gt.problem.choices)||[], nums=[], i;
+  for(i=0;i<3;i++) nums.push(gLaneTxt(ch[i]));
+  var sx0=cx-sw/2, pass=(st==='pass'), ml=gateMissLane(gt);
+  var gap=Math.max(1.0,shh*0.045), pad=Math.max(0.8,shh*0.05);
+  var cw=(sw-pad*2-gap*2)/3, chh=shh-pad*2;
+  ctx.save();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  if(pass){
+    var pg=ctx.createLinearGradient(0,sy0,0,sy0+shh);
+    pg.addColorStop(0,'rgba(38,150,116,.86)');
+    pg.addColorStop(.5,'rgba(20,112,100,.92)');
+    pg.addColorStop(1,'rgba(10,74,72,.86)');
+    ctx.fillStyle=pg; ctx.fillRect(sx0,sy0,sw,shh);
+    ctx.save();
+    ctx.strokeStyle='rgba(146,255,222,.95)'; ctx.lineWidth=Math.max(1,shh*0.05);
+    ctx.strokeRect(sx0+1,sy0+1,sw-2,shh-2);
+    ctx.restore();
+    var fs=Math.min(shh*0.66,sw*0.26);
+    ctx.font='900 '+Math.round(fs)+'px "JetBrains Mono",monospace';
+    ctx.fillStyle='#eafff6';
+    ctx.shadowColor='rgba(90,255,200,.95)'; ctx.shadowBlur=fs*0.45;
+    ctx.fillText('PASS',cx,sy0+shh*(shh>30?0.42:0.52));
+    ctx.shadowBlur=0;
+    if(shh>30){
+      var pk=(typeof gt.pick==='number')?gt.pick:0;
+      ctx.font='800 '+Math.round(shh*0.14)+'px "JetBrains Mono",monospace';
+      ctx.fillStyle='rgba(222,255,242,.92)';
+      ctx.fillText(nums[pk]+'  ·  '+L('LANE ','차선 ')+(pk+1),cx,sy0+shh*0.85);
+    }
+  } else {
+    for(i=0;i<3;i++){
+      var x=sx0+pad+i*(cw+gap), yb=sy0+pad;
+      if(st==='miss'&&i===ml){
+        var wg=ctx.createLinearGradient(0,yb,0,yb+chh);
+        wg.addColorStop(0,'rgba(255,86,64,.70)'); wg.addColorStop(1,'rgba(150,20,20,.84)');
+        rr(ctx,x,yb,cw,chh,Math.max(1,chh*0.16));
+        ctx.fillStyle=wg; ctx.fill();
+        ctx.strokeStyle='rgba(255,132,110,.95)'; ctx.lineWidth=Math.max(1,chh*0.06); ctx.stroke();
+        var mf=Math.min(chh*0.36,cw*0.26);
+        ctx.font='900 '+Math.round(Math.max(4.5,mf))+'px "JetBrains Mono",monospace';
+        ctx.fillStyle='#fff1ee';
+        ctx.fillText('MISS',x+cw*0.42,yb+chh*0.55);
+        var eh=Math.min(chh*0.19,cw*0.10), ex=x+cw*0.855, ey=yb+chh*0.55;
+        ctx.strokeStyle='#fff1ee'; ctx.lineWidth=Math.max(1.1,chh*0.09); ctx.lineCap='round';
+        ctx.beginPath();
+        ctx.moveTo(ex-eh,ey-eh); ctx.lineTo(ex+eh,ey+eh);
+        ctx.moveTo(ex+eh,ey-eh); ctx.lineTo(ex-eh,ey+eh);
+        ctx.stroke();
+      } else {
+        rr(ctx,x,yb,cw,chh,Math.max(1,chh*0.16));
+        ctx.fillStyle='rgba(255,255,255,.055)';
+        ctx.fill();
+        ctx.strokeStyle='rgba(140,190,255,.30)'; ctx.lineWidth=Math.max(0.8,chh*0.045); ctx.stroke();
+        if(chh>15){
+          ctx.textAlign='left';
+          ctx.font='800 '+Math.round(Math.max(4.2,chh*0.15))+'px "JetBrains Mono",monospace';
+          ctx.fillStyle='rgba(56,232,255,.85)';
+          ctx.fillText('L'+(i+1),x+Math.max(1.4,chh*0.10),yb+chh*0.17);
+          ctx.textAlign='center';
+        }
+        var nf=Math.min(chh*0.56,cw*0.58);
+        ctx.font='900 '+Math.round(nf)+'px "JetBrains Mono",monospace';
+        ctx.fillStyle='#ffffff';
+        ctx.shadowColor='rgba(120,200,255,.55)'; ctx.shadowBlur=nf*0.22;
+        ctx.fillText(nums[i],x+cw/2,yb+chh*((chh>15)?0.61:0.52));
+        ctx.shadowBlur=0;
+      }
+    }
+  }
+  ctx.restore();
+}
+/* 왼쪽 기둥 바깥: 세로 3구 신호등 + 위쪽 GATE 번호판 */
+function drawGateSignal(cx,span,pilW,top,y,gh,gt){
+  var st=gateState(gt);
+  var lit=(st==='pass')?2:((st==='miss')?1:0);
+  var boxH=Math.max(9,gh*0.30), boxW=boxH*0.42;
+  var bx=cx-span-pilW*0.75-boxW;
+  var byb=y-gh*0.20;
+  var i;
+  /* 번호판이 화면 밖으로 잘리지 않게 신호등 묶음을 통째로 밀어 넣는다 */
+  var pw=Math.max(11,boxW*1.55), ph=pw*0.78;
+  var px=bx+boxW/2-pw/2, py=byb-boxH-ph-Math.max(2,boxH*0.10);
+  var sdx=0;
+  if(px<3) sdx=3-px;
+  else if(px+pw>W-3) sdx=(W-3)-(px+pw);
+  ctx.save();
+  if(sdx) ctx.translate(sdx,0);
+  ctx.fillStyle='#8b96ad';
+  ctx.fillRect(bx+boxW*0.42,byb,Math.max(1,boxW*0.18),Math.max(0,y-byb));
+  rr(ctx,bx-1.2,byb-boxH-1.2,boxW+2.4,boxH+2.4,Math.max(1.5,boxW*0.22));
+  ctx.fillStyle='#1b2230'; ctx.fill();
+  rr(ctx,bx,byb-boxH,boxW,boxH,Math.max(1.2,boxW*0.20));
+  ctx.fillStyle='#0b0f16'; ctx.fill();
+  ctx.strokeStyle='rgba(150,170,205,.55)'; ctx.lineWidth=Math.max(0.8,boxW*0.05); ctx.stroke();
+  var lc=['#ff3b44','#ffcd3c','#36e982'], lr=boxW*0.30;
+  for(i=0;i<3;i++){
+    var lx=bx+boxW/2, ly=byb-boxH+boxH*(0.20+i*0.30);
+    ctx.beginPath(); ctx.arc(lx,ly,lr,0,Math.PI*2);
+    if(i===lit){
+      ctx.save(); ctx.shadowColor=lc[i]; ctx.shadowBlur=lr*2.4;
+      ctx.fillStyle=lc[i]; ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.arc(lx-lr*0.28,ly-lr*0.32,lr*0.32,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,240,.78)'; ctx.fill();
+    } else {
+      ctx.fillStyle=(i===0?'rgba(90,20,24,.85)':(i===1?'rgba(86,66,14,.8)':'rgba(14,62,40,.8)'));
+      ctx.fill();
+    }
+  }
+  /* 번호판 */
+  rr(ctx,px,py,pw,ph,Math.max(1.2,pw*0.14));
+  ctx.fillStyle='rgba(9,13,21,.94)'; ctx.fill();
+  ctx.strokeStyle=(st==='pass')?'rgba(80,255,200,.9)':((st==='miss')?'rgba(255,196,90,.9)':'rgba(255,110,90,.9)');
+  ctx.lineWidth=Math.max(0.9,pw*0.045); ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 '+Math.round(Math.max(3.6,pw*0.20))+'px "JetBrains Mono",monospace';
+  ctx.fillStyle='rgba(255,214,140,.82)';
+  ctx.fillText('GATE',px+pw/2,py+ph*0.24);
+  ctx.font='900 '+Math.round(Math.max(6,pw*0.46))+'px "JetBrains Mono",monospace';
+  ctx.fillStyle=(st==='pass')?'#8dffd6':((st==='miss')?'#ffd68c':'#ffb0a2');
+  var gn=(gt.g<100)?('0'+gt.g):String(gt.g);
+  ctx.shadowColor='rgba(255,180,80,.5)'; ctx.shadowBlur=pw*0.20;
+  ctx.fillText(gn,px+pw/2,py+ph*0.66);
+  ctx.shadowBlur=0;
+  ctx.restore();
+}
+/* 노면: 각 차선 중앙에 보기 숫자(원근) — 게이트 문 안쪽과 바로 앞, 두 곳에 도색
+   · K=-9: 게이트를 지나간 노면(열린 문 너머로 보인다) · K=9: 게이트 바로 앞
+   · 다가올수록 커지며 지나가고, 오답 차선은 흐린 빨강 ✕, 정답 후엔 청록 발광
+   · 오답 차선은 흐린 빨강 ✕, 정답 후에는 청록 발광 */
+function drawRoadNums(gt,span){
+  var st=gateState(gt), ch=(gt&&gt.problem&&gt.problem.choices)||[], nums=[], i, bi;
+  for(i=0;i<3;i++) nums.push(gLaneTxt(ch[i]));
+  var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
+  var ml=gateMissLane(gt), pass=(st==='pass');
+  var off=[-2/3,0,2/3], capW=(span||W*0.2)*0.46, bands=[-9,9];
+  for(bi=0;bi<bands.length;bi++){
+    var idx=gt.seg-bands[bi];
+    if(idx<=baseIdx+3||idx>baseIdx+DRAW-2||idx<2) continue;
+    var s=segs[idx]; if(!s||!s.p1||!s.p1.screen) continue;
+    var a=s.p1.screen, b=s.p2.screen;
+    if(a.w<16||a.y>H*0.95||a.y<0) continue;
+    for(i=0;i<3;i++){
+      var xn=a.x+a.w*off[i], xf=b.x+b.w*off[i];
+      var yn=a.y, laneW=a.w*2/3;
+      var txt=nums[i];
+      var alarm=(st==='miss'&&i===ml);
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(xn,yn-laneW*0.10,laneW*0.44,laneW*0.16,0,0,Math.PI*2);
+      var g=ctx.createRadialGradient(xn,yn-laneW*0.10,0,xn,yn-laneW*0.10,laneW*0.5);
+      g.addColorStop(0,alarm?'rgba(255,60,44,.32)':(pass?'rgba(80,255,200,.26)':'rgba(255,196,90,.22)'));
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g; ctx.fill();
+      ctx.font='900 100px "JetBrains Mono",monospace';
+      var tw=Math.max(1,ctx.measureText(txt).width);
+      var targetW=Math.min(laneW*0.40,capW), targetH=targetW*0.55;
+      var kx=targetW/tw, ky=targetH/72;
+      if(xn-targetW*0.6<-2||xn+targetW*0.6>W+2){ ctx.restore(); continue; }
+      ctx.transform(kx,0,(xf-xn)/100,ky,xn,yn);
+      ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+      ctx.lineJoin='round';
+      ctx.shadowColor=alarm?'rgba(255,60,40,.9)':(pass?'rgba(70,255,200,.9)':'rgba(255,186,70,.9)');
+      ctx.shadowBlur=14;
+      ctx.fillStyle=alarm?'rgba(255,126,110,.60)':(pass?'rgba(160,255,226,.85)':'rgba(255,226,164,.84)');
+      ctx.fillText(txt,0,0);
+      ctx.shadowBlur=0;
+      if(alarm){
+        var ex=tw*0.42, ey=52;
+        ctx.strokeStyle='rgba(255,150,132,.66)'; ctx.lineWidth=7; ctx.lineCap='round';
+        ctx.beginPath();
+        ctx.moveTo(-ex,-ey); ctx.lineTo(ex,0);
+        ctx.moveTo(ex,-ey); ctx.lineTo(-ex,0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+}
+
 function drawGate(gt,now){
   var s=segs[gt.seg]; if(!s||!s.p1) return;
   var a=s.p1.screen, clipY=s.clip;
@@ -5159,7 +5388,7 @@ function drawGate(gt,now){
     rr(ctx,sx0+sw*0.015,sy0+shh*0.06,sw*0.97,shh*0.22,Math.min(shh*0.14,3)); ctx.fill();
   }
   if(shh>6){
-    drawTokensFit(gt.problem.tokens,cx,sy0+shh*0.54,sw*0.90,Math.min(shh*0.70,17),solved?'#cbffe8':'#ffffff');
+    drawGateCells(gt,cx,sy0,sw,shh);       /* v29: 문제 대신 3차선 보기 칸 */
   }
 
   /* 상단 크로스빔 (트러스) */
@@ -5175,15 +5404,27 @@ function drawGate(gt,now){
     }
   }
 
-  /* 상태 스트립: 게이트 번호 + LED */
+  drawGateSignal(cx,span,pilW,top,y,gh,gt);
+  drawRoadNums(gt,span);
+
+  /* 상태 스트립: 상태 칩 + LED */
   var stY=top+bh*0.715, stH=Math.max(1,bh*0.205);
   ctx.fillStyle='rgba(5,9,16,.72)';
   ctx.fillRect(hx0+bw*0.035,stY,bw*0.93,stH);
   if(stH>4){
-    ctx.textAlign='left'; ctx.textBaseline='middle';
+    var st2=gateState(gt);
+    var chipTxt=(st2==='pass')?'PASS':((st2==='miss')?'MISS':'STOP');
+    var chipCol=(st2==='pass')?'#3dffb8':((st2==='miss')?'#ffc14a':'#ff5a48');
+    var cf=Math.max(4.6,Math.min(stH*0.62,10));
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='900 '+Math.round(cf)+'px "JetBrains Mono",monospace';
+    var ctw=ctx.measureText(chipTxt).width;
+    var cpx=hx0+bw*0.035, cpy=stY+stH*0.18, cpw=ctw+cf*1.6, cph=stH*0.64;
+    rr(ctx,cpx,cpy,cpw,cph,Math.max(1,cph*0.26));
+    ctx.fillStyle=chipCol; ctx.fill();
+    ctx.fillStyle='#08101a';
+    ctx.fillText(chipTxt,cpx+cpw/2,stY+stH*0.52);
     ctx.fillStyle=acc;
-    ctx.font='800 '+Math.round(Math.max(5,Math.min(stH*0.70,10)))+'px "JetBrains Mono",monospace';
-    ctx.fillText(L('GATE ','게이트 ')+gt.g, hx0+bw*0.06, stY+stH*0.52);
     var nl=6, lr=Math.max(0.7,Math.min(stH*0.16,2.3));
     for(i=0;i<nl;i++){
       var lx=hx0+bw*0.90-lr*2.0*(nl-i);
@@ -5220,8 +5461,8 @@ function drawGate(gt,now){
     }
   }
 
-  /* 닫힌 게이트: 가까울 때만 은은한 라이트 커튼 (빈틈없는 하단 경고 밴드) */
-  if(!solved && a.w>W*0.10 && a.w<W*0.72){
+  /* v29: 차단봉·라이트 커튼 없음 — 상태는 신호등·전광판 칩으로만 알린다 */
+  if(0 && !solved && a.w>W*0.10 && a.w<W*0.72){
     var inL=cx-span+pilW*1.2, inR=cx+span-pilW*1.2, inW=inR-inL;
     if(inW>2 && y>yh){
       var cg=ctx.createLinearGradient(0,yh,0,y);
@@ -5369,10 +5610,15 @@ function drawSeg(s){
   if(a.w>1.6){
     q(a.x-a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x-b.w*0.955,b.y,Math.max(0.25,b.w*0.010),s.lane);
     q(a.x+a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x+b.w*0.955,b.y,Math.max(0.25,b.w*0.010),s.lane);
-    if(Math.floor(s.i/3)%2===0) q(a.x,a.y,Math.max(0.4,a.w*0.012),b.x,b.y,Math.max(0.3,b.w*0.012),s.lane);
+    /* v29 3차선: 중앙 점선 1줄 → 두 줄(차선 경계 2개) */
+    if(Math.floor(s.i/3)%2===0){
+      q(a.x-a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x-b.w/3,b.y,Math.max(0.3,b.w*0.011),s.lane);
+      q(a.x+a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x+b.w/3,b.y,Math.max(0.3,b.w*0.011),s.lane);
+    }
     if(a.w>14){
-      q(a.x-a.w*0.30,a.y,a.w*0.070,b.x-b.w*0.30,b.y,b.w*0.070,'rgba(0,0,0,.045)');
-      q(a.x+a.w*0.30,a.y,a.w*0.070,b.x+b.w*0.30,b.y,b.w*0.070,'rgba(0,0,0,.055)');
+      /* 타이어 라인도 3차선 폭에 맞춘다 */
+      q(a.x-a.w*0.62,a.y,a.w*0.062,b.x-b.w*0.62,b.y,b.w*0.062,'rgba(0,0,0,.045)');
+      q(a.x+a.w*0.62,a.y,a.w*0.062,b.x+b.w*0.62,b.y,b.w*0.062,'rgba(0,0,0,.055)');
       q(a.x,a.y,a.w*0.15,b.x,b.y,b.w*0.15,'rgba(255,255,255,.030)');
       q(a.x-a.w*0.94,a.y,a.w*0.035,b.x-b.w*0.94,b.y,b.w*0.035,'rgba(0,0,0,.09)');
       q(a.x+a.w*0.94,a.y,a.w*0.035,b.x+b.w*0.94,b.y,b.w*0.035,'rgba(0,0,0,.07)');
@@ -7102,6 +7348,7 @@ function answerTap(idx){
     }
   } else {
     g.attempts++;
+    g.lastPick=idx;                       /* v29: 게이트 전광판·노면에 MISS ✕ 로 표시 */
     S.combo=0;
     S.wrongs++;
     S.lockUntil=performance.now()+2000;
@@ -7128,7 +7375,11 @@ function answerTap(idx){
     var card=$('#qBanner');
     card.classList.remove('bad'); void card.offsetWidth; card.classList.add('bad');
     var btn=$('#choices .ans[data-i="'+idx+'"]');
-    if(btn){ btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no'); setTimeout(function(){ btn.classList.remove('no'); },420); }
+    if(btn){
+      btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no');
+      btn.classList.add('cxlock');        /* 다시 찍을 수 없는 칸 — × 표시로 남긴다 */
+      setTimeout(function(){ btn.classList.remove('no'); },420);
+    }
     updateHud(true);
   }
 }
@@ -7311,7 +7562,7 @@ function lockChoices(on){
   if(on===undefined) on=true;
   box.classList.toggle('lock2',on);
   var bs=box.querySelectorAll('.ans'), i;
-  for(i=0;i<bs.length;i++) bs[i].disabled=!!on;
+  for(i=0;i<bs.length;i++) bs[i].disabled=!!on || bs[i].classList.contains('cxlock');
   if(on){
     if(S.lockT) clearTimeout(S.lockT);
     S.lockT=setTimeout(function(){
@@ -7340,7 +7591,7 @@ function showProblem(){
   setState(T('qstate_run'));
   var box=$('#choices');
   box.innerHTML='';
-  for(var i=0;i<g.problem.choices.length;i++){
+  for(var i=0;i<Math.min(3,g.problem.choices.length);i++){
     (function(k){
       var b=document.createElement('button');
       b.type='button'; b.className='ans'; b.setAttribute('data-i',String(k));
@@ -10635,7 +10886,7 @@ function selfTest(per){
         var err=null;
         if(!p.tokens||!p.tokens.length) err='no-tokens';
         if(!err && (!p.ans||!isFinite(p.ans.n)||!isFinite(p.ans.d)||p.ans.d<1)) err='bad-answer';
-        if(!err && p.choices.length!==4) err='choices-'+p.choices.length;
+        if(!err && p.choices.length!==3) err='choices-'+p.choices.length;
         for(i=0;i<p.choices.length && !err;i++){
           var c=p.choices[i];
           if(!isFinite(c.n)||!isFinite(c.d)||c.d<1) err='bad-choice';
