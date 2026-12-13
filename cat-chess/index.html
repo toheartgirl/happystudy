@@ -7,19 +7,15 @@
 <meta name="color-scheme" content="light dark">
 <title>고양이 체스</title>
 <style>
-/* ---- 오프라인 폰트 (PWA·미니앱 공통, 전부 이 폴더 안의 woff2) ---- */
-@font-face{font-family:'Pretendard';src:url('fonts/pretendard-var.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
-@font-face{font-family:'Jua';src:url('fonts/jua.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabolditalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
-@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-blackitalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+/* ---- 오프라인 폰트 (PWA·미니앱 공통, 전부 이 폴더 안의 woff) ---- */
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-var.woff') format('woff');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Jua';src:url('fonts/jua.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff') format('woff');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-black.woff') format('woff');font-weight:800 900;font-style:normal;font-display:swap}
 :root{
   --bg:#F2F0FA;
   --bg-a:#E8E5F6;
@@ -206,7 +202,7 @@ button{font-family:inherit}
 
 /* ---------- 기물 (3D 미니어처 토이풍 256px WebP) ---------- */
 .pc{
-  display:block; object-fit:contain; object-position:50% 100%;
+  display:block; background-repeat:no-repeat; background-size:600% 100%; background-position:0 0;
   -webkit-user-select:none; user-select:none; pointer-events:none;
   filter:drop-shadow(0 1.5px 1.5px rgba(24,20,40,.26));
 }
@@ -1353,7 +1349,6 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3f5b45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="고양이 체스">
@@ -1411,7 +1406,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <main class="home" id="home" hidden>
   <header class="hmhead">
     <button class="backtitle" id="homeBackTitle" type="button" aria-label="첫 화면으로">‹</button>
-    <div class="crest"><img class="pc w" id="homeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+    <div class="crest"><div class="pc w" id="homeKing" data-t="k" aria-hidden="true"></div></div>
     <div>
       <h1>고양이 체스</h1>
       <p>13품종 + 클래식 2종</p>
@@ -1424,13 +1419,13 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 
   <section class="hero" id="heroCard" role="button" tabindex="0" aria-label="내 냥이와 상대 왕국 고르기">
     <div class="hside me" id="heroMe">
-      <div class="hpic"><img class="pc w" id="heroMeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+      <div class="hpic"><div class="pc w" id="heroMeKing" data-t="k" aria-hidden="true"></div></div>
       <div class="hnm" id="heroMeNm">브숏 왕국</div>
       <div class="hsub">내 편</div>
     </div>
     <div class="hvs"><b>VS</b></div>
     <div class="hside opp" id="heroOpp">
-      <div class="hpic"><img class="pc b" id="heroOppKing" data-t="k" src="pieces/calico/king.webp" alt="" aria-hidden="true"></div>
+      <div class="hpic"><div class="pc b" id="heroOppKing" data-t="k" aria-hidden="true"></div></div>
       <div class="hnm" id="heroOppNm">삼색이 왕국</div>
       <div class="hsub">상대</div>
     </div>
@@ -1472,7 +1467,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <main class="setup" id="setup" hidden>
   <header class="brand">
     <button class="backtitle" id="setupBackTitle" type="button" aria-label="첫 화면으로">‹</button>
-    <div class="crest"><img class="pc w" id="brandKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+    <div class="crest"><div class="pc w" id="brandKing" data-t="k" aria-hidden="true"></div></div>
     <div>
       <h1>고양이 체스</h1>
       <p>13품종 + 클래식 2종</p>
@@ -1485,7 +1480,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 
   <div class="matchup">
     <div class="mt">
-      <div class="pic"><img class="pc w" id="mtMeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+      <div class="pic"><div class="pc w" id="mtMeKing" data-t="k" aria-hidden="true"></div></div>
       <div>
         <div class="nm" id="mtMeNm">브숏 왕국</div>
         <div class="sb" id="mtMeSb">내 편 · 아래쪽 · ♔ 선공</div>
@@ -1493,7 +1488,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     </div>
     <span class="vs">VS</span>
     <div class="mt c">
-      <div class="pic"><img class="pc b" id="mtOppKing" data-t="k" src="pieces/calico/king.webp" alt="" aria-hidden="true"></div>
+      <div class="pic"><div class="pc b" id="mtOppKing" data-t="k" aria-hidden="true"></div></div>
       <div>
         <div class="nm" id="mtNm">삼색이 왕국</div>
         <div class="sb" id="mtSb">상대</div>
@@ -1605,7 +1600,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <main class="gamewrap" id="game" hidden>
   <div class="wrap" id="wrap">
     <div class="seatrow opp" id="seatOpp">
-      <div class="avatar c" id="oppAva"><img class="pc b" id="oppKing" data-t="k" src="pieces/calico/king.webp" alt="" aria-hidden="true"></div>
+      <div class="avatar c" id="oppAva"><div class="pc b" id="oppKing" data-t="k" aria-hidden="true"></div></div>
       <div class="sinfo">
         <div class="snm"><span class="nm" id="oppNm">삼색이 왕국</span><span class="rolebdg kb" id="oppRole">♚ 후공</span></div>
         <div class="cap" id="trayOpp"><span class="none">잡은 말 없음</span></div>
@@ -1620,7 +1615,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <div class="chkbadge" id="chkBadge" aria-hidden="true">CHECK!</div>
     </div>
     <div class="seatrow mine" id="seatMe">
-      <div class="avatar" id="meAva"><img class="pc w" id="meKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
+      <div class="avatar" id="meAva"><div class="pc w" id="meKing" data-t="k" aria-hidden="true"></div></div>
       <div class="sinfo">
         <div class="snm"><span class="nm" id="meNm">브숏 왕국</span><span class="rolebdg kw" id="meRole">♔ 선공</span></div>
         <div class="cap" id="trayMe"><span class="none">잡은 말 없음</span></div>
@@ -3304,6 +3299,7 @@ function unpackState(o){
    화면 상태
    ===================================================================== */
 var TYPE_FILE = {k:'king', q:'queen', r:'rook', b:'bishop', n:'knight', p:'pawn'};
+var PIECE_I = {k:0, q:1, r:2, b:3, n:4, p:5};   /* 아틀라스 6칸 순서 */
 var LETTER = {k:'K', q:'Q', r:'R', b:'B', n:'N', p:'P'};
 var NAME_TAIL_KO = {k:'킹', q:'퀸', r:'룩', b:'비숍', n:'나이트', p:'폰'};
 var NAME_TAIL_EN = {k:'King', q:'Queen', r:'Rook', b:'Bishop', n:'Knight', p:'Pawn'};
@@ -3471,11 +3467,20 @@ function breedFor(col){
 function oppBreedId(){ return breedById(breedFor(opColor())).id; }
 function opp(){ return breedById(breedFor(opColor())); }
 /* 클래식 기물은 한 세트 안에 백(밝은 색)/흑(어두운 색) 두 벌이 있고,
-   칸의 편 색에 따라 자동으로 골라 쓴다 — 선공(백)=밝은 색, 후공(흑)=어두운 색. */
+   칸의 편 색에 따라 자동으로 골라 쓴다 — 선공(백)=밝은 색, 후공(흑)=어두운 색.
+   기물 그림은 세트당 한 장짜리 아틀라스(pieces/{set}.webp, 6칸 가로)에서 잘라 쓴다. */
 function isClassicBreed(id){ return !!(BREED_IDS[id] && BREED_IDS[id].classic); }
-function pieceSrc(breed, t, col){
-  var fam = isClassicBreed(breed) ? (breed + (col === 'b' ? '_b' : '_w')) : breed;
-  return 'pieces/' + fam + '/' + (TYPE_FILE[t] || 'pawn') + '.webp';
+function pieceSet(breed, col){
+  return isClassicBreed(breed) ? (breed + (col === 'b' ? '_b' : '_w')) : breed;
+}
+function pieceBg(el, breed, t, col){
+  if (!el) return;
+  var set = pieceSet(breed, col);
+  var i = (PIECE_I[t] === undefined) ? 5 : PIECE_I[t];
+  el.style.backgroundImage = "url('pieces/" + set + ".webp')";
+  el.style.backgroundPosition = (i * 20) + '% 0';
+  el.setAttribute('data-breed', breed);
+  el.setAttribute('data-set', set);
 }
 function kingLabel(col){
   var b = breedById(breedFor(col));
@@ -3483,10 +3488,8 @@ function kingLabel(col){
 }
 function teamName(col){ return breedById(breedFor(col)).name; }
 function pieceLabel(col, t){ return breedById(breedFor(col)).pre + ' ' + NAME_TAIL[t]; }
-function setInk(img, breed, t, col){
-  if (!img) return;
-  img.src = pieceSrc(breed, t, col);
-  img.setAttribute('data-breed', breed);
+function setInk(el, breed, t, col){
+  pieceBg(el, breed, t, col);
 }
 
 /* ---------- 저장 (키마다 따로) ---------- */
@@ -3724,15 +3727,12 @@ function moveSound(mv, captured){
 function mkPc(t, color, cls){
   var col = (color === 'b') ? 'b' : 'w';
   var br = breedFor(col);
-  var img = document.createElement('img');
-  img.className = 'pc ' + col + (cls ? ' ' + cls : '');
-  img.setAttribute('data-t', t);
-  img.setAttribute('data-breed', br);
-  img.setAttribute('src', pieceSrc(br, t, col));
-  img.setAttribute('alt', '');
-  img.setAttribute('aria-hidden', 'true');
-  img.setAttribute('draggable', 'false');
-  return img;
+  var el = document.createElement('div');
+  el.className = 'pc ' + col + (cls ? ' ' + cls : '');
+  el.setAttribute('data-t', t);
+  el.setAttribute('aria-hidden', 'true');
+  pieceBg(el, br, t, col);
+  return el;
 }
 
 /* ---------- 판 만들기 ---------- */
@@ -3833,13 +3833,12 @@ function makeBreedGrid(gridId, which){
       b.setAttribute('data-role', which);
       b.setAttribute('role','radio');
       b.setAttribute('aria-label', breedById(k.id).name + T(' 고르기', ' — pick'));
-      var img = document.createElement('img');
+      var img = document.createElement('div');
       img.className = 'pc ' + (which === 'me' ? 'w' : 'b');
       img.setAttribute('data-t','k');
       img.setAttribute('data-breed', k.id);
-      img.src = pieceSrc(k.id, 'k', (which === 'me') ? previewSide() : OTHER[previewSide()]);
-      img.alt = '';
       img.setAttribute('aria-hidden','true');
+      pieceBg(img, k.id, 'k', (which === 'me') ? previewSide() : OTHER[previewSide()]);
       b.appendChild(img);
       var n = document.createElement('span');
       n.className = 'kn';
@@ -3895,8 +3894,8 @@ function refreshBreedCardArt(){
     var id = cards[i].getAttribute('data-breed');
     if (!isClassicBreed(id)) continue;
     var col = (cards[i].getAttribute('data-role') === 'me') ? pvMe : pvOpp;
-    var img = cards[i].querySelector('img');
-    if (img) img.src = pieceSrc(id, 'k', col);
+    var img = cards[i].querySelector('.pc');
+    if (img) pieceBg(img, id, 'k', col);
   }
 }
 
@@ -4680,10 +4679,9 @@ function renderBoard(){
 
     if (p){
       var br = breedFor(p.c);
-      var wantSrc = pieceSrc(br, p.t, p.c);
-      if (cell.svg.getAttribute('src') !== wantSrc){
-        cell.svg.src = wantSrc;
-        cell.svg.setAttribute('data-breed', br);
+      var wantSet = pieceSet(br, p.c);
+      if (cell.svg.getAttribute('data-set') !== wantSet || cell.svg.getAttribute('data-t') !== p.t){
+        pieceBg(cell.svg, br, p.t, p.c);
         cell.svg.setAttribute('data-t', p.t);   /* 승진 등으로 종류가 바뀔 때 크기도 따라 바뀌게 */
         cell.t = p.t; cell.b = br;
       }
@@ -6485,12 +6483,12 @@ function buildLegend(){
       (function(k){
         var row = document.createElement('div');
         row.className = 'lgb' + (k.id === breedFor(me) ? ' me' : (k.id === breedFor(op) ? ' opp' : ''));
-        var img = document.createElement('img');
+        var img = document.createElement('div');
         img.className = 'pc w';
         img.setAttribute('data-t','k');
         img.setAttribute('data-breed', k.id);
-        img.src = pieceSrc(k.id, 'k', 'w');
-        img.alt = '';
+        img.setAttribute('aria-hidden','true');
+        pieceBg(img, k.id, 'k', 'w');
         row.appendChild(img);
         var i2 = document.createElement('i');
         i2.textContent = breedById(k.id).short;
@@ -6548,11 +6546,11 @@ function buildLegend(){
    「두기 전 / 둔 뒤」 두 상태를 오가며 움직임을 보여 준다. */
 function rgBreed(col){ return breedFor(col === 'b' ? 'b' : 'w'); }
 function rgPieceImg(t, col){
-  var img = document.createElement('img');
-  img.src = pieceSrc(rgBreed(col), t, col);
-  img.alt = '';
+  var img = document.createElement('div');
+  img.className = 'pc ' + (col === 'b' ? 'b' : 'w');
+  img.setAttribute('data-t', t);
   img.setAttribute('aria-hidden', 'true');
-  img.setAttribute('draggable', 'false');
+  pieceBg(img, rgBreed(col), t, col);
   return img;
 }
 function rgArrowPts(a, cols, rows){
