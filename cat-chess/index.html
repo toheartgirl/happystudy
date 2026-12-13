@@ -7,6 +7,19 @@
 <meta name="color-scheme" content="light dark">
 <title>고양이 체스</title>
 <style>
+/* ---- 오프라인 폰트 (PWA·미니앱 공통, 전부 이 폴더 안의 woff2) ---- */
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-var.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Jua';src:url('fonts/jua.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-bolditalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-extrabolditalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/barlow-condensed-blackitalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
 :root{
   --bg:#F2F0FA;
   --bg-a:#E8E5F6;
@@ -1339,6 +1352,15 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3f5b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="고양이 체스">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 </head>
 <body data-skin="holo" data-opp="cream">
 
@@ -1373,7 +1395,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
   </div>
   <div class="ts-copy">
     <h1 class="ts-title">고양이 체스</h1>
-    <p class="ts-sub">10품종 냥이 왕국과 두는 체스</p>
+    <p class="ts-sub">13품종 냥이 + 클래식 2종과 두는 체스</p>
   </div>
   <button class="ts-play" id="titlePlay" type="button" aria-label="대국 시작">
     <span>대국 시작</span><i aria-hidden="true">→</i>
@@ -1392,7 +1414,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     <div class="crest"><img class="pc w" id="homeKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
     <div>
       <h1>고양이 체스</h1>
-      <p>10품종 냥이와 두는 체스</p>
+      <p>13품종 + 클래식 2종</p>
     </div>
     <span class="sp"></span>
     <button class="langbtn" id="langBtnHome" type="button" aria-label="Language EN / KR"><b data-l="en" class="on">EN</b><i>/</i><b data-l="ko">KR</b></button>
@@ -1453,7 +1475,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     <div class="crest"><img class="pc w" id="brandKing" data-t="k" src="pieces/dust/king.webp" alt="" aria-hidden="true"></div>
     <div>
       <h1>고양이 체스</h1>
-      <p>10품종 냥이와 두는 체스</p>
+      <p>13품종 + 클래식 2종</p>
     </div>
     <span class="sp"></span>
     <button class="iconbtn" id="setupHomeBtn" type="button" aria-label="홈으로">🏠</button>
@@ -1479,14 +1501,14 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     </div>
   </div>
 
-  <section class="sec" aria-label="내 편 품종 고르기">
-    <div class="sech"><b>내 편 품종</b><span id="meTip">아래쪽에서 둘 냥이예요</span></div>
-    <div class="kgrid me" id="megrid" role="radiogroup" aria-label="내 편 품종"></div>
+  <section class="sec" aria-label="내 편 기물 고르기">
+    <div class="sech"><b>내 편 기물</b><span id="meTip">아래쪽에서 둘 기물이에요</span></div>
+    <div class="kgrid me" id="megrid" role="radiogroup" aria-label="내 편 기물"></div>
   </section>
 
-  <section class="sec" aria-label="상대 왕국 고르기">
-    <div class="sech"><b>상대 왕국</b><span id="opTip">냥이를 골라 맞춰 보세요</span></div>
-    <div class="kgrid opp" id="kgrid" role="radiogroup" aria-label="상대 왕국"></div>
+  <section class="sec" aria-label="상대 기물 고르기">
+    <div class="sech"><b>상대 기물</b><span id="opTip">맞춰 볼 상대 기물을 골라요</span></div>
+    <div class="kgrid opp" id="kgrid" role="radiogroup" aria-label="상대 기물"></div>
   </section>
 
   <section class="sec" aria-label="대국 방식">
@@ -1803,11 +1825,11 @@ Object.assign(EN_UI, {
   '대국 시작': 'PLAY',
   '체스 룰': 'Chess Rules',
   '체스 기본 룰': 'Chess Rules',
-  '10품종 냥이 왕국과 두는 체스': 'Chess with 10 cat kingdoms',
+  '13품종 냥이 + 클래식 2종과 두는 체스': 'Chess with 13 cat breeds + 2 classic sets',
   '첫 화면으로': 'Back to title',
   /* 홈 */
   '고양이 체스': 'Cat Chess',
-  '10품종 냥이와 두는 체스': '10 cat breeds',
+  '13품종 + 클래식 2종': '13 breeds + 2 classics',
   '내 편': 'My side',
   '상대': 'Rival',
   '대진을 누르면 냥이를 바꿀 수 있어요': 'Tap the matchup to change cats',
@@ -1824,10 +1846,10 @@ Object.assign(EN_UI, {
   'AI 대국 전적': 'AI record',
   '승': 'W', '패': 'L', '무': 'D',
   /* 설정 */
-  '내 편 품종': 'My breed',
-  '아래쪽에서 둘 냥이예요': 'Your cat plays from the bottom',
-  '상대 왕국': 'Rival kingdom',
-  '냥이를 골라 맞춰 보세요': 'Tap a cat to pick your rival',
+  '내 편 기물': 'My pieces',
+  '아래쪽에서 둘 기물이에요': 'Your pieces play from the bottom',
+  '상대 기물': 'Rival pieces',
+  '맞춰 볼 상대 기물을 골라요': 'Pick the pieces you play against',
   '대국 방식': 'Match type',
   '난이도까지 고르고 시작해요': 'Pick a level, then start',
   '🌐 친구 대전': '🌐 Friend Battle',
@@ -2051,8 +2073,8 @@ var EN_RULES = [
   [/^한 사람 (.+)$/, '$1 each'],
   [/^코드 (.+) 를 복사했어요! 친구에게 붙여넣어 보내 주세요.$/, 'Copied code $1! Paste it to your friend.'],
   [/^방 코드: (.+)$/, 'Room code: $1'],
-  [/^(.+) 승리! 내 냥이가 이번 판을 가져갔어요.$/, '$1 wins! Your cat takes this one.'],
-  [/^(.+) 승리! (.+) 냥이가 이번 판을 가져갔어요.$/, '$1 wins! $2 takes this one.'],
+  [/^(.+) 승리! 내 (냥이|클래식 기물)가 이번 판을 가져갔어요.$/, '$1 wins! Your side takes this one.'],
+  [/^(.+) 승리! (.+) (냥이|기물)가 이번 판을 가져갔어요.$/, '$1 wins! $2 takes this one.'],
   [/^(.+) 승리예요!$/, '$1 wins!'],
   [/^(.+) 승리로 기록했어요. 다음 판에 다시 만나요!$/, '$1 wins. See you next game!'],
   [/^친구가 기권했어요. 이번 판은 (.+) 승리예요!$/, 'Your friend resigned. $1 wins!'],
@@ -3321,7 +3343,7 @@ var NAME_TAIL = NAME_TAIL_KO;
 var MOVE_DESC = MOVE_DESC_KO;
 var MOVE_DETAIL = MOVE_DETAIL_KO;
 
-/* ---------- 10품종 (5 + 5 두 줄) ---------- */
+/* ---------- 15칸 (5×3 세 줄): 고양이 13품종 + 클래식 기물 2세트 ---------- */
 var BREEDS = [
   /* 윗줄 5종 */
   {id:'dust',       short:'브숏',       pre:'브숏',     name:'브숏 왕국',       subj:'브숏이',       note:'차콜 회색 브숏',
@@ -3344,7 +3366,18 @@ var BREEDS = [
   {id:'mackerel',   short:'고등어',     pre:'고등어',   name:'고등어 왕국',     subj:'고등어가',     note:'회색 줄무늬 태비',
    en:{short:'Mackerel Tabby', pre:'Mackerel', name:'Mackerel Tabby', subj:'Mackerel Tabby', note:'Grey striped tabby'}},
   {id:'tuxedo',     short:'턱시도',     pre:'턱시도',   name:'턱시도 왕국',     subj:'턱시도가',     note:'검정 + 흰 가슴',
-   en:{short:'Tuxedo', pre:'Tuxedo', name:'Tuxedo', subj:'Tuxedo', note:'Black with a white chest'}}
+   en:{short:'Tuxedo', pre:'Tuxedo', name:'Tuxedo', subj:'Tuxedo', note:'Black with a white chest'}},
+  /* 셋째 줄 5칸 (신규 고양이 3 + 클래식 기물 2) */
+  {id:'scottishfold', short:'스코티시 폴드', pre:'스코티시 폴드', name:'스코티시 폴드 왕국', subj:'스코티시 폴드가', note:'은회색 바이컬러 · 접힌 귀',
+   en:{short:'Scottish Fold', pre:'Scottish Fold', name:'Scottish Fold', subj:'Scottish Fold', note:'Silver bicolor with folded ears'}},
+  {id:'angora',     short:'터키시 앙고라', pre:'터키시 앙고라', name:'터키시 앙고라 왕국', subj:'앙고라가', note:'순백 실크 장모 · 오드아이',
+   en:{short:'Turkish Angora', pre:'Turkish Angora', name:'Turkish Angora', subj:'Angora', note:'Silky snow-white longhair with odd eyes'}},
+  {id:'blackcat',   short:'깜냥이',     pre:'깜냥이',   name:'깜냥이 왕국',     subj:'깜냥이가',     note:'윤기 흐르는 올블랙 · 황금 눈',
+   en:{short:'Black Cat', pre:'Black Cat', name:'Black Cat', subj:'Black Cat', note:'Glossy all-black coat with golden eyes'}},
+  {id:'classic_marble', short:'클래식 마블', pre:'클래식 마블', name:'클래식 마블', subj:'클래식 마블', note:'아이보리 · 블랙 오닉스 대리석', classic:true,
+   en:{short:'Classic Marble', pre:'Classic Marble', name:'Classic Marble', subj:'Classic Marble', note:'Ivory and black onyx marble'}},
+  {id:'classic_wood', short:'클래식 우드', pre:'클래식 우드', name:'클래식 우드', subj:'클래식 우드', note:'메이플 · 다크 월넛 원목', classic:true,
+   en:{short:'Classic Wood', pre:'Classic Wood', name:'Classic Wood', subj:'Classic Wood', note:'Maple and dark walnut wood'}}
 ];
 var BREED_IDS = {};
 function buildBreedTable(){
@@ -3352,7 +3385,7 @@ function buildBreedTable(){
   for (var i=0;i<BREEDS.length;i++){
     var b = BREEDS[i];
     BREED_IDS[b.id] = (isEn() && b.en)
-      ? {id:b.id, short:b.en.short, pre:b.en.pre, name:b.en.name, subj:b.en.subj, note:b.en.note}
+      ? {id:b.id, short:b.en.short, pre:b.en.pre, name:b.en.name, subj:b.en.subj, note:b.en.note, classic:!!b.classic}
       : b;
   }
 }
@@ -3437,16 +3470,22 @@ function breedFor(col){
 }
 function oppBreedId(){ return breedById(breedFor(opColor())).id; }
 function opp(){ return breedById(breedFor(opColor())); }
-function pieceSrc(breed, t){ return 'pieces/' + breed + '/' + (TYPE_FILE[t] || 'pawn') + '.webp'; }
+/* 클래식 기물은 한 세트 안에 백(밝은 색)/흑(어두운 색) 두 벌이 있고,
+   칸의 편 색에 따라 자동으로 골라 쓴다 — 선공(백)=밝은 색, 후공(흑)=어두운 색. */
+function isClassicBreed(id){ return !!(BREED_IDS[id] && BREED_IDS[id].classic); }
+function pieceSrc(breed, t, col){
+  var fam = isClassicBreed(breed) ? (breed + (col === 'b' ? '_b' : '_w')) : breed;
+  return 'pieces/' + fam + '/' + (TYPE_FILE[t] || 'pawn') + '.webp';
+}
 function kingLabel(col){
   var b = breedById(breedFor(col));
   return T(b.pre + ' 킹', b.pre + ' King');
 }
 function teamName(col){ return breedById(breedFor(col)).name; }
 function pieceLabel(col, t){ return breedById(breedFor(col)).pre + ' ' + NAME_TAIL[t]; }
-function setInk(img, breed, t){
+function setInk(img, breed, t, col){
   if (!img) return;
-  img.src = pieceSrc(breed, t);
+  img.src = pieceSrc(breed, t, col);
   img.setAttribute('data-breed', breed);
 }
 
@@ -3689,7 +3728,7 @@ function mkPc(t, color, cls){
   img.className = 'pc ' + col + (cls ? ' ' + cls : '');
   img.setAttribute('data-t', t);
   img.setAttribute('data-breed', br);
-  img.setAttribute('src', pieceSrc(br, t));
+  img.setAttribute('src', pieceSrc(br, t, col));
   img.setAttribute('alt', '');
   img.setAttribute('aria-hidden', 'true');
   img.setAttribute('draggable', 'false');
@@ -3791,13 +3830,14 @@ function makeBreedGrid(gridId, which){
       b.type = 'button';
       b.className = 'kcard';
       b.setAttribute('data-breed', k.id);
+      b.setAttribute('data-role', which);
       b.setAttribute('role','radio');
       b.setAttribute('aria-label', breedById(k.id).name + T(' 고르기', ' — pick'));
       var img = document.createElement('img');
       img.className = 'pc ' + (which === 'me' ? 'w' : 'b');
       img.setAttribute('data-t','k');
       img.setAttribute('data-breed', k.id);
-      img.src = pieceSrc(k.id, 'k');
+      img.src = pieceSrc(k.id, 'k', (which === 'me') ? previewSide() : OTHER[previewSide()]);
       img.alt = '';
       img.setAttribute('aria-hidden','true');
       b.appendChild(img);
@@ -3840,11 +3880,25 @@ function selectOppBreed(id){
 }
 function applyTeamArt(){
   document.body.setAttribute('data-opp', oppBreedId());
-  setInk(document.getElementById('brandKing'), playerBreed, 'k');
-  setInk(document.getElementById('mtMeKing'), playerBreed, 'k');
-  setInk(document.getElementById('mtOppKing'), oppBreedId(), 'k');
+  var pvMe = previewSide(), pvOpp = OTHER[pvMe];
+  setInk(document.getElementById('brandKing'), playerBreed, 'k', pvMe);
+  setInk(document.getElementById('mtMeKing'), playerBreed, 'k', pvMe);
+  setInk(document.getElementById('mtOppKing'), oppBreedId(), 'k', pvOpp);
 }
 function applyOppTheme(){ applyTeamArt(); }
+
+/* 클래식 카드는 내 편/상대 편의 선·후공에 맞는 색(밝은/어두운)으로 그린다 */
+function refreshBreedCardArt(){
+  var cards = document.querySelectorAll('.kcard');
+  var pvMe = previewSide(), pvOpp = OTHER[pvMe];
+  for (var i=0;i<cards.length;i++){
+    var id = cards[i].getAttribute('data-breed');
+    if (!isClassicBreed(id)) continue;
+    var col = (cards[i].getAttribute('data-role') === 'me') ? pvMe : pvOpp;
+    var img = cards[i].querySelector('img');
+    if (img) img.src = pieceSrc(id, 'k', col);
+  }
+}
 
 /* ---------- 설정 화면 그리기 ---------- */
 function refreshSetup(){
@@ -3869,7 +3923,8 @@ function refreshSetup(){
     cards[i].className = 'kcard' + (on ? ' on' : '');
     cards[i].setAttribute('aria-checked', on ? 'true' : 'false');
   }
-  document.getElementById('meTip').textContent = (mode === 'friend' && NET.code) ? T('코드로 만난 친구와 두는 판이에요', 'You are playing the friend you met by code') : T('아래쪽에서 둘 냥이예요', 'Your cat plays from the bottom');
+  refreshBreedCardArt();
+  document.getElementById('meTip').textContent = (mode === 'friend' && NET.code) ? T('코드로 만난 친구와 두는 판이에요', 'You are playing the friend you met by code') : T('아래쪽에서 둘 기물이에요', 'Your pieces play from the bottom');
   document.getElementById('opTip').textContent = T('지금은 ' + opB.name, 'Now: ' + opB.name);
   var segs = document.querySelectorAll('.segbtn');
   for (var j=0;j<segs.length;j++){
@@ -3998,9 +4053,10 @@ function timerLabel(){ return timerPick === 'none' ? T('시간 없음', 'No time
 function refreshHome(){
   if (!document.getElementById('heroMeNm')) return;
   var opB = breedById(oppBreedId());
-  setInk(document.getElementById('homeKing'), playerBreed, 'k');
-  setInk(document.getElementById('heroMeKing'), playerBreed, 'k');
-  setInk(document.getElementById('heroOppKing'), oppBreedId(), 'k');
+  var pvMe = previewSide(), pvOpp = OTHER[pvMe];
+  setInk(document.getElementById('homeKing'), playerBreed, 'k', pvMe);
+  setInk(document.getElementById('heroMeKing'), playerBreed, 'k', pvMe);
+  setInk(document.getElementById('heroOppKing'), oppBreedId(), 'k', pvOpp);
   document.getElementById('heroMeNm').textContent = breedById(playerBreed).name;
   document.getElementById('heroOppNm').textContent = (mode === 'friend' && NET.code) ? T('친구 · ' + opB.short, 'Friend · ' + opB.short) : opB.name;
   var sub = document.getElementById('homeAiSub');
@@ -4504,6 +4560,8 @@ function setLang(v){
 function toggleLang(){ setLang(isEn() ? 'ko' : 'en'); }
 function say(text, hold){
   if (!bubbleOn || mode !== 'ai' || !inGame || !text) return;
+  /* 클래식 기물이 상대면 고양이 대사는 띄우지 않는다 */
+  if (isClassicBreed(breedFor(opColor()))) return;
   /* 시작 선공 배너가 떠 있는 동안은 말풍선을 겹치지 않게 */
   var sf = document.getElementById('startFlash');
   if (sf && sf.classList.contains('on')) return;
@@ -4622,8 +4680,9 @@ function renderBoard(){
 
     if (p){
       var br = breedFor(p.c);
-      if (cell.t !== p.t || cell.b !== br){
-        cell.svg.src = pieceSrc(br, p.t);
+      var wantSrc = pieceSrc(br, p.t, p.c);
+      if (cell.svg.getAttribute('src') !== wantSrc){
+        cell.svg.src = wantSrc;
         cell.svg.setAttribute('data-breed', br);
         cell.svg.setAttribute('data-t', p.t);   /* 승진 등으로 종류가 바뀔 때 크기도 따라 바뀌게 */
         cell.t = p.t; cell.b = br;
@@ -4818,8 +4877,8 @@ function renderSeats(){
   fillTray('trayOpp', st.cap[op] || [], me);
   document.getElementById('cntMe').textContent = String((st.cap[me] || []).length);
   document.getElementById('cntOpp').textContent = String((st.cap[op] || []).length);
-  setInk(document.getElementById('meKing'), meB.id, 'k');
-  setInk(document.getElementById('oppKing'), opB.id, 'k');
+  setInk(document.getElementById('meKing'), meB.id, 'k', me);
+  setInk(document.getElementById('oppKing'), opB.id, 'k', op);
   var meKind = (mode === '2p') ? '2p' : 'me';
   var opKind = (mode === 'friend') ? 'friend' : (mode === 'ai' ? 'ai' : '2p');
   var meLabel = (mode === 'friend') ? myNickLabel() : roomSeatName(meKind, meB);
@@ -4990,8 +5049,8 @@ function composeEnd(result, winner, count, line){
     o.isMate = true;
     o.title = T('체크메이트!', 'Checkmate!');
     o.text = (winner === meColor())
-      ? T(wn(winner) + ' 승리! 내 냥이가 이번 판을 가져갔어요.', wn(winner) + ' wins! Your cat takes this one.')
-      : T(wn(winner) + ' 승리! ' + opp().pre + ' 냥이가 이번 판을 가져갔어요.', wn(winner) + ' wins! The rival cat takes this one.');
+      ? T(wn(winner) + ' 승리! ' + (isClassicBreed(breedFor(winner)) ? '내 클래식 기물이' : '내 냥이가') + ' 이번 판을 가져갔어요.', wn(winner) + ' wins! Your side takes this one.')
+      : T(wn(winner) + ' 승리! ' + opp().pre + (isClassicBreed(breedFor(winner)) ? ' 기물이' : ' 냥이가') + ' 이번 판을 가져갔어요.', wn(winner) + ' wins! The rival side takes this one.');
   } else if (result === 'resign'){
     o.title = (mode === 'friend' && !count) ? T('친구가 기권했어요', 'Your friend resigned') : T('기권했어요', 'You resigned');
     o.text = (mode === 'friend')
@@ -6430,7 +6489,7 @@ function buildLegend(){
         img.className = 'pc w';
         img.setAttribute('data-t','k');
         img.setAttribute('data-breed', k.id);
-        img.src = pieceSrc(k.id, 'k');
+        img.src = pieceSrc(k.id, 'k', 'w');
         img.alt = '';
         row.appendChild(img);
         var i2 = document.createElement('i');
@@ -6490,7 +6549,7 @@ function buildLegend(){
 function rgBreed(col){ return breedFor(col === 'b' ? 'b' : 'w'); }
 function rgPieceImg(t, col){
   var img = document.createElement('img');
-  img.src = pieceSrc(rgBreed(col), t);
+  img.src = pieceSrc(rgBreed(col), t, col);
   img.alt = '';
   img.setAttribute('aria-hidden', 'true');
   img.setAttribute('draggable', 'false');
@@ -7200,6 +7259,18 @@ window.__diag = function(){
   };
 };
 
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !swReloaded) { swReloaded = true; location.reload(); }
+    });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
