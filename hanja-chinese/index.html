@@ -5984,9 +5984,12 @@ function qMeaning(pool, used) {
   };
 }
 function qHomo(pool, used) {
-  const h = takeUsed(pool, used);
+  let cands = pool.filter((h) => (EUM_GROUP[h.eum] || []).some((x) => x.trad !== h.trad && x.hun !== h.hun) && !used[h.trad]);
+  if (!cands.length) cands = pool.filter((h) => (EUM_GROUP[h.eum] || []).some((x) => x.trad !== h.trad && x.hun !== h.hun));
+  if (!cands.length) return qHun(pool, used);
+  const h = cands[(Math.random() * cands.length) | 0];
+  used[h.trad] = 1;
   const same = (EUM_GROUP[h.eum] || []).filter((x) => x.trad !== h.trad && x.hun !== h.hun);
-  if (!same.length) return qHun(pool, used);
   const pick = same[(Math.random() * same.length) | 0];
   const opts = glyphOpts(pick, pool.filter((x) => x.eum !== h.eum), 4);
   return {
@@ -6013,11 +6016,12 @@ function qRadical(pool, used) {
 function qYakja(pool, used) {
   const inPool = {};
   pool.forEach((h) => { inPool[h.trad] = h; });
-  const cands = YAKJA_PAIRS.filter((p) => inPool[p[0]] && !used[p[0]]);
+  const cands = YAKJA_PAIRS.filter((p) => inPool[p[0]] && !used[p[0]] && !used['y:' + p[0]]);
   if (!cands.length) return qRadical(pool, used);
   const p = cands[(Math.random() * cands.length) | 0];
   const h = inPool[p[0]];
   used[p[0]] = 1;
+  used['y:' + p[0]] = 1;
   const answer = p[1];
   const others = shuffled(YAKJA_PAIRS).filter((x) => x[1] !== answer && x[0] !== p[0])
     .slice(0, 6).map((x) => ({ label: x[1], glyph: true }));
