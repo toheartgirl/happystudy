@@ -9881,7 +9881,7 @@ function closeSaveCard(){
 }
 /* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트를 열고,
    없으면(피클 미니앱 화면 등) 코드·링크를 화면에 그대로 띄워 길게 눌러 복사하게 한다.
-   (미니앱 화면에는 navigator.clipboard가 없어 복사 버튼만 만들면 아무 것도 안 된다) */
+   (미니앱 화면에는 클립보드 API가 없어 복사 버튼만 만들면 아무 것도 안 된다) */
 var SHARE_BASE='https://toheartgirl.github.io/happystudy/math-racing/';
 function challengeUrl(){
   var base='';
@@ -13024,7 +13024,7 @@ var NET={
   seed:0, settings:null, armFor:0,
   myDone:false, oppDone:false, oppFin:null, myFin:null,
   oppP:0, oppQ:0, barP:0,
-  lastQ:-1, lastP:-1, sentFinish:false,
+  lastQ:-1, lastP:-1, sentFinish:false, failAt:0,
   active:false, arming:false, pendTimer:0, preTimer:0,
   prevCfg:null, leaving:false, guestHere:false
 };
@@ -13265,12 +13265,8 @@ function frCopyCode(){
     /* 복사가 막힌 화면(피클 미니앱) — 코드를 그대로 선택해 주고 길게 눌러 복사하게 한다 */
     frSelectCode();
   };
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(ok,naive);
-      return;
-    }
-  }catch(e){}
+  /* 피클 미니앱 화면에는 클립보드 API가 없다(안드로이드 없음·아이폰 거부).
+     그래서 클립보드 API 를 쓰지 않고, 복사가 막히면 코드를 그대로 선택해 준다. */
   naive();
 }
 function frSelectCode(){
@@ -13370,14 +13366,16 @@ function frSync(){
   frGet('api/room/'+code)
     .then(function(j){
       if(code!==NET.code||!j||!j.room) return;
-      NET.fails=0;
+      NET.fails=0; NET.failAt=0;
       frOffsetFrom(j.now,t0,Date.now());
       frApplyRoom(j.room);
     })
     .catch(function(){
       if(code!==NET.code) return;
       NET.fails++;
-      if(NET.fails>=4) frDrop();
+      if(!NET.failAt) NET.failAt=Date.now();
+      /* 4번 연속이 아니라 9초 넘게 계속 안 되면 연결이 끊긴 것으로 본다 — 잠깐의 와이파이 끊김에 대결을 끝내지 않는다 */
+      if(NET.fails>=3&&Date.now()-NET.failAt>9000) frDrop();
     });
 }
 function frApplyRoom(room){
@@ -13478,7 +13476,7 @@ function frBeginRace(){
   NET.arming=false;
   NET.active=true;
   NET.myDone=false; NET.oppDone=false; NET.oppFin=null; NET.myFin=null;
-  NET.sentFinish=false; NET.lastQ=-1; NET.lastP=-1; NET.fails=0; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  NET.sentFinish=false; NET.lastQ=-1; NET.lastP=-1; NET.fails=0; NET.failAt=0; NET.oppP=0; NET.oppQ=0; NET.barP=0;
   S.frLost=false; S.frLeft=false; S.frDropped=false;
   frHidePrelude();
   if(!NET.prevCfg) NET.prevCfg=frSnapshotCfg();
