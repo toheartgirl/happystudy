@@ -8787,12 +8787,20 @@ const STUDY = [
   /* ---------- 시작 화면 (Tier 1) ---------- */
   (function(){
     var ts = $('titleScreen'), btn = $('tsStart');
+    var ENTER_KEY = 'mk_entered';   /* 같은 탭에서 새로고침돼도 홈을 유지한다 */
+    function enteredBefore(){
+      try { return window.sessionStorage.getItem(ENTER_KEY) === '1'; } catch(e){ return false; }
+    }
+    function rememberEntered(){
+      try { window.sessionStorage.setItem(ENTER_KEY, '1'); } catch(e){}
+    }
     function enterApp(){
       if(!ts || ts.classList.contains('gone')) return;
       ts.classList.add('gone');
       document.body.classList.remove('ts-on');
       showView('home');
       renderHome();
+      rememberEntered();
       try{ if(btn) btn.blur(); }catch(e){}
     }
     if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); enterApp(); });
@@ -8800,7 +8808,9 @@ const STUDY = [
       if(e.target.closest('.ts-meta')) return;
       enterApp();
     });
-    document.body.classList.add('ts-on');
+    /* 이미 입장한 탭(새로고침·화면 복귀·앱 업데이트)이면 타이틀로 되돌리지 않고 홈을 이어 보여 준다 */
+    if(enteredBefore()) enterApp();
+    else document.body.classList.add('ts-on');
   })();
 
   /* ---------- 홈 CTA ---------- */
@@ -8827,7 +8837,13 @@ const STUDY = [
     var hadController = !!navigator.serviceWorker.controller;
     var swReloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (hadController && !swReloaded) { swReloaded = true; location.reload(); }
+      if (!hadController || swReloaded) return;   /* 첫 설치 때는 새로고침하지 않는다 */
+      swReloaded = true;
+      /* 입장 화면(타이틀)에 있을 때만 새로고침한다.
+         이미 입장해 학습 중이면 화면을 빼앗지 않고, 새 버전은 다음에 열 때 적용된다. */
+      var ts = document.getElementById('titleScreen');
+      var onTitle = !!ts && !ts.classList.contains('gone');
+      if (onTitle) location.reload();
     });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
