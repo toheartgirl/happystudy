@@ -1210,6 +1210,123 @@ body.paceMode #paceChip{display:inline-flex}
 #choices .ans.cxlock:after{content:'✕';position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:13px;color:#ff6a5a;font-weight:900}
 #choices.lock2 .ans.cxlock{filter:none;opacity:1}
 @media (min-width:760px){ #choices{grid-template-columns:1fr 1fr 1fr} }
+
+/* ================================================================
+   v35 🌐 친구 대전 — 홈 버튼 · 방 시트 · 상단 진행 바 · 결과 배너
+   ================================================================ */
+.frBtn{
+  display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;min-height:46px;border-radius:15px;text-align:left;
+  background:linear-gradient(120deg,rgba(38,231,255,.17),rgba(120,90,255,.17));
+  border:1px solid rgba(120,240,255,.40);
+  box-shadow:0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.13);
+  transition:transform .08s,background .16s;
+}
+.frBtn:active{transform:scale(.985);background:linear-gradient(120deg,rgba(38,231,255,.26),rgba(120,90,255,.26))}
+.frBtn .fi{font-size:17px;line-height:1;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.frBtn .ft{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.12}
+.frBtn .ft b{font-size:13px;font-weight:900;letter-spacing:-.3px;color:#eafcff;white-space:nowrap}
+.frBtn .ft i{font-style:normal;font-size:9.5px;font-weight:800;color:#8ee9ff;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frBtn .frTag{
+  margin-left:auto;flex:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:800;letter-spacing:1.6px;
+  color:#04121a;background:linear-gradient(180deg,#a9f6ff,#41d9ff);padding:3px 9px;border-radius:999px;
+  box-shadow:0 2px 9px rgba(38,231,255,.34);
+}
+.frBtn .frTag.hide{display:none}
+/* ---- 방 시트 ---- */
+#friendSheet{z-index:45}
+#friendSheet .shBody{gap:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.frPane{display:flex;flex-direction:column;gap:9px}
+.frPane[hidden]{display:none}
+.frNote{margin:0;font-size:11px;line-height:1.55;color:#b9b0d4;font-weight:700}
+.frNote.sub{font-size:9.5px;color:#8d84a8;font-weight:800}
+.frNote.sub:empty{display:none}
+.frSetup{border-radius:13px;background:rgba(120,240,255,.06);border:1px solid rgba(120,240,255,.24);padding:8px 9px 9px;display:flex;flex-direction:column;gap:6px}
+.frSetupTop{display:flex;align-items:baseline;gap:7px}
+.frSetupTop b{font-size:10px;font-weight:900;letter-spacing:.6px;color:#8ee9ff;flex:none}
+.frSetupTop span{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:#e6e0f8;letter-spacing:-.2px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frSetup .chips{margin:0;flex:1 1 auto;min-width:0}
+.frRow{display:flex;align-items:center;gap:5px;min-width:0}
+.frRow .frLb{flex:none;width:33px;font-size:8.5px;font-weight:900;letter-spacing:-.2px;color:#8ee9ff;line-height:1.2}
+.frRow .chip{padding:7px 4px;font-size:11px}
+.frMake{width:100%;margin:0}
+.frOr{display:flex;align-items:center;gap:8px;color:#6f678c;font-size:9.5px;font-weight:800;letter-spacing:1px}
+.frOr i{flex:1;height:1px;background:rgba(255,255,255,.13)}
+.frJoinRow{display:flex;gap:7px}
+#frCodeIn{
+  flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.18);
+  color:#fff;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800;letter-spacing:7px;text-align:center;
+}
+#frCodeIn::placeholder{color:#5d5677;letter-spacing:7px}
+#frCodeIn:focus{outline:none;border-color:rgba(120,240,255,.75);box-shadow:0 0 0 2px rgba(38,231,255,.18)}
+#frJoinBtn{padding:0 16px;flex:none;border-radius:12px;font-size:13px;font-weight:900;color:#04121a;background:linear-gradient(180deg,#c4fbff,#4fd8ff);border:1px solid rgba(180,250,255,.7)}
+#frJoinBtn:active{transform:translateY(1px)}
+.frMsg{margin:0;min-height:15px;font-size:10.5px;font-weight:800;line-height:1.5;color:#ffd9a0}
+.frMsg.err{color:#ff9a8a}
+/* 방 안 */
+.frCodeBox{position:relative;border-radius:16px;padding:10px 12px 12px;text-align:center;
+  background:linear-gradient(180deg,rgba(38,231,255,.13),rgba(120,90,255,.10));border:1px solid rgba(120,240,255,.42)}
+.frCodeLab{display:block;font-size:9.5px;font-weight:900;letter-spacing:1.4px;color:#8ee9ff;text-transform:uppercase}
+#frCodeBig{display:block;font-family:'JetBrains Mono',monospace;font-size:40px;font-weight:800;letter-spacing:11px;line-height:1.15;
+  color:#fff;text-shadow:0 0 22px rgba(38,231,255,.6),0 3px 0 rgba(0,40,60,.5);user-select:text;-webkit-user-select:text}
+.frCodeBtns{display:flex;gap:6px;margin-top:6px}
+.frCodeBtns button{flex:1;padding:7px 8px;border-radius:10px;font-size:11px;font-weight:800;color:#dff9ff;
+  background:rgba(255,255,255,.10);border:1px solid rgba(120,240,255,.40)}
+.frCodeBtns button:active{transform:scale(.97);background:rgba(255,255,255,.18)}
+.frRoomMsg{margin:0;font-size:11px;font-weight:800;line-height:1.55;color:#cfc6e8;text-align:center}
+.frRoomMsg b{color:#ffd166}
+.frVs{display:flex;align-items:center;gap:7px;padding:2px 0}
+.frSide{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.frSide .fcar{font-size:20px;line-height:1}
+.frSide b{font-size:11.5px;font-weight:900;color:#fff;letter-spacing:-.2px}
+.frSide span{font-size:9px;font-weight:800;color:#9d92c0;letter-spacing:-.2px;text-align:center;line-height:1.3;white-space:normal}
+.frSide.me{border-color:rgba(255,79,155,.55);background:linear-gradient(180deg,rgba(255,79,155,.16),rgba(255,46,126,.05))}
+.frSide.opp{border-color:rgba(120,240,255,.55);background:linear-gradient(180deg,rgba(38,231,255,.16),rgba(40,120,230,.05))}
+.frVsMid{flex:none;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;letter-spacing:1px;color:#8f86ae}
+#frGoBtn{margin:0;padding:15px 12px;font-size:19px}
+#frGoBtn[disabled]{opacity:.42;box-shadow:none;filter:grayscale(.5)}
+.frLeaveBtn{width:100%;padding:11px;border-radius:12px;font-size:12px;font-weight:800;color:#d6cdf0;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+/* ---- 주행 중 상단 진행 바 ---- */
+#frBar{
+  display:none;align-items:center;gap:6px;padding:3px 8px 4px;border-radius:12px;pointer-events:none;
+  background:rgba(9,5,20,.68);border:1px solid rgba(120,240,255,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 3px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+}
+body.friendRace #frBar{display:flex}
+#frLabMe,#frLabFr{flex:none;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:800;letter-spacing:-.3px;
+  color:#ffb3cd;white-space:nowrap;font-variant-numeric:tabular-nums}
+#frLabFr{color:#8ee9ff}
+#frTrack{position:relative;flex:1 1 auto;min-width:0;height:24px;margin:0 8px}
+#frTrack .frLine{position:absolute;left:0;right:0;top:12px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,.52) 70%,rgba(255,209,102,.85))}
+#frTrack .frTick{position:absolute;top:9px;width:1px;height:6px;background:rgba(255,255,255,.20)}
+#frTrack .frEnd{position:absolute;right:-7px;top:4px;font-size:10px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#frTrack .frMk{position:absolute;top:12px;font-size:12px;line-height:1;transition:left .5s linear;will-change:left}
+#frTrack .frMk.me{color:#ff8fbe;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#frTrack .frMk.opp{color:#8ee9ff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#frTrack .frMk.me{transform:translate(-50%,-108%)}
+#frTrack .frMk.opp{transform:translate(-50%,8%)}
+#frTrack .frMk.done{filter:drop-shadow(0 0 6px rgba(255,209,102,.9))}
+body.friendRace #pauseBtn{display:none}
+/* 시작 전 프리롤 */
+#frPrelude{position:fixed;inset:0;z-index:38;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:radial-gradient(120% 80% at 50% 40%,rgba(10,26,44,.72),rgba(4,6,14,.86));pointer-events:none}
+#frPrelude.on{display:flex}
+#frPrelude b{font-family:'Black Han Sans','Pretendard',sans-serif;font-weight:400;font-size:clamp(56px,18vw,92px);line-height:1;color:#eafcff;
+  text-shadow:-3px -3px 0 #04202e,3px -3px 0 #04202e,-3px 3px 0 #04202e,3px 3px 0 #04202e,0 0 42px rgba(38,231,255,.8)}
+#frPrelude .frPreL{font-size:12px;font-weight:900;letter-spacing:.4px;color:#9ff3ff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#frPrelude .frPreS{font-size:10.5px;font-weight:800;color:#cfc6e8;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* 결과: 친구 대전 배너 */
+#rFr{display:none;margin:2px 0 8px;padding:8px 11px;border-radius:13px;text-align:center;
+  background:linear-gradient(120deg,rgba(38,231,255,.14),rgba(255,46,126,.14));border:1px solid rgba(120,240,255,.42)}
+#rFr.on{display:block}
+#rFr .frRes{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.3px;color:#fff}
+#rFr .frRes.win{color:#a8ffd8}
+#rFr .frRes.lose{color:#ffb3c1}
+#rFr .frOpp{display:block;margin-top:2px;font-size:10.5px;font-weight:800;color:#cfc6e8}
+#rFr .frOpp b{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#fff}
 </style>
 </head>
 <body data-screen="title">
@@ -1270,6 +1387,11 @@ body.paceMode #paceChip{display:inline-flex}
     <span id="paceChip"><span aria-hidden="true">🚗</span><b id="paceGap">0.0</b><i>s</i></span>
     <span id="distChip"><span class="dflag" aria-hidden="true">🏁</span><span class="dlab" id="distLab">GATE</span><span class="dnum" id="distNum">0</span><span class="dunit">m</span><span class="dbar" aria-hidden="true"><span id="distFill"></span></span></span>
   </div>
+  <div id="frBar" aria-hidden="true">
+    <span id="frLabMe">0/50</span>
+    <div id="frTrack"><i class="frLine"></i><s class="frMk me" id="frMkMe">🏎️</s><s class="frMk opp" id="frMkOpp">🚙</s><b class="frEnd" aria-hidden="true">🏁</b></div>
+    <span id="frLabFr">0/50</span>
+  </div>
   <div id="qBanner">
     <div id="qTop"><span id="qTag">NEXT GATE</span></div>
     <div id="qExpr" class="expr"></div>
@@ -1282,6 +1404,11 @@ body.paceMode #paceChip{display:inline-flex}
 <div id="wordHit" aria-hidden="true"><b></b></div>
 <div id="resumeCd" aria-hidden="true"><b>2</b></div>
 <div id="countdown" aria-hidden="true"><span class="cdLamps"><i></i><i></i><i></i></span><b>3</b></div>
+<div id="frPrelude" aria-hidden="true">
+  <b id="frPreT">3</b>
+  <span class="frPreL" id="frPreL">동시 출발 준비!</span>
+  <span class="frPreS" id="frPreS">둘이 같은 문제로 달려요</span>
+</div>
 
 <div id="ansPanel">
   <div id="gateTip" aria-hidden="true">
@@ -1379,6 +1506,11 @@ body.paceMode #paceChip{display:inline-flex}
       </div>
     </div>
 
+    <button type="button" class="frBtn" id="friendBtn" aria-label="온라인 친구 대전">
+      <span class="fi" aria-hidden="true">🌐</span>
+      <span class="ft"><b id="frBtnLb">친구 대전</b><i id="frBtnSub">4자리 코드로 같이 달리기</i></span>
+      <span class="frTag hide" id="frBtnTag">----</span>
+    </button>
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span><span id="startLbl">RACE START</span></button>
     <button type="button" class="setupBtn" id="garageBtn"><span id="garageLbl">🚗 SELECT CAR</span></button>
 
@@ -1494,11 +1626,65 @@ body.paceMode #paceChip{display:inline-flex}
   </div>
 </div>
 
+<div class="sheet" id="friendSheet" role="dialog" aria-modal="true" aria-label="🌐 친구 대전" aria-hidden="true">
+  <div class="sheetBg" data-close="friendSheet"></div>
+  <div class="sheetCard frCard">
+    <div class="sheetGrip"></div>
+    <div class="shHead">
+      <h3>🌐 친구 대전</h3>
+      <button type="button" class="shX" id="friendClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="shBody">
+      <div class="frPane" id="frStart">
+        <p class="frNote" id="frNote"></p>
+        <p class="frNote sub" id="frNote2"></p>
+        <div class="frSetup">
+          <div class="frSetupTop"><b id="frSetupLab">조건</b><span id="frSetupSum"></span></div>
+          <div class="frRow"><b class="frLb" id="frLbKind">연산</b><div class="chips grid4" id="frKindChips"></div></div>
+          <div class="frRow"><b class="frLb" id="frLbLevel">난이도</b><div class="chips lv grid3" id="frLevelChips"></div></div>
+          <div class="frRow"><b class="frLb" id="frLbSpeed">속도</b><div class="chips lv grid3" id="frSpeedChips"></div></div>
+          <div class="frRow"><b class="frLb" id="frLbCourse">코스</b><div class="chips lv grid3" id="frCourseChips"></div></div>
+        </div>
+        <button type="button" class="big frMake" id="frMakeBtn"><span aria-hidden="true">🎮</span> <span id="frMakeLb">방 만들기</span></button>
+        <div class="frOr"><i></i><span id="frOrTxt">또는</span><i></i></div>
+        <div class="frJoinRow">
+          <input id="frCodeIn" maxlength="4" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234" aria-label="4자리 방 코드">
+          <button type="button" id="frJoinBtn">참가</button>
+        </div>
+        <p class="frMsg" id="frMsg" aria-live="polite"></p>
+      </div>
+      <div class="frPane" id="frRoom" hidden>
+        <div class="frCodeBox">
+          <span class="frCodeLab" id="frCodeLab">방 코드</span>
+          <b id="frCodeBig">----</b>
+          <div class="frCodeBtns">
+            <button type="button" id="frCopyBtn">📋 코드 복사</button>
+            <button type="button" id="frShareBtn">📤 공유</button>
+          </div>
+        </div>
+        <p class="frRoomMsg" id="frRoomMsg"></p>
+        <div class="frVs">
+          <div class="frSide me"><span class="fcar" aria-hidden="true">🏎️</span><b id="frMeName">나</b><span id="frMeCond"></span></div>
+          <div class="frVsMid">VS</div>
+          <div class="frSide opp"><span class="fcar" aria-hidden="true">🚙</span><b id="frFrName">친구</b><span id="frFrCond"></span></div>
+        </div>
+        <button type="button" class="raceBtn" id="frGoBtn"><span class="flag">🏁</span><span id="frGoLb">START</span></button>
+        <button type="button" class="frLeaveBtn" id="frLeaveBtn">방 나가기</button>
+        <p class="frMsg" id="frRoomTip"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="result" class="screen">
   <div class="rcard">
     <div class="rflag" id="rFlag">FINISH LINE</div>
     <div class="rNewRec" id="rNewRec">🏆 NEW RECORD!</div>
     <div class="rtitle" id="rTitle">🏁 결승선 통과!</div>
+    <div id="rFr" aria-hidden="true">
+      <b class="frRes" id="rFrRes">🏆 내가 먼저 완주!</b>
+      <span class="frOpp" id="rFrOpp">친구는 아직 달리는 중이에요</span>
+    </div>
     <div class="rnet" id="rNet">0:00.0</div>
     <div class="rnetLab" id="rNetLab">최종 기록 (주행 + 오답 − 콤보 보너스)</div>
     <div class="rrows">
@@ -1776,7 +1962,74 @@ var DICT={
   /* ---------- 결과 버튼 ---------- */
   play_again:['PLAY AGAIN','한 번 더'],
   ranking:['RANKING','순위표'],
-  home:['HOME','로비로']
+  home:['HOME','로비로'],
+  /* ---------- v35: 🌐 친구 대전 ---------- */
+  fr_btn:['FRIEND BATTLE','친구 대전'],
+  fr_btn_sub:['Race together · 4-digit code','4자리 코드로 같이 달리기'],
+  fr_note:['Meet with a 4-digit code and race the same problems at the same moment.','4자리 코드로 만나 같은 문제를 동시에 달려요.'],
+  fr_note_invite:['Your friend needs this mini-app too — ⋯ → Share → Invite.','친구도 이 미니앱을 함께 열 수 있어야 해요 — ⋯ → 공유 → 초대'],
+  fr_setup_lab:['RACE SETTINGS','대전 조건'],
+  fr_lb_kind:['TYPE','연산'],
+  fr_lb_level:['LEVEL','난이도'],
+  fr_lb_speed:['SPEED','속도'],
+  fr_lb_course:['COURSE','코스'],
+  fr_make:['Create room','방 만들기'],
+  fr_or:['or','또는'],
+  fr_join:['Join','참가'],
+  fr_code_aria:['4-digit room code','4자리 방 코드'],
+  fr_room_code:['ROOM CODE','방 코드'],
+  fr_copy:['📋 Copy code','📋 코드 복사'],
+  fr_share:['📤 Share','📤 공유'],
+  fr_go:['START','출발'],
+  fr_leave:['Leave room','방 나가기'],
+  fr_me:['Me','나'],
+  fr_opp:['Friend','친구'],
+  fr_wait_join:['Share this code with your friend. The race starts when they join.','친구에게 이 코드를 알려 주세요. 친구가 넣으면 출발할 수 있어요.'],
+  fr_wait_host:['Your friend is here! Tap START.','친구가 들어왔어요! START를 누르면 출발해요.'],
+  fr_wait_guest:['Waiting for the host to start…','방장이 START를 누르면 출발해요…'],
+  fr_wait_friend:['Waiting for your friend…','친구를 기다리는 중…'],
+  fr_over:['This room finished. Tap START to race again.','이 방은 끝났어요. START를 누르면 다시 달려요.'],
+  fr_nonet:['Friend Battle needs the internet. Check the connection and open it again.','친구 대전은 인터넷 연결이 필요해요. 연결을 확인한 뒤 다시 열어 주세요.'],
+  fr_nonet_mini:['Friend Battle works inside the Pickle app: open this mini-app with ⋯ → Share → Invite, then both of you can join by code.','친구 대전은 피클 앱에서 ⋯ → 공유 → 초대로 이 미니앱을 함께 열면 돼요. 그 뒤 4자리 코드로 만나요.'],
+  fr_checking:['Checking the connection…','연결을 확인하는 중이에요…'],
+  fr_creating:['Preparing the room…','방을 준비하는 중이에요…'],
+  fr_create_fail:['Could not create the room. Try again in a moment.','방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.'],
+  fr_joining:['Joining your friend…','친구 방에 들어가는 중이에요…'],
+  fr_join_fail:['Could not join. Try again in a moment.','들어가지 못했어요. 잠시 뒤 다시 해 보세요.'],
+  fr_bad_code:['Enter the 4-digit code.','4자리 코드를 넣어 주세요.'],
+  fr_no_room:['No room with that code. Check it again.','그 코드의 방이 없어요. 코드를 다시 확인해 주세요.'],
+  fr_full:['Someone is already in that room.','이미 친구가 들어와 있는 방이에요.'],
+  fr_closed:['That race already ended.','이미 끝난 방이에요.'],
+  fr_copied:['Code {1} copied. Send it to your friend!','코드 {1}를 복사했어요! 친구에게 보내 주세요.'],
+  fr_copy_hint:['Long-press the code to copy it.','코드를 길게 눌러 복사해 주세요.'],
+  fr_share_text:['🏁 Math Drill Racing 100 — Friend Battle\nRoom code: {1}\nOpen the game, tap 🌐 Friend Battle → enter the code. Same problems, same start!','🏁 매쓰드릴레이싱100 — 친구 대전\n방 코드: {1}\n게임에서 🌐 친구 대전 → 코드를 넣으면 같은 문제로 동시에 출발해요!'],
+  fr_share_done:['Shared!','공유했어요!'],
+  fr_pre_title:['GET READY!','동시 출발 준비!'],
+  fr_pre_sub:['Same problems · Same start','둘 같은 문제 · 동시에 출발'],
+  fr_bar_me:['Me {1}/{2}','나 {1}/{2}'],
+  fr_bar_opp:['Friend {1}/{2}','친구 {1}/{2}'],
+  fr_win_title:['🏆 You finished first!','🏆 내가 먼저 완주!'],
+  fr_lose_title:['Your friend finished first','친구가 먼저 완주했어요!'],
+  fr_flag:['🌐 FRIEND BATTLE','🌐 친구 대전'],
+  fr_title:['🌐 Friend Battle','🌐 친구 대전'],
+  fr_lab_net:['How far you got','여기까지의 기록'],
+  fr_win_badge:['🏆 You win!','🏆 내가 이겼어요!'],
+  fr_lose_badge:['2nd place','2위예요'],
+  fr_opp_racing:['Your friend is still racing…','친구가 아직 달리는 중이에요…'],
+  fr_opp_time:['Friend {1}','친구 {1}'],
+  fr_opp_gap:['Friend {1} · {2}','친구 {1} · {2}'],
+  fr_again:['Race again','한 판 더'],
+  fr_left_title:['Your friend left the room','친구가 방을 나갔어요'],
+  fr_left_note:['The battle is over. Create a new room to race again.','대결이 끝났어요. 새 방을 만들면 다시 달릴 수 있어요.'],
+  fr_lost:['The connection to your friend ended.','친구와의 연결이 끊겼어요.'],
+  fr_pause_no:['No pausing in a friend battle — your friend keeps racing!','친구 대전에서는 멈출 수 없어요 — 친구는 계속 달려요!'],
+  fr_leave_title:['Leave the friend battle?','친구 대전을 나갈까요?'],
+  fr_leave_info:['Your friend is still racing. Leaving ends the battle.','친구는 계속 달리고 있어요. 나가면 대결이 끝나요.'],
+  fr_keep:['Keep racing','계속 달리기'],
+  fr_quit:['Leave','나가기'],
+  fr_again_wait:['Waiting for the host to start again…','방장이 다시 START를 누르면 출발해요…'],
+  fr_started:['Starting together…','같이 출발 준비 중…'],
+  fr_stale:['Your friend may have lost the connection…','친구와의 연결이 약한 것 같아요…']
 };
 function T(k){
   var v=DICT[k];
@@ -1856,7 +2109,28 @@ var STATIC_TXT=[
   ['#revTitle','rev_title'],
   ['#retryBtn','play_again'],
   ['#rBoardBtn','ranking'],
-  ['#rHomeBtn','home']
+  ['#rHomeBtn','home'],
+  /* v35: 🌐 친구 대전 */
+  ['#frBtnLb','fr_btn'],
+  ['#frBtnSub','fr_btn_sub'],
+  ['#friendSheet .shHead h3','fr_title'],
+  ['#frSetupLab','fr_setup_lab'],
+  ['#frLbKind','fr_lb_kind'],
+  ['#frLbLevel','fr_lb_level'],
+  ['#frLbSpeed','fr_lb_speed'],
+  ['#frLbCourse','fr_lb_course'],
+  ['#frMakeLb','fr_make'],
+  ['#frOrTxt','fr_or'],
+  ['#frJoinBtn','fr_join'],
+  ['#frCodeLab','fr_room_code'],
+  ['#frCopyBtn','fr_copy'],
+  ['#frShareBtn','fr_share'],
+  ['#frGoLb','fr_go'],
+  ['#frLeaveBtn','fr_leave'],
+  ['#frMeName','fr_me'],
+  ['#frFrName','fr_opp'],
+  ['#frPreL','fr_pre_title'],
+  ['#frPreS','fr_pre_sub']
 ];
 var STATIC_ARIA=[
   ['#homeGear','gear_aria'],
@@ -1878,7 +2152,11 @@ var STATIC_ARIA=[
   ['#boardSheet','board_aria'],
   ['#boardClose','close'],
   ['#reviewSheet','rev_sheet_aria'],
-  ['#reviewClose','close']
+  ['#reviewClose','close'],
+  ['#friendBtn','fr_btn'],
+  ['#friendSheet','fr_btn'],
+  ['#friendClose','close'],
+  ['#frCodeIn','fr_code_aria']
 ];
 function applyStaticLang(){
   document.documentElement.lang=LANG;
@@ -7889,6 +8167,7 @@ function startRace(){
   S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag=''; S.rampT=0; S.comboBoost=0;
   S.comboCruise=comboWantSeg();
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
   S.ghSamples=[0]; S.ghT=0; S.ghNoRec=false; S.resumeElapsed=null;
   RUNSAVED=false; clearRun();          /* 새 레이스 — 이전 자동 저장은 버린다 */
   GHOST=loadRaceGhost()||{ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };
@@ -8388,6 +8667,7 @@ function celebrateFinish(){
   S.finalCombo=S.bestCombo;
   S.finalGates=S.passed||0;
   S.finalTimeLeft=isTime60()?S.timeLeft:0;
+  if(friendRace()) frIMDone();          /* v35: 친구에게 "나 완주!" — 먼저 닿은 쪽이 승리 */
   S.finishT=0;
   S.celebrate=0.95;
   S.warpD=0; S.warpD0=0;
@@ -8511,7 +8791,7 @@ function update(dt){
       S.fwWave=(S.fwWave||0)+dt;
       if(S.fwWave>0.80){ S.fwWave=0; spawnFireworks(); burstConfetti(56); }
     }
-    if(S.finishT>5.0){ showResult(); return; }
+    if(S.finishT>(friendRace()?2.6:5.0)){ showResult(); return; }
   }
   if(S.phase==='run'){
     if(S.jolt>0) S.jolt=Math.max(0,S.jolt-dt);
@@ -8655,6 +8935,7 @@ function updateHud(force){
   if(!isTime60() && (S.bonusRaw||0)>0) S.bonus=bonusNow(S.bonusRaw,S.phase==='finish'||S.phase==='done'?(S.finalElapsed||S.elapsed):S.elapsed);
   bb.textContent=S.bonus>0?tf('bonus_left',Math.round(S.bonus)):T('bonus_zero');
   bb.classList.toggle('on',S.bonus>0);
+  if(friendRace()) frBarPaint();          /* v35: 친구 위치 · 내 위치 미니 트랙 */
 }
 
 /* ================================================================
@@ -8876,6 +9157,7 @@ var RUNSAVED=false;
 function saveRun(){
   if(S.phase!=='run'&&S.phase!=='count') return false;
   if(isTime60()) return false;
+  if(friendRace()) return false;      /* 친구 대전은 방이 살아 있는 동안만 — 이어하기 저장 안 함 */
   try{
     var d={ v:34, at:Date.now(),
       cfg:{ kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course,
@@ -8973,10 +9255,15 @@ function resetResultCard(){
   var rcl=$('#rCodeLab'); if(rcl) rcl.textContent=T('res_code_lab');
   var sb=$('#rShareBtn'); if(sb) sb.textContent=T('res_share');
   var sn=$('#rShareNote'); if(sn){ sn.classList.remove('on'); sn.textContent=''; sn.setAttribute('aria-hidden','true'); }
+  /* v35: 친구 대전 흔적 지우기 */
+  var frb=$('#rFr'); if(frb){ frb.classList.remove('on'); frb.setAttribute('aria-hidden','true'); }
+  var fch=$('#rChal'); if(fch) fch.style.display='';
+  var frb2=$('#retryBtn'); if(frb2) frb2.textContent=T('play_again');
 }
 
 function showResult(repaint){
   if(S.phase==='done' && !repaint) return;
+  var frLost=!!S.frLost;
   if(!repaint){
     S.phase='done';
     hideGateTip(false);
@@ -9004,16 +9291,16 @@ function showResult(repaint){
   var prevBest=before.length?before[0].net:null;
   var rank=1;
   for(var i=0;i<before.length;i++) if(before[i].net<rec.net) rank++;
-  var key=repaint ? S.lastRec : saveRecord(rec);
+  var key=(repaint||frLost) ? S.lastRec : saveRecord(rec);
   S.lastRec=key;
   /* 👻 최고 기록을 세우면 그 주행을 고스트로 저장 — 다음 판에 같은 차·색으로 함께 달린다 */
   var newGhost=false;
-  if(!repaint && (prevBest===null || rec.net<prevBest)){
+  if(!repaint && !frLost && (prevBest===null || rec.net<prevBest)){
     newGhost=saveGhost({ kind:rec.kind, level:rec.level, speed:rec.speed, course:rec.course,
                          car:CFG.car, color:CFG.color, net:rec.net, secs:Math.round(elapsed*100)/100,
                          dt:GH_DT, z:(S.ghSamples||[]).slice(0,GH_MAX), date:Date.now() });
   }
-  if(!repaint){
+  if(!repaint && !frLost){
     saveLastReview();
     /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
     addStat('races',courseCredit());
@@ -9034,10 +9321,11 @@ function showResult(repaint){
   var note=$('#rNote');
   if(note && !repaint && newGhost){ note.textContent=T('gh_saved'); note.classList.add('on'); }
   var nrb=$('#rNewRec');
-  if(nrb && !repaint) nrb.classList.toggle('on', prevBest!==null && rec.net<prevBest);
+  if(nrb && !repaint) nrb.classList.toggle('on', !frLost && prevBest!==null && rec.net<prevBest);
   renderUnlocks();
   renderReview();
   refreshBest();
+  if(frOn()||friendRace()) frResultCard(!S.frLost);
 }
 
 /* 칭호 표시는 화면에서 뺐다(홈·차고·결과 모두) — 계산용 상태만 남겨 둔다 */
@@ -9447,6 +9735,7 @@ function buildHome(){
   paintPaceRow();
   renderTitleChips();
   refreshBest();
+  frPaintHomeBtn();                  /* v35: 친구 대전 방 코드 배지 */
 }
 
 var hintTs={};
@@ -12030,6 +12319,7 @@ function drawMiniShow(t){
 
 /* ---------- 화면 전환 ---------- */
 function goHome(){
+  if(frOn()) frLeave(true);          /* v35: 친구 대전 중이면 방을 나간다 */
   S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
   clearRun();                        /* v34: 그만두면 이어하기 저장도 지운다 */
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
@@ -12087,6 +12377,8 @@ function hideResume(){ var el=$('#resumeCd'); if(el) el.classList.remove('on'); 
 
 function setPause(on){
   if(on){
+    /* v35: 친구 대전에서는 멈출 수 없다 — 멈추면 나만 손해다 */
+    if(friendRace()){ flt(T('fr_pause_no'),'small',0); return; }
     if(S.phase!=='run'||S.paused||S.resumeT>0) return;
     if((S.pauseCharges||0)<=0){
       flt(T('flt_pause_locked'),'small',0);
@@ -12716,6 +13008,894 @@ function loop(ts){
   bgmTick();
 }
 
+/* =====================================================================
+   v35 🌐 친구 대전 — 4자리 방 코드로 만나 같은 문제를 동시에 달린다
+   · 피클 미니앱: 앱의 백엔드(app.py — SQLite)로 방 상태를 주고받는다
+   · GitHub Pages PWA: 서버가 없으니 PeerJS(WebRTC P2P)로 직접 붙는다
+   · 방장이 START → 새 시드 → 두 폰이 같은 순서·같은 보기로 3·2·1·GO
+   · 먼저 결승선에 닿은 쪽이 이긴다 (상대 화면도 그 즉시 결과로)
+   ===================================================================== */
+var FR_PREFIX='mathrace-v35-';
+var FR_POLL=900, FR_PUSH=1000;
+var NET={
+  available:false, checked:false, transport:null,
+  code:'', isHost:false, busy:false, room:null,
+  timer:0, pushTimer:0, joinTimer:0, offset:0, fails:0,
+  seed:0, settings:null, armFor:0,
+  myDone:false, oppDone:false, oppFin:null, myFin:null,
+  oppP:0, oppQ:0, barP:0,
+  lastQ:-1, lastP:-1, sentFinish:false,
+  active:false, arming:false, pendTimer:0, preTimer:0,
+  prevCfg:null, leaving:false, guestHere:false
+};
+function friendRace(){ return NET.active; }
+function frOn(){ return !!NET.code; }
+
+/* ---------- 통신 도우미 ---------- */
+function frPost(path, body){
+  return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body||{}),cache:'no-store'})
+    .then(function(r){ return r.json().then(function(j){ j.__status=r.status; return j; }); });
+}
+function frGet(path){
+  return fetch(path,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'+r.status); return r.json(); });
+}
+
+/* ---------- 연결 확인: 피클 백엔드 → 없으면 PeerJS ---------- */
+function frProbe(cb){
+  if(NET.checked){ if(cb) cb(NET.available); return; }
+  var done=function(ok,tr){
+    NET.available=ok; NET.checked=true; if(ok) NET.transport=tr;
+    frPaintStart(); if(cb) cb(ok);
+  };
+  var ctl=window.AbortController?new AbortController():null;
+  var t=setTimeout(function(){ if(ctl){ try{ ctl.abort(); }catch(e){} } },2600);
+  try{
+    fetch('api/ping',{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){ if(!r.ok) throw new Error('noapi'); return r.json(); })
+      .then(function(j){
+        clearTimeout(t);
+        if(j&&j.ok){ done(true,'api'); return; }
+        frLoadPeer(function(ok){ done(ok,'peer'); });
+      })
+      .catch(function(){ clearTimeout(t); frLoadPeer(function(ok){ done(ok,'peer'); }); });
+  }catch(e){ clearTimeout(t); frLoadPeer(function(ok){ done(ok,'peer'); }); }
+}
+var peerLoadState=0;
+function frLoadPeer(cb){
+  if(window.Peer){ peerLoadState=1; return cb(true); }
+  if(peerLoadState===2) return cb(false);
+  if(peerLoadState===3){
+    var waited=0;
+    var iv=setInterval(function(){
+      waited+=150;
+      if(window.Peer){ clearInterval(iv); cb(true); }
+      else if(peerLoadState===2||waited>12000){ clearInterval(iv); cb(!!window.Peer); }
+    },150);
+    return;
+  }
+  peerLoadState=3;
+  var fired=false;
+  var done=function(ok){ if(fired) return; fired=true; peerLoadState=ok?1:0; cb(ok); };
+  var trySrc=function(src, next){
+    var s=document.createElement('script');
+    s.src=src; s.async=true;
+    s.onload=function(){ if(window.Peer) done(true); else if(next) next(); else done(false); };
+    s.onerror=function(){ if(next) next(); else done(false); };
+    document.head.appendChild(s);
+  };
+  /* 폴더에 같이 넣어 둔 사본이 먼저 — 없으면 CDN */
+  trySrc('./peerjs.min.js', function(){ trySrc('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', null); });
+  setTimeout(function(){ done(!!window.Peer); },12500);
+}
+
+/* ---------- 시트 열기/닫기 ---------- */
+function frOpen(){
+  frPaintStart();
+  openSheet('friendSheet');
+  var body=$('#friendSheet .shBody'); if(body) body.scrollTop=0;
+  frProbe(function(ok){ if(ok&&!frOn()) frPaintStart(); });
+  if(frOn()){ frPaintRoom(); frStartPoll(); frSync(); }
+}
+function frClose(){
+  closeSheet('friendSheet');
+  if(!NET.code&&!NET.active) frStopPoll();
+}
+
+/* ---------- 홈 버튼 · 방 화면 그리기 ---------- */
+function frPaintHomeBtn(){
+  var tag=$('#frBtnTag');
+  if(!tag) return;
+  tag.classList.toggle('hide',!frOn());
+  if(frOn()) tag.textContent=NET.code;
+}
+function frPaintStart(){
+  var st=$('#frStart'), rm=$('#frRoom');
+  if(!st||!rm) return;
+  st.hidden=frOn(); rm.hidden=!frOn();
+  var note=$('#frNote');
+  if(note){
+    note.textContent=!NET.checked?T('fr_checking')
+      :(NET.available?T('fr_note'):(NET.transport==='peer'?T('fr_nonet'):T('fr_nonet_mini')));
+  }
+  var note2=$('#frNote2');
+  if(note2) note2.textContent=(NET.checked&&NET.available&&NET.transport==='api')?T('fr_note_invite'):'';
+  var dis=!NET.available;
+  ['#frMakeBtn','#frJoinBtn','#frCodeIn'].forEach(function(s){ var e=$(s); if(e) e.disabled=dis; });
+  frPaintSetup();
+  if(frOn()) frPaintRoom();
+  frPaintHomeBtn();
+}
+function frCondText(o){
+  if(!o) return '';
+  return kindChip(o.kind)+' · '+levelName(o.level)+' · '+speedName(o.speed)+' · '+courseLabel(o.course);
+}
+function frPaintSetup(){
+  var kc=$('#frKindChips');
+  if(!kc) return;
+  kc.innerHTML='';
+  for(var i=0;i<PG.KINDS.length;i++){
+    (function(kd){
+      kc.appendChild(chip(kindChip(kd.id),CFG.kind===kd.id,function(){
+        CFG.kind=kd.id; saveCfg('kind'); frPaintSetup(); buildHome();
+      }));
+    })(PG.KINDS[i]);
+  }
+  var lc=$('#frLevelChips'); lc.innerHTML='';
+  for(var l=0;l<PG.LEVELS.length;l++){
+    (function(lv){
+      lc.appendChild(chip(levelName(lv.id),CFG.level===lv.id,function(){
+        CFG.level=lv.id; saveCfg('level'); frPaintSetup(); buildHome();
+      }));
+    })(PG.LEVELS[l]);
+  }
+  var sc=$('#frSpeedChips'); sc.innerHTML='';
+  ['low','mid','high'].forEach(function(id){
+    sc.appendChild(chip(speedName(id),CFG.speed===id,function(){
+      CFG.speed=id; saveCfg('speed'); frPaintSetup(); buildHome();
+    }));
+  });
+  var cc=$('#frCourseChips'); cc.innerHTML='';
+  ['50','100'].forEach(function(id){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='chip course'+(CFG.course===id?' on':'');
+    b.innerHTML='<strong>'+esc(courseMain(id))+'</strong><small>'+esc(courseSub(id))+'</small>';
+    b.setAttribute('aria-pressed',CFG.course===id?'true':'false');
+    b.addEventListener('click',function(){
+      CFG.course=id; saveCfg('course'); frPaintSetup(); buildHome();
+    },false);
+    cc.appendChild(b);
+  });
+  var sum=$('#frSetupSum');
+  if(sum) sum.textContent=frCondText(CFG);
+}
+function frPaintRoom(){
+  if(!frOn()) return;
+  var r=NET.room||{};
+  var st=r.status||'waiting';
+  var here=NET.transport==='peer'?(NET.isHost?!!NET.guestHere:true):!!(r.players&&r.players.g);
+  var big=$('#frCodeBig'); if(big) big.textContent=NET.code;
+  var msg=$('#frRoomMsg');
+  if(msg){
+    msg.textContent=(st==='playing')?T('fr_started')
+      :(st==='over'?T('fr_over')
+      :(!here?T('fr_wait_join'):(NET.isHost?T('fr_wait_host'):T('fr_wait_guest'))));
+  }
+  var meC=$('#frMeCond'), oppC=$('#frFrCond');
+  var stg=(NET.transport==='peer')?(NET.settings||CFG):(r.settings&&r.settings.kind?r.settings:CFG);
+  if(meC) meC.textContent=frCondText(stg);
+  if(oppC) oppC.textContent=here?frCondText(stg):T('fr_wait_friend');
+  var go=$('#frGoBtn');
+  if(go) go.disabled=!(NET.isHost&&here&&st!=='playing');
+  var tip=$('#frRoomTip');
+  if(tip) tip.textContent=(NET.isHost?'':T('fr_wait_guest'));
+  frPaintHomeBtn();
+}
+
+/* ---------- 방 만들기 · 참가 ---------- */
+function frCreate(){
+  if(NET.busy||!NET.available) return;
+  if(CFG.course==='time60'){ CFG.course='50'; saveCfg('course'); frPaintSetup(); }
+  NET.busy=true;
+  frMsg(T('fr_creating'));
+  var settings={kind:CFG.kind,level:CFG.level,speed:CFG.speed,course:CFG.course};
+  if(NET.transport==='peer'){ frPeerCreate(settings); return; }
+  frPost('api/room/create',{settings:settings})
+    .then(function(j){
+      if(!j||!j.ok||!j.code) throw new Error((j&&j.error)||'fail');
+      NET.code=j.code; NET.isHost=true; NET.room=j.room||null;
+      NET.active=false; NET.myDone=false; NET.oppDone=false;
+      NET.seed=(j.room&&j.room.seed)||0; NET.settings=(j.room&&j.room.settings)||settings;
+      frMsg('');
+      frPaintStart(); frPaintRoom(); frStartPoll();
+      try{ Snd.tick(true); }catch(e){}
+    })
+    .catch(function(){ frMsg(T('fr_create_fail'),true); })
+    .then(function(){ NET.busy=false; });
+}
+function frJoin(){
+  var inp=$('#frCodeIn');
+  var code=String(inp?inp.value:'').replace(/\D/g,'');
+  if(code.length!==4){ frMsg(T('fr_bad_code'),true); return; }
+  if(NET.busy||!NET.available) return;
+  NET.busy=true;
+  frMsg(T('fr_joining'));
+  if(NET.transport==='peer'){ frPeerJoin(code); return; }
+  frPost('api/room/join',{code:code})
+    .then(function(j){
+      if(!j||!j.ok) throw new Error((j&&j.error)||'fail');
+      NET.code=code; NET.isHost=false; NET.room=j.room||null;
+      NET.active=false; NET.myDone=false; NET.oppDone=false;
+      NET.seed=(j.room&&j.room.seed)||0; NET.settings=(j.room&&j.room.settings)||null;
+      if(inp) inp.value='';
+      frMsg('');
+      frPaintStart(); frPaintRoom(); frStartPoll();
+      try{ Snd.tick(true); }catch(e){}
+    })
+    .catch(function(e){
+      var c=e&&e.message;
+      frMsg(c==='not_found'?T('fr_no_room'):(c==='full'?T('fr_full'):(c==='closed'?T('fr_closed'):T('fr_join_fail'))),true);
+    })
+    .then(function(){ NET.busy=false; });
+}
+function frMsg(txt,isErr){
+  var el=$('#frMsg');
+  if(!el) return;
+  el.textContent=txt||'';
+  el.classList.toggle('err',!!isErr);
+}
+
+/* ---------- 코드 복사 · 공유 ---------- */
+function frCopyCode(){
+  var code=NET.code||'';
+  if(!code) return;
+  var ok=function(){ frRoomSay(tf('fr_copied',code)); try{ Snd.tick(true); }catch(e){} };
+  var naive=function(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=code; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var done=document.execCommand&&document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(done){ ok(); return; }
+    }catch(e){}
+    /* 복사가 막힌 화면(피클 미니앱) — 코드를 그대로 선택해 주고 길게 눌러 복사하게 한다 */
+    frSelectCode();
+  };
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(ok,naive);
+      return;
+    }
+  }catch(e){}
+  naive();
+}
+function frSelectCode(){
+  var big=$('#frCodeBig');
+  if(big){
+    try{
+      var rg=document.createRange(); rg.selectNodeContents(big);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(rg);
+    }catch(e){}
+  }
+  frRoomSay(T('fr_copy_hint'));
+}
+function frShareCode(){
+  var code=NET.code||'';
+  if(!code) return;
+  var txt=tf('fr_share_text',code);
+  try{
+    if(navigator.share){
+      navigator.share({text:txt}).then(function(){ frRoomSay(T('fr_share_done')); },function(){});
+      return;
+    }
+  }catch(e){}
+  frRoomSay(txt);
+  frSelectCode();
+}
+function frRoomSay(txt){
+  var el=$('#frRoomTip');
+  if(!el) return;
+  el.textContent=txt||'';
+}
+function frSheetOpen(){
+  var s=$('#friendSheet');
+  return !!(s&&s.classList.contains('on'));
+}
+/* 친구 대전 중 시스템 뒤로가기 → 멈추지 않고 "나갈까요?" 카드 */
+function frLeaveCard(on){
+  var el=$('#pause');
+  if(!el) return;
+  if(on){
+    if(document.body.getAttribute('data-screen')!=='race') return;
+    el.classList.add('on','frLeave');
+    document.body.classList.add('hideQ');
+    var h=el.querySelector('h3'); if(h) h.textContent=T('fr_leave_title');
+    var inf=$('#pauseInfo'); if(inf) inf.textContent=T('fr_leave_info');
+    var rs=$('#resumeBtn'); if(rs) rs.textContent=T('fr_keep');
+    var qt=$('#quitBtn'); if(qt) qt.textContent=T('fr_quit');
+    return;
+  }
+  el.classList.remove('on','frLeave');
+  document.body.classList.remove('hideQ');
+  var h2=el.querySelector('h3'); if(h2) h2.textContent=T('pause_title');
+  paintPauseBtn();
+  var rs2=$('#resumeBtn'); if(rs2) rs2.textContent=T('resume');
+  var qt2=$('#quitBtn'); if(qt2) qt2.textContent=T('quit');
+}
+function frLeaveMode(){
+  var el=$('#pause');
+  return !!(el&&el.classList.contains('frLeave'));
+}
+
+/* ---------- 방장 START ---------- */
+function frStart(){
+  if(!frOn()||!NET.isHost) return;
+  if(NET.transport==='peer'){ frPeerStart(); return; }
+  var settings={kind:CFG.kind,level:CFG.level,speed:CFG.speed,course:CFG.course};
+  frRoomSay(T('fr_creating'));
+  frPost('api/room/start',{code:NET.code,settings:settings})
+    .then(function(j){
+      if(!j||!j.ok||!j.room) throw new Error((j&&j.error)||'fail');
+      frRoomSay('');
+      frApplyRoom(j.room);
+    })
+    .catch(function(){ frRoomSay(T('fr_create_fail')); });
+}
+
+/* ---------- 방 상태 반영 (api 폴링) ---------- */
+function frOffsetFrom(serverNow,t0,t1){
+  if(!serverNow) return;
+  var sample=serverNow-(t0+t1)/2;
+  if(!NET.offset||Math.abs(sample-NET.offset)>800) NET.offset=sample;
+  else NET.offset=NET.offset*0.7+sample*0.3;
+}
+function frStartPoll(){
+  frStopPoll();
+  if(NET.transport!=='api'||!NET.code) return;
+  NET.timer=setInterval(frSync,FR_POLL);
+}
+function frStopPoll(){
+  if(NET.timer){ clearInterval(NET.timer); NET.timer=0; }
+  if(NET.pushTimer){ clearInterval(NET.pushTimer); NET.pushTimer=0; }
+}
+function frSync(){
+  if(NET.transport!=='api'||!NET.code||NET.busy) return;
+  /* 방 화면·주행·결과에서만 묻는다 — 홈에 놀고 있을 때는 쉰다 */
+  if(!NET.active&&!frSheetOpen()&&document.body.getAttribute('data-screen')!=='result') return;
+  var code=NET.code, t0=Date.now();
+  frGet('api/room/'+code)
+    .then(function(j){
+      if(code!==NET.code||!j||!j.room) return;
+      NET.fails=0;
+      frOffsetFrom(j.now,t0,Date.now());
+      frApplyRoom(j.room);
+    })
+    .catch(function(){
+      if(code!==NET.code) return;
+      NET.fails++;
+      if(NET.fails>=4) frDrop();
+    });
+}
+function frApplyRoom(room){
+  if(!room||!room.code) return;
+  NET.room=room;
+  if(room.settings) NET.settings=room.settings;
+  if(room.seed) NET.seed=room.seed;
+  /* 상대 진행률 */
+  if(room.prog&&room.prog.opp){ NET.oppQ=room.prog.opp.q||0; NET.oppP=room.prog.opp.p||0; }
+  if(room.fin&&room.fin.opp){ NET.oppDone=true; NET.oppFin=room.fin.opp; NET.oppP=1; NET.oppQ=999; }
+  if(room.fin&&room.fin.me&&!NET.myFin){ NET.myFin=room.fin.me; }
+  var st=room.status||'waiting';
+  if(st==='playing'&&room.startAt&&room.startAt!==NET.armFor&&!NET.myDone&&!S.frLost){
+    frArm(room);
+  }
+  if(st==='over'){
+    var res=room.result||{};
+    if(NET.active&&!NET.myDone){
+      if(res.kind==='left') frOppLeft();
+      else if(NET.oppDone) frOppWon();
+    }
+  }
+  /* 방장이 한 판 더를 열었다 → 결과 화면에 머무르지 않고 방으로 돌아간다 */
+  if(st==='waiting'&&document.body.getAttribute('data-screen')==='result') frBackToRoom();
+  /* 상대 진행이 오래 멈춰 있으면 안내만 — 대결을 끝내지는 않는다 */
+  if(st==='playing'&&NET.active&&!NET.oppDone&&room.prog&&room.prog.opp&&room.now){
+    var age=room.now-(room.prog.opp.at||room.now);
+    if(age>15000&&!NET.staleSaid){ NET.staleSaid=true; flt(T('fr_stale'),'small',0); }
+    else if(age<9000) NET.staleSaid=false;
+  }
+  frPaintRoom();
+}
+
+/* ---------- 동시 출발: 방장이 정한 시각에 맞춰 3·2·1·GO ---------- */
+function frArm(room){
+  if(NET.arming) return;
+  NET.armFor=room.startAt||1;
+  NET.seed=(room.seed)>>>0||1;
+  NET.settings=room.settings||NET.settings;
+  /* 새 판 — 지난 판의 승패 기록은 모두 지운다 */
+  NET.myDone=false; NET.oppDone=false; NET.oppFin=null; NET.myFin=null;
+  NET.sentFinish=false; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  NET.lastQ=-1; NET.lastP=-1; NET.fails=0; NET.staleSaid=false;
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
+  var lead=NET.transport==='peer'?(room.startAt||0):0;   /* peer 는 이미 로컬 시각 */
+  var at=NET.transport==='peer'?lead:(room.startAt-NET.offset);
+  var wait=at-Date.now();
+  if(!isFinite(wait)) wait=1600;
+  NET.arming=true;
+  closeSheet('friendSheet');
+  frShowPrelude(wait);
+  var goAt=at-1650;
+  var d=goAt-Date.now();
+  if(d<40) d=40;
+  if(NET.pendTimer) clearTimeout(NET.pendTimer);
+  NET.pendTimer=setTimeout(frBeginRace,d);
+}
+function frShowPrelude(waitMs){
+  var el=$('#frPrelude');
+  if(!el) return;
+  el.classList.add('on');
+  el.setAttribute('aria-hidden','false');
+  var t=$('#frPreT');
+  var secs=Math.max(1,Math.ceil((waitMs-400)/1000));
+  if(t) t.textContent=String(secs);
+  if(NET.preTimer) clearInterval(NET.preTimer);
+  NET.preTimer=setInterval(function(){
+    var left=Math.max(0,Math.round((waitMs-(Date.now()-(NET.preAt||Date.now())))/1000));
+    var b=$('#frPreT'); if(b) b.textContent=String(Math.max(1,left));
+  },250);
+  NET.preAt=Date.now();
+}
+function frHidePrelude(){
+  if(NET.preTimer){ clearInterval(NET.preTimer); NET.preTimer=0; }
+  var el=$('#frPrelude');
+  if(el){ el.classList.remove('on'); el.setAttribute('aria-hidden','true'); }
+}
+function frApplySettings(s){
+  if(!s) return;
+  if(PG.KINDS.some(function(k){ return k.id===s.kind; })) CFG.kind=s.kind;
+  if(['low','mid','high'].indexOf(s.level)>=0) CFG.level=s.level;
+  if(SPEEDS[s.speed]) CFG.speed=s.speed;
+  CFG.course=(s.course==='100')?'100':'50';
+  ['kind','level','speed','course'].forEach(function(k){ saveCfg(k); });
+}
+function frSnapshotCfg(){
+  return { ghost:CFG.ghost, pace:CFG.pace, seed:CFG.seed, code:CFG.code,
+           kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course };
+}
+function frRestoreCfg(){
+  var p=NET.prevCfg;
+  if(!p) return;
+  CFG.ghost=p.ghost; CFG.pace=p.pace; CFG.seed=p.seed; CFG.code=p.code;
+  CFG.kind=p.kind; CFG.level=p.level; CFG.speed=p.speed; CFG.course=p.course;
+  NET.prevCfg=null;
+}
+function frBeginRace(){
+  NET.arming=false;
+  NET.active=true;
+  NET.myDone=false; NET.oppDone=false; NET.oppFin=null; NET.myFin=null;
+  NET.sentFinish=false; NET.lastQ=-1; NET.lastP=-1; NET.fails=0; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
+  frHidePrelude();
+  if(!NET.prevCfg) NET.prevCfg=frSnapshotCfg();
+  frApplySettings(NET.settings||CFG);
+  CFG.ghost='0'; CFG.pace='0';
+  CFG.seed=String(NET.seed>>>0);
+  document.body.classList.add('friendRace');
+  S.frLost=false; S.frDone=false;
+  startRace();
+  frStartPoll();
+  if(NET.pushTimer) clearInterval(NET.pushTimer);
+  NET.pushTimer=setInterval(frPushProg,FR_PUSH);
+  frPaintRoom();
+}
+
+/* ---------- 진행률 ---------- */
+function frMyProgress(){
+  if(NET.myDone||S.phase==='finish'||S.phase==='done') return 1;
+  var tot=(S.gates&&S.gates.length)||gateTotal();
+  if(!tot) return 0;
+  var i=S.qIdx||0, sub=0;
+  var prev=i>0?S.gates[i-1]:null, cur=S.gates[i];
+  if(cur&&prev){ var span=cur.z-prev.z; sub=span>0?clamp((P.z-prev.z)/span,0,1):0; }
+  else if(cur){ sub=clamp(P.z/Math.max(1,cur.z),0,1); }
+  return clamp((i+sub)/tot,0,1);
+}
+function frPushProg(){
+  if(!NET.active||!frOn()) return;
+  var q=S.qIdx||0, p=Math.round(frMyProgress()*1000)/1000;
+  NET.pushN=(NET.pushN||0)+1;
+  var quiet=(q===NET.lastQ&&Math.abs(p-(NET.lastP||0))<0.012);
+  if(quiet&&(NET.pushN%3)!==0) return;      /* 변한 게 없어도 3초에 한 번은 살아 있다고 알린다 */
+  NET.lastQ=q; NET.lastP=p;
+  if(NET.transport==='peer'){ peerSend({t:'prog',q:q,p:p}); return; }
+  frPost('api/room/prog',{code:NET.code,q:q,p:p}).catch(function(){});
+}
+function frBarPaint(){
+  if(!NET.active) return;
+  var tot=(S.gates&&S.gates.length)||gateTotal();
+  var mp=frMyProgress();
+  NET.barP=NET.barP?NET.barP+(NET.oppP-NET.barP)*0.5:NET.oppP;
+  var me=$('#frMkMe'), opp=$('#frMkOpp');
+  if(me) me.style.left=(clamp(mp,0,1)*100)+'%';
+  if(opp) opp.style.left=(clamp(NET.barP,0,1)*100)+'%';
+  if(opp) opp.classList.toggle('done',!!NET.oppDone);
+  var lm=$('#frLabMe'), lf=$('#frLabFr');
+  if(lm) lm.textContent=tf('fr_bar_me',Math.min(tot,S.qIdx||0),tot);
+  if(lf) lf.textContent=tf('fr_bar_opp',NET.oppDone?tot:Math.min(tot,NET.oppQ||0),tot);
+}
+
+/* ---------- 결승 · 승패 ---------- */
+function frIMDone(){
+  if(NET.sentFinish||!frOn()) return;
+  NET.sentFinish=true; NET.myDone=true; NET.oppP=NET.oppP;
+  var net=Math.round(netTimeOf(S.finalElapsed,S.finalPen,S.finalBonus)*10)/10;
+  var payload={net:Math.round(net*10),
+    elapsed:Math.round((S.finalElapsed||0)*10), pen:Math.round(S.finalPen||0),
+    wrongs:S.finalWrongs||0, combo:S.bestCombo||0,
+    wall:Math.round(((S.elapsed||0)+(S.finalPen||0))*10)};
+  if(NET.transport==='peer'){ peerSend({t:'fin',d:payload}); return; }
+  frPost('api/room/finish',{code:NET.code,net:payload.net,elapsed:payload.elapsed,
+    pen:payload.pen,wrongs:payload.wrongs,combo:payload.combo,wall:payload.wall})
+    .then(function(j){ if(j&&j.room) frApplyRoom(j.room); })
+    .catch(function(){});
+}
+function frOppWon(){
+  if(!NET.active||NET.myDone) return;
+  NET.active=false; NET.oppDone=true;
+  S.frLost=true;
+  if(NET.pushTimer){ clearInterval(NET.pushTimer); NET.pushTimer=0; }
+  S.finalElapsed=S.elapsed||0;
+  S.finalBonus=bonusNow(S.bonusRaw,S.elapsed||0);
+  S.finalPen=S.pen||0;
+  S.finalWrongs=S.wrongs||0;
+  S.finalCombo=S.bestCombo||0;
+  S.finalGates=S.passed||0;
+  S.celebrate=0; S.crossed=false;
+  try{ hap('wrong'); Snd.wrong(); }catch(e){}
+  showResult();
+}
+function frOppLeft(){
+  if(NET.myDone&&!NET.active) return;
+  var wasRace=NET.active;
+  NET.active=false; NET.oppDone=true;
+  if(NET.pushTimer){ clearInterval(NET.pushTimer); NET.pushTimer=0; }
+  S.frLeft=true;
+  S.frLost=true;          /* 나간 판은 완주가 아니다 — 기록·해금에 넣지 않는다 */
+  if(wasRace){
+    S.finalElapsed=S.elapsed||0;
+    S.finalBonus=bonusNow(S.bonusRaw,S.elapsed||0);
+    S.finalPen=S.pen||0;
+    S.finalWrongs=S.wrongs||0;
+    S.finalCombo=S.bestCombo||0;
+    S.finalGates=S.passed||0;
+    S.celebrate=0;
+    showResult();
+  } else {
+    frPaintRoom();
+  }
+}
+function frDrop(){
+  /* 폴링이 계속 실패 — 연결이 끊긴 것으로 본다 */
+  var wasRace=NET.active;
+  frStopPoll();
+  NET.active=false;
+  if(wasRace){
+    S.finalElapsed=S.elapsed||0;
+    S.finalBonus=bonusNow(S.bonusRaw,S.elapsed||0);
+    S.finalPen=S.pen||0;
+    S.finalWrongs=S.wrongs||0;
+    S.finalCombo=S.bestCombo||0;
+    S.finalGates=S.passed||0;
+    S.celebrate=0; S.frLost=true; S.frDropped=true;
+    showResult();
+  } else {
+    frRoomSay(T('fr_lost'),true);
+  }
+}
+
+/* ---------- 결과 카드 (친구 대전) ---------- */
+function frResultCard(win){
+  var box=$('#rFr');
+  if(!box) return;
+  box.classList.add('on');
+  box.setAttribute('aria-hidden','false');
+  var flag=$('#rFlag'); if(flag) flag.textContent=T('fr_flag');
+  var ti=$('#rTitle');
+  var res=$('#rFrRes');
+  var ended=!!(S.frDropped||S.frLeft);
+  if(ended){
+    if(ti) ti.textContent=T('fr_left_title');
+    if(res){ res.textContent=T('fr_left_note'); res.className='frRes lose'; }
+  } else if(win){
+    if(ti) ti.textContent=T('fr_win_title');
+    if(res){ res.textContent=T('fr_win_badge'); res.className='frRes win'; }
+  } else {
+    if(ti) ti.textContent=T('fr_lose_title');
+    if(res){ res.textContent=T('fr_lose_badge'); res.className='frRes lose'; }
+  }
+  var ch=$('#rChal'); if(ch) ch.style.display='none';
+  var nl=$('#rNetLab'); if(nl&&!win) nl.textContent=T('fr_lab_net');
+  var rb=$('#retryBtn'); if(rb) rb.textContent=T('fr_again');
+  var nr=$('#rNewRec'); if(nr&&!win) nr.classList.remove('on');
+  var rk=$('#rRank'); if(rk&&(!win||S.frLost)) rk.textContent='';
+  var unl=$('#rUnlock'); if(unl&&!win) unl.innerHTML='';
+  if(ended){ var oe=$('#rFrOpp'); if(oe) oe.textContent=''; }
+  else frPaintOppLine();
+  NET.active=false;
+}
+function frPaintOppLine(){
+  var el=$('#rFrOpp');
+  if(!el) return;
+  var f=NET.oppFin;
+  if(!f){ el.textContent=T('fr_opp_racing'); return; }
+  var t=fmtT((f.net||0)/10);
+  var mine=Math.round(netTimeOf(S.finalElapsed||0,S.finalPen||0,S.finalBonus||0)*10);
+  if(NET.myDone||NET.myFin){
+    var gap=Math.round((mine-(f.net||0)))/10;
+    var g=(gap<=0?'−':'+')+Math.abs(gap).toFixed(1)+'s';
+    el.textContent=tf('fr_opp_gap',t,g);
+  } else {
+    el.textContent=tf('fr_opp_time',t);
+  }
+}
+
+/* ---------- 한 판 더 · 나가기 ---------- */
+function frBackToRoom(){
+  S.phase='idle'; S.paused=false;
+  NET.active=false;
+  NET.arming=false;
+  NET.myDone=false; NET.oppDone=false; NET.oppFin=null; NET.myFin=null;
+  NET.sentFinish=false; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  NET.lastQ=-1; NET.lastP=-1; NET.armFor=0;
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
+  document.body.setAttribute('data-screen','home');
+  document.body.classList.remove('friendRace');
+  closeAllSheets();
+  buildHome();
+  frPaintStart();
+  frOpen();
+}
+function frAgain(){
+  if(!frOn()){ frOpen(); return; }
+  NET.active=false; NET.myDone=false; NET.oppDone=false;
+  NET.oppFin=null; NET.myFin=null; NET.sentFinish=false;
+  NET.armFor=0; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
+  if(NET.room) NET.room.status='waiting';
+  document.body.classList.remove('friendRace');
+  if(NET.transport==='peer'){
+    peerSend({t:'again'});
+    frPaintStart(); frOpen();
+    return;
+  }
+  frPost('api/room/again',{code:NET.code})
+    .then(function(j){
+      if(j&&j.room) frApplyRoom(j.room);
+      frPaintStart(); frOpen();
+    })
+    .catch(function(){ frPaintStart(); frOpen(); });
+}
+function frLeave(quiet){
+  if(NET.pendTimer){ clearTimeout(NET.pendTimer); NET.pendTimer=0; }
+  frHidePrelude();
+  NET.arming=false;
+  var code=NET.code;
+  frStopPoll();
+  if(code){
+    if(NET.transport==='peer'){ peerSend({t:'bye'}); frPeerDestroy(); }
+    else frPost('api/room/leave',{code:code}).catch(function(){});
+  }
+  NET.code=''; NET.room=null; NET.active=false; NET.isHost=false;
+  NET.myDone=false; NET.oppDone=false; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+  NET.armFor=0; NET.guestHere=false; NET.seed=0; NET.settings=null;
+  S.frLost=false; S.frLeft=false; S.frDropped=false;
+  document.body.classList.remove('friendRace');
+  frRestoreCfg();
+  frPaintHomeBtn();
+  if(frOn()) frPaintStart();
+  if(!quiet){ frMsg(''); frPaintStart(); }
+  var st=$('#frStart'), rm=$('#frRoom');
+  if(st) st.hidden=false;
+  if(rm) rm.hidden=true;
+}
+
+/* ---------- PeerJS (PWA — 서버 없이 두 폰이 직접) ---------- */
+var peerObj=null, peerConn=null, peerSynced=false;
+function peerSend(obj){
+  try{ if(peerConn&&peerConn.open) peerConn.send(obj); }catch(e){}
+}
+function frPeerDestroy(){
+  if(NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer=0; }
+  try{ if(peerConn) peerConn.close(); }catch(e){}
+  try{ if(peerObj) peerObj.destroy(); }catch(e){}
+  peerConn=null; peerObj=null; peerSynced=false;
+}
+function frNewCode(){
+  return String(Math.floor(1000+Math.random()*9000));
+}
+function frPeerCreate(settings){
+  frLoadPeer(function(ok){
+    if(!ok){ NET.busy=false; frMsg(T('fr_nonet'),true); return; }
+    frPeerDestroy();
+    var code=frNewCode();
+    try{ peerObj=new Peer(FR_PREFIX+code,{debug:0}); }
+    catch(e){ NET.busy=false; frMsg(T('fr_create_fail'),true); return; }
+    peerObj.on('open',function(){
+      NET.code=code; NET.isHost=true; NET.transport='peer';
+      NET.settings=settings; NET.seed=Math.floor(Math.random()*0xFFFFF)+1;
+      NET.room={code:code,status:'waiting',settings:settings,players:{h:true,g:false}};
+      NET.guestHere=false; NET.active=false;
+      NET.busy=false;
+      frMsg(''); frPaintStart(); frPaintRoom();
+    });
+    peerObj.on('connection',function(conn){
+      if(peerConn&&peerConn.open){ try{ conn.close(); }catch(e){} return; }
+      peerConn=conn;
+      frPeerWire();
+    });
+    peerObj.on('error',function(err){
+      NET.busy=false;
+      var type=err&&err.type;
+      if(type==='unavailable-id'){ frPeerCreate(settings); return; }
+      frMsg(type==='peer-unavailable'?T('fr_no_room'):T('fr_create_fail'),true);
+    });
+  });
+}
+function frPeerJoin(code){
+  frLoadPeer(function(ok){
+    if(!ok){ NET.busy=false; frMsg(T('fr_nonet'),true); return; }
+    frPeerDestroy();
+    try{ peerObj=new Peer(null,{debug:0}); }
+    catch(e){ NET.busy=false; frMsg(T('fr_join_fail'),true); return; }
+    peerObj.on('open',function(){
+      NET.isHost=false; NET.transport='peer'; NET.code=code;
+      try{ peerConn=peerObj.connect(FR_PREFIX+code,{reliable:true}); }
+      catch(e){ NET.busy=false; frMsg(T('fr_join_fail'),true); return; }
+      frPeerWire();
+      NET.joinTimer=setTimeout(function(){
+        if(NET.room) return;
+        NET.busy=false; frMsg(T('fr_no_room'),true);
+        frPeerDestroy(); NET.code=''; frPaintStart();
+      },14000);
+    });
+    peerObj.on('error',function(err){
+      NET.busy=false;
+      var type=err&&err.type;
+      if(type==='peer-unavailable'){ frMsg(T('fr_no_room'),true); }
+      else frMsg(T('fr_join_fail'),true);
+      frPeerDestroy(); NET.code=''; frPaintStart();
+    });
+  });
+}
+function frPeerWire(){
+  var conn=peerConn;
+  if(!conn) return;
+  var begin=function(){
+    peerSynced=false;
+    peerSend({t:'hello',host:NET.isHost});
+    frClockSync();
+    if(!NET.isHost) peerSend({t:'clk',t0:Date.now()});
+  };
+  conn.on('open',begin);
+  if(conn.open) setTimeout(begin,0);
+  conn.on('data',function(msg){ frPeerOnData(msg); });
+  conn.on('close',function(){
+    if(NET.code&&NET.isHost&&!NET.active){ NET.guestHere=false; frPaintRoom(); return; }
+    NET.busy=false;
+    if(NET.active) frDrop();
+    else { frRoomSay(T('fr_lost'),true); frPeerDestroy(); NET.code=''; frPaintStart(); }
+  });
+  conn.on('error',function(){});
+}
+function frClockSync(){
+  if(NET.isHost||!peerConn||!peerConn.open) return;
+  peerSend({t:'clk',t0:Date.now()});
+}
+function frPeerStart(){
+  if(!NET.isHost) return;
+  NET.seed=Math.floor(Math.random()*0xFFFFF)+1;
+  var at=Date.now()+5200;
+  var settings={kind:CFG.kind,level:CFG.level,speed:CFG.speed,course:CFG.course};
+  NET.settings=settings;
+  peerSend({t:'start',settings:settings,seed:NET.seed,startAt:at,now:Date.now()});
+  frArm({startAt:at,seed:NET.seed,settings:settings,status:'playing'});
+}
+function frPeerOnData(msg){
+  if(!msg||!msg.t) return;
+  if(msg.t==='hello'){
+    if(NET.isHost){
+      NET.guestHere=true;
+      NET.room={code:NET.code,status:'waiting',settings:NET.settings,players:{h:true,g:true}};
+      peerSend({t:'welcome',settings:NET.settings,seed:NET.seed});
+      frPaintRoom();
+    } else {
+      clearTimeout(NET.joinTimer); NET.joinTimer=0;
+      NET.busy=false;
+      if(!NET.room) NET.room={code:NET.code,status:'waiting',settings:NET.settings,players:{h:true,g:true}};
+      frMsg(''); frPaintStart(); frPaintRoom(); frRoomSay(T('fr_wait_guest'));
+      frPaintRoom();
+      peerSend({t:'clk',t0:Date.now()});
+    }
+    return;
+  }
+  if(msg.t==='welcome'){
+    clearTimeout(NET.joinTimer); NET.joinTimer=0;
+    NET.settings=msg.settings||null;
+    NET.room={code:NET.code,status:'waiting',settings:NET.settings,players:{h:true,g:true}};
+    NET.busy=false;
+    frPaintStart(); frPaintRoom(); frRoomSay(T('fr_wait_guest'));
+    return;
+  }
+  if(msg.t==='clk'){
+    if(NET.isHost) peerSend({t:'clk2',t0:msg.t0,now:Date.now()});
+    return;
+  }
+  if(msg.t==='clk2'){
+    var rtt=Date.now()-msg.t0;
+    NET.offset=msg.now-(msg.t0+rtt/2);
+    return;
+  }
+  if(msg.t==='start'){
+    if(NET.isHost) return;
+    var s=msg.settings||NET.settings;
+    var at=msg.startAt-NET.offset;
+    NET.seed=msg.seed; NET.settings=s;
+    NET.room={code:NET.code,status:'playing',settings:s,players:{h:true,g:true}};
+    NET.myDone=false; NET.oppDone=false; NET.oppFin=null;
+    frArm({startAt:at,seed:msg.seed,settings:s,status:'playing'});
+    return;
+  }
+  if(msg.t==='prog'){
+    NET.oppQ=msg.q||0; NET.oppP=msg.p||0;
+    return;
+  }
+  if(msg.t==='fin'){
+    NET.oppDone=true; NET.oppFin=msg.d||null; NET.oppP=1; NET.oppQ=999;
+    if(NET.active&&!NET.myDone) frOppWon();
+    else if(!NET.active) frPaintOppLine();
+    return;
+  }
+  if(msg.t==='bye'){
+    if(NET.active) frOppLeft();
+    else { frRoomSay(T('fr_lost'),true); frPaintRoom(); }
+    return;
+  }
+  if(msg.t==='again'){
+    NET.active=false; NET.myDone=false; NET.oppDone=false; NET.oppFin=null; NET.myFin=null;
+    NET.sentFinish=false; NET.armFor=0; NET.oppP=0; NET.oppQ=0; NET.barP=0;
+    S.frLost=false; S.frLeft=false; S.frDropped=false;
+    document.body.classList.remove('friendRace');
+    NET.room={code:NET.code,status:'waiting',settings:NET.settings,players:{h:true,g:true}};
+    frOpen(); frPaintRoom();
+    return;
+  }
+}
+
+/* ---------- 시트 배선 ---------- */
+function frBind(){
+  var b=$('#friendBtn'); if(b) b.addEventListener('click',function(){ Snd.ensure(); frOpen(); },false);
+  var c=$('#friendClose'); if(c) c.addEventListener('click',function(){ frClose(); },false);
+  var mk=$('#frMakeBtn'); if(mk) mk.addEventListener('click',function(){ Snd.ensure(); frCreate(); },false);
+  var jn=$('#frJoinBtn'); if(jn) jn.addEventListener('click',function(){ Snd.ensure(); frJoin(); },false);
+  var ci=$('#frCodeIn');
+  if(ci){
+    ci.addEventListener('input',function(e){
+      var v=String(e.target.value||'').replace(/\D/g,'').slice(0,4);
+      if(v!==e.target.value) e.target.value=v;
+    },false);
+    ci.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); frJoin(); } },false);
+  }
+  var cp=$('#frCopyBtn'); if(cp) cp.addEventListener('click',function(){ frCopyCode(); },false);
+  var sh=$('#frShareBtn'); if(sh) sh.addEventListener('click',function(){ frShareCode(); },false);
+  var go=$('#frGoBtn'); if(go) go.addEventListener('click',function(){ Snd.ensure(); frStart(); },false);
+  var lv=$('#frLeaveBtn'); if(lv) lv.addEventListener('click',function(){ frLeave(); },false);
+}
+
 /* ---------- 초기화 ---------- */
 function init(){
   loadCfg();
@@ -12847,11 +14027,17 @@ function init(){
     }
   })();
   $('#pauseBtn').addEventListener('click',function(){ setPause(true); },false);
-  $('#resumeBtn').addEventListener('click',function(){ setPause(false); },false);
-  $('#quitBtn').addEventListener('click',function(){ setPause(false); goHome(); },false);
-  $('#retryBtn').addEventListener('click',function(){ startRace(); },false);
+  $('#resumeBtn').addEventListener('click',function(){
+    if(frLeaveMode()){ frLeaveCard(false); return; }   /* v35: 나가기 카드 닫기 */
+    setPause(false);
+  },false);
+  $('#quitBtn').addEventListener('click',function(){
+    if(frLeaveMode()){ frLeaveCard(false); frLeave(); goHome(); return; }
+    setPause(false); goHome();
+  },false);
+  $('#retryBtn').addEventListener('click',function(){ if(frOn()) frAgain(); else startRace(); },false);
   $('#rBoardBtn').addEventListener('click',function(){ showBoard(); },false);
-  $('#rHomeBtn').addEventListener('click',function(){ goHome(); },false);
+  $('#rHomeBtn').addEventListener('click',function(){ if(frOn()) frLeave(true); goHome(); },false);
   $('#boardClose').addEventListener('click',function(){ closeBoard(); },false);
   $('#revToggle').addEventListener('click',function(){
     var w=$('#rev');
@@ -12860,6 +14046,7 @@ function init(){
     this.setAttribute('aria-expanded',open?'true':'false');
   },false);
   bindHapSegs();
+  frBind();                          /* v35: 🌐 친구 대전 시트 */
   $('#hapTestBtn').addEventListener('click',function(){ Snd.ensure(); openHapSheet(); },false);
   $('#hapCloseBtn').addEventListener('click',function(){ closeHapSheet(); },false);
   $('#hapSheet').addEventListener('click',function(e){ if(e.target===this) closeHapSheet(); },false);
@@ -12904,7 +14091,7 @@ function init(){
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){
       if(S.phase==='run'||S.phase==='count') saveRun();       /* v34: 가려지는 순간 저장 */
-      if(S.phase==='run' && !S.paused){
+      if(S.phase==='run' && !S.paused && !friendRace()){      /* v35: 친구 대전은 멈추지 않는다 */
         S.paused=true; $('#pause').classList.add('on'); document.body.classList.add('hideQ'); paintPauseBtn();
         bgmStop(); Snd.engine(0,false);
       }
@@ -12995,6 +14182,32 @@ function init(){
     resume:function(){ return resumeRace(); },
     saveCard:function(on){ if(on===false){ closeSaveCard(); return false; } return showSaveCard(); },
     warnSec:function(){ return gateWarn(currentGate()); },
+    /* ── v35: 🌐 친구 대전 검수용 ── */
+    fr:function(){ return { on:frOn(), transport:NET.transport, available:NET.available, checked:NET.checked,
+      code:NET.code, host:NET.isHost, status:(NET.room&&NET.room.status)||null, active:NET.active, arming:NET.arming,
+      myDone:NET.myDone, oppDone:NET.oppDone, oppP:NET.oppP, oppQ:NET.oppQ, seed:NET.seed, myP:Math.round(frMyProgress()*1000)/1000,
+      lost:!!S.frLost, dropped:!!S.frDropped, offset:Math.round(NET.offset), startAt:(NET.room&&NET.room.startAt)||0,
+      settings:NET.settings, sheet:frSheetOpen(), busy:!!NET.busy, guestHere:!!NET.guestHere,
+      room:NET.room?{status:NET.room.status,players:NET.room.players||null}:null,
+      code_in:$('#frCodeIn')?$('#frCodeIn').value:null } ; },
+    frCreate:function(){ frCreate(); return 1; },
+    frJoin:function(c){ var i=$('#frCodeIn'); if(i) i.value=String(c||''); frJoin(); return 1; },
+    frStart:function(){ frStart(); return 1; },
+    frLeave:function(){ frLeave(true); return 1; },
+    frAgain:function(){ frAgain(); return 1; },
+    frSheet:function(on){ if(on===false){ frClose(); return 0; } frOpen(); return 1; },
+    frBar:function(){ var m=$('#frMkMe'), o=$('#frMkOpp');
+      return { me:m?m.style.left:null, opp:o?o.style.left:null, meLab:$('#frLabMe')?$('#frLabMe').textContent:null,
+               oppLab:$('#frLabFr')?$('#frLabFr').textContent:null,
+               visible:!!(document.getElementById('frBar')&&getComputedStyle(document.getElementById('frBar')).display!=='none') }; },
+    frRoomUI:function(){ return { code:$('#frCodeBig')?$('#frCodeBig').textContent:null,
+      msg:$('#frRoomMsg')?$('#frRoomMsg').textContent:null,
+      goDisabled:$('#frGoBtn')?$('#frGoBtn').disabled:null, tip:$('#frRoomTip')?$('#frRoomTip').textContent:null,
+      startHidden:$('#frStart')?$('#frStart').hidden:null, roomHidden:$('#frRoom')?$('#frRoom').hidden:null }; },
+    /* 검수용: 남은 게이트를 모두 맞힌 것으로 하고 결승선 바로 앞으로 — 완주 연출 검증 */
+    finishNow:function(){ if(S.phase!=='run') return 0;
+      for(var i=S.qIdx;i<S.gates.length;i++) S.gates[i].solved=true;
+      S.qIdx=S.gates.length; S.pIdx=0; P.z=Math.max(P.z,(S.finishSeg-1)*SEG); return 1; },
     /* 차체 2D 드로잉 좌우 대칭 검사 — 중심선 기준 픽셀 차이(작을수록 대칭) */
     carSym:function(type,hex,region){
       var cv=document.createElement('canvas'); cv.width=521; cv.height=380;
@@ -13289,7 +14502,7 @@ function __mgOn(id) {
   var e = document.getElementById(id);
   return !!(e && e.classList.contains('on'));
 }
-var __MG_SHEETS = ['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'hapSheet', 'soundSheet'];
+var __MG_SHEETS = ['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'hapSheet', 'soundSheet', 'friendSheet'];
 function __navState() {
   var scr = document.body.getAttribute('data-screen');
   var n = (scr === 'race' || scr === 'result') ? 1 : 0;
@@ -13304,8 +14517,13 @@ function __navBack() {
   var i, el;
   /* 0) 이어하기 카드 → 닫기(처음부터) */
   if (__mgOn('saveCard')) { closeSaveCard(); return; }
-  /* 1) 일시정지 → 계속 달리기 */
-  if (__mgOn('pause')) { setPause(false); return; }
+  /* 1) 일시정지 → 계속 달리기 (v35: 친구 대전 나가기 카드 포함) */
+  if (__mgOn('pause')) {
+    if (el = document.getElementById('pause')) {
+      if (el.classList.contains('frLeave')) { frLeaveCard(false); return; }
+    }
+    setPause(false); return;
+  }
   /* 2) 열린 시트 닫기 */
   for (i = 0; i < __MG_SHEETS.length; i++) {
     if (__mgOn(__MG_SHEETS[i])) {
@@ -13318,6 +14536,8 @@ function __navBack() {
   /* 3) 주행 중 → 일시정지 (화면이 가려질 때와 같은 방식, 충전은 쓰지 않음) */
   if (scr === 'race') {
     if (S.resumeT > 0) { return; }
+    /* v35: 친구 대전 — 멈추지 않고 "나갈까요?" 카드만 띄운다 */
+    if (friendRace()) { frLeaveCard(true); return; }
     if (S.phase === 'run' && !S.paused) {
       S.paused = true;
       el = document.getElementById('pause');
@@ -13333,7 +14553,7 @@ function __navBack() {
   /* 4) 결과 화면 → 홈 */
   if (scr === 'result') { goHome(); return; }
 }
-['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'soundSheet', 'hapSheet', 'pause', 'saveCard'].forEach(function (id) {
+['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'soundSheet', 'hapSheet', 'friendSheet', 'pause', 'saveCard'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['class']);
 });
 __navWatch(document.body, ['data-screen']);
