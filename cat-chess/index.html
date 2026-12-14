@@ -7267,7 +7267,13 @@ window.__diag = function(){
     var hadController = !!navigator.serviceWorker.controller;
     var swReloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (hadController && !swReloaded) { swReloaded = true; location.reload(); }
+      if (!hadController || swReloaded) return;   /* 첫 설치 때는 새로고침하지 않는다 */
+      swReloaded = true;
+      /* 타이틀(입장) 화면에 있을 때만 새로고침한다.
+         이미 홈·대국 준비·대국 중이면 화면을 빼앗지 않고, 새 버전은 다음에 열 때 적용된다. */
+      var ttl = document.getElementById('titleScreen');
+      var onTitle = !!ttl && !ttl.hidden;
+      if (onTitle) location.reload();
     });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
