@@ -1035,6 +1035,60 @@ h1 em{
 #modeGhost.on{background:linear-gradient(180deg,rgba(38,231,255,.30),rgba(40,120,230,.10));border-color:rgba(120,240,255,.68);box-shadow:0 3px 14px rgba(38,231,255,.24),inset 0 1px 0 rgba(255,255,255,.14)}
 #modeGhost.on .mt b{color:#eafcff}
 #modeGhost.on .mt i{color:#8ee9ff}
+/* ── v34: 🚗 페이스메이커 모드 ─────────────────────────────────────── */
+#modePace.on{background:linear-gradient(180deg,rgba(255,190,80,.30),rgba(230,140,20,.10));border-color:rgba(255,206,120,.68);box-shadow:0 3px 14px rgba(255,180,60,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+#modePace.on .mt b{color:#fff6e2}
+#modePace.on .mt i{color:#ffd79a}
+#modeSegRow button{padding:5px 7px;gap:5px}
+#modeSegRow .mi{font-size:13.5px}
+#paceRow{
+  display:none;flex-direction:column;gap:6px;width:100%;margin-top:3px;padding:8px 10px 9px;
+  border-radius:13px;background:rgba(255,190,80,.07);border:1px solid rgba(255,190,80,.28);
+}
+body.paceMode #paceRow{display:flex}
+.pcLine{display:flex;align-items:center;gap:7px;min-height:26px}
+.pcLab{font-size:10.5px;font-weight:800;letter-spacing:-.2px;color:#ffd9a0;flex:none;white-space:nowrap}
+.pcStep{margin-left:auto;display:flex;align-items:center;gap:6px}
+.pcStep button{
+  padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;color:#ffd9a0;
+  background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.34);
+}
+.pcStep button:active{transform:scale(.96)}
+.pcStep b{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#fff;min-width:46px;text-align:center;letter-spacing:-.5px}
+#codeIn{
+  flex:1;min-width:0;padding:6px 8px;border-radius:9px;background:rgba(0,0,0,.38);
+  border:1px solid rgba(255,255,255,.16);color:#fff;font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+}
+#codeIn::placeholder{color:#7c749a;letter-spacing:2px}
+#codeGo{padding:6px 11px;border-radius:9px;font-size:11px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffd88a,#ffb02e)}
+#codeChip{
+  display:none;align-items:center;gap:4px;margin-top:4px;padding:3px 8px;border-radius:999px;align-self:flex-start;
+  font-size:9.5px;font-weight:800;color:#ffe0a8;background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.34);
+  font-family:'JetBrains Mono',monospace;letter-spacing:1px;
+}
+body.hasCode #codeChip{display:inline-flex}
+/* 경기 중 페이스 칩 */
+#paceChip{display:none;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(255,190,80,.14);border:1px solid rgba(255,190,80,.42);font-size:9px;font-weight:800;color:#ffe0b8;white-space:nowrap}
+body.paceMode #paceChip{display:inline-flex}
+#paceChip b{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:-.3px}
+#paceChip.ahead b{color:#7bffb0}
+#paceChip.behind b{color:#ff9a8a}
+/* 기록 카드의 도전 코드 */
+.rChal{margin-top:10px;padding:9px 11px;border-radius:14px;background:rgba(255,190,80,.09);border:1px solid rgba(255,190,80,.32)}
+.rChal .rcHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;color:#ffd9a0}
+.rChal .rcHead b{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2.5px;color:#fff;text-shadow:0 0 12px rgba(255,190,80,.45)}
+.chalBtn{width:100%;margin-top:8px;padding:10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffd88a,#ffb02e);border:1px solid rgba(255,222,155,.75);box-shadow:0 4px 14px rgba(255,170,40,.26)}
+.chalBtn:active{transform:translateY(1px)}
+/* 이어하기 카드 */
+#saveCard{position:fixed;inset:0;z-index:41;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,6,14,.86)}
+#saveCard.on{display:flex}
+#saveCard .svBox{width:100%;max-width:340px;padding:18px 16px 14px;border-radius:20px;text-align:center;
+  background:linear-gradient(180deg,#1c1730,#120e22);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#saveCard h3{font-size:17px;font-weight:900;color:#fff;margin:0 0 5px}
+#saveCard p{font-size:11.5px;font-weight:700;color:#b9b0d4;margin:0 0 6px}
+#saveCard .svCode{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;color:#ffe0a8;margin-bottom:12px}
+#saveCard .big{width:100%;margin-bottom:7px}
 .secBtn{
   flex:1;padding:11px 8px;border-radius:13px;font-size:13px;font-weight:800;letter-spacing:-.2px;color:#d6cdf0;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
@@ -1209,6 +1263,7 @@ h1 em{
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
   <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i>
+    <span id="paceChip"><span aria-hidden="true">🚗</span><b id="paceGap">0.0</b><i>s</i></span>
     <span id="distChip"><span class="dflag" aria-hidden="true">🏁</span><span class="dlab" id="distLab">GATE</span><span class="dnum" id="distNum">0</span><span class="dunit">m</span><span class="dbar" aria-hidden="true"><span id="distFill"></span></span></span>
   </div>
   <div id="qBanner">
@@ -1239,6 +1294,16 @@ h1 em{
     <p class="pinfo" id="pauseInfo">No pauses left</p>
     <button class="big" id="resumeBtn">계속 달리기</button>
     <button class="ghost" id="quitBtn">그만두고 차고로</button>
+  </div>
+</div>
+
+<div id="saveCard" aria-hidden="true">
+  <div class="svBox">
+    <h3 id="svTitle">이어서 달릴까요?</h3>
+    <p id="svInfo">HALF · 1/50 · 0:00.0</p>
+    <p class="svCode" id="svCode"></p>
+    <button class="big" type="button" id="svResume">▶ 이어서 달리기</button>
+    <button class="ghost" type="button" id="svNew" style="width:100%">처음부터</button>
   </div>
 </div>
 
@@ -1288,6 +1353,26 @@ h1 em{
         <span class="mi" aria-hidden="true">👻</span>
         <span class="mt"><b id="modeGhostLb">GHOST</b><i id="modeGhostSub">Your best run</i></span>
       </button>
+      <button type="button" id="modePace" aria-pressed="false">
+        <span class="mi" aria-hidden="true">🚗</span>
+        <span class="mt"><b id="modePaceLb">PACE</b><i id="modePaceSub">Target time</i></span>
+      </button>
+    </div>
+    <span id="codeChip"><span aria-hidden="true">🤝</span><span id="codeChipTxt">K7M4P2</span></span>
+    <div id="paceRow">
+      <div class="pcLine">
+        <span class="pcLab" id="paceLab">🎯 목표 시간</span>
+        <span class="pcStep">
+          <button type="button" id="paceMinus" aria-label="10초 줄이기">−10s</button>
+          <b id="paceTime">5:00</b>
+          <button type="button" id="pacePlus" aria-label="10초 늘리기">+10s</button>
+        </span>
+      </div>
+      <div class="pcLine">
+        <span class="pcLab" id="codeLab">🤝 도전 코드</span>
+        <input id="codeIn" maxlength="6" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4P2" aria-label="친구 도전 코드">
+        <button type="button" id="codeGo">적용</button>
+      </div>
     </div>
 
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span><span id="startLbl">RACE START</span></button>
@@ -1347,7 +1432,7 @@ h1 em{
         <div class="chips lv grid3" id="levelChips"></div>
         <div class="lab" id="labSpeed">Gate Speed</div>
         <div class="chips lv grid3" id="speedChips"></div>
-        <p class="rule mini" id="setupRule"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −5·−10·−20·−30·−60·−100초<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
+        <p class="rule mini" id="setupRule"><b>콤보 보너스</b> 5·10·20·50·80·100연속 → −1·−2·−5·−15·−25·−40초 (누적)<br><b>일시정지</b> 10·20·30… 콤보당 1회</p>
       </section>
     </div>
   </div>
@@ -1421,6 +1506,10 @@ h1 em{
     </div>
     <div class="rankLine" id="rRank"></div>
     <div class="rUnlock" id="rUnlock"></div>
+    <div class="rChal" id="rChal">
+      <div class="rcHead"><span id="rCodeLab">🤝 도전 코드</span><b id="rCode">------</b></div>
+      <button type="button" class="chalBtn" id="rShareBtn">🤝 친구에게 도전장 보내기</button>
+    </div>
     <div class="rNote" id="rNote"></div>
     <div class="rev" id="rev">
       <button class="revBtn" id="revToggle" aria-expanded="true">
@@ -1594,9 +1683,29 @@ var DICT={
   /* ---------- 오리지날 / 고스트 모드 ---------- */
   mode_solo:['ORIGINAL','오리지날'],
   mode_ghost:['GHOST','고스트'],
-  mode_aria:['Race mode — original or ghost','레이싱 모드 — 오리지날 또는 고스트'],
-  mode_solo_sub:['Race alone','나 혼자 달리기'],
-  mode_ghost_sub:['Your best run','최고 기록과 함께'],
+  mode_aria:['Race mode — original, ghost or pacemaker','레이싱 모드 — 오리지날 · 고스트 · 페이스메이커'],
+  mode_solo_sub:['Race alone','혼자 달리기'],
+  mode_ghost_sub:['Your best run','최고 기록'],
+  mode_pace:['PACE','페이스'],
+  mode_pace_sub:['Target time','목표 시간'],
+  /* ---------- v34: 페이스메이커 · 도전 코드 ---------- */
+  pace_label:['🚗 PACE','🚗 페이스'],
+  pace_target_lab:['🎯 Target time','🎯 목표 시간'],
+  pace_code_lab:['🤝 Challenge code','🤝 도전 코드'],
+  pace_apply:['Apply','적용'],
+  pace_code_bad:['That code does not work','그 도전 코드가 아니에요'],
+  pace_code_ok:['🤝 Same problems as your friend!','🤝 친구와 같은 문제로 달립니다'],
+  pace_code_clear:['Challenge off — new problems','도전 코드 해제 — 새 문제'],
+  code_chip:['CODE {1}','코드 {1}'],
+  sv_title:['Pick up where you left off?','이어서 달릴까요?'],
+  sv_resume:['▶ Resume race','▶ 이어서 달리기'],
+  sv_new:['Start from the beginning','처음부터'],
+  res_code_lab:['🤝 Challenge code','🤝 도전 코드'],
+  res_share:['🤝 Send a challenge to a friend','🤝 친구에게 도전장 보내기'],
+  res_share_copied:['Challenge copied — paste it to your friend!','도전장을 복사했어요 — 친구에게 붙여 넣으세요!'],
+  res_share_title:['Math Drill Racing 100 challenge','매쓰드릴레이싱100 도전장'],
+  res_share_text:['🏁 Math Drill Racing 100 — {1} · {2} · {3} · {4} problems\nChallenge code: {5}\nCan you beat me? Same problems, same answers!\n{6}','🏁 매쓰드릴레이싱100 — {1} · {2} · {3} · {4}문제\n도전 코드: {5}\n나보다 빨리 달려 보세요! 같은 문제로 달립니다\n{6}'],
+  res_share_none:['Finish a race first to send a challenge','완주하면 도전장을 보낼 수 있어요'],
   gh_none:['After your first run','첫 완주 후 등장'],
   gh_none_rec:['With your next best','다음 최고 기록에'],
   gh_best:['BEST {1}','최고 {1}'],
@@ -1888,8 +1997,8 @@ function hapNoteMsg(){
 }
 
 /* ---------- settings ---------- */
-var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam', ghost:'cfg.ghost' };
-var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd', ghost:'1' };
+var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam', ghost:'cfg.ghost', pace:'cfg.pace', paceSec:'cfg.paceSec', paceTouched:'cfg.paceTouched', seed:'cfg.seed', code:'cfg.code' };
+var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd', ghost:'1', pace:'0', paceSec:'300', paceTouched:'0', seed:'', code:'' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -1909,8 +2018,11 @@ function fixHapCfg(){
     CFG.hapPower=(CFG.haptic==='0')?'off':'normal';
   }
 }
-function saveCfg(k){ try{ localStorage.setItem(KEYS[k], String(CFG[k])); }catch(e){} }
-
+function saveCfg(k){
+  try{ localStorage.setItem(KEYS[k], String(CFG[k])); }catch(e){}
+  /* 도전 코드(시드)는 연산·난이도·속도·코스가 바뀌면 의미가 없다 → 함께 지운다 */
+  if(CFG.seed && (k==='kind'||k==='level'||k==='speed'||k==='course')) clearChallenge();
+}
 /* ---------- 차별 색 기억: 고른 차마다 다른 색을 쓰게 한다 ----------
    · 한 번도 색을 고르지 않은 차는 그 차의 시그니처 색으로 보인다(차마다 확실히 다른 색).
    · 색을 직접 고르면 그 차에만 기억되고, 차를 바꿔도 그 차의 색은 그대로다. */
@@ -2154,8 +2266,8 @@ function nextTitle(){
   return null;
 }
 /* seg = 초당 세그먼트(주행 속도) · gap = 게이트 사이 거리(세그먼트)
-   win = 0콤보일 때 게이트에서 다음 게이트까지 걸리는 시간(초).
-   0콤보 느림 30 · 보통 15 · 빠름 9초 → 10콤보 최고속(+50%) 20 · 10 · 6초 */
+   win = 그 설정의 최고속도에서 게이트에서 다음 게이트까지 걸리는 시간(초).
+   v34: 최고속도(20콤보)에서 느림 20 · 보통 10 · 빠름 6초 — 20콤보까지는 콤보 곡선을 따른다. */
 var SPEEDS={
   low:  { id:'low',  label:'Slow',   name:'Slow',   seg:45,  gap:1350, win:30.0, accel:16 },
   mid:  { id:'mid',  label:'Normal', name:'Normal', seg:72,  gap:1080, win:15.0, accel:24 },
@@ -2165,15 +2277,24 @@ var SPEEDS={
    RAMP_MIN = 출발 순간 속도(크루즈 대비). 곡선은 1-(1-p)^2 — 초반에 힘 있게 붙고
    끝에서 부드럽게 만나는 실제 차의 가속 느낌. (예전에는 '다음 게이트까지' 거리 전체에
    걸쳐 올려서 출발이 10초 넘게 느릿했다 — 이제 시간 기준이라 2초면 붙는다) */
-var RAMP_MIN=0.18;
+var RAMP_MIN=0.14;
 var RAMP_CURVE=2.0;
-var RAMP_SEC={ launch:2.0, resume:1.9 };
-/* 연속 정답(콤보) 가속: 콤보 1당 +1.7%, 최대 +35%까지 기본 주행 속도 자체가 올라간다.
-   틀리거나 멈추면 콤보가 0으로 돌아가 서서히 원래 속도로 내려온다. */
-var COMBO_PER=0.05;
-var COMBO_MAX=0.50;         /* 10콤보에서 최고속(+50%) — 그 뒤로는 더 빨라지지 않고 유지 */
-var COMBO_EASE_UP=4.5;      /* 올라갈 때 1초당 접근률(약 0.5초에 붙는다) */
-var COMBO_EASE_DN=7.0;      /* 내려올 때 */
+/* v34: 재출발이 금방 제 속도로 붙지 않게 늘렸다 — 출발 2.4초 · 재출발 2.8초 */
+var RAMP_SEC={ launch:2.4, resume:2.8 };
+/* ── v34: 콤보 가속 곡선 ──────────────────────────────────────────────
+   틀리거나 멈춘 뒤 재출발하면 제 속도로 금방 붙지 않고, 콤보가 쌓이는 만큼
+   시속이 눈에 띄게 올라간다(속도계 숫자가 곧 주행 속도다).
+     1~5콤보 : 80 · 100 · 120 · 140 · 160 km/h (보통 모드 기준 — 느림·빠름은 최고속 비율로 환산)
+     6~10콤보: 그 설정의 최고속도까지 조금씩
+     10콤보~ : 최고속도 유지
+   최고속도 = 게이트 사이 거리 ÷ (느림 20초 · 보통 10초 · 빠름 6초)
+            = 느림 243 · 보통 389 · 빠름 540 km/h (기본 주행속도의 +50%)
+   0콤보는 그 설정 첫 단계의 80% — 첫 정답에서 한 단계 올라가는 게 눈에 보인다. */
+var COMBO_KMH=[80,100,120,140,160];
+var COMBO_TOP_AT=10;        /* 10콤보에서 최고속도 도달 — 그 뒤로는 유지 */
+var COMBO_MAX=0.50;         /* 최고속도 = 기본 주행속도의 +50% */
+var COMBO_EASE_UP=3.2;      /* 올라갈 때 1초당 접근률 — 한 단계가 0.6초쯤에 붙는다 */
+var COMBO_EASE_DN=4.2;      /* 내려올 때 */
 /* 정답 순간 부스트: SURGE_T 초 동안 밀어 주고, 끝에서 기울기 0으로 잦아들어
    '게이트 지나면 뚝 느려지는' 느낌이 없다. SURGE_SHOW는 계기판 표시용(최대 +32%). */
 var SURGE_T=0.85;
@@ -2183,8 +2304,8 @@ var SURGE_SHOW=0.18;
    v33: 고정 0.42초 → 거리에 따라 0.62~0.92초로 늘리고, 시작·끝 속도를 크루즈와
    정확히 맞춘 곡선(ease-in-out)으로 바꿔 도착 순간에 속도가 뚝 끊기지 않게 했다. */
 var WARP_T=0.78;
-var WARP_T_MIN=0.62, WARP_T_MAX=0.92;
-var WARP_END_SEG=30;        /* 대시가 멈추는 자리 = 방금 푼 게이트 30m 앞 */
+var WARP_T_MIN=1.0, WARP_T_MAX=1.4;   /* v34: 1.0~1.4초 — 순간이동 느낌을 줄이고 게이트 진입 시야 확보 */
+var WARP_END_SEG=26;        /* 대시가 멈추는 자리 = 방금 푼 게이트 26m 앞(정지선 17m보다 9m 앞) */
 /* v33: 카메라가 차선 이동을 따라가는 비율.
    1.0이면 차선을 바꿀 때마다 게이트 전체가 화면 밖으로 밀려 왼쪽 신호등·기둥이 잘렸다.
    0.18~0.24로 줄여 차선을 바꿔도 3차선 게이트가 화면 안에 여유 있게 남는다. */
@@ -2224,14 +2345,32 @@ function potholeOff(){
 var KMH=3.6;
 var M_PER_SEG=1;            /* 1세그먼트 = 1m — 속도계와 거리 표시가 같은 척도 */
 /* 그 순간의 크루즈 속도(콤보 가속 포함) */
-function comboWant(){ return Math.min(COMBO_MAX,Math.max(0,(S.combo||0))*COMBO_PER); }
-function cruiseNow(){ var base=(SPEED&&SPEED.seg)?SPEED.seg:SPEEDS.mid.seg; return base*(1+(S.comboBoost||0)); }
+function comboTopKmh(){ return ((SPEED&&SPEED.seg)?SPEED.seg:SPEEDS.mid.seg)*KMH*(1+COMBO_MAX); }
+/* 1~5콤보 단계는 '보통' 기준값 — 느림·빠름은 그 설정의 최고속 비율만큼 환산한다 */
+function comboStepKmh(c){
+  var top=comboTopKmh(), midTop=SPEEDS.mid.seg*KMH*(1+COMBO_MAX);
+  var k=top/midTop;
+  return COMBO_KMH[clamp(Math.round(c)-1,0,4)]*k;
+}
+function comboKmh(c){
+  c=Math.max(0,c||0);
+  var top=comboTopKmh();
+  if(c<=0) return comboStepKmh(1)*0.8;              /* 0콤보 = 첫 단계의 80% 크롤 */
+  if(c<=5) return comboStepKmh(c);
+  var s5=comboStepKmh(5), f=clamp((c-5)/(COMBO_TOP_AT-5),0,1);
+  return s5+(top-s5)*f;
+}
+function comboWantSeg(){ return comboKmh(S.combo)/KMH; }          /* 세그먼트/초 */
+function comboWant(){ var base=(SPEED&&SPEED.seg)?SPEED.seg:SPEEDS.mid.seg; return comboWantSeg()/base-1; }
+function cruiseNow(){ var c=S.comboCruise; return (c>0)?c:comboWantSeg(); }
 function stepComboBoost(dt){
-  var want=comboWant(), cb=S.comboBoost||0;
+  var want=comboWantSeg(), cb=(S.comboCruise>0)?S.comboCruise:want;
   var k=Math.min(1,(want>cb?COMBO_EASE_UP:COMBO_EASE_DN)*(dt||0));
   cb+=(want-cb)*k;
-  if(Math.abs(want-cb)<0.002) cb=want;
-  S.comboBoost=cb;
+  if(Math.abs(want-cb)<0.02) cb=want;
+  S.comboCruise=cb;
+  var base=(SPEED&&SPEED.seg)?SPEED.seg:SPEEDS.mid.seg;
+  S.comboBoost=cb/base-1;
 }
 function surgeK(){ return (S.surge>0)?clamp(S.surge/SURGE_T,0,1):0; }
 function surgeBoost(){ var k=surgeK(); return SURGE_A*k*k; }   /* 도로 진행 속도 배수 */
@@ -5134,14 +5273,14 @@ function pCoupe(g,s,hex,hx,hd,dk,o){
   g.quadraticCurveTo(s*0.515,-s*0.33,s*0.50,-s*0.10);
   g.closePath(); g.fill();
   g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=Math.max(1,s*0.009); g.stroke();
-  /* 패스트백 리어 글라스 */
+  /* 패스트백 리어 글라스 — v34: 좌우가 똑같이 휘는 대칭 아치(오른쪽이 직선이라 지붕이 기울어 보였다) */
   var wg=g.createLinearGradient(0,-s*0.60,0,-s*0.40);
   wg.addColorStop(0,'rgba(120,196,255,.55)'); wg.addColorStop(.5,'rgba(14,20,42,.95)'); wg.addColorStop(1,'rgba(40,58,100,.72)');
   g.fillStyle=wg;
   g.beginPath();
   g.moveTo(-s*0.285,-s*0.405);
-  g.quadraticCurveTo(-s*0.20,-s*0.565,s*0.20,-s*0.565);
-  g.lineTo(s*0.285,-s*0.405);
+  g.quadraticCurveTo(-s*0.215,-s*0.565,0,-s*0.565);
+  g.quadraticCurveTo( s*0.215,-s*0.565,s*0.285,-s*0.405);
   g.closePath(); g.fill();
   /* 덕테일 스포일러 */
   g.fillStyle=shade(hex,-0.55);
@@ -5408,8 +5547,9 @@ function drawGateSignal(cx,span,pilW,top,y,gh,gt){
      게이트가 1,000m 앞이어도 주행 중에 보기 숫자를 읽고 아래 버튼을 누를 수 있다.
    · 게이트가 가까워지면 게이트 안쪽 9m 앞 노면으로 미끄러지듯 붙고,
      아주 가까워지면(차 앞 9m 이내) 옅어져 게이트 전광판에 자리를 넘긴다.
-   · 오답 차선은 흐린 빨강 ✕, 정답 후엔 청록 발광. */
-function drawLaneNumsAt(idx,gt,alpha){
+   · v34 색: 평소엔 **빛나는 민트**(길이 열려 있다) → 정지선까지 남은 시간이 임박하면 **노란 경고**
+     (느림 5초 · 보통 3초 · 빠름 1.5초 이하). 오답 차선은 흐린 빨강 ✕, 정답 후(지나가는 게이트)엔 하얀 플래시. */
+function drawLaneNumsAt(idx,gt,alpha,warn){
   if(!(alpha>0.02)) return;
   if(idx<2||idx>=TRACK_SEGS-2) return;
   var s=segs[idx]; if(!s||!s.p1||!s.p1.screen||!s.p2||!s.p2.screen) return;
@@ -5430,7 +5570,8 @@ function drawLaneNumsAt(idx,gt,alpha){
     ctx.beginPath();
     ctx.ellipse(xn,yn-laneW*0.10,laneW*0.46,laneW*0.17,0,0,Math.PI*2);
     var g=ctx.createRadialGradient(xn,yn-laneW*0.10,0,xn,yn-laneW*0.10,laneW*0.52);
-    g.addColorStop(0,alarm?'rgba(255,60,44,.34)':(pass?'rgba(80,255,200,.28)':'rgba(255,196,90,.24)'));
+    /* v34 색: 평소 = 빛나는 민트 · 임박 = 빛나는 노랑 · 정답 후 = 하얀 플래시 · 오답 = 빨강 */
+    g.addColorStop(0,alarm?'rgba(255,60,44,.34)':(pass?'rgba(240,255,255,.36)':(warn?'rgba(255,196,90,.24)':'rgba(80,255,200,.28)')));
     g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=g; ctx.fill();
     ctx.font='900 100px "JetBrains Mono",monospace';
@@ -5439,13 +5580,13 @@ function drawLaneNumsAt(idx,gt,alpha){
     ctx.transform(kx,0,(xf-xn)/100,ky,xn,yn);
     ctx.textAlign='center'; ctx.textBaseline='alphabetic';
     ctx.lineJoin='round';
-    ctx.shadowColor=alarm?'rgba(255,60,40,.95)':(pass?'rgba(70,255,200,.95)':'rgba(255,186,70,.95)');
+    ctx.shadowColor=alarm?'rgba(255,60,40,.95)':(pass?'rgba(255,255,255,.98)':(warn?'rgba(255,186,70,.95)':'rgba(70,255,200,.95)'));
     ctx.shadowBlur=11;
     /* 어두운 테두리를 먼저 둘러 어떤 노면(모래·풀·터널)에서도 숫자가 읽힌다 */
     ctx.lineWidth=7;
     ctx.strokeStyle='rgba(12,10,6,.55)';
     ctx.strokeText(txt,0,0);
-    ctx.fillStyle=alarm?'rgba(255,150,132,.92)':(pass?'rgba(186,255,232,.96)':'rgba(255,232,176,.97)');
+    ctx.fillStyle=alarm?'rgba(255,150,132,.92)':(pass?'#ffffff':(warn?'rgba(255,232,176,.97)':'rgba(186,255,232,.96)'));
     ctx.fillText(txt,0,0);
     ctx.shadowBlur=0;
     if(alarm){
@@ -5460,11 +5601,8 @@ function drawLaneNumsAt(idx,gt,alpha){
   }
 }
 function drawRoadNums(gt,span){
-  var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
-  /* v32: '따라다니는' 숫자(현재 게이트, 차 앞 28m)는 drawFollowRoadNums()가 메인 루프에서 따로 그린다 —
-     여기서 또 그리면 중복이 되고, 무엇보다 게이트가 가시거리(DRAW) 밖이면
-     drawGate 자체를 건너뛰어 숫자가 한참 늦게 나타났다. 여기선 '지나간 노면 숫자'만 그린다. */
-  if(gt.seg+9>baseIdx+2 && gt.seg+9<=baseIdx+DRAW-2) drawLaneNumsAt(gt.seg+9,gt,0.9);
+  /* v34: 게이트 바로 아래(정지선 9m 앞)에 박혀 있던 노면 숫자는 없앴다.
+     보기 숫자는 차 앞 28m를 따라다니는 drawFollowRoadNums() 하나만 남긴다. */
 }
 /* ── v32: 현재 풀고 있는 게이트의 노면 3숫자는 게이트 거리와 상관없이 항상 그린다 ──
    정답을 미리 맞히면 S.qIdx가 다음 게이트(1,000m 앞)로 넘어가는데, 그 게이트가
@@ -5476,7 +5614,18 @@ function drawFollowRoadNums(){
   var baseIdx=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
   var near=Math.min(baseIdx+FOLL_SEG, gt.seg-9);
   var d=near-baseIdx;
-  if(d>4 && near<=baseIdx+DRAW-2) drawLaneNumsAt(near,gt,clamp(0.35+0.65*(d-4)/10,0,1));
+  if(d>4 && near<=baseIdx+DRAW-2) drawLaneNumsAt(near,gt,clamp(0.35+0.65*(d-4)/10,0,1),gateWarn(gt));
+}
+/* v34: 게이트 도착 임박 경고 — 정지선까지 남은 시간(현재 속도 기준)이 기준 이하일 때
+   노면 숫자가 초록 → 노란색으로 바뀐다. 느림 5초 · 보통 3초 · 빠름 1.5초 */
+var GATE_WARN_SEC={ low:5, mid:3, high:1.5 };
+function gateWarn(gt){
+  if(!gt) return false;
+  var d=((gt.z-S.holdBack)-P.z)/SEG;         /* 정지선까지 남은 거리(세그먼트=표시 m) */
+  if(d<=0) return true;
+  var th=GATE_WARN_SEC[CFG.speed]||GATE_WARN_SEC.mid;
+  var v=Math.max(P.speed||0,0.5);            /* 세그먼트/초 */
+  return (d/v)<=th;
 }
 
 function drawGate(gt,now){
@@ -5502,7 +5651,7 @@ function drawGate(gt,now){
   var sc=a.scale;
   var grow=1+sh*0.5;
   var cx=a.x, y=a.y;
-  var span=a.w*1.075*grow;
+  var span=a.w*1.19*grow;      /* v34: 기둥을 도로 가장자리 밖으로 6%p 더 띄운다(차가 부딪힐 듯한 답답함 해소) */
   var gh=Math.min(vpx(sc,1150)*grow,H*0.60);
   if(gh<3) return;
   var top=y-gh;
@@ -5819,28 +5968,27 @@ var P={ z:0, x:0, speed:0, lean:0, bounce:0, sky:0, brake:false, steer:0 };
 var S={
   screen:'home', phase:'idle', paused:false, tut:false, resumeT:0, resumeN:0,
   gates:[], qIdx:0, pIdx:0, hold:null, holdBack:1200, finishSeg:0,
-  laneX:0, laneT:0, laneHold:0, laneBackT:0, pothole:0,
+  laneX:0, laneT:0, laneHold:0, laneBackT:0, pothole:0, kickT:0, kickDir:0,
   laneFrom:0, laneP:1, laneDur:0.50, curveX:0, warpE:0, warpT:0.78,
-  elapsed:0, bonus:0, combo:0, bestCombo:0, stops:0, finalElapsed:0,
+  elapsed:0, bonus:0, bonusRaw:0, combo:0, bestCombo:0, stops:0, finalElapsed:0,
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
   pauseCharges:0, pauseUsed:0,
   pen:0, wrongs:0, finalPen:0, finalWrongs:0, surge:0, biomeIdx:-1, warpD:0, warpD0:0, warpDt:0, warpDone:0, celebrate:0, boostRate:0,
-  rampOn:false, rampFrom:0, rampTo:0, rampTag:'', rampT:0, comboBoost:0, warpV:0,
-  wrongLog:[], turbo:0, cdStep:0, cheerCount:0
+  rampOn:false, rampFrom:0, rampTo:0, rampTag:'', rampT:0, comboBoost:0, comboCruise:0, warpV:0,
+  wrongLog:[], turbo:0, cdStep:0, cheerCount:0, seed:0, code:'', resumeElapsed:null, ghNoRec:false
 };
 var SPEED=SPEEDS.mid;
 /* 이번 레이스에 함께 달릴 👻 고스트 (오리지날 모드·기록 없음이면 data:null) */
 var GHOST={ data:null, car:'cat', color:'pink', hex:'#ff7ab8' };
-/* 콤보 보너스: 10연속마다 −2초 (5 → −1초 · 50 → −10초 · 100연속 총 −20초)
+/* 콤보 보너스(v34): 5·10·20·50·80·100콤보 달성마다 보너스 초가 **누적 가산**된다.
+   (중간에 끊겼다가 다시 5·10콤보를 쌓아도 매번 더해진다 → 100연속 완주 총 −88초)
    · 주행 시간의 35%를 넘지 않게 막고, 최종 기록은 1초 아래로 내려가지 않는다 */
-var COMBO_BONUS_RATE=0.2;        /* 콤보 1당 0.2초 */
 var COMBO_BONUS_CAP=0.35;        /* 주행 시간 대비 보너스 상한(비율) */
-var COMBO_BONUS={};              /* 마일스톤 → 그 시점의 누적 보너스(초) */
-(function(){ var ms=[5,10,20,50,80,100],i; for(i=0;i<ms.length;i++) COMBO_BONUS[ms[i]]=Math.round(ms[i]*COMBO_BONUS_RATE*10)/10; })();
-function comboBonusFor(combo,elapsed){
-  var raw=Math.max(0,(combo||0)*COMBO_BONUS_RATE);
+var COMBO_BONUS={ 5:1, 10:2, 20:5, 50:15, 80:25, 100:40 };   /* 마일스톤 → 가산 초 */
+/* 지금까지 쌓인 보너스(상한 적용) */
+function bonusNow(raw,elapsed){
   var cap=Math.max(0,(elapsed||0)*COMBO_BONUS_CAP);
-  return Math.round(Math.min(raw,cap)*10)/10;
+  return Math.round(Math.min(Math.max(0,raw||0),cap)*10)/10;
 }
 /* 최종 기록 = 주행 + 오답 벌점 − 콤보 보너스 (정상 완주는 1초 밑으로 안 내려감) */
 function netTimeOf(elapsed,pen,bonus){
@@ -6987,23 +7135,24 @@ function drawScene(t){
   var visMax=baseIdx+DRAW, now=performance.now();
   drawFinish(S.finishSeg>=baseIdx && S.finishSeg<=visMax);
 
-  /* 👻 고스트 차량 — 게이트와 앞뒤 순서를 맞춰 그린다 */
-  var gz=ghostLiveSeg();
+  /* 👻 고스트 / 🚗 페이스메이커 차량 — 게이트와 앞뒤 순서를 맞춰 그린다 */
+  var gz=ghostLiveSeg(), gmode='ghost';
+  if(gz===null){ gz=paceLiveSeg(); if(gz!==null) gmode='pace'; }
   if(gz!==null && (gz<baseIdx+GH_MIN_GAP || gz>visMax-2)) gz=null;
   var gdrawn=false;
-  window.__ghostDiag={ raw:Math.round((GHOST.data?ghostZAt(S.elapsed):-1)*10)/10, gz:gz, base:baseIdx, vis:visMax, phase:S.phase, on:ghostOn(), has:!!GHOST.data, el:Math.round(S.elapsed*100)/100 };
+  window.__ghostDiag={ raw:Math.round((GHOST.data?ghostZAt(S.elapsed):-1)*10)/10, gz:gz, mode:gmode, base:baseIdx, vis:visMax, phase:S.phase, on:ghostOn(), pace:paceOn(), has:!!GHOST.data, el:Math.round(S.elapsed*100)/100 };
 
   /* 게이트 (뒤→앞) — 가시거리(DRAW=550조각) 안의 실제 3D 게이트만 그린다 */
   for(var k=S.gates.length-1;k>=0;k--){
     var gt=S.gates[k];
     if(gt.seg<baseIdx) break;
-    if(gz!==null && !gdrawn && gt.seg<gz){ drawGhostCar(gz); gdrawn=true; }
+    if(gz!==null && !gdrawn && gt.seg<gz){ drawGhostCar(gz,gmode); gdrawn=true; }
     if(gt.passed) continue;
     if(gt.shatter && now-gt.shatter>GATE_FADE) continue;
     if(gt.seg>visMax) continue;
     drawGate(gt,now);
   }
-  if(gz!==null && !gdrawn) drawGhostCar(gz);
+  if(gz!==null && !gdrawn) drawGhostCar(gz,gmode);
   /* v32: 현재 문제의 노면 3숫자는 게이트 가시거리와 무관하게 차 앞 28m에 바로 그린다 */
   drawFollowRoadNums();
   /* 터널: 천장·벽으로 화면을 감싼다 */
@@ -7549,12 +7698,15 @@ function drawPlayerCar(t){
    최고 기록 때 탔던 차종·색 그대로, 내 차 옆 차선에 반투명 홀로그램으로 달린다.
    위치는 내 경과 시간에 맞춘 고스트 z — 내가 빠르면 뒤로 사라지고, 느리면 앞서 간다. */
 var GH_MIN_GAP=14;          /* 너무 가까우면(내 차와 겹침) 그리지 않는다 */
+var PACE_HEX='#ffb02e', PACE_CAR='sports';
 function ghostLiveSeg(){
+  if(paceOn()) return null;                 /* 페이스메이커 모드에서는 고스트를 쓰지 않는다 */
   if(!GHOST.data||!ghostOn()) return null;
   if(S.phase!=='run') return null;
   return ghostZAt(S.elapsed);
 }
-function drawGhostCar(gz){
+function drawGhostCar(gz,mode){
+  var isPace=(mode==='pace');
   var segI=clamp(Math.floor(gz),0,TRACK_SEGS-2);
   var s=segs[segI]; if(!s||!s.p1||!s.p1.screen) return;
   var a=s.p1.screen;
@@ -7565,22 +7717,25 @@ function drawGhostCar(gz){
   var al=clamp((gz-(P.z/SEG+GH_MIN_GAP))/9,0,1)*clamp((cw-6)/8,0,1)*0.68;
   if(al<=0.02) return;
   var tt=performance.now()/1000;
-  /* 고스트는 내 차가 탄 차선을 피해 옆 차선으로 비켜 달린다 */
+  /* 고스트·페이스메이커는 내 차가 탄 차선을 피해 옆 차선으로 비켜 달린다 */
   var gside=(S.laneX>0.30)?-0.62:((S.laneX<-0.30)?0.0:0.62);
   var cx=a.x+a.w*gside;
   var by=a.y+Math.sin(tt*16)*cw*0.012;
-  window.__ghostDraw={ seg:Math.round(gz*10)/10, cx:Math.round(cx), by:Math.round(by), w:Math.round(cw), a:Math.round(al*100)/100 };
-  var hex=GHOST.hex||'#ff7ab8';
-  var type=PAINTERS[GHOST.car]?GHOST.car:'sports';
+  window.__ghostDraw={ seg:Math.round(gz*10)/10, cx:Math.round(cx), by:Math.round(by), w:Math.round(cw), a:Math.round(al*100)/100, mode:isPace?'pace':'ghost' };
+  var hex=isPace?PACE_HEX:(GHOST.hex||'#ff7ab8');
+  var type=isPace?(PAINTERS[PACE_CAR]?PACE_CAR:'sports'):(PAINTERS[GHOST.car]?GHOST.car:'sports');
   var fn=PAINTERS[type]||PAINTERS.sports;
   var hx=shade(hex,0.18), dk=shade(hex,-0.5), dk2=shade(hex,-0.72);
+  var g0=isPace?'rgba(255,214,140,':'rgba(140,246,255,';
+  var g1=isPace?'rgba(255,170,60,':'rgba(70,180,255,';
+  var g2=isPace?'rgba(255,140,40,':'rgba(40,140,255,';
   ctx.save();
   /* 바닥 홀로그램 빛 */
   ctx.globalCompositeOperation='lighter';
   var gr=ctx.createRadialGradient(cx,by,cw*0.05,cx,by,cw*0.90);
-  gr.addColorStop(0,'rgba(140,246,255,'+(0.34*al)+')');
-  gr.addColorStop(0.55,'rgba(70,180,255,'+(0.14*al)+')');
-  gr.addColorStop(1,'rgba(40,140,255,0.0)');
+  gr.addColorStop(0,g0+(0.34*al)+')');
+  gr.addColorStop(0.55,g1+(0.14*al)+')');
+  gr.addColorStop(1,g2+'0.0)');
   ctx.fillStyle=gr;
   ctx.beginPath(); ctx.ellipse(cx,by,cw*0.90,cw*0.24,0,0,Math.PI*2); ctx.fill();
   ctx.globalCompositeOperation='source-over';
@@ -7588,25 +7743,26 @@ function drawGhostCar(gz){
   ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,by);
   fn(ctx,cw,hex,hx,dk,dk2,{ brake:false, t:tt });
   ctx.restore();
-  /* 시안 홀로그램 생광 */
+  /* 홀로그램 생광 */
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al*0.26; ctx.translate(cx,by);
-  fn(ctx,cw,'#8ff6ff','#d8fdff','#35dcff','#22b0ee',{ brake:false, t:tt });
+  if(isPace) fn(ctx,cw,'#ffd58a','#fff3d8','#ffb02e','#e08a10',{ brake:false, t:tt });
+  else fn(ctx,cw,'#8ff6ff','#d8fdff','#35dcff','#22b0ee',{ brake:false, t:tt });
   ctx.restore();
   ctx.restore();
-  /* 👻 BEST 라벨 */
+  /* 👻 BEST / 🚗 PACE 라벨 */
   if(cw>13){
     var fs=clamp(cw*0.21,7,11);
-    var txt=T('gh_label');
+    var txt=isPace?T('pace_label'):T('gh_label');
     ctx.save();
     ctx.font='900 '+fs.toFixed(1)+'px "Pretendard",sans-serif';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     var tw=Math.min(cw*1.9,ctx.measureText(txt).width+fs*1.5);
     var ly=by-cw*0.80-fs*1.5;
     ctx.globalAlpha=Math.min(1,al*1.7);
-    ctx.fillStyle='rgba(5,26,42,.78)';
+    ctx.fillStyle=isPace?'rgba(42,28,6,.80)':'rgba(5,26,42,.78)';
     rr(ctx,cx-tw/2,ly,tw,fs*1.9,fs); ctx.fill();
-    ctx.strokeStyle='rgba(120,240,255,.82)'; ctx.lineWidth=Math.max(0.7,fs*0.11); ctx.stroke();
-    ctx.fillStyle='#d9fbff';
+    ctx.strokeStyle=isPace?'rgba(255,206,120,.85)':'rgba(120,240,255,.82)'; ctx.lineWidth=Math.max(0.7,fs*0.11); ctx.stroke();
+    ctx.fillStyle=isPace?'#fff3d6':'#d9fbff';
     ctx.fillText(txt,cx,ly+fs*0.98);
     ctx.restore();
   }
@@ -7665,8 +7821,9 @@ function gateTotal(){ var tr=window.__TESTER; if(tr&&tr.gateCount) return tr.gat
 function isTime60(){ return CFG.course==='time60'; }
 function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
 /* 게이트 사이 거리 = 한 번에 답할 수 있는 거리(gap). 방금 푼 게이트를 지나
-   다음 게이트 정지선까지 이 거리를 그대로 달린다 — 게이트당 30/15/9초(0콤보),
-   콤보가 차면 20/10/6초. gap은 처음 버전의 25배 가까이 길고 속도도 20배 넘게 빠르다. */
+   다음 게이트 정지선까지 이 거리를 그대로 달린다 — v34부터는 속도가 콤보 곡선을
+   따라 0콤보 64km/h에서 20콤보 최고속까지 올라가므로, 최고속(20콤보)에서
+   게이트당 느림 20 · 보통 10 · 빠름 6초가 된다. */
 function gateSeg(i){ return Math.round(6+i*SPEED.gap); }
 /* 정지 지점은 시간이 아니라 거리로 고정 — 어떤 속도에서도 게이트가 같은 크기로 보이는 자리 */
 var HOLD_BACK_SEG=17;
@@ -7687,39 +7844,48 @@ function addGates(n){
 function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
-  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 15m 앞 — 3차선 게이트 전체가 화면에 여유 있게 들어온다 */
+  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 17m 앞 — 3차선 게이트 전체가 화면에 여유 있게 들어온다 */
   if(isTime60()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
     return;
   }
   var TOT=gateTotal();
-  for(var i=1;i<=TOT;i++){
-    var gseg=gateSeg(i);
-    S.gates.push({ g:i, seg:gseg, z:gseg*SEG, problem:PG.make(CFG.kind,CFG.level),
-                   solved:false, passed:false, attempts:0, blocked:false });
-  }
+  /* v34: 같은 시드(도전 코드)면 같은 순서·같은 문제·같은 보기가 나온다 */
+  withSeed(S.seed,function(){
+    for(var i=1;i<=TOT;i++){
+      var gseg=gateSeg(i);
+      S.gates.push({ g:i, seg:gseg, z:gseg*SEG, problem:PG.make(CFG.kind,CFG.level),
+                     solved:false, passed:false, attempts:0, blocked:false });
+    }
+  });
   S.finishSeg=S.gates[TOT-1].seg+10;
 }
 
 function startRace(){
   SPEED=speedOf(CFG.speed);
+  /* 도전 코드가 걸려 있으면 그 시드로, 아니면 매판 새 시드 — 결과 화면에 코드로 남는다 */
+  var cs=parseInt(CFG.seed,10);
+  S.seed=isFinite(cs)?(cs>>>0):Math.floor(Math.random()*1048576);
+  S.code=makeRunCode(S.seed,CFG);
   buildGates();
   buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
-  S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.combo=0; S.bestCombo=0; S.stops=0;
+  S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.bonusRaw=0; S.combo=0; S.bestCombo=0; S.stops=0;
   S.timeLeft=isTime60()?TIME60_LIMIT:0; S.timeCut=0; S.passed=0; S.finalGates=0; S.finalTimeLeft=0;
   S.stopFlag=false; S.lastRec=null; S.lastHud=0;
   S.crossed=false; S.slowT=0; S.jolt=0; S.fwWave=0; S.hapFin=false;
   S.lockUntil=0; if(S.lockT){ clearTimeout(S.lockT); S.lockT=null; } lockChoices(false);
-  S.laneX=0; S.laneT=0; S.laneHold=0; S.laneBackT=0; S.pothole=0; P.steer=0; PASSFX.length=0;
+  S.laneX=0; S.laneT=0; S.laneHold=0; S.laneBackT=0; S.pothole=0; S.kickT=0; S.kickDir=0; P.steer=0; PASSFX.length=0;
   S.laneFrom=0; S.laneP=1; S.laneDur=LANE_T; S.curveX=0; S.warpE=0; S.warpT=WARP_T;
   S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0; S.warpV=0;
   S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag=''; S.rampT=0; S.comboBoost=0;
+  S.comboCruise=comboWantSeg();
   S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
-  S.ghSamples=[0]; S.ghT=0;
+  S.ghSamples=[0]; S.ghT=0; S.ghNoRec=false; S.resumeElapsed=null;
+  RUNSAVED=false; clearRun();          /* 새 레이스 — 이전 자동 저장은 버린다 */
   GHOST=loadRaceGhost()||{ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
@@ -7780,15 +7946,15 @@ function currentGate(){
 }
 
 /* 정답 직후: 방금 푼 게이트를 뚫고 지나가는 부스터 대시.
-   v33: 대시 끝을 게이트 **30m 앞**으로 두고, 걸리는 시간을 거리에 맞춰 늘리며(0.62~0.92초)
-   시작·끝 속도를 크루즈와 똑같이 맞춘 ease-in-out 곡선으로 움직인다.
+   v34: 대시 끝을 게이트 **26m 앞**으로 두고, 걸리는 시간을 1.0~1.4초로 늘렸다.
+   시작·끝 속도를 크루즈와 똑같이 맞춘 ease-in-out 곡선으로 움직여
    → 대시가 끝나는 순간에도 속도가 뚝 끊기지 않고, 초록 PASS 게이트가 앞유리 위로
      서서히 커지며 아치 밑을 지나가는 장면이 눈에 남는다. */
 function warpToNextGate(i){
   if(!(i>0)||i>S.gates.length) return;
   var prev=S.gates[i-1];
   if(!prev) return;
-  var want=prev.z-WARP_END_SEG*SEG;       /* 방금 푼 게이트 30m 앞 */
+  var want=prev.z-WARP_END_SEG*SEG;       /* 방금 푼 게이트 26m 앞 */
   var d=want-P.z;
   if(d>SEG*2){
     S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; S.warpV=0;
@@ -7877,11 +8043,17 @@ function answerTap(idx){
   } else {
     g.attempts++;
     g.lastPick=idx;                       /* v29: 게이트 전광판·노면에 MISS ✕ 로 표시 */
-    /* v31: 누른 차선 쪽으로 살짝 틀었다가(차선 진입 시도) → 포트홀에 걸린 듯 튕겨 돌아온다 */
+    /* v34: 누른 차선 쪽으로 핸들이 훅 꺾이지만 차선은 넘어가지 못하고 턱 걸린다.
+       → 차체·카메라가 포트홀에 걸린 듯 던커덩 울리며 진동하고, 다시 제 차선으로 돌아온다. */
     S.laneHold=S.laneX;
-    var nd=(laneXOf(idx)-S.laneX)*0.35;
-    if(Math.abs(nd)>0.24) nd=(nd>0?0.24:-0.24);
-    laneGo(S.laneX+nd,0.26); S.laneBackT=0.26;
+    var toLane=laneXOf(idx), dxLane=toLane-S.laneX;
+    var nd=dxLane*0.30;
+    if(Math.abs(nd)>0.22) nd=(nd>0?0.22:-0.22);
+    S.kickDir=(dxLane>0.02)?1:((dxLane<-0.02)?-1:0);
+    S.kickT=0.62;
+    P.steer=clamp(S.kickDir*1.05,-1.2,1.2);       /* 핸들은 그 자리에서 훅 꺾인다 */
+    laneGo(S.laneX+nd,0.20); S.laneBackT=0.20;
+    S.pothole=POT_T;                               /* 턱에 걸린 충격 — 바로 덜컹 */
     S.combo=0;
     S.wrongs++;
     S.lockUntil=performance.now()+2000;
@@ -7931,7 +8103,11 @@ function checkCombo(){
   var b=COMBO_BONUS[S.combo];
   if(b){
     /* 타임어택은 시간이 줄어드는 모드 — 콤보 초 보너스 없음 */
-    if(!isTime60()) S.bonus=Math.max(S.bonus,comboBonusFor(S.combo,S.elapsed));
+    if(!isTime60()){
+      /* v34: 마일스톤마다 누적 가산 (끊겼다 다시 쌓아도 매번 더해진다) */
+      S.bonusRaw=(S.bonusRaw||0)+b;
+      S.bonus=bonusNow(S.bonusRaw,S.elapsed);
+    }
     var cbo=S.combo;
     celebrateCombo(cbo,b);
     var chip=$('#hBonus');
@@ -8201,7 +8377,7 @@ function celebrateFinish(){
   S.phase='finish';
   S.finalElapsed=S.elapsed;
   /* 보너스는 주행 시간의 35%까지만 인정 — 0:00.0 같은 기록은 나오지 않는다 */
-  S.finalBonus=Math.min(S.bonus,Math.max(0,S.elapsed*COMBO_BONUS_CAP));
+  S.finalBonus=bonusNow(S.bonusRaw,S.elapsed);
   S.finalPen=S.pen;
   S.finalWrongs=S.wrongs;
   S.finalCombo=S.bestCombo;
@@ -8210,6 +8386,7 @@ function celebrateFinish(){
   S.finishT=0;
   S.celebrate=0.95;
   S.warpD=0; S.warpD0=0;
+  clearRun();                        /* v34: 완주했으니 이어하기 저장은 지운다 */
   if(isTime60()){
     /* 타임어택은 정해진 결승선이 없다 — 종료하는 순간 차 바로 앞에 결승선을 세운다 */
     var fs=clamp(Math.floor(P.z/SEG)+26,10,TRACK_SEGS-30);
@@ -8285,7 +8462,12 @@ function update(dt){
     if(cst!==S.cdN){
       S.cdN=cst;
       if(cst>0){ cdShow(String(cst)); Snd.cdBeep(cst); }
-      else { cdShow('GO!'); Snd.cdGo(); S.phase='run'; S.elapsed=0; startLaunchRamp(); if(S.tut) showGateTip(); }
+      else {
+        cdShow('GO!'); Snd.cdGo(); S.phase='run';
+        if(S.resumeElapsed!=null){ S.elapsed=S.resumeElapsed; S.resumeElapsed=null; startResumeRamp(); }
+        else { S.elapsed=0; startLaunchRamp(); }
+        if(S.tut) showGateTip();
+      }
     }
     return;
   }
@@ -8395,8 +8577,11 @@ function update(dt){
     /* 조향각(+ = 오른쪽). 차선 변경 방향과 도로가 휘는 방향이 함께 실린다.
        직선(|cr|<0.14)에서는 0 — 핸들은 중앙, 커브에서만 그 방향으로 꺾인다. */
     var cst=cr>0.14?((cr-0.14)/0.86):(cr<-0.14?((cr+0.14)/0.86):0);
-    var steerT=clamp(laneVel*0.42+cst*0.85*Math.min(1.1,sp),-1.2,1.2)+po.r;
-    P.steer=lerp(P.steer,steerT,Math.min(1,dt*7.5));
+    if(S.kickT>0) S.kickT=Math.max(0,S.kickT-dt);
+    /* v34: 오답 순간 핸들 훅 — 1.12까지 꺾였다가 0.6초에 걸쳐 제자리로 풀린다 */
+    var kick=(S.kickT>0)?(S.kickDir*1.12*clamp(S.kickT/0.34,0,1)):0;
+    var steerT=clamp(laneVel*0.42+cst*0.85*Math.min(1.1,sp),-1.2,1.2)+po.r+kick;
+    P.steer=lerp(P.steer,steerT,Math.min(1,(S.kickT>0?dt*22:dt*7.5)));
     P.lean=lerp(P.lean,clamp(P.steer*0.55+cr*0.28*sp,-1,1),Math.min(1,dt*4.6));
     var wgt=(CART[CFG.car]||CART.sports).bounce;
     P.bounce=(Math.sin(S.elapsed*23)*3.2+Math.sin(S.elapsed*7.7)*2.4)*sp*wgt;
@@ -8420,6 +8605,9 @@ function update(dt){
     var dd=currentGate();
     paintGateDist();
     ghostSample();
+    /* v34: 1초마다 자동 저장 — 폰 뒤로가기로 앱이 닫혀도 이어서 달릴 수 있게 */
+    var nowMs=performance.now();
+    if(nowMs-(S.lastSave||0)>900){ S.lastSave=nowMs; RUNSAVED=saveRun(); }
   }
   Snd.engine(clamp(Math.max(P.speed,dashSeg())/SPEED.seg,0,1.7), S.phase==='run');
 }
@@ -8444,12 +8632,22 @@ function updateHud(force){
     $('#hFill').style.width=((S.pIdx||0)/tot*100)+'%';
   }
   $('#hSpd').innerHTML=Math.round(speedKmhNow())+'<i>km/h</i>';
+  /* v34: 페이스메이커와의 차이(초) — +면 내가 앞 */
+  var pch=$('#paceChip');
+  if(pch&&paceOn()&&!isTime60()){
+    var dl=paceDeltaSec();
+    pch.classList.toggle('ahead',dl>=0);
+    pch.classList.toggle('behind',dl<0);
+    var pg=$('#paceGap'); if(pg) pg.textContent=(dl>=0?'+':'')+dl.toFixed(1);
+  }
   var cc=$('#hCombo');
   cc.textContent=tf('streak',S.combo);
   cc.classList.toggle('on',S.combo>0);
   var pb=$('#pauseBtn');
   if(pb) paintPauseBtn();
   var bb=$('#hBonus');
+  /* v34: 누적 보너스는 상한(주행 35%)이 함께 커지므로 HUD에서도 같이 계산한다 */
+  if(!isTime60() && (S.bonusRaw||0)>0) S.bonus=bonusNow(S.bonusRaw,S.phase==='finish'||S.phase==='done'?(S.finalElapsed||S.elapsed):S.elapsed);
   bb.textContent=S.bonus>0?tf('bonus_left',Math.round(S.bonus)):T('bonus_zero');
   bb.classList.toggle('on',S.bonus>0);
 }
@@ -8542,12 +8740,217 @@ function loadRaceGhost(){
 }
 /* 고스트 샘플 한 칸 — 0.25초마다 지금 위치(미터)를 남긴다 */
 function ghostSample(){
-  if(!S.ghSamples) return;
+  if(!S.ghSamples||S.ghNoRec) return;
   while(S.elapsed-S.ghT>=GH_DT){
     S.ghT+=GH_DT;
     if(S.ghSamples.length>=GH_MAX) return;
     S.ghSamples.push(Math.round(P.z/SEG));
   }
+}
+
+/* ================================================================
+   v34 🚗 페이스메이커 — 목표 시간을 직접 정하면 그 시간에 정확히 결승선에 닿는
+   **일정한 속도**로 옆 차선을 함께 달리는 기준차. 문제를 풀지 않는다.
+   · 페이스 속도 = 결승선까지 거리 ÷ 목표 시간 → 흔들림 없는 한 가지 속도
+   · 고스트(들쭉날풍 최고기록 재생)와 달리 매번 같은 자리에 있다
+   ================================================================ */
+function paceOn(){ return CFG.pace==='1'; }
+function paceTargetSec(){ return clamp(parseInt(CFG.paceSec,10)||300,30,3600); }
+/* 거리는 세그먼트 단위(1세그먼트 = 표시 1m) — z는 세그먼트×SEG */
+function paceTotalSeg(){ return Math.max(200,(S.finishSeg||0)); }
+function paceSegPerSec(){ return paceTotalSeg()/paceTargetSec(); }   /* 세그먼트/초 */
+function paceLiveSeg(){
+  if(!paceOn()||isTime60()||S.phase!=='run') return null;   /* 타임어택은 결승선이 없어 페이스 기준이 없다 */
+  return paceSegPerSec()*S.elapsed;                                 /* 세그먼트 */
+}
+/* 내가 페이스보다 몇 초 앞(+)·뒤(−)인지 */
+function paceDeltaSec(){
+  if(!paceOn()||S.phase!=='run') return 0;
+  var v=Math.max(0.001,paceSegPerSec());
+  return ((P.z/SEG)-paceSegPerSec()*S.elapsed)/v;
+}
+function paceTimeStr(sec){
+  sec=Math.max(0,Math.round(sec));
+  var m=Math.floor(sec/60), s=sec%60;
+  return m+':'+(s<10?'0':'')+s;
+}
+
+/* ================================================================
+   v34 🤝 도전 코드 — 같은 코드면 완전히 같은 순서·같은 문제·같은 보기
+   · 6자리 코드에 20비트 시드 + 연산(kind) + 난이도 + 속도 + 코스를 함께 담는다
+   · 모양이 비슷한 0·O·1·I는 글자집합에서 뺐다(손으로 옮겨 적어도 안 헷갈리게)
+   · 서버 없이 코드만으로 친구와 같은 문제를 푼다
+   ================================================================ */
+var CODE_CH='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';   /* 32자 */
+var CODE_KINDS=['add','sub','mix','mul','div','mdiv','frac','all'];
+var CODE_LEVELS=['low','mid','high'];
+var CODE_SPEEDS=['low','mid','high'];
+function makeRunCode(seed,cfg){
+  var ki=Math.max(0,CODE_KINDS.indexOf(cfg.kind)),
+      li=Math.max(0,CODE_LEVELS.indexOf(cfg.level)),
+      si=Math.max(0,CODE_SPEEDS.indexOf(cfg.speed)),
+      ci=(cfg.course==='50')?0:1;
+  var v=(seed&0xFFFFF)|(ki<<20)|(li<<23)|(si<<25)|(ci<<27), out='', i;
+  for(i=0;i<6;i++){ out+=CODE_CH.charAt((v>>>(i*5))&31); }
+  return out;
+}
+function decodeRunCode(raw){
+  var code=String(raw||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+  if(code.length!==6) return null;
+  var v=0, i, p;
+  for(i=0;i<6;i++){
+    p=CODE_CH.indexOf(code.charAt(i));
+    if(p<0) return null;
+    v+=(p&31)*Math.pow(32,i);
+  }
+  return { code:code, seed:v&0xFFFFF,
+           kind:CODE_KINDS[(v>>>20)&7], level:CODE_LEVELS[(v>>>23)&3]||'mid',
+           speed:CODE_SPEEDS[(v>>>25)&3]||'mid', course:((v>>>27)&1)?'100':'50' };
+}
+/* 도전 코드 적용 — 연산·난이도·속도·코스를 그 코드로 맞추고 시드를 세운다 */
+function applyChallenge(d){
+  if(!d) return false;
+  CFG.kind=CODE_KINDS.indexOf(d.kind)>=0?d.kind:CFG.kind;
+  CFG.level=CODE_LEVELS.indexOf(d.level)>=0?d.level:'mid';
+  CFG.speed=CODE_SPEEDS.indexOf(d.speed)>=0?d.speed:'mid';
+  CFG.course=(d.course==='100')?'100':'50';
+  /* 주의: 연산·난이도·속도·코스를 저장하면 시드가 지워진다(saveCfg 규칙)
+     → 조건을 먼저 저장하고, 시드·코드는 그 뒤에 둔다. */
+  ['kind','level','speed','course'].forEach(function(k){ saveCfg(k); });
+  CFG.seed=String(d.seed|0);
+  CFG.code=d.code;
+  saveCfg('seed'); saveCfg('code');
+  buildHome(); paintCodeChip();
+  return true;
+}
+function clearChallenge(){
+  CFG.seed=''; CFG.code='';
+  try{ localStorage.setItem(KEYS.seed,''); localStorage.setItem(KEYS.code,''); }catch(e){}
+  paintCodeChip();
+}
+/* 같은 시드 → 같은 문제. 게이트 생성 동안만 Math.random을 시드 난수기로 간다. */
+function mulberry32(a){
+  a=a>>>0;
+  return function(){
+    a=(a+0x6D2B79F5)>>>0;
+    var t=a;
+    t=Math.imul(t^(t>>>15),1|t);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function withSeed(seed,fn){
+  var old=Math.random, i;
+  Math.random=mulberry32((seed>>>0)||1);
+  try{ return fn(); } finally { Math.random=old; }
+}
+/* 링크를 열면 바로 같은 문제 + 내 기록 페이스메이커로 도전 (?code=XXXXXX&pace=225) */
+function applyChallengeFromUrl(){
+  var q;
+  try{ q=new URLSearchParams(location.search); }catch(e){ return false; }
+  var code=(q.get('code')||'').toUpperCase(), pace=q.get('pace'), d=null, did=false;
+  if(code){ d=decodeRunCode(code); if(d){ applyChallenge(d); did=true; } }
+  if(pace){
+    CFG.paceSec=String(clamp(parseInt(pace,10)||300,60,3600));
+    CFG.pace='1'; CFG.ghost='0';
+    saveCfg('paceSec'); saveCfg('pace'); saveCfg('ghost');
+    paintModeSeg(); paintPaceRow(); did=true;
+  }
+  return did;
+}
+
+/* ================================================================
+   v34 자동 저장 · 이어하기 — 피클 미니앱 안에서 폰 뒤로가기로 앱이 닫혀도
+   진행(모드·차·게이트·문제·맞춘 수·콤보·보너스·오답·경과 시간)을 그대로 이어간다.
+   · 주행 중 1초마다 + 화면이 가려질 때 + 앱이 닫힐 때 저장
+   · 다시 열면 "이어서 달리기 / 처음부터"를 고른다
+   · 완주·포기하면 지운다 (타임어택은 한 판이 짧아 저장하지 않는다)
+   ================================================================ */
+var RUN_KEY='mdr.run.v34';
+var RUNSAVED=false;
+function saveRun(){
+  if(S.phase!=='run'&&S.phase!=='count') return false;
+  if(isTime60()) return false;
+  try{
+    var d={ v:34, at:Date.now(),
+      cfg:{ kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course,
+            car:CFG.car, color:CFG.color, ghost:CFG.ghost, pace:CFG.pace, paceSec:CFG.paceSec },
+      s:{ qIdx:S.qIdx, pIdx:S.pIdx, elapsed:S.elapsed, bonusRaw:S.bonusRaw||0, bonus:S.bonus||0,
+          combo:S.combo||0, bestCombo:S.bestCombo||0, stops:S.stops||0, pen:S.pen||0, wrongs:S.wrongs||0,
+          pauseCharges:S.pauseCharges||0, pauseUsed:S.pauseUsed||0, wrongLog:S.wrongLog||[],
+          cheerCount:S.cheerCount||0, finishSeg:S.finishSeg||0 },
+      z:P.z,
+      gates:S.gates.map(function(g){
+        return { g:g.g, seg:g.seg, problem:g.problem, solved:!!g.solved, passed:!!g.passed,
+                 attempts:g.attempts||0,
+                 lastPick:(typeof g.lastPick==='number')?g.lastPick:-1,
+                 pick:(typeof g.pick==='number')?g.pick:-1 };
+      })
+    };
+    localStorage.setItem(RUN_KEY,JSON.stringify(d));
+    return true;
+  }catch(e){ return false; }
+}
+function loadRun(){
+  try{
+    var raw=localStorage.getItem(RUN_KEY);
+    if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(!d||d.v!==34||!d.gates||!d.gates.length||!d.s) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function clearRun(){ try{ localStorage.removeItem(RUN_KEY); }catch(e){} }
+function runSavedLabel(d){
+  if(!d) return '';
+  var g=d.s&&d.s.qIdx>=0?(d.s.qIdx+1):1;
+  var tot=(d.gates&&d.gates.length)||0;
+  var cd=(d.cfg&&d.cfg.course==='50')?'HALF':'FULL';
+  var sp=(SPEEDS[d.cfg&&d.cfg.speed]||SPEEDS.mid).label;
+  return cd+' · '+Math.min(g,tot)+'/'+tot+' · '+fmtT((d.s&&d.s.elapsed)||0)+' · '+L('streak ','연속 ')+((d.s&&d.s.combo)||0);
+}
+/* 저장된 진행을 그대로 되살려 3·2·1 카운트다운부터 다시 시작한다 */
+function resumeRace(d){
+  d=d||loadRun();
+  if(!d) return false;
+  var c=d.cfg||{}, keys=['kind','level','speed','course','car','color','ghost','pace','paceSec'], i;
+  for(i=0;i<keys.length;i++){
+    var k=keys[i];
+    if(c[k]==null) continue;
+    if(k==='paceSec'){ CFG.paceSec=String(parseInt(c[k],10)||300); }
+    else CFG[k]=String(c[k]);
+  }
+  if(!SPEEDS[CFG.speed]) CFG.speed='mid';
+  startRace();                      /* 카운트다운·연출·화면 준비(새 게이트로 초기화) */
+  var s=d.s||{};
+  S.gates=(d.gates||[]).map(function(g){
+    return { g:g.g, seg:g.seg, z:g.seg*SEG, problem:g.problem, solved:!!g.solved, passed:!!g.passed,
+             attempts:g.attempts||0, lastPick:g.lastPick, pick:g.pick, blocked:false };
+  });
+  S.finishSeg=s.finishSeg||((S.gates[S.gates.length-1]||{seg:0}).seg+10);
+  S.qIdx=clamp(s.qIdx|0,0,S.gates.length);
+  S.pIdx=clamp(s.pIdx|0,0,S.qIdx);
+  S.elapsed=Math.max(0,s.elapsed||0);
+  S.bonusRaw=Math.max(0,s.bonusRaw||0);
+  S.bonus=bonusNow(S.bonusRaw,S.elapsed);
+  S.combo=Math.max(0,s.combo||0);
+  S.bestCombo=Math.max(S.combo,s.bestCombo||0);
+  S.stops=Math.max(0,s.stops||0);
+  S.pen=Math.max(0,s.pen||0);
+  S.wrongs=Math.max(0,s.wrongs||0);
+  S.pauseCharges=Math.max(0,s.pauseCharges||0);
+  S.pauseUsed=Math.max(0,s.pauseUsed||0);
+  S.wrongLog=s.wrongLog||[];
+  S.cheerCount=Math.max(0,s.cheerCount||0);
+  P.z=Math.max(0,Math.min((d.z||0),(TRACK_SEGS-10)*SEG));
+  var g0=currentGate();
+  if(g0 && P.z>g0.z-S.holdBack) P.z=Math.max(0,g0.z-S.holdBack);
+  S.hold=null; S.phase='count'; S.countT=CD_TOTAL; S.cdN=3;
+  S.comboCruise=comboWantSeg(); S.comboBoost=S.comboCruise/Math.max(1,SPEED.seg)-1;
+  S.resumeElapsed=S.elapsed;            /* GO! 순간에 이 값으로 돌아간다 */
+  S.ghNoRec=true; S.ghSamples=[0]; S.ghT=S.elapsed;
+  S.rampOn=false; showProblem(); updateHud(true); paintGateDist();
+  return true;
 }
 
 /* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
@@ -8560,6 +8963,10 @@ function resetResultCard(){
   set('rLab2',T('res_lab_pen'));
   var rb=$('#rRowBonus'); if(rb) rb.style.display='';
   var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
+  /* v34: 도전 코드 · 도전장 */
+  var rc=$('#rCode'); if(rc) rc.textContent=S.code||'------';
+  var rcl=$('#rCodeLab'); if(rcl) rcl.textContent=T('res_code_lab');
+  var sb=$('#rShareBtn'); if(sb) sb.textContent=T('res_share');
 }
 
 function showResult(repaint){
@@ -8979,7 +9386,9 @@ function buildHome(){
       b.setAttribute('aria-label',courseLabel(co.id));
       b.setAttribute('aria-pressed',CFG.course===co.id?'true':'false');
       b.addEventListener('click',function(){
-        CFG.course=co.id; saveCfg('course'); buildHome(); renderBoard(); refreshBest();
+        CFG.course=co.id; saveCfg('course');
+        if(CFG.course==='time60'&&CFG.pace==='1'){ CFG.pace='0'; saveCfg('pace'); }   /* 타임어택엔 페이스 기준선이 없다 */
+        buildHome(); renderBoard(); refreshBest();
       },false);
       csc.appendChild(b);
     })(COURSES[q]);
@@ -9029,6 +9438,7 @@ function buildHome(){
   bc.style.display=(CFG.bgm==='1')?'flex':'none';
   paintHapSegs();
   paintModeSeg();
+  paintPaceRow();
   renderTitleChips();
   refreshBest();
 }
@@ -9064,20 +9474,58 @@ function paintHapSegs(){
    고스트 쪽에는 지금 조건의 최고 기록(있으면)을, 없으면 "첫 완주 후 등장"을 보여 준다. */
 function setGhostMode(on){
   CFG.ghost=on?'1':'0';
-  saveCfg('ghost');
+  if(on) CFG.pace='0';
+  saveCfg('ghost'); saveCfg('pace');
   buildHome();
+  paintModeSeg(); paintPaceRow();
+}
+/* v34: 세 가지 모드 — 오리지날 / 👻 고스트 / 🚗 페이스메이커 */
+function setMode(m){
+  var wasPace=paceOn();
+  CFG.pace=(m==='pace')?'1':'0';
+  CFG.ghost=(m==='ghost')?'1':'0';
+  saveCfg('pace'); saveCfg('ghost');
+  /* 페이스메이커를 처음 열면 목표 시간을 '내 최고 기록'(없으면 코스 기본값)으로 맞춰 둔다 */
+  if(m==='pace' && !wasPace) autoPaceTarget();
+  paintModeSeg(); paintPaceRow();
+  buildHome();
+  try{ Snd.tick(true); }catch(e){}
+}
+function bestNetFor(){
+  var best=null, i;
+  try{
+    var rs=loadRecords();
+    for(i=0;i<rs.length;i++){
+      var r=rs[i];
+      if(r.kind!==CFG.kind||r.level!==CFG.level||r.speed!==CFG.speed||(r.course||'100')!==CFG.course) continue;
+      if(!(r.net>0)) continue;
+      if(best===null||r.net<best) best=r.net;
+    }
+  }catch(e){}
+  return best;
+}
+function autoPaceTarget(){
+  if(CFG.paceTouched==='1') return;
+  var best=bestNetFor();
+  var v=best?Math.max(30,Math.round(best/5)*5):((CFG.course==='50')?120:240);
+  CFG.paceSec=String(clamp(v,30,3600));
+  saveCfg('paceSec');
 }
 function paintModeSeg(){
-  var solo=$('#modeSolo'), gh=$('#modeGhost');
+  var solo=$('#modeSolo'), gh=$('#modeGhost'), pc=$('#modePace');
+  var pace=paceOn(), ghon=(ghostOn()&&!pace);
+  document.body.classList.toggle('paceMode',pace);
   if(!solo||!gh) return;
-  var on=ghostOn();
-  solo.classList.toggle('on',!on); solo.setAttribute('aria-pressed',!on?'true':'false');
-  gh.classList.toggle('on',on);    gh.setAttribute('aria-pressed',on?'true':'false');
-  var l1=$('#modeSoloLb'), l2=$('#modeGhostLb');
+  solo.classList.toggle('on',!pace&&!ghon); solo.setAttribute('aria-pressed',(!pace&&!ghon)?'true':'false');
+  gh.classList.toggle('on',ghon);         gh.setAttribute('aria-pressed',ghon?'true':'false');
+  if(pc){ pc.classList.toggle('on',pace); pc.setAttribute('aria-pressed',pace?'true':'false'); }
+  var l1=$('#modeSoloLb'), l2=$('#modeGhostLb'), l3=$('#modePaceLb');
   if(l1) l1.textContent=T('mode_solo');
   if(l2) l2.textContent=T('mode_ghost');
-  var s1=$('#modeSoloSub'), s2=$('#modeGhostSub');
+  if(l3) l3.textContent=T('mode_pace');
+  var s1=$('#modeSoloSub'), s2=$('#modeGhostSub'), s3=$('#modePaceSub');
   if(s1) s1.textContent=T('mode_solo_sub');
+  if(s3) s3.textContent=T('mode_pace_sub');
   if(s2){
     var g=loadGhost();
     if(!g){
@@ -9097,6 +9545,83 @@ function paintModeSeg(){
   }
   var row=$('#modeSegRow');
   if(row) row.setAttribute('aria-label',T('mode_aria'));
+}
+/* 페이스메이커 줄: 목표 시간 · 도전 코드 */
+function paintPaceRow(){
+  var t=$('#paceTime');
+  if(t) t.textContent=paceTimeStr(paceTargetSec());
+  var lab=$('#paceLab'); if(lab) lab.textContent=T('pace_target_lab');
+  var cl=$('#codeLab'); if(cl) cl.textContent=T('pace_code_lab');
+  var go=$('#codeGo'); if(go) go.textContent=T('pace_apply');
+  var inp=$('#codeIn');
+  if(inp && document.activeElement!==inp) inp.value=CFG.code||'';
+  paintCodeChip();
+}
+function paintCodeChip(){
+  var on=!!(CFG.code&&CFG.seed);
+  document.body.classList.toggle('hasCode',on);
+  var t=$('#codeChipTxt');
+  if(t) t.textContent=on?tf('code_chip',CFG.code):'';
+}
+/* 이어하기 카드 */
+var SAVE_CARD_D=null;
+function showSaveCard(d){
+  SAVE_CARD_D=d||loadRun();
+  var el=$('#saveCard');
+  if(!el||!SAVE_CARD_D) return false;
+  var ti=$('#svTitle'); if(ti) ti.textContent=T('sv_title');
+  var inf=$('#svInfo'); if(inf) inf.textContent=runSavedLabel(SAVE_CARD_D);
+  var cd=$('#svCode'); if(cd) cd.textContent=(SAVE_CARD_D.cfg&&SAVE_CARD_D.cfg.code)?tf('code_chip',SAVE_CARD_D.cfg.code):'';
+  var rb=$('#svResume'); if(rb) rb.textContent=T('sv_resume');
+  var nb=$('#svNew'); if(nb) nb.textContent=T('sv_new');
+  el.classList.add('on');
+  el.setAttribute('aria-hidden','false');
+  return true;
+}
+function closeSaveCard(){
+  var el=$('#saveCard');
+  if(!el) return;
+  el.classList.remove('on');
+  el.setAttribute('aria-hidden','true');
+}
+/* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트, 없으면 클립보드+토스트 */
+function challengeUrl(){
+  var base='';
+  try{ base=location.href.split('#')[0].split('?')[0]; }catch(e){ base=''; }
+  return base+'?code='+(S.code||'')+'&pace='+Math.round(netTimeOf(S.finalElapsed||S.elapsed,S.finalPen||0,S.finalBonus||0));
+}
+function shareChallenge(){
+  if(!S.code){ flt(T('res_share_none'),'small',0); return; }
+  var net=netTimeOf(S.finalElapsed||S.elapsed,S.finalPen||0,S.finalBonus||0);
+  var lv=LV_NAMES[CFG.level]?L(LV_NAMES[CFG.level][0],LV_NAMES[CFG.level][1]):CFG.level;
+  var sp=(SPEEDS[CFG.speed]||SPEEDS.mid).label;
+  var gates=(CFG.course==='50')?'50':'100';
+  var txt=tf('res_share_text',fmtT(net),(CFG.course==='50')?'HALF':'FULL',lv+' · '+sp,gates,S.code,challengeUrl());
+  var title=T('res_share_title');
+  var url=challengeUrl();
+  var done=function(){ flt(T('res_share_copied'),'gold',0); };
+  if(navigator.share){
+    try{
+      navigator.share({ title:title, text:txt, url:url }).then(function(){},function(){});
+      return;
+    }catch(e){}
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ legacyCopy(txt,done); });
+      return;
+    }
+  }catch(e){}
+  legacyCopy(txt,done);
+}
+function legacyCopy(txt,done){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    if(done) done();
+  }catch(e){}
 }
 function syncHapNote(){
   var n=$('#hapNote');
@@ -11482,6 +12007,8 @@ function enterGame(){
     if(el) el.classList.remove('out');
     document.body.setAttribute('data-screen','home');
     sizeShowcase();
+    /* v34: 저장된 진행이 있으면 이어하기 카드를 띄운다 */
+    if(!S.resumeOffered){ S.resumeOffered=true; var d=loadRun(); if(d) showSaveCard(d); }
   },200);
 }
 function drawShowcase(t){
@@ -11502,6 +12029,7 @@ function drawMiniShow(t){
 /* ---------- 화면 전환 ---------- */
 function goHome(){
   S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
+  clearRun();                        /* v34: 그만두면 이어하기 저장도 지운다 */
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
@@ -12269,8 +12797,41 @@ function init(){
   if(prevOffBtn) prevOffBtn.addEventListener('click',function(e){ e.stopPropagation(); clearPreview(); colorHint(''); carHint(''); buildHome(); },false);
   $('#setupChip').addEventListener('click',function(){ Snd.ensure(); openSetup(); },false);
   $('#homeGear').addEventListener('click',function(){ Snd.ensure(); openSound(); },false);
-  $('#modeSolo').addEventListener('click',function(){ setGhostMode(false); },false);
-  $('#modeGhost').addEventListener('click',function(){ setGhostMode(true); },false);
+  $('#modeSolo').addEventListener('click',function(){ setMode('solo'); },false);
+  $('#modeGhost').addEventListener('click',function(){ setMode('ghost'); },false);
+  $('#modePace').addEventListener('click',function(){ setMode('pace'); },false);
+  /* ── v34: 목표 시간 스티퍼 ── */
+  var paceStep=function(d){
+    var v=clamp(paceTargetSec()+d,30,3600);
+    CFG.paceSec=String(v); CFG.paceTouched='1';
+    saveCfg('paceSec'); saveCfg('paceTouched'); paintPaceRow(); Snd.tick(true);
+  };
+  if($('#paceMinus')) $('#paceMinus').addEventListener('click',function(){ paceStep(-10); },false);
+  if($('#pacePlus'))  $('#pacePlus').addEventListener('click',function(){ paceStep(10); },false);
+  /* ── v34: 도전 코드 입력 ── */
+  var applyCodeIn=function(){
+    var inp=$('#codeIn'); if(!inp) return;
+    var raw=String(inp.value||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+    inp.value=raw;
+    if(!raw){ clearChallenge(); flt(T('pace_code_clear'),'small',0); buildHome(); paintPaceRow(); return; }
+    var d=decodeRunCode(raw);
+    if(!d){ flt(T('pace_code_bad'),'red',0); Snd.wrong(); return; }
+    applyChallenge(d);
+    CFG.pace='1'; CFG.ghost='0'; saveCfg('pace'); saveCfg('ghost');
+    paintModeSeg(); paintPaceRow(); buildHome();
+    flt(T('pace_code_ok'),'gold',0); Snd.tick(true);
+    try{ inp.blur(); }catch(e){}
+  };
+  if($('#codeGo')) $('#codeGo').addEventListener('click',applyCodeIn,false);
+  if($('#codeIn')){
+    $('#codeIn').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); applyCodeIn(); } },false);
+    $('#codeIn').addEventListener('input',function(e){ var v=String(e.target.value||'').toUpperCase().replace(/[^0-9A-Z]/g,''); if(v!==e.target.value) e.target.value=v; },false);
+  }
+  /* ── v34: 이어하기 카드 ── */
+  if($('#svResume')) $('#svResume').addEventListener('click',function(){ closeSaveCard(); Snd.ensure(); resumeRace(); },false);
+  if($('#svNew')) $('#svNew').addEventListener('click',function(){ closeSaveCard(); clearRun(); },false);
+  /* ── v34: 도전장 공유 ── */
+  if($('#rShareBtn')) $('#rShareBtn').addEventListener('click',function(){ shareChallenge(); },false);
   $('#soundClose').addEventListener('click',function(){ closeSheet('soundSheet'); },false);
   $('#boardBtn').addEventListener('click',function(){ Snd.ensure(); showBoard(); },false);
   $('#reviewBtn').addEventListener('click',function(){ Snd.ensure(); openReview(); },false);
@@ -12339,15 +12900,21 @@ function init(){
   window.addEventListener('resize',function(){ sizeCanvas(); measurePanel(); sizeShowcase(); },false);
   window.addEventListener('orientationchange',function(){ setTimeout(function(){ sizeCanvas(); measurePanel(); sizeShowcase(); },240); },false);
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden && S.phase==='run' && !S.paused){
-      S.paused=true; $('#pause').classList.add('on'); document.body.classList.add('hideQ'); paintPauseBtn();
-      bgmStop(); Snd.engine(0,false);
+    if(document.hidden){
+      if(S.phase==='run'||S.phase==='count') saveRun();       /* v34: 가려지는 순간 저장 */
+      if(S.phase==='run' && !S.paused){
+        S.paused=true; $('#pause').classList.add('on'); document.body.classList.add('hideQ'); paintPauseBtn();
+        bgmStop(); Snd.engine(0,false);
+      }
     }
   },false);
+  /* v34: 앱이 닫히기 직전에도 한 번 더 — 폰 뒤로가기로 미니앱이 꺼져도 이어서 달릴 수 있게 */
+  window.addEventListener('pagehide',function(){ if(S.phase==='run'||S.phase==='count') saveRun(); },false);
+  window.addEventListener('beforeunload',function(){ if(S.phase==='run'||S.phase==='count') saveRun(); },false);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length, playerX:Math.round(P.x*1000)/1000, laneX:Math.round(S.laneX*1000)/1000, laneT:Math.round(S.laneT*1000)/1000, steer:Math.round(P.steer*1000)/1000, lean:Math.round(P.lean*1000)/1000, curveX:Math.round((S.curveX||0)*1000)/1000, laneP:Math.round((S.laneP||0)*100)/100, warpT:Math.round((S.warpT||0)*100)/100, warpE:Math.round((S.warpE||0)*1000)/1000, pothole:Math.round((S.pothole||0)*100)/100, passFX:PASSFX.length, frontSeg:(S.gates[S.qIdx]?S.gates[S.qIdx].seg:null) }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, bonusRaw:S.bonusRaw, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length, playerX:Math.round(P.x*1000)/1000, laneX:Math.round(S.laneX*1000)/1000, laneT:Math.round(S.laneT*1000)/1000, steer:Math.round(P.steer*1000)/1000, lean:Math.round(P.lean*1000)/1000, curveX:Math.round((S.curveX||0)*1000)/1000, laneP:Math.round((S.laneP||0)*100)/100, warpT:Math.round((S.warpT||0)*100)/100, warpE:Math.round((S.warpE||0)*1000)/1000, pothole:Math.round((S.pothole||0)*100)/100, passFX:PASSFX.length, frontSeg:(S.gates[S.qIdx]?S.gates[S.qIdx].seg:null) }; },
     fxRewind:function(ms){ if(!PASSFX.length) return 0; PASSFX[0].t0=performance.now()-(+ms||0); return 1; },
     /* 검수용: 차선만 바꿔 본다(정답 처리 없이) */
     laneTo:function(i){ laneGo(laneXOf(i)); S.laneBackT=0; return S.laneT; },
@@ -12374,6 +12941,22 @@ function init(){
       for(var i2=0;i2<g.problem.choices.length;i2++) if(!PG.eq(g.problem.choices[i2],g.problem.ans)){ answerTap(i2); return true; }
       return false;
     },
+    /* 지정한 차선(0·1·2)의 보기를 눌러 본다 — 오답이면 true */
+    tapLane:function(i){ var g=currentGate(); if(!g) return false; if(!g.problem.choices[i]) return false; answerTap(i); return true; },
+    wrongAt:function(i){ var g=currentGate(); if(!g) return false; if(!g.problem.choices[i]) return false; if(PG.eq(g.problem.choices[i],g.problem.ans)) return false; answerTap(i); return true; },
+    /* 지금 차선에서 가장 먼 오답 보기를 누른다 → 차선 방향 핸들 훅 검수용 */
+    wrongLane:function(){
+      var g=currentGate(); if(!g) return -1;
+      var cur=(S.laneX<-0.3)?0:((S.laneX>0.3)?2:1), best=-1, bd=-1, i, d;
+      for(i=0;i<3;i++){
+        if(!g.problem.choices[i]) continue;
+        if(PG.eq(g.problem.choices[i],g.problem.ans)) continue;
+        d=Math.abs(i-cur);
+        if(d>bd){ bd=d; best=i; }
+      }
+      if(best<0) return -1;
+      answerTap(best); return best;
+    },
     setZ:function(seg){ P.z=seg*SEG; },
     jumpTo:function(seg){
       P.z=seg*SEG;
@@ -12394,6 +12977,56 @@ function init(){
                samples:(S.ghSamples||[]).length, at:ghostZAt(S.elapsed), drawn:window.__ghostDraw||null };
     },
     ghostMode:function(v){ if(v===undefined) return ghostOn(); CFG.ghost=v?'1':'0'; saveCfg('ghost'); return CFG.ghost; },
+    /* ── v34 검수용 ── */
+    mode:function(m){ if(m===undefined) return paceOn()?'pace':(ghostOn()?'ghost':'solo'); setMode(m); return paceOn()?'pace':(ghostOn()?'ghost':'solo'); },
+    course:function(id){ if(id===undefined) return CFG.course; if(id!=='50'&&id!=='100'&&id!=='time60') return CFG.course; CFG.course=id; saveCfg('course'); buildHome(); return CFG.course; },
+    speedMode:function(s){ if(s===undefined) return CFG.speed; if(!SPEEDS[s]) return CFG.speed; CFG.speed=s; saveCfg('speed'); buildHome(); return CFG.speed; },
+    pace:function(){ return { on:paceOn(), target:paceTargetSec(), total:paceTotalSeg(), seg:Math.round(paceSegPerSec()*1000)/1000, kmh:Math.round(paceSegPerSec()*KMH*10)/10, delta:Math.round(paceDeltaSec()*100)/100, live:Math.round((paceLiveSeg()||-1)*10)/10, drawn:window.__ghostDraw||null }; },
+    paceSec:function(v){ if(v===undefined) return paceTargetSec(); CFG.paceSec=String(clamp(parseInt(v,10)||300,60,3600)); saveCfg('paceSec'); paintPaceRow(); return paceTargetSec(); },
+    code:function(){ return { code:S.code, seed:S.seed, cfgCode:CFG.code, cfgSeed:CFG.seed }; },
+    decode:function(c){ return decodeRunCode(c); },
+    encode:function(seed){ return makeRunCode((+seed)>>>0,CFG); },
+    applyCode:function(c){ var d=decodeRunCode(c); if(!d) return null; applyChallenge(d); return d; },
+    gateProblems:function(n){ var o=[],i; for(i=0;i<Math.min(n||5,S.gates.length);i++){ var g=S.gates[i]; o.push({g:g.g,expr:PG.toHTML(g.problem.tokens),ch:g.problem.choices.map(function(c){ return PG.ratHTML(c); })}); } return o; },
+    saved:function(){ var d=loadRun(); return d?{ at:d.at, cfg:d.cfg, qIdx:d.s.qIdx, elapsed:Math.round(d.s.elapsed*10)/10, combo:d.s.combo, bonus:d.s.bonusRaw, z:Math.round(d.z), gates:d.gates.length } : null; },
+    saveNow:function(){ return saveRun(); },
+    resume:function(){ return resumeRace(); },
+    saveCard:function(on){ if(on===false){ closeSaveCard(); return false; } return showSaveCard(); },
+    warnSec:function(){ return gateWarn(currentGate()); },
+    /* 차체 2D 드로잉 좌우 대칭 검사 — 중심선 기준 픽셀 차이(작을수록 대칭) */
+    carSym:function(type,hex,region){
+      var cv=document.createElement('canvas'); cv.width=521; cv.height=380;
+      var g=cv.getContext('2d');
+      var hx=shade(hex,0.18), dk=shade(hex,-0.5), dk2=shade(hex,-0.72);
+      g.save(); g.translate(260.5,350);
+      var fn=PAINTERS[type]||PAINTERS.sports;
+      fn(g,300,hex,hx,dk,dk2,{brake:false,t:0});
+      g.restore();
+      var rx0=0, ry0=0, rx1=260, ry1=380;
+      if(region){ rx0=region[0]; ry0=region[1]; rx1=Math.min(260,region[2]); ry1=region[3]; }
+      var d=g.getImageData(0,0,521,380).data, i, y, x, i1, i2, a1, a2, df, maxD=0, sum=0, n=0, big=0;
+      var bx0=999, bx1=-1, by0=999, by1=-1, worst=[];
+      for(y=ry0;y<ry1;y++){
+        for(x=rx0;x<rx1;x++){
+          i1=(y*521+x)*4; i2=(y*521+(520-x))*4;
+          a1=d[i1+3]; a2=d[i2+3];
+          if(a1<32 && a2<32) continue;              /* 보이지 않는 AA 껍질은 무시 */
+          df=Math.abs(a1-a2)+Math.abs(d[i1]-d[i2])+Math.abs(d[i1+1]-d[i2+1])+Math.abs(d[i1+2]-d[i2+2]);
+          if(df>maxD) maxD=df;
+          if(df>60){
+            big++;
+            if(x<bx0) bx0=x; if(x>bx1) bx1=x;
+            if(y<by0) by0=y; if(y>by1) by1=y;
+            if(worst.length<6) worst.push([x,y,df]);
+          }
+          sum+=df; n++;
+        }
+      }
+      return { maxDiff:maxD, avg:Math.round(sum/n*100)/100, bigPx:big, px:n,
+               bbox:(bx1>=0)?[bx0,by0,bx1,by1]:null, worst:worst,
+               wpx:worst.length?[d.slice((worst[0][1]*521+worst[0][0])*4,(worst[0][1]*521+worst[0][0])*4+4).join('/'),
+                                 d.slice((worst[0][1]*521+(520-worst[0][0]))*4,(worst[0][1]*521+(520-worst[0][0]))*4+4).join('/')]:null };
+    },
     ghostRaw:function(){ return loadGhost(); },
     modes:function(){ var o={}; for(var k in SPEEDS){ o[k]={ seg:SPEEDS[k].seg, gap:SPEEDS[k].gap, win:SPEEDS[k].win, accel:SPEEDS[k].accel, perGate:Math.round(SPEEDS[k].gap/SPEEDS[k].seg*100)/100 }; } return o; },
     catalog:function(){
@@ -12454,8 +13087,8 @@ function init(){
       return Snd.lastCheer;
     },
     peak:function(reset){ var p=Snd.peak(); var m=Snd.pmax||0; if(reset) Snd.pmax=0; return { now:p, max:Math.round(m*1000)/1000 }; },
-    bonusTable:function(){ var o={}; for(var k in COMBO_BONUS) o[k]=COMBO_BONUS[k]; o.rate=COMBO_BONUS_RATE; o.cap=COMBO_BONUS_CAP; return o; },
-    bonusFor:function(combo,elapsed){ return comboBonusFor(combo,elapsed); },
+    bonusTable:function(){ var o={}; for(var k in COMBO_BONUS) o[k]=COMBO_BONUS[k]; o.cap=COMBO_BONUS_CAP; return o; },
+    bonusFor:function(combo,elapsed){ return bonusNow(COMBO_BONUS[combo]||0,elapsed); },
     netFor:function(elapsed,pen,bonus){ return netTimeOf(elapsed,pen,bonus); },
     garage:function(){
       return { cars:CAR_TYPES.map(function(c,i){ return { id:c.id, label:c.label, unlocked:carUnlocked(c), threshold:carThreshold(i), colors:colorsOnIdx(i), colorsMax:COLORS.length }; }),
@@ -12492,7 +13125,7 @@ function init(){
       var s=segs[g.seg]; if(!s||!s.p1) return null;
       var a=s.p1.screen, w2=a.w, sc=a.scale;
       if(w2<W*GATE_MINS){ var wk=W*GATE_MINS; sc=sc*(wk/w2); w2=wk; }
-      var cx=a.x, span=w2*1.075;
+      var cx=a.x, span=w2*1.19;
       var gh=Math.min(vpx(sc,1150),H*0.60);
       var pilW=Math.max(1.6,vpx(sc,135));
       var boxH=Math.max(9,gh*0.30), boxW=boxH*0.42;
@@ -12514,6 +13147,9 @@ function init(){
     bindSpinDrag(gcv,SHOW);
     bindSpinDrag(document.getElementById('gcv2'),MINI);
   }catch(e){}
+  /* v34: 도전 링크(?code=…&pace=…) — 열자마자 같은 문제 + 상대 기록 페이스메이커로 세팅 */
+  try{ if(applyChallengeFromUrl()){ paintModeSeg(); paintPaceRow(); buildHome(); } }catch(e){}
+  try{ paintPaceRow(); }catch(e){}
 
   /* ===== 테스터 모드 브리지 (tester.html 전용 — index.html 에는 없음) ===== */
   window.__TESTER={
@@ -12585,6 +13221,120 @@ function init(){
 
   requestAnimationFrame(loop);
 }
+
+
+/* ══════════ 폰 뒤로가기(안드로이드 시스템 back) 지원 ══════════
+   화면·시트·모달이 한 겹 열릴 때마다 history 항목을 하나씩 쌓고,
+   시스템 뒤로가기가 오면(popstate) 그 겹을 하나 닫는다.
+   홈(루트)에서는 쌓을 항목이 없으므로 브라우저 기본 동작(앱 종료)이 된다. */
+var __navD = 0, __navSkip = 0, __navMax = 20, __navBusy = 0;
+/* 새로고침해도 이전에 쌓아 둔 히스토리 항목이 남아 있다 → 그 수를 이어받아 바로 정리한다 */
+try {
+  var __navSt = history.state;
+  if (__navSt && typeof __navSt.pnav === 'number' && __navSt.pnav > 0 && __navSt.pnav <= __navMax) {
+    __navD = __navSt.pnav;
+  }
+} catch (e) {}
+function __navPush() {
+  if (__navD >= __navMax) { return; }
+  __navD++;
+  try { history.pushState({ pnav: __navD }, ''); } catch (e) {}
+}
+function __navDrop(n) {
+  n = n || 1;
+  if (__navD <= 0) { return; }
+  if (n > __navD) { n = __navD; }
+  __navD -= n;
+  __navSkip += n;
+  try { history.go(-n); } catch (e) { __navSkip = 0; }
+}
+function __navSyncNow() {
+  var want;
+  try { want = __navState(); } catch (e) { return; }
+  if (typeof want !== 'number' || !isFinite(want) || want < 0) { return; }
+  if (want > __navD) {
+    var n = Math.min(want, __navMax) - __navD;
+    for (var i = 0; i < n; i++) { __navPush(); }
+  } else if (want < __navD) {
+    __navDrop(__navD - want);
+  }
+}
+function __navSync() {
+  if (__navBusy) { return; }
+  __navBusy = 1;
+  var run = function () {
+    __navBusy = 0;
+    try { __navSyncNow(); } catch (e) {}
+  };
+  if (window.Promise) { Promise.resolve().then(run); } else { setTimeout(run, 0); }
+}
+window.addEventListener('popstate', function () {
+  if (__navSkip > 0) { __navSkip--; return; }
+  if (__navD > 0) { __navD--; }
+  try { __navBack(); } catch (e) {}
+  __navSyncNow();
+});
+__navSync();
+
+function __navWatch(el, attrs) {
+  if (!el || !window.MutationObserver) { return; }
+  var mo = new MutationObserver(function () { __navSync(); });
+  mo.observe(el, { attributes: true, attributeFilter: attrs });
+}
+
+/* ── 뒤로가기 상태 ── */
+function __mgOn(id) {
+  var e = document.getElementById(id);
+  return !!(e && e.classList.contains('on'));
+}
+var __MG_SHEETS = ['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'hapSheet', 'soundSheet'];
+function __navState() {
+  var scr = document.body.getAttribute('data-screen');
+  var n = (scr === 'race' || scr === 'result') ? 1 : 0;
+  for (var i = 0; i < __MG_SHEETS.length; i++) {
+    if (__mgOn(__MG_SHEETS[i])) { n++; break; }   /* 시트는 한 번에 하나 */
+  }
+  if (__mgOn('pause')) { n++; }
+  if (__mgOn('saveCard')) { n++; }   /* v34: 이어하기 카드도 한 겹 */
+  return n;
+}
+function __navBack() {
+  var i, el;
+  /* 0) 이어하기 카드 → 닫기(처음부터) */
+  if (__mgOn('saveCard')) { closeSaveCard(); return; }
+  /* 1) 일시정지 → 계속 달리기 */
+  if (__mgOn('pause')) { setPause(false); return; }
+  /* 2) 열린 시트 닫기 */
+  for (i = 0; i < __MG_SHEETS.length; i++) {
+    if (__mgOn(__MG_SHEETS[i])) {
+      if (__MG_SHEETS[i] === 'hapSheet') { closeHapSheet(); }
+      else { closeSheet(__MG_SHEETS[i]); }
+      return;
+    }
+  }
+  var scr = document.body.getAttribute('data-screen');
+  /* 3) 주행 중 → 일시정지 (화면이 가려질 때와 같은 방식, 충전은 쓰지 않음) */
+  if (scr === 'race') {
+    if (S.resumeT > 0) { return; }
+    if (S.phase === 'run' && !S.paused) {
+      S.paused = true;
+      el = document.getElementById('pause');
+      if (el) { el.classList.add('on'); }
+      document.body.classList.add('hideQ');
+      paintPauseBtn();
+      bgmStop(); Snd.engine(0, false);
+      return;
+    }
+    if (S.phase !== 'run') { goHome(); }
+    return;
+  }
+  /* 4) 결과 화면 → 홈 */
+  if (scr === 'result') { goHome(); return; }
+}
+['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'soundSheet', 'hapSheet', 'pause', 'saveCard'].forEach(function (id) {
+  __navWatch(document.getElementById(id), ['class']);
+});
+__navWatch(document.body, ['data-screen']);
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,false);
 else init();
