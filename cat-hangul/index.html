@@ -1391,6 +1391,7 @@
     if (name === 'phrases' && !(opts && opts.quiet)) sayFrom(t('munjiPhrases'));
     if (name === 'quiz' && !(opts && opts.quiet)) sayFrom(t('munjiQuiz'));
     window.scrollTo({ top: 0, behavior: 'auto' });
+    __navSync();
   }
   $$('.tabbar button').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
@@ -2188,6 +2189,72 @@
     setTimeout(function () { if (state.tab === 'write') fitPad(); }, 250);
   });
   if (state.tab === 'write') setTimeout(fitPad, 60);
+
+/* ══════════ 폰 뒤로가기(안드로이드 시스템 back) 지원 ══════════
+   화면·시트·모달이 한 겹 열릴 때마다 history 항목을 하나씩 쌓고,
+   시스템 뒤로가기가 오면(popstate) 그 겹을 하나 닫는다.
+   홈(루트)에서는 쌓을 항목이 없으므로 브라우저 기본 동작(앱 종료)이 된다. */
+var __navD = 0, __navSkip = 0, __navMax = 20, __navBusy = 0;
+/* 새로고침해도 이전에 쌓아 둔 히스토리 항목이 남아 있다 → 그 수를 이어받아 바로 정리한다 */
+try {
+  var __navSt = history.state;
+  if (__navSt && typeof __navSt.pnav === 'number' && __navSt.pnav > 0 && __navSt.pnav <= __navMax) {
+    __navD = __navSt.pnav;
+  }
+} catch (e) {}
+function __navPush() {
+  if (__navD >= __navMax) { return; }
+  __navD++;
+  try { history.pushState({ pnav: __navD }, ''); } catch (e) {}
+}
+function __navDrop(n) {
+  n = n || 1;
+  if (__navD <= 0) { return; }
+  if (n > __navD) { n = __navD; }
+  __navD -= n;
+  __navSkip += n;
+  try { history.go(-n); } catch (e) { __navSkip = 0; }
+}
+function __navSyncNow() {
+  var want;
+  try { want = __navState(); } catch (e) { return; }
+  if (typeof want !== 'number' || !isFinite(want) || want < 0) { return; }
+  if (want > __navD) {
+    var n = Math.min(want, __navMax) - __navD;
+    for (var i = 0; i < n; i++) { __navPush(); }
+  } else if (want < __navD) {
+    __navDrop(__navD - want);
+  }
+}
+function __navSync() {
+  if (__navBusy) { return; }
+  __navBusy = 1;
+  var run = function () {
+    __navBusy = 0;
+    try { __navSyncNow(); } catch (e) {}
+  };
+  if (window.Promise) { Promise.resolve().then(run); } else { setTimeout(run, 0); }
+}
+window.addEventListener('popstate', function () {
+  if (__navSkip > 0) { __navSkip--; return; }
+  if (__navD > 0) { __navD--; }
+  try { __navBack(); } catch (e) {}
+  __navSyncNow();
+});
+__navSync();
+
+function __navWatch(el, attrs) {
+  if (!el || !window.MutationObserver) { return; }
+  var mo = new MutationObserver(function () { __navSync(); });
+  mo.observe(el, { attributes: true, attributeFilter: attrs });
+}
+
+/* ── 뒤로가기 상태 ── */
+function __navState() { return (state.tab === 'home') ? 0 : 1; }
+function __navBack() {
+  if (state.tab !== 'home') { setTab('home'); }
+}
+
 })();
 </script>
 
