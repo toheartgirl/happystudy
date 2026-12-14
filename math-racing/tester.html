@@ -8172,7 +8172,7 @@ function buildGates(){
 function startRace(){
   SPEED=speedOf(CFG.speed);
   /* v36: 본게임 차량은 차고의 3D 모델 — 이번 차종·색의 리어뷰 스프라이트를 미리 찍어 둔다 */
-  try{ car3dWarm(CFG.car,colorOf(CFG.color).hex); }catch(e){}
+  try{ car3dWarmAsync(CFG.car,colorOf(CFG.color).hex); }catch(e){}
   /* 도전 코드가 걸려 있으면 그 시드로, 아니면 매판 새 시드 — 결과 화면에 코드로 남는다 */
   var cs=parseInt(CFG.seed,10);
   S.seed=isFinite(cs)?(cs>>>0):Math.floor(Math.random()*1048576);
@@ -8197,6 +8197,11 @@ function startRace(){
   S.ghSamples=[0]; S.ghT=0; S.ghNoRec=false; S.resumeElapsed=null;
   RUNSAVED=false; clearRun();          /* 새 레이스 — 이전 자동 저장은 버린다 */
   GHOST=loadRaceGhost()||{ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };
+  /* 고스트·페이스 차량의 3D 스프라이트도 미리 — 처음 마주칠 때 끊기지 않게 */
+  try{
+    if(paceOn()) car3dWarmAsync('sports',PACE_HEX,null);
+    else if(ghostOn()&&GHOST.data) car3dWarmAsync(GHOST.car||'sports',GHOST.hex||'#ff7ab8','#30c8ff');
+  }catch(e){}
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
   hideGateTip(false);
@@ -11992,6 +11997,21 @@ function car3dWarm(type,hex,tint){
   for(i=0;i<CAR3D.ANG.length;i++){ if(car3dSprite(type,hex,CAR3D.ANG[i],tint)) n++; }
   return n;
 }
+/* 시작할 때: 직진 각도만 바로 찍고, 나머지 각도는 카운트다운 사이에 나눠 찍는다
+   → 첫 프레임이 1초 넘게 멈추는 일 없이 조향 각도가 곷 준비된다 */
+function car3dWarmAsync(type,hex,tint){
+  if(!CAR3D.ok) return 0;
+  var A=CAR3D.ANG, mid=4, n=0, queue=[], i;
+  if(car3dSprite(type,hex,A[mid],tint)) n++;
+  for(i=0;i<A.length;i++) if(i!==mid) queue.push(A[i]);
+  var step=function(){
+    if(!queue.length) return;
+    try{ car3dSprite(type,hex,queue.shift(),tint); }catch(e){ return; }
+    setTimeout(step,24);
+  };
+  setTimeout(step,40);
+  return n;
+}
 /* 조향각에 가장 가까운 스프라이트 — 카메라가 차 뒤에 있으므로 부호를 뒤집는다 */
 function car3dPick(lean){
   var d=clamp(-(lean||0)*CAR3D.YAW,-17,17), A=CAR3D.ANG, best=A[4], bd=1e9, i;
@@ -12528,6 +12548,8 @@ function enterGame(){
     sizeShowcase();
     /* v34: 저장된 진행이 있으면 이어하기 카드를 띄운다 */
     if(!S.resumeOffered){ S.resumeOffered=true; var d=loadRun(); if(d) showSaveCard(d); }
+    /* v36: 홈에서 미리 3D 주행용 렌더러를 만들어 둔다 — 레이스 시작 때 첫 프레임이 끊기지 않게 */
+    setTimeout(function(){ try{ if(CAR3D.ok) car3dStage(); }catch(e){} },900);
   },200);
 }
 function drawShowcase(t){
