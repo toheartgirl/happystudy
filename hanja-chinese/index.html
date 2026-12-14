@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한자·사자성어">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-@font-face{font-family:'Jua';src:url('fonts/jua-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Jua';src:url('fonts/jua-400.woff2') format('woff2'),url('fonts/jua-400.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2'),url('fonts/black-han-sans.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 /* ============================================================
    한자 · 사자성어 · 중국어
    한지(韓紙) 위의 묵서(墨書)와 주인(朱印) — 종이빛 바탕, 먹빛 글씨,
@@ -1717,6 +1717,13 @@ body.entered #app{animation:appIn .5s ease both}
   font-size:12px;font-weight:800;color:var(--ink-2)}
 .exmode button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .exmode-hint{margin:0 0 8px;font-size:10.5px;color:var(--ink-3)}
+.expf{display:flex;flex-direction:column;gap:3px;margin:10px 0 2px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card-2)}
+.expf b{font-size:12.5px}
+.expf span{font-size:11.5px;color:var(--ink-2);line-height:1.45}
+.expf.ok{border-color:rgba(46,125,90,.4);background:rgba(46,125,90,.08)}
+.expf.no{border-color:rgba(178,58,44,.35);background:rgba(178,58,44,.07)}
+.exprac{margin-top:10px}
 .exlisten-text{margin:2px 0 0;font-family:var(--hanja);font-size:17px;color:var(--ink);letter-spacing:.02em}
 .hpos{display:inline-block;margin-left:4px;padding:0 5px;border-radius:5px;background:var(--paper-2);
   color:var(--ink-3);font-size:9.5px;font-weight:750;letter-spacing:0}
@@ -2419,7 +2426,28 @@ body.entered #app{animation:appIn .5s ease both}
       <ul>
         <li>저작권이 만료된 고전과 널리 알려진 성어를 바탕으로 이 앱에서 새로 썼습니다.</li>
       </ul>
-      <p class="src-foot">자료에 잘못된 글자나 뜻이 보이면 알려 주세요. 바로 고칩니다.</p>
+      <h4>라이선스 원문</h4>
+      <ul class="src-links">
+        <li><b>SIL Open Font License 1.1</b> — <a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">openfontlicense.org</a></li>
+        <li><b>CC BY-SA 4.0</b> — <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode.ko" target="_blank" rel="noopener">creativecommons.org/licenses/by-sa/4.0</a></li>
+        <li><b>CC BY 4.0</b> — <a href="https://creativecommons.org/licenses/by/4.0/legalcode.ko" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a></li>
+        <li><b>Unicode License v3</b> — <a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener">unicode.org/license.txt</a></li>
+        <li><b>CC-CEDICT</b> — <a href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">cc-cedict.org</a> (CC BY-SA 4.0)</li>
+      </ul>
+      <h4>개인정보 처리</h4>
+      <ul>
+        <li>회원가입·로그인·서버가 없어요. 이름·전화번호·이메일 같은 개인정보를 받지 않습니다.</li>
+        <li>학습 기록(익힌 글자·즐겨찾기·오답노트·모의고사 성적·연속 학습일)은 <b>이 기기의 저장소(localStorage)</b>에만 남고 밖으로 보내지 않아요.</li>
+        <li>광고·결제·분석 도구를 넣지 않았어요. 위 50px 띠는 광고 자리만 비워 둔 것입니다.</li>
+        <li>중국어 발음은 기기에서 제공하는 음성 합성으로 읽어요(외부 전송 없음).</li>
+        <li>앱을 지우면 학습 기록도 함께 지워져요. 기록을 옮기는 기능은 없습니다.</li>
+      </ul>
+      <h4>검수 기준</h4>
+      <ul>
+        <li><b>읽기 배정</b> — 한국어문회 전체배정한자 1,817자(3급)와 대조. 이 앱은 교육부 기초한자 1,800자를 수록하고, 표기(정자·이체자)가 다른 글자는 같은 글자로 맞춰 확인했습니다.</li>
+        <li><b>쓰기 배정</b> — 급수마다 「두 급수 아래 읽기 배정」 범위에서만 쓰기 문항을 냅니다(6급 150 · 5급 300 · 4급 500 · 준3급 750 · 3급 1,000자).</li>
+      </ul>
+      <p class="src-foot">자료에 잘못된 글자나 뜻이 보이면 알려 주세요. 바로 고칩니다. · <span id="appVer"></span></p>
     </div>
   </div>
 </div>
@@ -2496,7 +2524,10 @@ body.entered #app{animation:appIn .5s ease both}
 <script>
 /* PWA 사본에서만 서비스워커를 켠다 (매니페스트 링크가 있을 때).
    미니앱 사본은 링크가 없어 그대로 파일 하나로 돈다. */
-if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) {
+/* 서비스워커는 GitHub Pages(/happystudy/hanja-chinese/)에서만 등록한다.
+   미니앱·단독 파일 실행에는 sw.js가 없어 404가 나기 때문. */
+if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]') &&
+    location.pathname.indexOf('/happystudy/hanja-chinese/') === 0) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   });
@@ -2504,6 +2535,7 @@ if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]
 </script>
 
 <script src="data-hanja.js"></script>
+<script src="data-official.js"></script>
 <script src="data-yakja.js"></script>
 <script src="data-hsk.js"></script>
 <script src="data-exam.js"></script>
@@ -2544,6 +2576,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
+const APP_VERSION = 'v18';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => { const v = store.get(WRONG_KEY, []); return Array.isArray(v) ? v : []; };
 
@@ -3090,6 +3123,8 @@ function openSrc(){
   w.classList.add('on');
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
+  const verEl = $('#appVer');
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-15 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -3730,7 +3765,7 @@ if ($('#pList')) $('#pList').addEventListener('click', (e) => {
 
 /* ================= 3) 퀴즈 ================= */
 const Q = { mode: 'hun', grade: ALL, queue: [], i: 0, score: 0, wrong: [], locked: false, running: false, mixed: false };
-const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체' };
+const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체', hsk: 'HSK' };
 
 /* 번체↔간체는 급수별로 간체가 다른 글자 수가 달라(8급은 3자뿐)
    한 판을 10문제로 채우기 위해 100자 전체에서 낸다. */
@@ -3746,7 +3781,35 @@ function gradeOf(){ return Q.grade; }
 function makeQuestion(mode, src){
   if (mode === 'idiom') return makeIdiomQ(src);
   if (mode === 'trans') return makeTransQ(src, mode);
+  if (mode === 'hsk') return makeHskWrongQ(src);
   return makeHunQ(src, mode);
+}
+/* HSK 모의고사에서 틀린 단어·문장을 오답노트에서 다시 푼다 */
+function makeHskWrongQ(it){
+  if (!it) return null;
+  if (it.sub === 'arrange' && it.arr) {
+    const answer = it.arr.answer.slice();
+    let chips = shuffled(it.arr.chips.slice());
+    if (answer.length > 1 && chips.join('\u0001') === answer.join('\u0001')) chips = chips.slice(1).concat(chips.slice(0, 1));
+    return {
+      id: it.id, mode: 'hsk', src: it.src,
+      ask: it.ask || '제시어를 알맞은 순서로 놓아 문장을 만드세요.',
+      promptKind: 'text', prompt: it.prompt || '',
+      arrange: { chips: chips, answer: answer },
+      options: [], correct: 0, self: true,
+      tts: '', py: it.py || '', expl: it.expl || ''
+    };
+  }
+  const w = HSK.find((x) => x.w === it.src) || { w: it.src, py: '', mean: it.correct || '', lv: 3 };
+  const pool = hskPool(w.lv || 3).filter((x) => x.mean !== w.mean);
+  const opts = hskMeaningOpts(w, pool, 4);
+  return {
+    id: it.id, mode: 'hsk', src: w.w,
+    ask: '다음 단어의 뜻은?', promptKind: 'text', prompt: w.w + '  ' + w.py,
+    options: opts, correct: opts.findIndex((o) => o.label === w.mean),
+    tts: w.w, py: w.py,
+    expl: w.w + ' (' + w.py + ') — ' + w.mean
+  };
 }
 function makeHunQ(h, mode){
   const pool = hanjaPool().filter((x) => x.trad !== h.trad);
@@ -3853,7 +3916,8 @@ function selectMode(m, silent){
     renderRaceSetup();
     return;
   }
-  hint.textContent = m === 'idiom' ? '사자성어 50개 전체에서 냅니다.'
+  hint.textContent = m === 'hsk' ? 'HSK 모의고사에서 틀린 단어·문장을 다시 풉니다.'
+    : m === 'idiom' ? '사자성어 50개 전체에서 냅니다.'
     : (m === 'trans' ? '번체와 간체가 다른 ' + HANJA.filter((h) => h.trad !== h.simp).length + '자 전체에서 냅니다.' : '');
   hint.hidden = (m === 'hun');
   renderBest();
@@ -5816,26 +5880,46 @@ const HSK_LEVELS = {
   2: { n: 60, min: 60, pass: 180, total: 300, parts: [['듣기', 25], ['독해', 25], ['쓰기', 10]] },
   3: { n: 70, min: 83, pass: 180, total: 300, parts: [['듣기', 30], ['독해', 30], ['쓰기', 10]] }
 };
-const HJE = { tab: 'hanja', lv: '8급', st: null, timer: null, sheet: false, mode: 'pbt', plays: {} };
+const HJE = { tab: 'hanja', lv: '8급', st: null, timer: null, sheet: false, mode: 'pbt', practice: false };
 
 /* ---------- 소재 ---------- */
 const EXD = window.HJ_EXAM || { anto: [], syn: [], parts: [], arrange: [] };
-const ALLH = HANJA.slice();
+/* 어문회 배정표에는 있으나 교육부 1,800자에는 없던 글자 — 시험 출제 범위에만 더한다.
+   1,800자 학습 화면(그리드·카드)은 그대로 두고, 급수 시험의 읽기·쓰기 범위만 공식 1,817자에 맞춘다. */
+const HANJA_EXTRA = (window.HJ_OFFICIAL_EXTRA || []).slice();
+const HANJA_ALL = HANJA.concat(HANJA_EXTRA);
+const ALLH = HANJA_ALL.slice();
 const EUM_GROUP = {};
 ALLH.forEach((h) => { (EUM_GROUP[h.eum] = EUM_GROUP[h.eum] || []).push(h); });
 /* 한국어문회 약자 — 중국 간체자(simp)와 따로 둔다. 같은 글자라도 약자와 간체자가 다를 수 있다. */
 const YAKJA = {};
 (window.HJ_YAKJA || []).forEach((p) => { if (p && p[0] && p[1] && p[0] !== p[1]) YAKJA[p[0]] = p[1]; });
 const YAKJA_PAIRS = (window.HJ_YAKJA || []).filter((p) => p && p[0] && p[1] && p[0] !== p[1]);
+/* 한국어문회 공식 배정 범위 (data-official.js — gen_official_scope.py 생성)
+   · 읽기: 급수배정 전체배정한자와 대조한 앱 수록 현황
+   · 쓰기: 「쓰기 배정한자는 한두 급수 아래의 읽기 배정한자」 규칙으로 뽑은 급수별 쓰기 범위 */
+const HJ_OFFICIAL = window.HJ_OFFICIAL || { read: {}, write: {} };
+function hjWriteInfo(lv) {
+  const w = HJ_OFFICIAL.write && HJ_OFFICIAL.write[lv];
+  return w && w.chars && w.chars.length ? w : null;
+}
+/* 쓰기 문항은 공식 쓰기 배정 범위 안에서만 낸다(읽기 배정 전체에서 내지 않는다) */
+function hjWritePool(lv) {
+  const w = hjWriteInfo(lv);
+  if (!w) return [];
+  const set = {};
+  w.chars.forEach((c) => { set[c] = 1; });
+  return HANJA_ALL.filter((h) => set[h.trad]);
+}
 
 function hjPool(lv) {
   const upto = HJ_CUT[lv] === undefined ? HJ_G2.length - 1 : HJ_CUT[lv];
-  const p = HANJA.filter((h) => {
-    let i = HJ_G2.indexOf(h.g2 || h.grade);
-    if (i < 0) i = HJ_G2.length - 1;   // 특급 표기 등 사다리 밖 글자는 가장 높은 급수로 본다
+  const p = HANJA_ALL.filter((h) => {
+    const i = HJ_G2.indexOf(h.g2 || h.grade);
+    if (i < 0) return false;          // 특급·특급Ⅱ는 8급~3급 배정 범위 밖이다
     return i <= upto;
   });
-  return p.length >= 40 ? p : HANJA.slice();
+  return p.length >= 40 ? p : HANJA_ALL.slice();
 }
 function takeUsed(pool, used) {
   for (let k = 0; k < 80; k++) {
@@ -5859,8 +5943,49 @@ function glyphOpts(correct, pool, n) {
     shuffled(pool).map((h) => ({ label: h.trad, glyph: true })), n);
 }
 function meanOpts(correct, pool, n) {
-  return uniqOpts({ label: hunEum(correct) },
-    shuffled(pool).map((h) => ({ label: hunEum(h) })), n);
+  const label = hunEum(correct);
+  let cands = shuffled(pool).filter((h) => h.hun !== correct.hun).map((h) => ({ label: hunEum(h) }));
+  const opts = uniqOpts({ label: label }, cands, n);
+  if (opts.length >= n) return opts;
+  const all = uniqOpts({ label: label }, shuffled(pool).map((h) => ({ label: hunEum(h) })), n);
+  if (all.length >= n) return all;
+  /* 그래도 모자라면 다른 급수 글자에서 채운다(4지선다 보장) */
+  return uniqOpts({ label: label }, shuffled(HANJA_ALL).map((h) => ({ label: hunEum(h) })), n);
+}
+/* 급수 범위 검수용 — 풀 안 글자만으로 된 재료만 쓴다 */
+function poolSet(pool) {
+  const s = {};
+  pool.forEach((h) => { s[h.trad] = 1; });
+  return s;
+}
+function charsIn(text, set) {
+  const a = Array.from(String(text || ''));
+  return a.length > 0 && a.every((c) => set[c]);
+}
+function pairWords(pairs, set) {
+  const out = [];
+  pairs.forEach((x) => {
+    if (!charsIn(x[0] + x[2], set)) return;
+    out.push({ hanja: x[0], ko: x[1] });
+    out.push({ hanja: x[2], ko: x[3] });
+  });
+  return out;
+}
+function termWords(set) {
+  return TERMS.filter((t) => charsIn(t.trad, set)).map((t) => ({ hanja: t.trad, ko: t.ko }));
+}
+/* 한글 독음 (한자) 형식 — 같은 뜻의 선택지가 섞이지 않게 한다 */
+function wordOpts(correct, cands, n) {
+  const out = [{ label: correct.ko + ' (' + correct.hanja + ')' }];
+  const seen = {};
+  seen[correct.ko] = 1;
+  for (const c of shuffled(cands)) {
+    if (out.length >= n) break;
+    if (seen[c.ko] || c.hanja === correct.hanja) continue;
+    seen[c.ko] = 1;
+    out.push({ label: c.ko + ' (' + c.hanja + ')' });
+  }
+  return shuffled(out);
 }
 
 /* ---------- 한자급수 문항 ---------- */
@@ -5880,9 +6005,10 @@ function qReading(pool, used) {
   }
   if (!h) return qHun(pool, used);
   used['r:' + w.hanja] = 1;
-  const others = shuffled(pool.filter((x) => x.krWords.some((s) => { const p = kwPair(s); return p && p.ko !== w.ko; })))
-    .slice(0, 3)
-    .map((x) => { const p = x.krWords.map(kwPair).filter(Boolean).find((y) => y.ko !== w.ko); return { label: p.ko }; });
+  /* 보기 4개를 반드시 채운다 — 같은 독음이 겹쳐 3개로 줄지 않게 라벨을 모아 둔다 */
+  const labelSet = {};
+  pool.forEach((x) => x.krWords.map(kwPair).filter(Boolean).forEach((p) => { if (p.ko !== w.ko) labelSet[p.ko] = 1; }));
+  const others = shuffled(Object.keys(labelSet)).map((k) => ({ label: k }));
   const opts = uniqOpts({ label: w.ko }, others, 4);
   return {
     type: '독음', ask: '다음 한자어의 읽기로 알맞은 것은?',
@@ -5893,7 +6019,15 @@ function qReading(pool, used) {
   };
 }
 function qHun(pool, used) {
-  const h = takeUsed(pool, used);
+  /* 같은 글자·같은 훈음이 한 시험에 두 번 나오지 않게 한다(보기 없는 되풀이 방지) */
+  let h = null;
+  for (let k = 0; k < 60; k++) {
+    const c = takeUsed(pool, used);
+    if (!used['q:' + c.trad] && !used['qh:' + c.hun]) { h = c; break; }
+  }
+  if (!h) h = takeUsed(pool, used);
+  used['q:' + h.trad] = 1;
+  used['qh:' + h.hun] = 1;
   if (Math.random() < 0.3) {
     const opts = glyphOpts(h, pool, 4);
     return {
@@ -5912,38 +6046,45 @@ function qHun(pool, used) {
   };
 }
 function qAnto(pool, used) {
-  let cands = EXD.anto.filter((x) => !used['an:' + x[0] + x[2]]);
-  if (!cands.length) return qHun(pool, used);
+  /* 선택한 급수 범위를 넘는 글자가 든 짝은 내지 않는다(공식 출제 범위 검수) */
+  const set = poolSet(pool);
+  const pairs = EXD.anto.filter((x) => charsIn(x[0] + x[2], set));
+  if (!pairs.length) return qHun(pool, used);
+  let cands = pairs.filter((x) => !used['an:' + x[0] + x[2]]);
+  if (!cands.length) cands = pairs;
   const p = cands[(Math.random() * cands.length) | 0];
   used['an:' + p[0] + p[2]] = 1;
   const flip = Math.random() < 0.5;
-  const a = flip ? [p[2], p[3]] : [p[0], p[1]];
-  const b = flip ? [p[0], p[1]] : [p[2], p[3]];
-  const others = shuffled(EXD.anto).filter((x) => x !== p).slice(0, 3)
-    .map((x) => ({ label: (Math.random() < 0.5 ? x[2] : x[0]) + ' (' + (Math.random() < 0.5 ? x[2] : x[0]) + ')' }));
-  const correct = b[1] + ' (' + b[0] + ')';
-  const opts = uniqOpts({ label: correct }, others, 4);
+  const a = flip ? { hanja: p[2], ko: p[3] } : { hanja: p[0], ko: p[1] };
+  const b = flip ? { hanja: p[0], ko: p[1] } : { hanja: p[2], ko: p[3] };
+  const candsW = pairWords(pairs, set).concat(termWords(set));
+  const correct = b.ko + ' (' + b.hanja + ')';
+  const opts = wordOpts(b, candsW, 4);
   return {
     type: '반의어', ask: '밑줄 친 말의 반의어(상대어)로 알맞은 것은?',
-    prompt: a[1] + ' (' + a[0] + ')', promptKind: 'text',
+    prompt: a.ko + ' (' + a.hanja + ')', promptKind: 'text',
     options: opts, correct: opts.findIndex((o) => o.label === correct),
-    expl: a[1] + '(' + a[0] + ') ↔ ' + b[1] + '(' + b[0] + ')'
+    expl: a.ko + '(' + a.hanja + ') ↔ ' + b.ko + '(' + b.hanja + ')'
   };
 }
 function qSyn(pool, used) {
-  let cands = EXD.syn.filter((x) => !used['sy:' + x[0] + x[2]]);
-  if (!cands.length) return qHun(pool, used);
+  const set = poolSet(pool);
+  const pairs = EXD.syn.filter((x) => charsIn(x[0] + x[2], set));
+  if (!pairs.length) return qHun(pool, used);
+  let cands = pairs.filter((x) => !used['sy:' + x[0] + x[2]]);
+  if (!cands.length) cands = pairs;
   const p = cands[(Math.random() * cands.length) | 0];
   used['sy:' + p[0] + p[2]] = 1;
-  const correct = p[3] + ' (' + p[2] + ')';
-  const others = shuffled(EXD.syn).filter((x) => x !== p).slice(0, 3)
-    .map((x) => ({ label: x[3] + ' (' + x[2] + ')' }));
-  const opts = uniqOpts({ label: correct }, others, 4);
+  const ask = { hanja: p[0], ko: p[1] };
+  const ans = { hanja: p[2], ko: p[3] };
+  const candsW = pairWords(pairs, set).concat(termWords(set));
+  const correct = ans.ko + ' (' + ans.hanja + ')';
+  const opts = wordOpts(ans, candsW, 4);
   return {
     type: '동의어', ask: '밑줄 친 말과 뜻이 같은 것은?',
-    prompt: p[1] + ' (' + p[0] + ')', promptKind: 'text',
+    prompt: ask.ko + ' (' + ask.hanja + ')', promptKind: 'text',
     options: opts, correct: opts.findIndex((o) => o.label === correct),
-    expl: p[1] + '(' + p[0] + ') = ' + p[3] + '(' + p[2] + ')'
+    expl: ask.ko + '(' + ask.hanja + ') = ' + ans.ko + '(' + ans.hanja + ')'
   };
 }
 function qIdiom(pool, used) {
@@ -5970,12 +6111,14 @@ function qIdiom(pool, used) {
   };
 }
 function qMeaning(pool, used) {
-  const terms = TERMS.filter((t) => t.trad && t.mean && !used['tm:' + t.trad]);
+  const set = poolSet(pool);
+  const terms = TERMS.filter((t) => t.trad && t.mean && charsIn(t.trad, set) && !used['tm:' + t.trad]);
   if (!terms.length) return qHun(pool, used);
   const t = terms[(Math.random() * terms.length) | 0];
   used['tm:' + t.trad] = 1;
   const correct = t.mean;
-  const others = shuffled(terms).filter((x) => x.mean !== t.mean).slice(0, 3).map((x) => ({ label: x.mean }));
+  let others = shuffled(terms).filter((x) => x.mean !== t.mean && !meanConflict(t.mean, x.mean)).map((x) => ({ label: x.mean }));
+  if (others.length < 3) others = shuffled(terms).filter((x) => x.mean !== t.mean).map((x) => ({ label: x.mean }));
   const opts = uniqOpts({ label: correct }, others, 4);
   return {
     type: '뜻풀이', ask: '다음 한자어의 뜻으로 알맞은 것은?', prompt: t.trad + ' (' + t.ko + ')', promptKind: 'text',
@@ -5984,12 +6127,15 @@ function qMeaning(pool, used) {
   };
 }
 function qHomo(pool, used) {
-  let cands = pool.filter((h) => (EUM_GROUP[h.eum] || []).some((x) => x.trad !== h.trad && x.hun !== h.hun) && !used[h.trad]);
-  if (!cands.length) cands = pool.filter((h) => (EUM_GROUP[h.eum] || []).some((x) => x.trad !== h.trad && x.hun !== h.hun));
+  const hasMate = (h) => pool.some((x) => x.trad !== h.trad && x.eum === h.eum && x.hun !== h.hun);
+  let cands = pool.filter((h) => hasMate(h) && !used[h.trad]);
+  if (!cands.length) cands = pool.filter(hasMate);
   if (!cands.length) return qHun(pool, used);
   const h = cands[(Math.random() * cands.length) | 0];
   used[h.trad] = 1;
-  const same = (EUM_GROUP[h.eum] || []).filter((x) => x.trad !== h.trad && x.hun !== h.hun);
+  /* 정답도 선택한 급수 범위 안에서 고른다 */
+  const same = pool.filter((x) => x.trad !== h.trad && x.eum === h.eum && x.hun !== h.hun);
+  if (!same.length) return qHun(pool, used);
   const pick = same[(Math.random() * same.length) | 0];
   const opts = glyphOpts(pick, pool.filter((x) => x.eum !== h.eum), 4);
   return {
@@ -6023,8 +6169,10 @@ function qYakja(pool, used) {
   used[p[0]] = 1;
   used['y:' + p[0]] = 1;
   const answer = p[1];
-  const others = shuffled(YAKJA_PAIRS).filter((x) => x[1] !== answer && x[0] !== p[0])
-    .slice(0, 6).map((x) => ({ label: x[1], glyph: true }));
+  /* 오답도 같은 급수 글자의 약자에서 먼저 고른다(범위 밖 글자가 섞이지 않게) */
+  let near = YAKJA_PAIRS.filter((x) => x[1] !== answer && x[0] !== p[0] && inPool[x[0]]);
+  if (near.length < 3) near = YAKJA_PAIRS.filter((x) => x[1] !== answer && x[0] !== p[0]);
+  const others = shuffled(near).slice(0, 8).map((x) => ({ label: x[1], glyph: true }));
   const opts = uniqOpts({ label: answer, glyph: true }, others, 4);
   return {
     type: '약자', ask: '다음 정자의 약자(略字)로 알맞은 것은?',
@@ -6065,7 +6213,14 @@ function qLength(pool, used) {
    · 쓰기 : 뜻·음을 보고 기억해서 쓴다(가이드 가림)
    · 필순 : 제시된 글자를 획순에 맞춰 따라 쓴다(가이드 보임) */
 function qWrite(pool, used, isOrder) {
-  const h = takeUsed(pool, used);
+  /* 같은 글자를 두 번 쓰게 하지 않는다(필순·쓰기 공통) */
+  let h = null;
+  for (let k = 0; k < 60; k++) {
+    const c = takeUsed(pool, used);
+    if (!used['wq:' + c.trad]) { h = c; break; }
+  }
+  if (!h) h = takeUsed(pool, used);
+  used['wq:' + h.trad] = 1;
   return {
     type: isOrder ? '필순' : '쓰기',
     ask: isOrder ? '제시된 한자를 첫 획부터 획순에 맞춰 써 보세요.' : '뜻과 음에 맞는 한자를 써 보세요.',
@@ -6078,6 +6233,9 @@ function qWrite(pool, used, isOrder) {
 }
 function buildHanjaExam(lv) {
   const info = HJ_LEVELS[lv], pool = hjPool(lv), used = {}, qs = [];
+  /* 쓰기·필순은 다른 유형이다 — 쓰기는 공식 쓰기 배정 범위, 필순은 제시 글자를 따라 쓰므로 읽기 범위 */
+  const wpool = hjWritePool(lv);
+  const writePool = wpool.length >= 20 ? wpool : pool;
   EX_POOL_CHARS = {};
   pool.forEach((h) => { EX_POOL_CHARS[h.trad] = 1; });
   info.types.forEach(([type, n]) => {
@@ -6093,7 +6251,7 @@ function buildHanjaExam(lv) {
       else if (type === '부수') q = qRadical(pool, used);
       else if (type === '약자') q = qYakja(pool, used);
       else if (type === '장단음') q = qLength(pool, used);
-      else if (type === '쓰기') q = qWrite(pool, used, false);
+      else if (type === '쓰기') q = qWrite(writePool, used, false);
       else if (type === '필순') q = qWrite(pool, used, true);
       else q = qHun(pool, used);
       qs.push(q);
@@ -6121,7 +6279,21 @@ function hskTake(pool, used) {
   }
   return pool[(Math.random() * pool.length) | 0];
 }
+/* 다의어 검수 — 한 단어의 뜻이 여러 갈래일 때 다른 단어의 뜻과 겹치면
+   복수 정답 시비가 생긴다. 뜻을 쉼표로 나눠 같은 갈래가 겹치는 선택지는 뺀다. */
+function meanSenses(text) {
+  return String(text || '').split(/[,;/·]/).map((x) => x.trim()).filter((x) => x.length > 0);
+}
+function meanConflict(a, b) {
+  const A = meanSenses(a), B = meanSenses(b);
+  return A.some((x) => B.some((y) => x === y || (x.length > 1 && y.length > 1 && (x.indexOf(y) === 0 || y.indexOf(x) === 0))));
+}
 function hskMeaningOpts(w, pool, n) {
+  const clean = shuffled(pool).filter((x) => x.mean !== w.mean && !meanConflict(w.mean, x.mean))
+    .map((x) => ({ label: x.mean }));
+  const opts = uniqOpts({ label: w.mean }, clean, n);
+  if (opts.length >= n) return opts;
+  /* 겹치지 않는 뜻이 모자라면 겹침을 느슨하게 한 번 더 (4지선다 보장) */
   return uniqOpts({ label: w.mean }, shuffled(pool).filter((x) => x.mean !== w.mean).map((x) => ({ label: x.mean })), n);
 }
 function hskWordOpts(w, pool, n) {
@@ -6129,10 +6301,10 @@ function hskWordOpts(w, pool, n) {
 }
 function qHskListenMean(pool, used) {
   const w = hskTake(pool, used);
-  const opts = hskMeaningOpts(w, pool, 3);
+  const opts = hskMeaningOpts(w, pool, 4);
   return {
     part: '듣기', type: '듣기', ask: '듣고 뜻이 맞는 것을 고르세요.', prompt: '🔊', promptKind: 'listen',
-    listen: w.w, listenPy: w.py, poly: hasPoly(w.w),
+    listen: w.w, listenPy: w.py, poly: hasPoly(w.w), word: w.w, mean: w.mean,
     options: opts, correct: opts.findIndex((o) => o.label === w.mean),
     expl: w.w + ' (' + w.py + ') — ' + w.mean
   };
@@ -6140,10 +6312,10 @@ function qHskListenMean(pool, used) {
 function qHskListenWord(pool, used) {
   let w = hskTake(pool, used), tries = 0;
   while (!w.ex && tries++ < 30) w = hskTake(pool, used);
-  const opts = hskWordOpts(w, pool, 3);
+  const opts = hskWordOpts(w, pool, 4);
   return {
     part: '듣기', type: '듣기', ask: '문장을 듣고, 들은 단어를 고르세요.', prompt: '🔊', promptKind: 'listen',
-    listen: w.ex || w.w, listenPy: w.exPy || w.py, poly: hasPoly(w.w),
+    listen: w.ex || w.w, listenPy: w.exPy || w.py, poly: hasPoly(w.w), word: w.w, mean: w.mean,
     options: opts, correct: opts.findIndex((o) => o.label === w.w),
     expl: w.ex + ' — ' + w.w + ' (' + w.py + ') ' + w.mean
   };
@@ -6154,7 +6326,7 @@ function qHskReadBlank(pool, used) {
   const opts = hskWordOpts(w, pool, 4);
   return {
     part: '독해', type: '독해', ask: '빈칸에 알맞은 단어를 고르세요.', prompt: (w.cloze || w.ex || ''), promptKind: 'sent',
-    options: opts, correct: opts.findIndex((o) => o.label === w.w),
+    options: opts, correct: opts.findIndex((o) => o.label === w.w), word: w.w, mean: w.mean,
     expl: (w.ex || '') + ' — ' + w.w + ' (' + w.py + ') ' + w.mean
   };
 }
@@ -6163,7 +6335,7 @@ function qHskReadMean(pool, used) {
   const opts = hskMeaningOpts(w, pool, 4);
   return {
     part: '독해', type: '독해', ask: '다음 단어의 뜻으로 알맞은 것은?', prompt: w.w + '  ' + w.py, promptKind: 'text',
-    options: opts, correct: opts.findIndex((o) => o.label === w.mean),
+    options: opts, correct: opts.findIndex((o) => o.label === w.mean), word: w.w, mean: w.mean,
     expl: w.w + ' (' + w.py + ') — ' + w.mean
   };
 }
@@ -6190,7 +6362,9 @@ function qHskWriteChar(pool, used) {
   let near = shuffled(pool).filter((x) => x.w !== w.w && pyPlain(x.py).indexOf(plain) === 0);
   let same = shuffled(pool).filter((x) => x.w !== w.w && pyPlain(x.py).slice(0, 2) === head && near.indexOf(x) === -1);
   let rest = shuffled(pool).filter((x) => x.w !== w.w && near.indexOf(x) === -1 && same.indexOf(x) === -1);
-  const pick = [w].concat(near.slice(0, 1), same.slice(0, 2), rest.slice(0, 2));
+  const seenW = {}; seenW[w.w] = 1;
+  const pick = [w];
+  near.concat(same, rest).forEach((x) => { if (pick.length < 4 && !seenW[x.w]) { seenW[x.w] = 1; pick.push(x); } });
   const opts = shuffled(pick).map((x) => ({ label: x.w, glyph: true, pyPlain: pyPlain(x.py) }));
   const hsStrokes = Array.from(w.w).reduce((a, ch) => {
     const h = HANJA.find((x) => x.trad === ch);
@@ -6216,10 +6390,22 @@ function qHskParts(used) {
   };
 }
 function qHskArrange(used) {
-  const a = EXD.arrange[(Math.random() * EXD.arrange.length) | 0];
+  /* 한 시험 안에서 같은 문장이 다시 나오지 않게 하고, 보기는 정답 순서와 다르게 섞는다 */
+  let a = null;
+  for (let k = 0; k < 40; k++) {
+    const c = EXD.arrange[(Math.random() * EXD.arrange.length) | 0];
+    if (!used['ar:' + c.s]) { a = c; break; }
+  }
+  if (!a) a = EXD.arrange[(Math.random() * EXD.arrange.length) | 0];
+  used['ar:' + a.s] = 1;
+  const answer = a.chips.slice();
+  let chips = shuffled(answer);
+  if (answer.length > 1 && chips.join('\u0001') === answer.join('\u0001')) {
+    chips = chips.slice(1).concat(chips.slice(0, 1));
+  }
   return {
     part: '쓰기', type: '쓰기', ask: '제시어를 알맞은 순서로 놓아 문장을 만드세요.', prompt: a.py, promptKind: 'text',
-    arrange: { chips: a.chips.slice(), answer: a.chips.slice() },
+    arrange: { chips: chips, answer: answer },
     options: [], correct: 0, self: true,
     expl: a.s + ' · ' + a.w
   };
@@ -6271,6 +6457,13 @@ function examSetup() {
       '<p class="exmode-hint">' + (HJE.mode === 'pbt'
         ? 'PBT: 쓰기 문항을 손으로 쓰고 스스로 채점해요.'
         : 'IBT: 쓰기 문항에 병음을 입력해 한자를 골라요.') + '</p>') +
+    '<div class="exmode exprac" role="group" aria-label="응시 모드">' +
+      '<button data-exprac="real" aria-pressed="' + (!HJE.practice) + '">실전 모의고사</button>' +
+      '<button data-exprac="practice" aria-pressed="' + (!!HJE.practice) + '">연습 모드</button>' +
+    '</div>' +
+    '<p class="exmode-hint">' + (HJE.practice
+      ? '연습: 문제를 풀면 바로 정답·해설을 보여 줘요. IBT는 병음 후보 보기도 쓸 수 있어요.'
+      : '실전: 시험이 끝난 뒤에만 정답·해설을 확인해요.') + '</p>' +
     '<div class="chips" id="exLvChips" role="group" aria-label="급수">' + chips + '</div>' +
     '<div class="exinfo">' +
       '<div class="exinfo-top"><b>' + (isH ? lv + ' 모의고사' : 'HSK ' + lv + '급') + '</b>' +
@@ -6285,7 +6478,8 @@ function examSetup() {
       '<li><span>' + esc(x.level) + '</span><b>' + esc(x.label) + '</b><span>' + (x.pass ? '합격' : '불합격') + '</span>' +
       '<span>' + esc(x.date) + '</span></li>').join('') + '</ul>' : '') +
     '<div class="exnote">' + (isH
-      ? '· 한국어문회 출제기준과 같은 문항 수·시간·유형으로 내요.<br>· 쓰기 30문항은 손으로 쓰고 스스로 채점해요. 필순은 따로 표시돼요.<br>· 2급~8급은 70% 이상, 1급 이상은 80% 이상이면 합격이에요.'
+      ? '· 한국어문회 출제기준과 같은 문항 수·시간·유형으로 내요.<br>· 쓰기 30문항은 손으로 쓰고 스스로 채점해요. 필순은 따로 표시돼요.<br>· 2급~8급은 70% 이상, 1급 이상은 80% 이상이면 합격이에요.' +
+        (hjWriteInfo(lv) ? '<br>· 쓰기 배정 ' + hjWriteInfo(lv).n + '자(' + hjWriteInfo(lv).from + ' 읽기 배정) 가운데 ' + hjWritePool(lv).length + '자로 쓰기 문항을 내요.' : '')
       : '· 2026-12-13 시행 신 HSK 3.0 구성(듣기·독해·쓰기)을 따라요.<br>· 2급 쓰기: 부건 5 + 병음→한자 5 · 3급 쓰기: 병음→한자 5 + 제시어로 문장 5<br>· 듣기는 실제처럼 두 번까지 다시 들을 수 있어요.<br>· 합격선은 HSK 3.0 기준(1급 120/200, 2·3급 180/300)이에요.') + '</div>' +
     '<button class="bigbtn" id="exGo">모의고사 시작</button>'
   );
@@ -6297,6 +6491,10 @@ function examSetup() {
   });
   $$('#trBody [data-exmode]').forEach((b) => b.addEventListener('click', () => {
     HJE.mode = b.dataset.exmode;
+    examSetup();
+  }));
+  $$('#trBody [data-exprac]').forEach((b) => b.addEventListener('click', () => {
+    HJE.practice = b.dataset.exprac === 'practice';
     examSetup();
   }));
   $$('#trBody [data-extab]').forEach((b) => b.addEventListener('click', () => {
@@ -6315,9 +6513,11 @@ function examStart() {
   const qs = isH ? buildHanjaExam(lv) : buildHskExam(parseInt(lv, 10));
   HJE.st = {
     kind: isH ? 'hanja' : 'hsk', level: lv, info: info, qs: qs, ans: qs.map(() => null),
-    i: 0, endAt: Date.now() + info.min * 60000, submitted: false, mode: HJE.mode
+    i: 0, endAt: Date.now() + info.min * 60000, submitted: false, mode: HJE.mode,
+    practice: !!HJE.practice,
+    /* 문항별 상태 — 듣기 재생 횟수·자동 재생 여부·쓴 글씨·입력한 병음 (이동해도 유지) */
+    plays: {}, autoSeen: {}, draw: {}, typed: {}
   };
-  HJE.plays = {};
   if (HJE.timer) clearInterval(HJE.timer);
   HJE.timer = setInterval(exTick, 1000);
   touchStreak();
@@ -6382,6 +6582,11 @@ function exRender() {
     '<p class="exask">' + esc(q.ask) + '</p>' +
     promptHtml +
     bodyHtml +
+    ((HJE.st.practice && ans && ans.done && (!q.write || (q.pywrite && st.mode === 'ibt'))) ? (function () {
+      const g = exGradeQuestion(q, ans, st.mode);
+      return '<div class="expf ' + (g.ok ? 'ok' : 'no') + '"><b>' + (g.ok ? '✓ 정답이에요' : '✕ 아쉬워요') + '</b>' +
+        (q.expl ? '<span>' + esc(q.expl) + '</span>' : '') + '</div>';
+    })() : '') +
     '<div class="exnav">' +
       '<button id="exPrev"' + (st.i === 0 ? ' disabled' : '') + '>‹ 이전</button>' +
       '<button id="exNext" class="primary">' + (st.i === n - 1 ? '답안 내기' : '다음 ›') + '</button>' +
@@ -6401,7 +6606,8 @@ function exRender() {
   }
   if (q.promptKind === 'listen') {
     $('#exPlay').addEventListener('click', () => exPlay(q));
-    setTimeout(() => exPlay(q), 350);
+    st.autoSeen = st.autoSeen || {};
+    if (!st.autoSeen[st.i]) { st.autoSeen[st.i] = 1; setTimeout(() => exPlay(q), 350); }
     exPlayState();
   }
   if (penWrite) exBindWrite(q);
@@ -6419,9 +6625,10 @@ function exPlay(q) {
   if (!q.listen) return;
   const st = HJE.st;
   if (!st) return;
-  const used = HJE.plays[st.i] || 0;
+  st.plays = st.plays || {};
+  const used = st.plays[st.i] || 0;
   if (used >= EX_LISTEN_MAX) return;
-  HJE.plays[st.i] = used + 1;
+  st.plays[st.i] = used + 1;
   TTS.speak(q.listen, null, q.listenPy || '');
   exPlayState();
 }
@@ -6430,7 +6637,8 @@ const EX_LISTEN_MAX = 2;
 function exPlayState() {
   const btn = $('#exPlay'), lab = $('#exPlayN');
   if (!btn || !HJE.st) return;
-  const left = Math.max(0, EX_LISTEN_MAX - (HJE.plays[HJE.st.i] || 0));
+  const used = (HJE.st.plays && HJE.st.plays[HJE.st.i]) || 0;
+  const left = Math.max(0, EX_LISTEN_MAX - used);
   btn.disabled = left <= 0;
   if (lab) lab.textContent = left > 0 ? '다시 듣기 (' + left + '회)' : '듣기 횟수를 모두 썼어요';
 }
@@ -6457,8 +6665,20 @@ function exBindWrite(q) {
   const cv = $('#exCanvas');
   if (!cv) return;
   const ctx = cv.getContext('2d');
+  const st = HJE.st;
   ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.strokeStyle = getComputedStyle(document.body).color || '#222';
   let drawing = false;
+  /* 이동해 돌아와도 쓴 글씨가 남게 문항마다 dataURL로 담아 둔다 */
+  st.draw = st.draw || {};
+  const saveDraw = () => { try { st.draw[st.i] = cv.toDataURL('image/png'); } catch (e) {} };
+  const restoreDraw = () => {
+    const data = st.draw[st.i] || (st.ans[st.i] && st.ans[st.i].draw);
+    if (!data) return;
+    const img = new Image();
+    img.onload = () => { try { ctx.drawImage(img, 0, 0, cv.width, cv.height); } catch (e) {} };
+    img.src = data;
+  };
+  restoreDraw();
   const pos = (e) => {
     const r = cv.getBoundingClientRect();
     const t = e.touches ? e.touches[0] : e;
@@ -6466,7 +6686,7 @@ function exBindWrite(q) {
   };
   const start = (e) => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
   const move = (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-  const end = () => { drawing = false; };
+  const end = () => { if (drawing) saveDraw(); drawing = false; };
   cv.addEventListener('pointerdown', start);
   cv.addEventListener('pointermove', move);
   cv.addEventListener('pointerup', end);
@@ -6479,17 +6699,18 @@ function exBindWrite(q) {
   });
   $('#exClear').addEventListener('click', () => {
     ctx.clearRect(0, 0, cv.width, cv.height);
+    delete st.draw[st.i];
   });
   $('#exMarkO').addEventListener('click', () => exAnswered(q, 1, { mark: 1 }));
   $('#exMarkX').addEventListener('click', () => exAnswered(q, 0, { mark: 0 }));
 }
 /* HSK 쓰기 — 병음 입력칸 + 후보 한자 (IBT 방식) */
 function exPyWriteHtml(q, ans) {
-  const w = q.pywrite;
+  /* 정답 병음을 예시로 보여 주면 답이 그대로 노출된다 — 성조·입력 규칙만 안내한다 */
   return '<div class="expy">' +
     '<div class="expy-row">' +
-      '<input id="exPyIn" class="expy-in" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음 입력 (예: ' + esc(w.plain) + ')" aria-label="병음 입력">' +
-      '<button id="exPyShow" type="button" class="expy-show">후보 보기</button>' +
+      '<input id="exPyIn" class="expy-in" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음 입력 (성조 없이, ü는 v로)" aria-label="병음 입력">' +
+      (HJE.st && HJE.st.practice ? '<button id="exPyShow" type="button" class="expy-show">후보 보기</button>' : '') +
     '</div>' +
     '<p class="expy-hint" id="exPyHint">알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요.</p>' +
     '<div class="exopts glyphs expy-opts" id="exPyOpts" hidden></div>' +
@@ -6498,12 +6719,12 @@ function exPyWriteHtml(q, ans) {
 }
 function exBindPyWrite(q) {
   const st = HJE.st;
-  const w = q.pywrite;
   const inp = $('#exPyIn'), box = $('#exPyOpts'), hint = $('#exPyHint');
   if (!inp || !box) return;
   const cur = st.ans[st.i] || null;
   const pool = hskPool(parseInt(st.level, 10));
-  const correctWord = w.word;
+  st.typed = st.typed || {};
+  /* 입력한 병음과 상관없이 정답 단어를 후보에 끼워 넣지 않는다(예전 동작이 답을 노출했다) */
   const draw = (all) => {
     const plain = pyPlain(inp.value);
     let words = [];
@@ -6511,13 +6732,14 @@ function exBindPyWrite(q) {
       words = q.options.map((o) => o.label);
     } else {
       if (!plain) { box.hidden = true; return; }
-      words = pool.filter((x) => pyPlain(x.py).indexOf(plain) === 0).slice(0, 6).map((x) => x.w);
+      const hit = pool.filter((x) => pyPlain(x.py).indexOf(plain) === 0);
+      const exact = hit.filter((x) => pyPlain(x.py) === plain);
+      words = exact.concat(hit.filter((x) => pyPlain(x.py) !== plain)).slice(0, 4).map((x) => x.w);
       if (!words.length) {
         box.hidden = true;
-        hint.textContent = '이 병음과 맞는 한자가 후보에 없어요. 병음을 다시 확인하거나 「후보 보기」를 눌러요.';
+        hint.textContent = '이 병음으로 시작하는 한자가 후보에 없어요. 병음을 다시 확인해요.';
         return;
       }
-      if (words.indexOf(correctWord) === -1) words = [correctWord].concat(words).slice(0, 6);
     }
     box.hidden = false;
     box.innerHTML = words.map((word) =>
@@ -6525,21 +6747,25 @@ function exBindPyWrite(q) {
     ).join('');
     box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
       const picked = btn.dataset.word;
-      exAnswered(q, Math.max(0, q.options.findIndex((o) => o.label === picked)), { label: picked });
+      st.typed[st.i] = inp.value;
+      exAnswered(q, Math.max(0, q.options.findIndex((o) => o.label === picked)), { label: picked, typed: inp.value });
     }));
   };
-  const onType = () => { hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); };
+  const onType = () => { st.typed[st.i] = inp.value; hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); };
   inp.addEventListener('input', onType);
   inp.addEventListener('change', onType);
   inp.addEventListener('keyup', onType);
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
-  $('#exPyShow').addEventListener('click', () => { draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
-  if (cur && cur.done) { inp.value = w.plain; draw(false); }
-  else if (inp.value) draw(false);
+  const show = $('#exPyShow');
+  if (show) show.addEventListener('click', () => { draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
+  /* 이동해 돌아와도 입력·선택이 그대로 남는다 */
+  const keep = (cur && cur.typed) || st.typed[st.i] || '';
+  if (keep) { inp.value = keep; draw(false); }
 }
 function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
   return '<div class="exarr">' +
+    '<p class="exarr-hint">제시어를 순서대로 놓아 문장을 만드는 연습이에요. 실제 IBT 쓰기처럼 문장을 직접 타이핑하는 방식과는 달라요.</p>' +
     '<div class="exarr-ans" id="exArrAns">' + (picked.length ? picked.map((c, i) => '<button data-unpick="' + i + '">' + esc(c) + '</button>').join('') : '<span class="ph">단어를 눌러 문장을 만드세요</span>') + '</div>' +
     '<div class="exarr-pool" id="exArrPool">' + left.map((c, i) => '<button data-pick="' + i + '">' + esc(c) + '</button>').join('') + '</div>' +
     '<div class="exarr-btns"><button id="exArrReset">다시</button><button id="exArrDone">이대로 답하기</button></div>' +
@@ -6600,16 +6826,42 @@ function exConfirmSubmit() {
   $('#exNo').addEventListener('click', () => { box.innerHTML = ''; });
   $('#exYes').addEventListener('click', () => exSubmit(false));
 }
+/* ── 공통 채점 ─────────────────────────────────────────────
+   PBT·IBT를 한 곳에서 판정한다. 예전에는 q.write를 q.pywrite보다 먼저 보아
+   IBT에서 병음 후보로 정답을 골라도 mark가 없어 0점이 됐다(HSK IBT 채점 오류).
+   문항 종류별 규칙
+     · 어순 배열 : '이대로 답하기'로 채점한 결과(a.ok)
+     · IBT 쓰기  : 병음 후보에서 고른 답(a.label)이 정답 단어와 같은지
+     · PBT 쓰기  : 손으로 쓴 뒤 스스로 표시한 ○(mark=1)/×(mark=0)
+     · 4지선다   : 고른 번호가 정답 번호인지
+   반환: { ok, status: 'correct' | 'wrong' | 'blank' } */
+function exGradeQuestion(q, ans, mode) {
+  const m = mode || (HJE.st && HJE.st.mode) || 'pbt';
+  if (q.arrange) {
+    if (ans && ans.done) return { ok: !!ans.ok, status: ans.ok ? 'correct' : 'wrong' };
+    return { ok: false, status: 'blank' };
+  }
+  if (q.pywrite && m === 'ibt') {
+    if (!ans || !ans.done || !ans.label) return { ok: false, status: 'blank' };
+    const ok = ans.label === q.pywrite.word;
+    return { ok: ok, status: ok ? 'correct' : 'wrong' };
+  }
+  if (q.write) {
+    if (ans && ans.mark === 1) return { ok: true, status: 'correct' };
+    if (ans && ans.mark === 0) return { ok: false, status: 'wrong' };
+    return { ok: false, status: 'blank' };
+  }
+  if (!ans || !ans.done) return { ok: false, status: 'blank' };
+  const ok = ans.pick === q.correct;
+  return { ok: ok, status: ok ? 'correct' : 'wrong' };
+}
 function exScore() {
   const st = HJE.st;
-  const res = { correct: 0, byType: {}, byPart: {} };
+  const res = { correct: 0, blank: 0, byType: {}, byPart: {} };
   st.qs.forEach((q, i) => {
-    const a = st.ans[i];
-    let ok = false;
-    if (q.write) ok = !!(a && a.mark === 1);
-    else if (q.arrange) ok = !!(a && a.ok);
-    else if (q.pywrite) ok = !!(a && a.done && a.label === q.pywrite.word);
-    else ok = !!(a && a.done && a.pick === q.correct);
+    const g = exGradeQuestion(q, st.ans[i], st.mode);
+    const ok = g.ok;
+    if (g.status === 'blank') res.blank++;
     if (ok) res.correct++;
     const t = q.type;
     res.byType[t] = res.byType[t] || [0, 0];
@@ -6647,6 +6899,7 @@ function exSubmit(auto) {
     label = total + '/' + st.info.total + '점';
     res.secs = secs; res.parts = parts; res.total = total;
   }
+  st.last = { res: res, label: label, pass: pass, correct: res.correct, total: res.total, blank: res.blank };
   const key = (isH ? 'hj:' : 'hsk:') + st.level;
   const date = new Date().toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
   const hist = store.get('hj.exam2.hist', []);
@@ -6656,18 +6909,39 @@ function exSubmit(auto) {
   const val = isH ? res.correct / n : res.total;
   if (!best || val > best.val) store.set('hj.exam2.best.' + key, { val: val, label: label, date: date });
   if (pass) store.set('hj.exam2.badge.' + key, isH ? 'pass' : 'pass');
-  /* 틀린 문항의 한자를 오답·복습 목록에도 담는다(오답노트에서 다시 풀 수 있게) */
+  /* 틀린 문항을 오답·복습 목록에 담는다(한자 + HSK 단어·문장) */
   const addWrong = [];
   st.qs.forEach((q, i) => {
     const a = st.ans[i];
-    const ok = q.write ? (a && a.mark === 1) : q.arrange ? (a && a.ok) : q.pywrite ? (a && a.done && a.label === q.pywrite.word) : (a && a.done && a.pick === q.correct);
-    if (ok) return;
+    const g = exGradeQuestion(q, a, st.mode);
+    if (g.ok) return;
+    if (st.kind === 'hsk') {
+      /* HSK 오답 — 단어는 뜻 문제로, 어순은 같은 문장으로 다시 푼다 */
+      if (q.arrange) {
+        addWrong.push({
+          id: 'ex:hsk-arr:' + q.arrange.answer.join(''), mode: 'hsk', sub: 'arrange',
+          src: q.arrange.answer.join(''), prompt: q.prompt,
+          ask: '제시어를 알맞은 순서로 놓아 문장을 만드세요.',
+          correct: q.arrange.answer.join(' '), chosen: a && a.picked ? a.picked.join(' ') : '',
+          py: q.prompt || '', tts: '', at: Date.now(), review: 1,
+          arr: { chips: q.arrange.chips.slice(), answer: q.arrange.answer.slice() }, expl: q.expl || ''
+        });
+      } else if (q.word) {
+        const picked = a && (a.label || (q.options && q.options[a.pick] ? q.options[a.pick].label : ''));
+        addWrong.push({
+          id: 'ex:hsk:' + q.word, mode: 'hsk', sub: 'word', src: q.word,
+          prompt: q.word, ask: '다음 단어의 뜻은?', correct: q.mean || '',
+          chosen: picked || '', py: '', tts: q.word, at: Date.now(), review: 1, expl: q.expl || ''
+        });
+      }
+      return;
+    }
     let src = null;
     if (q.write && q.write.trad) src = q.write.trad;
-    else if (q.prompt && HANJA.some((h) => h.trad === q.prompt)) src = q.prompt;
-    else if (q.options && q.options[q.correct] && HANJA.some((h) => h.trad === q.options[q.correct].label)) src = q.options[q.correct].label;
+    else if (q.prompt && HANJA_ALL.some((h) => h.trad === q.prompt)) src = q.prompt;
+    else if (q.options && q.options[q.correct] && HANJA_ALL.some((h) => h.trad === q.options[q.correct].label)) src = q.options[q.correct].label;
     if (!src) return;
-    const h = HANJA.find((x) => x.trad === src);
+    const h = HANJA_ALL.find((x) => x.trad === src);
     addWrong.push({
       id: 'ex:' + src + ':' + q.type, mode: 'hun', src: src, prompt: src,
       ask: '모의고사 ' + q.type + '에서 틀린 글자', correct: h ? hunEum(h) : '',
@@ -6696,9 +6970,8 @@ function exResult(res, label, pass, auto) {
   trShell((isH ? st.level + ' 모의고사' : 'HSK ' + st.level + '급') + ' · 결과', '');
   const wrong = [];
   st.qs.forEach((q, i) => {
-    const a = st.ans[i];
-    const ok = q.write ? (a && a.mark === 1) : q.arrange ? (a && a.ok) : q.pywrite ? (a && a.done && a.label === q.pywrite.word) : (a && a.done && a.pick === q.correct);
-    if (!ok) wrong.push({ i: i, q: q, a: a });
+    const g = exGradeQuestion(q, st.ans[i], st.mode);
+    if (!g.ok) wrong.push({ i: i, q: q, a: st.ans[i] });
   });
   const typeRows = Object.keys(res.byType).map((t) =>
     '<li><span>' + esc(t) + '</span><b>' + res.byType[t][0] + '/' + res.byType[t][1] + '</b></li>').join('');
@@ -6792,7 +7065,7 @@ function renderWrong(){
   $('#wStat').textContent = list.length ? (list.length + '문제 · 다시 풀면 지워져요') : '틀린 문제는 저절로 쌓여요';
   $('#wList').innerHTML = list.map((it, idx) => {
     /* 한자 문제는 저장 시점과 상관없이 지금 글자 기준으로 발음한다(예전 저장분 포함) */
-    const hj = it.mode === 'idiom' ? null : HANJA.find((x) => x.trad === it.src);
+    const hj = (it.mode === 'idiom' || it.mode === 'hsk') ? null : HANJA.find((x) => x.trad === it.src);
     const ttsText = hj ? hj.simp : (it.tts || '');
     const pyText = hj ? hj.pinyin : (it.py || '');
     return '<div class="witem" data-idx="' + idx + '">' +
@@ -6801,7 +7074,7 @@ function renderWrong(){
       '<div class="wq">' + (it.mode === 'idiom' ? esc(it.prompt) : (String(it.prompt).length <= 1 ? esc(it.prompt) : '<span class="t">' + esc(it.prompt) + '</span>')) + '</div>' +
       '<div class="wa">내 답 <s>' + esc(it.chosen || '—') + '</s> → 정답 <b>' + esc(it.correct) + '</b></div>' +
       '<div class="wbtns">' +
-        (it.mode === 'idiom'
+        (it.mode === 'idiom' || it.mode === 'hsk'
           ? '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 발음</button>'
           : '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 <span class="py">' + esc(pyText) + '</span></button>') +
         '<button class="retry" data-retry="' + idx + '">다시 풀기</button>' +
@@ -6816,7 +7089,9 @@ $('#wList').addEventListener('click', (e) => {
   if (it) retryOne(it);
 });
 function retryOne(it){
-  const src = it.mode === 'idiom' ? IDIOMS.find((x) => x.trad === it.src) : HANJA.find((x) => x.trad === it.src);
+  let src = null;
+  if (it.mode === 'hsk') src = it;
+  else src = it.mode === 'idiom' ? IDIOMS.find((x) => x.trad === it.src) : HANJA.find((x) => x.trad === it.src);
   if (!src) { toast('이 항목은 더 이상 없어요.'); return; }
   Q.mode = it.mode;
   selectMode(it.mode);
@@ -6848,6 +7123,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-15 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -7007,6 +7283,13 @@ window.__hanjaApp = {
   openTrain: trOpen, closeTrain: trClose, train: TR, renderTrainPage,
   startFlash, startMemory, startWrite, startBlank, renderRadicals, examSetup, examStart,
   examState: () => HJE.st,
+  exam: HJE, examSubmit: (auto) => exSubmit(!!auto), examScore: () => exScore(),
+  examGrade: exGradeQuestion, examRender: exRender,
+  examPyHtml: exPyWriteHtml, examWriteHtml: exWriteHtml, pyPlain: pyPlain, hunEum: hunEum,
+  yakjaPairs: YAKJA_PAIRS, openSrc: openSrc, closeSrc: closeSrc,
+  buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
+  examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,
+  appVersion: APP_VERSION,
   race: Rt,
   raceTopics: RACE_TOPICS,
   raceGrades: RACE_GRADES,
