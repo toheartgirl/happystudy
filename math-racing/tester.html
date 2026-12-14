@@ -9590,8 +9590,9 @@ function closeSaveCard(){
   el.classList.remove('on');
   el.setAttribute('aria-hidden','true');
 }
-/* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트, 없으면 긁어서 복사할 수 있는 긁자
-   (피클 미니앱 화면에는 navigator.clipboard가 없어 복사 버튼만 던지면 아무 것도 안 된다) */
+/* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트를 열고,
+   없으면(피클 미니앱 화면 등) 코드·링크를 화면에 그대로 띄워 길게 눌러 복사하게 한다.
+   (미니앱 화면에는 navigator.clipboard가 없어 복사 버튼만 만들면 아무 것도 안 된다) */
 var SHARE_BASE='https://toheartgirl.github.io/happystudy/math-racing/';
 function challengeUrl(){
   var base='';
@@ -9623,11 +9624,6 @@ function shareChallenge(){
       return;
     }catch(e){}
   }
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ flt(T('res_share_copied'),'gold',0); },function(){});
-    }
-  }catch(e){}
 }
 function syncHapNote(){
   var n=$('#hapNote');
