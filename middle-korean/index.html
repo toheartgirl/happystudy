@@ -14,7 +14,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
 <title>중학 국어 · 언어영역</title>
 <style>
   :root{
@@ -8921,12 +8920,14 @@ const STUDY = [
   function pickFromArea(area, n){
     var band = gradeBand();
     var blocks = [], got = 0;
-    function take(list){
+    /* 한 지문에서 너무 많이 나오지 않게 먼저 2문항씩 고르고, 모자라면 더 고른다 */
+    function take(list, maxPer){
       var groups = list.map(function(g){ return {qs: g.qs.slice()}; }).filter(function(g){ return g.qs.length; });
       shuffle(groups);
       groups.forEach(function(g){
         if(got >= n) return;
-        var take = g.qs.slice(0, Math.min(g.qs.length, n - got));
+        var cap = Math.min(g.qs.length, maxPer, n - got);
+        var take = g.qs.slice(0, cap);
         if(take.length){ blocks.push(take); got += take.length; }
       });
     }
@@ -8936,9 +8937,13 @@ const STUDY = [
         return {qs: g.questions.filter(function(q){ return matchLevel(q) && fn(q); })};
       });
     }
-    take(groupsWhere(ownGrade));
-    if(got < n) take(groupsWhere(function(q){ return !ownGrade(q) && inGrade(q, band); }));
-    if(!got) take(groupsWhere(function(){ return true; }));
+    var own = groupsWhere(ownGrade);
+    take(own, 2);
+    if(got < n) take(own, 99);
+    if(got < n) take(groupsWhere(function(q){ return !ownGrade(q) && inGrade(q, band); }), 2);
+    if(got < n) take(groupsWhere(function(q){ return !ownGrade(q) && inGrade(q, band); }), 99);
+    if(!got) take(groupsWhere(function(){ return true; }), 2);
+    if(!got) take(groupsWhere(function(){ return true; }), 99);
     return blocks;
   }
   function buildMock(){
