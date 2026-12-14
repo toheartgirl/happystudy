@@ -11,12 +11,11 @@
 <meta name="theme-color" content="#14110C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한자·사자성어">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-@font-face{font-family:'Jua';src:url('fonts/jua-400.woff2') format('woff2'),url('fonts/jua-400.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff2') format('woff2'),url('fonts/black-han-sans.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Jua';src:url('fonts/jua-400.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 /* ============================================================
    한자 · 사자성어 · 중국어
    한지(韓紙) 위의 묵서(墨書)와 주인(朱印) — 종이빛 바탕, 먹빛 글씨,
@@ -2524,8 +2523,15 @@ body.entered #app{animation:appIn .5s ease both}
 <script>
 /* PWA 사본에서만 서비스워커를 켠다 (매니페스트 링크가 있을 때).
    미니앱 사본은 링크가 없어 그대로 파일 하나로 돈다. */
-/* 서비스워커는 GitHub Pages(/happystudy/hanja-chinese/)에서만 등록한다.
-   미니앱·단독 파일 실행에는 sw.js가 없어 404가 나기 때문. */
+/* GitHub Pages(/happystudy/hanja-chinese/)에서만 매니페스트를 붙이고 서비스워커를 등록한다.
+   미니앱·단독 파일 실행에는 manifest·sw.js가 없어 404가 나기 때문. */
+if (location.pathname.indexOf('/happystudy/hanja-chinese/') === 0) {
+  try {
+    const ml = document.createElement('link');
+    ml.rel = 'manifest'; ml.href = 'manifest.webmanifest';
+    document.head.appendChild(ml);
+  } catch (e) {}
+}
 if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]') &&
     location.pathname.indexOf('/happystudy/hanja-chinese/') === 0) {
   window.addEventListener('load', function () {
@@ -6200,7 +6206,11 @@ function qSimp(pool, used) {
 function qLength(pool, used) {
   const cands = pool.filter((h) => h.length === '장음' || h.length === '단음');
   if (!cands.length) return qHun(pool, used);
-  const h = cands[(Math.random() * cands.length) | 0];
+  /* 같은 글자를 장단음에서 두 번 내지 않는다 */
+  let fresh = cands.filter((h) => !used['len:' + h.trad]);
+  if (!fresh.length) fresh = cands;
+  const h = fresh[(Math.random() * fresh.length) | 0];
+  used['len:' + h.trad] = 1;
   const isLong = h.length === '장음';
   const opts = [{ label: '장음 (길게)' }, { label: '단음 (짧게)' }];
   return {
