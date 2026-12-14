@@ -125,6 +125,40 @@ body[data-skin="wood"]{
   }
 }
 
+/* ---------- 판 색 테마 (고양이 털색과 겹치지 않는 색으로) ----------
+   흰 냥이·검정 깜냥이·회색 브숏이 밝은 칸과 어두운 칸 모두에서 떠 보이도록
+   밝은 칸은 아주 밝게, 어두운 칸은 중간 톤으로 둔다(칙칙한 회색 판은 쓰지 않는다).
+   취향에 따라 짙은 판(미드나잇)까지 고를 수 있다. */
+body[data-skin="forest"]{
+  --sq-l:#EDF6E6; --sq-d:#9BBD93; --sq-line:rgba(255,255,255,.45);
+  --mark:#33582F; --paw:#2E7A40; --paw-o:.5;
+}
+body[data-skin="teal"]{
+  --sq-l:#E3F5F3; --sq-d:#8FBEC0; --sq-line:rgba(255,255,255,.45);
+  --mark:#1F4F52; --paw:#0F6E72; --paw-o:.5;
+}
+body[data-skin="navy"]{
+  --sq-l:#E6EAF9; --sq-d:#9AA6CE; --sq-line:rgba(255,255,255,.45);
+  --mark:#2B3560; --paw:#2F4C8C; --paw-o:.5;
+}
+body[data-skin="wine"]{
+  --sq-l:#F7E9EE; --sq-d:#C08E9C; --sq-line:rgba(255,255,255,.45);
+  --mark:#5C2434; --paw:#8E2F49; --paw-o:.5;
+}
+body[data-skin="night"]{
+  --sq-l:#7981A9; --sq-d:#525879; --sq-line:rgba(255,255,255,.28);
+  --mark:#F2F4FF; --paw:#F2F4FF; --paw-o:.66;
+}
+body[data-skin="night"] .cofile, body[data-skin="night"] .corank{color:#E9ECFF}
+/* 짙은 판에서는 검정 깜냥이도 떠 보이게 기물에 옅은 빛 테두리를 준다 */
+body[data-skin="night"] .board .pc{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.75)) drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+@media (prefers-color-scheme: dark){
+  body[data-skin="forest"]{--sq-l:#B2CFA8; --sq-d:#63885F; --mark:#F2FBEC; --paw:#D6EFCB}
+  body[data-skin="teal"]{--sq-l:#A9D8D6; --sq-d:#5C9092; --mark:#EFFCFB; --paw:#CFF2EF}
+  body[data-skin="navy"]{--sq-l:#AEB8DD; --sq-d:#5F6B9C; --mark:#F1F4FF; --paw:#D6DEFA}
+  body[data-skin="wine"]{--sq-l:#D9BCC6; --sq-d:#8B5364; --mark:#FFF0F4; --paw:#F3D3DD}
+}
+
 /* ---------- 팀 색 (내 편 라벤더 / 상대 앰버) ---------- */
 :root{
   --team-me:#7C83BC; --team-opp:#C48A47;
@@ -975,6 +1009,12 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 }
 @media (min-width:1024px){ .gamewrap{grid-template-columns:minmax(0,1fr) 340px} }
 @media (min-width:760px){ .setup{max-width:620px; gap:11px} .cta{max-width:620px} }
+/* 넓은 화면에서는 채팅을 오른쪽 아래에 띄운다 (좌우로 넓어 판을 가리지 않는다) */
+@media (min-width:760px){
+  .chatdock{position:fixed; right:22px; bottom:calc(22px + env(safe-area-inset-bottom)); width:340px; z-index:6; margin-top:0}
+  .chatpanel{height:min(46dvh, 380px)}
+  .chat-toast{left:auto; right:22px; bottom:calc(78px + env(safe-area-inset-bottom)); width:340px}
+}
 
 /* ============================================================
    오버레이
@@ -1011,6 +1051,27 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .promoOpt span{font-size:10.5px; font-weight:700; color:var(--ink-2)}
 .promoOpt:active{transform:scale(.95)}
 
+/* 판 색 고르기 */
+.themegrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 13px}
+.th{
+  display:flex; align-items:center; gap:9px; padding:8px 9px; min-width:0;
+  border-radius:14px; border:1.5px solid var(--line); background:var(--card);
+  font:inherit; text-align:left; color:var(--ink); cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.th:active{transform:scale(.97)}
+.th.on{border-color:var(--team-me); box-shadow:0 0 0 2px rgba(124,131,188,.38)}
+.thsw{
+  flex:none; width:48px; height:36px; border-radius:9px; overflow:hidden;
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.15);
+}
+.thsw i{display:block}
+.th .thtx{min-width:0}
+.th b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.3px; line-height:1.2}
+.th em{display:block; font-style:normal; font-size:9px; font-weight:700; color:var(--ink-3); margin-top:2px; letter-spacing:-.2px}
+.th.on em{color:var(--team-me)}
+
 /* 도감 */
 .lglist{display:grid; gap:7px; text-align:left; margin-bottom:12px}
 .lgrow{display:flex; align-items:center; gap:8px; padding:6px 7px; border-radius:12px; background:var(--card-2); border:1px solid var(--line-2)}
@@ -1034,28 +1095,28 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 /* ---------- 냥이 말풍선 ---------- */
 .bubble{
   position:fixed; z-index:60; pointer-events:none;
-  max-width:min(76vw, 302px);
-  display:flex; align-items:flex-start; gap:5px;
-  padding:9px 13px 10px 11px; border-radius:18px;
-  background:#2D2640; border:2px solid #F5B74F;
-  box-shadow:0 12px 28px rgba(24,18,44,.5), 0 0 0 3px rgba(245,183,79,.2);
-  font-size:14.5px; font-weight:800; letter-spacing:-.25px; line-height:1.38;
-  color:#FFF6E4; text-align:left;
-  text-shadow:0 1px 0 rgba(0,0,0,.4);
+  max-width:min(86vw, 336px);
+  display:flex; align-items:flex-start; gap:7px;
+  padding:12px 16px 13px 14px; border-radius:20px;
+  background:#282138; border:2.5px solid #F7BC55;
+  box-shadow:0 16px 34px rgba(18,12,34,.58), 0 0 0 4px rgba(245,183,79,.22), inset 0 1px 0 rgba(255,255,255,.14);
+  font-size:16px; font-weight:800; letter-spacing:-.3px; line-height:1.42;
+  color:#FFF8EA; text-align:left;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
   animation:bsay .26s cubic-bezier(.2,1.5,.5,1), bglow 2.6s ease-in-out .26s infinite;
 }
-.bubble .paw{flex:none; font-size:13px; line-height:1.5; filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.bubble .paw{flex:none; font-size:15px; line-height:1.45; filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 .bubble #bubbleTx{min-width:0}
 .bubble::before{
-  content:""; position:absolute; left:-6.5px; top:calc(50% - 6.5px);
-  width:11px; height:11px; transform:rotate(45deg);
-  background:#2D2640; border-left:2px solid #F5B74F; border-bottom:2px solid #F5B74F;
+  content:""; position:absolute; left:-7px; top:calc(50% - 7px);
+  width:13px; height:13px; transform:rotate(45deg);
+  background:#282138; border-left:2.5px solid #F7BC55; border-bottom:2.5px solid #F7BC55;
   border-radius:2px;
 }
 /* 인사말이 명패/시계를 가리지 않게 위쪽에 뜰 때는 꼬리가 아래로 */
 .bubble.down::before{
-  left:var(--tx, 22px); top:auto; bottom:-6.5px;
-  border-left:0; border-bottom:2px solid #F5B74F; border-right:2px solid #F5B74F;
+  left:var(--tx, 22px); top:auto; bottom:-7px;
+  border-left:0; border-bottom:2.5px solid #F7BC55; border-right:2.5px solid #F7BC55;
 }
 @keyframes bsay{from{transform:scale(.82) translateY(5px); opacity:0} to{transform:scale(1) translateY(0); opacity:1}}
 @keyframes bglow{
@@ -1141,8 +1202,8 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .nickinput:focus{outline:2px solid var(--team-me); outline-offset:-1px}
 .nickhint{font-size:9.5px; font-weight:600; color:var(--ink-3); padding-left:2px}
 
-/* ---------- 친구 대전 채팅 ---------- */
-.chatdock{order:4; flex:none; display:flex; flex-direction:column; min-width:0; margin-top:1px}
+/* ---------- 친구 대전 채팅 — 정해진 대사만 고르는 선택형 (자유 입력 없음) ---------- */
+.chatdock{order:4; flex:none; display:flex; flex-direction:column; gap:5px; min-width:0; margin-top:1px}
 .chatdock[hidden]{display:none}
 .chatbar{
   display:flex; align-items:center; gap:7px; width:100%; min-width:0;
@@ -1157,40 +1218,46 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .chatbar .cbdg{flex:none; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:var(--danger); color:#fff; font-size:9.5px; font-weight:800; display:grid; place-items:center; line-height:1}
 .chatbar.on{background:var(--gray-soft); border-color:var(--gray)}
 .chatpanel{
-  position:fixed; left:8px; right:8px; bottom:calc(94px + env(safe-area-inset-bottom)); z-index:14;
-  max-height:min(44dvh, 292px); display:flex; flex-direction:column;
-  border-radius:16px; border:1px solid var(--line); background:var(--bg-b);
-  box-shadow:0 18px 44px rgba(10,10,30,.4); overflow:hidden; text-align:left;
+  position:relative; display:flex; flex-direction:column; min-height:0;
+  height:clamp(252px, 38dvh, 330px);
+  border-radius:18px; border:1px solid var(--line); background:var(--bg-b);
+  box-shadow:0 10px 30px rgba(20,20,50,.22); overflow:hidden; text-align:left;
 }
 .chatpanel[hidden]{display:none}
-.chathead{display:flex; align-items:center; gap:6px; padding:8px 8px 6px 11px; border-bottom:1px solid var(--line-2)}
-.chathead b{flex:1; min-width:0; font-size:11.5px; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.chatx{flex:none; width:22px; height:22px; border:0; border-radius:8px; background:transparent; color:var(--ink-3); font-size:12px; cursor:pointer}
-.chatlog{flex:1; min-height:40px; overflow-y:auto; overscroll-behavior:contain; padding:8px; display:flex; flex-direction:column; gap:4px}
-.chatmsg{max-width:84%; padding:5px 9px; border-radius:12px; font-size:11.5px; line-height:1.4; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; color:var(--ink)}
+.chathead{display:flex; align-items:center; gap:6px; padding:7px 9px 6px 13px; border-bottom:1px solid var(--line-2); background:var(--card-2)}
+.chathead b{flex:1; min-width:0; font-size:12.5px; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chatx{flex:none; width:26px; height:26px; border:0; border-radius:9px; background:var(--card); color:var(--ink-3); font-size:13px; cursor:pointer}
+.chatlog{flex:1 1 auto; min-height:66px; overflow-y:auto; overscroll-behavior:contain; padding:10px 10px 9px; display:flex; flex-direction:column; gap:6px}
+.chatmsg{max-width:86%; padding:6px 11px; border-radius:13px; font-size:12.5px; line-height:1.45; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; color:var(--ink)}
 .chatmsg.me{align-self:flex-end; background:var(--gray-soft); border-bottom-right-radius:4px}
 .chatmsg.them{align-self:flex-start; background:var(--card); border:1px solid var(--line-2); border-bottom-left-radius:4px}
-.chatmsg .who{display:block; font-size:8.6px; font-weight:800; color:var(--ink-3); margin-bottom:1px; letter-spacing:-.1px}
-.chatmsg.stamp{font-size:11.5px; font-weight:800; display:flex; align-items:center; gap:4px}
-.chatmsg.stamp em{font-style:normal; font-size:15px; line-height:1}
+.chatmsg .who{display:block; font-size:9px; font-weight:800; color:var(--ink-3); margin-bottom:1px; letter-spacing:-.1px}
+.chatmsg.stamp{font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:5px}
+.chatmsg.stamp em{font-style:normal; font-size:16px; line-height:1}
 .chatsys{align-self:center; font-size:9.5px; font-weight:700; color:var(--ink-3); background:var(--card-2); border-radius:8px; padding:2px 8px}
-.chatstamps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:0 8px 6px}
-.chatstamps button{
-  display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0;
-  padding:5px 2px 4px; border-radius:10px; border:1px solid var(--line-2);
-  background:var(--card); color:var(--ink-2); font:inherit; font-size:9px; font-weight:700;
+.chatpresets{
+  flex:0 0 auto; display:grid; grid-auto-flow:column; grid-template-rows:repeat(2, minmax(0,1fr));
+  grid-auto-columns:86px; gap:5px; height:96px; padding:7px 9px 8px;
+  border-top:1px solid var(--line-2); background:var(--card-2);
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.chatpresets::-webkit-scrollbar{display:none}
+.chatpresets button{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  min-width:0; min-height:0; padding:4px 3px;
+  border-radius:12px; border:1px solid var(--line-2);
+  background:var(--card); color:var(--ink-2); font:inherit; font-size:9px; font-weight:700; line-height:1.12;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-.chatstamps button:active{transform:scale(.95)}
-.chatstamps button b{font-size:15px; line-height:1}
-.chatstamps button span{max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.chatinputrow{display:flex; gap:5px; padding:6px 8px 8px; border-top:1px solid var(--line-2)}
-.chatinput{flex:1; min-width:0; font:inherit; font-size:12px; padding:8px 10px; border-radius:11px; border:1.5px solid var(--line); background:var(--card); color:var(--ink)}
-.chatinput:focus{outline:2px solid var(--team-me); outline-offset:-1px}
-.chatsend{flex:none; width:38px; border:0; border-radius:11px; background:linear-gradient(180deg, var(--gray), var(--gray-deep)); color:#fff; font-size:15px; cursor:pointer}
-.chatsend:active{transform:scale(.95)}
+.chatpresets button:active{transform:scale(.95); background:var(--gray-soft)}
+.chatpresets button b{font-size:16px; line-height:1}
+.chatpresets button span{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  text-align:center; word-break:keep-all; letter-spacing:-.2px;
+}
 .chat-toast{
-  position:fixed; left:12px; right:12px; bottom:calc(146px + env(safe-area-inset-bottom)); z-index:13;
+  position:fixed; left:12px; right:12px; bottom:calc(56px + env(safe-area-inset-bottom)); z-index:13;
   padding:7px 11px; border-radius:12px; background:var(--ink); color:var(--bg-b);
   font-size:11px; font-weight:700; line-height:1.35; box-shadow:0 10px 26px rgba(0,0,0,.3);
   opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease; pointer-events:none;
@@ -1352,7 +1419,6 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
 <meta name="theme-color" content="#3f5b45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="고양이 체스">
@@ -1659,11 +1725,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
         <button class="chatx" id="chatClose" type="button" aria-label="채팅 닫기">✕</button>
       </div>
       <div class="chatlog" id="chatLog" role="log" aria-live="polite" data-nol10n></div>
-      <div class="chatstamps" id="chatStamps"></div>
-      <div class="chatinputrow">
-        <input id="chatInput" class="chatinput" type="text" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기" aria-label="채팅 메시지">
-        <button class="chatsend" id="chatSend" type="button" aria-label="보내기">➤</button>
-      </div>
+      <div class="chatpresets" id="chatPresets" role="group" aria-label="보낼 대사 고르기" data-nol10n></div>
     </div>
     <button class="chatbar" id="chatBar" type="button" aria-expanded="false">
       <span class="cbi" aria-hidden="true">💬</span>
@@ -1776,6 +1838,18 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 </div>
 
 <audio id="bgmAudio" src="audio/bgm.mp3" loop preload="auto" playsinline></audio>
+
+<!-- ==================== 판 색 고르기 ==================== -->
+<div class="ovl" id="themeOvl" hidden style="z-index:56">
+  <div class="ovlcard">
+    <div class="ovlbody">
+      <h2>판 색 고르기</h2>
+      <p>냥이 털색과 부딪히지 않는 판을 골라 보세요.</p>
+      <div class="themegrid" id="themeGrid"></div>
+      <button class="btn primary" id="themeClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="ovl" id="leaveOvl" hidden>
   <div class="ovlcard">
@@ -2039,6 +2113,16 @@ Object.assign(EN_UI, {
   '친구 대전': 'Friend',
   '나무': 'Wood',
   '홀로': 'Holo',
+  '판 색 고르기': 'Board colours',
+  '냥이 털색과 부딪히지 않는 판을 골라 보세요.': 'Pick a board that stands out against your cats.',
+  '지금 쓰는 판': 'In use',
+  '고르기': 'Pick',
+  '라벤더': 'Lavender',
+  '포레스트': 'Forest',
+  '오션': 'Ocean',
+  '네이비': 'Navy',
+  '와인': 'Wine',
+  '미드나잇': 'Midnight',
   '체스 말': 'Chess piece',
   '고양이': 'Cat',
   '한국어': 'Korean',
@@ -3980,7 +4064,7 @@ function refreshSetup(){
   syncHintBtns();
   document.getElementById('flipV').textContent = flip ? T('켜짐', 'On') : T('꺼짐', 'Off');
   document.getElementById('flipBtn').className = 'opt' + (flip ? ' on' : '');
-  document.getElementById('skinV').textContent = (skin === 'wood') ? T('나무', 'Wood') : T('홀로', 'Holo');
+  document.getElementById('skinV').textContent = themeName(themeById(skin) || THEMES[0]);
   var n2 = readNums();
   document.getElementById('stW').textContent = String(n2.wins);
   document.getElementById('stL').textContent = String(n2.losses);
@@ -4017,7 +4101,7 @@ function syncSoundBtns(){
   document.getElementById('soundV').textContent = soundOn ? T('켜짐', 'On') : T('꺼짐', 'Off');
   document.getElementById('soundBtn2').className = 'opt' + (soundOn ? '' : ' on');
   document.getElementById('setSound').textContent = T('효과음 · ', 'Sound FX · ') + (soundOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
-  document.getElementById('setSkin').textContent = T('판 색 · ', 'Board theme · ') + ((skin === 'wood') ? T('나무', 'Wood') : T('홀로', 'Holo'));
+  document.getElementById('setSkin').textContent = T('판 색 · ', 'Board theme · ') + themeName(themeById(skin) || THEMES[0]);
   document.getElementById('setFlip').textContent = T('판 뒤집기 · ', 'Flip board · ') + (flip ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   var sb = document.getElementById('setBubble');
   if (sb) sb.textContent = T('냥이 말풍선 · ', 'Cat bubbles · ') + (bubbleOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
@@ -4345,7 +4429,7 @@ var LINE_GIVEN_EN = [
 ];
 var CHATTER_KO = [
   '오늘 간식은 연어맛이 좋겠다 냥','햇볕 자리 좀 비켜 달라 냥','이 판 끝나면 낮잠 자야겠다 냥',
-  '집사 손가락이 제일 맛있다 냥','저기 먼지 하나 굴러간다 냥','탁자 위 컵은 내 거다 냥',
+  '집사 손가락이 제일 맛있다 냥','저기 뭔가 굴러간다 냥','탁자 위 컵은 내 거다 냥',
   '냉장고 문 좀 열어 달라 냥','참치캔 소리인 줄 알았다 냥','꼬리 밟지 말라 냥',
   '배는 안 고픈데 입은 심심하다 냥','발톱 좀 갈아야겠다 냥','새로 산 방석은 내 자리다 냥',
   '집사 이불 냄새가 좋다 냥','오늘은 왠지 이기고 싶다 냥','지는 건 재미없다 냥',
@@ -4542,7 +4626,7 @@ function setLang(v){
   refreshSetup();
   if (inGame) renderGame();
   buildLegend();
-  buildStamps();
+  buildPresets();
   chatRerender();
   if (chatToastEl && chatToastEl.classList.contains('on')) chatToastEl.classList.remove('on');
   shuffleQuote();
@@ -5578,15 +5662,33 @@ var chatOpen = false;
 var chatUnread = 0;
 var chatRoomCode = '';
 var CHAT_MAX = 60;
-var CHAT_STAMPS = [
-  { id: 'hi',    ic: '👋', ko: '안녕 냥!',      en: 'Hi meow!' },
-  { id: 'nice',  ic: '👏', ko: '잘 뒀다 냥!',   en: 'Nice move!' },
-  { id: 'think', ic: '🤔', ko: '잠깐 생각 중!', en: 'Thinking...' },
-  { id: 'haha',  ic: '😹', ko: 'ㅋㅋㅋ',        en: 'Haha' },
-  { id: 'again', ic: '🔁', ko: '한 판 더!',     en: 'Rematch!' }
+/* 정해진 대사 프리셋 — 자유 입력 없음. 여기 있는 id 만 주고받는다.
+   (서버 app.py 의 STAMPS 목록과 반드시 같아야 한다 · EN/KO 둘 다 지원) */
+var CHAT_PRESETS = [
+  /* 인사 · 시작 */
+  { id: 'hi',    ic: '👋', ko: '안녕! 반가워 냥',   en: 'Hi! Nice to meet you' },
+  { id: 'paw',   ic: '🐾', ko: '잘 부탁해!',        en: 'Let’s have fun!' },
+  { id: 'ready', ic: '⚔️', ko: '준비됐어!',         en: 'Ready to play!' },
+  /* 감탄 · 응원 */
+  { id: 'good',  ic: '👏', ko: '좋은 수였어!',       en: 'Good move!' },
+  { id: 'sharp', ic: '😼', ko: '오, 날카로운데?',    en: 'Ooh, sharp!' },
+  { id: 'cool',  ic: '✨', ko: '멋지다!',           en: 'Awesome!' },
+  /* 진행 · 고민 */
+  { id: 'think', ic: '🤔', ko: '잠깐 고민 중...',    en: 'Thinking...' },
+  { id: 'look',  ic: '🧐', ko: '어디 보자~',        en: 'Let me see~' },
+  { id: 'oops',  ic: '🙀', ko: '아차, 실수!',        en: 'Oops, my bad!' },
+  { id: 'big',   ic: '😿', ko: '큰일 났다',         en: 'Oh no...' },
+  /* 장난 · 유쾌 */
+  { id: 'turn',  ic: '😸', ko: '내 차례야 냥!',      en: 'My turn!' },
+  { id: 'dodge', ic: '😏', ko: '이건 못 피할걸?',    en: 'Bet you can’t dodge this' },
+  { id: 'treat', ic: '🐟', ko: '집사야 간식 줘!',    en: 'Treat, please!' },
+  /* 마무리 */
+  { id: 'fun',   ic: '👍', ko: '재밌었어!',         en: 'That was fun!' },
+  { id: 'again', ic: '🔄', ko: '한 판 더 할래?',     en: 'One more game?' },
+  { id: 'bye',   ic: '💤', ko: '수고했어 냥!',       en: 'Good game!' }
 ];
-function stampById(id){
-  for (var i = 0; i < CHAT_STAMPS.length; i++) if (CHAT_STAMPS[i].id === id) return CHAT_STAMPS[i];
+function presetById(id){
+  for (var i = 0; i < CHAT_PRESETS.length; i++) if (CHAT_PRESETS[i].id === id) return CHAT_PRESETS[i];
   return null;
 }
 function cleanNick(v){
@@ -5620,28 +5722,25 @@ function chatTitleSync(){
   var bar = document.getElementById('chatBar');
   if (bar) bar.setAttribute('aria-label', T('친구와 채팅 열기', 'Open the chat with your friend'));
 }
-/* ---------- 말풍선 그리기 ---------- */
+/* ---------- 말풍선 그리기 (프리셋 대사만) ---------- */
 function chatRenderMsg(m){
   var log = document.getElementById('chatLog');
   if (!log) return;
-  var isStamp = (m.k === 'stamp');
+  if (m.k !== 'stamp') return;
+  var st = presetById(m.v);
+  if (!st) return;
   var d = document.createElement('div');
-  d.className = 'chatmsg ' + (m.side === 'me' ? 'me' : 'them') + (isStamp ? ' stamp' : '');
+  d.className = 'chatmsg ' + (m.side === 'me' ? 'me' : 'them') + ' stamp';
   if (m.side !== 'me'){
     var who = document.createElement('span');
     who.className = 'who';
     who.textContent = theirNickLabel();
     d.appendChild(who);
   }
-  if (isStamp){
-    var st = stampById(m.v);
-    var em = document.createElement('em');
-    em.textContent = st ? st.ic : '🐾';
-    d.appendChild(em);
-    d.appendChild(document.createTextNode(st ? T(st.ko, st.en) : ''));
-  } else {
-    d.appendChild(document.createTextNode(m.v));
-  }
+  var em = document.createElement('em');
+  em.textContent = st.ic;
+  d.appendChild(em);
+  d.appendChild(document.createTextNode(T(st.ko, st.en)));
   log.appendChild(d);
   log.scrollTop = log.scrollHeight;
 }
@@ -5684,8 +5783,9 @@ function chatPreviewSync(){
   if (!el) return;
   if (!chatMsgs.length){ el.textContent = T('친구와 채팅', 'Chat with friend'); return; }
   var last = chatMsgs[chatMsgs.length - 1];
-  var st = (last.k === 'stamp') ? stampById(last.v) : null;
-  var body = st ? (st.ic + ' ' + T(st.ko, st.en)) : last.v;
+  var st = (last.k === 'stamp') ? presetById(last.v) : null;
+  if (!st) return;
+  var body = st.ic + ' ' + T(st.ko, st.en);
   el.textContent = (last.side === 'me' ? myNickLabel() : theirNickLabel()) + ': ' + body;
 }
 var chatToastEl = null, chatToastT = 0;
@@ -5697,8 +5797,9 @@ function chatToast(m){
     var host = document.getElementById('game');
     (host || document.body).appendChild(chatToastEl);
   }
-  var st = (m.k === 'stamp') ? stampById(m.v) : null;
-  chatToastEl.textContent = theirNickLabel() + ': ' + (st ? (st.ic + ' ' + T(st.ko, st.en)) : m.v);
+  var st = (m.k === 'stamp') ? presetById(m.v) : null;
+  if (!st) return;
+  chatToastEl.textContent = theirNickLabel() + ': ' + st.ic + ' ' + T(st.ko, st.en);
   chatToastEl.classList.add('on');
   clearTimeout(chatToastT);
   chatToastT = setTimeout(function(){ if (chatToastEl) chatToastEl.classList.remove('on'); }, 2400);
@@ -5735,43 +5836,24 @@ function syncChatDock(){
   if (panel) panel.hidden = !chatOpen;
   chatTitleSync();
   if (on) applyLangToDom(dock);
+  /* 채팅창은 흐름 안에 있어 판을 가리지 않는다 — 열고 닫으면 판 크기를 다시 맞춘다 */
+  if (inGame){ fitBoard(); placeBubble(); }
 }
-/* ---------- 보내기 ---------- */
-function chatSendMsg(kind, value){
+/* ---------- 보내기 (프리셋 id 만 나간다) ---------- */
+function chatSendMsg(id){
   if (!NET.code) return;
-  if (kind === 'stamp'){
-    var st = stampById(value);
-    if (!st) return;
-    chatAppend('me', 'stamp', st.id);
-    if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'stamp', v: st.id });
-    else netPost('api/room/say', { code: NET.code, k: 'stamp', v: st.id }).catch(function(){});
-  } else {
-    var v = String(value == null ? '' : value).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-    if (!v) return;
-    v = v.slice(0, 80);
-    chatAppend('me', 'text', v);
-    if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'text', v: v });
-    else netPost('api/room/say', { code: NET.code, k: 'text', v: v }).catch(function(){});
-  }
+  var st = presetById(id);
+  if (!st) return;
+  chatAppend('me', 'stamp', st.id);
+  if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'stamp', v: st.id });
+  else netPost('api/room/say', { code: NET.code, k: 'stamp', v: st.id }).catch(function(){});
   sfx('tap');
 }
-function chatSendInput(){
-  var inp = document.getElementById('chatInput');
-  if (!inp) return;
-  var v = inp.value;
-  inp.value = '';
-  chatSendMsg('text', v);
-}
-/* ---------- 받기 ---------- */
+/* ---------- 받기 (등록된 프리셋 id 와 이모지만 통과 — 자유 텍스트는 버린다) ---------- */
 function chatPeerIn(kind, v){
-  if (kind === 'stamp'){
-    if (!stampById(v)) return;
-    chatAppend('them', 'stamp', v);
-    return;
-  }
-  var t = String(v == null ? '' : v).slice(0, 80);
-  if (!t) return;
-  chatAppend('them', 'text', t);
+  if (kind !== 'stamp') return;
+  if (!presetById(v)) return;
+  chatAppend('them', 'stamp', v);
 }
 function applyRoomNicks(room){
   if (!room || !room.nicks) return;
@@ -5794,28 +5876,35 @@ function chatSyncRoom(room){
     if (chatSeen[key]) continue;
     chatSeen[key] = 1;
     if (m.s === seat) continue;
-    if (m.k === 'stamp') chatPeerIn('stamp', m.v);
-    else chatPeerIn('text', m.v);
+    chatPeerIn(m.k, m.v);
   }
 }
-/* ---------- 스탬프 · 입력 연결 ---------- */
-function buildStamps(){
-  var box = document.getElementById('chatStamps');
+/* ---------- 정해진 대사 버튼 만들기 ---------- */
+function buildPresets(){
+  var box = document.getElementById('chatPresets');
   if (!box) return;
   box.innerHTML = '';
-  for (var i = 0; i < CHAT_STAMPS.length; i++){
+  /* 두 줄 띠는 위→아래로 채워지므로, 화면에서 왼쪽→오른쪽으로 읽히게 순서를 엮는다 */
+  var half = Math.ceil(CHAT_PRESETS.length / 2);
+  var order = [];
+  for (var q = 0; q < half; q++){
+    order.push(q);
+    if (q + half < CHAT_PRESETS.length) order.push(q + half);
+  }
+  for (var i = 0; i < order.length; i++){
     (function(st){
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', T(st.ko + ' 보내기', 'Send ' + st.en));
+      b.setAttribute('data-preset', st.id);
+      b.setAttribute('aria-label', T(st.ko + ' 보내기', 'Send: ' + st.en));
       var ic = document.createElement('b');
       ic.textContent = st.ic;
       var lb = document.createElement('span');
       lb.textContent = T(st.ko, st.en);
       b.appendChild(ic); b.appendChild(lb);
-      b.addEventListener('click', function(){ chatSendMsg('stamp', st.id); });
+      b.addEventListener('click', function(){ chatSendMsg(st.id); });
       box.appendChild(b);
-    })(CHAT_STAMPS[i]);
+    })(CHAT_PRESETS[order[i]]);
   }
 }
 var chatBarEl = document.getElementById('chatBar');
@@ -5825,14 +5914,6 @@ if (chatBarEl) chatBarEl.addEventListener('click', function(){
 });
 var chatCloseEl = document.getElementById('chatClose');
 if (chatCloseEl) chatCloseEl.addEventListener('click', function(){ sfx('tap'); chatSetOpen(false); });
-var chatSendEl = document.getElementById('chatSend');
-if (chatSendEl) chatSendEl.addEventListener('click', chatSendInput);
-var chatInputEl = document.getElementById('chatInput');
-if (chatInputEl){
-  chatInputEl.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); chatSendInput(); }
-  });
-}
 var nickInputEl = document.getElementById('nickInput');
 if (nickInputEl){
   nickInputEl.addEventListener('input', function(){ setMyNick(this.value, true); });
@@ -6242,15 +6323,94 @@ for (var msi=0; msi<msBtns.length; msi++){
   });
 }
 
-function toggleSkin(){
-  skin = (skin === 'holo') ? 'wood' : 'holo';
+/* ---------- 판 색 테마 (6종 이상 · 고양이 털색과 부딪히지 않는 색) ---------- */
+var THEMES = [
+  { id: 'holo',   ko: '라벤더',    en: 'Lavender',   l: '#EFEDFA', d: '#C7C5E2' },
+  { id: 'wood',   ko: '나무',      en: 'Wood',       l: '#F6E9CD', d: '#C79A66' },
+  { id: 'forest', ko: '포레스트',  en: 'Forest',     l: '#EDF6E6', d: '#9BBD93' },
+  { id: 'teal',   ko: '오션',      en: 'Ocean',      l: '#E3F5F3', d: '#8FBEC0' },
+  { id: 'navy',   ko: '네이비',    en: 'Navy',       l: '#E6EAF9', d: '#9AA6CE' },
+  { id: 'wine',   ko: '와인',      en: 'Wine',       l: '#F7E9EE', d: '#C08E9C' },
+  { id: 'night',  ko: '미드나잇',  en: 'Midnight',   l: '#6F76A0', d: '#494F72' }
+];
+function themeById(id){
+  for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+  return null;
+}
+function themeName(t){ return t ? T(t.ko, t.en) : ''; }
+function buildThemeGrid(){
+  var box = document.getElementById('themeGrid');
+  if (!box) return;
+  box.innerHTML = '';
+  for (var i = 0; i < THEMES.length; i++){
+    (function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'th' + (t.id === skin ? ' on' : '');
+      b.setAttribute('data-th', t.id);
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', t.id === skin ? 'true' : 'false');
+      b.setAttribute('aria-label', themeName(t));
+      var sw = document.createElement('span');
+      sw.className = 'thsw';
+      var ord = ['l','d','d','l'];
+      for (var k = 0; k < 4; k++){
+        var q = document.createElement('i');
+        q.style.background = (ord[k] === 'l' ? t.l : t.d);
+        sw.appendChild(q);
+      }
+      var tx = document.createElement('span');
+      tx.className = 'thtx';
+      var nm = document.createElement('b');
+      nm.textContent = themeName(t);
+      var sub = document.createElement('em');
+      sub.textContent = (t.id === skin) ? T('지금 쓰는 판', 'In use') : T('고르기', 'Pick');
+      tx.appendChild(nm); tx.appendChild(sub);
+      b.appendChild(sw); b.appendChild(tx);
+      b.addEventListener('click', function(){ setSkin(t.id); sfx('tap'); });
+      box.appendChild(b);
+    })(THEMES[i]);
+  }
+}
+function refreshThemeUI(){
+  var t = themeById(skin) || THEMES[0];
+  var v = document.getElementById('skinV');
+  if (v) v.textContent = themeName(t);
+  var b = document.getElementById('setSkin');
+  if (b) b.textContent = T('판 색 · ', 'Board theme · ') + themeName(t);
+  var g = document.getElementById('themeGrid');
+  if (!g) return;
+  var btns = g.querySelectorAll('.th');
+  for (var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-th') === skin;
+    btns[i].className = 'th' + (on ? ' on' : '');
+    btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    var em = btns[i].querySelector('em');
+    if (em) em.textContent = on ? T('지금 쓰는 판', 'In use') : T('고르기', 'Pick');
+  }
+}
+function setSkin(id){
+  var t = themeById(id);
+  if (!t) return;
+  skin = t.id;
   document.body.setAttribute('data-skin', skin);
   lsSet('catchess_theme', skin);
-  sfx('tap');
-  refreshSetup();
+  refreshThemeUI();
 }
-document.getElementById('skinBtn').addEventListener('click', toggleSkin);
-document.getElementById('setSkin').addEventListener('click', toggleSkin);
+function openThemeSheet(){
+  buildThemeGrid();
+  var box = document.getElementById('themeOvl');
+  if (!box) return;
+  box.hidden = false;
+  applyLangToDom(box);
+}
+document.getElementById('skinBtn').addEventListener('click', function(){ sfx('tap'); openThemeSheet(); });
+document.getElementById('setSkin').addEventListener('click', function(){ sfx('tap'); openThemeSheet(); });
+document.getElementById('themeClose').addEventListener('click', function(){
+  sfx('tap');
+  document.getElementById('themeOvl').hidden = true;
+  refreshSetup();
+});
 
 function toggleFlip(){
   flip = !flip;
@@ -7167,7 +7327,7 @@ function restore(){
   if (s2 === '0') soundOn = false;
   if (s2 === '1') soundOn = true;
   var th = lsGet('catchess_theme', null);
-  if (th === 'wood' || th === 'holo') skin = th;
+  if (themeById(th)) skin = th;
   var fl = lsGet('catchess_flip', null);
   if (fl === '1') flip = true;
   var pb = lsGet('catchess_playerbreed', null);
@@ -7209,7 +7369,7 @@ buildBreedCards();
 buildLegend();
 refreshSetup();
 syncSetTimers();
-buildStamps();
+buildPresets();
 setMyNick(myNick, false);
 syncChatDock();
 bgmInit();
@@ -7304,6 +7464,7 @@ function __navState() {
   var n = (screen === 'title') ? 0 : (screen === 'home' ? 1 : (screen === 'setup' ? 2 : 3));
   if (__ccOv('chatPanel')) { n++; }
   if (__ccOv('setOvl')) { n++; }
+  if (__ccOv('themeOvl')) { n++; }
   if (__ccOv('legendOvl')) { n++; }
   if (__ccOv('leaveOvl')) { n++; }
   if (__ccOv('endOvl')) { n++; }
@@ -7311,6 +7472,11 @@ function __navState() {
   return n;
 }
 function __navBack() {
+  if (__ccOv('themeOvl')) {
+    document.getElementById('themeOvl').hidden = true;
+    refreshSetup();
+    return;
+  }
   if (__ccOv('promoOvl')) {
     document.getElementById('promoOvl').hidden = true;
     pendingPromo = null;
@@ -7336,7 +7502,7 @@ function __navBack() {
   if (screen === 'setup') { showScreen('title'); return; }
   if (screen === 'home') { showScreen('title'); return; }
 }
-['chatPanel', 'setOvl', 'legendOvl', 'leaveOvl', 'endOvl', 'promoOvl'].forEach(function (id) {
+['chatPanel', 'setOvl', 'themeOvl', 'legendOvl', 'leaveOvl', 'endOvl', 'promoOvl'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['hidden']);
 });
 
@@ -7359,6 +7525,10 @@ window.__diag = function(){
     bubbleOn: bubbleOn,
     bubbleVisible: !document.getElementById('bubble').hidden,
     bubbleText: document.getElementById('bubbleTx').textContent,
+    theme: skin,
+    presets: CHAT_PRESETS.length,
+    presetBtns: document.querySelectorAll('#chatPresets button').length,
+    chatInput: !!document.getElementById('chatInput'),
     net: NET.available,
     netCode: NET.code,
     netStatus: NET.room && NET.room.status,
