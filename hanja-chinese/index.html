@@ -6528,10 +6528,14 @@ function exBindPyWrite(q) {
       exAnswered(q, Math.max(0, q.options.findIndex((o) => o.label === picked)), { label: picked });
     }));
   };
-  inp.addEventListener('input', () => { hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); });
+  const onType = () => { hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); };
+  inp.addEventListener('input', onType);
+  inp.addEventListener('change', onType);
+  inp.addEventListener('keyup', onType);
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
   $('#exPyShow').addEventListener('click', () => { draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
   if (cur && cur.done) { inp.value = w.plain; draw(false); }
+  else if (inp.value) draw(false);
 }
 function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
