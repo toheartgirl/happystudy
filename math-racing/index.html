@@ -3556,7 +3556,7 @@ function segGround(r,fam,p){
   var g0=adjHex(FAMS[fam].ground[0],p), g1=adjHex(FAMS[fam].ground[1],p);
   var win=(r[3]==='snow'||r[4]==='snow');
   if(win && fam!=='tunnel'){
-    g0=mixHex(g0,'#eef5fc',0.74); g1=mixHex(g1,'#dbe7f4',0.74);
+    g0=mixHex(g0,'#eef5fc',0.82); g1=mixHex(g1,'#dbe7f4',0.82);
   }
   return [g0,g1];
 }
@@ -4500,6 +4500,16 @@ function drawSky(t,sp,tmask){
     if(k<=0.001) farLayer(A.fam,hor,off,open,A,t);
     else if(k>=0.999) farLayer(B.fam,hor,off,open,B,t);
     else { farLayer(A.fam,hor,off,(1-k)*open,A,t); farLayer(B.fam,hor,off,k*open,B,t); }
+  }
+
+  /* v33: 눈 장면 — 먼 산·언덕의 초록이 겨울 풍경에 남지 않게 지평선에 눈안개를 얹는다 */
+  var wWint=clamp(((seasonOfPi(SCENES[mx.a].pi)==='winter')?(1-k):0)+((seasonOfPi(SCENES[mx.b].pi)==='winter')?k:0),0,1)*open;
+  if(wWint>0.02){
+    var whg=ctx.createLinearGradient(0,hor-H*0.10,0,hor+H*0.05);
+    whg.addColorStop(0,'rgba(238,246,255,0)');
+    whg.addColorStop(0.55,'rgba(238,246,255,'+(0.46*wWint)+')');
+    whg.addColorStop(1,'rgba(244,250,255,'+(0.30*wWint)+')');
+    ctx.fillStyle=whg; ctx.fillRect(0,hor-H*0.10,W,H*0.15);
   }
 
   /* 새 떼 · 비행기 · 비행선 · 열기구 */
@@ -6456,6 +6466,18 @@ function pine(s,a,sc,side,h){
     var yy=a.y-hh*(0.26+t2*0.25), h2=hh*(0.44-t2*0.06), w2=w*(0.28+t2*0.13);
     ctx.fillStyle=t2%2?SEAS.pine[0]:SEAS.pine[1];
     ctx.beginPath(); ctx.moveTo(x,yy-h2); ctx.lineTo(x+w2,yy); ctx.lineTo(x-w2,yy); ctx.closePath(); ctx.fill();
+    /* v33: 눈 장면에서는 소나무에도 눈이 얹힌다 */
+    if(SEAS===SEASON.winter){
+      ctx.fillStyle='rgba(255,255,255,.88)';
+      ctx.beginPath();
+      ctx.moveTo(x,yy-h2);
+      ctx.lineTo(x+w2*0.60,yy-h2*0.34);
+      ctx.lineTo(x+w2*0.22,yy-h2*0.30);
+      ctx.lineTo(x+w2*0.10,yy-h2*0.40);
+      ctx.lineTo(x-w2*0.30,yy-h2*0.34);
+      ctx.lineTo(x-w2*0.60,yy-h2*0.40);
+      ctx.closePath(); ctx.fill();
+    }
     ctx.fillStyle='rgba(198,255,218,.16)';
     ctx.beginPath(); ctx.moveTo(x,yy-h2); ctx.lineTo(x+w2*0.52,yy-h2*0.18); ctx.lineTo(x,yy-h2*0.18); ctx.closePath(); ctx.fill();
   }
