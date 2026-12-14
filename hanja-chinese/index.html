@@ -475,6 +475,29 @@ input{font:inherit;color:inherit}
   opacity:0;transition:opacity .22s ease;
 }
 #sheetWrap.on .veil{opacity:1}
+#srcWrap{
+  position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;
+  visibility:hidden;
+}
+#srcWrap.on{visibility:visible}
+#srcWrap .veil{position:absolute;inset:0;background:rgba(28,20,12,.46);opacity:0;transition:opacity .22s ease}
+#srcWrap.on .veil{opacity:1}
+#srcSheet{
+  position:relative;width:100%;max-width:520px;max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:20px 20px 0 0;padding:14px 16px 22px;
+  transform:translateY(14px);transition:transform .22s ease;box-shadow:0 -8px 30px rgba(30,20,10,.18);
+}
+#srcWrap.on #srcSheet{transform:translateY(0)}
+.src-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.src-top b{font-size:15px}
+.src-top .x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:13px}
+.src-lead{margin:4px 0 12px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.src-body h4{margin:14px 0 6px;font-size:12px;letter-spacing:.04em;color:var(--joo-ink)}
+.src-body ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.src-body li{font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.src-body li b{color:var(--ink);font-weight:800}
+.src-body li em{font-style:normal;color:var(--jade);font-weight:700}
+.src-foot{margin:16px 0 0;font-size:11px;color:var(--ink-3)}
 #sheet{
   position:relative;width:100%;max-width:520px;max-height:88%;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -517,6 +540,7 @@ body.sheet-open #stage{overflow:hidden}
 .readrow .hun{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em}
 .readrow .py{font-size:13px;color:var(--jade);letter-spacing:0}
 .readrow .spk{margin-left:auto}
+.yaknote{margin:-6px 0 12px;font-size:11px;line-height:1.55;color:var(--ink-3)}
 .metagrid{
   display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
 }
@@ -1423,10 +1447,12 @@ body.sheet-open #stage{overflow:hidden}
 }
 .wrtools button[aria-pressed="true"]{border-color:var(--joo);color:var(--joo);background:var(--joo-soft)}
 .wrtools button.reveal{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.wrgrade{display:none;gap:8px;margin:9px auto 0;width:300px;max-width:100%}
+.wrgrade{display:none;gap:8px;margin:9px auto 0;width:min(340px,100%);flex-wrap:wrap}
 .wrbox.reveal ~ .wrgrade,.wrgrade.on{display:flex}
-.wrgrade button{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800;color:var(--ink-2)}
-.wrgrade button.ok{background:linear-gradient(180deg,#369B77,#237A5C);border-color:#237A5C;color:#F4FFF9}
+.wrgrade button{flex:1 1 0;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.25}
+.wrgrade button.ok{flex:1 1 100%;background:linear-gradient(180deg,#369B77,#237A5C);border-color:#237A5C;color:#F4FFF9}
+.wrgrade button.mid{background:linear-gradient(180deg,#F6C363,#E2A331);border-color:#D69A2A;color:#3B2A00}
+.wrgrade button.mid em{display:block;font-style:normal;font-size:9.5px;font-weight:700;opacity:.78}
 .wrhint{margin:10px 0 0;text-align:center;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
 
 /* ---------- ④ 사자성어 빈칸 ---------- */
@@ -1545,6 +1571,7 @@ body.sheet-open #stage{overflow:hidden}
 .exopts button.bad{border-color:var(--joo);background:var(--joo-soft);box-shadow:inset 0 0 0 1px var(--joo)}
 .exopts button:disabled{opacity:.92}
 .exres{text-align:center;padding:6px 0 0}
+.exmeta{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3);font-weight:700}
 .exres .ring{
   width:112px;height:112px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;
   border:2px dashed var(--joo);background:radial-gradient(circle at 50% 40%,var(--joo-soft),transparent 70%);
@@ -1684,6 +1711,12 @@ body.entered #app{animation:appIn .5s ease both}
   letter-spacing:-.2px;box-shadow:0 3px 9px rgba(10,50,30,.16)}
 .hv-secexam:active{transform:scale(.96)}
 .exnofallback{margin:6px 0 0;font-size:10.5px;color:var(--ink-3);font-weight:700}
+.expoly{margin:6px 0 0;font-size:10.5px;color:var(--joo-ink);font-weight:700}
+.exmode{display:flex;gap:6px;margin:8px 0 2px}
+.exmode button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  font-size:12px;font-weight:800;color:var(--ink-2)}
+.exmode button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.exmode-hint{margin:0 0 8px;font-size:10.5px;color:var(--ink-3)}
 .exlisten-text{margin:2px 0 0;font-family:var(--hanja);font-size:17px;color:var(--ink);letter-spacing:.02em}
 .hpos{display:inline-block;margin-left:4px;padding:0 5px;border-radius:5px;background:var(--paper-2);
   color:var(--ink-3);font-size:9.5px;font-weight:750;letter-spacing:0}
@@ -1733,6 +1766,22 @@ body.entered #app{animation:appIn .5s ease both}
 .exwbtns button{padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2)}
 .exwbtns button.sel{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
 .exwans{font-family:var(--hanja);font-size:30px;letter-spacing:.1em;margin:2px 0 0}
+.exwhint{margin:0;font-size:11.5px;color:var(--ink-3);text-align:center}
+.exworder{position:absolute;top:6px;left:8px;z-index:3;font-size:10.5px;font-weight:800;color:var(--joo-ink);
+  background:rgba(255,255,255,.82);border-radius:999px;padding:2px 7px}
+.expy{display:flex;flex-direction:column;gap:8px}
+.expy-row{display:flex;gap:6px}
+.expy-in{flex:1;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  padding:0 12px;font-size:14px;color:var(--ink);letter-spacing:.04em}
+.expy-show{flex:none;padding:0 12px;height:44px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.expy-hint{margin:0;font-size:11.5px;color:var(--ink-3)}
+.expy-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.expy-opts button.g{font-family:var(--hanja);font-size:23px;height:54px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.expy-opts button.sel{border-color:var(--joo);background:var(--joo-soft)}
+.expy-picked{margin:0;font-size:12px;color:var(--ink-2)}
+.expy-picked b{font-family:var(--hanja);font-size:18px}
 .exarr{display:flex;flex-direction:column;gap:10px}
 .exarr-ans{min-height:64px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px;border-radius:12px;
   border:1px dashed var(--line);background:var(--card-2)}
@@ -1842,7 +1891,7 @@ body.entered #app{animation:appIn .5s ease both}
 
         <div class="hv-sec">
           <span><b>오늘은 <em>어디로</em> 갈까요?</b></span>
-          <button class="hv-secexam" id="homeExam" type="button" data-go="exam" aria-label="실전 모의고사 — 한자급수 8~4급, HSK 3.0 1~3급">🏅 모의고사 ›</button>
+          <button class="hv-secexam" id="homeExam" type="button" data-go="exam" aria-label="실전 모의고사 — 한자급수 8~3급, HSK 3.0 1~3급">🏅 모의고사 ›</button>
         </div>
 
         <div class="hv-grid" id="homeModes">
@@ -1876,6 +1925,7 @@ body.entered #app{animation:appIn .5s ease both}
           <button type="button" data-go="textbook" aria-label="교과서 한자어휘관 — 608개"><b>교과서 어휘관</b><i>학년·과목 608개</i></button>
           <button type="button" data-go="poem" aria-label="한시 낭송 — 당시 10선"><b>한시 낭송</b><i>당시 10선</i></button>
           <button type="button" data-go="rady" aria-label="부수 도감 — 부수 45"><b>부수 도감</b><i>부수 · 육서</i></button>
+          <button type="button" id="homeSrc" aria-label="출처와 라이선스 안내"><b>출처·라이선스</b><i>자료 · 글꼴</i></button>
         </div>
       </div>
     </section>
@@ -1905,7 +1955,7 @@ body.entered #app{animation:appIn .5s ease both}
           <span class="ic" aria-hidden="true">🀄</span><b>HSK 1,000단어</b><span>병음 · 뜻 · 🔊 ›</span>
         </button>
         <button class="hskgo exam" type="button" id="hjExamGo" aria-label="한자급수·HSK 모의고사 열기">
-          <span class="ic" aria-hidden="true">🏅</span><b>모의고사</b><span>8~4급 · HSK ›</span>
+          <span class="ic" aria-hidden="true">🏅</span><b>모의고사</b><span>8~3급 · HSK ›</span>
         </button>
       </div>
 
@@ -2208,7 +2258,7 @@ body.entered #app{animation:appIn .5s ease both}
       <div class="sech"><h3>실전 모의고사</h3><span class="line"></span><span class="hint">실제 시험 구성 그대로</span></div>
       <button class="trcard" id="trExam" data-trmode="exam" type="button">
         <span class="no" aria-hidden="true">🏅</span>
-        <span class="tx"><b>한자급수 · HSK 3.0 모의고사</b><i>8·7·6·5·4급 (50~100문항) / HSK 3.0 1·2·3급 (40~70문항)</i></span>
+        <span class="tx"><b>한자급수 · HSK 3.0 모의고사</b><i>8·7·6·5·4급 (50~100문항) · 준3·3급 (150문항) / HSK 3.0 1·2·3급 (40~70문항)</i></span>
         <span class="go" aria-hidden="true">›</span>
       </button>
 
@@ -2333,6 +2383,47 @@ body.entered #app{animation:appIn .5s ease both}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- 출처·라이선스 안내 -->
+<div id="srcWrap" aria-hidden="true">
+  <div class="veil" data-srcclose="1"></div>
+  <div id="srcSheet" role="dialog" aria-modal="true" aria-label="출처와 라이선스">
+    <div class="src-top">
+      <b>출처 · 라이선스</b>
+      <button class="x" id="srcClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="src-body">
+      <p class="src-lead">이 앱은 아래 자료와 폰트를 씁니다. 표시된 라이선스를 지켜 배포합니다.</p>
+      <h4>글꼴</h4>
+      <ul>
+        <li><b>주아 (Jua)</b> — © 2018 The Jua Project Authors (Woowahan Brothers) · <em>SIL Open Font License 1.1</em></li>
+        <li><b>검은고딕 (Black Han Sans)</b> — © 2015 The Black Han Sans Project Authors · <em>SIL Open Font License 1.1</em></li>
+      </ul>
+      <h4>한자 데이터</h4>
+      <ul>
+        <li><b>교육용 기초한자 1,800자 목록</b> — 한국 위키백과 「한문 교육용 기초 한자 1800」 · <em>CC BY-SA 4.0</em></li>
+        <li><b>급수·훈음·부수·획수</b> — 사단법인 한국어문회 급수별 선정한자(공개 학습자료를 정리한 rycont/hanja-grade-dataset) · 데이터 저작권 한국어문회</li>
+        <li><b>병음</b> — Unicode Unihan Database · <em>Unicode License v3</em></li>
+        <li><b>중국어 어휘와 뜻</b> — CC-CEDICT · <em>CC BY-SA 4.0</em> / 《표준국어대사전》 기반 공개 자료</li>
+      </ul>
+      <h4>HSK 3.0</h4>
+      <ul>
+        <li><b>1~3급 1,000단어</b> — 《HSK 考试大纲》(2025.11 발표, 2026.7 시행) · itsyujay/hsk3-vocabulary · <em>CC BY 4.0</em></li>
+        <li><b>시험 구성·합격선</b> — CTI(chinesetest.cn) 급수별 안내와 HSK 3.0 시험 요강 공개 자료</li>
+      </ul>
+      <h4>시험 기준</h4>
+      <ul>
+        <li><b>한국어문회</b> — 급수배정·출제기준·답안 작성 유의사항(hanja.re.kr) 공개 자료</li>
+        <li><b>약자</b> — 한국어문회가 인정하는 약자 가운데 1,800자 범위의 짝만 골라 넣었습니다. 중국 간체자와는 다른 글자입니다.</li>
+      </ul>
+      <h4>사자성어·한시</h4>
+      <ul>
+        <li>저작권이 만료된 고전과 널리 알려진 성어를 바탕으로 이 앱에서 새로 썼습니다.</li>
+      </ul>
+      <p class="src-foot">자료에 잘못된 글자나 뜻이 보이면 알려 주세요. 바로 고칩니다.</p>
+    </div>
+  </div>
+</div>
+
 <!-- 🏎️ 스피드 레이싱 — 50px 슬롯 아래 전체 화면 -->
 <div id="race" aria-hidden="true" aria-label="스피드 레이싱">
   <div id="raceHud">
@@ -2413,6 +2504,7 @@ if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]
 </script>
 
 <script src="data-hanja.js"></script>
+<script src="data-yakja.js"></script>
 <script src="data-hsk.js"></script>
 <script src="data-exam.js"></script>
 <script src="data-rest.js"></script>
@@ -2818,12 +2910,36 @@ function renderMission(){
   $('#homeLearned').textContent = m.done;
   $('#missionTotal').textContent = m.total;
 }
-/* 오늘의 10분 — 한자 훈음 10문제 한 판 */
+/* 오늘의 10분 — 한자 훈음 10문제 한 판
+   방금 외운 오늘의 5자와 예전에 틀린 글자를 먼저 낸다. */
+function reviewBoost(){
+  const out = [];
+  dailyList().forEach((t) => {
+    if (HANJA.some((h) => h.trad === t) && out.indexOf(t) === -1) out.push(t);
+  });
+  wrongList().forEach((w) => {
+    if (!w || w.mode === 'idiom') return;
+    if (out.indexOf(w.src) !== -1) return;
+    if (HANJA.some((h) => h.trad === w.src)) out.push(w.src);
+  });
+  return out;
+}
 function startTodayQuiz(){
   Q.grade = ALL;
   selectMode('hun');
   renderQChips();
-  startRound(null);
+  touchStreak();
+  const boost = reviewBoost().slice(0, 8);
+  const first = boost.map((t) => HANJA.find((h) => h.trad === t)).filter(Boolean);
+  const rest = shuffled(hanjaPool().filter((h) => boost.indexOf(h.trad) === -1)).slice(0, Math.max(0, 10 - first.length));
+  const pool = first.concat(rest);
+  if (!pool.length) { toast('낼 문제가 없어요.'); return; }
+  Q.queue = pool.map((h) => makeQuestion('hun', h));
+  Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true; Q.mixed = false;
+  setTab('quiz');
+  showPanel('play');
+  renderQuestion();
+  if (first.length) toast('오늘 외운 ' + first.length + '자와 틀렸던 글자를 먼저 냈어요.');
 }
 /* 오늘의 5자 → 바로 10문제: 진입 하나로 통합 */
 function startDaily(){
@@ -2857,14 +2973,15 @@ function goHomeDest(go){
   }
   setTab(go);
 }
-['#homeModes', '#homeMore', '#homeExam'].forEach((sel) => {
-  const box = $(sel);
+['#homeModes', '#homeMore', '#homeExam'].forEach((sel) => {  const box = $(sel);
   if (!box) return;
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
     if (b) goHomeDest(b.dataset.go);
   });
 });
+const homeSrcBtn = $('#homeSrc');
+if (homeSrcBtn) homeSrcBtn.addEventListener('click', () => openSrc());
 $('#poemBack').addEventListener('click', () => setTab('home'));
 
 /* ================= 첫 화면 (Tier 1) ================= */
@@ -2967,6 +3084,24 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheetClose(); });
 
+/* 출처·라이선스 시트 */
+function openSrc(){
+  const w = $('#srcWrap');
+  w.classList.add('on');
+  w.setAttribute('aria-hidden', 'false');
+  $('#srcSheet').scrollTop = 0;
+}
+function closeSrc(){
+  const w = $('#srcWrap');
+  w.classList.remove('on');
+  w.setAttribute('aria-hidden', 'true');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-srcclose]')) closeSrc();
+});
+$('#srcClose').addEventListener('click', closeSrc);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSrc(); });
+
 function openHanja(trad){
   const h = HANJA.find((x) => x.trad === trad);
   if (!h) return;
@@ -3017,7 +3152,12 @@ function openHanja(trad){
       '<span>총획 <b>' + h.strokes + '획</b></span>' +
       '<span>급수 <b>' + esc(h.grade) + '</b></span>' +
       '<span>병음 <b>' + esc(h.pinyin) + '</b></span>' +
+      (YAKJA[h.trad] ? '<span>약자 <b>' + esc(YAKJA[h.trad]) + '</b></span>' : '') +
     '</div>' +
+    (YAKJA[h.trad]
+      ? '<p class="yaknote">약자 ' + esc(YAKJA[h.trad]) + '는 한국어문회가 인정하는 약자예요. 중국 간체자' +
+        (h.simp === YAKJA[h.trad] ? '도 같은 글자예요.' : '는 ' + esc(h.simp) + '로 달라요.') + '</p>'
+      : '') +
     (h.yuk ? '<div class="yukblk">' +
       '<div class="yh"><span class="ybadge">' + esc(h.yuk.hanja) + ' ' + esc(h.yuk.key) + '</span>' +
         '<span class="ylab">' + esc(h.yuk.label) + '</span></div>' +
@@ -5354,8 +5494,9 @@ function renderWrite(){
       '<button id="wrReveal" class="reveal">정답 겹쳐 보기</button>' +
     '</div>' +
     '<div class="wrgrade" id="wrGrade">' +
-      '<button id="wrOk" class="ok">맞았어요 ✓</button>' +
-      '<button id="wrRetry">다시 쓸래요</button>' +
+      '<button id="wrOk" class="ok">😊 정확하게 썼어요!</button>' +
+      '<button id="wrMid" class="mid">🤔 조금 헷갈렸어요<em>다음 복습에 추가</em></button>' +
+      '<button id="wrRetry">✏️ 다시 연습할래요</button>' +
     '</div>' +
     '<p class="wrhint" id="wrHint">가이드 위를 손가락으로 따라 써 보세요. 가이드를 끄면 기억해서 쓸 수 있어요.</p>'
   );
@@ -5380,6 +5521,19 @@ function renderWrite(){
       touchStreak(); markToday(h.trad);
     }
     toast('✓ ' + hunEum(h) + ' — 잘 썼어요.');
+    W.i++;
+    renderWrite();
+  });
+  $('#wrMid').addEventListener('click', () => {
+    /* 헷갈린 글자는 오답·복습 목록에 담아 다음 복습과 오늘의 5자 뒤 퀴즈에서 먼저 낸다 */
+    const item = {
+      id: 'h:' + h.trad + ':write', mode: 'hun', src: h.trad,
+      prompt: h.trad, ask: '쓰기 연습에서 헷갈린 글자', correct: hunEum(h),
+      chosen: '스스로 헷갈림 표시', py: h.pinyin, tts: h.simp, at: Date.now(), review: 1
+    };
+    store.set(WRONG_KEY, [item].concat(wrongList().filter((x) => x.id !== item.id)).slice(0, 60));
+    renderWrongBadge();
+    toast('🤔 복습 목록에 담았어요 — 다음 퀴즈에서 다시 나와요.');
     W.i++;
     renderWrite();
   });
@@ -5634,33 +5788,53 @@ function renderPictoGallery(){
 }
 
 /* ============================================================
-   ⑥ 실전 모의고사 — 한자급수(한국어문회 8·7·6·5·4급) · HSK 3.0(1·2·3급)
+   ⑥ 실전 모의고사 — 한자급수(한국어문회 8·7·6·5·4·준3·3급) · HSK 3.0(1·2·3급)
    실제 시험의 문항 수·시간·유형·합격선을 따른다.
+   출제 유형·문항 수는 한국어문회 「출제기준」 표를 그대로 옮겼다.
    ============================================================ */
 const HJ_LEVELS = {
   '8급': { n: 50, min: 50, pass: 35, types: [['독음', 24], ['훈음', 24], ['필순', 2]] },
   '7급': { n: 70, min: 50, pass: 49, types: [['독음', 32], ['훈음', 30], ['반의어', 2], ['완성형', 2], ['뜻풀이', 2], ['필순', 2]] },
   '6급': { n: 90, min: 50, pass: 63, types: [['독음', 33], ['훈음', 22], ['반의어', 3], ['완성형', 3], ['동의어', 2], ['동음이의어', 2], ['뜻풀이', 2], ['쓰기', 20], ['필순', 3]] },
   '5급': { n: 100, min: 50, pass: 70, types: [['독음', 35], ['훈음', 23], ['반의어', 3], ['완성형', 4], ['동의어', 3], ['동음이의어', 3], ['뜻풀이', 3], ['약자', 3], ['쓰기', 20], ['필순', 3]] },
-  '4급': { n: 100, min: 50, pass: 70, types: [['독음', 32], ['훈음', 22], ['장단음', 3], ['반의어', 3], ['완성형', 5], ['부수', 3], ['동의어', 3], ['동음이의어', 3], ['뜻풀이', 3], ['약자', 3], ['쓰기', 20]] }
+  '4급': { n: 100, min: 50, pass: 70, types: [['독음', 32], ['훈음', 22], ['장단음', 3], ['반의어', 3], ['완성형', 5], ['부수', 3], ['동의어', 3], ['동음이의어', 3], ['뜻풀이', 3], ['약자', 3], ['쓰기', 20]] },
+  /* 준3급 = 3급II(1,500자) · 3급(1,817자). 두 급수 모두 150문항·60분·105문항 합격(70%). */
+  '준3급': { n: 150, min: 60, pass: 105, types: [['독음', 45], ['훈음', 27], ['장단음', 5], ['반의어', 10], ['완성형', 10], ['부수', 5], ['동의어', 5], ['동음이의어', 5], ['뜻풀이', 5], ['약자', 3], ['쓰기', 30]] },
+  '3급': { n: 150, min: 60, pass: 105, types: [['독음', 45], ['훈음', 27], ['장단음', 5], ['반의어', 10], ['완성형', 10], ['부수', 5], ['동의어', 5], ['동음이의어', 5], ['뜻풀이', 5], ['약자', 3], ['쓰기', 30]] }
 };
-const HJ_ORDER = ['8급', '7급', '6급', '5급', '4급'];
+const HJ_ORDER = ['8급', '7급', '6급', '5급', '4급', '준3급', '3급'];
+/* 한국어문회 급수 사다리 — 준급(Ⅱ)까지 그대로 둔다. 상위 급수는 하위 급수를 모두 포함한다. */
+const HJ_G2 = ['8급', '7급Ⅱ', '7급', '6급Ⅱ', '6급', '5급Ⅱ', '5급', '4급Ⅱ', '4급', '3급Ⅱ', '3급'];
+/* 시험 급수 → 사다리 위치(그 급수까지 누적). 준3급은 3급II(1,500자)까지. */
+const HJ_CUT = { '8급': 0, '7급': 2, '6급': 4, '5급': 6, '4급': 8, '준3급': 9, '3급': 10 };
 const HSK_LEVELS = {
+  /* 신 HSK 3.0 (2026-12-13 시행) — 만점은 영역별 100점 합산.
+     1급 40문항·약 40분·200점 만점·120점 합격
+     2급 60문항·약 60분·300점 만점·180점 합격 (쓰기 10문항 신설)
+     3급 70문항·약 83분·300점 만점·180점 합격 */
   1: { n: 40, min: 40, pass: 120, total: 200, parts: [['듣기', 20], ['독해', 20], ['쓰기', 0]] },
-  2: { n: 60, min: 60, pass: 120, total: 200, parts: [['듣기', 25], ['독해', 25], ['쓰기', 10]] },
+  2: { n: 60, min: 60, pass: 180, total: 300, parts: [['듣기', 25], ['독해', 25], ['쓰기', 10]] },
   3: { n: 70, min: 83, pass: 180, total: 300, parts: [['듣기', 30], ['독해', 30], ['쓰기', 10]] }
 };
-const HJE = { tab: 'hanja', lv: '8급', st: null, timer: null, sheet: false };
+const HJE = { tab: 'hanja', lv: '8급', st: null, timer: null, sheet: false, mode: 'pbt', plays: {} };
 
 /* ---------- 소재 ---------- */
 const EXD = window.HJ_EXAM || { anto: [], syn: [], parts: [], arrange: [] };
 const ALLH = HANJA.slice();
 const EUM_GROUP = {};
 ALLH.forEach((h) => { (EUM_GROUP[h.eum] = EUM_GROUP[h.eum] || []).push(h); });
+/* 한국어문회 약자 — 중국 간체자(simp)와 따로 둔다. 같은 글자라도 약자와 간체자가 다를 수 있다. */
+const YAKJA = {};
+(window.HJ_YAKJA || []).forEach((p) => { if (p && p[0] && p[1] && p[0] !== p[1]) YAKJA[p[0]] = p[1]; });
+const YAKJA_PAIRS = (window.HJ_YAKJA || []).filter((p) => p && p[0] && p[1] && p[0] !== p[1]);
 
 function hjPool(lv) {
-  const upto = HJ_ORDER.slice(0, HJ_ORDER.indexOf(lv) + 1);
-  const p = HANJA.filter((h) => upto.indexOf(h.grade) !== -1);
+  const upto = HJ_CUT[lv] === undefined ? HJ_G2.length - 1 : HJ_CUT[lv];
+  const p = HANJA.filter((h) => {
+    let i = HJ_G2.indexOf(h.g2 || h.grade);
+    if (i < 0) i = HJ_G2.length - 1;   // 특급 표기 등 사다리 밖 글자는 가장 높은 급수로 본다
+    return i <= upto;
+  });
   return p.length >= 40 ? p : HANJA.slice();
 }
 function takeUsed(pool, used) {
@@ -5685,7 +5859,7 @@ function glyphOpts(correct, pool, n) {
     shuffled(pool).map((h) => ({ label: h.trad, glyph: true })), n);
 }
 function meanOpts(correct, pool, n) {
-  return uniqOpts({ label: correct },
+  return uniqOpts({ label: hunEum(correct) },
     shuffled(pool).map((h) => ({ label: hunEum(h) })), n);
 }
 
@@ -5699,12 +5873,13 @@ function qReading(pool, used) {
   let h = null, w = null;
   for (let k = 0; k < 60; k++) {
     const c = takeUsed(pool, used);
-    const ws = c.krWords.map(kwPair).filter((x) => x && x.hanja.indexOf(c.trad) !== -1);
+    const ws = c.krWords.map(kwPair).filter((x) => x && x.hanja.indexOf(c.trad) !== -1 && !used['r:' + x.hanja]);
     const fit = ws.filter(wordInPool);
     if (fit.length) { h = c; w = fit[0]; break; }
     if (ws.length && !h) { h = c; w = ws[0]; }
   }
   if (!h) return qHun(pool, used);
+  used['r:' + w.hanja] = 1;
   const others = shuffled(pool.filter((x) => x.krWords.some((s) => { const p = kwPair(s); return p && p.ko !== w.ko; })))
     .slice(0, 3)
     .map((x) => { const p = x.krWords.map(kwPair).filter(Boolean).find((y) => y.ko !== w.ko); return { label: p.ko }; });
@@ -5736,8 +5911,11 @@ function qHun(pool, used) {
     tts: h.simp, py: h.pinyin
   };
 }
-function qAnto(pool) {
-  const p = EXD.anto[(Math.random() * EXD.anto.length) | 0];
+function qAnto(pool, used) {
+  let cands = EXD.anto.filter((x) => !used['an:' + x[0] + x[2]]);
+  if (!cands.length) return qHun(pool, used);
+  const p = cands[(Math.random() * cands.length) | 0];
+  used['an:' + p[0] + p[2]] = 1;
   const flip = Math.random() < 0.5;
   const a = flip ? [p[2], p[3]] : [p[0], p[1]];
   const b = flip ? [p[0], p[1]] : [p[2], p[3]];
@@ -5752,8 +5930,11 @@ function qAnto(pool) {
     expl: a[1] + '(' + a[0] + ') ↔ ' + b[1] + '(' + b[0] + ')'
   };
 }
-function qSyn(pool) {
-  const p = EXD.syn[(Math.random() * EXD.syn.length) | 0];
+function qSyn(pool, used) {
+  let cands = EXD.syn.filter((x) => !used['sy:' + x[0] + x[2]]);
+  if (!cands.length) return qHun(pool, used);
+  const p = cands[(Math.random() * cands.length) | 0];
+  used['sy:' + p[0] + p[2]] = 1;
   const correct = p[3] + ' (' + p[2] + ')';
   const others = shuffled(EXD.syn).filter((x) => x !== p).slice(0, 3)
     .map((x) => ({ label: x[3] + ' (' + x[2] + ')' }));
@@ -5765,15 +5946,20 @@ function qSyn(pool) {
     expl: p[1] + '(' + p[0] + ') = ' + p[3] + '(' + p[2] + ')'
   };
 }
-function qIdiom(pool) {
-  let cands = IDIOMS;
+function qIdiom(pool, used) {
+  let cands = IDIOMS.filter((it) => !used['id:' + it.trad]);
   if (EX_POOL_CHARS) {
-    const fit = IDIOMS.filter((it) => Array.from(it.trad).every((ch) => EX_POOL_CHARS[ch]));
+    /* 빈칸에 들어갈 글자가 지금 급수 풀 안에 있는 성어만 쓴다 */
+    const fit = cands.filter((it) => Array.from(it.trad).some((ch) => EX_POOL_CHARS[ch]));
     if (fit.length) cands = fit;
   }
+  if (!cands.length) return qHun(pool, used);
   const it = cands[(Math.random() * cands.length) | 0];
+  used['id:' + it.trad] = 1;
   const chars = Array.from(it.trad);
-  const i = (Math.random() * 4) | 0;
+  let picks = chars.map((c, k) => k).filter((k) => !EX_POOL_CHARS || EX_POOL_CHARS[chars[k]]);
+  if (!picks.length) picks = [0, 1, 2, 3];
+  const i = picks[(Math.random() * picks.length) | 0];
   const answer = chars[i];
   const shown = chars.map((c, k) => (k === i ? '□' : c)).join('');
   const opts = glyphOpts({ trad: answer }, pool.filter((h) => h.trad !== answer), 4);
@@ -5783,9 +5969,11 @@ function qIdiom(pool) {
     expl: it.trad + ' (' + it.reading + ') — ' + it.meaning
   };
 }
-function qMeaning(pool) {
-  const terms = TERMS.filter((t) => t.trad && t.mean);
+function qMeaning(pool, used) {
+  const terms = TERMS.filter((t) => t.trad && t.mean && !used['tm:' + t.trad]);
+  if (!terms.length) return qHun(pool, used);
   const t = terms[(Math.random() * terms.length) | 0];
+  used['tm:' + t.trad] = 1;
   const correct = t.mean;
   const others = shuffled(terms).filter((x) => x.mean !== t.mean).slice(0, 3).map((x) => ({ label: x.mean }));
   const opts = uniqOpts({ label: correct }, others, 4);
@@ -5820,6 +6008,29 @@ function qRadical(pool, used) {
     expl: h.trad + '의 부수는 ' + rad + ' (' + name + ') · 총 ' + h.strokes + '획'
   };
 }
+/* 한국어문회 「약자」 문항 — 약자 목록에 있는 짝만 쓴다.
+   오답도 모두 다른 글자의 '약자' 형태로 채워, 간체자나 정자가 섞이지 않게 한다. */
+function qYakja(pool, used) {
+  const inPool = {};
+  pool.forEach((h) => { inPool[h.trad] = h; });
+  const cands = YAKJA_PAIRS.filter((p) => inPool[p[0]] && !used[p[0]]);
+  if (!cands.length) return qRadical(pool, used);
+  const p = cands[(Math.random() * cands.length) | 0];
+  const h = inPool[p[0]];
+  used[p[0]] = 1;
+  const answer = p[1];
+  const others = shuffled(YAKJA_PAIRS).filter((x) => x[1] !== answer && x[0] !== p[0])
+    .slice(0, 6).map((x) => ({ label: x[1], glyph: true }));
+  const opts = uniqOpts({ label: answer, glyph: true }, others, 4);
+  return {
+    type: '약자', ask: '다음 정자의 약자(略字)로 알맞은 것은?',
+    prompt: h.trad, promptKind: 'glyph',
+    options: opts, correct: opts.findIndex((o) => o.label === answer),
+    expl: h.trad + '(' + hunEum(h) + ')의 약자는 ' + answer + ' · 중국 간체자는 ' + h.simp +
+      (h.simp === answer ? ' (이 글자는 약자와 간체자가 같아요)' : ' (약자와 다름)')
+  };
+}
+/* 중국 간체자 문항 — 번체↔간체 퀴즈에서만 쓴다(약자와 다른 개념). */
 function qSimp(pool, used) {
   const cands = pool.filter((h) => h.trad !== h.simp);
   if (!cands.length) return qHun(pool, used);
@@ -5828,7 +6039,7 @@ function qSimp(pool, used) {
   const opts = glyphOpts({ trad: toS ? h.simp : h.trad },
     pool.filter((x) => (toS ? x.simp : x.trad) !== (toS ? h.simp : h.trad)), 4);
   return {
-    type: '약자', ask: toS ? '다음 번체자의 약자(간체자)는?' : '다음 간체자의 본자(번체자)는?',
+    type: '간체자', ask: toS ? '다음 번체자의 중국 간체자는?' : '다음 간체자의 번체자는?',
     prompt: toS ? h.trad : h.simp, promptKind: 'glyph',
     options: opts, correct: opts.findIndex((o) => o.label === (toS ? h.simp : h.trad)),
     expl: h.trad + ' ↔ ' + h.simp + ' · ' + hunEum(h)
@@ -5846,14 +6057,19 @@ function qLength(pool, used) {
     expl: h.trad + ' (' + hunEum(h) + ') — ' + h.length + '으로 읽어요.'
   };
 }
+/* 한자 쓰기와 필순은 다른 유형이다.
+   · 쓰기 : 뜻·음을 보고 기억해서 쓴다(가이드 가림)
+   · 필순 : 제시된 글자를 획순에 맞춰 따라 쓴다(가이드 보임) */
 function qWrite(pool, used, isOrder) {
   const h = takeUsed(pool, used);
   return {
-    type: isOrder ? '필순' : '쓰기', ask: (isOrder ? '획순을 생각하며 ' : '') + '뜻과 음에 맞는 한자를 써 보세요.',
-    prompt: hunEum(h), promptKind: 'text',
-    write: { trad: h.trad, simp: h.simp, hun: h.hun, eum: h.eum, strokes: h.strokes },
+    type: isOrder ? '필순' : '쓰기',
+    ask: isOrder ? '제시된 한자를 첫 획부터 획순에 맞춰 써 보세요.' : '뜻과 음에 맞는 한자를 써 보세요.',
+    prompt: isOrder ? h.trad + ' (' + hunEum(h) + ')' : hunEum(h), promptKind: 'text',
+    write: { trad: h.trad, simp: h.simp, hun: h.hun, eum: h.eum, strokes: h.strokes, order: !!isOrder },
     options: [], correct: 0, self: true,
-    expl: h.trad + ' (' + hunEum(h) + ') · ' + h.strokes + '획 · ' + h.pinyin
+    expl: h.trad + ' (' + hunEum(h) + ') · ' + h.strokes + '획 · ' + h.pinyin +
+      (isOrder ? ' — 획순: ' + '왼쪽에서 오른쪽, 위에서 아래' : '')
   };
 }
 function buildHanjaExam(lv) {
@@ -5865,13 +6081,13 @@ function buildHanjaExam(lv) {
       let q;
       if (type === '독음') q = qReading(pool, used);
       else if (type === '훈음') q = qHun(pool, used);
-      else if (type === '반의어') q = qAnto(pool);
-      else if (type === '완성형') q = qIdiom(pool);
-      else if (type === '동의어') q = qSyn(pool);
-      else if (type === '뜻풀이') q = qMeaning(pool);
+      else if (type === '반의어') q = qAnto(pool, used);
+      else if (type === '완성형') q = qIdiom(pool, used);
+      else if (type === '동의어') q = qSyn(pool, used);
+      else if (type === '뜻풀이') q = qMeaning(pool, used);
       else if (type === '동음이의어') q = qHomo(pool, used);
       else if (type === '부수') q = qRadical(pool, used);
-      else if (type === '약자') q = qSimp(pool, used);
+      else if (type === '약자') q = qYakja(pool, used);
       else if (type === '장단음') q = qLength(pool, used);
       else if (type === '쓰기') q = qWrite(pool, used, false);
       else if (type === '필순') q = qWrite(pool, used, true);
@@ -5883,7 +6099,17 @@ function buildHanjaExam(lv) {
 }
 
 /* ---------- HSK 3.0 문항 ---------- */
-function hskPool(lv) { return HSK.filter((w) => w.lv <= lv); }
+function hskPool(lv) {
+  /* 같은 표제어·같은 병음(예: 花 명사/동사, 站 명사/동사)은 한 번만 낸다 */
+  const seen = {};
+  return HSK.filter((w) => {
+    if (w.lv > lv) return false;
+    const k = w.w + '|' + w.py;
+    if (seen[k]) return false;
+    seen[k] = 1;
+    return true;
+  });
+}
 function hskTake(pool, used) {
   for (let k = 0; k < 60; k++) {
     const w = pool[(Math.random() * pool.length) | 0];
@@ -5899,10 +6125,10 @@ function hskWordOpts(w, pool, n) {
 }
 function qHskListenMean(pool, used) {
   const w = hskTake(pool, used);
-  const opts = hskMeaningOpts(w, pool, 4);
+  const opts = hskMeaningOpts(w, pool, 3);
   return {
     part: '듣기', type: '듣기', ask: '듣고 뜻이 맞는 것을 고르세요.', prompt: '🔊', promptKind: 'listen',
-    listen: w.w, listenPy: w.py,
+    listen: w.w, listenPy: w.py, poly: hasPoly(w.w),
     options: opts, correct: opts.findIndex((o) => o.label === w.mean),
     expl: w.w + ' (' + w.py + ') — ' + w.mean
   };
@@ -5910,10 +6136,10 @@ function qHskListenMean(pool, used) {
 function qHskListenWord(pool, used) {
   let w = hskTake(pool, used), tries = 0;
   while (!w.ex && tries++ < 30) w = hskTake(pool, used);
-  const opts = hskWordOpts(w, pool, 4);
+  const opts = hskWordOpts(w, pool, 3);
   return {
     part: '듣기', type: '듣기', ask: '문장을 듣고, 들은 단어를 고르세요.', prompt: '🔊', promptKind: 'listen',
-    listen: w.ex || w.w, listenPy: w.exPy || w.py,
+    listen: w.ex || w.w, listenPy: w.exPy || w.py, poly: hasPoly(w.w),
     options: opts, correct: opts.findIndex((o) => o.label === w.w),
     expl: w.ex + ' — ' + w.w + ' (' + w.py + ') ' + w.mean
   };
@@ -5937,11 +6163,40 @@ function qHskReadMean(pool, used) {
     expl: w.w + ' (' + w.py + ') — ' + w.mean
   };
 }
+/* 병음 → 한자 후보 고르기 (HSK IBT 쓰기 방식)
+   1) 병음과 뜻을 보고  2) 알파벳 병음를 입력하면  3) 같은 병음의 한자 후보 4~6개 중에서 고른다. */
+/* 다독자(多音字) — 문맥에 따라 읽는 음이 달라지는 글자.
+   음성 엔진이 단어를 홀로 읽으면 대표음으로 읽을 수 있어 해설에 병음을 함께 보여 준다. */
+const POLY_CHARS = '行还差长重得地只过花站点为觉乐便发分干好教结空量少数相兴应种中着转传处当倒调斗度恶更假间将降角校系卷看累落没难宁片强切亲曲舍省似宿弹提挑血要与载朝折正知属著';
+function hasPoly(w) {
+  const s = String(w || '');
+  for (let i = 0; i < s.length; i++) if (POLY_CHARS.indexOf(s[i]) !== -1) return true;
+  return false;
+}
+function pyPlain(s) {
+  return String(s || '')
+    .replace(/[āáǎà]/g, 'a').replace(/[ēéěè]/g, 'e').replace(/[īíǐì]/g, 'i')
+    .replace(/[ōóǒò]/g, 'o').replace(/[ūúǔù]/g, 'u').replace(/[ǖǘǚǜü]/g, 'u')
+    .replace(/[0-5]/g, '').replace(/[\s'’·]/g, '').toLowerCase();
+}
 function qHskWriteChar(pool, used) {
   const w = hskTake(pool, used);
-  const opts = hskWordOpts(w, pool, 4);
+  const plain = pyPlain(w.py);
+  const head = plain.slice(0, 2);
+  let near = shuffled(pool).filter((x) => x.w !== w.w && pyPlain(x.py).indexOf(plain) === 0);
+  let same = shuffled(pool).filter((x) => x.w !== w.w && pyPlain(x.py).slice(0, 2) === head && near.indexOf(x) === -1);
+  let rest = shuffled(pool).filter((x) => x.w !== w.w && near.indexOf(x) === -1 && same.indexOf(x) === -1);
+  const pick = [w].concat(near.slice(0, 1), same.slice(0, 2), rest.slice(0, 2));
+  const opts = shuffled(pick).map((x) => ({ label: x.w, glyph: true, pyPlain: pyPlain(x.py) }));
+  const hsStrokes = Array.from(w.w).reduce((a, ch) => {
+    const h = HANJA.find((x) => x.trad === ch);
+    return a + (h ? h.strokes : 0);
+  }, 0);
   return {
-    part: '쓰기', type: '쓰기', ask: '병음을 보고, 빈칸에 쓸 한자를 고르세요.', prompt: w.py + '  —  ' + w.mean, promptKind: 'text',
+    part: '쓰기', type: '쓰기', ask: '병음을 보고 한자를 쓰세요.',
+    prompt: w.py + '  —  ' + w.mean, promptKind: 'text',
+    pywrite: { py: w.py, plain: plain, mean: w.mean, word: w.w },
+    write: { trad: w.w, simp: w.w, hun: '', eum: '', strokes: hsStrokes, order: false, hs: true },
     options: opts, correct: opts.findIndex((o) => o.label === w.w),
     expl: w.py + ' = ' + w.w + ' · ' + w.mean
   };
@@ -5959,7 +6214,7 @@ function qHskParts(used) {
 function qHskArrange(used) {
   const a = EXD.arrange[(Math.random() * EXD.arrange.length) | 0];
   return {
-    part: '쓰기', type: '쓰기', ask: '단어를 바르게 배열해 문장을 만드세요.', prompt: a.py, promptKind: 'text',
+    part: '쓰기', type: '쓰기', ask: '제시어를 알맞은 순서로 놓아 문장을 만드세요.', prompt: a.py, promptKind: 'text',
     arrange: { chips: a.chips.slice(), answer: a.chips.slice() },
     options: [], correct: 0, self: true,
     expl: a.s + ' · ' + a.w
@@ -5986,7 +6241,7 @@ function buildHskExam(lv) {
 function examBadge(k) { return store.get('hj.exam2.badge.' + k, ''); }
 function examSetup() {
   const isH = HJE.tab === 'hanja';
-  trShell('실전 모의고사', isH ? '한국어문회 8~4급' : 'HSK 3.0 1~3급');
+  trShell('실전 모의고사', isH ? '한국어문회 8~3급' : 'HSK 3.0 1~3급');
   const lv = HJE.lv;
   const info = isH ? HJ_LEVELS[lv] : HSK_LEVELS[parseInt(lv, 10)];
   const key = (isH ? 'hj:' : 'hsk:') + lv;
@@ -5998,27 +6253,36 @@ function examSetup() {
   const typeLine = isH
     ? info.types.map(([t, n]) => t + ' ' + n).join(' · ')
     : info.parts.filter((p) => p[1]).map(([t, n]) => t + ' ' + n).join(' · ');
+  const poolN = isH ? hjPool(lv).length : hskPool(parseInt(lv, 10)).length;
   trBody(
     '<div class="exseg" role="tablist">' +
       '<button role="tab" data-extab="hanja" aria-selected="' + isH + '">한자급수</button>' +
       '<button role="tab" data-extab="hsk" aria-selected="' + (!isH) + '">HSK 3.0</button>' +
     '</div>' +
+    (isH ? '' :
+      '<div class="exmode" role="group" aria-label="시험 방식">' +
+        '<button data-exmode="pbt" aria-pressed="' + (HJE.mode === 'pbt') + '">PBT 지필</button>' +
+        '<button data-exmode="ibt" aria-pressed="' + (HJE.mode === 'ibt') + '">IBT 컴퓨터</button>' +
+      '</div>' +
+      '<p class="exmode-hint">' + (HJE.mode === 'pbt'
+        ? 'PBT: 쓰기 문항을 손으로 쓰고 스스로 채점해요.'
+        : 'IBT: 쓰기 문항에 병음을 입력해 한자를 골라요.') + '</p>') +
     '<div class="chips" id="exLvChips" role="group" aria-label="급수">' + chips + '</div>' +
     '<div class="exinfo">' +
       '<div class="exinfo-top"><b>' + (isH ? lv + ' 모의고사' : 'HSK ' + lv + '급') + '</b>' +
         '<span>' + info.n + '문항 · ' + info.min + '분</span></div>' +
       '<p class="exkind">' + typeLine + '</p>' +
       '<div class="expass">' + (isH
-        ? '합격 ' + info.pass + '/' + info.n + '문항 (' + Math.round(info.pass / info.n * 100) + '%)'
-        : '영역별 100점 · 총 ' + info.total + '점 · 합격 ' + info.pass + '점') + '</div>' +
+        ? '합격 ' + info.pass + '/' + info.n + '문항 (' + Math.round(info.pass / info.n * 100) + '%) · 출제 범위 ' + poolN.toLocaleString() + '자'
+        : '영역별 100점 · 총 ' + info.total + '점 · 합격 ' + info.pass + '점 · 어휘 ' + poolN.toLocaleString() + '개') + '</div>' +
     '</div>' +
     (best ? '<div class="exbest">최고 <b>' + best.label + '</b> · ' + esc(best.date) + '</div>' : '<div class="exbest">아직 기록이 없어요. 실제 시험처럼 한 번 풀어 봐요.</div>') +
     (hist.length ? '<ul class="exhist">' + hist.map((x) =>
       '<li><span>' + esc(x.level) + '</span><b>' + esc(x.label) + '</b><span>' + (x.pass ? '합격' : '불합격') + '</span>' +
       '<span>' + esc(x.date) + '</span></li>').join('') + '</ul>' : '') +
     '<div class="exnote">' + (isH
-      ? '· 실제 한국어문회 시험과 같은 문항 수·시간·유형으로 내요.<br>· 쓰기·필순 문항은 손으로 쓰고 스스로 채점해요.<br>· 70% 이상이면 합격이에요.'
-      : '· 2026-12-13 시행 신 HSK 3.0 구성(듣기·독해·쓰기)을 따라요.<br>· 듣기는 기기의 중국어 음성으로 들려줘요. 이어폰을 쓰면 좋아요.<br>· 합격선은 기존 HSK 기준(1·2급 120/200, 3급 180/300)이에요.') + '</div>' +
+      ? '· 한국어문회 출제기준과 같은 문항 수·시간·유형으로 내요.<br>· 쓰기 30문항은 손으로 쓰고 스스로 채점해요. 필순은 따로 표시돼요.<br>· 2급~8급은 70% 이상, 1급 이상은 80% 이상이면 합격이에요.'
+      : '· 2026-12-13 시행 신 HSK 3.0 구성(듣기·독해·쓰기)을 따라요.<br>· 2급 쓰기: 부건 5 + 병음→한자 5 · 3급 쓰기: 병음→한자 5 + 제시어로 문장 5<br>· 듣기는 실제처럼 두 번까지 다시 들을 수 있어요.<br>· 합격선은 HSK 3.0 기준(1급 120/200, 2·3급 180/300)이에요.') + '</div>' +
     '<button class="bigbtn" id="exGo">모의고사 시작</button>'
   );
   $('#exLvChips').addEventListener('click', (e) => {
@@ -6027,6 +6291,10 @@ function examSetup() {
     HJE.lv = b.dataset.exlv;
     examSetup();
   });
+  $$('#trBody [data-exmode]').forEach((b) => b.addEventListener('click', () => {
+    HJE.mode = b.dataset.exmode;
+    examSetup();
+  }));
   $$('#trBody [data-extab]').forEach((b) => b.addEventListener('click', () => {
     HJE.tab = b.dataset.extab;
     HJE.lv = HJE.tab === 'hanja' ? '8급' : '1';
@@ -6043,8 +6311,9 @@ function examStart() {
   const qs = isH ? buildHanjaExam(lv) : buildHskExam(parseInt(lv, 10));
   HJE.st = {
     kind: isH ? 'hanja' : 'hsk', level: lv, info: info, qs: qs, ans: qs.map(() => null),
-    i: 0, endAt: Date.now() + info.min * 60000, submitted: false
+    i: 0, endAt: Date.now() + info.min * 60000, submitted: false, mode: HJE.mode
   };
+  HJE.plays = {};
   if (HJE.timer) clearInterval(HJE.timer);
   HJE.timer = setInterval(exTick, 1000);
   touchStreak();
@@ -6081,16 +6350,19 @@ function exRender() {
   else if (q.promptKind === 'hanja') promptHtml = '<div class="exprompt"><span class="h">' + esc(q.prompt) + '</span></div>';
   else if (q.promptKind === 'listen') {
     TTS.pick();
-    promptHtml = '<div class="exprompt listen"><button class="exspk" id="exPlay" aria-label="다시 듣기">🔊</button><span>다시 듣기</span>' +
+    promptHtml = '<div class="exprompt listen"><button class="exspk" id="exPlay" aria-label="다시 듣기">🔊</button><span id="exPlayN">다시 듣기 (2회)</span>' +
       (!TTS.zh && q.listen ? '<p class="exnofallback">이 기기에는 중국어 음성이 없어 문제를 글로 보여 줘요.</p><p class="exlisten-text">' + esc(q.listen) + '</p>' : '') +
+      (q.poly ? '<p class="expoly">다독자(多音字) 단어예요 — 기기 음성에 따라 다른 음으로 들릴 수 있어요.</p>' : '') +
       '</div>';
   }
   else if (q.promptKind === 'sent') promptHtml = '<div class="exprompt sent">' + esc(q.prompt) + '</div>';
   else promptHtml = '<div class="exprompt"><span class="t">' + esc(q.prompt) + '</span></div>';
 
   let bodyHtml = '';
-  if (q.write) bodyHtml = exWriteHtml(q, ans);
+  const penWrite = q.write && (!q.pywrite || HJE.mode === 'pbt');
+  if (penWrite) bodyHtml = exWriteHtml(q, ans);
   else if (q.arrange) bodyHtml = exArrangeHtml(q, ans);
+  else if (q.pywrite) bodyHtml = exPyWriteHtml(q, ans);
   else bodyHtml = '<div class="exopts' + (q.options.some((o) => o.glyph) ? ' glyphs' : '') + '" id="exOpts">' +
     q.options.map((o, i) => '<button class="' + (o.glyph ? 'g' : '') + (ans && ans.pick === i ? ' sel' : '') + '" data-xo="' + i + '">' +
       '<b>' + '①②③④'[i] + '</b>' + esc(o.label) + '</button>').join('') + '</div>';
@@ -6110,11 +6382,14 @@ function exRender() {
       '<button id="exPrev"' + (st.i === 0 ? ' disabled' : '') + '>‹ 이전</button>' +
       '<button id="exNext" class="primary">' + (st.i === n - 1 ? '답안 내기' : '다음 ›') + '</button>' +
     '</div>' +
-    (q.write ? '<p class="trnote">쓰기 문항은 손으로 쓴 뒤 스스로 채점해요. 아래 ○/×로 표시해 주세요.</p>' : '') +
+    (q.write && (!q.pywrite || HJE.mode === 'pbt') ? '<p class="trnote">' + (q.write.hs
+      ? '손으로 쓴 뒤 스스로 채점해요. 「정답 보기」로 비교하고 ○/×를 눌러요.'
+      : (q.write.order ? '필순 문항: 옅게 보이는 글자를 획순대로 따라 쓴 뒤 ○/×로 표시해요.' : '쓰기 문항: 손으로 쓴 뒤 스스로 채점해요. 아래 ○/×로 표시해 주세요.')) + '</p>' : '') +
     '<div id="exSheet"></div>';
 
   if (q.options.length) {
-    $('#exOpts').addEventListener('click', (e) => {
+    const optBox = $('#exOpts');
+    if (optBox) optBox.addEventListener('click', (e) => {
       const b = e.target.closest('[data-xo]');
       if (!b) return;
       exAnswered(q, parseInt(b.dataset.xo, 10));
@@ -6123,9 +6398,11 @@ function exRender() {
   if (q.promptKind === 'listen') {
     $('#exPlay').addEventListener('click', () => exPlay(q));
     setTimeout(() => exPlay(q), 350);
+    exPlayState();
   }
-  if (q.write) exBindWrite(q);
+  if (penWrite) exBindWrite(q);
   if (q.arrange) exBindArrange(q);
+  if (q.pywrite && !penWrite) exBindPyWrite(q);
   $('#exPrev').addEventListener('click', () => { if (st.i > 0) { st.i--; exRender(); } });
   $('#exNext').addEventListener('click', () => {
     if (st.i === n - 1) exConfirmSubmit();
@@ -6136,16 +6413,40 @@ function exRender() {
 }
 function exPlay(q) {
   if (!q.listen) return;
+  const st = HJE.st;
+  if (!st) return;
+  const used = HJE.plays[st.i] || 0;
+  if (used >= EX_LISTEN_MAX) return;
+  HJE.plays[st.i] = used + 1;
   TTS.speak(q.listen, null, q.listenPy || '');
+  exPlayState();
+}
+/* 실제 시험은 녹음을 두 번 들려준다 — 두 번을 넘기면 다시 들을 수 없다 */
+const EX_LISTEN_MAX = 2;
+function exPlayState() {
+  const btn = $('#exPlay'), lab = $('#exPlayN');
+  if (!btn || !HJE.st) return;
+  const left = Math.max(0, EX_LISTEN_MAX - (HJE.plays[HJE.st.i] || 0));
+  btn.disabled = left <= 0;
+  if (lab) lab.textContent = left > 0 ? '다시 듣기 (' + left + '회)' : '듣기 횟수를 모두 썼어요';
 }
 function exWriteHtml(q, ans) {
-  return '<div class="exwrite">' +
-    '<div class="exwgrid"><canvas id="exCanvas" width="300" height="300" aria-label="한자 쓰기 칸"></canvas>' +
-    '<span class="exwghost" id="exGhost">' + esc(q.write.trad) + '</span></div>' +
+  const order = !!(q.write && q.write.order);
+  const label = q.write.strokes > 0 ? q.write.strokes + '획' : (q.write.trad ? String(q.write.trad.length) + '자' : '');
+  return '<div class="exwrite' + (order ? ' order' : '') + '">' +
+    '<div class="exwgrid">' +
+    '<canvas id="exCanvas" width="300" height="300" aria-label="한자 쓰기 칸"></canvas>' +
+    '<span class="exwghost" id="exGhost"' + (order ? ' style="opacity:.28"' : '') + '>' + (order ? esc(q.write.trad) : '') + '</span>' +
+    (order ? '<span class="exworder">필순 · ' + label + '</span>' : '') +
+    '</div>' +
     '<div class="exwbtns"><button id="exShowAns">정답 보기</button>' +
+    '<button id="exClear">지우기</button>' +
     '<button id="exMarkO"' + (ans && ans.mark === 1 ? ' class="sel"' : '') + '>○ 맞게 썼어요</button>' +
     '<button id="exMarkX"' + (ans && ans.mark === 0 ? ' class="sel"' : '') + '>× 틀렸어요</button></div>' +
-    '<p class="exwans" id="exWAns" hidden>' + esc(q.write.trad) + ' (' + q.write.strokes + '획)</p>' +
+    '<p class="exwans" id="exWAns" hidden>' + esc(q.write.trad) + (q.write.strokes > 0 ? ' (' + q.write.strokes + '획)' : '') + '</p>' +
+    '<p class="exwhint">' + (order
+      ? '옅게 보이는 글자를 획순대로 따라 쓴 뒤 스스로 채점해요.'
+      : '가려 둔 글자를 기억해서 쓴 뒤 스스로 채점해요.') + '</p>' +
     '</div>';
 }
 function exBindWrite(q) {
@@ -6169,13 +6470,66 @@ function exBindWrite(q) {
   cv.style.touchAction = 'none';
   $('#exShowAns').addEventListener('click', () => {
     $('#exWAns').hidden = false;
-    $('#exGhost').style.opacity = '.18';
+    const g = $('#exGhost');
+    if (g) { g.textContent = q.write.trad; g.style.opacity = '.18'; }
+  });
+  $('#exClear').addEventListener('click', () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
   });
   $('#exMarkO').addEventListener('click', () => exAnswered(q, 1, { mark: 1 }));
   $('#exMarkX').addEventListener('click', () => exAnswered(q, 0, { mark: 0 }));
 }
-function exArrangeHtml(q, ans) {
-  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
+/* HSK 쓰기 — 병음 입력칸 + 후보 한자 (IBT 방식) */
+function exPyWriteHtml(q, ans) {
+  const w = q.pywrite;
+  return '<div class="expy">' +
+    '<div class="expy-row">' +
+      '<input id="exPyIn" class="expy-in" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음 입력 (예: ' + esc(w.plain) + ')" aria-label="병음 입력">' +
+      '<button id="exPyShow" type="button" class="expy-show">후보 보기</button>' +
+    '</div>' +
+    '<p class="expy-hint" id="exPyHint">알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요.</p>' +
+    '<div class="exopts glyphs expy-opts" id="exPyOpts" hidden></div>' +
+    (ans && ans.done ? '<p class="expy-picked">고른 답: <b>' + esc(ans.label || (q.options[ans.pick] ? q.options[ans.pick].label : '')) + '</b></p>' : '') +
+    '</div>';
+}
+function exBindPyWrite(q) {
+  const st = HJE.st;
+  const w = q.pywrite;
+  const inp = $('#exPyIn'), box = $('#exPyOpts'), hint = $('#exPyHint');
+  if (!inp || !box) return;
+  const cur = st.ans[st.i] || null;
+  const pool = hskPool(parseInt(st.level, 10));
+  const correctWord = w.word;
+  const draw = (all) => {
+    const plain = pyPlain(inp.value);
+    let words = [];
+    if (all) {
+      words = q.options.map((o) => o.label);
+    } else {
+      if (!plain) { box.hidden = true; return; }
+      words = pool.filter((x) => pyPlain(x.py).indexOf(plain) === 0).slice(0, 6).map((x) => x.w);
+      if (!words.length) {
+        box.hidden = true;
+        hint.textContent = '이 병음과 맞는 한자가 후보에 없어요. 병음을 다시 확인하거나 「후보 보기」를 눌러요.';
+        return;
+      }
+      if (words.indexOf(correctWord) === -1) words = [correctWord].concat(words).slice(0, 6);
+    }
+    box.hidden = false;
+    box.innerHTML = words.map((word) =>
+      '<button class="' + (cur && cur.done && cur.label === word ? 'sel' : '') + '" data-word="' + esc(word) + '">' + esc(word) + '</button>'
+    ).join('');
+    box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
+      const picked = btn.dataset.word;
+      exAnswered(q, Math.max(0, q.options.findIndex((o) => o.label === picked)), { label: picked });
+    }));
+  };
+  inp.addEventListener('input', () => { hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
+  $('#exPyShow').addEventListener('click', () => { draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
+  if (cur && cur.done) { inp.value = w.plain; draw(false); }
+}
+function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
   return '<div class="exarr">' +
     '<div class="exarr-ans" id="exArrAns">' + (picked.length ? picked.map((c, i) => '<button data-unpick="' + i + '">' + esc(c) + '</button>').join('') : '<span class="ph">단어를 눌러 문장을 만드세요</span>') + '</div>' +
@@ -6246,6 +6600,7 @@ function exScore() {
     let ok = false;
     if (q.write) ok = !!(a && a.mark === 1);
     else if (q.arrange) ok = !!(a && a.ok);
+    else if (q.pywrite) ok = !!(a && a.done && a.label === q.pywrite.word);
     else ok = !!(a && a.done && a.pick === q.correct);
     if (ok) res.correct++;
     const t = q.type;
@@ -6264,6 +6619,7 @@ function exSubmit(auto) {
   const st = HJE.st;
   if (!st || st.submitted) return;
   st.submitted = true;
+  st.usedMs = Math.max(0, Date.now() - (st.endAt - st.info.min * 60000));
   if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
   const res = exScore();
   const n = st.qs.length;
@@ -6292,6 +6648,33 @@ function exSubmit(auto) {
   const val = isH ? res.correct / n : res.total;
   if (!best || val > best.val) store.set('hj.exam2.best.' + key, { val: val, label: label, date: date });
   if (pass) store.set('hj.exam2.badge.' + key, isH ? 'pass' : 'pass');
+  /* 틀린 문항의 한자를 오답·복습 목록에도 담는다(오답노트에서 다시 풀 수 있게) */
+  const addWrong = [];
+  st.qs.forEach((q, i) => {
+    const a = st.ans[i];
+    const ok = q.write ? (a && a.mark === 1) : q.arrange ? (a && a.ok) : q.pywrite ? (a && a.done && a.label === q.pywrite.word) : (a && a.done && a.pick === q.correct);
+    if (ok) return;
+    let src = null;
+    if (q.write && q.write.trad) src = q.write.trad;
+    else if (q.prompt && HANJA.some((h) => h.trad === q.prompt)) src = q.prompt;
+    else if (q.options && q.options[q.correct] && HANJA.some((h) => h.trad === q.options[q.correct].label)) src = q.options[q.correct].label;
+    if (!src) return;
+    const h = HANJA.find((x) => x.trad === src);
+    addWrong.push({
+      id: 'ex:' + src + ':' + q.type, mode: 'hun', src: src, prompt: src,
+      ask: '모의고사 ' + q.type + '에서 틀린 글자', correct: h ? hunEum(h) : '',
+      chosen: '', py: h ? h.pinyin : '', tts: h ? h.simp : '', at: Date.now(), review: 1
+    });
+  });
+  st.savedWrong = 0;
+  if (addWrong.length) {
+    const ids = {};
+    addWrong.forEach((x) => { ids[x.id] = 1; });
+    const keep = addWrong.slice(0, 20);
+    store.set(WRONG_KEY, keep.concat(wrongList().filter((x) => !ids[x.id])).slice(0, 60));
+    st.savedWrong = keep.length;
+    renderWrongBadge && renderWrongBadge();
+  }
   exResult(res, label, pass, auto);
 }
 function exFmt(ms) {
@@ -6306,7 +6689,7 @@ function exResult(res, label, pass, auto) {
   const wrong = [];
   st.qs.forEach((q, i) => {
     const a = st.ans[i];
-    const ok = q.write ? (a && a.mark === 1) : q.arrange ? (a && a.ok) : (a && a.done && a.pick === q.correct);
+    const ok = q.write ? (a && a.mark === 1) : q.arrange ? (a && a.ok) : q.pywrite ? (a && a.done && a.label === q.pywrite.word) : (a && a.done && a.pick === q.correct);
     if (!ok) wrong.push({ i: i, q: q, a: a });
   });
   const typeRows = Object.keys(res.byType).map((t) =>
@@ -6319,8 +6702,14 @@ function exResult(res, label, pass, auto) {
     '<div class="exres">' +
       '<div class="ring"><div class="v">' + (isH ? res.correct : res.total) + '<span>/' + (isH ? n : st.info.total) + '</span></div></div>' +
       '<div class="badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? '합격' : '불합격') + ' · ' + esc(label) + '</div>' +
-      (isH ? '<p class="msg">합격선 ' + st.info.pass + '문항. ' + (pass ? '실제 시험에서도 이 정도면 붙어요!' : '틀린 유형을 다시 보면 금방 올라요.') + '</p>'
-        : '<p class="msg">합격선 ' + st.info.pass + '점. 영역별 점수를 확인해 보세요.</p>') +
+      '<p class="exmeta">' +
+        (isH ? '한국어문회 ' + esc(st.level) : 'HSK 3.0 ' + esc(st.level) + '급') + ' · ' +
+        (st.mode === 'ibt' ? 'IBT 컴퓨터' : 'PBT 지필') + ' · ' +
+        '만점 ' + (isH ? n + '문항' : st.info.total + '점') + ' · 합격 ' + st.info.pass + (isH ? '문항' : '점') + ' · ' +
+        '걸린 시간 ' + (st.usedMs ? exFmt(st.usedMs) : exFmt(st.info.min * 60000)) +
+      '</p>' +
+      (isH ? '<p class="msg">합격선 ' + st.info.pass + '문항. ' + (pass ? '실제 시험에서도 이 정도면 붙어요!' : '틀린 유형을 다시 보면 금방 올라요.') + (st.savedWrong ? '<br>틀린 글자 ' + wrong.length + '개 가운데 ' + st.savedWrong + '개를 오답노트에 담았어요.' : '') + '</p>'
+        : '<p class="msg">합격선 ' + st.info.pass + '점. 영역별 점수를 확인해 보세요.' + (st.savedWrong ? '<br>틀린 글자 ' + wrong.length + '개 가운데 ' + st.savedWrong + '개를 오답노트에 담았어요.' : '') + '</p>') +
       secRows +
       '<div class="sech"><h3>유형별 정답</h3><span class="line"></span></div>' +
       '<ul class="exbytype">' + typeRows + '</ul>' +
@@ -6337,7 +6726,7 @@ function exResult(res, label, pass, auto) {
     const q = st.qs[i], a = st.ans[i];
     $('#exReview').innerHTML = '<div class="exsheetbox"><b>' + (i + 1) + '. ' + esc(q.type) + '</b>' +
       '<p>' + esc(q.ask) + '</p><p class="exrev-q">' + esc(q.prompt) + '</p>' +
-      '<p>내 답: <b>' + (q.write ? (a && a.mark === 1 ? '○' : '×') : q.options[a && a.pick != null ? a.pick : 0] ? esc((q.options[a && a.pick != null ? a.pick : 0] || {}).label) : '(답 없음)') + '</b></p>' +
+      '<p>내 답: <b>' + (q.write ? (a && a.mark === 1 ? '○' : '×') : (a && a.label) ? esc(a.label) : q.options[a && a.pick != null ? a.pick : 0] ? esc((q.options[a && a.pick != null ? a.pick : 0] || {}).label) : '(답 없음)') + '</b></p>' +
       '<p>정답: <b>' + (q.write ? esc(q.write.trad) : esc((q.options[q.correct] || {}).label)) + '</b></p>' +
       '<p class="exrev-expl">' + esc(q.expl) + '</p>' +
       '<button id="exRevClose">닫기</button></div>';
