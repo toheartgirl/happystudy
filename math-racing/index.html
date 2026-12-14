@@ -1977,6 +1977,7 @@ var DICT={
   fr_over:['This room finished. Tap START to race again.','이 방은 끝났어요. START를 누르면 다시 달려요.'],
   fr_nonet:['Friend Battle needs the internet. Check the connection and open it again.','친구 대전은 인터넷 연결이 필요해요. 연결을 확인한 뒤 다시 열어 주세요.'],
   fr_nonet_mini:['Friend Battle works inside the Pickle app: open this mini-app with ⋯ → Share → Invite, then both of you can join by code.','친구 대전은 피클 앱에서 ⋯ → 공유 → 초대로 이 미니앱을 함께 열면 돼요. 그 뒤 4자리 코드로 만나요.'],
+  fr_trust_hint:['In the Pickle app, open this mini-app with ⋯ → Trust this mini app, and have your friend open it with ⋯ → Share → Invite.','피클 앱에서 이 미니앱을 ⋯ → 이 미니앱 신뢰하기로 열고, 친구는 ⋯ → 공유 → 초대로 함께 열어 주세요.'],
   fr_checking:['Checking the connection…','연결을 확인하는 중이에요…'],
   fr_creating:['Preparing the room…','방을 준비하는 중이에요…'],
   fr_create_fail:['Could not create the room. Try again in a moment.','방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.'],
@@ -13102,10 +13103,14 @@ function frPaintStart(){
   var note=$('#frNote');
   if(note){
     note.textContent=!NET.checked?T('fr_checking')
-      :(NET.available?T('fr_note'):(NET.transport==='peer'?T('fr_nonet'):T('fr_nonet_mini')));
+      :(NET.available?T('fr_note'):T('fr_nonet'));
   }
   var note2=$('#frNote2');
-  if(note2) note2.textContent=(NET.checked&&NET.available&&NET.transport==='api')?T('fr_note_invite'):'';
+  if(note2){
+    note2.textContent=!NET.checked?''
+      :(NET.available?(NET.transport==='api'?T('fr_note_invite'):'')
+      :(NET.transport?T('fr_nonet_mini'):T('fr_trust_hint')));
+  }
   var dis=!NET.available;
   ['#frMakeBtn','#frJoinBtn','#frCodeIn'].forEach(function(s){ var e=$(s); if(e) e.disabled=dis; });
   frPaintSetup();
