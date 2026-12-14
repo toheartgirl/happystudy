@@ -1080,6 +1080,10 @@ body.paceMode #paceChip{display:inline-flex}
 .rChal .rcHead b{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2.5px;color:#fff;text-shadow:0 0 12px rgba(255,190,80,.45)}
 .chalBtn{width:100%;margin-top:8px;padding:10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffd88a,#ffb02e);border:1px solid rgba(255,222,155,.75);box-shadow:0 4px 14px rgba(255,170,40,.26)}
 .chalBtn:active{transform:translateY(1px)}
+#rShareNote{display:none;margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(0,0,0,.36);
+  border:1px dashed rgba(255,190,80,.5);font-size:10.5px;font-weight:700;color:#ffe9c4;line-height:1.5;
+  white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}
+#rShareNote.on{display:block}
 /* 이어하기 카드 */
 #saveCard{position:fixed;inset:0;z-index:41;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,6,14,.86)}
 #saveCard.on{display:flex}
@@ -1509,6 +1513,7 @@ body.paceMode #paceChip{display:inline-flex}
     <div class="rChal" id="rChal">
       <div class="rcHead"><span id="rCodeLab">🤝 도전 코드</span><b id="rCode">------</b></div>
       <button type="button" class="chalBtn" id="rShareBtn">🤝 친구에게 도전장 보내기</button>
+      <div id="rShareNote" aria-hidden="true"></div>
     </div>
     <div class="rNote" id="rNote"></div>
     <div class="rev" id="rev">
@@ -8967,6 +8972,7 @@ function resetResultCard(){
   var rc=$('#rCode'); if(rc) rc.textContent=S.code||'------';
   var rcl=$('#rCodeLab'); if(rcl) rcl.textContent=T('res_code_lab');
   var sb=$('#rShareBtn'); if(sb) sb.textContent=T('res_share');
+  var sn=$('#rShareNote'); if(sn){ sn.classList.remove('on'); sn.textContent=''; sn.setAttribute('aria-hidden','true'); }
 }
 
 function showResult(repaint){
@@ -9584,11 +9590,22 @@ function closeSaveCard(){
   el.classList.remove('on');
   el.setAttribute('aria-hidden','true');
 }
-/* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트, 없으면 클립보드+토스트 */
+/* 결과 화면 도전장 공유 — navigator.share가 있으면 공유 시트, 없으면 긁어서 복사할 수 있는 긁자
+   (피클 미니앱 화면에는 navigator.clipboard가 없어 복사 버튼만 던지면 아무 것도 안 된다) */
+var SHARE_BASE='https://toheartgirl.github.io/happystudy/math-racing/';
 function challengeUrl(){
   var base='';
   try{ base=location.href.split('#')[0].split('?')[0]; }catch(e){ base=''; }
+  /* 미니앱(pickle://)·file·blob에서는 누구나 열 수 있는 공개 PWA 주소로 */
+  if(!base || base.indexOf('http')!==0) base=SHARE_BASE;
   return base+'?code='+(S.code||'')+'&pace='+Math.round(netTimeOf(S.finalElapsed||S.elapsed,S.finalPen||0,S.finalBonus||0));
+}
+function showShareNote(txt){
+  var el=$('#rShareNote');
+  if(!el||!txt) return;
+  el.textContent=txt;
+  el.classList.add('on');
+  el.setAttribute('aria-hidden','false');
 }
 function shareChallenge(){
   if(!S.code){ flt(T('res_share_none'),'small',0); return; }
@@ -9596,10 +9613,10 @@ function shareChallenge(){
   var lv=LV_NAMES[CFG.level]?L(LV_NAMES[CFG.level][0],LV_NAMES[CFG.level][1]):CFG.level;
   var sp=(SPEEDS[CFG.speed]||SPEEDS.mid).label;
   var gates=(CFG.course==='50')?'50':'100';
-  var txt=tf('res_share_text',fmtT(net),(CFG.course==='50')?'HALF':'FULL',lv+' · '+sp,gates,S.code,challengeUrl());
-  var title=T('res_share_title');
   var url=challengeUrl();
-  var done=function(){ flt(T('res_share_copied'),'gold',0); };
+  var txt=tf('res_share_text',fmtT(net),(CFG.course==='50')?'HALF':'FULL',lv+' · '+sp,gates,S.code,url);
+  var title=T('res_share_title');
+  showShareNote(L('Challenge code ','도전 코드 ')+S.code+'\n'+url);
   if(navigator.share){
     try{
       navigator.share({ title:title, text:txt, url:url }).then(function(){},function(){});
@@ -9608,19 +9625,8 @@ function shareChallenge(){
   }
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done,function(){ legacyCopy(txt,done); });
-      return;
+      navigator.clipboard.writeText(txt).then(function(){ flt(T('res_share_copied'),'gold',0); },function(){});
     }
-  }catch(e){}
-  legacyCopy(txt,done);
-}
-function legacyCopy(txt,done){
-  try{
-    var ta=document.createElement('textarea');
-    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    if(done) done();
   }catch(e){}
 }
 function syncHapNote(){
