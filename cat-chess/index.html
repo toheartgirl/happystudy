@@ -839,6 +839,12 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
   animation:pawpop .42s cubic-bezier(.2,1.5,.4,1) both;
 }
 .sq.lastTo::after{content:none}
+/* 클래식 기물이 움직였을 때는 고양이 발도장 대신 깔끔한 점으로 */
+.sq.last.classic::after{
+  width:24%; height:24%; transform:translate(-50%,-50%);
+  border-radius:50%; background:var(--last-ring); opacity:.82;
+  -webkit-mask:none; mask:none; animation:none;
+}
 @keyframes pawpop{
   0%{opacity:0; transform:translate(-50%,-50%) scale(.7)}
   100%{opacity:var(--paw-o); transform:translate(-50%,-50%) scale(1)}
@@ -1009,11 +1015,9 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 }
 @media (min-width:1024px){ .gamewrap{grid-template-columns:minmax(0,1fr) 340px} }
 @media (min-width:760px){ .setup{max-width:620px; gap:11px} .cta{max-width:620px} }
-/* 넓은 화면에서는 채팅을 오른쪽 아래에 띄운다 (좌우로 넓어 판을 가리지 않는다) */
+/* 넓은 화면에서는 대사 바를 판 아래쪽 폭에 맞춰 띄운다 (격자에 끼어 배치를 흔들지 않게 fixed) */
 @media (min-width:760px){
-  .chatdock{position:fixed; right:22px; bottom:calc(22px + env(safe-area-inset-bottom)); width:340px; z-index:6; margin-top:0}
-  .chatpanel{height:min(46dvh, 380px)}
-  .chat-toast{left:auto; right:22px; bottom:calc(78px + env(safe-area-inset-bottom)); width:340px}
+  .emotebar{position:fixed; left:22px; right:384px; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:6; margin:0}
 }
 
 /* ============================================================
@@ -1118,6 +1122,14 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
   left:var(--tx, 22px); top:auto; bottom:-7px;
   border-left:0; border-bottom:2.5px solid #F7BC55; border-right:2.5px solid #F7BC55;
 }
+/* 내 말풍선 — 명패 아래에 뜨고 꼬리는 위로, 테두리는 내 팀 색 */
+.bubble.me{border-color:#A9AFF0; box-shadow:0 16px 34px rgba(18,12,34,.58), 0 0 0 4px rgba(156,164,228,.22), inset 0 1px 0 rgba(255,255,255,.14)}
+.bubble.me::before{background:#282138; border-color:#A9AFF0}
+.bubble.up::before{
+  left:var(--tx, 22px); top:-7px; bottom:auto;
+  border-left:2.5px solid #A9AFF0; border-bottom:0;
+  border-top:2.5px solid #A9AFF0; border-right:0;
+}
 @keyframes bsay{from{transform:scale(.82) translateY(5px); opacity:0} to{transform:scale(1) translateY(0); opacity:1}}
 @keyframes bglow{
   0%,100%{box-shadow:0 12px 28px rgba(24,18,44,.5), 0 0 0 3px rgba(245,183,79,.18)}
@@ -1191,78 +1203,30 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .netcode{display:flex; align-items:center; gap:9px; padding:10px 13px; border-radius:15px; background:var(--card); border:1.5px solid var(--team-me); margin-bottom:7px}
 .netcode span{font-size:11px; font-weight:700; color:var(--ink-3)}
 .netcode b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:26px; letter-spacing:.18em; color:var(--team-me); margin-left:auto; line-height:1}
-/* 닉네임 입력 */
-.nickwrap{display:flex; flex-direction:column; gap:3px; margin:2px 0 6px}
-.nickinput{
-  width:100%; box-sizing:border-box; font-family:inherit; font-size:12.5px; font-weight:700;
-  padding:9px 11px; border-radius:12px; border:1.5px solid var(--line);
-  background:var(--card-2); color:var(--ink); letter-spacing:-.2px;
-}
-.nickinput::placeholder{font-weight:600; color:var(--ink-3)}
-.nickinput:focus{outline:2px solid var(--team-me); outline-offset:-1px}
-.nickhint{font-size:9.5px; font-weight:600; color:var(--ink-3); padding-left:2px}
+/* 닉네임 자유 입력 없음 — 이름은 각자 고른 고양이 왕국 이름으로만 보여 준다 (v32) */
 
-/* ---------- 친구 대전 채팅 — 정해진 대사만 고르는 선택형 (자유 입력 없음) ---------- */
-.chatdock{order:4; flex:none; display:flex; flex-direction:column; gap:5px; min-width:0; margin-top:1px}
-.chatdock[hidden]{display:none}
-.chatbar{
-  display:flex; align-items:center; gap:7px; width:100%; min-width:0;
-  padding:8px 12px; border-radius:14px; border:1px solid var(--line);
-  background:var(--card); box-shadow:var(--shadow-s); color:var(--ink);
-  font:inherit; font-size:11.5px; font-weight:800; letter-spacing:-.2px; text-align:left; cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.chatbar:active{transform:scale(.99)}
-.chatbar .cbi{flex:none; font-size:14px; line-height:1}
-.chatbar .cbt{flex:1; min-width:0; font-weight:600; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.chatbar .cbdg{flex:none; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:var(--danger); color:#fff; font-size:9.5px; font-weight:800; display:grid; place-items:center; line-height:1}
-.chatbar.on{background:var(--gray-soft); border-color:var(--gray)}
-.chatpanel{
-  position:relative; display:flex; flex-direction:column; min-height:0;
-  height:clamp(252px, 38dvh, 330px);
-  border-radius:18px; border:1px solid var(--line); background:var(--bg-b);
-  box-shadow:0 10px 30px rgba(20,20,50,.22); overflow:hidden; text-align:left;
-}
-.chatpanel[hidden]{display:none}
-.chathead{display:flex; align-items:center; gap:6px; padding:7px 9px 6px 13px; border-bottom:1px solid var(--line-2); background:var(--card-2)}
-.chathead b{flex:1; min-width:0; font-size:12.5px; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.chatx{flex:none; width:26px; height:26px; border:0; border-radius:9px; background:var(--card); color:var(--ink-3); font-size:13px; cursor:pointer}
-.chatlog{flex:1 1 auto; min-height:66px; overflow-y:auto; overscroll-behavior:contain; padding:10px 10px 9px; display:flex; flex-direction:column; gap:6px}
-.chatmsg{max-width:86%; padding:6px 11px; border-radius:13px; font-size:12.5px; line-height:1.45; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; color:var(--ink)}
-.chatmsg.me{align-self:flex-end; background:var(--gray-soft); border-bottom-right-radius:4px}
-.chatmsg.them{align-self:flex-start; background:var(--card); border:1px solid var(--line-2); border-bottom-left-radius:4px}
-.chatmsg .who{display:block; font-size:9px; font-weight:800; color:var(--ink-3); margin-bottom:1px; letter-spacing:-.1px}
-.chatmsg.stamp{font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:5px}
-.chatmsg.stamp em{font-style:normal; font-size:16px; line-height:1}
-.chatsys{align-self:center; font-size:9.5px; font-weight:700; color:var(--ink-3); background:var(--card-2); border-radius:8px; padding:2px 8px}
-.chatpresets{
-  flex:0 0 auto; display:grid; grid-auto-flow:column; grid-template-rows:repeat(2, minmax(0,1fr));
-  grid-auto-columns:86px; gap:5px; height:96px; padding:7px 9px 8px;
-  border-top:1px solid var(--line-2); background:var(--card-2);
+/* ---------- 친구 대전 대사 바 — 정해진 냥이 대사/이모티콘만 (자유 입력 없음) ----------
+   한 줄짜리 띠를 맨 아래에 두고 옆으로 넘겨 고른다. 탭하면 곧바로 말풍선이 뜬다. */
+.emotebar{order:5; flex:none; min-width:0; margin-top:1px}
+.emotebar[hidden]{display:none}
+.emotestrip{
+  display:grid; grid-auto-flow:column; grid-auto-columns:44px; gap:4px;
+  padding:5px 7px; border-radius:15px; border:1px solid var(--line);
+  background:var(--card); box-shadow:var(--shadow-s);
   overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
-.chatpresets::-webkit-scrollbar{display:none}
-.chatpresets button{
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  min-width:0; min-height:0; padding:4px 3px;
-  border-radius:12px; border:1px solid var(--line-2);
-  background:var(--card); color:var(--ink-2); font:inherit; font-size:9px; font-weight:700; line-height:1.12;
-  cursor:pointer; -webkit-tap-highlight-color:transparent;
+.emotestrip::-webkit-scrollbar{display:none}
+.emotestrip button{
+  display:grid; place-items:center; width:44px; height:40px; padding:0;
+  border-radius:12px; border:1px solid var(--line-2); background:var(--card-2);
+  font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-.chatpresets button:active{transform:scale(.95); background:var(--gray-soft)}
-.chatpresets button b{font-size:16px; line-height:1}
-.chatpresets button span{
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-  text-align:center; word-break:keep-all; letter-spacing:-.2px;
+.emotestrip button:active{transform:scale(.92); background:var(--gray-soft)}
+.emotestrip button b{font-size:21px; line-height:1; filter:drop-shadow(0 1px 1px rgba(0,0,0,.14))}
+.emotestrip button span{
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
-.chat-toast{
-  position:fixed; left:12px; right:12px; bottom:calc(100px + env(safe-area-inset-bottom)); z-index:13;
-  padding:7px 11px; border-radius:12px; background:var(--ink); color:var(--bg-b);
-  font-size:11px; font-weight:700; line-height:1.35; box-shadow:0 10px 26px rgba(0,0,0,.3);
-  opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease; pointer-events:none;
-}
-.chat-toast.on{opacity:.96; transform:translateY(0)}
 .netmsg{font-size:11.5px; font-weight:700; color:var(--ink-2); margin:7px 2px 0; line-height:1.45}
 .netmsg.err{color:var(--danger)}
 .cta.off{display:none}
@@ -1624,10 +1588,6 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
         </div>
       </div>
       <div id="netStart" hidden>
-        <div class="nickwrap">
-          <input id="nickInput" class="nickinput" type="text" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="닉네임 (선택)" aria-label="닉네임 (선택)">
-          <span class="nickhint" id="nickHint">친구 화면에 이 이름이 보여요</span>
-        </div>
         <div class="netfield"><button class="btn primary" id="netCreate" type="button">🎲 방 만들기</button></div>
         <div class="netfield">
           <input id="netCode" type="text" inputmode="numeric" maxlength="4" placeholder="친구 코드 4자리" autocomplete="off" aria-label="친구 방 코드">
@@ -1718,23 +1678,12 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <button class="btn" id="settingsBtn" type="button">⚙ 설정</button>
     </div>
   </aside>
-  <div class="chatdock" id="chatDock" hidden>
-    <div class="chatpanel" id="chatPanel" hidden>
-      <div class="chathead">
-        <b id="chatTitle">친구와 채팅</b>
-        <button class="chatx" id="chatClose" type="button" aria-label="채팅 닫기">✕</button>
-      </div>
-      <div class="chatlog" id="chatLog" role="log" aria-live="polite" data-nol10n></div>
-      <div class="chatpresets" id="chatPresets" role="group" aria-label="보낼 대사 고르기" data-nol10n></div>
-    </div>
-    <button class="chatbar" id="chatBar" type="button" aria-expanded="false">
-      <span class="cbi" aria-hidden="true">💬</span>
-      <span class="cbt" id="chatPreview">친구와 채팅</span>
-      <span class="cbdg" id="chatBadge" hidden>1</span>
-    </button>
+  <div class="emotebar" id="emoteBar" hidden>
+    <div class="emotestrip" id="emoteStrip" role="group" aria-label="보낼 냥이 대사 고르기" data-nol10n></div>
   </div>
 
-  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><span class="paw" aria-hidden="true">🐾</span><span id="bubbleTx"></span></div>
+  <div class="bubble them down" id="bubble" role="status" aria-live="polite" hidden><span class="paw" aria-hidden="true">🐾</span><span id="bubbleTx" data-btxt="1"></span></div>
+  <div class="bubble me up" id="bubbleMe" role="status" aria-live="polite" hidden><span class="paw" aria-hidden="true">🐾</span><span id="bubbleMeTx" data-btxt="1"></span></div>
 </main>
 
 <!-- ==================== 오버레이 ==================== -->
@@ -3878,8 +3827,8 @@ function fitBoard(){
   document.documentElement.style.setProperty('--bw', (s + pad) + 'px');
   document.documentElement.style.setProperty('--sqpx', (s / 8).toFixed(2) + 'px');
 }
-window.addEventListener('resize', function(){ fitBoard(); placeBubble(); });
-window.addEventListener('orientationchange', function(){ setTimeout(fitBoard, 120); });
+window.addEventListener('resize', function(){ fitBoard(); placeBubble(); seatBubbleRePlace(); });
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ fitBoard(); placeBubble(); seatBubbleRePlace(); }, 120); });
 
 /* ---------- 화면 전환 ---------- */
 function showScreen(name){
@@ -4627,8 +4576,7 @@ function setLang(v){
   if (inGame) renderGame();
   buildLegend();
   buildPresets();
-  chatRerender();
-  if (chatToastEl && chatToastEl.classList.contains('on')) chatToastEl.classList.remove('on');
+  seatBubbleHide('them'); seatBubbleHide('me');
   shuffleQuote();
   var rulesBox = document.getElementById('lgRules');
   if (rulesBox){ rulesBox.removeAttribute('data-built'); rulesBox.innerHTML = ''; buildRules(); }
@@ -4669,6 +4617,8 @@ function hideBubble(){
   clearTimeout(SPK.timer);
   var el = document.getElementById('bubble');
   if (el) el.hidden = true;
+  var me = document.getElementById('bubbleMe');
+  if (me) me.hidden = true;
 }
 function placeBubble(){
   var el = document.getElementById('bubble');
@@ -4750,13 +4700,20 @@ function renderBoard(){
   var selSet = {};
   for (var k2=0;k2<selMoves.length;k2++) selSet[selMoves[k2].to] = selMoves[k2];
   var me = meColor();
+  /* 마지막 수에 움직인 말이 클래식 세트면 발도장을 찍지 않는다 */
+  var lastClassic = false;
+  if (lastMove){
+    var mvP = st.b[lastMove.to];
+    var mvBr = mvP ? breedFor(mvP.c) : null;
+    lastClassic = !!(mvBr && isClassicBreed(mvBr));
+  }
   renderCoords();
 
   for (var i=0;i<64;i++){
     var cell = cells[i], p = st.b[i];
     var r = (i/8)|0, c = i%8;
     var cls = 'sq ' + (((r+c)%2 === 0) ? 'l' : 'd');
-    if (lastMove && i === lastMove.from) cls += ' last';
+    if (lastMove && i === lastMove.from) cls += ' last' + (lastClassic ? ' classic' : '');
     if (lastMove && i === lastMove.to) cls += ' last lastTo';
     if (i === sel) cls += ' sel' + (p && p.c === 'b' ? ' c' : '');
     if (p && p.c === 'b') cls += ' b';
@@ -5561,7 +5518,7 @@ function peerWire(){
     if (NET.room && NET.room.status === 'playing') return;
     var hs = NET.hostSide || 'w';
     NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
-    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs, nick: myNick || ''});
+    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs});
     enterNetGame();
   };
   conn.on('open', hostBegin);
@@ -5596,15 +5553,11 @@ function peerOnData(msg){
     NET.movesApplied = 0;
     NET.busy = false;
     netMsg('');
-    setPeerNick(msg.nick || '');
-    peerSend({t: 'hello', nick: myNick || ''});
+    peerSend({t: 'hello'});
     enterNetGame();
     return;
   }
-  if (msg.t === 'hello'){
-    setPeerNick(msg.nick || '');
-    return;
-  }
+  if (msg.t === 'hello') return;
   if (msg.t === 'chat'){
     chatPeerIn(msg.k === 'stamp' ? 'stamp' : 'text', msg.v);
     return;
@@ -5649,222 +5602,150 @@ function peerOnData(msg){
   }
 }
 /* =====================================================================
-   친구 대전 — 임시 닉네임 & 미니 채팅
-   · 닉네임은 localStorage 에만 두고, 연결할 때 PeerJS/방 문서로 주고받는다.
-   · 메시지는 전부 textContent 로만 그려서 HTML 이 섞여도 글자로만 보인다.
+   친구 대전 — 정해진 냥이 대사 + 말풍선 (자유 입력 없음)
+   · 이름은 따로 받지 않는다. 각자 고른 고양이 왕국 이름으로만 보여 준다
+     (UGC 표면 0 — 자유 텍스트는 보내지도 저장하지도 않는다).
+   · 대사는 아래 EMOTE_LIST 의 id 만 오간다 (서버 app.py 의 STAMPS 와 같아야 한다).
+   · 말풍선은 명패 자리(친구=명패 위, 나=명패 아래)에만 뜨고 체스판은 가리지 않는다.
    ===================================================================== */
-var NICK_KEY = 'catchess_nick';
-var myNick = '';
-var peerNick = '';
-var chatMsgs = [];
 var chatSeen = {};
-var chatOpen = false;
-var chatUnread = 0;
 var chatRoomCode = '';
 var CHAT_MAX = 60;
-/* 정해진 대사 프리셋 — 자유 입력 없음. 여기 있는 id 만 주고받는다.
-   (서버 app.py 의 STAMPS 목록과 반드시 같아야 한다 · EN/KO 둘 다 지원) */
-var CHAT_PRESETS = [
+var BUBBLE_HOLD = 3800;      /* 말풍선이 떠 있는 시간 (ms) */
+/* 냥이 대사 + 이모티콘 — 자유 입력 없음.
+   p = 냥이 목소리 기본 주파수(높을수록 밝고 낮을수록 시무룩), len = 소리 길이 배수 */
+var EMOTE_LIST = [
   /* 인사 · 시작 */
-  { id: 'hi',    ic: '👋', ko: '안녕! 반가워 냥',   en: 'Hi! Nice to meet you' },
-  { id: 'paw',   ic: '🐾', ko: '잘 부탁해!',        en: 'Let’s have fun!' },
-  { id: 'ready', ic: '⚔️', ko: '준비됐어!',         en: 'Ready to play!' },
+  { id: 'hi',     ic: '👋', p: 680, ko: '안녕! 반가워 냥',      en: 'Hi! Nice to meet you' },
+  { id: 'paw',    ic: '🐾', p: 720, ko: '잘 부탁해!',          en: 'Let’s have fun!' },
+  { id: 'ready',  ic: '⚔️', p: 760, ko: '준비됐어!',           en: 'Ready to play!' },
+  { id: 'meow',   ic: '🐱', p: 820, ko: '냥?',               en: 'Meow?' },
   /* 감탄 · 응원 */
-  { id: 'good',  ic: '👏', ko: '좋은 수였어!',       en: 'Good move!' },
-  { id: 'sharp', ic: '😼', ko: '오, 날카로운데?',    en: 'Ooh, sharp!' },
-  { id: 'cool',  ic: '✨', ko: '멋지다!',           en: 'Awesome!' },
+  { id: 'good',   ic: '👏', p: 780, ko: '좋은 수였어!',         en: 'Good move!' },
+  { id: 'sharp',  ic: '😼', p: 700, ko: '오, 날카로운데?',      en: 'Ooh, sharp!' },
+  { id: 'cool',   ic: '✨', p: 880, ko: '멋지다!',             en: 'Awesome!' },
+  { id: 'purr',   ic: '😻', p: 900, ko: '최고야 냥!',           en: 'Purrfect!' },
+  { id: 'lol',    ic: '😹', p: 840, ko: 'ㅋㅋㅋ 웃기다 냥',      en: 'Haha, funny!' },
+  { id: 'clap',   ic: '🙌', p: 800, ko: '짝짝짝!',             en: 'Bravo!' },
   /* 진행 · 고민 */
-  { id: 'think', ic: '🤔', ko: '잠깐 고민 중...',    en: 'Thinking...' },
-  { id: 'look',  ic: '🧐', ko: '어디 보자~',        en: 'Let me see~' },
-  { id: 'oops',  ic: '🙀', ko: '아차, 실수!',        en: 'Oops, my bad!' },
-  { id: 'big',   ic: '😿', ko: '큰일 났다',         en: 'Oh no...' },
+  { id: 'think',  ic: '🤔', p: 560, ko: '잠깐 고민 중...',      en: 'Thinking...' },
+  { id: 'look',   ic: '🧐', p: 600, ko: '어디 보자~',          en: 'Let me see~' },
+  { id: 'oops',   ic: '🙀', p: 640, ko: '아차, 실수!',          en: 'Oops, my bad!' },
+  { id: 'big',    ic: '😿', p: 440, ko: '큰일 났다',           en: 'Oh no...' },
   /* 장난 · 유쾌 */
-  { id: 'turn',  ic: '😸', ko: '내 차례야 냥!',      en: 'My turn!' },
-  { id: 'dodge', ic: '😏', ko: '이건 못 피할걸?',    en: 'Bet you can’t dodge this' },
-  { id: 'treat', ic: '🐟', ko: '집사야 간식 줘!',    en: 'Treat, please!' },
+  { id: 'turn',   ic: '😸', p: 740, ko: '내 차례야 냥!',        en: 'My turn!' },
+  { id: 'dodge',  ic: '😏', p: 660, ko: '이건 못 피할걸?',      en: 'Bet you can’t dodge this' },
+  { id: 'treat',  ic: '🐟', p: 760, ko: '집사야 간식 줘!',      en: 'Treat, please!' },
+  { id: 'snack',  ic: '🍗', p: 700, ko: '밥 시간이다 냥',       en: 'Dinner time!' },
+  { id: 'yarn',   ic: '🧶', p: 800, ko: '같이 놀자 냥',         en: 'Play with me!' },
+  { id: 'crown',  ic: '👑', p: 900, ko: '왕국 최강 냥',         en: 'Kingdom champion' },
+  /* 투덜 · 애교 */
+  { id: 'grr',    ic: '😾', p: 400, ko: '화났다 냥',           en: 'Grrr!' },
+  { id: 'please', ic: '🥺', p: 520, ko: '한 번만 봐줘 냥',      en: 'Please~' },
+  { id: 'sleepy', ic: '😴', p: 360, ko: '졸려 냥...',          en: 'Sleepy...' },
   /* 마무리 */
-  { id: 'fun',   ic: '👍', ko: '재밌었어!',         en: 'That was fun!' },
-  { id: 'again', ic: '🔄', ko: '한 판 더 할래?',     en: 'One more game?' },
-  { id: 'bye',   ic: '💤', ko: '수고했어 냥!',       en: 'Good game!' }
+  { id: 'fun',    ic: '👍', p: 780, ko: '재밌었어!',           en: 'That was fun!' },
+  { id: 'win',    ic: '🎉', p: 940, ko: '이겼다 냥!',          en: 'I won!' },
+  { id: 'again',  ic: '🔄', p: 740, ko: '한 판 더 할래?',       en: 'One more game?' },
+  { id: 'bye',    ic: '💤', p: 480, ko: '수고했어 냥!',         en: 'Good game!' }
 ];
-function presetById(id){
-  for (var i = 0; i < CHAT_PRESETS.length; i++) if (CHAT_PRESETS[i].id === id) return CHAT_PRESETS[i];
+function emoteById(id){
+  for (var i = 0; i < EMOTE_LIST.length; i++) if (EMOTE_LIST[i].id === id) return EMOTE_LIST[i];
   return null;
 }
-function cleanNick(v){
-  if (typeof v !== 'string') return '';
-  var out = '';
-  for (var i = 0; i < v.length; i++){
-    var ch = v.charAt(i);
-    if (ch < ' ') continue;
-    out += ch;
+/* 왕국 이름 — 닉네임 대신 늘 같은 규칙으로 만든다 (내 말·친구 말의 품종 이름) */
+function kingdomLabel(col){
+  /* buildBreedTable() 이 이미 EN/KR 이름을 갈아 끼우므로 .name 하나면 된다 */
+  return breedById(breedFor(col)).name;
+}
+function myNickLabel(){ return kingdomLabel(meColor()); }
+function theirNickLabel(){ return kingdomLabel(OTHER[meColor()]); }
+
+/* ---------- 말풍선: 친구는 명패 위, 나는 명패 아래 ---------- */
+var bubbleTimer = {them: 0, me: 0};
+function seatBubbleEl(side){
+  return document.getElementById(side === 'them' ? 'bubble' : 'bubbleMe');
+}
+function seatBubblePlace(el, side){
+  var row = document.getElementById(side === 'them' ? 'seatOpp' : 'seatMe');
+  var ava = document.getElementById(side === 'them' ? 'oppAva' : 'meAva');
+  if (!row || !ava) return;
+  var r = row.getBoundingClientRect();
+  var a = ava.getBoundingClientRect();
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  el.className = 'bubble ' + (side === 'them' ? 'them down' : 'me up');
+  el.style.left = '0px'; el.style.top = '0px';
+  var w = el.offsetWidth, h = el.offsetHeight;
+  var left = Math.round(r.left + 6);
+  if (left + w > vw - 8) left = vw - 8 - w;
+  if (left < 8) left = 8;
+  var top;
+  var hud = document.getElementById('hud');
+  var bar = document.getElementById('emoteBar');
+  if (side === 'them'){
+    top = Math.round(r.top - h - 8);
+    /* 위에 자리가 모자라면 HUD 는 살리고 명패 쪽으로 내린다 (판은 건드리지 않는다) */
+    var floor = hud ? Math.round(hud.getBoundingClientRect().bottom) + 4 : 6;
+    if (top < floor) top = floor;
+  } else {
+    top = Math.round(r.bottom + 8);
+    /* 대사 바는 가리지 않는다 */
+    var ceil = (bar && !bar.hidden) ? Math.round(bar.getBoundingClientRect().top) - 6 : vh - 8;
+    if (top + h > ceil) top = Math.max(6, ceil - h);
   }
-  return out.replace(/^\s+|\s+$/g, '').slice(0, 12);
+  var tx = a.left + a.width / 2 - left - 8;
+  el.style.setProperty('--tx', Math.max(10, Math.min(w - 26, tx)) + 'px');
+  el.style.left = left + 'px';
+  el.style.top = top + 'px';
 }
-function myNickLabel(){ return myNick || T('나', 'Me'); }
-function theirNickLabel(){ return peerNick || T('친구', 'Friend'); }
-function setMyNick(v, save){
-  myNick = cleanNick(v);
-  if (save) lsSet(NICK_KEY, myNick);
-  var input = document.getElementById('nickInput');
-  if (input && document.activeElement !== input && input.value !== myNick) input.value = myNick;
-  chatTitleSync();
-  if (inGame){ renderSeats(); renderInfo(); }
+function seatBubbleShow(side, st){
+  var el = seatBubbleEl(side);
+  if (!el || !st || !inGame) return;
+  var paw = el.querySelector('.paw');
+  var tx = el.querySelector('[data-btxt]');
+  if (paw) paw.textContent = st.ic;
+  if (tx) tx.textContent = T(st.ko, st.en);
+  el.hidden = false;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
+  seatBubblePlace(el, side);
+  clearTimeout(bubbleTimer[side]);
+  bubbleTimer[side] = setTimeout(function(){ el.hidden = true; }, BUBBLE_HOLD);
+  meow(st.p || 640, side === 'me' ? 0.92 : 0.82, st.len || 1);
 }
-function setPeerNick(v){
-  peerNick = cleanNick(v);
-  chatTitleSync();
-  if (inGame){ renderSeats(); renderInfo(); }
+function seatBubbleHide(side){
+  clearTimeout(bubbleTimer[side]);
+  var el = seatBubbleEl(side);
+  if (el) el.hidden = true;
 }
-function chatTitleSync(){
-  var t = document.getElementById('chatTitle');
-  if (t) t.textContent = isEn() ? ('Chat with ' + theirNickLabel()) : (theirNickLabel() + '님과 채팅');
-  var bar = document.getElementById('chatBar');
-  if (bar) bar.setAttribute('aria-label', T('친구와 채팅 열기', 'Open the chat with your friend'));
+function seatBubbleRePlace(){
+  var them = seatBubbleEl('them'), me = seatBubbleEl('me');
+  if (them && !them.hidden) seatBubblePlace(them, 'them');
+  if (me && !me.hidden) seatBubblePlace(me, 'me');
 }
-/* ---------- 말풍선 그리기 (프리셋 대사만) ---------- */
-function chatRenderMsg(m){
-  var log = document.getElementById('chatLog');
-  if (!log) return;
-  if (m.k !== 'stamp') return;
-  var st = presetById(m.v);
-  if (!st) return;
-  var d = document.createElement('div');
-  d.className = 'chatmsg ' + (m.side === 'me' ? 'me' : 'them') + ' stamp';
-  if (m.side !== 'me'){
-    var who = document.createElement('span');
-    who.className = 'who';
-    who.textContent = theirNickLabel();
-    d.appendChild(who);
-  }
-  var em = document.createElement('em');
-  em.textContent = st.ic;
-  d.appendChild(em);
-  d.appendChild(document.createTextNode(T(st.ko, st.en)));
-  log.appendChild(d);
-  log.scrollTop = log.scrollHeight;
-}
-function chatRerender(){
-  var log = document.getElementById('chatLog');
-  if (!log) return;
-  log.innerHTML = '';
-  for (var i = 0; i < chatMsgs.length; i++) chatRenderMsg(chatMsgs[i]);
-  chatPreviewSync();
-}
-function chatReset(){
-  chatMsgs = [];
-  chatSeen = {};
-  chatUnread = 0;
-  chatRoomCode = NET.code || '';
-  var log = document.getElementById('chatLog');
-  if (log) log.innerHTML = '';
-  chatBadgeSync();
-  chatPreviewSync();
-}
-function chatAppend(side, kind, value){
-  chatMsgs.push({ side: side, k: kind, v: value });
-  if (chatMsgs.length > CHAT_MAX) chatMsgs.shift();
-  chatRenderMsg(chatMsgs[chatMsgs.length - 1]);
-  if (side === 'them' && !chatOpen){
-    chatUnread++;
-    chatBadgeSync();
-    chatToast(chatMsgs[chatMsgs.length - 1]);
-  }
-  chatPreviewSync();
-}
-function chatBadgeSync(){
-  var b = document.getElementById('chatBadge');
-  if (!b) return;
-  b.hidden = !(chatUnread > 0);
-  b.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
-}
-function chatPreviewSync(){
-  var el = document.getElementById('chatPreview');
-  if (!el) return;
-  if (!chatMsgs.length){ el.textContent = T('친구와 채팅', 'Chat with friend'); return; }
-  var last = chatMsgs[chatMsgs.length - 1];
-  var st = (last.k === 'stamp') ? presetById(last.v) : null;
-  if (!st) return;
-  var body = st.ic + ' ' + T(st.ko, st.en);
-  el.textContent = (last.side === 'me' ? myNickLabel() : theirNickLabel()) + ': ' + body;
-}
-var chatToastEl = null, chatToastT = 0;
-function chatToast(m){
-  if (!chatToastEl){
-    chatToastEl = document.createElement('div');
-    chatToastEl.className = 'chat-toast';
-    chatToastEl.setAttribute('data-nol10n', '');
-    var host = document.getElementById('game');
-    (host || document.body).appendChild(chatToastEl);
-  }
-  var st = (m.k === 'stamp') ? presetById(m.v) : null;
-  if (!st) return;
-  chatToastEl.textContent = theirNickLabel() + ': ' + st.ic + ' ' + T(st.ko, st.en);
-  chatToastEl.classList.add('on');
-  clearTimeout(chatToastT);
-  chatToastT = setTimeout(function(){ if (chatToastEl) chatToastEl.classList.remove('on'); }, 2400);
-}
-/* ---------- 열기/닫기 ---------- */
-function chatSetOpen(on){
-  chatOpen = !!on;
-  if (chatOpen){
-    chatUnread = 0;
-    chatBadgeSync();
-    if (chatToastEl && chatToastEl.classList.contains('on')) chatToastEl.classList.remove('on');
-  }
-  syncChatDock();
-  if (chatOpen){
-    var log = document.getElementById('chatLog');
-    if (log) log.scrollTop = log.scrollHeight;
-    var dock = document.getElementById('chatDock');
-    if (dock) applyLangToDom(dock);
-  }
-}
-function syncChatDock(){
-  var dock = document.getElementById('chatDock');
-  if (!dock) return;
-  var on = (mode === 'friend' && inGame && !!NET.code);
-  dock.hidden = !on;
-  if (!on){ chatOpen = false; }
-  if (on && chatRoomCode !== (NET.code || '')) chatReset();
-  var bar = document.getElementById('chatBar');
-  if (bar){
-    bar.className = 'chatbar' + (chatOpen ? ' on' : '');
-    bar.setAttribute('aria-expanded', chatOpen ? 'true' : 'false');
-  }
-  var panel = document.getElementById('chatPanel');
-  if (panel) panel.hidden = !chatOpen;
-  chatTitleSync();
-  if (on) applyLangToDom(dock);
-  /* 채팅창은 흐름 안에 있어 판을 가리지 않는다 — 열고 닫으면 판 크기를 다시 맞춘다 */
-  if (inGame){ fitBoard(); placeBubble(); }
-}
-/* ---------- 보내기 (프리셋 id 만 나간다) ---------- */
+/* ---------- 보내기 (정해진 id 만 나간다) ---------- */
 function chatSendMsg(id){
   if (!NET.code) return;
-  var st = presetById(id);
+  var st = emoteById(id);
   if (!st) return;
-  chatAppend('me', 'stamp', st.id);
+  seatBubbleShow('me', st);
   if (NET.transport === 'peer') peerSend({ t: 'chat', k: 'stamp', v: st.id });
   else netPost('api/room/say', { code: NET.code, k: 'stamp', v: st.id }).catch(function(){});
-  sfx('tap');
 }
-/* ---------- 받기 (등록된 프리셋 id 와 이모지만 통과 — 자유 텍스트는 버린다) ---------- */
+/* ---------- 받기 (등록된 id 만 통과 — 자유 텍스트는 버린다) ---------- */
 function chatPeerIn(kind, v){
   if (kind !== 'stamp') return;
-  if (!presetById(v)) return;
-  chatAppend('them', 'stamp', v);
+  var st = emoteById(v);
+  if (!st) return;
+  seatBubbleShow('them', st);
 }
-function applyRoomNicks(room){
-  if (!room || !room.nicks) return;
-  var seat = NET.seat || 'w';
-  var mine = cleanNick(room.nicks[seat] || '');
-  var theirs = cleanNick(room.nicks[OTHER[seat]] || '');
-  if (mine && mine !== myNick){ myNick = mine; lsSet(NICK_KEY, myNick); }
-  if (theirs !== peerNick) peerNick = theirs;
-  var input = document.getElementById('nickInput');
-  if (input && document.activeElement !== input && input.value !== myNick) input.value = myNick;
-  chatTitleSync();
+function chatReset(){
+  chatSeen = {};
+  chatRoomCode = NET.code || '';
+  seatBubbleHide('them');
+  seatBubbleHide('me');
 }
 function chatSyncRoom(room){
   var list = (room && room.chat) || [];
@@ -5879,24 +5760,23 @@ function chatSyncRoom(room){
     chatPeerIn(m.k, m.v);
   }
 }
-/* ---------- 정해진 대사 버튼 만들기 ---------- */
+function applyRoomNicks(room){
+  /* 이름은 방에 저장하지 않는다 — 양쪽 다 품종 이름으로 그리므로 할 일이 없다 */
+  if (!room) return;
+  if (inGame){ renderSeats(); renderInfo(); }
+}
+/* ---------- 대사 바 (한 줄, 옆으로 넘겨서 고른다) ---------- */
 function buildPresets(){
-  var box = document.getElementById('chatPresets');
+  var box = document.getElementById('emoteStrip');
   if (!box) return;
   box.innerHTML = '';
-  /* 두 줄 띠는 위→아래로 채워지므로, 화면에서 왼쪽→오른쪽으로 읽히게 순서를 엮는다 */
-  var half = Math.ceil(CHAT_PRESETS.length / 2);
-  var order = [];
-  for (var q = 0; q < half; q++){
-    order.push(q);
-    if (q + half < CHAT_PRESETS.length) order.push(q + half);
-  }
-  for (var i = 0; i < order.length; i++){
+  for (var i = 0; i < EMOTE_LIST.length; i++){
     (function(st){
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('data-preset', st.id);
+      b.setAttribute('data-emote', st.id);
       b.setAttribute('aria-label', T(st.ko + ' 보내기', 'Send: ' + st.en));
+      b.setAttribute('title', T(st.ko, st.en));
       var ic = document.createElement('b');
       ic.textContent = st.ic;
       var lb = document.createElement('span');
@@ -5904,20 +5784,17 @@ function buildPresets(){
       b.appendChild(ic); b.appendChild(lb);
       b.addEventListener('click', function(){ chatSendMsg(st.id); });
       box.appendChild(b);
-    })(CHAT_PRESETS[order[i]]);
+    })(EMOTE_LIST[i]);
   }
 }
-var chatBarEl = document.getElementById('chatBar');
-if (chatBarEl) chatBarEl.addEventListener('click', function(){
-  sfx('tap');
-  chatSetOpen(!chatOpen);
-});
-var chatCloseEl = document.getElementById('chatClose');
-if (chatCloseEl) chatCloseEl.addEventListener('click', function(){ sfx('tap'); chatSetOpen(false); });
-var nickInputEl = document.getElementById('nickInput');
-if (nickInputEl){
-  nickInputEl.addEventListener('input', function(){ setMyNick(this.value, true); });
-  nickInputEl.addEventListener('change', function(){ setMyNick(this.value, true); });
+function syncChatDock(){
+  var bar = document.getElementById('emoteBar');
+  if (!bar) return;
+  var on = (mode === 'friend' && inGame && !!NET.code);
+  bar.hidden = !on;
+  if (!on){ seatBubbleHide('them'); seatBubbleHide('me'); }
+  if (on && chatRoomCode !== (NET.code || '')) chatReset();
+  if (on) applyLangToDom(bar);
 }
 
 function netNote(){
@@ -5961,7 +5838,7 @@ function netCreate(forceSide){
   if (NET.transport === 'peer'){ peerCreate(0, hs); return; }
   NET.busy = true;
   netMsg('');
-  netPost('api/room/create', {hostSide: hs, nick: myNick || '',
+  netPost('api/room/create', {hostSide: hs,
       wBreed: (hs === 'w') ? playerBreed : opponent,
       bBreed: (hs === 'b') ? playerBreed : opponent})
     .then(function(j){
@@ -5990,7 +5867,7 @@ function netJoin(){
   if (NET.transport === 'peer'){ peerJoin(code); return; }
   NET.busy = true;
   netMsg('');
-  netPost('api/room/join', {code: code, nick: myNick || ''})
+  netPost('api/room/join', {code: code})
     .then(function(j){
       if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
       NET.code = code;
@@ -7336,8 +7213,6 @@ function restore(){
   if (op) opponent = BREED_IDS[op] ? op : 'calico';   /* 사라진 옛 왕국은 삼색이로 */
   var bub = lsGet('catchess_bubble', null);
   if (bub === '0') bubbleOn = false;
-  var nk = lsGet(NICK_KEY, null);
-  if (nk) myNick = cleanNick(nk);
   var hg = lsGet('catchess_hints', null);
   if (hg === '0') hintsOn = false;
   if (hg === '1') hintsOn = true;
@@ -7370,7 +7245,6 @@ buildLegend();
 refreshSetup();
 syncSetTimers();
 buildPresets();
-setMyNick(myNick, false);
 syncChatDock();
 bgmInit();
 shuffleQuote();
@@ -7462,7 +7336,6 @@ function __ccOv(id) {
 }
 function __navState() {
   var n = (screen === 'title') ? 0 : (screen === 'home' ? 1 : (screen === 'setup' ? 2 : 3));
-  if (__ccOv('chatPanel')) { n++; }
   if (__ccOv('setOvl')) { n++; }
   if (__ccOv('themeOvl')) { n++; }
   if (__ccOv('legendOvl')) { n++; }
@@ -7497,12 +7370,11 @@ function __navBack() {
     return;
   }
   if (__ccOv('setOvl')) { document.getElementById('setOvl').hidden = true; return; }
-  if (__ccOv('chatPanel')) { chatOpen = false; syncChatDock(); return; }
   if (screen === 'game') { goHome(); return; }
   if (screen === 'setup') { showScreen('title'); return; }
   if (screen === 'home') { showScreen('title'); return; }
 }
-['chatPanel', 'setOvl', 'themeOvl', 'legendOvl', 'leaveOvl', 'endOvl', 'promoOvl'].forEach(function (id) {
+['setOvl', 'themeOvl', 'legendOvl', 'leaveOvl', 'endOvl', 'promoOvl'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['hidden']);
 });
 
@@ -7526,8 +7398,8 @@ window.__diag = function(){
     bubbleVisible: !document.getElementById('bubble').hidden,
     bubbleText: document.getElementById('bubbleTx').textContent,
     theme: skin,
-    presets: CHAT_PRESETS.length,
-    presetBtns: document.querySelectorAll('#chatPresets button').length,
+    presets: EMOTE_LIST.length,
+    presetBtns: document.querySelectorAll('#emoteStrip button').length,
     chatInput: !!document.getElementById('chatInput'),
     net: NET.available,
     netCode: NET.code,
