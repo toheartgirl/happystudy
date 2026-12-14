@@ -2165,16 +2165,36 @@ var COMBO_EASE_DN=7.0;      /* 내려올 때 */
 var SURGE_T=0.85;
 var SURGE_A=0.0;            /* 위치를 미는 부스터는 게이트 대시가 담당(간격 시간이 정확해야 함) */
 var SURGE_SHOW=0.18;
-/* 정답 직후 부스터 대시(방금 푼 게이트까지 슈웅) 길이 — 짧으면 순간이동처럼 보인다 */
-var WARP_T=0.42;
+/* 정답 직후 부스터 대시(방금 푼 게이트까지 슈웅) 길이 — 짧으면 순간이동처럼 보인다.
+   v33: 고정 0.42초 → 거리에 따라 0.62~0.92초로 늘리고, 시작·끝 속도를 크루즈와
+   정확히 맞춘 곡선(ease-in-out)으로 바꿔 도착 순간에 속도가 뚝 끊기지 않게 했다. */
+var WARP_T=0.78;
+var WARP_T_MIN=0.62, WARP_T_MAX=0.92;
+var WARP_END_SEG=30;        /* 대시가 멈추는 자리 = 방금 푼 게이트 30m 앞 */
+/* v33: 카메라가 차선 이동을 따라가는 비율.
+   1.0이면 차선을 바꿀 때마다 게이트 전체가 화면 밖으로 밀려 왼쪽 신호등·기둥이 잘렸다.
+   0.18~0.24로 줄여 차선을 바꿔도 3차선 게이트가 화면 안에 여유 있게 남는다. */
+var CAM_TRACK_COCKPIT=0.30, CAM_TRACK_3RD=0.42;
+var CAM_BIAS=0;             /* 구도 보정(도로폭 단위) — 실측 후 0: 좌우 여백이 같아진다 */
+/* v33: 차선 변경 시간(초) — 이 시간 동안 S-커브로 대각선으로 미끄러진다 */
+var LANE_T=0.50;            /* 한 차선 */
+var LANE_T_FAR=0.62;        /* 두 차선(L1↔L3) */
 /* ── v31: 3차선 조향 · 노면 숫자 따라다니기 · 포트홀 ──────────────────
    3차선 중앙은 도로 폭(P.x 단위) ±2/3 — 가운데 0, 왼쪽 -0.66, 오른쪽 +0.66 */
 var LANE_X=0.66;          /* 차선 중앙 좌표(P.x) */
-var LANE_EASE=3.4;        /* 차선 변경 보간 속도(1/s) — 약 0.6초에 붙는다 */
 var FOLL_SEG=28;          /* 노면 3숫자가 차 앞에 따라다니는 거리(m) */
 var POT_T=0.90;           /* 포트홀 덜컹거림 길이(초) */
 var POT_HZ=7.2;           /* 초당 튐 횟수 */
 function laneXOf(i){ return (i===0)?-LANE_X:((i===2)?LANE_X:0); }
+/* v33: 차선 변경 시작 — 지금 위치에서 목표 차선까지 dur초 S-커브로 미끄러진다.
+   두 차선을 건너뛰면(L1↔L3) 더 길게 잡아 대각선 기울기가 같아진다. */
+function laneGo(to,dur){
+  var d=Math.abs(to-S.laneX);
+  S.laneFrom=S.laneX;
+  S.laneT=to;
+  S.laneP=0;
+  S.laneDur=Math.max(0.12,dur||(d>LANE_X*1.5?LANE_T_FAR:LANE_T));
+}
 var POT_V={x:0,y:0,r:0};
 /* 오답 포트홀: 차체·카메라가 통통 튀는 좌우/상하 흔들림 (0~1) */
 function potholeOff(){
@@ -3531,6 +3551,15 @@ function adjHex(hex,p){
   r=r+(tt[0]-r)*q; g=g+(tt[1]-g)*q; b=b+(tt[2]-b)*q;
   return hexStr(Math.round(clamp(r,0,255)),Math.round(clamp(g,0,255)),Math.round(clamp(b,0,255)));
 }
+/* v33: 눈 장면은 바닥까지 겨울색으로 — 팔레트가 하늘만 바꿔 '푸른 잔디 + 눈'이 되던 문제 */
+function segGround(r,fam,p){
+  var g0=adjHex(FAMS[fam].ground[0],p), g1=adjHex(FAMS[fam].ground[1],p);
+  var win=(r[3]==='snow'||r[4]==='snow');
+  if(win && fam!=='tunnel'){
+    g0=mixHex(g0,'#eef5fc',0.74); g1=mixHex(g1,'#dbe7f4',0.74);
+  }
+  return [g0,g1];
+}
 (function buildPresets(){
   for(var i=0;i<PRESET_ROWS.length;i++){
     var r=PRESET_ROWS[i], fam=r[2], p=PALS[r[3]]||PALS.day, f=FAMS[fam]||FAMS.city, o=r[5]||{};
@@ -3541,7 +3570,7 @@ function adjHex(hex,p){
       stars:!!p.stars, aurora:!!p.aurora, space:!!p.space, storm:!!p.storm,
       glowBase:p.mul==null?1:p.mul,
       fog:p.fog, mul:p.mul==null?1:p.mul, tint:p.tint||'#ffffff',
-      ground:[adjHex(f.ground[0],p),adjHex(f.ground[1],p)],
+      ground:segGround(r,fam,p),
       road:[adjHex(f.road[0],p),adjHex(f.road[1],p)],
       rumble:[tintMix(f.rumble[0],p.tint||'#ffffff',0.12),adjHex(f.rumble[1],p)],
       lane:adjHex(f.lane,p),
@@ -3552,6 +3581,30 @@ function adjHex(hex,p){
   }
 })();
 var BIOMES=PRESETS;            /* 기존 이름 호환 */
+
+/* ── v33: 계절·바이옴 정합 ────────────────────────────────────────────
+   같은 나무라도 눈 장면에서는 푸른 잎을 그리지 않고 눈 덮인 잎으로,
+   가을 장면에서는 단풍색으로 그린다. (예전에는 '눈 내리는 빌딩숲'에도
+   초록 가로수가, '봄꽃 농촌길'에도 여름 잎이 나와 바이옴이 어긋났다.) */
+var SEASON={
+  none:  { leaf:['#2f7d3a','#3f9b45','#59b658'], hi:'rgba(214,255,198,.32)', bush:['#2f7a3c','#3f9648'], pine:['#2f7a4c','#24623c'] },
+  spring:{ leaf:['#e88fb0','#ffb3cc','#ffd7e6'], hi:'rgba(255,255,255,.34)', bush:['#3f8a4a','#59a35a'], pine:['#2f7a4c','#24623c'] },
+  autumn:{ leaf:['#c2452f','#e8792f','#f0a24a'], hi:'rgba(255,236,190,.30)', bush:['#b8562a','#d9832f'], pine:['#2f6a4c','#22533c'] },
+  winter:{ leaf:['#dbe7f2','#c8d8e8','#eef6ff'], hi:'rgba(255,255,255,.58)', bush:['#c9d8e6','#e2edf7'], pine:['#2a5a44','#1d4535'] }
+};
+var SEAS=SEASON.none, SEASON_CACHE={};
+function seasonOfPi(pi){
+  var pr=PRESETS[pi]||PRESETS[0];
+  if(pr.pal==='snow'||pr.weather==='snow') return 'winter';
+  if(pr.pal==='autumn'||pr.weather==='leaf') return 'autumn';
+  if(pr.weather==='petal') return 'spring';
+  return 'none';
+}
+function seasOfPi(pi){
+  var k=SEASON_CACHE[pi];
+  if(!k){ k=SEASON[seasonOfPi(pi)]; SEASON_CACHE[pi]=k; }
+  return k;
+}
 
 /* ---------- 장면(배경) 배치: 약 10초마다 새 배경 ---------- */
 var SCENES=[], BIOME_A=[0,TRACK_SEGS], SCENE_XF=18, TRACK_SEED=1;
@@ -3585,8 +3638,11 @@ function layoutScenes(endSeg){
   BIOME_A.push(a);
   BIOME_A.push(TRACK_SEGS);
   SCENE_XF=Math.max(8, Math.min(26, Math.round(scnLen*0.32)));
-  UP_SCENES.length=0;
-  for(var q=0;q<SCENES.length;q++) if(PRESETS[SCENES[q].pi].up) UP_SCENES.push(q);
+  UP_SCENES.length=0; TUNNEL_SPANS.length=0;
+  for(var q=0;q<SCENES.length;q++){
+    if(PRESETS[SCENES[q].pi].up) UP_SCENES.push(q);
+    if(PRESETS[SCENES[q].pi].fam==='tunnel') TUNNEL_SPANS.push({ a:SCENES[q].a, b:SCENES[q].b });
+  }
 }
 function sceneIdxAt(seg){
   var lo=0, hi=SCENES.length-1;
@@ -3617,6 +3673,19 @@ function tunnelW(i){
   var s=sceneOf(i), fam=PRESETS[s.pi].fam;
   if(fam!=='tunnel') return 0;
   return clamp(Math.min((i-s.a)/12,(s.b-i)/12),0,1);
+}
+/* v33: 터널 마스크 — 입구 20조각 전부터 서서히 닫히고, 출구 14조각 뒤에 열린다.
+   이 값이 1이면 터널 '안'이므로 바깥 하늘·원경·소품·날씨를 그리지 않는다. */
+var TUNNEL_SPANS=[];
+function tunnelMask(i){
+  var best=0, k, sp;
+  for(k=0;k<TUNNEL_SPANS.length;k++){
+    sp=TUNNEL_SPANS[k];
+    if(i<sp.a-22) continue;
+    if(i>sp.b+16) continue;
+    best=Math.max(best, clamp(Math.min((i-(sp.a-20))/20,((sp.b+14)-i)/14),0,1));
+  }
+  return best;
 }
 function zoneOf(i){ return sceneFamAt(i); }
 /* 고도가 있는 장면만 추려 둔다 — 트랙이 길어져도(58,000조각) 트랙 생성이 느려지지 않게 */
@@ -4370,7 +4439,8 @@ function drawSkyLife(t,hor,alpha,pr){
   }
 }
 
-function drawSky(t,sp){
+function drawSky(t,sp,tmask){
+  var tmk=clamp(tmask||0,0,1), open=1-tmk;
   var base=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
   var mx=biomeMix(base);
   var A=PRESETS[SCENES[mx.a].pi], B=PRESETS[SCENES[mx.b].pi], k=mx.t;
@@ -4386,6 +4456,7 @@ function drawSky(t,sp){
   var starA=clamp((A.stars?1-k:0)+(B.stars?k:0),0,1);
 
   /* 별 · 오로라 · 무지개 */
+  starA*=open;
   if(starA>0.02){
     drawStars(t,hor,starA);
     if(k>0||A.space||B.space){
@@ -4398,23 +4469,24 @@ function drawSky(t,sp){
       }
     }
   }
-  var aurA=clamp((A.aurora?1-k:0)+(B.aurora?k:0),0,1);
+  var aurA=clamp((A.aurora?1-k:0)+(B.aurora?k:0),0,1)*open;
   if(aurA>0.02) drawAurora(sp,hor,aurA);
   var rbA=clamp(((A.opts&&A.opts.rainbow)?1-k:0)+((B.opts&&B.opts.rainbow)?k:0),0,1);
+  rbA*=open;
   if(rbA>0.02) drawRainbow(hor,rbA);
 
   /* 해 / 달 */
-  if(k<=0.001){ if(A.sun) drawSun(hor,A.sun,1); if(A.moon) drawMoon(hor,A.moon,1); }
-  else if(k>=0.999){ if(B.sun) drawSun(hor,B.sun,1); if(B.moon) drawMoon(hor,B.moon,1); }
+  if(k<=0.001){ if(A.sun) drawSun(hor,A.sun,open); if(A.moon) drawMoon(hor,A.moon,open); }
+  else if(k>=0.999){ if(B.sun) drawSun(hor,B.sun,open); if(B.moon) drawMoon(hor,B.moon,open); }
   else {
-    if(A.sun) drawSun(hor,A.sun,1-k);
-    if(B.sun) drawSun(hor,B.sun,k);
-    if(A.moon) drawMoon(hor,A.moon,1-k);
-    if(B.moon) drawMoon(hor,B.moon,k);
+    if(A.sun) drawSun(hor,A.sun,(1-k)*open);
+    if(B.sun) drawSun(hor,B.sun,k*open);
+    if(A.moon) drawMoon(hor,A.moon,(1-k)*open);
+    if(B.moon) drawMoon(hor,B.moon,k*open);
   }
 
   /* 구름 */
-  var ca=lerp(A.cloud?A.cloud.a:0,B.cloud?B.cloud.a:0,k);
+  var ca=lerp(A.cloud?A.cloud.a:0,B.cloud?B.cloud.a:0,k)*open;
   if(ca>0.02){
     var tintHex=mixRGB(A.cloud?A.cloud.tint:'#ffffff',B.cloud?B.cloud.tint:'#ffffff',k);
     var shadeHex=mixRGB(A.cloud?A.cloud.shade:'#a8c4e0',B.cloud?B.cloud.shade:'#a8c4e0',k);
@@ -4424,22 +4496,41 @@ function drawSky(t,sp){
   }
 
   /* 원경 실루엣 (장면 크로스페이드) */
-  if(k<=0.001) farLayer(A.fam,hor,off,1,A,t);
-  else if(k>=0.999) farLayer(B.fam,hor,off,1,B,t);
-  else { farLayer(A.fam,hor,off,1-k,A,t); farLayer(B.fam,hor,off,k,B,t); }
+  if(open>0.01){
+    if(k<=0.001) farLayer(A.fam,hor,off,open,A,t);
+    else if(k>=0.999) farLayer(B.fam,hor,off,open,B,t);
+    else { farLayer(A.fam,hor,off,(1-k)*open,A,t); farLayer(B.fam,hor,off,k*open,B,t); }
+  }
 
   /* 새 떼 · 비행기 · 비행선 · 열기구 */
-  if(k<=0.001) drawSkyLife(t,hor,1,A);
-  else if(k>=0.999) drawSkyLife(t,hor,1,B);
-  else { drawSkyLife(t,hor,1-k,A); drawSkyLife(t,hor,k,B); }
+  if(open>0.05){
+    if(k<=0.001) drawSkyLife(t,hor,open,A);
+    else if(k>=0.999) drawSkyLife(t,hor,open,B);
+    else { drawSkyLife(t,hor,(1-k)*open,A); drawSkyLife(t,hor,k*open,B); }
+  }
 
   /* 지평선 위 옅은 공기 */
-  ctx.save();
-  var hz=ctx.createLinearGradient(0,hor-H*0.05,0,hor);
-  hz.addColorStop(0,'rgba(255,255,255,0)');
-  hz.addColorStop(1,'rgba(255,255,255,.16)');
-  ctx.fillStyle=hz; ctx.fillRect(0,hor-H*0.05,W,H*0.05);
-  ctx.restore();
+  if(open>0.02){
+    ctx.save();
+    var hz=ctx.createLinearGradient(0,hor-H*0.05,0,hor);
+    hz.addColorStop(0,'rgba(255,255,255,0)');
+    hz.addColorStop(1,'rgba(255,255,255,'+(0.16*open)+')');
+    ctx.fillStyle=hz; ctx.fillRect(0,hor-H*0.05,W,H*0.05);
+    ctx.restore();
+  }
+  /* v33: 터널 안 — 바깥 하늘·산·나무를 지우고 내벽으로 덮는다(출구 빛만 남긴다) */
+  if(tmk>0.01){
+    var dg=ctx.createLinearGradient(0,0,0,H);
+    dg.addColorStop(0,'rgba(4,5,12,'+(0.99*tmk)+')');
+    dg.addColorStop(0.52,'rgba(6,8,16,'+(0.98*tmk)+')');
+    dg.addColorStop(1,'rgba(9,11,22,'+(0.90*tmk)+')');
+    ctx.fillStyle=dg; ctx.fillRect(0,0,W,H);
+    var ex=ctx.createRadialGradient(W*0.5,hor,H*0.01,W*0.5,hor,H*0.26);
+    ex.addColorStop(0,'rgba(176,232,255,'+(0.52*tmk)+')');
+    ex.addColorStop(0.45,'rgba(120,190,255,'+(0.20*tmk)+')');
+    ex.addColorStop(1,'rgba(90,160,240,0)');
+    ctx.fillStyle=ex; ctx.fillRect(0,0,W,hor+H*0.02);
+  }
 }
 /* ---------- 자동차 아트 (10종 · 리어 뷰 · 실루엣 구분) ---------- */
 var CART={
@@ -5705,6 +5796,7 @@ var S={
   screen:'home', phase:'idle', paused:false, tut:false, resumeT:0, resumeN:0,
   gates:[], qIdx:0, pIdx:0, hold:null, holdBack:1200, finishSeg:0,
   laneX:0, laneT:0, laneHold:0, laneBackT:0, pothole:0,
+  laneFrom:0, laneP:1, laneDur:0.50, curveX:0, warpE:0, warpT:0.78,
   elapsed:0, bonus:0, combo:0, bestCombo:0, stops:0, finalElapsed:0,
   countT:0, cdN:0, lastHud:0, stopFlag:false, lastRec:null,
   pauseCharges:0, pauseUsed:0,
@@ -5744,10 +5836,12 @@ function drawSeg(s){
   if(a.w<0.4) return;
   var alt=s.i%2;
 
-  /* 지면 */
-  q(a.x,a.y,a.w*10,b.x,b.y,b.w*10,s.gcol[0]);
+  /* 지면 — v33: 터널 안에서는 바깥 지형(잔디·물)이 벽 밖으로 새지 않게 어둡게 깐다 */
+  var inTun=(TUNMASK>0.35&&fam!=='tunnel');
+  q(a.x,a.y,a.w*10,b.x,b.y,b.w*10,inTun?'#0a0b14':s.gcol[0]);
 
-  /* 지형별 길가 */
+  /* 지형별 길가 (터널 안에서는 그리지 않는다) */
+  if(!inTun){
   if(fam==='beach') beachSide(s,a,b);
   else if(fam==='alpine') alpineSide(s,a,b);
   else if(fam==='elev') pierSide(s,a,b);
@@ -5761,6 +5855,7 @@ function drawSeg(s){
   else if(fam==='aurora') auroraSide(s,a,b);
   else if(fam==='rainbow') rainbowSide(s,a,b);
   else if(fam==='stadium') stadiumSide(s,a,b);
+  }
 
   /* 갓길 · 노면 */
   q(a.x,a.y,a.w*1.045,b.x,b.y,b.w*1.045,s.rmb[alt]);
@@ -5794,10 +5889,14 @@ function drawSeg(s){
     }
   }
 
+  SEAS=seasOfPi(s.pi);
   if(fam==='tunnel') tunnelSurf(s);
-  else if(fam==='elev') guardWall(s);
-  else if(fam==='stadium') stands(s);
-  drawProps(s);
+  else if(inTun){ /* 터널 안: 가드레일·관중석·나무·풍차 같은 바깥 소품 생략 */ }
+  else {
+    if(fam==='elev') guardWall(s);
+    else if(fam==='stadium') stands(s);
+    drawProps(s);
+  }
 }
 
 /* --- 해변: 바다 + 파도거품 --- */
@@ -6291,14 +6390,14 @@ function boulevardTree(s,a,sc,side,h){
   ctx.beginPath(); ctx.ellipse(x,a.y,w*0.55,w*0.09,0,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#6b4a2c';
   ctx.fillRect(x-w*0.05,a.y-hh*0.52,Math.max(1,w*0.10),hh*0.52);
-  var cols=['#2f7d3a','#3f9b45','#59b658'];
+  var cols=SEAS.leaf;
   for(var i=0;i<3;i++){
     ctx.fillStyle=cols[i];
     ctx.beginPath();
     ctx.ellipse(x+(i-1)*w*0.17,a.y-hh*(0.60+0.11*((i+hsh(s.i+i))%1)),w*(0.42-i*0.05),hh*(0.19-i*0.015),0,0,Math.PI*2);
     ctx.fill();
   }
-  ctx.fillStyle='rgba(214,255,198,.32)';
+  ctx.fillStyle=SEAS.hi;
   ctx.beginPath(); ctx.ellipse(x-w*0.13,a.y-hh*0.79,w*0.24,hh*0.09,0,0,Math.PI*2); ctx.fill();
 }
 function bush(s,a,sc,side,h){
@@ -6307,11 +6406,11 @@ function bush(s,a,sc,side,h){
   if(hh<2.4) return;
   ctx.fillStyle='rgba(0,0,0,.16)';
   ctx.beginPath(); ctx.ellipse(x,a.y,w*0.5,hh*0.16,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#2f7a3c';
+  ctx.fillStyle=SEAS.bush[0];
   ctx.beginPath(); ctx.ellipse(x,a.y-hh*0.42,w*0.46,hh*0.44,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#3f9648';
+  ctx.fillStyle=SEAS.bush[1];
   ctx.beginPath(); ctx.ellipse(x-w*0.10,a.y-hh*0.58,w*0.34,hh*0.34,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(210,255,190,.28)';
+  ctx.fillStyle=SEAS.hi;
   ctx.beginPath(); ctx.ellipse(x-w*0.14,a.y-hh*0.66,w*0.16,hh*0.12,0,0,Math.PI*2); ctx.fill();
 }
 function palm(s,a,sc,side,h){
@@ -6329,7 +6428,7 @@ function palm(s,a,sc,side,h){
   var fr=Math.max(4,hh*0.40), nf=5+Math.floor(hsh(s.i+6)*3);
   var rot=hsh(s.i+8)*6.28;
   for(var pass=0;pass<2;pass++){
-    ctx.fillStyle=pass?'#259e66':'#157a4c';
+    ctx.fillStyle=pass?SEAS.leaf[1]:SEAS.leaf[0];
     for(var f=0;f<nf;f++){
       var ang=-Math.PI*0.95+f*(Math.PI*0.30/nf*2)+pass*0.18+rot*0.08+(side>0?0.12:0);
       ctx.save(); ctx.translate(tx,ty); ctx.rotate(ang);
@@ -6355,7 +6454,7 @@ function pine(s,a,sc,side,h){
   ctx.fillRect(x-w*0.032,a.y-hh*0.28,Math.max(1,w*0.064),hh*0.28);
   for(var t2=0;t2<3;t2++){
     var yy=a.y-hh*(0.26+t2*0.25), h2=hh*(0.44-t2*0.06), w2=w*(0.28+t2*0.13);
-    ctx.fillStyle=t2%2?'#2f7a4c':'#24623c';
+    ctx.fillStyle=t2%2?SEAS.pine[0]:SEAS.pine[1];
     ctx.beginPath(); ctx.moveTo(x,yy-h2); ctx.lineTo(x+w2,yy); ctx.lineTo(x-w2,yy); ctx.closePath(); ctx.fill();
     ctx.fillStyle='rgba(198,255,218,.16)';
     ctx.beginPath(); ctx.moveTo(x,yy-h2); ctx.lineTo(x+w2*0.52,yy-h2*0.18); ctx.lineTo(x,yy-h2*0.18); ctx.closePath(); ctx.fill();
@@ -6479,9 +6578,9 @@ function hedge(s,a,sc,side,h){
   var x=a.x+side*a.w*(1.42+0.22*hsh(s.i+3));
   var hh=Math.min(vpx(sc,520+180*h),H*0.09), w=vpx(sc,700);
   if(hh<2.5) return;
-  ctx.fillStyle='#2f7a3c';
+  ctx.fillStyle=SEAS.bush[0];
   ctx.fillRect(x-w/2,a.y-hh,w,hh);
-  ctx.fillStyle='rgba(200,255,190,.24)';
+  ctx.fillStyle=SEAS.hi;
   ctx.fillRect(x-w/2,a.y-hh,w,Math.max(1,hh*0.22));
 }
 function mailbox(s,a,sc,side){
@@ -6626,8 +6725,8 @@ function blossomTree(s,a,sc,side,h,kind){
   var x=a.x+side*a.w*(1.62+0.60*hsh(s.i+2));
   var hh=Math.min(vpx(sc,1900+900*h),H*0.34), w=vpx(sc,1000+380*hsh(s.i+6));
   if(hh<6) return;
-  var cols = kind==='maple' ? ['#c2452f','#e8792f','#f0a24a']
-           : kind==='green' ? ['#2f7d3a','#3f9b45','#59b658']
+  var cols = kind==='maple' ? (SEAS===SEASON.winter?SEAS.leaf:['#c2452f','#e8792f','#f0a24a'])
+           : kind==='green' ? SEAS.leaf
            : ['#e88fb0','#ffb3cc','#ffd7e6'];
   ctx.fillStyle='rgba(0,0,0,.12)';
   ctx.beginPath(); ctx.ellipse(x,a.y,w*0.5,w*0.08,0,0,Math.PI*2); ctx.fill();
@@ -6655,6 +6754,7 @@ function bench(s,a,sc,side){
   ctx.fillRect(x+w*0.36,a.y-w*0.42,Math.max(1,w*0.06),w*0.26);
 }
 function flowerBed(s,a,sc,side,h){
+  if(SEAS===SEASON.winter) return;          /* 눈 덮인 바이옴엔 꽃밭을 두지 않는다 */
   var x=a.x+side*a.w*(1.38+0.30*hsh(s.i+2)), w=vpx(sc,600+200*h);
   if(w<2) return;
   for(var i=0;i<4;i++){
@@ -6785,7 +6885,27 @@ function drawFireworks(){
   ctx.restore();
   if(!alive) FW.length=0;
 }
-var VG=null, VGW=0, VGH=0;
+/* ── v33: 카메라 좌우 위치 ───────────────────────────────────────────
+   예전에는 camX=P.x*ROAD_W 로 차선을 100% 따라가서, L1/L3 로 붙으면 도로·게이트
+   전체가 화면 반대쪽으로 밀려 왼쪽 신호등·기둥이 잘렸다.
+   이제는 ① 도로 커브 보정(S.curveX)만 그대로 따르고 ② 차선 이동(S.laneX)은
+   18%(운전석)·24%(3인칭)만 부드럽게 따라가 3차선 게이트가 늘 화면 중앙에 남는다.
+   (S.curveX 는 차가 커브에서 바깥으로 밀리는 보정 — 카메라가 이걸 따라가야
+    차가 화면 밖으로 밀리지 않는다.) */
+function camXNow(po){
+  var f=camIsCockpit()?CAM_TRACK_COCKPIT:CAM_TRACK_3RD;
+  return (S.curveX||0)*ROAD_W + (S.laneX||0)*ROAD_W*f + CAM_BIAS*ROAD_W + (po?po.x:0)*ROAD_W*2.0;
+}
+/* 차 스프라이트가 놓이는 지면 행(carBaseY)의 원근 배율 — 차를 실제 차선 위에 그리는 데 쓴다 */
+function carRowSc(){
+  var by=carBaseY();
+  return Math.max(0.00001,(by-H*0.5))/(CAM_H*H*0.5);
+}
+/* 차 스프라이트의 화면 X — 카메라 기준 실제 차선 위치(원근 반영) */
+function carScreenX(camX){
+  return W*0.5+carRowSc()*((P.x||0)*ROAD_W-(camX===undefined?camXNow(potholeOff()):camX))*W*0.5;
+}
+var VG=null, VGW=0, VGH=0, TUNMASK=0;
 function drawScene(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   var sp=clamp(P.speed/SPEED.seg,0,1.4);
@@ -6794,17 +6914,21 @@ function drawScene(t){
   var po=potholeOff();
   /* v31: 포트홀 — 카메라가 통통 튀어 오르내리고 좌우로 흔들린다 */
   var camY=roadYAt(P.z)+CAM_H+P.bounce-po.y*90;
-  var camX=P.x*ROAD_W+po.x*ROAD_W*2.0;
+  var camX=camXNow(po);
   var maxy=H+4;
   var x=0, dx=-(segs[baseIdx].curve*basePct);
   var i,n,s;
 
-  drawSky(t,sp);
+  var tmask=tunnelMask(baseIdx);
+  TUNMASK=tmask;
+  drawSky(t,sp,tmask);
   window.__lastDraw={ z:Math.round(P.z), base:baseIdx, segBiome:segs[baseIdx].biome,
                       scene:PRESETS[SCENES[sceneIdxAt(baseIdx)].pi].name, px:Math.round(P.x*100)/100 };
   var gg=ctx.createLinearGradient(0,H*HORF,0,H);
-  gg.addColorStop(0,segs[baseIdx].gcol[0]);
-  gg.addColorStop(1,segs[baseIdx].gcol[1]);
+  /* v33: 터널 안(또는 출구 직후)에는 바깥 지면색이 깔리지 않게 어둡게 */
+  var gDark=(tmask>0.35&&segs[baseIdx].biome!=='tunnel');
+  gg.addColorStop(0,gDark?'#0a0b14':segs[baseIdx].gcol[0]);
+  gg.addColorStop(1,gDark?'#07080f':segs[baseIdx].gcol[1]);
   ctx.fillStyle=gg; ctx.fillRect(0,H*HORF-1,W,H-H*HORF+1);
 
   for(n=0;n<DRAW;n++){
@@ -6847,24 +6971,27 @@ function drawScene(t){
   /* v32: 현재 문제의 노면 3숫자는 게이트 가시거리와 무관하게 차 앞 28m에 바로 그린다 */
   drawFollowRoadNums();
   /* 터널: 천장·벽으로 화면을 감싼다 */
-  var tw=tunnelW(baseIdx);
+  var tw=Math.max(tunnelW(baseIdx),tmask);
   if(tw>0.02){
     var tg=ctx.createLinearGradient(0,0,0,H*0.62);
-    tg.addColorStop(0,'rgba(3,4,12,'+(0.94*tw)+')');
-    tg.addColorStop(0.40,'rgba(3,3,10,'+(0.66*tw)+')');
+    tg.addColorStop(0,'rgba(3,4,12,'+(0.97*tw)+')');
+    tg.addColorStop(0.40,'rgba(3,3,10,'+(0.72*tw)+')');
     tg.addColorStop(1,'rgba(3,3,10,0)');
     ctx.fillStyle=tg; ctx.fillRect(0,0,W,H*0.62);
-    var wg=ctx.createLinearGradient(0,0,W*0.20,0);
-    wg.addColorStop(0,'rgba(4,6,14,'+(0.88*tw)+')');
+    /* v33: 벽 바깥(화면 가장자리)으로 새어 보이던 바깥 풍경까지 덮는다 */
+    var wg=ctx.createLinearGradient(0,0,W*0.26,0);
+    wg.addColorStop(0,'rgba(4,6,14,'+(0.98*tw)+')');
+    wg.addColorStop(0.55,'rgba(4,6,14,'+(0.86*tw)+')');
     wg.addColorStop(1,'rgba(4,6,14,0)');
-    ctx.fillStyle=wg; ctx.fillRect(0,0,W*0.20,H);
-    var wg2=ctx.createLinearGradient(W,0,W*0.80,0);
-    wg2.addColorStop(0,'rgba(4,6,14,'+(0.88*tw)+')');
+    ctx.fillStyle=wg; ctx.fillRect(0,0,W*0.26,H);
+    var wg2=ctx.createLinearGradient(W,0,W*0.74,0);
+    wg2.addColorStop(0,'rgba(4,6,14,'+(0.98*tw)+')');
+    wg2.addColorStop(0.55,'rgba(4,6,14,'+(0.86*tw)+')');
     wg2.addColorStop(1,'rgba(4,6,14,0)');
-    ctx.fillStyle=wg2; ctx.fillRect(W*0.80,0,W*0.20,H);
+    ctx.fillStyle=wg2; ctx.fillRect(W*0.74,0,W*0.26,H);
   }
   drawAtmos(t,baseIdx);
-  drawSpeedLines(t,clamp(sp+(S.warpD>0?0.85:0),0,1.4));
+  drawSpeedLines(t,clamp(sp+(S.warpD>0?0.50:0),0,1.4));
   drawSurge();
   /* 은은한 비네트로 시선 집중 */
   if(!VG || VGW!==W || VGH!==H){
@@ -7182,13 +7309,15 @@ function drawAtmos(t,baseIdx){
   var A=w.A, B=w.B, k=w.t;
   ctx.save();
   /* 은은한 공기 알갱이(맑은 날) */
-  var spA=(A.weather==='')?1-k:0, spB=(B.weather==='')?k:0;
+  /* v33: 터널 안에서는 비·눈·낙엽·벚꽃이 내리지 않는다(용암 불티만 예외) */
+  var wOpen=1-clamp(TUNMASK,0,1);
+  var spA=(A.weather==='')?(1-k)*wOpen:0, spB=(B.weather==='')?k*wOpen:0;
   if(spA+spB>0.03){
     var dayish=((A.mul||1)>=0.85?1:0.25)*(1-k)+((B.mul||1)>=0.85?1:0.25)*k;
     drawWeatherMode('spark',t,(spA+spB)*dayish*0.7);
   }
-  if(A.weather) drawWeatherMode(A.weather,t,1-k);
-  if(B.weather && B.weather!==A.weather) drawWeatherMode(B.weather,t,k);
+  if(A.weather) drawWeatherMode(A.weather,t,(A.weather==='ember')?(1-k):(1-k)*wOpen);
+  if(B.weather && B.weather!==A.weather) drawWeatherMode(B.weather,t,(B.weather==='ember')?k:k*wOpen);
   /* 안개 낀 장면: 뿌연 공기 */
   var fogA=(A.pal==='fog')?1-k:0, fogB=(B.pal==='fog')?k:0;
   if(fogA+fogB>0.02){
@@ -7338,9 +7467,11 @@ function drawPlayerCar(t){
   var po=potholeOff();
   var w=clamp(Math.min(W,H)*0.32,92,200);
   var by=carBaseY()+Math.sin(t*17)*1.6*sp-po.y*H*0.016;
-  /* 차선 조향: 차선 오프셋은 카메라가 따라가므로 스프라이트는 곱게 따라만 가고
-     커브·조향 흔들림만 크게 반응한다 */
-  var cx=W*0.5+(P.x-S.laneX)*W*0.11+S.laneX*W*0.02+po.x*W*0.5;
+  /* 차선 조향: 차는 실제 차선 위에 서고(카메라가 일부만 따라간다), 커브·조향 흔들림에 반응한다 */
+  var camX=camXNow(po);
+  var cx=carScreenX(camX);
+  /* 화면 밖으로 완전히 나가지는 않게 안전 클램프 */
+  cx=clamp(cx,w*0.46,W-w*0.46);
   /* 오답 임팩트: 팅-팅- 옆으로 흔들리고 차체가 튄다 */
   var jolt=clamp(S.jolt||0,0,1), wob=0;
   if(jolt>0){
@@ -7502,7 +7633,7 @@ function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); 
    콤보가 차면 20/10/6초. gap은 처음 버전의 25배 가까이 길고 속도도 20배 넘게 빠르다. */
 function gateSeg(i){ return Math.round(6+i*SPEED.gap); }
 /* 정지 지점은 시간이 아니라 거리로 고정 — 어떤 속도에서도 게이트가 같은 크기로 보이는 자리 */
-var HOLD_BACK_SEG=13;
+var HOLD_BACK_SEG=17;
 
 /* 타임어택용: 다음 게이트를 만들어 뒤에 붙인다 — 60초 동안 게이트가 끊기지 않는다 */
 function addGates(n){
@@ -7520,7 +7651,7 @@ function addGates(n){
 function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
-  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 약 1.3도로폭 앞(전광판이 원래 비율 그대로 읽히는 거리) */
+  S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 15m 앞 — 3차선 게이트 전체가 화면에 여유 있게 들어온다 */
   if(isTime60()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
@@ -7545,6 +7676,7 @@ function startRace(){
   S.crossed=false; S.slowT=0; S.jolt=0; S.fwWave=0; S.hapFin=false;
   S.lockUntil=0; if(S.lockT){ clearTimeout(S.lockT); S.lockT=null; } lockChoices(false);
   S.laneX=0; S.laneT=0; S.laneHold=0; S.laneBackT=0; S.pothole=0; P.steer=0; PASSFX.length=0;
+  S.laneFrom=0; S.laneP=1; S.laneDur=LANE_T; S.curveX=0; S.warpE=0; S.warpT=WARP_T;
   S.phase='count'; S.countT=CD_TOTAL; S.cdN=3; S.cdStep=1; S.paused=false;
   S.finalElapsed=0; S.finalBonus=0; S.finishT=0; S.pauseCharges=0; S.pauseUsed=0;
   S.pen=0; S.wrongs=0; S.finalPen=0; S.finalWrongs=0; S.surge=0; S.biomeIdx=-1;
@@ -7612,17 +7744,22 @@ function currentGate(){
 }
 
 /* 정답 직후: 방금 푼 게이트를 뚫고 지나가는 부스터 대시.
-   v32: 게이트를 이미 '6m 지나친' 지점까지가 아니라, 방금 푼 게이트 **22m 앞**까지만 보낸다.
-   → 대시가 끝나면 초록 PASS 게이트가 바로 앞에 크게 서 있고,
-     차가 그 22m를 평소 주행 속도로 뚫고 지나가므로 통과하는 장면이 눈에 보인다.
-   이미 그 지점 안쪽이면(정지선 13m 앞에서 맞힌 경우 등) 워프하지 않고 그대로 주행한다. */
+   v33: 대시 끝을 게이트 **30m 앞**으로 두고, 걸리는 시간을 거리에 맞춰 늘리며(0.62~0.92초)
+   시작·끝 속도를 크루즈와 똑같이 맞춘 ease-in-out 곡선으로 움직인다.
+   → 대시가 끝나는 순간에도 속도가 뚝 끊기지 않고, 초록 PASS 게이트가 앞유리 위로
+     서서히 커지며 아치 밑을 지나가는 장면이 눈에 남는다. */
 function warpToNextGate(i){
   if(!(i>0)||i>S.gates.length) return;
   var prev=S.gates[i-1];
   if(!prev) return;
-  var want=prev.z-22*SEG;                 /* 방금 푼 게이트 22m 앞 */
+  var want=prev.z-WARP_END_SEG*SEG;       /* 방금 푼 게이트 30m 앞 */
   var d=want-P.z;
-  if(d>SEG*2){ S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; S.warpV=0; }
+  if(d>SEG*2){
+    S.warpD0=d; S.warpD=d; S.warpDt=0; S.warpDone=0; S.warpV=0;
+    S.warpT=clamp(WARP_T_MIN+(d/SEG)/2600, WARP_T_MIN, WARP_T_MAX);
+    /* e = 시작·끝 속도 / 평균 속도 — 이 값이면 양 끝 속도가 정확히 크루즈가 된다 */
+    S.warpE=clamp((Math.max(1,cruiseNow())*S.warpT)/(d/SEG),0.005,0.5);
+  }
 }
 
 /* ── 출발·재출발 점진 가속 ───────────────────────────────────────
@@ -7676,7 +7813,7 @@ function answerTap(idx){
     g.solved=true; g.pick=idx;
     /* v31: 게이트는 부수지 않는다 — 초록 PASS로 그 자리에 서서,
        차가 실제로 게이트 z를 뚫고 지나갈 때까지 기다린다(checkPass→spawnPassFX) */
-    S.laneT=laneXOf(idx); S.laneBackT=0;   /* 누른 차선으로 부드럽게 차선 변경 */
+    laneGo(laneXOf(idx)); S.laneBackT=0;   /* 누른 차선으로 부드럽게 대각선 차선 변경 */
     S.surge=SURGE_T;
     if(first){ S.combo++; if(S.combo>S.bestCombo) S.bestCombo=S.combo; }
     else S.combo=0;
@@ -7708,7 +7845,7 @@ function answerTap(idx){
     S.laneHold=S.laneX;
     var nd=(laneXOf(idx)-S.laneX)*0.35;
     if(Math.abs(nd)>0.24) nd=(nd>0?0.24:-0.24);
-    S.laneT=S.laneX+nd; S.laneBackT=0.26;
+    laneGo(S.laneX+nd,0.26); S.laneBackT=0.26;
     S.combo=0;
     S.wrongs++;
     S.lockUntil=performance.now()+2000;
@@ -8170,20 +8307,22 @@ function update(dt){
     else P.speed=Math.max(target,P.speed-SPEED.accel*0.8*dt);
     var boost=surgeBoost();
     if(S.warpD>0){
-      /* 부스터 대시: 시작·끝 속도가 지금 크루즈와 같아서 덜컹임이 없는 속도 곡선.
-         속도(u) = 크루즈 × (1 + kk×(1-cos2πu)) — 가운데가 가장 빠르고
-         게이트를 뚫으며 자연스럽게 크루즈로 돌아온다.
-         v32: 대시 중에는 이 곡선이 이동을 전담한다. 일반 주행 이동을 같이 더하면
-         (0.42초 × 크루즈 ≈ 30m) 목표 지점을 지나쳐 게이트를 스쳐 지나가 버린다. */
+      /* 부스터 대시 — v33: 위치 곡선 f(u)=e·u+(1-e)·g(u),  g(u)=u-sin(2πu)/(2π).
+         g'(0)=g'(1)=0 이므로 f'(0)=f'(1)=e = 크루즈/평균속도.
+         → 대시를 시작할 때도, 게이트 30m 앞에서 멈출 때도 속도가 크루즈와 정확히 이어진다.
+         (예전에는 거리에 상관없이 0.42초에 몰아 넣어 마지막 프레임에서 속도가 8배→1배로
+          뚝 끊겼고, 게이트가 눈앞에 갑자기 박혀 통과 장면이 안 보였다.) */
       S.warpDt+=dt;
-      var u=Math.min(1,S.warpDt/WARP_T);
+      var wT=Math.max(0.2,S.warpT||WARP_T);
+      var u=Math.min(1,S.warpDt/wT);
       var v0=Math.max(1,P.speed);
-      var kk=Math.max(0.4,(S.warpD0/SEG)/(v0*WARP_T)-1);
-      var pr=(u+kk*(u-Math.sin(2*Math.PI*u)/(2*Math.PI)))/(1+kk);
-      var wt=S.warpD0*pr;
+      var e=clamp(S.warpE||0.05,0.005,0.5);
+      var gs=u-Math.sin(2*Math.PI*u)/(2*Math.PI);
+      var fl=e*u+(1-e)*gs;
+      var wt=S.warpD0*fl;
       P.z+=wt-S.warpDone;
       S.warpDone=wt;
-      S.warpV=v0*(1+kk*(1-Math.cos(2*Math.PI*u)));
+      S.warpV=((S.warpD0/SEG)/wT)*(e+(1-e)*(1-Math.cos(2*Math.PI*u)));   /* 지금의 실제 대시 속도(m/s) */
       if(u>=1){ S.warpD=0; S.warpV=0; }
     } else {
       P.z+=P.speed*SEG*dt*(1+boost);
@@ -8199,23 +8338,30 @@ function update(dt){
     if(S.laneBackT>0){
       S.laneBackT=Math.max(0,S.laneBackT-dt);
       if(S.laneBackT<=0){
-        S.laneT=S.laneHold;                 /* 원래 차선으로 튕기며 복귀 */
+        laneGo(S.laneHold,0.46);            /* 원래 차선으로 튕기며 복귀 */
         S.pothole=POT_T;                    /* 포트홀: 차체·카메라 덜컹덜컹 */
         S.jolt=Math.max(S.jolt||0,0.55);
       }
     }
-    var lv0=S.laneX;
-    S.laneX+=(S.laneT-S.laneX)*Math.min(1,dt*LANE_EASE);
-    if(Math.abs(S.laneT-S.laneX)<0.003) S.laneX=S.laneT;
-    var laneVel=(S.laneX-lv0)/Math.max(1e-4,dt);      /* 차선 변경 속도 → 핸들·롤 */
+    /* v33: 차선 변경 = 시간 기반 S-커브(부드러운 대각선). 지수 보간은 처음에 확 미끄러졌다가
+       끝에서 기어가서 '바로 옆으로 이동'처럼 보였다. */
+    S.laneP=Math.min(1,S.laneP+dt/Math.max(0.12,S.laneDur||LANE_T));
+    var le=S.laneP*S.laneP*(3-2*S.laneP);
+    S.laneX=S.laneFrom+(S.laneT-S.laneFrom)*le;
+    if(S.laneP>=1) S.laneX=S.laneT;
+    var laneVel=(S.laneT-S.laneFrom)*6*S.laneP*(1-S.laneP)/Math.max(1e-4,S.laneDur||LANE_T);      /* 차선 변경 속도 → 핸들·롤 */
     if(S.pothole>0) S.pothole=Math.max(0,S.pothole-dt);
     var po=potholeOff();
-    var curveX=clamp(-cr*0.32*sp+Math.sin(S.elapsed*1.9)*0.045*sp,-0.58,0.58)*0.62;
+    var curveX=clamp(-cr*0.32*sp,-0.58,0.58)*0.62;
+    S.curveX=curveX;
     var xT=clamp(curveX+S.laneX+po.x,-0.97,0.97);
-    P.x=lerp(P.x,xT,Math.min(1,dt*2.4));
-    var steerT=clamp(laneVel*1.15,-1,1)+po.r;
-    P.steer=lerp(P.steer,steerT,Math.min(1,dt*6.5));
-    P.lean=lerp(P.lean,clamp(cr*0.95*sp-curveX*0.55-P.steer*0.62,-1,1),Math.min(1,dt*4.6));
+    P.x=lerp(P.x,xT,Math.min(1,dt*9.0));
+    /* 조향각(+ = 오른쪽). 차선 변경 방향과 도로가 휘는 방향이 함께 실린다.
+       직선(|cr|<0.14)에서는 0 — 핸들은 중앙, 커브에서만 그 방향으로 꺾인다. */
+    var cst=cr>0.14?((cr-0.14)/0.86):(cr<-0.14?((cr+0.14)/0.86):0);
+    var steerT=clamp(laneVel*0.42+cst*0.85*Math.min(1.1,sp),-1.2,1.2)+po.r;
+    P.steer=lerp(P.steer,steerT,Math.min(1,dt*7.5));
+    P.lean=lerp(P.lean,clamp(P.steer*0.55+cr*0.28*sp,-1,1),Math.min(1,dt*4.6));
     var wgt=(CART[CFG.car]||CART.sports).bounce;
     P.bounce=(Math.sin(S.elapsed*23)*3.2+Math.sin(S.elapsed*7.7)*2.4)*sp*wgt;
 
@@ -11959,7 +12105,7 @@ function drawCockpit(t){
   /* 핸들 — 도로 커브에 맞춰 돌아간다 */
   var R=clamp(G.cw*0.168,48,88);
   var wx=G.x0+G.cw*0.45, wy=G.dashTop+R*0.66;
-  var turn=clamp(P.lean,-1,1)*0.62+Math.sin(t*1.7)*0.008+ox*0.004;
+  var turn=clamp(P.steer||0,-1.2,1.2)*0.58+Math.sin(t*1.7)*0.006+ox*0.004;
   var WC=wheelCanvas(R,car,col);
   ctx.save();
   ctx.translate(wx,wy); ctx.rotate(turn);
@@ -12165,10 +12311,10 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27){ if(S.paused) setPause(false); else setPause(true); } },false);
 
   window.__mgr={
-    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length, playerX:Math.round(P.x*1000)/1000, laneX:Math.round(S.laneX*1000)/1000, laneT:Math.round(S.laneT*1000)/1000, steer:Math.round(P.steer*1000)/1000, pothole:Math.round((S.pothole||0)*100)/100, passFX:PASSFX.length, frontSeg:(S.gates[S.qIdx]?S.gates[S.qIdx].seg:null) }; },
+    state:function(){ var sc=SCENES[Math.max(0,S.biomeIdx)]; var pr=sc?PRESETS[sc.pi]:PRESETS[0]; return { screen:document.body.getAttribute('data-screen'), phase:S.phase, gate:(S.qIdx||0)+1, qIdx:S.qIdx, pIdx:S.pIdx, combo:S.combo, bonus:S.bonus, pen:S.pen, wrongs:S.wrongs, net:S.elapsed+S.pen-S.bonus, surge:S.surge, scene:pr.name, preset:pr.i+1, biome:pr.fam, elapsed:S.elapsed, speed:P.speed, kmh:Math.round(speedKmhNow()), warpV:Math.round((S.warpV||0)*100)/100, dashSeg:Math.round(dashSeg()*100)/100, cruise:Math.round(cruiseNow()*1000)/1000, cruiseBase:SPEED.seg, comboBoost:Math.round((S.comboBoost||0)*1000)/1000, rampT:Math.round((S.rampT||0)*100)/100, targetSpeed:rampTarget(), rampOn:!!S.rampOn, rampTag:S.rampTag||'', rampFromSeg:Math.round(S.rampFrom/SEG*10)/10, rampToSeg:Math.round(S.rampTo/SEG*10)/10, z:P.z, hold:S.hold, stops:S.stops, paused:S.paused, speedMode:CFG.speed, charges:S.pauseCharges, holdBack:S.holdBack, course:CFG.course, passed:S.passed||0, timeLeft:Math.round((S.timeLeft||0)*100)/100, timeCut:Math.round((S.timeCut||0)*10)/10, gatesTotal:S.gates.length, playerX:Math.round(P.x*1000)/1000, laneX:Math.round(S.laneX*1000)/1000, laneT:Math.round(S.laneT*1000)/1000, steer:Math.round(P.steer*1000)/1000, lean:Math.round(P.lean*1000)/1000, curveX:Math.round((S.curveX||0)*1000)/1000, laneP:Math.round((S.laneP||0)*100)/100, warpT:Math.round((S.warpT||0)*100)/100, warpE:Math.round((S.warpE||0)*1000)/1000, pothole:Math.round((S.pothole||0)*100)/100, passFX:PASSFX.length, frontSeg:(S.gates[S.qIdx]?S.gates[S.qIdx].seg:null) }; },
     fxRewind:function(ms){ if(!PASSFX.length) return 0; PASSFX[0].t0=performance.now()-(+ms||0); return 1; },
     /* 검수용: 차선만 바꿔 본다(정답 처리 없이) */
-    laneTo:function(i){ S.laneT=laneXOf(i); S.laneBackT=0; return S.laneT; },
+    laneTo:function(i){ laneGo(laneXOf(i)); S.laneBackT=0; return S.laneT; },
     frontGate:function(){ for(var i=S.pIdx;i<S.gates.length;i++){ var g2=S.gates[i]; if(g2.passed) continue; if(g2.shatter) continue; return g2.g; } return null; },
     biomes:function(){ return PRESETS.map(function(b){ return { id:b.id, n:b.i+1, label:b.name, icon:b.icon, fam:b.fam, pal:b.pal, weather:b.weather }; }); },
     presetCount:function(){ return PRESETS.length; },
@@ -12203,7 +12349,7 @@ function init(){
     jump:function(dSeg){ P.z+=dSeg*SEG; },
     freeRun:function(seg){ for(var i=0;i<S.gates.length;i++) S.gates[i].solved=true; S.qIdx=S.gates.length; S.pIdx=0; S.hold=null; P.z=seg*SEG; },
     freeze:function(v){ S.frozen=!!v; },
-    diag:function(seg){ return { zone:zoneOf(seg), tw:tunnelW(seg), curve:segs[seg].curve, y:segs[seg].y, scene:PRESETS[SCENES[sceneIdxAt(seg)].pi].name, segBiome:segs[seg].biome, segPi:segs[seg].pi, sx:segs[seg].p1?Math.round(segs[seg].p1.screen.x):null, sw:segs[seg].p1?Math.round(segs[seg].p1.screen.w):null }; },
+    diag:function(seg){ return { zone:zoneOf(seg), tw:tunnelW(seg), tm:tunnelMask(seg), spans:TUNNEL_SPANS.length, curve:segs[seg].curve, y:segs[seg].y, scene:PRESETS[SCENES[sceneIdxAt(seg)].pi].name, segBiome:segs[seg].biome, segPi:segs[seg].pi, sx:segs[seg].p1?Math.round(segs[seg].p1.screen.x):null, sw:segs[seg].p1?Math.round(segs[seg].p1.screen.w):null }; },
     gatesCount:function(){ return S.gates.length; },
     ghost:function(){
       return { on:ghostOn(), has:!!GHOST.data, car:GHOST.car, color:GHOST.color, hex:GHOST.hex,
@@ -12297,8 +12443,31 @@ function init(){
         out.push({ m:k, y:Math.round(s.p1.screen.y), x:Math.round(sx), w:Math.round(sw),
                    lanes:[Math.round(sx-sw*2/3),Math.round(sx),Math.round(sx+sw*2/3)] });
       }
-      return { carX:Math.round(W*0.5+(P.x-S.laneX)*W*0.11+S.laneX*W*0.02),
-               carBottomY:Math.round(carBaseY()), laneX:Math.round(S.laneX*1000)/1000, segs:out };
+      var camX=camXNow(potholeOff());
+      return { carX:Math.round(carScreenX(camX)),
+               carLaneIdeal:Math.round(W*0.5+carRowSc()*((S.laneX||0)*ROAD_W-camX)*W*0.5),
+               camX:Math.round(camX), rowSc:Math.round(carRowSc()*1e6)/1e6,
+               carBottomY:Math.round(carBaseY()), laneX:Math.round(S.laneX*1000)/1000,
+               curveX:Math.round((S.curveX||0)*1000)/1000, segs:out };
+    },
+    /* 검수용: 지금 화면에서 3차선 게이트(기둥·전광판·왼쪽 신호등)가 차지하는 좌우 범위 */
+    gateFrame:function(){
+      var g=currentGate(); if(!g) return null;
+      var s=segs[g.seg]; if(!s||!s.p1) return null;
+      var a=s.p1.screen, w2=a.w, sc=a.scale;
+      if(w2<W*GATE_MINS){ var wk=W*GATE_MINS; sc=sc*(wk/w2); w2=wk; }
+      var cx=a.x, span=w2*1.075;
+      var gh=Math.min(vpx(sc,1150),H*0.60);
+      var pilW=Math.max(1.6,vpx(sc,135));
+      var boxH=Math.max(9,gh*0.30), boxW=boxH*0.42;
+      var bx=cx-span-pilW*0.75-boxW;
+      var pw=Math.max(11,boxW*1.55), px=bx+boxW/2-pw/2;
+      var sdx=px<3?3-px:(px+pw>W-3?(W-3)-(px+pw):0);
+      var hx0=cx-span-pilW*0.55, hx1=cx+span+pilW*0.55;
+      var L2=Math.min(hx0,bx+sdx), R2=Math.max(hx1,px+pw+sdx);
+      return { cx:Math.round(cx), span:Math.round(span), left:Math.round(L2), right:Math.round(R2),
+               W:W, marginL:Math.round(L2), marginR:Math.round(W-R2),
+               aw:Math.round(w2), gh:Math.round(gh), sdx:Math.round(sdx) };
     },
     lang:function(l){ if(l==='en'||l==='ko') setLang(l); return LANG; },
     sceneNames:function(){ return PRESETS.map(function(b){ return { ko:b.ko, en:b.en, icon:b.icon }; }); },
