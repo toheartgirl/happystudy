@@ -5617,10 +5617,30 @@ function paintCar(g,cx,by,w,type,hex,opt){
   var s=w;
   g.save();
   g.translate(cx,by);
-  if(opt.tilt) g.rotate(opt.tilt);
+  /* v36: 3D 스프라이트는 조향을 각도로 보여 주므로 평면 기울기는 조금만 남긴다 */
+  var spr=(CAR3D.ok&&!opt.flat)?car3dSprite(type,hex,car3dPick(opt.lean)):null;
+  var roll=(opt.tilt||0)*(spr?0.45:1);
+  if(roll) g.rotate(roll);
   carShadow(g,s);
-  var fn=PAINTERS[type]||PAINTERS.sports;
-  fn(g,s,hex,shade(hex,0.18),shade(hex,-0.5),shade(hex,-0.72),opt);
+  if(spr){
+    if(opt.brake) car3dTailGlow(g,s);      /* 브레이크 잔광은 차체 뒤에 — 차를 가리지 않는다 */
+    car3dPutBaked(g,spr,0,0,car3dTargetW(s,type));
+  } else {
+    var fn=PAINTERS[type]||PAINTERS.sports;
+    fn(g,s,hex,shade(hex,0.18),shade(hex,-0.5),shade(hex,-0.72),opt);
+  }
+  g.restore();
+}
+/* v36: 브레이크 — 3D 리어램프 뒤로 붉은 잔광이 번진다(차체 뒤에 그려 차를 가리지 않는다) */
+function car3dTailGlow(g,s){
+  var rg=g.createRadialGradient(0,-s*0.24,s*0.03,0,-s*0.24,s*0.34);
+  rg.addColorStop(0,'rgba(255,64,84,.46)');
+  rg.addColorStop(0.45,'rgba(255,24,58,.16)');
+  rg.addColorStop(1,'rgba(255,0,44,0)');
+  g.save();
+  g.globalCompositeOperation='lighter';
+  g.fillStyle=rg;
+  g.beginPath(); g.ellipse(0,-s*0.24,s*0.34,s*0.13,0,0,Math.PI*2); g.fill();
   g.restore();
 }
 
@@ -7961,7 +7981,7 @@ function drawPlayerCar(t){
   }
   if(jolt>0) drawJoltDust(cx,by,w,jolt,t);
   if(S.warpD>0) drawBoostFlame(cx,by,w,t);        /* 부스터 대시: 배기구 불꽃 */
-  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05+po.r*0.10, brake:P.brake, t:t });
+  paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05+po.r*0.10, lean:P.lean, brake:P.brake, t:t });
 }
 
 /* ── v30: 👻 고스트 차량 ──────────────────────────────────────────────
@@ -7999,6 +8019,7 @@ function drawGhostCar(gz,mode){
   var g0=isPace?'rgba(255,214,140,':'rgba(140,246,255,';
   var g1=isPace?'rgba(255,170,60,':'rgba(70,180,255,';
   var g2=isPace?'rgba(255,140,40,':'rgba(40,140,255,';
+  var gspr=CAR3D.ok?car3dSprite(type,hex,0,isPace?null:'#30c8ff'):null;
   ctx.save();
   /* 바닥 홀로그램 빛 */
   ctx.globalCompositeOperation='lighter';
@@ -8009,13 +8030,15 @@ function drawGhostCar(gz,mode){
   ctx.fillStyle=gr;
   ctx.beginPath(); ctx.ellipse(cx,by,cw*0.90,cw*0.24,0,0,Math.PI*2); ctx.fill();
   ctx.globalCompositeOperation='source-over';
-  /* 반투명 차체 — 지금 내 차보다 한 차선 오른쪽 */
+  /* 반투명 차체 — 3D 모델을 시안(고스트)·앰버(페이스) 틴트로 */
   ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,by);
-  fn(ctx,cw,hex,hx,dk,dk2,{ brake:false, t:tt });
+  if(gspr) car3dPut(ctx,gspr,0,0,car3dTargetW(cw,type));
+  else fn(ctx,cw,hex,hx,dk,dk2,{ brake:false, t:tt });
   ctx.restore();
   /* 홀로그램 생광 */
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al*0.26; ctx.translate(cx,by);
-  if(isPace) fn(ctx,cw,'#ffd58a','#fff3d8','#ffb02e','#e08a10',{ brake:false, t:tt });
+  if(gspr) car3dPut(ctx,gspr,0,0,car3dTargetW(cw,type));
+  else if(isPace) fn(ctx,cw,'#ffd58a','#fff3d8','#ffb02e','#e08a10',{ brake:false, t:tt });
   else fn(ctx,cw,'#8ff6ff','#d8fdff','#35dcff','#22b0ee',{ brake:false, t:tt });
   ctx.restore();
   ctx.restore();
@@ -8134,6 +8157,8 @@ function buildGates(){
 
 function startRace(){
   SPEED=speedOf(CFG.speed);
+  /* v36: 본게임 차량은 차고의 3D 모델 — 이번 차종·색의 리어뷰 스프라이트를 미리 찍어 둔다 */
+  try{ car3dWarm(CFG.car,colorOf(CFG.color).hex); }catch(e){}
   /* 도전 코드가 걸려 있으면 그 시드로, 아니면 매판 새 시드 — 결과 화면에 코드로 남는다 */
   var cs=parseInt(CFG.seed,10);
   S.seed=isFinite(cs)?(cs>>>0):Math.floor(Math.random()*1048576);
@@ -11794,6 +11819,207 @@ function s3dDraw(key,W,H,dpr,yaw,type,hex,L){
 }
 
 /* ================================================================
+   v36 — 본게임 3인칭 주행 차량을 차고의 Three.js 3D 모델 그대로
+   · 차종·색이 정해지면 오프스크린 WebGL에서 리어뷰를 찍어 스프라이트로 캐시한다
+     (게임 중에는 drawImage 한 번뿐이라 60fps에 영향이 없다)
+   · 조향(-16°…+16°) 각도를 미리 찍어 두어 차선을 바꿀 때 옆면이 살아 있다
+   · WebGL이 막힌 환경에서는 지금까지의 2D 차량 그림으로 안전하게 되돌아간다
+   ================================================================ */
+var CAR3D={ok:true,why:'',st:null,set:{},nset:0,SW:448,SH:336,scratch:null,
+           PITCH:0.30,FILL:0.90,YAW:16,K:1,BASE:180,
+           ANG:[-16,-12,-8,-4,0,4,8,12,16],frames:{}};
+
+function car3dStage(){
+  if(CAR3D.st) return CAR3D.st;
+  if(!s3dReady()){ CAR3D.ok=false; CAR3D.why=S3D.why||'no3d'; return null; }
+  var r;
+  try{
+    r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  }catch(e){ CAR3D.ok=false; CAR3D.why='renderer'; return null; }
+  r.setPixelRatio(1);
+  r.setClearColor(0x000000,0);
+  r.outputEncoding=THREE.sRGBEncoding;
+  r.toneMapping=THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure=1.10;
+  var sc=new THREE.Scene();
+  var pivot=new THREE.Group(); sc.add(pivot);
+  var cam=new THREE.PerspectiveCamera(24,1,0.02,400);
+  var st={r:r,scene:sc,pivot:pivot,cam:cam,mats:{},group:null,type:'',hex:'',env:null};
+  try{
+    var pm=new THREE.PMREMGenerator(r);
+    st.env=pm.fromCubemap(s3dEnvCube()).texture;
+    pm.dispose();
+  }catch(e){ st.env=null; }
+  if(st.env) sc.environment=st.env;
+  /* 도로 위 햇빛 — 카메라(차 뒤) 쪽 위에서 내리쬐야 리어뷰의 차체가 살아 있다
+     (하늘빛은 낮게: 차고의 스튜디오 조명처럼 차체 대비가 살아 있게) */
+  sc.add(new THREE.HemisphereLight(s3dC(0xd9ecff),s3dC(0x231b33),0.62));
+  var sun=new THREE.DirectionalLight(s3dC(0xfff6e8),2.45); sun.position.set(-3.8,7.6,5.4); sc.add(sun);
+  var fil=new THREE.DirectionalLight(s3dC(0x9dc0ff),0.55); fil.position.set(5.2,3.0,2.4); sc.add(fil);
+  var rim=new THREE.DirectionalLight(s3dC(0xff8fc4),0.85); rim.position.set(-2.0,3.0,-6.4); sc.add(rim);
+  CAR3D.scratch=document.createElement('canvas');
+  CAR3D.scratch.width=CAR3D.SW; CAR3D.scratch.height=CAR3D.SH;
+  CAR3D.st=st;
+  return st;
+}
+
+/* 차체 바운딩 박스 → 차를 화면에 꽉 채우는 카메라 거리 (차종마다 한 번만 계산) */
+function car3dFrame(st,type){
+  if(CAR3D.frames[type]) return CAR3D.frames[type];
+  var A=s3dBuildGeo(type); if(!A) return null;
+  var b={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9}, rl, bb;
+  for(rl in A.geos){
+    if(!Object.prototype.hasOwnProperty.call(A.geos,rl)) continue;
+    bb=A.geos[rl].boundingBox; if(!bb) continue;
+    if(bb.min.x<b.x0) b.x0=bb.min.x; if(bb.max.x>b.x1) b.x1=bb.max.x;
+    if(bb.min.y<b.y0) b.y0=bb.min.y; if(bb.max.y>b.y1) b.y1=bb.max.y;
+    if(bb.min.z<b.z0) b.z0=bb.min.z; if(bb.max.z>b.z1) b.z1=bb.max.z;
+  }
+  var cxw=(b.x0+b.x1)/2, cyw=(b.y0+b.y1)/2, czw=(b.z0+b.z1)/2;
+  var P=CAR3D.PITCH, cp=Math.cos(P), sp=Math.sin(P);
+  var cam=st.cam;
+  cam.aspect=CAR3D.SW/CAR3D.SH; cam.fov=24; cam.updateProjectionMatrix();
+  var pts=[], i, j, k;
+  /* 모델은 +z가 앞면 — 본게임은 차 뒤에서 보므로 180° 돌린 자세의 박스로 재었한다 */
+  for(i=0;i<2;i++) for(j=0;j<2;j++) for(k=0;k<2;k++)
+    pts.push([i?-b.x0:-b.x1, j?b.y1:b.y0, k?-b.z0:-b.z1]);
+  var dit=6, v=new THREE.Vector3(), it;
+  for(it=0;it<7;it++){
+    cam.position.set(cxw, cyw+dit*sp, czw+dit*cp);
+    cam.up.set(0,1,0);
+    cam.lookAt(cxw,cyw,czw);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+    var mx=0, my=0;
+    for(i=0;i<8;i++){
+      v.set(pts[i][0],pts[i][1],pts[i][2]).project(cam);
+      if(Math.abs(v.x)>mx) mx=Math.abs(v.x);
+      if(Math.abs(v.y)>my) my=Math.abs(v.y);
+    }
+    var f=Math.max(mx,my)/CAR3D.FILL;
+    if(f<0.02||!isFinite(dit)) break;
+    dit*=f;
+  }
+  var fr={d:dit,cx:cxw,cy:cyw,cz:czw,wx:b.x1-b.x0,wy:b.y1-b.y0,wz:b.z1-b.z0};
+  CAR3D.frames[type]=fr;
+  return fr;
+}
+
+/* 스프라이트용 #rrggbb 혼합 — s3dTint 는 HEX 만 받으므로 rgb() 문자열을 넘기면 안 된다 */
+function car3dMixHex(a,b,t){
+  var A=hex2rgb(a), B=hex2rgb(b), o='#', i, v;
+  for(i=0;i<3;i++){
+    v=Math.round(clamp(A[i]+(B[i]-A[i])*t,0,255));
+    o+=(v<16?'0':'')+v.toString(16);
+  }
+  return o;
+}
+
+/* 한 장면을 찍어 투명 여백을 잘라낸 캔버스로 돌려준다 */
+function car3dShot(type,hex,deg,tint){
+  var st=car3dStage(); if(!st) return null;
+  if(!s3dBuildGeo(type)) return null;
+  if(st.type!==type) s3dAttach(st,type);
+  var body=tint?car3dMixHex(hex,tint,0.86):hex;
+  if(st.hex!==body) s3dTint(st,body);
+  var fr=car3dFrame(st,type); if(!fr) return null;
+  var cp=Math.cos(CAR3D.PITCH), sp=Math.sin(CAR3D.PITCH);
+  var cam=st.cam;
+  cam.position.set(fr.cx, fr.cy+fr.d*sp, fr.cz+fr.d*cp);
+  cam.up.set(0,1,0);
+  cam.lookAt(fr.cx,fr.cy,fr.cz);
+  cam.updateProjectionMatrix();
+  st.pivot.rotation.set(0,(CAR3D.BASE+deg)*Math.PI/180,0);
+  st.r.setSize(CAR3D.SW,CAR3D.SH,false);
+  st.r.render(st.scene,cam);
+  var SW=CAR3D.SW, SH=CAR3D.SH;
+  var sc2=CAR3D.scratch, g2=sc2.getContext('2d');
+  g2.clearRect(0,0,SW,SH);
+  g2.drawImage(st.r.domElement,0,0);
+  var im=g2.getImageData(0,0,SW,SH).data;
+  var x0=SW,y0=SH,x1=-1,y1=-1,x,y;
+  for(y=0;y<SH;y++){
+    var row=y*SW*4;
+    for(x=0;x<SW;x++){
+      if(im[row+x*4+3]>10){
+        if(x<x0) x0=x; if(x>x1) x1=x;
+        if(y<y0) y0=y; if(y>y1) y1=y;
+      }
+    }
+  }
+  if(x1<x0||y1<y0) return null;
+  var w=x1-x0+1, h=y1-y0+1;
+  var out=document.createElement('canvas'); out.width=w; out.height=h;
+  out.getContext('2d').drawImage(sc2,x0,y0,w,h,0,0,w,h);
+  /* 바닥(접지) 줄 — 잘라낸 그림에서 타이어가 닿는 높이. 아래 그리기에 쓴다 */
+  return {cv:out,x:x0,y:y0,w:w,h:h,deg:deg,foot:y1};
+}
+
+function car3dSprite(type,hex,deg,tint){
+  if(!CAR3D.ok) return null;
+  var key=type+'|'+hex+'|'+(tint||'-');
+  var e=CAR3D.set[key];
+  if(!e){
+    if(CAR3D.nset>=12){ CAR3D.set={}; CAR3D.nset=0; }
+    e=CAR3D.set[key]={a:{}}; CAR3D.nset++;
+  }
+  if(e.a[deg]!==undefined) return e.a[deg];
+  var s=null;
+  try{ s=car3dShot(type,hex,deg,tint); }
+  catch(err){ CAR3D.ok=false; CAR3D.why='shot'; return null; }
+  e.a[deg]=s;
+  return s;
+}
+/* 게임 시작·차종/색 변경 때 9각도를 미리 찍어 둔다(첫 조향에서 끊기지 않게) */
+function car3dWarm(type,hex,tint){
+  if(!CAR3D.ok) return 0;
+  var n=0,i;
+  for(i=0;i<CAR3D.ANG.length;i++){ if(car3dSprite(type,hex,CAR3D.ANG[i],tint)) n++; }
+  return n;
+}
+/* 조향각에 가장 가까운 스프라이트 — 카메라가 차 뒤에 있으므로 부호를 뒤집는다 */
+function car3dPick(lean){
+  var d=clamp(-(lean||0)*CAR3D.YAW,-17,17), A=CAR3D.ANG, best=A[4], bd=1e9, i;
+  for(i=0;i<A.length;i++){ if(Math.abs(A[i]-d)<bd){ bd=Math.abs(A[i]-d); best=A[i]; } }
+  return best;
+}
+/* (cx,by) 바닥 중앙에 targetW 폭으로 그린다 */
+function car3dPut(g,spr,cx,by,targetW,alpha){
+  if(!spr) return 0;
+  var k=targetW/spr.w, w=spr.w*k, h=spr.h*k;
+  g.drawImage(spr.cv,cx-w/2,by-h,w,h);
+  return h;
+}
+/* 내 차는 매프레임 같은 크기로 그려진다 — 화면 크기(dpr 포함)에 딱 맞는 비트맵을 한 번만 만들어
+   1:1로 복사한다(모바일에서 확대·축소 비용 제거) */
+function car3dPutBaked(g,spr,cx,by,targetW){
+  if(!spr) return 0;
+  var dpr=DPR||1;
+  var w=Math.max(1,Math.round(targetW*dpr)), h=Math.max(1,Math.round(spr.h*targetW/spr.w*dpr));
+  var key=w+'x'+h, sc=spr.bk;
+  if(!sc||sc.k!==key){
+    var cv=document.createElement('canvas');
+    cv.width=w; cv.height=h;
+    var c=cv.getContext('2d');
+    c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+    c.drawImage(spr.cv,0,0,spr.w,spr.h,0,0,w,h);
+    sc=spr.bk={k:key,cv:cv,w:w,h:h};
+    CAR3D.bake={key:key,dpr:dpr,tw:Math.round(targetW*100)/100,sw:spr.w,sh:spr.h};
+  }
+  g.drawImage(sc.cv,cx-sc.w/(2*dpr),by-sc.h/dpr,sc.w/dpr,sc.h/dpr);
+  return sc.h/dpr;
+}
+/* 차량 전체 폭(2D 그림 기준 1.17×s)에 맞춘 목표 폭 — 차종의 실제 폭 비율을 제곱근만큼만 반영 */
+function car3dTargetW(s,type){
+  var k=CAR3D.K||1;
+  if(type&&CAR3D.frames[type]){
+    var r=(CAR3D.frames[type].wx||2.12)/2.12;
+    k*=clamp(Math.sqrt(r),0.74,1.18);
+  }
+  return s*1.17*k;
+}
+
+/* ================================================================
    타이틀 — 노을 서킷 게이트 키아트 위에 '진짜 LED 전광판'
    · 24 × 7 = ?  를 점격자(dot-matrix)로 그려 갠트리 판 안에 앉힌다
    · 판의 네 모서리로 원근변환을 만들어 점이 판과 같은 원근으로 찍힌다
@@ -14344,7 +14570,93 @@ function init(){
     },
     lang:function(l){ if(l==='en'||l==='ko') setLang(l); return LANG; },
     sceneNames:function(){ return PRESETS.map(function(b){ return { ko:b.ko, en:b.en, icon:b.icon }; }); },
-    colorNames:function(){ return COLORS.map(function(c){ return { id:c.id, ko:c.label, en:c.en }; }); }
+    colorNames:function(){ return COLORS.map(function(c){ return { id:c.id, ko:c.label, en:c.en }; }); },
+    /* ── v36: 3D 차량 스프라이트 검수용 ── */
+    car3d:function(){ return { ok:CAR3D.ok, why:CAR3D.why, pitch:Math.round(CAR3D.PITCH*1000)/1000,
+      yaw:CAR3D.YAW, K:CAR3D.K, angles:CAR3D.ANG.slice(), keys:Object.keys(CAR3D.set),
+      bake:CAR3D.bake||null, dpr:DPR, W:W, H:H,
+      cur:CFG.car, hex:colorOf(CFG.color).hex }; },
+    car3dTune:function(o){ o=o||{};
+      if(o.pitch!==undefined) CAR3D.PITCH=+o.pitch;
+      if(o.K!==undefined) CAR3D.K=+o.K;
+      if(o.yaw!==undefined) CAR3D.YAW=+o.yaw;
+      if(o.off!==undefined) CAR3D.ok=!o.off;
+      CAR3D.frames={}; CAR3D.set={}; CAR3D.nset=0;
+      return { pitch:CAR3D.PITCH, K:CAR3D.K, yaw:CAR3D.YAW, ok:CAR3D.ok }; },
+    setSkin:function(car,color){
+      if(car&&carOf(car)&&carOf(car).id===car){ CFG.car=car; saveCfg('car'); }
+      if(color&&colorOf(color)&&colorOf(color).id===color){ CFG.color=color; saveCfg('color'); }
+      CAR3D.set={}; CAR3D.nset=0;
+      try{ buildHome(); }catch(e){}
+      return { car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex }; },
+    car3dWarm:function(){ return car3dWarm(CFG.car,colorOf(CFG.color).hex); },
+    /* 검수용: 스프라이트의 알파 분포를 체커 위에 올려 본다 */
+    car3dAlpha:function(type,hex,deg){
+      var s=car3dSprite(type||CFG.car,hex||colorOf(CFG.color).hex,deg||0);
+      if(!s) return null;
+      var c=document.createElement('canvas'); c.width=s.w; c.height=s.h;
+      var g=c.getContext('2d'), x, y;
+      for(y=0;y<s.h;y+=8) for(x=0;x<s.w;x+=8){ g.fillStyle=(((x/8)+(y/8))%2)?'#3a3a3a':'#6a6a6a'; g.fillRect(x,y,8,8); }
+      g.drawImage(s.cv,0,0);
+      return { url:c.toDataURL('image/png'), w:s.w, h:s.h };
+    },
+    /* 검수용: 차 한 대를 그리는 순수 비용(ms) — 3D 스프라이트 vs 2D 그림 */
+    car3dBench:function(n){
+      n=n||300;
+      var c=document.createElement('canvas');
+      c.width=(W||390); c.height=(H||700);
+      var g=c.getContext('2d'), tw=Math.min(c.width,c.height)*0.32, i, t0, t1;
+      var was=CAR3D.ok, hex=colorOf(CFG.color).hex;
+      CAR3D.ok=true;
+      car3dSprite(CFG.car,hex,0); car3dSprite(CFG.car,hex,4);
+      t0=performance.now();
+      for(i=0;i<n;i++) paintCar(g,c.width/2,c.height-80,tw,CFG.car,hex,{lean:0.2,tilt:0.05,brake:false});
+      t1=performance.now();
+      var a=(t1-t0)/n;
+      CAR3D.ok=false;
+      t0=performance.now();
+      for(i=0;i<n;i++) paintCar(g,c.width/2,c.height-80,tw,CFG.car,hex,{lean:0.2,tilt:0.05,brake:false});
+      t1=performance.now();
+      var b=(t1-t0)/n;
+      CAR3D.ok=was;
+      return { ms3d:Math.round(a*1000)/1000, ms2d:Math.round(b*1000)/1000, n:n };
+    },
+    meshBox:function(type){
+      var A=s3dBuildGeo(type), o={}, rl;
+      if(!A) return null;
+      for(rl in A.geos){ if(!A.geos.hasOwnProperty(rl)) continue;
+        var bb=A.geos[rl].boundingBox; if(!bb) continue;
+        o[rl]={ x:[Math.round(bb.min.x*100)/100,Math.round(bb.max.x*100)/100],
+                y:[Math.round(bb.min.y*100)/100,Math.round(bb.max.y*100)/100],
+                z:[Math.round(bb.min.z*100)/100,Math.round(bb.max.z*100)/100] };
+      }
+      return o;
+    },
+    car3dSheet:function(cars,deg){
+      cars=cars||CAR_TYPES.map(function(c){ return c.id; });
+      deg=(deg===undefined)?0:+deg;
+      var pad=8, cell=0, i, list=[], o;
+      for(i=0;i<cars.length;i++){
+        var hx=colorOf(CAR_SIGNATURE[cars[i]]||'pink').hex;
+        o=car3dSprite(cars[i],hx,deg);
+        list.push({id:cars[i],hex:hx,s:o});
+        if(o&&o.w>cell) cell=o.w;
+      }
+      if(!cell) return null;
+      var H=0; for(i=0;i<list.length;i++){ if(list[i].s&&list[i].s.h>H) H=list[i].s.h; }
+      var cw=(cell+pad)*list.length+pad;
+      var cv=document.createElement('canvas');
+      cv.width=cw; cv.height=H+pad*2+16;
+      var c=cv.getContext('2d');
+      c.fillStyle='#241a33'; c.fillRect(0,0,cv.width,cv.height);
+      for(i=0;i<list.length;i++){
+        o=list[i].s; if(!o) continue;
+        c.drawImage(o.cv, pad+i*(cell+pad)+(cell-o.w)/2, pad+16+(H-o.h), o.w, o.h);
+        c.fillStyle='#fff'; c.font='12px sans-serif'; c.textAlign='center';
+        c.fillText(list[i].id+' '+Math.round(o.w)+'x'+Math.round(o.h), pad+i*(cell+pad)+cell/2, 13);
+      }
+      return cv.toDataURL('image/png');
+    },
   };
 
   try{
