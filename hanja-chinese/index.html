@@ -1544,7 +1544,7 @@ body.sheet-open #stage{overflow:hidden}
 .exbadges span.pass{border-color:var(--jade);color:var(--jade);background:var(--jade-soft)}
 .exbadges span.none{border-style:dashed;color:var(--ink-3);font-weight:600}
 .exhist{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
-.exhist li{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink-3);padding:5px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line-2)}
+.exhist li{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;font-size:10.5px;color:var(--ink-3);padding:5px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line-2)}
 .exhist li b{color:var(--ink);font-variant-numeric:tabular-nums}
 .exhist li .bdg{margin-left:auto;font-size:10px;font-weight:800;color:var(--joo)}
 .exq{display:flex;align-items:center;gap:8px;margin:0 0 10px}
@@ -1771,7 +1771,9 @@ body.entered #app{animation:appIn .5s ease both}
 .exwbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .exwbtns button{padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2)}
 .exwbtns button.sel{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
-.exwans{font-family:var(--hanja);font-size:30px;letter-spacing:.1em;margin:2px 0 0}
+.exwans{font-family:var(--hanja);font-size:30px;letter-spacing:.1em;margin:2px 0 0;text-align:center;line-height:1.25}
+.exwans .hw{display:inline-block}
+.exwans .sw{display:block;margin-top:3px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0;color:var(--ink-2);line-height:1.5}
 .exwhint{margin:0;font-size:11.5px;color:var(--ink-3);text-align:center}
 .exworder{position:absolute;top:6px;left:8px;z-index:3;font-size:10.5px;font-weight:800;color:var(--joo-ink);
   background:rgba(255,255,255,.82);border-radius:999px;padding:2px 7px}
@@ -1822,6 +1824,66 @@ body.entered #app{animation:appIn .5s ease both}
 .exauto{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--joo-soft);color:var(--joo-ink);font-size:11px;font-weight:800;text-align:center}
 .exrev-q{font-family:var(--hanja);font-size:16px;color:var(--ink)}
 .exrev-expl{color:var(--jade) !important;font-weight:700}
+
+/* ============================================================
+   2026-12-16 (v19) — Issue #3 수정
+   ============================================================ */
+/* HS-07·28: display 선언이 있는 요소(.expy-opts·.wtools)에서도 hidden 속성이 이긴다 */
+[hidden]{display:none !important}
+
+/* HS-23(작은 글자 대비)·HS-24(320px 배치)는 대표 결정 보류 — 시안 검토 뒤 반영한다 */
+/* HS-12: 틀린 문항 해설 '더 보기' */
+.morebtn{display:block;width:100%;margin:7px 0 0;height:40px;border-radius:10px;
+  border:1px dashed var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2)}
+
+/* HS-14: 답안지 번호 버튼 — 좁은 화면에서 열 수를 줄여 터치 영역을 넓힌다 */
+@media (max-width:400px){ .exomrgrid{grid-template-columns:repeat(8,1fr)} }
+@media (max-width:340px){ .exomrgrid{grid-template-columns:repeat(7,1fr)} }
+.exomrgrid button{touch-action:manipulation}
+.exsheetbox .exomrhead b{font-size:13px}
+
+/* HS-15: '계속 풀기'·'답안 내기'가 한 문구처럼 붙지 않게 */
+.exsheetbox .btns{display:flex;gap:8px;margin-top:12px}
+.exsheetbox .btns button{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:13px;font-weight:800;color:var(--ink-2)}
+.exsheetbox .btns button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.exsheetbox .btns button.danger{background:var(--joo);color:#FFF6EE;border-color:var(--joo)}
+
+/* HS-16·17: 정답 겹쳐 보기 — 글자 수만큼 칸을 나누고, 화면 높이에도 맞춘다 */
+.exwgrid{width:min(300px,78vw,46vh);--gs:200px}
+.exwgrid.multi{--gs:112px}
+.exwgrid.tri{--gs:82px}
+.exwghost{font-size:var(--gs)}
+.exwghost.multi{display:flex;align-items:center;justify-content:center}
+.exwghost.multi>span{flex:1 1 0;text-align:center;line-height:1}
+.exwsep{position:absolute;inset:0;display:flex;pointer-events:none;z-index:1}
+.exwsep i{flex:1 1 0;border-right:1px dashed rgba(140,120,90,.45)}
+.exwsep i:last-child{border-right:0;flex:0 0 0}
+
+/* HS-05: 이어 풀기 카드 */
+.exresume{margin:10px 0 0;padding:11px 12px;border-radius:13px;border:1px solid var(--joo);background:var(--joo-soft)}
+.exresume b{font-size:13px}
+.exresume p{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.exresume .btns{display:flex;gap:8px;margin-top:9px}
+.exresume .btns button{flex:1;height:42px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);font-size:12px;font-weight:800;color:var(--ink-2)}
+.exresume .btns button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* HS-29: 기록 줄에 방식·모드 표시 */
+.exhist li .md{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--joo-ink);
+  background:var(--joo-soft);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.exhist li .md.prac{color:var(--jade);background:var(--jade-soft)}
+.exhist li .md.none{color:var(--ink-3);background:var(--card-2)}
+.exbest .bd{font-size:9.5px;font-weight:800;color:var(--ink-3)}
+.exbest b + b{margin-left:6px}
+
+/* HS-17: 가로 화면에서는 위쪽 여백을 줄여 필기 칸이 한눈에 들어오게 */
+@media (max-height:520px){
+  #trBody{padding-top:8px}
+  .exask{margin-bottom:6px}
+  .exprompt{margin:0 0 8px}
+  .exwbtns button{padding:6px 9px}
+}
 
 </style>
 </head>
@@ -2102,7 +2164,7 @@ body.entered #app{animation:appIn .5s ease both}
       </p>
       <div class="yukbox" id="yukBox"></div>
       <div class="sech"><h3>부수 도감</h3><span class="line"></span><span class="hint" id="rCount"></span></div>
-      <div class="rlist" id="rList"></div>
+      <div class="rlist" id="radList"></div>
     </section>
 
     <!-- ========== 5. 퀴즈 ========== -->
@@ -2582,9 +2644,13 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v18';
+const APP_VERSION = 'v19';
 const WRONG_KEY = 'hj.wrong';
-const wrongList = () => { const v = store.get(WRONG_KEY, []); return Array.isArray(v) ? v : []; };
+const wrongList = () => {
+  const v = store.get(WRONG_KEY, []);
+  /* HS-02: 예전 버그가 만든 빈 표제어(undefined) 항목은 목록에서 걸러 낸다 */
+  return Array.isArray(v) ? v.filter((x) => x && x.id && x.src && x.src !== 'undefined') : [];
+};
 
 /* ================= 중국어 발음 (TTS) ================= */
 const TTS = {
@@ -2887,7 +2953,7 @@ $('#stMemo').addEventListener('click', () => {
   store.set(learnedKey(h.trad), on ? 1 : 0);
   if (on){ touchStreak(); markToday(h.trad); }
   SS.seen[h.trad] = true;
-  renderStudy(); renderGrid();
+  renderStudy(); renderGrid(); renderHome();
   toast(on ? '✓ 외운 글자로 담았어요 — 다음 카드로!' : '외움 표시를 풀었어요.');
 });
 if ($('#stTrain')) $('#stTrain').addEventListener('click', () => {
@@ -3130,7 +3196,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-15 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-16 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -3220,13 +3286,13 @@ function openHanja(trad){
   $('#sStar').addEventListener('click', () => {
     const on = !isStarred(trad);
     store.set(starKey(trad), on ? 1 : 0);
-    openHanja(trad); renderGrid();
+    openHanja(trad); renderGrid(); renderHome();
   });
   $('#sLearn').addEventListener('click', () => {
     const on = !isLearned(trad);
     store.set(learnedKey(trad), on ? 1 : 0);
     if (on) touchStreak();
-    openHanja(trad); renderGrid();
+    openHanja(trad); renderGrid(); renderHome();
     if (on) toast('외운 글자로 표시했어요.');
   });
   const go = (d) => {
@@ -3334,7 +3400,14 @@ function tbQuizSet(){
 }
 function openTbPractice(mode){
   const pool = termPool();
-  if (pool.length < 4){ toast('이 학년·과목에는 어휘가 적어 연습을 시작할 수 없어요. 다른 조건을 골라 보세요.'); return; }
+  /* HS-30: 플래시카드는 1개부터, 4지선다는 4개부터 */
+  const need = mode === 'quiz' ? 4 : 1;
+  if (pool.length < need){
+    toast(mode === 'quiz'
+      ? '4지선다는 보기 4개가 필요해요 — 학년·과목이나 검색어를 넓혀 주세요.'
+      : '이 조건에는 어휘가 없어요. 학년·과목이나 검색어를 확인해 주세요.');
+    return;
+  }
   TB.mode = mode; TB.open = true; TB.i = 0; TB.flipped = false;
   TB.answered = false; TB.pick = ''; TB.score = 0;
   TB.set = shuffled(pool).slice(0, Math.min(10, pool.length));
@@ -3432,9 +3505,15 @@ $('#tbBody').addEventListener('click', (e) => {
   if (e.target.closest('#tbNext')){ if (TB.i < TB.set.length - 1){ TB.i++; TB.flipped = false; renderTbSheet(); } return; }
   const opt = e.target.closest('[data-opt]');
   if (opt && !TB.answered && TB.quiz[TB.i]){
-    TB.pick = TB.quiz[TB.i].opts[parseInt(opt.dataset.opt, 10)];
+    const tq = TB.quiz[TB.i];
+    TB.pick = tq.opts[parseInt(opt.dataset.opt, 10)];
     TB.answered = true;
-    if (TB.pick === TB.quiz[TB.i].t.ko) TB.score++;
+    if (TB.pick === tq.t.ko){
+      TB.score++;
+      dropWrongFor({ id: 'tb:' + tq.t.ko, mode: 'tb', src: tq.t.ko });
+    } else {
+      saveTbWrong(tq.t, TB.pick);
+    }
     renderTbSheet();
     return;
   }
@@ -3519,7 +3598,14 @@ function hkQuizSet(){
 }
 function openHkPractice(mode){
   const pool = hkPool();
-  if (pool.length < 4){ toast('이 급수에는 단어가 적어 연습을 시작할 수 없어요.'); return; }
+  /* HS-30: 플래시카드는 1개부터, 4지선다는 보기 4개가 필요해 4개부터 */
+  const need = mode === 'quiz' ? 4 : 1;
+  if (pool.length < need){
+    toast(mode === 'quiz'
+      ? '4지선다는 보기 4개가 필요해요 — ' + (HKM.q ? '검색어를 지우거나 ' : '') + '급수를 넓혀 주세요.'
+      : '이 조건에는 단어가 없어요. 검색어나 급수를 확인해 주세요.');
+    return;
+  }
   HK.mode = mode; HK.open = true; HK.i = 0; HK.flipped = false;
   HK.answered = false; HK.pick = ''; HK.score = 0;
   HK.set = shuffled(pool).slice(0, Math.min(10, pool.length));
@@ -3599,9 +3685,15 @@ $('#hkBody').addEventListener('click', (e) => {
   if (e.target.closest('#hkNext')){ if (HK.i < HK.set.length - 1){ HK.i++; HK.flipped = false; renderHkSheet(); } return; }
   const opt = e.target.closest('[data-hkopt]');
   if (opt && !HK.answered && HK.quiz[HK.i]){
-    HK.pick = HK.quiz[HK.i].opts[parseInt(opt.dataset.hkopt, 10)];
+    const hq = HK.quiz[HK.i];
+    HK.pick = hq.opts[parseInt(opt.dataset.hkopt, 10)];
     HK.answered = true;
-    if (HK.pick === HK.quiz[HK.i].t.mean) HK.score++;
+    if (HK.pick === hq.t.mean){
+      HK.score++;
+      dropWrongFor({ id: 'hk:' + hq.t.w + ':' + hq.t.mean, mode: 'hsk', src: hq.t.w });
+    } else {
+      saveHkWrong(hq.t, HK.pick);
+    }
     renderHkSheet();
     return;
   }
@@ -3634,7 +3726,7 @@ function renderRady(){
         '</div></article>').join('');
   }
   $('#rCount').textContent = RADS.length + '부수';
-  $('#rList').innerHTML = RADS.map((r) => {
+  $('#radList').innerHTML = RADS.map((r) => {
     const ex = r.examples.filter((c) => HANJA.some((h) => h.trad === c));
     return '<article class="rcard" data-radcard="' + esc(r.r) + '">' +
       '<div class="rhead"><span class="rbig">' + esc(r.r) + '</span>' +
@@ -3657,7 +3749,7 @@ function goRadical(r){
   setTimeout(() => card.classList.remove('hit'), 1600);
 }
 $('#rBack').addEventListener('click', () => setTab('home'));
-$('#rList').addEventListener('click', (e) => {
+$('#radList').addEventListener('click', (e) => {
   const b = e.target.closest('[data-t]');
   if (!b) return;
   const card = b.closest('[data-radcard]');
@@ -3771,7 +3863,7 @@ if ($('#pList')) $('#pList').addEventListener('click', (e) => {
 
 /* ================= 3) 퀴즈 ================= */
 const Q = { mode: 'hun', grade: ALL, queue: [], i: 0, score: 0, wrong: [], locked: false, running: false, mixed: false };
-const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체', hsk: 'HSK' };
+const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체', hsk: 'HSK', tb: '교과서' };
 
 /* 번체↔간체는 급수별로 간체가 다른 글자 수가 달라(8급은 3자뿐)
    한 판을 10문제로 채우기 위해 100자 전체에서 낸다. */
@@ -3788,14 +3880,16 @@ function makeQuestion(mode, src){
   if (mode === 'idiom') return makeIdiomQ(src);
   if (mode === 'trans') return makeTransQ(src, mode);
   if (mode === 'hsk') return makeHskWrongQ(src);
+  if (mode === 'tb') return makeTbWrongQ(src);
   return makeHunQ(src, mode);
 }
 /* HSK 모의고사에서 틀린 단어·문장을 오답노트에서 다시 푼다 */
 function makeHskWrongQ(it){
-  if (!it) return null;
-  if (it.sub === 'arrange' && it.arr) {
+  if (!it || !it.src || it.src === 'undefined') return null;
+  if (it.sub === 'arrange') {
+    if (!it.arr || !it.arr.answer || !it.arr.answer.length) return null;
     const answer = it.arr.answer.slice();
-    let chips = shuffled(it.arr.chips.slice());
+    let chips = shuffled((it.arr.chips || answer).slice());
     if (answer.length > 1 && chips.join('\u0001') === answer.join('\u0001')) chips = chips.slice(1).concat(chips.slice(0, 1));
     return {
       id: it.id, mode: 'hsk', src: it.src,
@@ -3806,7 +3900,11 @@ function makeHskWrongQ(it){
       tts: '', py: it.py || '', expl: it.expl || ''
     };
   }
-  const w = HSK.find((x) => x.w === it.src) || { w: it.src, py: '', mean: it.correct || '', lv: 3 };
+  /* 같은 표제어라도 뜻이 다르면(只 zhī·zhǐ) 저장된 뜻으로 먼저 찾는다 */
+  const w = HSK.find((x) => x.w === it.src && x.mean === it.correct)
+    || HSK.find((x) => x.w === it.src)
+    || (it.correct ? { w: it.src, py: it.py || '', mean: it.correct, lv: 3 } : null);
+  if (!w || !w.mean) return null;
   const pool = hskPool(w.lv || 3).filter((x) => x.mean !== w.mean);
   const opts = hskMeaningOpts(w, pool, 4);
   return {
@@ -3815,6 +3913,18 @@ function makeHskWrongQ(it){
     options: opts, correct: opts.findIndex((o) => o.label === w.mean),
     tts: w.w, py: w.py,
     expl: w.w + ' (' + w.py + ') — ' + w.mean
+  };
+}
+/* HS-31: 교과서 어휘 4지선다 오답을 오답노트에서 다시 푼다 */
+function makeTbWrongQ(t){
+  if (!t) return null;
+  const opts = shuffled([t.ko].concat(tbOthers(t).slice(0, 3).map((x) => x.ko)));
+  return {
+    id: 'tb:' + t.ko, mode: 'tb', src: t.ko,
+    ask: '다음 뜻에 맞는 교과서 어휘는?', promptKind: 'text', prompt: t.mean,
+    options: opts.map((x) => ({ label: x })), correct: opts.indexOf(t.ko),
+    tts: '', py: t.pinyin || '',
+    expl: t.ko + ' · ' + (t.trad || '') + ' · ' + t.mean
   };
 }
 function makeHunQ(h, mode){
@@ -3923,7 +4033,8 @@ function selectMode(m, silent){
     return;
   }
   hint.textContent = m === 'hsk' ? 'HSK 모의고사에서 틀린 단어·문장을 다시 풉니다.'
-    : m === 'idiom' ? '사자성어 50개 전체에서 냅니다.'
+    : m === 'tb' ? '교과서 어휘 4지선다에서 틀린 어휘를 다시 풉니다.'
+    : m === 'idiom' ? '사자성어 ' + IDIOMS.length + '개 전체에서 냅니다.'
     : (m === 'trans' ? '번체와 간체가 다른 ' + HANJA.filter((h) => h.trad !== h.simp).length + '자 전체에서 냅니다.' : '');
   hint.hidden = (m === 'hun');
   renderBest();
@@ -3943,10 +4054,21 @@ function startRound(sourceKeys){
   const mode = Q.mode;
   let srcs;
   if (sourceKeys && sourceKeys.length) {
+    const notes = wrongList();
     srcs = sourceKeys.map((k) => {
       const parts = String(k).split('::');
       const kind = parts[0], key = parts[1], m = parts[2] || mode;
       Q.mode = m;
+      /* HS-02: HSK 오답은 표제어만으로 복원되지 않는다 — 저장된 항목을 그대로 넘긴다 */
+      if (m === 'hsk') {
+        const it = notes.find((x) => wrongKeyOf(x) === k);
+        return it ? { mode: 'hsk', src: it } : null;
+      }
+      if (m === 'tb') {
+        const it = notes.find((x) => wrongKeyOf(x) === k);
+        const t = it ? TERMS.find((x) => x.ko === it.src) : null;
+        return t ? { mode: 'tb', src: t } : null;
+      }
       const src = (kind === 'i') ? IDIOMS.find((x) => x.trad === key) : HANJA.find((x) => x.trad === key);
       return src ? { mode: m, src: src } : null;
     }).filter(Boolean).slice(0, 10);
@@ -3957,7 +4079,7 @@ function startRound(sourceKeys){
   }
   if (!srcs.length) { toast('이 급수에는 낼 문제가 없어요. 다른 급수를 골라 주세요.'); return; }
   Q.mixed = srcs.some((s) => s.mode !== srcs[0].mode);
-  Q.queue = srcs.map((s) => makeQuestion(s.mode, s.src));
+  Q.queue = srcs.map((s) => makeQuestion(s.mode, s.src)).filter(Boolean);
   Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true;
   setTab('quiz');
   showPanel('play');
@@ -3980,6 +4102,14 @@ function renderQuestion(){
     ? '<span class="qglyph">' + esc(q.prompt) + '</span>'
     : '<span class="qtext' + (q.longPrompt ? ' long' : '') + '">' + esc(q.prompt) + '</span>';
   const wrap = $('#qOpts');
+  $('#qFb').hidden = true;
+  $('#qFb').innerHTML = '';
+  $('#qFb').className = 'fb';
+  Q.locked = false;
+  $('#stage').scrollTop = 0;
+  /* HS-03: 문장 배열 오답은 복습 화면에서도 단어를 놓아 확정한다 */
+  if (q.arrange) { renderQArrange(q); return; }
+  Q.arrQ = null;
   const anyGlyph = q.options.some((o) => o.glyph);
   wrap.className = 'opts' + (anyGlyph ? ' glyphs' : '');
   wrap.innerHTML = q.options.map((o, idx) =>
@@ -3988,11 +4118,44 @@ function renderQuestion(){
       (o.sub ? '<em>' + esc(o.sub) + '</em>' : '') +
     '</button>'
   ).join('');
-  $('#qFb').hidden = true;
-  $('#qFb').innerHTML = '';
-  $('#qFb').className = 'fb';
-  Q.locked = false;
-  $('#stage').scrollTop = 0;
+}
+/* HS-03 · 복습용 문장 배열 — 시험(exBindArrange)과 같은 조작감 */
+function renderQArrange(q){
+  const wrap = $('#qOpts');
+  if (Q.arrQ !== q){ Q.arrQ = q; Q.arrPicked = []; Q.arrLeft = q.arrange.chips.slice(); }
+  wrap.className = 'exarr qarr';
+  const paint = () => {
+    wrap.innerHTML =
+      '<div class="exarr-ans" id="qArrAns">' + (Q.arrPicked.length
+        ? Q.arrPicked.map((c, i) => '<button type="button" data-qunpick="' + i + '">' + esc(c) + '</button>').join('')
+        : '<span class="ph">단어를 눌러 문장을 만드세요</span>') + '</div>' +
+      '<div class="exarr-pool" id="qArrPool">' + Q.arrLeft.map((c, i) => '<button type="button" data-qpick="' + i + '">' + esc(c) + '</button>').join('') + '</div>' +
+      '<div class="exarr-btns"><button type="button" id="qArrReset">다시</button><button type="button" id="qArrDone">이대로 답하기</button></div>';
+    $$('#qOpts [data-qpick]').forEach((b) => b.addEventListener('click', () => {
+      if (Q.locked) return;
+      const i = parseInt(b.dataset.qpick, 10);
+      Q.arrPicked.push(Q.arrLeft.splice(i, 1)[0]); paint();
+    }));
+    $$('#qOpts [data-qunpick]').forEach((b) => b.addEventListener('click', () => {
+      if (Q.locked) return;
+      const i = parseInt(b.dataset.qunpick, 10);
+      Q.arrLeft.push(Q.arrPicked.splice(i, 1)[0]); paint();
+    }));
+    $('#qArrReset').addEventListener('click', () => {
+      if (Q.locked) return;
+      Q.arrPicked = []; Q.arrLeft = q.arrange.chips.slice(); paint();
+    });
+    $('#qArrDone').addEventListener('click', () => {
+      if (Q.locked) return;
+      if (!Q.arrPicked.length){ toast('단어를 먼저 놓아 주세요.'); return; }
+      Q.locked = true;
+      const ok = Q.arrPicked.join('') === q.arrange.answer.join('');
+      if (ok) Q.score++;
+      else saveWrong(q, Q.arrPicked.join(' '));
+      showQFeedback(q, ok);
+    });
+  };
+  paint();
 }
 
 $('#qOpts').addEventListener('click', (e) => {
@@ -4013,6 +4176,17 @@ function answerQuestion(choice){
     if (idx === choice && !ok) b.classList.add('bad');
   });
   if (!ok) saveWrong(q, q.options[choice] ? q.options[choice].label : '');
+  showQFeedback(q, ok);
+}
+function answerLabelOf(q){
+  if (!q) return '';
+  if (q.arrange) return q.arrange.answer.join(' ');
+  if (q.options && q.options[q.correct]) return q.options[q.correct].label;
+  return '';
+}
+function showQFeedback(q, ok){
+  /* HS-10: 복습에서 맞히면 그 항목을 오답노트에서 지운다 — '다시 풀면 지워져요' */
+  if (ok) dropWrongFor(q);
   const fb = $('#qFb');
   fb.hidden = false;
   fb.className = 'fb ' + (ok ? 'ok' : 'no');
@@ -4020,10 +4194,10 @@ function answerQuestion(choice){
     '<div class="fbhead">' +
       '<span class="fbmark">' + (ok ? '✓' : '✕') + '</span>' +
       '<b>' + (ok ? '정답!' : '아쉬워요') + '</b>' +
-      '<button class="spk" data-tts="' + esc(q.tts) + '" data-py="' + esc(q.py) + '">🔊 <span class="py">' + esc(q.py) + '</span></button>' +
+      (q.tts ? '<button class="spk" data-tts="' + esc(q.tts) + '" data-py="' + esc(q.py) + '">🔊 <span class="py">' + esc(q.py) + '</span></button>' : '') +
     '</div>' +
     '<p class="expl">' + esc(q.expl) + '</p>' +
-    (ok ? '' : '<p class="expl">정답은 <b>' + esc(q.options[q.correct].label) + '</b> 이에요.</p>') +
+    (ok ? '' : '<p class="expl">정답은 <b>' + esc(answerLabelOf(q)) + '</b> 이에요.</p>') +
     '<button class="nextbtn" id="qNext">' + (Q.i + 1 >= Q.queue.length ? '결과 보기' : '다음 문제 →') + '</button>';
   $('#qNext').addEventListener('click', nextQuestion);
   // 피드백·다음 버튼이 화면 아래에 있으면 보이게 끌어 올린다
@@ -4093,6 +4267,40 @@ function saveWrongItem(q, chosen){
 }
 function saveWrong(q, chosen){
   Q.wrong.push(saveWrongItem(q, chosen));
+}
+/* HS-31: HSK 단어·교과서 어휘 4지선다 오답도 공통 오답노트에 담는다 */
+function saveWrongDirect(item){
+  const list = wrongList().filter((x) => x.id !== item.id);
+  store.set(WRONG_KEY, [item].concat(list).slice(0, 60));
+  renderWrongBadge();
+  if (St.tab === 'wrong') renderWrong();
+  return item;
+}
+function saveHkWrong(t, chosen){
+  return saveWrongDirect({
+    id: 'hk:' + t.w + ':' + t.mean, mode: 'hsk', sub: 'word', src: t.w,
+    prompt: t.w + '  ' + t.py, ask: '다음 단어의 뜻은?', correct: t.mean, chosen: chosen || '',
+    py: t.py, tts: t.w, at: Date.now(), review: 1,
+    expl: t.w + ' (' + t.py + ') — ' + t.mean
+  });
+}
+function saveTbWrong(t, chosen){
+  return saveWrongDirect({
+    id: 'tb:' + t.ko, mode: 'tb', src: t.ko,
+    prompt: t.mean, ask: '다음 뜻에 맞는 교과서 어휘는?', correct: t.ko, chosen: chosen || '',
+    py: t.pinyin || '', tts: zhText(t), at: Date.now(), review: 1,
+    expl: t.ko + ' · ' + (t.trad || '') + ' · ' + t.mean
+  });
+}
+/* HS-10: 복습에서 맞힌 항목은 오답노트에서 지운다(저장 id가 달라도 글자·모드로 찾는다) */
+function dropWrongFor(q){
+  if (!q || !q.id) return;
+  const list = wrongList();
+  const keep = list.filter((x) => !(x.id === q.id || (x.mode === q.mode && x.src === q.src)));
+  if (keep.length === list.length) return;
+  store.set(WRONG_KEY, keep);
+  renderWrongBadge();
+  if (St.tab === 'wrong') renderWrong();
 }
 
 /* ================= 3.5) 🏎️ 스피드 레이싱 (20게이트 타임어택) =================
@@ -5278,7 +5486,7 @@ function renderTrainPage(){
   }
   const n = trPool(TR.grade).length;
   const sub = $('#trLead');
-  if (sub) sub.textContent = trGradeLabel(TR.grade) + ' ' + n + '자로 다섯 가지 훈련을 골라 해요. 같은 글자를 손으로 만지작거릴수록 오래 남아요.';
+  if (sub) sub.textContent = trGradeLabel(TR.grade) + ' ' + n + '자로 다섯 가지 훈련을 골라 해요. 부수 도감·쌍둥이 한자·단어 해부는 1,800자 전체에서 봐요. 같은 글자를 손으로 만지작거릴수록 오래 남아요.';
 }
 
 /* ---------- 오버레이 ---------- */
@@ -5316,9 +5524,10 @@ function trClose(){
   TR.mode = '';
   renderGrid(); renderHome();
 }
-$('#trBack').addEventListener('click', trClose);
-$('#trClose').addEventListener('click', trClose);
-document.addEventListener('keydown', (e) => { if (TR.open && e.key === 'Escape') trClose(); });
+/* HS-05: 닫기·뒤로·Esc 모두 이탈 확인을 거친다 */
+$('#trBack').addEventListener('click', trRequestClose);
+$('#trClose').addEventListener('click', trRequestClose);
+document.addEventListener('keydown', (e) => { if (TR.open && e.key === 'Escape') trRequestClose(); });
 
 /* 부드러운 이동: 허브로 돌아가기 */
 function trHome(){
@@ -5770,7 +5979,7 @@ function renderRadicals(){
   const cur = groups[RADSEL] || [];
   const shown = RADALL ? list : list.slice(0, 12);
   trBody(
-    '<p class="trnote" style="text-align:left;margin:0 0 10px">같은 부수를 가진 글자는 뜻의 결이 비슷해요. 부수를 눌러 200자 안의 가족을 모아 보세요.</p>' +
+    '<p class="trnote" style="text-align:left;margin:0 0 10px">같은 부수를 가진 글자는 뜻의 결이 비슷해요. 부수를 누르면 1,800자 전체에서 같은 부수 가족을 모아 보여요.</p>' +
     '<div class="radchips" id="radChips">' + shown.map((x) =>
       '<button class="rbtn" data-rad="' + esc(x.r) + '" aria-pressed="' + (x.r === RADSEL) + '">' + esc(x.r) +
       '<span class="n">' + x.n + '</span></button>').join('') +
@@ -5815,7 +6024,7 @@ function renderTwins(){
 function renderWords(){
   trShell('일상 단어 해부', WORDS.length + '단어');
   trBody(
-    '<p class="trnote" style="text-align:left;margin:0 0 10px">매일 쓰는 말을 글자 하나씩 뜯어 보면 한자가 갑자기 쉬워져요. 글자를 누르면 200자 카드가 열려요.</p>' +
+    '<p class="trnote" style="text-align:left;margin:0 0 10px">매일 쓰는 말을 글자 하나씩 뜯어 보면 한자가 갑자기 쉬워져요. 글자를 누르면 그 한자 카드가 열려요.</p>' +
     WORDS.map((w) =>
       '<article class="word">' +
         '<div class="wt"><span class="wh">' + esc(w.word) + '</span><span class="wk">' + esc(w.reading) + '</span></div>' +
@@ -6359,10 +6568,21 @@ function hasPoly(w) {
   for (let i = 0; i < s.length; i++) if (POLY_CHARS.indexOf(s[i]) !== -1) return true;
   return false;
 }
+/* 간체자 획수 (Unicode Unihan kTotalStrokes · hanziDB, 1~3급 1,000단어 655자)
+   HANJA.strokes는 번체 기준이라 车·这·边 같은 간체 글자를 0획으로 셌다(HS-16). */
+const SIMP_STROKES = {'一':1,'七':2,'万':3,'丈':3,'三':3,'上':3,'下':3,'不':4,'且':5,'世':5,'业':5,'东':5,'丢':6,'两':7,'个':3,'中':4,'为':4,'主':5,'久':3,'么':3,'乎':5,'乐':5,'九':2,'也':3,'习':3,'书':4,'买':6,'了':2,'事':8,'二':2,'于':3,'五':4,'些':8,'交':6,'亮':9,'人':2,'什':4,'今':4,'介':4,'从':4,'他':5,'以':4,'们':5,'件':6,'休':6,'会':6,'伞':6,'但':7,'位':7,'住':7,'体':7,'作':7,'你':7,'便':9,'信':9,'候':10,'借':10,'假':11,'做':11,'健':10,'像':13,'儿':2,'元':4,'先':6,'全':6,'八':2,'公':4,'六':4,'共':6,'关':6,'兴':6,'其':8,'典':8,'养':9,'再':6,'冒':9,'写':5,'冬':5,'冰':6,'决':6,'冷':7,'净':8,'准':10,'凉':10,'凌':10,'几':2,'出':5,'分':4,'刚':6,'初':7,'别':7,'刮':8,'到':8,'刷':8,'刻':8,'前':9,'力':2,'办':4,'加':5,'务':5,'动':6,'助':7,'努':7,'勺':3,'包':5,'化':4,'北':5,'区':4,'医':7,'十':2,'千':3,'午':4,'半':5,'单':8,'卖':8,'南':9,'卡':5,'卫':3,'历':4,'去':5,'参':8,'又':2,'友':4,'双':4,'发':5,'叔':8,'受':8,'变':8,'口':3,'句':5,'只':5,'叫':5,'可':5,'史':5,'右':5,'号':5,'司':5,'吃':6,'合':6,'同':6,'名':6,'后':6,'向':6,'吗':6,'吧':7,'听':7,'告':7,'员':7,'呢':8,'周':8,'和':8,'咖':8,'咱':9,'响':9,'哥':10,'哪':9,'哭':10,'唱':11,'商':11,'啊':10,'啡':11,'啤':11,'喂':12,'喜':12,'喝':12,'嘴':16,'四':5,'回':6,'因':6,'园':7,'国':8,'图':8,'在':6,'地':6,'场':6,'坏':7,'坐':7,'块':7,'坚':7,'城':9,'境':14,'士':3,'声':7,'处':5,'备':8,'复':9,'夏':10,'外':5,'多':6,'大':3,'天':4,'太':4,'夫':4,'头':5,'奇':8,'女':3,'奶':5,'她':6,'好':6,'如':6,'妈':6,'妹':8,'妻':8,'始':8,'姐':8,'姓':8,'姨':9,'婚':11,'子':3,'字':6,'季':8,'学':8,'孩':9,'它':5,'安':6,'完':7,'定':8,'宜':8,'实':8,'客':9,'室':9,'害':10,'家':10,'容':10,'宾':10,'对':5,'封':9,'小':3,'少':4,'尝':9,'就':12,'层':7,'居':8,'屋':9,'展':10,'山':3,'岁':6,'工':3,'左':5,'差':9,'己':3,'已':3,'市':5,'师':6,'希':7,'带':9,'帮':9,'常':11,'干':3,'平':5,'年':6,'床':7,'应':7,'店':8,'康':11,'开':4,'弟':7,'张':7,'当':6,'影':15,'往':8,'很':9,'得':11,'心':4,'必':5,'忘':7,'忙':6,'快':7,'怎':9,'怕':8,'思':9,'急':9,'怪':8,'总':9,'息':10,'您':11,'情':11,'惯':11,'想':13,'意':13,'感':13,'愿':14,'慢':14,'懂':15,'戏':6,'成':6,'我':7,'或':8,'房':8,'所':8,'手':4,'才':3,'打':5,'扫':6,'找':7,'把':7,'护':7,'报':7,'担':8,'拍':8,'择':8,'拿':10,'持':9,'挺':9,'换':10,'据':11,'接':11,'提':12,'搬':13,'收':6,'放':8,'故':9,'教':11,'数':13,'文':4,'料':10,'斤':4,'新':13,'方':4,'旁':10,'旅':10,'日':4,'旧':5,'早':6,'时':7,'明':8,'易':8,'星':9,'春':9,'昨':9,'是':9,'晚':11,'晴':12,'更':7,'最':12,'月':4,'有':6,'朋':8,'服':8,'望':11,'期':12,'末':5,'本':5,'朵':6,'机':6,'李':7,'束':7,'条':7,'来':7,'杯':8,'板':8,'极':7,'果':8,'查':9,'树':9,'校':10,'样':10,'根':10,'桌':10,'梯':11,'检':11,'椅':12,'楚':13,'楼':13,'概':13,'次':6,'欢':6,'歌':14,'正':5,'步':7,'段':9,'每':7,'比':4,'毛':4,'气':4,'水':4,'求':7,'汉':5,'汽':7,'沙':7,'没':7,'河':8,'泉':9,'法':8,'注':8,'泳':8,'洗':9,'活':9,'海':10,'清':11,'渴':12,'游':12,'满':13,'漂':14,'演':14,'澡':16,'激':16,'火':4,'灯':6,'点':9,'炼':9,'烧':10,'热':10,'然':12,'照':13,'熊':14,'爬':8,'爱':10,'爷':6,'爸':8,'片':4,'牙':4,'牛':4,'物':8,'特':10,'狗':8,'猫':11,'玩':8,'环':8,'现':8,'班':10,'球':11,'理':11,'瓜':5,'瓶':10,'甜':11,'生':5,'用':5,'电':5,'男':7,'画':8,'界':9,'留':10,'疼':10,'病':10,'瘦':14,'白':5,'百':6,'的':8,'盘':11,'目':5,'直':8,'相':9,'看':9,'真':10,'眼':11,'着':11,'睛':13,'睡':13,'知':8,'短':12,'矮':13,'矿':8,'码':8,'碗':13,'礼':5,'票':11,'离':10,'秋':9,'种':9,'租':10,'空':8,'穿':9,'突':9,'站':10,'笑':10,'笔':10,'第':11,'等':12,'答':12,'筷':13,'简':13,'算':14,'箱':15,'篮':16,'米':6,'糕':16,'糖':16,'系':7,'累':11,'红':6,'级':6,'纸':7,'练':8,'终':8,'绍':8,'经':8,'结':9,'给':9,'绩':11,'绿':11,'网':6,'羊':6,'羽':6,'老':6,'考':6,'者':8,'而':6,'耳':6,'聊':11,'聪':15,'肉':6,'育':8,'胖':9,'能':10,'脏':10,'脑':10,'脚':11,'脸':11,'腿':13,'自':6,'舒':12,'舞':14,'般':10,'船':11,'色':6,'节':5,'花':7,'苹':8,'茶':9,'草':9,'药':9,'菜':11,'蓝':13,'蕉':15,'虽':9,'蛋':11,'行':6,'街':12,'衣':6,'表':8,'衫':8,'衬':8,'被':10,'裙':12,'裤':12,'西':6,'要':9,'见':4,'视':8,'觉':9,'角':7,'解':13,'言':7,'认':4,'让':5,'议':5,'记':5,'讲':6,'识':7,'诉':7,'词':7,'试':8,'话':8,'该':8,'语':9,'说':9,'请':10,'读':10,'课':10,'谁':10,'调':10,'谢':12,'贵':9,'赛':14,'走':7,'起':10,'超':12,'越':12,'趣':15,'足':7,'跑':12,'跟':13,'路':13,'跳':13,'踢':15,'身':7,'车':4,'轻':9,'较':10,'辆':11,'边':5,'过':6,'迎':7,'运':7,'近':7,'还':7,'这':7,'进':7,'远':7,'迟':7,'送':9,'适':9,'选':9,'遇':12,'遍':12,'道':12,'那':6,'邮':7,'邻':7,'都':10,'酒':10,'里':7,'重':9,'钟':9,'钱':10,'铁':10,'铅':10,'银':11,'错':13,'锻':14,'长':4,'门':3,'问':6,'间':7,'闻':9,'阳':6,'阴':6,'阿':7,'附':7,'院':9,'除':9,'难':10,'雨':8,'雪':11,'零':13,'需':14,'静':14,'非':8,'面':9,'鞋':15,'音':9,'页':6,'须':9,'顾':10,'题':15,'颜':15,'风':4,'飞':3,'饭':7,'饮':7,'饱':8,'饺':9,'饿':10,'馆':11,'香':9,'马':3,'骑':11,'高':10,'鱼':8,'鲜':14,'鸟':5,'鸡':7,'黄':11,'黑':12};
+function simpStrokes(ch){
+  if (SIMP_STROKES[ch]) return SIMP_STROKES[ch];
+  const h = HANJA.find((x) => x.trad === ch);
+  return h ? h.strokes : 0;
+}
+function wordStrokes(word){ return Array.from(String(word || '')).map((ch) => [ch, simpStrokes(ch)]); }
 function pyPlain(s) {
+  /* HS-18: ü는 'v'로 모은다 — 안내('ü는 v로')대로 nv를 쳐도 女(nǚ) 후보가 나오고,
+     lu(路)와 lü(女)는 서로 다른 값으로 남는다. */
   return String(s || '')
     .replace(/[āáǎà]/g, 'a').replace(/[ēéěè]/g, 'e').replace(/[īíǐì]/g, 'i')
-    .replace(/[ōóǒò]/g, 'o').replace(/[ūúǔù]/g, 'u').replace(/[ǖǘǚǜü]/g, 'u')
+    .replace(/[ōóǒò]/g, 'o').replace(/[ūúǔù]/g, 'u').replace(/[ǖǘǚǜü]/g, 'v')
     .replace(/[0-5]/g, '').replace(/[\s'’·]/g, '').toLowerCase();
 }
 function qHskWriteChar(pool, used) {
@@ -6376,21 +6596,28 @@ function qHskWriteChar(pool, used) {
   const pick = [w];
   near.concat(same, rest).forEach((x) => { if (pick.length < 4 && !seenW[x.w]) { seenW[x.w] = 1; pick.push(x); } });
   const opts = shuffled(pick).map((x) => ({ label: x.w, glyph: true, pyPlain: pyPlain(x.py) }));
-  const hsStrokes = Array.from(w.w).reduce((a, ch) => {
-    const h = HANJA.find((x) => x.trad === ch);
-    return a + (h ? h.strokes : 0);
-  }, 0);
+  /* HS-16: 간체자 기준 획수를 글자별로 더한다(火车 = 4 + 4 = 8획) */
+  const strokeParts = wordStrokes(w.w);
+  const hsStrokes = strokeParts.reduce((a, p) => a + p[1], 0);
   return {
     part: '쓰기', type: '쓰기', ask: '병음을 보고 한자를 쓰세요.',
     prompt: w.py + '  —  ' + w.mean, promptKind: 'text',
     pywrite: { py: w.py, plain: plain, mean: w.mean, word: w.w },
-    write: { trad: w.w, simp: w.w, hun: '', eum: '', strokes: hsStrokes, order: false, hs: true },
+    write: { trad: w.w, simp: w.w, hun: '', eum: '', strokes: hsStrokes, strokeList: strokeParts, order: false, hs: true },
     options: opts, correct: opts.findIndex((o) => o.label === w.w),
     expl: w.py + ' = ' + w.w + ' · ' + w.mean
   };
 }
 function qHskParts(used) {
-  const p = EXD.parts[(Math.random() * EXD.parts.length) | 0];
+  /* HS-27: 한 회차에서 같은 부건 조합이 두 번 나오지 않게 한다 */
+  used = used || {};
+  let p = null;
+  for (let k = 0; k < 40; k++) {
+    const c = EXD.parts[(Math.random() * EXD.parts.length) | 0];
+    if (!used['pt:' + c[0] + c[1] + c[2]]) { p = c; break; }
+  }
+  if (!p) p = EXD.parts[(Math.random() * EXD.parts.length) | 0];
+  used['pt:' + p[0] + p[1] + p[2]] = 1;
   const opts = uniqOpts({ label: p[2], glyph: true },
     shuffled(EXD.parts).filter((x) => x[2] !== p[2]).map((x) => ({ label: x[2], glyph: true })), 4);
   return {
@@ -6439,13 +6666,113 @@ function buildHskExam(lv) {
 
 /* ---------- 화면: 응시 설정 ---------- */
 function examBadge(k) { return store.get('hj.exam2.badge.' + k, ''); }
+
+/* ── HS-05: 시험 답안·남은 시간 임시 저장 ──
+   나가기를 고르면 지금까지 푼 답안과 멈춘 시계를 담아 두고, 같은 시험으로 돌아오면
+   이어 풀 수 있게 한다. 최근 1건만 담고(다른 시험을 나가면 덮어쓴다),
+   날짜로 자동 삭제하지 않으며 제출하거나 '새로 시작'을 고를 때만 지운다. */
+const EXAM_PEND_KEY = 'hj.exam2.pending';
+function examPendClear(){
+  try { localStorage.removeItem(EXAM_PEND_KEY); } catch (e) {}
+}
+function examPendAny(){
+  const v = store.get(EXAM_PEND_KEY, null);
+  if (!v || !v.savedAt || !v.qs || !v.qs.length || !v.ans) return null;
+  return v;
+}
+function examPendGet(kind, level){
+  const v = examPendAny();
+  if (!v) return null;
+  /* 담아 둔 시험이 지금 고른 시험과 같을 때만 이어 풀기로 보여 준다 */
+  return (v.kind === kind && String(v.level) === String(level)) ? v : null;
+}
+function examPendSet(){
+  const st = HJE.st;
+  if (!st || st.submitted) return;
+  /* 손글씨 그림은 용량이 커서 예산(약 400KB) 안에서만 담는다 */
+  let budget = 400000;
+  const draw = {};
+  Object.keys(st.draw || {}).forEach((k) => {
+    const v = st.draw[k];
+    if (typeof v === 'string' && v.length < budget) { draw[k] = v; budget -= v.length; }
+  });
+  const rec = {
+    v: 1, kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice,
+    qs: st.qs, ans: st.ans, i: st.i, leftMs: exLeft(), savedAt: Date.now(),
+    plays: st.plays || {}, autoSeen: st.autoSeen || {}, typed: st.typed || {}, draw: draw
+  };
+  try { localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec)); } catch (e) {}
+}
+function examResume(rec){
+  if (!rec) return;
+  const info = rec.kind === 'hanja' ? HJ_LEVELS[rec.level] : HSK_LEVELS[parseInt(rec.level, 10)];
+  if (!info) return;
+  HJE.tab = rec.kind === 'hanja' ? 'hanja' : 'hsk';
+  HJE.lv = rec.level;
+  HJE.mode = rec.mode || 'pbt';
+  HJE.practice = !!rec.practice;
+  HJE.st = {
+    kind: rec.kind, level: rec.level, info: info, qs: rec.qs, ans: rec.ans,
+    i: Math.max(0, Math.min(rec.i || 0, rec.qs.length - 1)),
+    endAt: Date.now() + Math.max(5000, rec.leftMs || 0),
+    submitted: false, mode: rec.mode || 'pbt', practice: !!rec.practice,
+    plays: rec.plays || {}, autoSeen: rec.autoSeen || {}, typed: rec.typed || {}, draw: rec.draw || {}
+  };
+  if (HJE.timer) clearInterval(HJE.timer);
+  HJE.timer = setInterval(exTick, 1000);
+  TR.mode = 'exam';
+  TR.open = true;
+  $('#train').classList.add('on');
+  $('#train').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('train-open');
+  exRender();
+  __navSync();
+  toast('이어 풀기 — 남은 시간부터 이어서 풀어요.');
+}
+/* HS-05: 시험 중 이탈은 확인을 거친다 */
+function trRequestClose(){
+  const st = HJE.st;
+  if (TR.mode === 'exam' && st && !st.submitted){
+    const box = $('#exSheet');
+    if (box){
+      if (box.dataset.confirm === '1'){ box.innerHTML = ''; box.dataset.confirm = ''; return; }
+      box.innerHTML = '<div class="exsheetbox"><b>시험을 나갈까요?</b>' +
+        '<p>나가면 지금까지 푼 답안과 남은 시간을 이 기기에 담아 둬요. 같은 시험으로 다시 들어오면 그 자리에서 이어서 풀 수 있어요.</p>' +
+        '<div class="btns"><button id="exStay">계속 풀기</button><button class="danger" id="exLeave">나가기</button></div></div>';
+      box.dataset.confirm = '1';
+      try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      $('#exStay').addEventListener('click', () => { box.innerHTML = ''; box.dataset.confirm = ''; });
+      $('#exLeave').addEventListener('click', () => {
+        examPendSet();
+        box.innerHTML = ''; box.dataset.confirm = '';
+        HJE.st = null;
+        trClose();
+        toast('답안을 담아 뒀어요 — 같은 시험으로 들어오면 이어서 풀 수 있어요.');
+      });
+      return;
+    }
+  }
+  trClose();
+}
+/* 쓰기 문항 수 — 8·7급은 쓰기 유형이 없고 4~6급 20문항, 준3·3급 30문항 (HS-26) */
+function hjWriteN(lv){
+  const info = HJ_LEVELS[lv];
+  const t = info && info.types.find((x) => x[0] === '쓰기');
+  return t ? t[1] : 0;
+}
 function examSetup() {
   const isH = HJE.tab === 'hanja';
   trShell('실전 모의고사', isH ? '한국어문회 8~3급' : 'HSK 3.0 1~3급');
   const lv = HJE.lv;
   const info = isH ? HJ_LEVELS[lv] : HSK_LEVELS[parseInt(lv, 10)];
   const key = (isH ? 'hj:' : 'hsk:') + lv;
-  const best = store.get('hj.exam2.best.' + key, null);
+  /* HS-29: 방식·모드별 최고 기록을 따로 읽는다(서로 덮어쓰지 않는다) */
+  const bestLines = [];
+  [['pbt', '실전', ''], ['ibt', '실전', ''], ['pbt', '연습', '.prac'], ['ibt', '연습', '.prac']].forEach((row) => {
+    const b = store.get('hj.exam2.best.' + key + '.' + row[0] + row[2], null);
+    if (b) bestLines.push(row[0].toUpperCase() + ' ' + row[1] + ' ' + b.label);
+  });
+  const legacyBest = store.get('hj.exam2.best.' + key, null);
   const hist = store.get('hj.exam2.hist', []).filter((x) => x && x.key === key).slice(0, 4);
   const chips = isH
     ? HJ_ORDER.map((g) => '<button class="chip" data-exlv="' + g + '" aria-pressed="' + (lv === g) + '">' + g + '</button>').join('')
@@ -6483,14 +6810,32 @@ function examSetup() {
         ? '합격 ' + info.pass + '/' + info.n + '문항 (' + Math.round(info.pass / info.n * 100) + '%) · 출제 범위 ' + poolN.toLocaleString() + '자'
         : '영역별 100점 · 총 ' + info.total + '점 · 합격 ' + info.pass + '점 · 어휘 ' + poolN.toLocaleString() + '개') + '</div>' +
     '</div>' +
-    (best ? '<div class="exbest">최고 <b>' + best.label + '</b> · ' + esc(best.date) + '</div>' : '<div class="exbest">아직 기록이 없어요. 실제 시험처럼 한 번 풀어 봐요.</div>') +
-    (hist.length ? '<ul class="exhist">' + hist.map((x) =>
-      '<li><span>' + esc(x.level) + '</span><b>' + esc(x.label) + '</b><span>' + (x.pass ? '합격' : '불합격') + '</span>' +
-      '<span>' + esc(x.date) + '</span></li>').join('') + '</ul>' : '') +
+    (bestLines.length
+      ? '<div class="exbest">최고 ' + bestLines.map((x) => '<b>' + esc(x) + '</b>').join(' · ') + '</div>'
+      : (legacyBest
+        ? '<div class="exbest">최고 <b>' + legacyBest.label + '</b> · ' + esc(legacyBest.date) + ' <span class="bd">(방식 미기록)</span></div>'
+        : '<div class="exbest">아직 기록이 없어요. 실제 시험처럼 한 번 풀어 봐요.</div>')) +
+    (hist.length ? '<ul class="exhist">' + hist.map((x) => {
+      const md = x.mode ? esc(x.mode) : '방식 미기록';
+      const pm = x.practice === true ? '연습' : (x.mode ? '실전' : '');
+      return '<li><span>' + esc(x.level) + '</span><b>' + esc(x.label) + '</b><span>' + (x.pass ? '합격' : '불합격') + '</span>' +
+        '<span class="md' + (x.practice ? ' prac' : (x.mode ? '' : ' none')) + '">' + md + (pm ? ' ' + pm : '') + '</span>' +
+        '<span>' + esc(x.date) + '</span></li>';
+    }).join('') + '</ul>' : '') +
     '<div class="exnote">' + (isH
-      ? '· 한국어문회 출제기준과 같은 문항 수·시간·유형으로 내요.<br>· 쓰기 30문항은 손으로 쓰고 스스로 채점해요. 필순은 따로 표시돼요.<br>· 2급~8급은 70% 이상, 1급 이상은 80% 이상이면 합격이에요.' +
+      ? '· 한국어문회 출제기준과 같은 문항 수·시간·유형으로 내요.<br>' + (hjWriteN(lv) ? '· 쓰기 ' + hjWriteN(lv) + '문항은 손으로 쓰고 스스로 채점해요. 필순은 따로 표시돼요.<br>' : '') + '· 2급~8급은 70% 이상, 1급 이상은 80% 이상이면 합격이에요.' +
         (hjWriteInfo(lv) ? '<br>· 쓰기 배정 ' + hjWriteInfo(lv).n + '자(' + hjWriteInfo(lv).from + ' 읽기 배정) 가운데 ' + hjWritePool(lv).length + '자로 쓰기 문항을 내요.' : '')
       : '· 2026-12-13 시행 신 HSK 3.0 구성(듣기·독해·쓰기)을 따라요.<br>· 2급 쓰기: 부건 5 + 병음→한자 5 · 3급 쓰기: 병음→한자 5 + 제시어로 문장 5<br>· 듣기는 실제처럼 두 번까지 다시 들을 수 있어요.<br>· 합격선은 HSK 3.0 기준(1급 120/200, 2·3급 180/300)이에요.') + '</div>' +
+    (function () {
+      const pend = examPendGet(isH ? 'hanja' : 'hsk', lv);
+      if (!pend) return '';
+      const doneN = pend.ans.filter((x) => x && x.done).length;
+      return '<div class="exresume" id="exResume"><b>이어 풀 답안이 있어요</b><p>' +
+        esc(pend.level) + ' · ' + (pend.mode === 'ibt' ? 'IBT' : 'PBT') + ' · ' + (pend.practice ? '연습' : '실전') +
+        ' · ' + doneN + '/' + pend.qs.length + '문항 · 남은 시간 ' + exFmt(pend.leftMs) +
+        '<br>나가서 멈춘 곳부터 이어서 풀 수 있어요.</p>' +
+        '<div class="btns"><button id="exResumeGo" class="primary">이어 풀기</button><button id="exResumeNew">새로 시작</button></div></div>';
+    })() +
     '<button class="bigbtn" id="exGo">모의고사 시작</button>'
   );
   $('#exLvChips').addEventListener('click', (e) => {
@@ -6513,6 +6858,10 @@ function examSetup() {
     examSetup();
   }));
   $('#exGo').addEventListener('click', examStart);
+  const rg = $('#exResumeGo');
+  if (rg) rg.addEventListener('click', () => examResume(examPendGet(isH ? 'hanja' : 'hsk', lv)));
+  const rn = $('#exResumeNew');
+  if (rn) rn.addEventListener('click', () => { examPendClear(); examSetup(); });
 }
 
 /* ---------- 응시 ---------- */
@@ -6521,6 +6870,7 @@ function examStart() {
   const lv = HJE.lv;
   const info = isH ? HJ_LEVELS[lv] : HSK_LEVELS[parseInt(lv, 10)];
   const qs = isH ? buildHanjaExam(lv) : buildHskExam(parseInt(lv, 10));
+  examPendClear();   /* 새로 시작하면 담아 둔 답안은 버린다 */
   HJE.st = {
     kind: isH ? 'hanja' : 'hsk', level: lv, info: info, qs: qs, ans: qs.map(() => null),
     i: 0, endAt: Date.now() + info.min * 60000, submitted: false, mode: HJE.mode,
@@ -6615,11 +6965,21 @@ function exRender() {
     });
   }
   if (q.promptKind === 'listen') {
-    $('#exPlay').addEventListener('click', () => exPlay(q));
+    const qIdx = st.i;
+    $('#exPlay').addEventListener('click', () => exPlayAt(q, qIdx));
     st.autoSeen = st.autoSeen || {};
-    if (!st.autoSeen[st.i]) { st.autoSeen[st.i] = 1; setTimeout(() => exPlay(q), 350); }
+    if (!st.autoSeen[qIdx]) {
+      st.autoSeen[qIdx] = 1;
+      /* HS-09: 예약한 재생은 그 문항에만 쌓이게 문항 번호를 고정하고, 이동하면 취소한다 */
+      if (st.autoTimer) clearTimeout(st.autoTimer);
+      st.autoTimer = setTimeout(() => {
+        st.autoTimer = null;
+        if (!HJE.st || HJE.st !== st || st.i !== qIdx || st.submitted) return;
+        exPlayAt(q, qIdx);
+      }, 350);
+    }
     exPlayState();
-  }
+  } else if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
   if (penWrite) exBindWrite(q);
   if (q.arrange) exBindArrange(q);
   if (q.pywrite && !penWrite) exBindPyWrite(q);
@@ -6631,17 +6991,20 @@ function exRender() {
   $('#exOmr').addEventListener('click', exOmr);
   $('#trBody').scrollTop = 0;
 }
-function exPlay(q) {
+/* HS-09: 재생 횟수는 '지금 문항'이 아니라 재생을 요청한 문항(idx)에 쌓는다 */
+function exPlayAt(q, idx) {
   if (!q.listen) return;
   const st = HJE.st;
   if (!st) return;
   st.plays = st.plays || {};
-  const used = st.plays[st.i] || 0;
+  const k = (typeof idx === 'number' && idx >= 0) ? idx : st.i;
+  const used = st.plays[k] || 0;
   if (used >= EX_LISTEN_MAX) return;
-  st.plays[st.i] = used + 1;
+  st.plays[k] = used + 1;
   TTS.speak(q.listen, null, q.listenPy || '');
   exPlayState();
 }
+function exPlay(q) { exPlayAt(q, HJE.st ? HJE.st.i : null); }
 /* 실제 시험은 녹음을 두 번 들려준다 — 두 번을 넘기면 다시 들을 수 없다 */
 const EX_LISTEN_MAX = 2;
 function exPlayState() {
@@ -6652,20 +7015,39 @@ function exPlayState() {
   btn.disabled = left <= 0;
   if (lab) lab.textContent = left > 0 ? '다시 듣기 (' + left + '회)' : '듣기 횟수를 모두 썼어요';
 }
+function exStrokeText(w){
+  const parts = (w && w.strokeList) || [];
+  if (!parts.length) return (w && w.strokes > 0) ? w.strokes + '획' : '';
+  if (parts.length === 1) return parts[0][1] ? parts[0][1] + '획' : '';
+  const each = parts.map((p) => p[0] + ' ' + (p[1] ? p[1] + '획' : '?')).join(' · ');
+  const miss = parts.some((p) => !p[1]);
+  return each + (miss ? '' : ' = ' + w.strokes + '획');
+}
+function exGhostHtml(w, order){
+  const chars = Array.from(String((w && w.trad) || ''));
+  const n = Math.max(1, chars.length);
+  const inner = chars.map((c) => '<span>' + esc(c) + '</span>').join('');
+  return '<span class="exwghost' + (n > 1 ? ' multi' : '') + '" id="exGhost"' + (order ? ' style="opacity:.28"' : '') + '>' +
+    (order ? inner : '') + '</span>' +
+    (n > 1 ? '<div class="exwsep" aria-hidden="true">' + Array.from({ length: n - 1 }).map(() => '<i></i>').join('') + '</div>' : '');
+}
 function exWriteHtml(q, ans) {
   const order = !!(q.write && q.write.order);
-  const label = q.write.strokes > 0 ? q.write.strokes + '획' : (q.write.trad ? String(q.write.trad.length) + '자' : '');
+  const chars = Array.from(String(q.write.trad || ''));
+  const gridCls = chars.length > 2 ? ' tri' : (chars.length > 1 ? ' multi' : '');
+  const label = q.write.strokes > 0 ? q.write.strokes + '획' : (q.write.trad ? String(chars.length) + '자' : '');
   return '<div class="exwrite' + (order ? ' order' : '') + '">' +
-    '<div class="exwgrid">' +
+    '<div class="exwgrid' + gridCls + '">' +
     '<canvas id="exCanvas" width="300" height="300" aria-label="한자 쓰기 칸"></canvas>' +
-    '<span class="exwghost" id="exGhost"' + (order ? ' style="opacity:.28"' : '') + '>' + (order ? esc(q.write.trad) : '') + '</span>' +
+    exGhostHtml(q.write, order) +
     (order ? '<span class="exworder">필순 · ' + label + '</span>' : '') +
     '</div>' +
     '<div class="exwbtns"><button id="exShowAns">정답 보기</button>' +
     '<button id="exClear">지우기</button>' +
     '<button id="exMarkO"' + (ans && ans.mark === 1 ? ' class="sel"' : '') + '>○ 맞게 썼어요</button>' +
     '<button id="exMarkX"' + (ans && ans.mark === 0 ? ' class="sel"' : '') + '>× 틀렸어요</button></div>' +
-    '<p class="exwans" id="exWAns" hidden>' + esc(q.write.trad) + (q.write.strokes > 0 ? ' (' + q.write.strokes + '획)' : '') + '</p>' +
+    '<p class="exwans" id="exWAns" hidden><span class="hw">' + esc(q.write.trad) + '</span>' +
+      (exStrokeText(q.write) ? '<span class="sw" id="exWStroke">' + esc(exStrokeText(q.write)) + '</span>' : '') + '</p>' +
     '<p class="exwhint">' + (order
       ? '옅게 보이는 글자를 획순대로 따라 쓴 뒤 스스로 채점해요.'
       : '가려 둔 글자를 기억해서 쓴 뒤 스스로 채점해요.') + '</p>' +
@@ -6705,7 +7087,8 @@ function exBindWrite(q) {
   $('#exShowAns').addEventListener('click', () => {
     $('#exWAns').hidden = false;
     const g = $('#exGhost');
-    if (g) { g.textContent = q.write.trad; g.style.opacity = '.18'; }
+    /* HS-16: 두 글자 이상은 칸마다 따로 겹쳐 보여 준다 */
+    if (g) { g.innerHTML = Array.from(String(q.write.trad || '')).map((c) => '<span>' + esc(c) + '</span>').join(''); g.style.opacity = '.18'; }
   });
   $('#exClear').addEventListener('click', () => {
     ctx.clearRect(0, 0, cv.width, cv.height);
@@ -6735,18 +7118,28 @@ function exBindPyWrite(q) {
   const pool = hskPool(parseInt(st.level, 10));
   st.typed = st.typed || {};
   /* 입력한 병음과 상관없이 정답 단어를 후보에 끼워 넣지 않는다(예전 동작이 답을 노출했다) */
+  const HINT_TYPING = '같은 병음의 한자 중에서 골라요.';
+  const HINT_BASE = '알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요.';
+  let drawnFor = null;
   const draw = (all) => {
     const plain = pyPlain(inp.value);
     let words = [];
     if (all) {
       words = q.options.map((o) => o.label);
     } else {
-      if (!plain) { box.hidden = true; return; }
+      /* HS-07: 결과가 없으면 이전 후보를 지운다 */
+      if (!plain) { box.hidden = true; box.innerHTML = ''; hint.textContent = HINT_BASE; return; }
       const hit = pool.filter((x) => pyPlain(x.py).indexOf(plain) === 0);
       const exact = hit.filter((x) => pyPlain(x.py) === plain);
-      words = exact.concat(hit.filter((x) => pyPlain(x.py) !== plain)).slice(0, 4).map((x) => x.w);
+      /* HS-27: 같은 글자가 후보에 두 번 서지 않게 표기 기준으로 중복을 없앤다 */
+      const seen = {};
+      words = [];
+      exact.concat(hit.filter((x) => pyPlain(x.py) !== plain)).forEach((x) => {
+        if (words.length < 4 && !seen[x.w]) { seen[x.w] = 1; words.push(x.w); }
+      });
       if (!words.length) {
         box.hidden = true;
+        box.innerHTML = '';
         hint.textContent = '이 병음으로 시작하는 한자가 후보에 없어요. 병음을 다시 확인해요.';
         return;
       }
@@ -6757,13 +7150,24 @@ function exBindPyWrite(q) {
     ).join('');
     box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
       const picked = btn.dataset.word;
+      const idx = q.options.findIndex((o) => o.label === picked);
+      /* HS-07: 지금 목록에 없는 후보는 기록하지 않는다(예전엔 0번 보기로 저장됐다) */
+      if (idx < 0) return;
       st.typed[st.i] = inp.value;
-      exAnswered(q, Math.max(0, q.options.findIndex((o) => o.label === picked)), { label: picked, typed: inp.value });
+      exAnswered(q, idx, { label: picked, typed: inp.value });
     }));
   };
-  const onType = () => { st.typed[st.i] = inp.value; hint.textContent = '같은 병음의 한자 중에서 골라요.'; draw(false); };
+  /* HS-06: 'change'가 blur 순간 후보 DOM을 갈아 끼워 첫 탭이 사라졌다 —
+     값이 실제로 바뀔 때만 다시 그리고 change 리스너는 두지 않는다. */
+  const onType = () => {
+    st.typed[st.i] = inp.value;
+    hint.textContent = HINT_TYPING;
+    const key = pyPlain(inp.value);
+    if (key === drawnFor) return;
+    drawnFor = key;
+    draw(false);
+  };
   inp.addEventListener('input', onType);
-  inp.addEventListener('change', onType);
   inp.addEventListener('keyup', onType);
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
   const show = $('#exPyShow');
@@ -6784,8 +7188,11 @@ function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.ar
 function exBindArrange(q) {
   const st = HJE.st;
   const cur = st.ans[st.i] || { picked: [], left: q.arrange.chips.slice() };
+  /* HS-01: 단어를 만지거나 '다시'를 누르면 확정 상태와 채점값을 함께 무효화한다.
+     예전에는 done/ok가 남아 빈 답안도 정답으로 채점됐다(170 → 180 합격 뒤집힘). */
   const redraw = () => {
-    st.ans[st.i] = cur;
+    st.ans[st.i] = { picked: cur.picked.slice(), left: cur.left.slice() };
+    cur.done = false; cur.ok = false;
     $('#exArrAns').innerHTML = cur.picked.length ? cur.picked.map((c, i) => '<button data-unpick="' + i + '">' + esc(c) + '</button>').join('') : '<span class="ph">단어를 눌러 문장을 만드세요</span>';
     $('#exArrPool').innerHTML = cur.left.map((c, i) => '<button data-pick="' + i + '">' + esc(c) + '</button>').join('');
     bind();
@@ -6807,7 +7214,11 @@ function exBindArrange(q) {
   $('#exArrDone').addEventListener('click', () => {
     const ok = cur.picked.join('') === q.arrange.answer.join('');
     st.ans[st.i] = { pick: ok ? 1 : 0, mark: ok ? 1 : 0, done: true, picked: cur.picked.slice(), left: cur.left.slice(), ok: ok };
-    toast(ok ? '문장을 바르게 만들었어요.' : '순서를 다시 살펴보세요. 정답은 결과에서 확인해요.');
+    /* HS-08: 실전에서는 제출 전에 정오를 알려 주지 않는다 */
+    const prac = !!(HJE.st && HJE.st.practice);
+    toast(prac
+      ? (ok ? '문장을 바르게 만들었어요.' : '순서를 다시 살펴보세요. 정답은 결과에서 확인해요.')
+      : '답안을 담았어요. 정답은 제출한 뒤 결과에서 확인해요.');
     exRender();
   });
 }
@@ -6815,13 +7226,20 @@ function exOmr() {
   const st = HJE.st;
   const box = $('#exSheet');
   if (!box) return;
-  if (box.innerHTML) { box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="exsheetbox"><div class="exomrhead"><b>답안지</b><button id="exOmrClose">닫기</button></div>' +
+  const btnOmr = $('#exOmr');
+  if (box.innerHTML) { box.innerHTML = ''; if (btnOmr) btnOmr.setAttribute('aria-expanded', 'false'); return; }
+  box.innerHTML = '<div class="exsheetbox"><div class="exomrhead"><b>답안지</b><span class="hint">번호를 누르면 그 문항으로 가요</span>' +
+    '<button id="exOmrClose">닫기</button></div>' +
     '<div class="exomrgrid">' + st.qs.map((q, i) => {
       const a = st.ans[i];
       return '<button data-jump="' + i + '" class="' + (a && a.done ? 'done' : '') + (i === st.i ? ' cur' : '') + '">' + (i + 1) + '</button>';
     }).join('') + '</div></div>';
-  $('#exOmrClose').addEventListener('click', () => { box.innerHTML = ''; });
+  if (btnOmr) btnOmr.setAttribute('aria-expanded', 'true');
+  $('#exOmrClose').addEventListener('click', () => { box.innerHTML = ''; if (btnOmr) btnOmr.setAttribute('aria-expanded', 'false'); });
+  /* HS-14: 펼친 답안지가 화면 안으로 들어오게 한다 */
+  try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  const curB = box.querySelector('.exomrgrid button.cur');
+  if (curB) { try { curB.scrollIntoView({ block: 'center' }); } catch (e) {} }
   $$('#exSheet [data-jump]').forEach((b) => b.addEventListener('click', () => {
     st.i = parseInt(b.dataset.jump, 10); exRender();
   }));
@@ -6833,6 +7251,8 @@ function exConfirmSubmit() {
   box.innerHTML = '<div class="exsheetbox"><b>답안을 낼까요?</b><p>' + (left ? '아직 ' + left + '문항이 비어 있어요. ' : '모두 답했어요. ') +
     '내면 바로 채점하고 해설을 보여 줘요.</p>' +
     '<div class="btns"><button id="exNo">계속 풀기</button><button class="primary" id="exYes">답안 내기</button></div></div>';
+  /* HS-15: 확인 영역을 화면에 끌어 오고 '계속 풀기'에 초점을 둔다 */
+  try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   $('#exNo').addEventListener('click', () => { box.innerHTML = ''; });
   $('#exYes').addEventListener('click', () => exSubmit(false));
 }
@@ -6848,8 +7268,10 @@ function exConfirmSubmit() {
 function exGradeQuestion(q, ans, mode) {
   const m = mode || (HJE.st && HJE.st.mode) || 'pbt';
   if (q.arrange) {
-    if (ans && ans.done) return { ok: !!ans.ok, status: ans.ok ? 'correct' : 'wrong' };
-    return { ok: false, status: 'blank' };
+    /* HS-01: 화면에 보이는 최종 배열로 다시 판정한다 — 저장된 ok를 믿지 않는다 */
+    if (!ans || !ans.done || !ans.picked || !ans.picked.length) return { ok: false, status: 'blank' };
+    const okA = ans.picked.join('') === q.arrange.answer.join('');
+    return { ok: okA, status: okA ? 'correct' : 'wrong' };
   }
   if (q.pywrite && m === 'ibt') {
     if (!ans || !ans.done || !ans.label) return { ok: false, status: 'blank' };
@@ -6891,6 +7313,8 @@ function exSubmit(auto) {
   st.submitted = true;
   st.usedMs = Math.max(0, Date.now() - (st.endAt - st.info.min * 60000));
   if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
+  if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
+  examPendClear();   /* 제출했으면 담아 둔 답안은 지운다 */
   const res = exScore();
   const n = st.qs.length;
   const isH = st.kind === 'hanja';
@@ -6912,12 +7336,16 @@ function exSubmit(auto) {
   st.last = { res: res, label: label, pass: pass, correct: res.correct, total: res.total, blank: res.blank };
   const key = (isH ? 'hj:' : 'hsk:') + st.level;
   const date = new Date().toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
+  /* HS-29: 방식(PBT·IBT)과 모드(실전·연습)를 함께 저장한다 */
+  const mdName = (st.mode === 'ibt' ? 'IBT' : 'PBT');
+  const pName = st.practice ? '연습' : '실전';
   const hist = store.get('hj.exam2.hist', []);
-  hist.unshift({ key: key, level: st.level, label: label, pass: pass, date: date, at: Date.now() });
+  hist.unshift({ key: key, level: st.level, label: label, pass: pass, date: date, at: Date.now(), mode: mdName, practice: !!st.practice });
   store.set('hj.exam2.hist', hist.slice(0, 20));
-  const best = store.get('hj.exam2.best.' + key, null);
+  const bkey = 'hj.exam2.best.' + key + '.' + mdName.toLowerCase() + (st.practice ? '.prac' : '');
+  const best = store.get(bkey, null);
   const val = isH ? res.correct / n : res.total;
-  if (!best || val > best.val) store.set('hj.exam2.best.' + key, { val: val, label: label, date: date });
+  if (!best || val > best.val) store.set(bkey, { val: val, label: label, date: date, mode: mdName, practice: !!st.practice });
   if (pass) store.set('hj.exam2.badge.' + key, isH ? 'pass' : 'pass');
   /* 틀린 문항을 오답·복습 목록에 담는다(한자 + HSK 단어·문장) */
   const addWrong = [];
@@ -6936,12 +7364,16 @@ function exSubmit(auto) {
           py: q.prompt || '', tts: '', at: Date.now(), review: 1,
           arr: { chips: q.arrange.chips.slice(), answer: q.arrange.answer.slice() }, expl: q.expl || ''
         });
-      } else if (q.word) {
+      } else {
+        /* HS-04: 병음→한자처럼 q.word가 없는 쓰기 문항도 표제어를 pywrite에서 찾아 담는다 */
+        const word = q.word || (q.pywrite && (q.pywrite.word || '')) || '';
+        const mean = q.mean || (q.pywrite && q.pywrite.mean) || '';
+        if (!word) return;
         const picked = a && (a.label || (q.options && q.options[a.pick] ? q.options[a.pick].label : ''));
         addWrong.push({
-          id: 'ex:hsk:' + q.word, mode: 'hsk', sub: 'word', src: q.word,
-          prompt: q.word, ask: '다음 단어의 뜻은?', correct: q.mean || '',
-          chosen: picked || '', py: '', tts: q.word, at: Date.now(), review: 1, expl: q.expl || ''
+          id: 'ex:hsk:' + word, mode: 'hsk', sub: 'word', src: word,
+          prompt: word + (q.pywrite && q.pywrite.py ? '  ' + q.pywrite.py : ''), ask: '다음 단어의 뜻은?', correct: mean,
+          chosen: picked || '', py: (q.pywrite && q.pywrite.py) || '', tts: word, at: Date.now(), review: 1, expl: q.expl || ''
         });
       }
       return;
@@ -6973,6 +7405,21 @@ function exFmt(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
   return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }
+/* HS-11: 내 답·정답을 유형에 맞게 보여 준다 */
+function exMyAnswer(q, a){
+  if (!a || !a.done) return '(답 없음)';
+  if (q.arrange) return (a.picked && a.picked.length) ? a.picked.join(' ') : '(답 없음)';
+  if (q.pywrite && HJE.st && HJE.st.mode === 'ibt') return a.label || '(답 없음)';
+  if (q.write) return a.mark === 1 ? '○' : (a.mark === 0 ? '×' : '(답 없음)');
+  if (a.pick != null && q.options && q.options[a.pick]) return q.options[a.pick].label;
+  return '(답 없음)';
+}
+function exAnswerText(q){
+  if (q.arrange) return q.arrange.answer.join(' ');
+  if (q.write) return q.write.trad || '';
+  if (q.pywrite) return q.pywrite.word || '';
+  return (q.options && q.options[q.correct] || {}).label || '';
+}
 function exResult(res, label, pass, auto) {
   const st = HJE.st;
   const isH = st.kind === 'hanja';
@@ -6995,7 +7442,7 @@ function exResult(res, label, pass, auto) {
       '<div class="badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? '합격' : '불합격') + ' · ' + esc(label) + '</div>' +
       '<p class="exmeta">' +
         (isH ? '한국어문회 ' + esc(st.level) : 'HSK 3.0 ' + esc(st.level) + '급') + ' · ' +
-        (st.mode === 'ibt' ? 'IBT 컴퓨터' : 'PBT 지필') + ' · ' +
+        (st.mode === 'ibt' ? 'IBT 컴퓨터' : 'PBT 지필') + ' · ' + (st.practice ? '연습 모드' : '실전 모드') + ' · ' +
         '만점 ' + (isH ? n + '문항' : st.info.total + '점') + ' · 합격 ' + st.info.pass + (isH ? '문항' : '점') + ' · ' +
         '걸린 시간 ' + (st.usedMs ? exFmt(st.usedMs) : exFmt(st.info.min * 60000)) +
       '</p>' +
@@ -7005,26 +7452,53 @@ function exResult(res, label, pass, auto) {
       '<div class="sech"><h3>유형별 정답</h3><span class="line"></span></div>' +
       '<ul class="exbytype">' + typeRows + '</ul>' +
       (wrong.length ? '<div class="sech"><h3>틀린 문항 ' + wrong.length + '</h3><span class="line"></span></div>' +
-        '<ul class="exwrong">' + wrong.slice(0, 60).map((x) =>
-          '<li><button data-review="' + x.i + '"><b>' + (x.i + 1) + '.</b> ' + esc(x.q.type) + ' — ' + esc(x.q.expl) + '</button></li>').join('') + '</ul>' : '<p class="msg">전부 맞았어요! 🎉</p>') +
+        '<ul class="exwrong" id="exWrongList"></ul><button class="morebtn" id="exWrongMore" hidden></button>' : '<p class="msg">전부 맞았어요! 🎉</p>') +
       '<div class="btns"><button id="exAgain2" class="primary">한 번 더</button><button id="exExit">나가기</button></div>' +
     '</div>' +
     '<div id="exReview"></div>';
   $('#exAgain2').addEventListener('click', examSetup);
   $('#exExit').addEventListener('click', () => { HJE.st = null; trClose(); });
-  $$('#trBody [data-review]').forEach((b) => b.addEventListener('click', () => {
-    const i = parseInt(b.dataset.review, 10);
-    const q = st.qs[i], a = st.ans[i];
-    $('#exReview').innerHTML = '<div class="exsheetbox"><b>' + (i + 1) + '. ' + esc(q.type) + '</b>' +
-      '<p>' + esc(q.ask) + '</p><p class="exrev-q">' + esc(q.prompt) + '</p>' +
-      '<p>내 답: <b>' + (q.write ? (a && a.mark === 1 ? '○' : '×') : (a && a.label) ? esc(a.label) : q.options[a && a.pick != null ? a.pick : 0] ? esc((q.options[a && a.pick != null ? a.pick : 0] || {}).label) : '(답 없음)') + '</b></p>' +
-      '<p>정답: <b>' + (q.write ? esc(q.write.trad) : esc((q.options[q.correct] || {}).label)) + '</b></p>' +
-      '<p class="exrev-expl">' + esc(q.expl) + '</p>' +
-      '<button id="exRevClose">닫기</button></div>';
-    $('#exRevClose').addEventListener('click', () => { $('#exReview').innerHTML = ''; });
-  }));
+  st.lastWrong = wrong;
+  HJE.wrongShown = 20;
+  paintWrongList();
   renderWrongBadge && renderWrongBadge();
   renderHome && renderHome();
+}
+/* HS-12: '틀린 문항 N'과 해설 버튼 수를 맞춘다 — 20개씩 더 보기 */
+function paintWrongList(){
+  const box = $('#exWrongList'), st = HJE.st;
+  if (!box || !st || !st.lastWrong) return;
+  const all = st.lastWrong;
+  const n = Math.min(all.length, HJE.wrongShown || 20);
+  box.innerHTML = all.slice(0, n).map((x) =>
+    '<li><button data-review="' + x.i + '"><b>' + (x.i + 1) + '.</b> ' + esc(x.q.type) + ' — ' + esc(x.q.expl) + '</button></li>').join('');
+  $$('#exWrongList [data-review]').forEach((b) => b.addEventListener('click', () => openExReview(parseInt(b.dataset.review, 10), b)));
+  const more = $('#exWrongMore');
+  if (more){
+    const left = all.length - n;
+    more.hidden = left <= 0;
+    more.textContent = '해설 더 보기 (+' + Math.min(20, left) + ' · 남은 ' + left + '문항)';
+    more.onclick = () => { HJE.wrongShown = n + 20; paintWrongList(); };
+  }
+}
+/* HS-13: 고른 문항의 해설이 화면 안에 열리게 하고 초점을 옮긴다 */
+function openExReview(i, fromBtn){
+  const st = HJE.st;
+  if (!st) return;
+  const q = st.qs[i], a = st.ans[i];
+  const box = $('#exReview');
+  box.innerHTML = '<div class="exsheetbox"><b tabindex="-1" id="exRevTitle">' + (i + 1) + '. ' + esc(q.type) + '</b>' +
+    '<p>' + esc(q.ask) + '</p><p class="exrev-q">' + esc(q.prompt) + '</p>' +
+    '<p>내 답: <b>' + esc(exMyAnswer(q, a)) + '</b></p>' +
+    '<p>정답: <b>' + esc(exAnswerText(q)) + '</b></p>' +
+    '<p class="exrev-expl">' + esc(q.expl) + '</p>' +
+    '<button id="exRevClose">닫기</button></div>';
+  try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
+  try { $('#exRevTitle').focus({ preventScroll: true }); } catch (e) {}
+  $('#exRevClose').addEventListener('click', () => {
+    box.innerHTML = '';
+    try { if (fromBtn) fromBtn.focus({ preventScroll: true }); } catch (e) {}
+  });
 }
 
 
@@ -7133,7 +7607,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-15 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-16 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -7227,6 +7701,8 @@ function __navState() {
   var n = (St.tab === 'home') ? 0 : 1;
   if (St.tab === 'quiz' && !__hjHidden('qPlay')) { n++; }
   if (__hjOn('sheetWrap')) { n++; }
+  /* HS-05: 훈련·시험 무대도 뒤로가기 스택에 올린다 */
+  if (__hjOn('train')) { n++; }
   if (__hjOn('studyWrap')) { n++; }
   if (__hjOn('tbWrap')) { n++; }
   if (__hjOn('hkWrap')) { n++; }
@@ -7249,6 +7725,7 @@ function __navBack() {
   if (__hjOn('studyWrap')) { closeStudy(false); return; }
   if (__hjOn('tbWrap')) { closeTbPractice(); return; }
   if (__hjOn('hkWrap')) { closeHkPractice(); return; }
+  if (__hjOn('train')) { trRequestClose(); return; }
   if (__hjOn('race')) {
     if (Rt.state === 'result') { closeRace(); return; }
     Rt.paused = true;
@@ -7267,7 +7744,7 @@ function __navBack() {
   /* 3) 탭 → 홈 */
   if (St.tab !== 'home') { setTab('home'); }
 }
-['sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race'].forEach(function (id) {
+['sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race', 'train'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['class']);
 });
 __navWatch(document.getElementById('raceQuitBox'), ['hidden']);
@@ -7296,6 +7773,10 @@ window.__hanjaApp = {
   exam: HJE, examSubmit: (auto) => exSubmit(!!auto), examScore: () => exScore(),
   examGrade: exGradeQuestion, examRender: exRender,
   examPyHtml: exPyWriteHtml, examWriteHtml: exWriteHtml, pyPlain: pyPlain, hunEum: hunEum,
+  hk: HK, closeHkPractice: closeHkPractice,
+  /* 검증용 — 간체 획수 표와 임시 저장(이어 풀기) */
+  simpStrokes: simpStrokes, wordStrokes: wordStrokes, examPendGet: examPendGet, examResume: examResume,
+  wrongList: wrongList, saveWrongDirect: saveWrongDirect,
   yakjaPairs: YAKJA_PAIRS, openSrc: openSrc, closeSrc: closeSrc,
   buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
   examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,
