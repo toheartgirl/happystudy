@@ -10214,63 +10214,121 @@ function sphere(M,cx,cy,cz,rx,ry,rz,role,seg,rows){
 }
 /* 바퀴 — x축 방향. 타이어 + 림 + 허브
    원형 실루엣이 각지지 않도록 방사 세그먼트를 넉넉히 준다 (타이어 32 · 림 28 · 허브 20) */
-var SEG_TIRE=56, SEG_RIM=44, SEG_HUB=24;
-/* 바퀴 — 어깨가 둥근 타이어 + 밝은 림 면 + 5스포크 + 허브 + 센터캡
-   (타이어 lathe는 캡을 비우고 림 면이 그 구멍을 막는다 → 옆에서 봐도 접시처럼 납작하지 않다) */
+var SEG_TIRE=48, SEG_RIM=40, SEG_HUB=24;
+/* 타이어 단면(회전체 고리) — 어깨가 둥글고 접지면에 가로 홈 3개가 파인다.
+   홈은 반지름을 살짝 줄여 만다: 노멀이 꺾여 그늘지므로 실제 트레드처럼 보인다. */
+function tireRingsX(a,hw,rimR,rad){
+  var tr=rad*0.995, sh=rad*0.865, g=0.968;
+  return [
+    {u:a-hw*0.86,r:rimR*1.03},
+    {u:a-hw*0.99,r:sh},
+    {u:a-hw*0.90,r:tr},
+    {u:a-hw*0.62,r:tr},
+    {u:a-hw*0.47,r:tr*g},
+    {u:a-hw*0.32,r:tr},
+    {u:a-hw*0.13,r:tr*g},
+    {u:a+hw*0.13,r:tr},
+    {u:a+hw*0.32,r:tr*g},
+    {u:a+hw*0.47,r:tr},
+    {u:a+hw*0.62,r:tr},
+    {u:a+hw*0.90,r:tr},
+    {u:a+hw*0.99,r:sh},
+    {u:a+hw*0.86,r:rimR*1.03}
+  ];
+}
+/* 휠 스포크 각도 — 5쌍(10개)으로 나눠 가는 살. 쌍마다 살짝 벌어져 디테일이 산다 */
+function spokeAngles(){
+  var a=[], sp, i;
+  for(sp=0;sp<5;sp++){
+    var an=sp/5*TAU+0.30;
+    a.push(an-0.075, an+0.075);
+  }
+  return a;
+}
+/* 바퀴 — 어깨가 둥근 트레드 타이어 + 깊은 림(디시) + 가는 10스포크 + 허브·휠너트
+   · 림 안쪽이 뚫려 있어 뒤에 있는 브레이크 디스크와 빨간 캘리퍼가 보인다
+   · 타이어 백(rim protector) 홈과 립을 넣어 옆에서 볼 때 접시처럼 납작하지 않다 */
 function wheelX(M,x,y,z,rad,hw,rimR){
   pBegin(M,x,y,z);
   rimR=rimR||rad*0.66;
-  latheX(M,y,z,[
-    {u:x-hw*0.84,r:rimR*0.99},
-    {u:x-hw*0.99,r:rad*0.87},
-    {u:x-hw*0.62,r:rad*0.995},
-    {u:x+hw*0.62,r:rad*0.995},
-    {u:x+hw*0.99,r:rad*0.87},
-    {u:x+hw*0.84,r:rimR*0.99}
-  ],'tire',SEG_TIRE,true);
-  var k, sg;
+  latheX(M,y,z,tireRingsX(x,hw,rimR,rad),'tire',SEG_TIRE,true);
+  var k, sg, sp, an, ca, sa;
+  var ANG=spokeAngles();
   for(k=0;k<2;k++){
     sg=k?-1:1;
-    var fx=x+sg*hw*0.835;
-    discX(M,fx,y,z,rimR*1.00,'rim',SEG_RIM,sg);
-    for(var sp=0;sp<5;sp++){
-      var an=sp/5*TAU+0.30, ca=Math.cos(an), sa=Math.sin(an);
-      var r0=rimR*0.26, r1=rimR*0.92, rc=(r0+r1)*0.5, half=(r1-r0)*0.5;
-      boxQ(M,[fx+sg*0.010, y+ca*rc, z+sa*rc],
+    var fx=x+sg*hw*0.855;
+    /* 브레이크 디스크 · 허브 · 캘리퍼 — 바퀴 안쪽에 깊이 들어가 있다 */
+    discX(M,x-sg*hw*0.34,y,z,rimR*0.76,'disc',SEG_RIM,sg);
+    discX(M,x-sg*hw*0.335,y,z,rimR*0.24,'metal',SEG_HUB,sg);
+    an=1.30; ca=Math.cos(an); sa=Math.sin(an);
+    boxQ(M,[x-sg*hw*0.20, y+ca*rimR*0.58, z+sa*rimR*0.58],
+           [sg*hw*0.13,0,0],
+           [0,ca*rimR*0.20,sa*rimR*0.20],
+           [0,-sa*rimR*0.115,ca*rimR*0.115],'caliper');
+    /* 림 바깥 립 — 크롬 링이 타이어 베드를 덮는다 */
+    latheX(M,y,z,[{u:fx+sg*0.016,r:rimR*1.03},
+                  {u:fx-sg*0.006,r:rimR*0.99},
+                  {u:fx-sg*0.075,r:rimR*0.885}],'rim',SEG_RIM,true);
+    /* 스포크 10개 — 밖으로 갈수록 림 쪽으로 살짝 솟는 디시 */
+    for(sp=0;sp<ANG.length;sp++){
+      an=ANG[sp]; ca=Math.cos(an); sa=Math.sin(an);
+      var r0=rimR*0.19, r1=rimR*0.905, rc=(r0+r1)*0.5, half=(r1-r0)*0.5;
+      var lean=sg*0.012;
+      boxQ(M,[fx+sg*0.004+lean, y+ca*rc, z+sa*rc],
              [0,ca*half,sa*half],
-             [0,-sa*rimR*0.13,ca*rimR*0.13],
-             [sg*0.012,0,0],'trim');
+             [0,-sa*rimR*0.115,ca*rimR*0.115],
+             [sg*0.019,0,0],'rim');
     }
-    discX(M,x+sg*hw*0.855,y,z,rimR*0.30,'trim',SEG_HUB,sg);
-    discX(M,x+sg*hw*0.870,y,z,rimR*0.13,'chrome',SEG_HUB,sg);
+    /* 타이어와 림 사이 어두운 홈 — 타이어가 림을 물고 있는 경계 */
+    latheX(M,y,z,[{u:fx-sg*0.002,r:rimR*1.055},{u:fx+sg*0.006,r:rimR*1.045}],'grille',SEG_RIM,true);
+    /* 허브 · 휠너트 5개 · 센터캡 */
+    latheX(M,y,z,[{u:fx+sg*0.020,r:rimR*0.255},{u:fx-sg*0.020,r:rimR*0.235}],'trim',SEG_HUB,true);
+    discX(M,fx+sg*0.024,y,z,rimR*0.235,'trim',SEG_HUB,sg);
+    for(sp=0;sp<5;sp++){
+      an=sp/5*TAU+0.30+0.63; ca=Math.cos(an); sa=Math.sin(an);
+      latheX(M,y+ca*rimR*0.155,z+sa*rimR*0.155,[{u:fx+sg*0.026,r:rimR*0.048},{u:fx+sg*0.040,r:rimR*0.040}],'chrome',10,false);
+    }
+    discX(M,fx+sg*0.030,y,z,rimR*0.088,'chrome',SEG_HUB,sg);
   }
   pEnd();
 }
 function wheelZ(M,x,y,z,rad,hw){
   pBegin(M,x,y,z);
-  var rimR=rad*0.66, k, sg;
-  latheZ(M,x,y,[
-    {u:z-hw*0.84,r:rimR*0.99},
-    {u:z-hw*0.99,r:rad*0.87},
-    {u:z-hw*0.62,r:rad*0.995},
-    {u:z+hw*0.62,r:rad*0.995},
-    {u:z+hw*0.99,r:rad*0.87},
-    {u:z+hw*0.84,r:rimR*0.99}
-  ],'tire',SEG_TIRE,true);
+  var rimR=rad*0.66, k, sg, sp, an, ca, sa;
+  var rings=[];
+  var t=tireRingsX(z,hw,rimR,rad), i;
+  for(i=0;i<t.length;i++) rings.push({u:t[i].u,r:t[i].r});
+  latheZ(M,x,y,rings,'tire',SEG_TIRE,true);
+  var ANG=spokeAngles();
   for(k=0;k<2;k++){
     sg=k?-1:1;
-    var fz=z+sg*hw*0.835;
-    discZ(M,x,y,fz,rimR*1.00,'rim',SEG_RIM,sg);
-    for(var sp=0;sp<5;sp++){
-      var an=sp/5*TAU+0.30, ca=Math.cos(an), sa=Math.sin(an);
-      var r0=rimR*0.26, r1=rimR*0.92, rc=(r0+r1)*0.5, half=(r1-r0)*0.5;
-      boxQ(M,[x+ca*rc, y+sa*rc, fz+sg*0.010],
+    var fz=z+sg*hw*0.855;
+    discZ(M,x,y,z-sg*hw*0.34,rimR*0.76,'disc',SEG_RIM,sg);
+    discZ(M,x,y,z-sg*hw*0.335,rimR*0.24,'metal',SEG_HUB,sg);
+    an=1.30; ca=Math.cos(an); sa=Math.sin(an);
+    boxQ(M,[x+ca*rimR*0.58, y+sa*rimR*0.58, z-sg*hw*0.20],
+           [ca*rimR*0.20,sa*rimR*0.20,0],
+           [-sa*rimR*0.115,ca*rimR*0.115,0],
+           [0,0,sg*hw*0.13],'caliper');
+    latheZ(M,x,y,[{u:fz+sg*0.016,r:rimR*1.03},
+                  {u:fz-sg*0.006,r:rimR*0.99},
+                  {u:fz-sg*0.075,r:rimR*0.885}],'rim',SEG_RIM,true);
+    for(sp=0;sp<ANG.length;sp++){
+      an=ANG[sp]; ca=Math.cos(an); sa=Math.sin(an);
+      var r0=rimR*0.19, r1=rimR*0.905, rc=(r0+r1)*0.5, half=(r1-r0)*0.5;
+      boxQ(M,[x+ca*rc, y+sa*rc, fz+sg*0.004+sg*0.012],
              [ca*half,sa*half,0],
-             [-sa*rimR*0.13,ca*rimR*0.13,0],
-             [0,0,sg*0.012],'trim');
+             [-sa*rimR*0.115,ca*rimR*0.115,0],
+             [0,0,sg*0.019],'rim');
     }
-    discZ(M,x,y,z+sg*hw*0.855,rimR*0.30,'trim',SEG_HUB,sg);
-    discZ(M,x,y,z+sg*hw*0.870,rimR*0.13,'chrome',SEG_HUB,sg);
+    latheZ(M,x,y,[{u:fz-sg*0.002,r:rimR*1.055},{u:fz+sg*0.006,r:rimR*1.045}],'grille',SEG_RIM,true);
+    latheZ(M,x,y,[{u:fz+sg*0.020,r:rimR*0.255},{u:fz-sg*0.020,r:rimR*0.235}],'trim',SEG_HUB,true);
+    discZ(M,x,y,fz+sg*0.024,rimR*0.235,'trim',SEG_HUB,sg);
+    for(sp=0;sp<5;sp++){
+      an=sp/5*TAU+0.30+0.63; ca=Math.cos(an); sa=Math.sin(an);
+      latheZ(M,x+ca*rimR*0.155,y+sa*rimR*0.155,[{u:fz+sg*0.026,r:rimR*0.048},{u:fz+sg*0.040,r:rimR*0.040}],'chrome',10,false);
+    }
+    discZ(M,x,y,fz+sg*0.030,rimR*0.088,'chrome',SEG_HUB,sg);
   }
   pEnd();
 }
@@ -10490,6 +10548,11 @@ function carCat(M){
   sphere(M,0,1.485,-1.385,0.046,0.046,0.050,'pink',12,6);
   /* 범퍼 · 헤드램프(고양이 눈처럼 둥글게) · 테일램프 */
   bx(M,-0.52,0.52,0.20,0.32,-1.30,-1.20,'trim');
+  /* v37: 번호판 · 배기 팝 */
+  plateOn(M,0,0.262,-1.315,0.105,0.036);
+  exhaustTip(M,0.30,0.235,-1.30,0.034);
+  discZ(M,0.42,0.262,-1.315,0.030,'tail',14,1);
+  discZ(M,-0.42,0.262,-1.315,0.030,'tail',14,1);
   discY(M,0.34,0.32,1.29,0.085,'light',20,1);
   discY(M,-0.34,0.32,1.29,0.085,'light',20,1);
   discY(M,0.34,0.32,1.27,0.105,'trim',20,1);
@@ -10535,6 +10598,11 @@ function carTruck(M){
   bx(M,-0.86,-0.78,FLOOR+0.12,FLOOR+0.92,-2.08,-2.04,'trim');
   bx(M,0.78,0.86,FLOOR+0.12,FLOOR+0.92,-2.08,-2.04,'trim');
   bx(M,-0.88,0.88,0.58,0.80,-2.16,-2.04,'metal');
+  /* v37: 번호판 · 배기 팝 · 반사판 */
+  plateOn(M,0,0.695,-2.175,0.115,0.040);
+  exhaustTip(M,0.66,0.560,-2.17,0.042);
+  bx(M,0.28,0.44,0.42,0.47,-2.18,-2.15,'tail');
+  bx(M,-0.44,-0.28,0.42,0.47,-2.18,-2.15,'tail');
   bx(M,0.52,0.74,FLOOR+0.04,FLOOR+0.30,-2.08,-2.04,'tail');
   bx(M,-0.74,-0.52,FLOOR+0.04,FLOOR+0.30,-2.08,-2.04,'tail');
   /* 흙받이 */
@@ -10595,7 +10663,11 @@ function carSuv(M){
   bx(M,-0.92,0.92,0.42,0.62,2.04,2.16,'trim');
   bx(M,-0.62,0.62,0.34,0.44,2.10,2.18,'metal');
   bx(M,-0.70,0.70,0.62,0.72,2.04,2.12,'trim');
-  bx(M,-0.94,0.94,0.42,0.76,-2.20,-2.04,'trim');
+  bx(M,-0.94,0.94,0.42,0.76,-2.20,-2.04,'body');
+  bx(M,-0.96,0.96,0.42,0.50,-2.225,-2.04,'trim');
+  /* v37: 번호판 · 배기 팝 */
+  plateOn(M,-0.30,0.545,-2.225,0.100,0.035);
+  exhaustTip(M,0.34,0.470,-2.21,0.040);
   bx(M,-0.62,0.62,0.34,0.44,-2.24,-2.12,'metal');
   /* 헤드램프 · 테일램프 */
   bx(M,0.50,0.78,0.80,0.98,2.04,2.09,'light');
@@ -10635,7 +10707,11 @@ function carSedan(M){
   ],{wheels:[{z:FZ,r:WR},{z:RZ,r:WR}],
      glass:{top:[[0.58,1.06],[-0.89,-0.46]],side:[[-0.60,0.56]]}});
   bx(M,-0.80,0.80,0.40,0.62,2.05,2.12,'trim');
-  bx(M,-0.82,0.82,0.40,0.64,-2.12,-2.04,'trim');
+  bx(M,-0.82,0.82,0.40,0.64,-2.12,-2.04,'body');
+  bx(M,-0.84,0.84,0.40,0.445,-2.135,-2.04,'trim');
+  /* v37: 번호판 · 배기 팝 */
+  plateOn(M,0,0.520,-2.135,0.110,0.036);
+  exhaustTip(M,0.34,0.352,-2.125,0.036);
   bx(M,-0.74,0.74,0.62,0.70,2.05,2.10,'body');
   bx(M,-0.76,0.76,0.64,0.72,-2.10,-2.04,'body');
   bx(M,0.42,0.72,0.60,0.74,2.05,2.09,'light');
@@ -10752,6 +10828,18 @@ function doorNum(M,side,px,cy,cz,r,digit){
   }
 }
 function topAt(rings,z){ return ringAt(rings,z).topY; }
+/* 번호판 — 뒷범퍼 위의 작은 색판. 있는 것만으로 뒷모습이 '진짜 차'로 읽힌다 */
+function plateOn(M,cx,cy,cz,hw,hh){
+  bx(M,cx-hw,cx+hw,cy-hh,cy+hh,cz-0.016,cz+0.004,'stripe');
+  bx(M,cx-hw*0.74,cx+hw*0.74,cy-hh*0.56,cy+hh*0.56,cz+0.002,cz+0.010,'grille');
+  bx(M,cx-hw*0.30,cx+hw*0.30,cy-hh*0.20,cy+hh*0.20,cz+0.008,cz+0.014,'chrome');
+}
+/* 배기 팝 — 크롬 파이프 + 검은 속. dir=+1 이면 뒤로 뿐는다 */
+function exhaustTip(M,cx,cy,cz,r,dir){
+  var d=dir||1;
+  latheZ(M,cx,cy,[{u:cz-d*0.02,r:r*1.05},{u:cz+d*0.075,r:r}],'chrome',14);
+  discZ(M,cx,cy,cz+d*0.078,r*0.78,'grille',12,d);
+}
 
 /* 5. 쿠페 — 우아한 2도어 클래식 GT 패스트백
    · 길고 곧은 보닛 + 짧은 트렁크, 앞에서 뒤로 매끈하게 흐르는 지붕선(캐빈이 높다)
@@ -10814,6 +10902,8 @@ function carCoupe(M){
   }
   /* 크롬 뒤 범퍼 + 트윈 원형 테일램프 + 크롬 머플러 + 사이드 미러 */
   bx(M,-0.84,0.84,0.36,0.46,-2.16,-2.09,'chrome');
+  /* v37: 번호판 */
+  plateOn(M,0,0.408,-2.175,0.098,0.032);
   for(si=0;si<2;si++){
     s=sd[si];
     latheZ(M,s*0.56,0.735,[{u:-2.12,r:0.135},{u:-2.175,r:0.118}],'tail',20);
@@ -10880,6 +10970,9 @@ function carSports(M){
   bx(M,-0.945,-0.90,0.80,dy+0.03,-2.05,-1.82,'body');
   /* 꼬리 — 넓은 검정 패널 + 슬림 LED 바 + 디퓨저 + 4구 배기 */
   bx(M,-0.86,0.86,0.52,0.86,-2.115,-2.08,'grille');
+  /* v37: 번호판 · 레인 라이트 */
+  plateOn(M,0,0.600,-2.135,0.100,0.034);
+  bx(M,-0.06,0.06,0.790,0.825,-2.135,-2.100,'tail');
   bx(M,-0.64,0.64,0.705,0.755,-2.125,-2.085,'tail');
   bx(M,0.64,0.82,0.69,0.74,-2.12,-2.085,'tail');
   bx(M,-0.82,-0.64,0.69,0.74,-2.12,-2.085,'tail');
@@ -11007,6 +11100,9 @@ function carRacing(M){
   }
   /* 큰 리어 디퓨저 7핀 + 테일램프 + 트윈 센터 배기 */
   bx(M,-1.02,1.02,0.30,0.46,-2.14,-1.88,'grille');
+  /* v37: 번호판 · 견인 고리 */
+  plateOn(M,0,0.520,-2.155,0.105,0.035);
+  bx(M,-0.46,-0.34,0.470,0.505,-2.16,-2.12,'tail');
   for(si=0;si<7;si++){
     var fx=-0.90+si*0.30;
     bx(M,fx-0.032,fx+0.032,0.16,0.44,-2.12,-1.84,'trim');
@@ -11045,7 +11141,11 @@ function carMuscle(M){
   ribbon(M,mb.pi,mb.rings,-2.02,-0.80,0.06,0.20,'stripe');
   /* 크롬 범퍼 · 램프 · 쿼드 머플러 */
   bx(M,-0.98,0.98,0.34,0.56,2.04,2.16,'metal');
-  bx(M,-0.98,0.98,0.36,0.62,-2.16,-2.04,'trim');
+  bx(M,-0.98,0.98,0.36,0.62,-2.16,-2.04,'body');
+  bx(M,-1.00,1.00,0.36,0.42,-2.175,-2.04,'trim');
+  /* v37: 번호판 · 연료 주입구 */
+  plateOn(M,0,0.470,-2.175,0.110,0.036);
+  discZ(M,0.72,0.760,-2.045,0.062,'chrome',18,1);
   bx(M,-0.52,0.52,0.34,0.42,2.14,2.19,'chrome');
   bx(M,0.46,0.74,0.66,0.82,2.04,2.09,'light');
   bx(M,-0.74,-0.46,0.66,0.82,2.04,2.09,'light');
@@ -11064,7 +11164,7 @@ function carMuscle(M){
 
 /* 9. 우주선 — 별전투기형 (뾰족한 기수 · 청록 콕핏 돔 · 델타 날개 · 트윈 추진구) */
 function carShip(M){
-  carBody(M,[
+  var sb=carBody(M,[
     {z:2.32,w:0.05,yb:0.44,yt:0.52},
     {z:2.02,w:0.16,yb:0.40,yt:0.60},
     {z:1.66,w:0.30,yb:0.34,yt:0.72},
@@ -11097,6 +11197,44 @@ function carShip(M){
   bx(M,-0.05,0.05,0.46,0.50,2.06,2.28,'glow');
   bx(M,0.30,0.38,0.44,0.50,1.30,1.44,'light');
   bx(M,-0.38,-0.30,0.44,0.50,1.30,1.44,'light');
+  /* ── v37 디테일: 조종석 프레임 · 동체 패널 라인 · 배열 노심 · 엔진 링 · 배기 날개 ── */
+  var si, s, sd=[1,-1];
+  /* 조종석 케노피 프레임 — 돔을 가로지로는 가는 띠 두 줄 */
+  for(si=0;si<2;si++){
+    s=sd[si];
+    bx(M,s*0.020,s*0.055,0.905,0.945,0.180,0.200,'metal');
+    bx(M,s*0.020,s*0.055,0.930,0.972,0.130,0.150,'metal');
+  }
+  /* 동체 패널 — 등 중앙 스파인과 옆 그늘 패널을 곡면을 따라 붙인다(deckPanel) */
+  deckPanel(M,sb.rings,1.98,-1.70,-0.115,-0.020,'metal',0.010,11);
+  deckPanel(M,sb.rings,1.98,-1.70, 0.020, 0.115,'metal',0.010,11);
+  deckPanel(M,sb.rings,1.30,-1.55,-0.400,-0.300,'grille',0.008,9);
+  deckPanel(M,sb.rings,1.30,-1.55, 0.300, 0.400,'grille',0.008,9);
+  deckPanel(M,sb.rings,0.70,-1.60,-0.190,-0.130,'grille',0.012,8);
+  deckPanel(M,sb.rings,0.70,-1.60, 0.130, 0.190,'grille',0.012,8);
+  /* 전투 날개 앞전 메탈 — 얇은 밝은 날 */
+  for(si=0;si<2;si++){
+    s=sd[si];
+    bx(M,s*1.010,s*1.520,0.598,0.622,-1.320,-1.060,'metal');
+    bx(M,s*0.400,s*1.010,0.545,0.575,-1.180,0.250,'metal');
+  }
+  /* 날개 상면 정비 패널 — 내부 날개 상면은 y=0.70 평면이다 */
+  for(si=0;si<2;si++){
+    s=sd[si];
+    bx(M,s*0.450,s*0.985,0.700,0.712,-1.080,-0.760,'grille');
+    bx(M,s*0.560,s*0.700,0.700,0.716,-0.720,-0.180,'metal');
+    bx(M,s*1.030,s*1.480,0.660,0.672,-1.240,-0.900,'grille');
+  }
+  /* 배기 날개 밑 어두운 벨리 — 동체가 공중에 뜬 것처럼 보이지 않게 */
+  bx(M,-0.40,0.40,0.272,0.292,-1.60,0.90,'chassis');
+  /* 새로 추진구 — 크롬 링 + 안쪽 노심 그늘 */
+  for(si=0;si<2;si++){
+    s=sd[si];
+    latheZ(M,s*0.28,0.60,[{u:-2.040,r:0.150},{u:-2.010,r:0.178}],'chrome',24);
+    latheZ(M,s*0.28,0.60,[{u:-1.980,r:0.120},{u:-1.930,r:0.155}],'grille',20);
+  }
+  /* 꼬리 등 — 발광 띠 */
+  bx(M,-0.105,0.105,0.545,0.600,-1.905,-1.880,'tail');
   liftMesh(M,0.10);
 }
 
@@ -11153,6 +11291,34 @@ function carGoldF1(M){
   bx(M,0.48,0.54,0.80,1.14,-1.80,-1.50,'gold');
   /* 디퓨저 */
   bx(M,-0.34,0.34,0.28,0.40,-1.70,-1.56,'gold');
+  /* ── v37 디테일: 윙 3요소 · DRS 틈 · 엔드플레이트 루버 · 레인라이트 · 배기 · 미러 · 흡기 ── */
+  var sd=[1,-1], si, s;
+  bx(M,-0.50,0.50,0.980,1.020,-1.600,-1.545,'gold');      /* 리어윙 세 번째 요소 */
+  bx(M,-0.50,0.50,1.010,1.038,-1.580,-1.548,'grille');    /* DRS 틈 — 그늘진 슬롯 */
+  bx(M,-0.30,0.30,0.900,0.945,-1.700,-1.560,'grille');    /* 플랩 아래 살짝 깊은 그늘 */
+  for(si=0;si<3;si++){                                    /* 엔드플레이트 루버 */
+    bx(M,0.478,0.545,0.855+si*0.070,0.900+si*0.070,-1.762,-1.700,'grille');
+    bx(M,-0.545,-0.478,0.855+si*0.070,0.900+si*0.070,-1.762,-1.700,'grille');
+  }
+  bx(M,-0.055,0.055,0.435,0.520,-1.720,-1.660,'tail');    /* 레인 라이트 */
+  latheZ(M,0,0.505,[{u:-1.705,r:0.056},{u:-1.630,r:0.064}],'metal',14);
+  discZ(M,0,0.505,-1.706,0.044,'grille',12,1);            /* 배기구 안쪽 */
+  for(si=0;si<2;si++){                                    /* 사이드 미러 */
+    s=sd[si];
+    bx(M,s*0.170,s*0.205,0.790,0.812,-0.075,0.040,'gold');
+    bx(M,s*0.200,s*0.252,0.778,0.828,-0.055,0.050,'metal');
+  }
+  for(si=0;si<2;si++){                                    /* 사이드포드 흡기구 */
+    s=sd[si];
+    bx(M,s*0.272,s*0.478,0.360,0.742,0.800,0.868,'grille');
+    bx(M,s*0.282,s*0.468,0.398,0.704,0.868,0.878,'metal');
+  }
+  latheZ(M,0,0.400,[{u:2.575,r:0.020},{u:2.640,r:0.011}],'chrome',10);   /* 노즈 팁 */
+  bx(M,-0.980,0.980,0.246,0.262,2.355,2.400,'grille');    /* 앞날개 플랩 틈 */
+  for(si=0;si<2;si++){                                    /* 앞날개 엔드플레이트 스트레이크 */
+    s=sd[si];
+    bx(M,s*1.000,s*1.062,0.170,0.412,2.300,2.338,'chrome');
+  }
   /* 바퀴 4개 — 완전히 노출된 광폭 슬릭 */
   wheelX(M,FX,FR,FZ,FR,FW,FR*0.60);
   wheelX(M,-FX,FR,FZ,FR,FW,FR*0.60);
@@ -11550,6 +11716,20 @@ function bindSpinDrag(cv,ST){
   cv.addEventListener('pointerleave',end,false);
 }
 
+/* 검수용: 무대를 버리고 다시 만든다(WebGL 컨텍스트도 반납한다) */
+function s3dReset(){
+  var k, st;
+  try{
+    for(k in S3D.stages){
+      if(!Object.prototype.hasOwnProperty.call(S3D.stages,k)) continue;
+      st=S3D.stages[k];
+      try{ st.r.dispose(); st.r.forceContextLoss(); }catch(e){}
+    }
+  }catch(e){}
+  S3D.stages={};
+  try{ if(CAR3D.st){ CAR3D.st.r.dispose(); CAR3D.st.r.forceContextLoss(); } }catch(e){}
+  CAR3D.st=null; CAR3D.set={}; CAR3D.nset=0; CAR3D.frames={};
+}
 /* ================================================================
    360° 무대 — WebGL 3D 엔진 (Three.js)
    · 진짜 Z버퍼: 조각(part)이 서로 뚫거나 겹쳐 보이지 않는다
@@ -11560,24 +11740,28 @@ function bindSpinDrag(cv,ST){
 var SPIN_RATE=0.35;                 /* rad/s — 무대 자동 회전(천천히, 부드럽게) */
 var S3D={tried:false,ok:false,why:'',geo:{},stages:{}};
 
-/* 역할(role)별 재질 — 2D 판의 색을 그대로 살리되 금속·광택을 3D 재질로 옮긴다 */
+/* 역할(role)별 재질 — 2D 판의 색을 그대로 살리되 금속·광택을 3D 재질로 옮긴다
+   v37: 자동차 도장처럼 보이도록 클리어코트를 진하게, 금속은 거칠기를 낮춰 환경반사를 또렷하게.
+        타이어는 숯빛 매트, 림·크롬은 거울에 가까운 금속으로 갈랐다. */
 var S3D_ROLE={
-  body   :{color:0xff2e7e,metal:0.42,rough:0.28,coat:1.0,coatR:0.06,env:1.25},
-  glass  :{color:0x2c416b,metal:0.86,rough:0.10,coat:1.0,coatR:0.05,env:1.70},
-  tire   :{color:0x16161c,metal:0.04,rough:0.88,env:0.50},
-  rim    :{color:0xdee3f0,metal:0.55,rough:0.30,env:1.45},
-  trim   :{color:0x2b2736,metal:0.35,rough:0.50,env:0.80},
-  light  :{color:0xfff8e6,metal:0.10,rough:0.16,emis:0xffefc0,ei:1.15,env:1.00},
-  gold   :{color:0xffc93c,metal:1.00,rough:0.14,env:1.70},
-  pink   :{color:0xff70a2,metal:0.22,rough:0.34,coat:1.0,coatR:0.10,env:1.10},
-  glow   :{color:0x60ecff,metal:0.15,rough:0.20,emis:0x60ecff,ei:2.00,env:1.20},
-  tail   :{color:0xff304f,metal:0.18,rough:0.18,emis:0xff1f3c,ei:1.35,env:1.20},
-  stripe :{color:0xf6f4fa,metal:0.30,rough:0.32,coat:1.0,coatR:0.10,env:1.10},
-  chassis:{color:0x211f2b,metal:0.45,rough:0.62,env:0.55},
-  metal  :{color:0xb3bfd4,metal:0.62,rough:0.34,env:1.35},
-  chrome :{color:0xf4f8ff,metal:0.90,rough:0.09,env:2.10},
-  grille :{color:0x0a0a12,metal:0.30,rough:0.76,env:0.45},
-  seat   :{color:0x3d2a4c,metal:0.05,rough:0.86,env:0.40}
+  body   :{color:0xff2e7e,metal:0.62,rough:0.28,coat:1.0,coatR:0.050,env:1.30},
+  glass  :{color:0x101f36,metal:0.94,rough:0.055,coat:1.0,coatR:0.02,env:1.55},
+  tire   :{color:0x121218,metal:0.00,rough:0.925,env:0.34},
+  rim    :{color:0xf2f5fa,metal:0.90,rough:0.22,env:1.95},
+  trim   :{color:0x272733,metal:0.42,rough:0.45,env:0.70},
+  light  :{color:0xfff6df,metal:0.10,rough:0.10,emis:0xfff3c8,ei:2.40,env:0.90},
+  gold   :{color:0xffc23c,metal:1.00,rough:0.155,env:1.60},
+  pink   :{color:0xff70a2,metal:0.22,rough:0.28,coat:1.0,coatR:0.055,env:0.95},
+  glow   :{color:0x0d3b46,metal:0.12,rough:0.13,emis:0x5ce8ff,ei:2.00,env:1.00},
+  tail   :{color:0x5c0a12,metal:0.26,rough:0.12,emis:0xff1026,ei:1.15,env:0.90},
+  stripe :{color:0xf7f6fb,metal:0.28,rough:0.27,coat:1.0,coatR:0.055,env:0.95},
+  chassis:{color:0x121119,metal:0.42,rough:0.66,env:0.35},
+  metal  :{color:0xa7b4cb,metal:0.84,rough:0.255,env:1.35},
+  chrome :{color:0xffffff,metal:1.00,rough:0.055,env:2.05},
+  grille :{color:0x06060b,metal:0.42,rough:0.79,env:0.25},
+  seat   :{color:0x2c1f3c,metal:0.05,rough:0.90,env:0.28},
+  disc   :{color:0x6c7381,metal:0.86,rough:0.46,env:0.75},
+  caliper:{color:0xff3b30,metal:0.30,rough:0.26,coat:1.0,coatR:0.07,env:0.95}
 };
 /* sRGB 색을 선형으로 — THREE의 컬러 관리를 쓰지 않고도 톤이 정확하다 */
 function h2n(h){
@@ -11606,50 +11790,114 @@ function s3dReady(){
   return S3D.ok;
 }
 
-/* ---------- 조명 환경(스튜디오) — 사진 파일 없이 캔버스로 만든 큐브맵 ---------- */
-var S3D_FACE_CACHE=null;
-function s3dEnvFace(kind){
-  var S=128, c=document.createElement('canvas');
-  c.width=S; c.height=S;
-  var x=c.getContext('2d'), g, rg;
-  if(kind==='py'){
-    g=x.createLinearGradient(0,0,0,S);
-    g.addColorStop(0,'#f6f1ff'); g.addColorStop(0.55,'#cdbcff'); g.addColorStop(1,'#8f74d8');
-    x.fillStyle=g; x.fillRect(0,0,S,S);
-    rg=x.createRadialGradient(S*0.5,S*0.5,2,S*0.5,S*0.5,S*0.55);
-    rg.addColorStop(0,'rgba(255,255,255,.95)'); rg.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=rg; x.fillRect(0,0,S,S);
-  } else if(kind==='ny'){
-    g=x.createLinearGradient(0,0,0,S);
-    g.addColorStop(0,'#120a20'); g.addColorStop(1,'#05030a');
-    x.fillStyle=g; x.fillRect(0,0,S,S);
-  } else {
-    g=x.createLinearGradient(0,0,0,S);
-    g.addColorStop(0,'#40245e'); g.addColorStop(0.42,'#1a0e2c'); g.addColorStop(1,'#070410');
-    x.fillStyle=g; x.fillRect(0,0,S,S);
-    /* 스튜디오 소프트박스 두 개 — 차체에 길게 비치는 하이라이트 */
-    rg=x.createRadialGradient(S*0.30,S*0.24,2,S*0.30,S*0.24,S*0.40);
-    rg.addColorStop(0,'rgba(255,253,247,.98)');
-    rg.addColorStop(0.34,'rgba(255,240,250,.40)');
-    rg.addColorStop(1,'rgba(255,240,250,0)');
-    x.fillStyle=rg; x.fillRect(0,0,S,S);
-    rg=x.createRadialGradient(S*0.74,S*0.30,2,S*0.74,S*0.30,S*0.30);
-    rg.addColorStop(0,'rgba(190,232,255,.72)');
-    rg.addColorStop(1,'rgba(190,232,255,0)');
-    x.fillStyle=rg; x.fillRect(0,0,S,S);
-    rg=x.createRadialGradient(S*0.50,S*0.96,2,S*0.50,S*0.96,S*0.62);
-    rg.addColorStop(0,'rgba(255,72,150,.30)'); rg.addColorStop(1,'rgba(255,72,150,0)');
-    x.fillStyle=rg; x.fillRect(0,0,S,S);
+/* ---------- 조명 환경(스튜디오) — 사진 파일 없이 캔버스로 만든 파노라마 환경맵 ----------
+   v37: 정육면체 여섯 장을 이어 붙이면 면 경계가 이음매처럼 보이고 지평선이 끊겼다.
+   한 장의 equirect(구형 파노라마)로 바꾸니 지평선 띠와 소프트박스가 매끄럽게 이어져
+   금속 차체가 어느 각도에서든 '밝은 선'을 반사한다. PMREM이 거칠기별로 흐려 준다. */
+var S3D_ENV_SRC=null;
+function s3dEnvEquirect(){
+  if(S3D_ENV_SRC) return S3D_ENV_SRC;
+  var W=1024, H=512, c=document.createElement('canvas');
+  c.width=W; c.height=H;
+  var x=c.getContext('2d'), g;
+  /* 하늘 — 위는 차고 천장처럼 밝고 지평선으로 갈수록 크림빛 */
+  g=x.createLinearGradient(0,0,0,H*0.5);
+  g.addColorStop(0,'#eef5ff'); g.addColorStop(0.45,'#bcd6ff');
+  g.addColorStop(0.82,'#dfe6ff'); g.addColorStop(1,'#fff6ee');
+  x.fillStyle=g; x.fillRect(0,0,W,H*0.5);
+  /* 지면 — 지평선 바로 아래는 어두운 띠, 그 밒은 바운스로 다시 밝아진다.
+     이 '밝은 선 → 어두운 띠' 대비가 유광 차체에 또렷한 반사 띠를 만든다. */
+  g=x.createLinearGradient(0,H*0.5,0,H);
+  g.addColorStop(0,'#2a2a33'); g.addColorStop(0.12,'#1b1b24');
+  g.addColorStop(0.34,'#70707e'); g.addColorStop(0.62,'#4a4a57'); g.addColorStop(1,'#0e0e15');
+  x.fillStyle=g; x.fillRect(0,H*0.5,W,H*0.5);
+  /* 지평선 — 칼같은 흰 선 하나. 클리어코트가 이 선을 그대로 반사해 차체 옆구리에 띠를 그린다 */
+  g=x.createLinearGradient(0,H*0.5-10,0,H*0.5+4);
+  g.addColorStop(0,'rgba(255,255,255,0)');
+  g.addColorStop(0.55,'rgba(255,255,255,1)');
+  g.addColorStop(1,'rgba(255,250,242,0.10)');
+  x.fillStyle=g; x.fillRect(0,H*0.5-10,W,14);
+  x.fillStyle='rgba(255,255,255,.95)';
+  x.fillRect(0,H*0.5-1,W,2);
+  /* 소프트박스 — 길쭉한 사각 하이라이트가 차체 위로 흐른다 */
+  function soft(u,v,wu,wv,col,a){
+    x.save();
+    x.translate(u*W,v*H); x.scale(1,wv/wu);
+    var rg=x.createRadialGradient(0,0,1,0,0,wu);
+    rg.addColorStop(0,col.replace('A',a));
+    rg.addColorStop(0.42,col.replace('A',a*0.55));
+    rg.addColorStop(1,col.replace('A',0));
+    x.fillStyle=rg;
+    x.beginPath(); x.arc(0,0,wu,0,Math.PI*2); x.fill();
+    x.restore();
   }
-  return c;
+  soft(0.12,0.20,150,54,'rgba(255,252,246,A)',1.00);
+  soft(0.58,0.15,120,40,'rgba(232,244,255,A)',0.95);
+  soft(0.86,0.26, 96,36,'rgba(255,224,240,A)',0.80);
+  soft(0.36,0.07,190,30,'rgba(255,255,255,A)',0.90);
+  soft(0.72,0.41,120,26,'rgba(255,90,160,A)',0.30);
+  soft(0.24,0.44,130,24,'rgba(110,220,255,A)',0.28);
+  /* 스트립 라이트 — 가늘고 긴 빛. 둥근 차체 위에 또렷한 하이라이트 선을 그린다
+     (이 선이 있어야 금속·유광이 CG 접시가 아니라 광택면으로 보인다) */
+  function strip(u,v,wu,hv,col,a,rot){
+    x.save();
+    x.translate(u*W,v*H); x.rotate(rot||0);
+    var g2=x.createLinearGradient(0,-hv,0,hv);
+    g2.addColorStop(0,col.replace('A',0));
+    g2.addColorStop(0.5,col.replace('A',a));
+    g2.addColorStop(1,col.replace('A',0));
+    x.fillStyle=g2; x.fillRect(-wu,-hv,wu*2,hv*2);
+    x.restore();
+  }
+  strip(0.035,0.31, 14,120,'rgba(255,255,255,A)',0.95,0);
+  strip(0.295,0.34, 10, 86,'rgba(238,248,255,A)',0.85,0.12);
+  strip(0.635,0.23,110,  9,'rgba(226,242,255,A)',0.90,0.55);
+  strip(0.885,0.33, 12, 96,'rgba(255,236,248,A)',0.80,-0.10);
+  strip(0.50,0.455,150,  7,'rgba(255,255,255,A)',0.85,0);
+  /* 지평선 위 어두운 원경 — 멀리 늘어선 건물 실루엣.
+     이것이 있어야 유광 차체 위로 밝은 하늘과 어두운 띠가 번갈아 비치며 입체가 산다. */
+  (function(){
+    var blocks=[[0.02,0.10,46],[0.13,0.06,30],[0.20,0.05,58],[0.27,0.09,38],
+                [0.38,0.07,26],[0.46,0.11,52],[0.58,0.06,34],[0.65,0.08,44],
+                [0.74,0.05,28],[0.80,0.10,56],[0.91,0.07,36],[0.97,0.05,24]];
+    for(var bi=0;bi<blocks.length;bi++){
+      var bu=blocks[bi][0], bw=blocks[bi][1], bh=blocks[bi][2];
+      var bx0=bu*W, bw2=bw*W;
+      var bg=x.createLinearGradient(0,H*0.5-bh,0,H*0.5+2);
+      bg.addColorStop(0,'rgba(38,44,62,.92)');
+      bg.addColorStop(0.55,'rgba(26,31,45,.96)');
+      bg.addColorStop(1,'rgba(18,21,32,1)');
+      x.fillStyle=bg;
+      x.fillRect(bx0,H*0.5-bh,bw2,bh+2);
+    }
+  })();
+  var t=new THREE.CanvasTexture(c);
+  t.mapping=THREE.EquirectangularReflectionMapping;
+  t.encoding=THREE.sRGBEncoding;
+  t.needsUpdate=true;
+  S3D_ENV_SRC=t;
+  return t;
 }
-function s3dEnvCube(){
-  if(S3D_FACE_CACHE) return S3D_FACE_CACHE;
-  var cube=new THREE.CubeTexture(['px','nx','py','ny','pz','nz'].map(s3dEnvFace));
-  cube.needsUpdate=true;
-  cube.encoding=THREE.sRGBEncoding;
-  S3D_FACE_CACHE=cube;
-  return cube;
+var S3D_ENV_PM={};
+/* PMREM 결과는 렌더러에 묶인 텍스처라 캐시하지 않는다 — 무대를 만들 때 한 번씩만 계산한다.
+   (사진 한 장이라 계산이 가볍고, 두 번째 렌더러가 첫 렌더러의 텍스처를 쓰는 사고를 막는다) */
+function s3dEnvPMREM(pm){
+  try{ return pm.fromEquirectangular(s3dEnvEquirect()); }catch(e){ return null; }
+}
+/* 조명 세기 — 차고·본게임 공통. 숫자 하나로 두 화면이 같이 밝아지고 같이 어두워진다 */
+var S3D_LIGHT={exp:0.92, hemi:0.28, key:1.45, fill:0.48, back1:0.80, back2:0.58, top:0.26, under:0.15};
+/* 조명 리그 — 차고(360° 무대)와 본게임 스프라이트가 **같은 빛**을 쓴다.
+   뒤쪽 위 좌·우에 림라이트 두 개를 두어 정후면·조향 각도에서도 차체 테두리가 살아난다. */
+function s3dRig(sc){
+  var L=S3D_LIGHT;
+  sc.add(new THREE.HemisphereLight(s3dC(0xdce9ff),s3dC(0x1d1430),L.hemi));
+  var key=new THREE.DirectionalLight(s3dC(0xfff3e2),L.key); key.position.set(-5.6,8.4,6.2); sc.add(key);
+  var fill=new THREE.DirectionalLight(s3dC(0xa8c8ff),L.fill); fill.position.set(6.2,4.2,4.6); sc.add(fill);
+  var back1=new THREE.DirectionalLight(s3dC(0xffc9e8),L.back1); back1.position.set(-6.4,3.4,-5.6); sc.add(back1);
+  var back2=new THREE.DirectionalLight(s3dC(0x9df0ff),L.back2); back2.position.set(6.8,2.8,-5.2); sc.add(back2);
+  var top=new THREE.DirectionalLight(s3dC(0xffffff),L.top); top.position.set(0.5,11.0,-1.5); sc.add(top);
+  var under=new THREE.DirectionalLight(s3dC(0x7fd8ff),L.under); under.position.set(-1.2,-4.6,-1.0); sc.add(under);
+  return {key:key,fill:fill,back1:back1,back2:back2};
 }
 
 /* ---------- 메시 → Three 지오메트리 (역할별 분리 + 크리스프/스무스 노멀) ---------- */
@@ -11733,7 +11981,7 @@ function s3dStage(key){
   r.setClearColor(0x000000,0);
   r.outputEncoding=THREE.sRGBEncoding;
   r.toneMapping=THREE.ACESFilmicToneMapping;
-  r.toneMappingExposure=1.24;
+  r.toneMappingExposure=S3D_LIGHT.exp;
   r.autoClear=true;
   var sc=new THREE.Scene();
   var pivot=new THREE.Group();
@@ -11743,22 +11991,13 @@ function s3dStage(key){
   S3D.stages[key]=st;
   try{
     var pm=new THREE.PMREMGenerator(r);
-    var rt=pm.fromCubemap(s3dEnvCube());
-    st.env=rt.texture;
+    var rt=s3dEnvPMREM(pm,'yard');
+    st.env=rt?rt.texture:null;
     pm.dispose();
   }catch(e){ st.env=null; }
   if(st.env) sc.environment=st.env;
-  /* 조명 — 왼쪽 위 앞 키라이트 · 오른쪽 뒤 쿨 필 · 뒤쪽 마젠타 림 */
-  var hemi=new THREE.HemisphereLight(s3dC(0xc7b4ff),s3dC(0x1a0f2a),0.85);
-  sc.add(hemi);
-  var key2=new THREE.DirectionalLight(s3dC(0xfff6ea),2.75);
-  key2.position.set(-5.2,7.4,-6.2); sc.add(key2);
-  var fill=new THREE.DirectionalLight(s3dC(0x9dc0ff),1.15);
-  fill.position.set(6.4,3.0,4.2); sc.add(fill);
-  var rim=new THREE.DirectionalLight(s3dC(0xff5fa8),1.35);
-  rim.position.set(2.2,2.2,7.4); sc.add(rim);
-  var under=new THREE.DirectionalLight(s3dC(0x6fd8ff),0.45);
-  under.position.set(-1.6,-5.2,-1.2); sc.add(under);
+  /* 조명 — 본게임 스프라이트와 같은 리그(두 화면의 차가 똑같이 보인다) */
+  s3dRig(sc);
   return st;
 }
 function s3dMat(st,role){
@@ -11780,7 +12019,8 @@ function s3dMat(st,role){
   p.side=THREE.DoubleSide;
   /* 살짝 겹치는 장식면이 지글거리지 않게 — 뒤에 붙는 역할일수록 카메라 쪽으로 */
   var off={'glass':-1.2,'stripe':-1.6,'light':-1.8,'tail':-1.8,'glow':-1.8,
-           'metal':-0.8,'chrome':-1.0,'trim':-1.0,'gold':-1.0,'pink':-1.0,'grille':-1.0};
+           'metal':-0.8,'chrome':-1.0,'trim':-1.0,'gold':-1.0,'pink':-1.0,'grille':-1.0,
+           'disc':-0.9,'caliper':-0.9};
   if(off[role]){
     p.polygonOffset=true; p.polygonOffsetFactor=off[role]; p.polygonOffsetUnits=off[role]*1.2;
   }
@@ -11844,7 +12084,7 @@ function s3dDraw(key,W,H,dpr,yaw,type,hex,L){
    · 조향(-16°…+16°) 각도를 미리 찍어 두어 차선을 바꿀 때 옆면이 살아 있다
    · WebGL이 막힌 환경에서는 지금까지의 2D 차량 그림으로 안전하게 되돌아간다
    ================================================================ */
-var CAR3D={ok:true,why:'',st:null,set:{},nset:0,SW:448,SH:336,scratch:null,
+var CAR3D={ok:true,why:'',st:null,set:{},nset:0,MAXSET:4,tick:0,keep:'',SW:896,SH:672,scratch:null,
            PITCH:0.30,FILL:0.90,YAW:16,K:1,BASE:180,
            ANG:[-16,-12,-8,-4,0,4,8,12,16],frames:{}};
 
@@ -11859,24 +12099,20 @@ function car3dStage(){
   r.setClearColor(0x000000,0);
   r.outputEncoding=THREE.sRGBEncoding;
   r.toneMapping=THREE.ACESFilmicToneMapping;
-  r.toneMappingExposure=1.10;
+  r.toneMappingExposure=S3D_LIGHT.exp;
   var sc=new THREE.Scene();
   var pivot=new THREE.Group(); sc.add(pivot);
   var cam=new THREE.PerspectiveCamera(24,1,0.02,400);
   var st={r:r,scene:sc,pivot:pivot,cam:cam,mats:{},group:null,type:'',hex:'',env:null};
   try{
     var pm=new THREE.PMREMGenerator(r);
-    st.env=pm.fromCubemap(s3dEnvCube()).texture;
+    var rt=s3dEnvPMREM(pm,'road');
+    st.env=rt?rt.texture:null;
     pm.dispose();
   }catch(e){ st.env=null; }
   if(st.env) sc.environment=st.env;
-  /* 도로 위 햇빛 — 카메라(차 뒤) 쪽 위에서 내리쬐야 리어뷰의 차체가 살아 있다
-     (하늘빛은 낮게: 차고의 스튜디오 조명처럼 차체 대비가 살아 있게) */
-  sc.add(new THREE.HemisphereLight(s3dC(0xd9ecff),s3dC(0x231b33),0.62));
-  var sun=new THREE.DirectionalLight(s3dC(0xfff6e8),2.45); sun.position.set(-3.8,7.6,5.4); sc.add(sun);
-  var fil=new THREE.DirectionalLight(s3dC(0x9dc0ff),0.55); fil.position.set(5.2,3.0,2.4); sc.add(fil);
-  var rim=new THREE.DirectionalLight(s3dC(0xff8fc4),0.85); rim.position.set(-2.0,3.0,-6.4); sc.add(rim);
-  sc.add(new THREE.AmbientLight(s3dC(0xf2f6ff),0.30));   /* 금속 차체가 차고처럼 밝게 살도록 */
+  /* 차고와 **같은 조명 리그** — 리어뷰와 정후면에서도 금속·유광이 살아난다 */
+  s3dRig(sc);
   CAR3D.scratch=document.createElement('canvas');
   CAR3D.scratch.width=CAR3D.SW; CAR3D.scratch.height=CAR3D.SH;
   CAR3D.st=st;
@@ -11980,9 +12216,21 @@ function car3dSprite(type,hex,deg,tint){
   var key=type+'|'+hex+'|'+(tint||'-');
   var e=CAR3D.set[key];
   if(!e){
-    if(CAR3D.nset>=12){ CAR3D.set={}; CAR3D.nset=0; }
-    e=CAR3D.set[key]={a:{}}; CAR3D.nset++;
+    /* 스프라이트 한 별은 9각도 × 고해상도라 메모리를 꽤 쓴다.
+       상한을 넘으면 '가장 오래 안 쓴 별' 하나만 버리고,
+       지금 달리는 차의 별은 지우지 않는다(주행 중 재렌더 멈춤 방지). */
+    var keys=Object.keys(CAR3D.set);
+    if(keys.length>=CAR3D.MAXSET){
+      var oldest=null, ot=1e18, i, k2;
+      for(i=0;i<keys.length;i++){
+        k2=keys[i]; if(k2===CAR3D.keep) continue;
+        if((CAR3D.set[k2].t||0)<ot){ ot=CAR3D.set[k2].t||0; oldest=k2; }
+      }
+      if(oldest) delete CAR3D.set[oldest];
+    }
+    e=CAR3D.set[key]={a:{},t:++CAR3D.tick}; CAR3D.nset=Object.keys(CAR3D.set).length;
   }
+  e.t=++CAR3D.tick; CAR3D.keep=key;
   if(e.a[deg]!==undefined) return e.a[deg];
   var s=null;
   try{ s=car3dShot(type,hex,deg,tint); }
@@ -14611,6 +14859,7 @@ function init(){
     /* ── v36: 3D 차량 스프라이트 검수용 ── */
     car3d:function(){ return { ok:CAR3D.ok, why:CAR3D.why, pitch:Math.round(CAR3D.PITCH*1000)/1000,
       yaw:CAR3D.YAW, K:CAR3D.K, angles:CAR3D.ANG.slice(), keys:Object.keys(CAR3D.set),
+      env:!!(CAR3D.st&&CAR3D.st.env), size:[CAR3D.SW,CAR3D.SH],
       bake:CAR3D.bake||null, dpr:DPR, W:W, H:H,
       cur:CFG.car, hex:colorOf(CFG.color).hex }; },
     car3dTune:function(o){ o=o||{};
@@ -14627,6 +14876,34 @@ function init(){
       try{ buildHome(); }catch(e){}
       return { car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex }; },
     car3dWarm:function(){ return car3dWarm(CFG.car,colorOf(CFG.color).hex); },
+    /* 검수용: 재질 미세 조정 — 무대를 새로 만들어 바로 반영한다 */
+    matTune:function(role,o){
+      if(!role||!S3D_ROLE[role]) return null;
+      o=o||{};
+      for(var k in o) S3D_ROLE[role][k]=o[k];
+      try{ s3dReset(); }catch(e){}
+      return S3D_ROLE[role];
+    },
+    /* 검수용: 쇼케이스 회전각을 고정한다(스크린샷 비교용) */
+    spinYaw:function(v){
+      SHOW.yaw=+v||0; SHOW.spinPause=9999;
+      MINI.yaw=+v||0; MINI.spinPause=9999;
+      return SHOW.yaw;
+    },
+    /* 검수용: 조명 세기 미세 조정 — 무대를 새로 만들어 바로 반영한다 */
+    lightTune:function(o){
+      o=o||{};
+      for(var k in S3D_LIGHT) if(o[k]!==undefined) S3D_LIGHT[k]=+o[k];
+      try{ s3dReset(); }catch(e){}
+      return S3D_LIGHT;
+    },
+    lightGet:function(){ return S3D_LIGHT; },
+    /* 검수용: 스프라이트 원본(투명 배경)을 그대로 돌려 준다 */
+    car3dRaw:function(type,hex,deg){
+      var s=car3dSprite(type||CFG.car,hex||colorOf(CFG.color).hex,deg||0);
+      if(!s) return null;
+      return { url:s.cv.toDataURL('image/png'), w:s.w, h:s.h };
+    },
     /* 검수용: 스프라이트의 알파 분포를 체커 위에 올려 본다 */
     car3dAlpha:function(type,hex,deg){
       var s=car3dSprite(type||CFG.car,hex||colorOf(CFG.color).hex,deg||0);
