@@ -1,0 +1,314 @@
+{
+  "build": "cat-chess-v34 (work/happystudy main + local patch)",
+  "results": [
+    {
+      "name": "F1 친구 대전 중 설정: 시간 버튼 4개 disabled·잠금 안내·잠금 스타일, 클릭/이벤트/setTimerPick 직접 호출 모두 차단, 방 API POST 0건, 닫은 뒤 시계 계속",
+      "ok": true,
+      "detail": {
+        "preSetup": {
+          "tm": "3",
+          "setupTimerDisabled": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "game": {
+          "mode": "friend",
+          "inGame": true,
+          "tm": "3",
+          "room": "playing",
+          "clk": [
+            "02:58",
+            "03:00"
+          ]
+        },
+        "settingsOpen": {
+          "tm": "3",
+          "pills": [
+            {
+              "tm": "none",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "없음"
+            },
+            {
+              "tm": "3",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill active",
+              "text": "3분"
+            },
+            {
+              "tm": "5",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "5분"
+            },
+            {
+              "tm": "10",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "10분"
+            }
+          ],
+          "boxClass": "pills locked",
+          "rowClass": "settm locked",
+          "lockHidden": false,
+          "lockText": "🔒 친구 대전 중에는 시간을 바꿀 수 없어요",
+          "clockHold": true,
+          "clock": {
+            "w": 178.47,
+            "b": 180
+          },
+          "clk": [
+            "02:58",
+            "03:00"
+          ]
+        },
+        "afterClick": {
+          "tm": "3",
+          "clock": {
+            "w": 178.47,
+            "b": 180
+          },
+          "clk": [
+            "02:58",
+            "03:00"
+          ]
+        },
+        "afterClickEvent": {
+          "tm": "3",
+          "clock": {
+            "w": 178.47,
+            "b": 180
+          }
+        },
+        "afterDirect5": {
+          "tm": "3",
+          "clock": {
+            "w": 178.47,
+            "b": 180
+          },
+          "clk": [
+            "02:58",
+            "03:00"
+          ]
+        },
+        "afterDirectNone": {
+          "tm": "3",
+          "clock": {
+            "w": 178.47,
+            "b": 180
+          }
+        },
+        "afterClose1.4s": {
+          "tm": "3",
+          "clk": [
+            "02:57",
+            "03:00"
+          ],
+          "over": false,
+          "endVisible": false
+        },
+        "roomPosts": [],
+        "finishPosted": false,
+        "screenshot": "/workspace/work/happystudy/qa/fix-20261217/shots/after-F1-friend-settings-locked.png"
+      }
+    },
+    {
+      "name": "F2 친구 대전(시간 없음) 중 설정에서 5분 선택 시도: 차단·시계 0 유지·시간패 없음·방 API POST 0건",
+      "ok": true,
+      "detail": {
+        "before": {
+          "tm": "none",
+          "clkHidden": [
+            true,
+            true
+          ]
+        },
+        "open": {
+          "pillDisabledCount": 4,
+          "lockHidden": false
+        },
+        "afterAttempt": {
+          "tm": "none",
+          "clock": {
+            "w": 0,
+            "b": 0
+          },
+          "clk": [
+            "05:00",
+            "05:00"
+          ]
+        },
+        "afterClose": {
+          "over": false,
+          "endVisible": false,
+          "END": null
+        },
+        "roomPosts": []
+      }
+    },
+    {
+      "name": "F3 친구 대전 시작 전 준비 화면: 시간 5분 선택 가능 → 방 만들고 대국 중 설정은 잠김(5분 active 유지)",
+      "ok": true,
+      "detail": {
+        "setupBefore": {
+          "tm": "none",
+          "disabled": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "setupAfterPick": {
+          "tm": "5"
+        },
+        "game": {
+          "tm": "5",
+          "mode": "friend",
+          "clk": [
+            "04:59",
+            "05:00"
+          ]
+        },
+        "settingsOpen": {
+          "pillDisabledCount": 4,
+          "lockHidden": false,
+          "pills": [
+            {
+              "tm": "none",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "None"
+            },
+            {
+              "tm": "3",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "3 min"
+            },
+            {
+              "tm": "5",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill active",
+              "text": "5 min"
+            },
+            {
+              "tm": "10",
+              "disabled": true,
+              "aria": "true",
+              "cls": "pill",
+              "text": "10 min"
+            }
+          ],
+          "clk": [
+            "04:59",
+            "05:00"
+          ]
+        }
+      }
+    },
+    {
+      "name": "F4 AI 대전 중 설정: 잠금 없음(버튼 활성) · 3→5분 변경 · 양측 05:00 리셋 · 닫은 뒤 감소",
+      "ok": true,
+      "detail": {
+        "start": {
+          "tm": "3",
+          "clk": [
+            "02:59",
+            "02:59"
+          ]
+        },
+        "open": {
+          "pillDisabledCount": 0,
+          "lockHidden": true,
+          "boxClass": "pills"
+        },
+        "afterChange": {
+          "tm": "5",
+          "clk": [
+            "05:00",
+            "05:00"
+          ],
+          "clock": {
+            "w": 300,
+            "b": 300
+          }
+        },
+        "afterClose": {
+          "tm": "5",
+          "clk": [
+            "04:59",
+            "05:00"
+          ],
+          "over": false
+        }
+      }
+    },
+    {
+      "name": "F5 한 화면 2인 대국 중 설정: 잠금 없음 · 3→5분 변경 · 양측 05:00 리셋 · 닫은 뒤 감소 · 수순 유지",
+      "ok": true,
+      "detail": {
+        "start": {
+          "tm": "3",
+          "clk": [
+            "02:59",
+            "02:59"
+          ],
+          "hist": 2
+        },
+        "open": {
+          "pillDisabledCount": 0,
+          "lockHidden": true
+        },
+        "afterChange": {
+          "tm": "5",
+          "clk": [
+            "05:00",
+            "05:00"
+          ],
+          "clock": {
+            "w": 300,
+            "b": 300
+          }
+        },
+        "afterClose": {
+          "tm": "5",
+          "clk": [
+            "04:59",
+            "05:00"
+          ],
+          "over": false,
+          "hist": 2
+        }
+      }
+    },
+    {
+      "name": "F6 친구 대전 중 설정 잠금 안내 문구: 영어 모드 번역 · 한국어 복귀 모두 정상",
+      "ok": true,
+      "detail": {
+        "en": {
+          "lockText": "🔒 You can't change the time during a Friend Battle",
+          "boxClass": "pills locked",
+          "pillDisabledCount": 4
+        },
+        "ko": {
+          "lockText": "🔒 친구 대전 중에는 시간을 바꿀 수 없어요"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": 6,
+  "total": 6
+}

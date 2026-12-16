@@ -34,3 +34,32 @@ ChatGPT 추가 회귀 검수(`work/qa-3items-20261217/`)에서 남은 1건.
 
 - `cat-chess/sw.js` 캐시 `cat-chess-v32` → `v33`
 - `hanja-chinese`: `APP_VERSION` v19 → `v20`, SW 캐시 `hanja-chinese-v19` → `v20`
+
+---
+
+## 친구 대전 중 시간 변경 잠금 (`cat-chess-v34`, 2026-12-17)
+
+현정님 결정: **"체스 친구대전 중에는 시간 변경 못하게 해"**
+
+### 바뀐 것
+- `friendTimerLocked()` = `mode === 'friend' && inGame` (친구 대전 **대국 중**에만 해당, 시작 전 준비 화면은 기존대로 선택 가능)
+- `setTimerPick(v)`: `friendTimerLocked()`이면 즉시 return (버튼 클릭 이벤트·직접 호출 모두 차단)
+- `syncSetTimers()`: 설정 창을 열 때 `#setTimers .pill` 4개 `disabled`·`aria-disabled="true"`, `.pills.locked`·`.settm.locked` 시각 표시, `#setTimerLock` 안내 문구 표시
+- 안내 문구: `🔒 친구 대전 중에는 시간을 바꿀 수 없어요` / EN `🔒 You can't change the time during a Friend Battle`
+- `clockHold`(설정·도감/룰을 여는 동안 시계 일시정지)는 도감/룰과 일관된 기존 동작 그대로 유지
+- `cat-chess/sw.js` 캐시 `cat-chess-v33` → `cat-chess-v34`
+
+### 검증 (`verify_friend_timer_lock.py`, Playwright 390×844 · SW 차단 · 친구 대전 방 API 목킹)
+
+| # | 검사 | 결과 |
+|---|---|---|
+| F1 | 친구 대전 중 설정: 버튼 4개 disabled·잠금 안내·잠금 스타일 · 포인터 클릭/JS click 이벤트/`setTimerPick('5')`·`setTimerPick('none')` 직접 호출 모두 차단 · 방 API POST 0건 · 닫은 뒤 시계 계속 | PASS |
+| F2 | 친구 대전(시간 없음) 중 5분 선택 시도: 차단·시계 0 유지·시간패 없음·`finish` POST 0건 | PASS |
+| F3 | 친구 대전 시작 전 준비 화면: 시간 5분 선택 가능 → 방 만들고 대국 중 설정은 잠김(5분 active) | PASS |
+| F4 | AI 대전 중 설정: 잠금 없음 · 3→5분 변경 · 양측 05:00 리셋 · 닫은 뒤 감소 | PASS |
+| F5 | 한 화면 2인 대국 중 설정: 잠금 없음 · 3→5분 변경 · 양측 05:00 리셋 · 닫은 뒤 감소 | PASS |
+| F6 | 잠금 안내 문구 영어 모드 번역 · 한국어 복귀 | PASS |
+
+- `verify_friend_timer_lock.py` **6/6 PASS**, 콘솔·페이지 오류 0건 (`results-friend-timer-lock.json`)
+- 기존 회귀 `qa/fix-20261216/verify_cat_chess.py` (현재 `main` + 이번 수정 대상) **12/12 PASS**, 오류 0건
+- 화면: `shots/after-F1-friend-settings-locked.png` (KR) · `shots/after-F6-friend-locked-en.png` (EN)

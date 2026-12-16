@@ -1184,6 +1184,11 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .settm .pills{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
 .settm .pills.two{grid-template-columns:repeat(2,1fr)}
 .settm .pill{font-size:11px; padding:7px 2px; text-align:center}
+/* 친구 대전 중에는 시간 변경 잠금 */
+.settm.locked .lbl{opacity:.55}
+.settm .pills.locked{opacity:.6}
+.settm .pill:disabled{cursor:not-allowed; opacity:.62; filter:grayscale(.35)}
+.setlock{display:flex; align-items:center; justify-content:flex-start; gap:5px; text-align:left; font-size:10.5px; font-weight:700; color:var(--ink-3); margin:-4px 0 10px; line-height:1.4; background:var(--card-2); border:1px dashed var(--line); border-radius:10px; padding:6px 8px}
 
 /* 게임 바 컴팩트 아이콘 */
 .hud .iconbtn{width:31px; height:31px; border-radius:10px; font-size:13px}
@@ -1748,7 +1753,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
           <button class="pill" type="button" data-lang="ko">한국어</button>
         </div>
       </div>
-      <div class="settm">
+      <div class="settm" id="setTimersRow">
         <div class="lbl">⏱ 한 사람당 시간</div>
         <div class="pills" id="setTimers">
           <button class="pill" type="button" data-tm2="none">없음</button>
@@ -1757,6 +1762,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
           <button class="pill" type="button" data-tm2="10">10분</button>
         </div>
       </div>
+      <p class="setlock" id="setTimerLock" hidden>🔒 친구 대전 중에는 시간을 바꿀 수 없어요</p>
       <div class="settm">
         <div class="lbl">🐾 기물 이동 소리</div>
         <div class="pills two" id="setMoveSfx">
@@ -1946,6 +1952,7 @@ Object.assign(EN_UI, {
   '기물을 누르면 움직일 수 있는 칸을 보여줘요': 'Tap a piece to see where it moves',
   '닫기': 'Close',
   '소리와 판을 여기서 바꿔요': 'Sound and board live here',
+  '🔒 친구 대전 중에는 시간을 바꿀 수 없어요': '🔒 You can\'t change the time during a Friend Battle',
   '⏱ 한 사람당 시간': '⏱ Time per player',
   '🪵 체스 말 소리': '🪵 Wooden piece',
   '🐾 고양이 소리': '🐾 Cat meow',
@@ -6407,7 +6414,10 @@ for (var pi=0; pi<pillBtns.length; pi++){
 }
 /* P1-2: 대국 중 시간 설정을 바꾸면 양측 시계를 새 시간으로 다시 맞춘다.
    (예전에는 시계가 0인 채로 남아 설정 창을 닫자마자 양측 00:00 시간패가 났다) */
+function friendTimerLocked(){ return mode === 'friend' && inGame; }
 function setTimerPick(v){
+  /* 친구 대전 중에는 시간을 바꿀 수 없다(대국 시작 전 설정 화면에서는 고를 수 있다) */
+  if (friendTimerLocked()) return;
   if (v === timerPick) return;
   timerPick = v;
   lsSet('catchess_timer', timerPick);
@@ -6415,6 +6425,7 @@ function setTimerPick(v){
   if (inGame && !over) resetClocks();
   else renderClocks();
   refreshSetup();
+  syncSetTimers();
 }
 var tmBtns = document.querySelectorAll('#timers .pill');
 for (var ti=0; ti<tmBtns.length; ti++){
@@ -6437,10 +6448,19 @@ for (var fbi=0; fbi<firstBtns.length; fbi++){
    홈 · 설정 버튼
    ===================================================================== */
 function syncSetTimers(){
+  var locked = friendTimerLocked();
   var ps = document.querySelectorAll('#setTimers .pill');
   for (var i=0;i<ps.length;i++){
     ps[i].className = 'pill' + (ps[i].getAttribute('data-tm2') === timerPick ? ' active' : '');
+    ps[i].disabled = locked;
+    ps[i].setAttribute('aria-disabled', locked ? 'true' : 'false');
   }
+  var box = document.getElementById('setTimers');
+  if (box) box.className = 'pills' + (locked ? ' locked' : '');
+  var row = document.getElementById('setTimersRow');
+  if (row) row.className = 'settm' + (locked ? ' locked' : '');
+  var lk = document.getElementById('setTimerLock');
+  if (lk) lk.hidden = !locked;
 }
 function openSetupFor(m){
   if (m && m !== mode){
