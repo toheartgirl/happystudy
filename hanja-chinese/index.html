@@ -1885,6 +1885,52 @@ body.entered #app{animation:appIn .5s ease both}
   .exwbtns button{padding:6px 9px}
 }
 
+/* ============================================================
+   ✍️ 필순(획순) 애니메이션 — 상세 시트 · 따라 쓰기 공용
+   ============================================================ */
+.so-block{margin:-4px 0 12px}
+.so-open{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;
+  border:1px solid rgba(178,58,44,.32);background:linear-gradient(180deg,var(--card),var(--card-2));
+  font-size:13px;font-weight:800;color:var(--joo-ink);letter-spacing:-.01em;box-shadow:var(--shadow)}
+.so-open .so-ico{font-size:10px;line-height:1;color:var(--joo)}
+.so-open em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-3);margin-left:2px}
+.so-open[aria-expanded="true"]{border-color:var(--joo);background:var(--joo-soft)}
+.so-panel{margin:10px auto 0;width:min(260px,100%)}
+.wrso{margin:10px auto 0;width:min(236px,100%)}
+.so-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.so-stage::before{content:'';position:absolute;inset:9px;pointer-events:none;opacity:.9;
+  background:
+    repeating-linear-gradient(90deg,var(--line-2) 0 4px,transparent 4px 9px) center/100% 1px no-repeat,
+    repeating-linear-gradient(180deg,var(--line-2) 0 4px,transparent 4px 9px) center/1px 100% no-repeat,
+    linear-gradient(135deg,transparent calc(50% - .5px),var(--line-2) 50%,transparent calc(50% + .5px))}
+.so-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.so-ghost path{fill:var(--ink);opacity:.09}
+.so-stroke{fill:var(--ink)}
+.so-stroke.now{fill:var(--joo)}
+.so-dot{fill:var(--joo);opacity:0;transition:opacity .12s}
+.so-dot.on{opacity:1}
+.so-ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:8px}
+.so-ctrl .so-btn{height:34px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.so-ctrl .so-btn.pri{border-color:var(--joo);color:var(--joo-ink);background:var(--joo-soft)}
+.so-ctrl .so-btn:active,.so-ctrl .so-arrow:active{transform:scale(.96)}
+.so-ctrl .so-nav{display:flex;align-items:center;gap:3px;margin-left:auto}
+.so-ctrl .so-arrow{width:30px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:17px;line-height:1;font-weight:700}
+.so-ctrl .so-arrow[disabled]{opacity:.35}
+.so-ctrl .so-nav b{min-width:58px;text-align:center;font-size:10.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.so-note{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3);text-align:center;letter-spacing:-.01em}
+.wrtools.wrtools-so{margin-top:7px}
+.wrhint-svg{position:absolute;inset:0;pointer-events:none;z-index:1}
+.wrhint-svg[hidden]{display:none}
+.wrhint-svg svg{width:100%;height:100%;display:block}
+.wrhint-svg .hfill path{fill:var(--joo);opacity:.12}
+.wrhint-svg .hnum circle{fill:var(--joo);opacity:.88}
+.wrhint-svg .hnum text{fill:#FFF6EE;font-family:var(--sans);font-weight:800;font-size:50px;letter-spacing:0}
+.wrbox .wrguide{z-index:0}
+#wrCv{z-index:2}
+.wrbox .wrtrue{z-index:3}
+.src-lic{margin-top:6px}
+.src-lic summary{cursor:pointer;font-size:11px;font-weight:800;color:var(--ink-2)}
+.src-lic pre{margin:6px 0 0;padding:9px 10px;max-height:180px;overflow:auto;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:9.5px;line-height:1.5;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body>
@@ -2472,6 +2518,7 @@ body.entered #app{animation:appIn .5s ease both}
         <li><b>급수·훈음·부수·획수</b> — 사단법인 한국어문회 급수별 선정한자(공개 학습자료를 정리한 rycont/hanja-grade-dataset) · 데이터 저작권 한국어문회</li>
         <li><b>병음</b> — Unicode Unihan Database · <em>Unicode License v3</em></li>
         <li><b>중국어 어휘와 뜻</b> — CC-CEDICT · <em>CC BY-SA 4.0</em> / 《표준국어대사전》 기반 공개 자료</li>
+        <li><b>필순(획순) 애니메이션</b> — Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1)의 strokes·medians에서 추출 · <em>Arphic Public License</em> · 한국 정자 이체 일부는 중국 표준자 자형으로 매핑하고 畓은 水·田 자형을 조합해 만들었습니다.</li>
       </ul>
       <h4>HSK 3.0</h4>
       <ul>
@@ -2494,7 +2541,67 @@ body.entered #app{animation:appIn .5s ease both}
         <li><b>CC BY 4.0</b> — <a href="https://creativecommons.org/licenses/by/4.0/legalcode.ko" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a></li>
         <li><b>Unicode License v3</b> — <a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener">unicode.org/license.txt</a></li>
         <li><b>CC-CEDICT</b> — <a href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">cc-cedict.org</a> (CC BY-SA 4.0)</li>
+        <li><b>Arphic Public License</b> — Make Me a Hanzi / hanzi-writer-data 데이터 라이선스 (아래 원문 펼치기 · ARPHICPL.TXT 동봉)</li>
+        <li><b>Hanzi Writer</b> — MIT License · <a href="https://github.com/chanind/hanzi-writer" target="_blank" rel="noopener">github.com/chanind/hanzi-writer</a> (획 데이터 형식만 참고, 라이브러리 코드는 넣지 않음)</li>
       </ul>
+      <details class="src-lic"><summary>Arphic Public License 원문 보기 (Make Me a Hanzi / hanzi-writer-data)</summary><pre>ARPHIC PUBLIC LICENSE
+
+Copyright (C) 1999 Arphic Technology Co., Ltd.
+11Fl. No.168, Yung Chi Rd., Taipei, 110 Taiwan
+All rights reserved except as specified below.
+
+Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is forbidden.
+
+Preamble
+
+   The licenses for most software are designed to take away your freedom to share and change it. By contrast, the ARPHIC PUBLIC LICENSE specifically permits and encourages you to use this software, provided that you give the recipients all the rights that we gave you and make sure they can get the modifications of this software.
+
+Legal Terms
+
+0. Definitions:
+   Throughout this License, &quot;Font&quot; means the TrueType fonts &quot;AR PL Mingti2L Big5&quot;, &quot;AR PL KaitiM Big5&quot; (BIG-5 character set) and &quot;AR PL SungtiL GB&quot;, &quot;AR PL KaitiM GB&quot; (GB character set) which are originally distributed by Arphic, and the derivatives of those fonts created through any modification including modifying glyph, reordering glyph, converting format, changing font name, or adding/deleting some characters in/from glyph table.
+
+   &quot;PL&quot; means &quot;Public License&quot;.
+
+   &quot;Copyright Holder&quot; means whoever is named in the copyright or copyrights for the Font.
+
+   &quot;You&quot; means the licensee, or person copying, redistributing or modifying the Font.
+
+   &quot;Freely Available&quot; means that you have the freedom to copy or modify the Font as well as redistribute copies of the Font under the same conditions you received, not price. If you wish, you can charge for this service.
+
+1. Copying &amp; Distribution
+   You may copy and distribute verbatim copies of this Font in any medium, without restriction, provided that you retain this license file (ARPHICPL.TXT) unaltered in all copies.
+
+2. Modification
+   You may otherwise modify your copy of this Font in any way, including modifying glyph, reordering glyph, converting format, changing font name, or adding/deleting some characters in/from glyph table, and copy and distribute such modifications under the terms of Section 1 above, provided that the following conditions are met:
+
+   a) You must insert a prominent notice in each modified file stating how and when you changed that file.
+
+   b) You must make such modifications Freely Available as a whole to all third parties under the terms of this License, such as by offering access to copy the modifications from a designated place, or distributing the modifications on a medium customarily used for software interchange.
+
+   c) If the modified fonts normally reads commands interactively when run, you must cause it, when started running for such interactive use in the most ordinary way, to print or display an announcement including an appropriate copyright notice and a notice that there is no warranty (or else, saying that you provide a warranty) and that users may redistribute the Font under these conditions, and telling the user how to view a copy of this License.
+
+   These requirements apply to the modified work as a whole. If identifiable sections of that work are not derived from the Font, and can be reasonably considered independent and separate works in themselves, then this License and its terms, do not apply to those sections when you distribute them as separate works. Therefore, mere aggregation of another work not based on the Font with the Font on a volume of a storage or distribution medium does not bring the other work under the scope of this License.
+
+3. Condition Subsequent
+   You may not copy, modify, sublicense, or distribute the Font except as expressly provided under this License. Any attempt otherwise to copy, modify, sublicense or distribute the Font will automatically retroactively void your rights under this License. However, parties who have received copies or rights from you under this License will keep their licenses valid so long as such parties remain in full compliance.
+
+4. Acceptance
+   You are not required to accept this License, since you have not signed it. However, nothing else grants you permission to copy, modify, sublicense or distribute the Font. These actions are prohibited by law if you do not accept this License. Therefore, by copying, modifying, sublicensing or distributing the Font, you indicate your acceptance of this License and all its terms and conditions.
+
+5. Automatic Receipt
+   Each time you redistribute the Font, the recipient automatically receives a license from the original licensor to copy, distribute or modify the Font subject to these terms and conditions. You may not impose any further restrictions on the recipients&#x27; exercise of the rights granted herein. You are not responsible for enforcing compliance by third parties to this License. 
+
+6. Contradiction
+   If, as a consequence of a court judgment or allegation of patent infringement or for any other reason (not limited to patent issues), conditions are imposed on you (whether by court order, agreement or otherwise) that contradict the conditions of this License, they do not excuse you from the conditions of this License. If you cannot distribute so as to satisfy simultaneously your obligations under this License and any other pertinent obligations, then as a consequence you may not distribute the Font at all. For example, if a patent license would not permit royalty-free redistribution of the Font by all those who receive copies directly or indirectly through you, then the only way you could satisfy both it and this License would be to refrain entirely from distribution of the Font.
+
+   If any portion of this section is held invalid or unenforceable under any particular circumstance, the balance of the section is intended to apply and the section as a whole is intended to apply in other circumstances. 
+
+7. NO WARRANTY
+   BECAUSE THE FONT IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY FOR THE FONT, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS OR OTHER PARTIES PROVIDE THE FONT &quot;AS IS&quot; WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE FONT IS WITH YOU. SHOULD THE FONT PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+8. DAMAGES WAIVER
+   UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, IN NO EVENT WILL ANY COPYRIGHTT HOLDERS, OR OTHER PARTIES WHO MAY COPY, MODIFY OR REDISTRIBUTE THE FONT AS PERMITTED ABOVE, BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, INCIDENTAL, SPECIAL OR EXEMPLARY DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE FONT (INCLUDING BUT NOT LIMITED TO PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS INTERRUPTION), EVEN IF SUCH HOLDERS OR OTHER PARTIES HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</pre></details>
       <h4>개인정보 처리</h4>
       <ul>
         <li>회원가입·로그인·서버가 없어요. 이름·전화번호·이메일 같은 개인정보를 받지 않습니다.</li>
@@ -2644,7 +2751,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v20';
+const APP_VERSION = 'v21';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -2777,7 +2884,7 @@ document.addEventListener('click', (e) => {
 
 /* ================= 화면 상태 ================= */
 const St = { tab: 'home', grade: ALL, cat: ALL, starOnly: false, same: 'all', q: '', iq: '',
-  tbTier: ALL, tbSubj: ALL, tbq: '', sheetList: [], sheetIdx: -1 };
+  tbTier: ALL, tbSubj: ALL, tbq: '', sheetList: [], sheetIdx: -1, sheetTrad: '' };
 
 /* ================= 탭 ================= */
 /* 당시·교과서·부수 화면은 홈에서 들어가는 하위 화면 — 탭은 홈이 켜진 채로 둔다 */
@@ -3177,8 +3284,196 @@ $('#hGrid').addEventListener('click', (e) => {
   if (b) openHanja(b.dataset.t);
 });
 
+/* ================= ✍️ 필순(획순) 애니메이션 — 오프라인 정적 데이터 =================
+   Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1, Arphic Public License)의
+   strokes·medians 를 data-strokes.js 한 파일로 추려 넣었다. 외부 CDN 요청 없음.
+   · 한자 상세 시트         → '▶ 필순 보기'
+   · ③ 따라 쓰기(암기 훈련) → '▶ 필순 보기' + '① 획순 힌트'
+   · 실전 모의고사(준비·진행·답안)에서는 strokeBlocked() 로 항상 차단한다 */
+let __strokeLoadP = null;
+function loadStrokeData(){
+  if (window.HJ_STROKES) return Promise.resolve(true);
+  if (__strokeLoadP) return __strokeLoadP;
+  __strokeLoadP = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'data-strokes.js';
+    s.async = true;
+    s.onload = () => { if (!window.HJ_STROKES) __strokeLoadP = null; resolve(!!window.HJ_STROKES); };
+    s.onerror = () => { __strokeLoadP = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return __strokeLoadP;
+}
+function strokeDataFor(ch){
+  const D = window.HJ_STROKES || null;
+  if (!D || !ch) return null;
+  const d = D[ch];
+  return (d && d.s && d.m) ? d : null;
+}
+function strokeBlocked(){
+  /* 모의고사(실전·연습, PBT·IBT) 진행 중에는 필순 안내·힌트·정답을 절대 띄우지 않는다.
+     훈련 오버레이가 닫히면(HJE.st 가 남아 있어도) 다시 열 수 있다. */
+  if (TR.open && TR.mode === 'exam') return true;
+  if (TR.open && HJE.st && !HJE.st.submitted) return true;
+  return false;
+}
+function strokeAliasOf(ch){
+  const A = window.HJ_STROKE_ALIAS || {};
+  return A[ch] || '';
+}
+function strokeNoteText(ch, n, koreanStrokes){
+  let t = '필순은 중국 표준 자형 기준이에요. 한국 어문회 정자 필순·획수와 조금 다를 수 있어요.';
+  const al = strokeAliasOf(ch);
+  if (al) t += ' 이 글자는 자형이 조금 다른 ' + al + '(중국 표준자) 기준으로 그려요.';
+  if (koreanStrokes && n && koreanStrokes !== n) t += ' 중국 기준 ' + n + '획 · 한국 기준 ' + koreanStrokes + '획.';
+  return t;
+}
+let __soSeq = 0;
+function strokeSvgHtml(ch, D){
+  const uid = 'so' + (++__soSeq);
+  let html = '<svg class="so-svg" viewBox="0 0 1024 1024" role="img" aria-label="' + esc(ch) + ' 필순 애니메이션">' +
+    '<g transform="translate(0,900) scale(1,-1)">' +
+      '<g class="so-ghost" aria-hidden="true">' + D.s.map((d) => '<path d="' + d + '"/>').join('') + '</g>';
+  D.s.forEach((d, i) => {
+    const med = D.m[i] || [];
+    const mp = med.map((pt, j) => (j ? 'L' : 'M') + pt[0] + ' ' + pt[1]).join(' ');
+    html += '<mask id="' + uid + 'm' + i + '" maskUnits="userSpaceOnUse" x="-64" y="-120" width="1152" height="1200">' +
+        '<path class="so-mp" data-i="' + i + '" d="' + mp + '" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</mask>' +
+      '<path class="so-stroke" data-i="' + i + '" d="' + d + '" mask="url(#' + uid + 'm' + i + ')"/>';
+  });
+  html += '<circle class="so-dot" data-so="dot" r="26" cx="0" cy="0"/></g></svg>';
+  return html;
+}
+function strokeAnimHtml(ch, koreanStrokes){
+  const D = strokeDataFor(ch);
+  if (!D) return '';
+  return '<div class="so-anim" data-ch="' + esc(ch) + '">' +
+    '<div class="so-stage" data-so="stage"></div>' +
+    '<div class="so-ctrl">' +
+      '<button type="button" class="so-btn pri" data-so="replay">↻ 다시 보기</button>' +
+      '<button type="button" class="so-btn" data-so="speed" aria-label="필순 애니메이션 속도">속도 1×</button>' +
+      '<span class="so-nav">' +
+        '<button type="button" class="so-arrow" data-so="prev" aria-label="이전 획까지 보기">‹</button>' +
+        '<b data-so="count">0 / ' + D.s.length + '획</b>' +
+        '<button type="button" class="so-arrow" data-so="next" aria-label="다음 획 보기">›</button>' +
+      '</span>' +
+    '</div>' +
+    '<p class="so-note">' + esc(strokeNoteText(ch, D.s.length, koreanStrokes)) + '</p>' +
+  '</div>';
+}
+function strokeAnimMount(root, ch, koreanStrokes, cb){
+  if (!root || strokeBlocked()) return null;
+  const D = strokeDataFor(ch);
+  if (!D) return null;
+  const stage = root.querySelector('[data-so="stage"]');
+  if (!stage) return null;
+  stage.innerHTML = strokeSvgHtml(ch, D);
+  const n = D.s.length;
+  const mps = Array.prototype.slice.call(stage.querySelectorAll('.so-mp'));
+  const sts = Array.prototype.slice.call(stage.querySelectorAll('.so-stroke'));
+  const dot = stage.querySelector('[data-so="dot"]');
+  const items = mps.map((mp, i) => {
+    let L = 0;
+    try { L = mp.getTotalLength(); } catch (e) { L = 0; }
+    mp.style.strokeDasharray = L + ' ' + L;
+    mp.style.strokeDashoffset = L;
+    return { mp: mp, el: sts[i], L: L, last: -1 };
+  });
+  const cntEl = root.querySelector('[data-so="count"]');
+  const bReplay = root.querySelector('[data-so="replay"]');
+  const bSpeed = root.querySelector('[data-so="speed"]');
+  const bPrev = root.querySelector('[data-so="prev"]');
+  const bNext = root.querySelector('[data-so="next"]');
+  const SPEEDS = [{ v: 1, label: '속도 1×' }, { v: 0.5, label: '속도 0.5×' }, { v: 2, label: '속도 2×' }];
+  const PER = 560;   /* 한 획 그리는 시간(ms) — 1× 기준 */
+  const P = { pos: 0, playing: false, speed: 0, raf: 0, lastT: 0, dead: false };
+
+  function render(playing){
+    for (let i = 0; i < n; i++){
+      const local = Math.max(0, Math.min(1, P.pos - i));
+      const it = items[i];
+      if (local !== it.last){
+        it.mp.style.strokeDashoffset = it.L * (1 - local);
+        it.last = local;
+      }
+      const isNow = playing && P.pos < n && i === Math.floor(P.pos);
+      it.el.classList.toggle('now', isNow);
+    }
+    if (dot){
+      if (playing && P.pos < n){
+        const i = Math.floor(P.pos), f = P.pos - i;
+        try {
+          const pt = items[i].mp.getPointAtLength(items[i].L * f);
+          dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1));
+          dot.classList.add('on');
+        } catch (e) { dot.classList.remove('on'); }
+      } else dot.classList.remove('on');
+    }
+    if (cntEl) cntEl.textContent = Math.min(n, Math.ceil(P.pos - 1e-9)) + ' / ' + n + '획';
+    if (bPrev) bPrev.disabled = P.pos <= 0;
+    if (bNext) bNext.disabled = P.pos >= n;
+  }
+  function stop(){ P.playing = false; if (P.raf) cancelAnimationFrame(P.raf); P.raf = 0; }
+  function tick(t){
+    if (P.dead) return;
+    if (!document.body.contains(root)) { destroy(); return; }
+    if (!P.playing) { P.raf = 0; return; }
+    if (!P.lastT) P.lastT = t;
+    const dt = Math.min(64, t - P.lastT);
+    P.lastT = t;
+    P.pos += dt * SPEEDS[P.speed].v / PER;
+    if (P.pos >= n){ P.pos = n; P.playing = false; render(false); if (cb) try { cb(); } catch (e) {} ; P.raf = 0; return; }
+    render(true);
+    P.raf = requestAnimationFrame(tick);
+  }
+  function play(){
+    if (P.pos >= n) P.pos = 0;
+    P.playing = true; P.lastT = 0;
+    render(true);
+    if (!P.raf) P.raf = requestAnimationFrame(tick);
+  }
+  function step(delta){
+    stop();
+    if (delta > 0) P.pos = Math.min(n, Math.floor(P.pos + 1e-6) + 1);
+    else P.pos = Math.max(0, Math.ceil(P.pos - 1e-6) - 1);
+    render(false);
+  }
+  function destroy(){ stop(); P.dead = true; }
+  function restart(){ stop(); P.pos = 0; render(false); play(); }
+  if (bReplay) bReplay.addEventListener('click', () => { restart(); });
+  if (bSpeed) bSpeed.addEventListener('click', () => { P.speed = (P.speed + 1) % SPEEDS.length; bSpeed.textContent = SPEEDS[P.speed].label; });
+  if (bPrev) bPrev.addEventListener('click', () => step(-1));
+  if (bNext) bNext.addEventListener('click', () => step(1));
+  render(false);
+  requestAnimationFrame(() => { if (!P.dead) play(); });
+  return { play: play, destroy: destroy, state: () => ({ pos: P.pos, playing: P.playing, n: n, speed: SPEEDS[P.speed].v }) };
+}
+function strokeHintSvg(ch){
+  const D = strokeDataFor(ch);
+  if (!D) return '';
+  let s = '<svg class="so-hint-svg" viewBox="0 0 1024 1024" aria-hidden="true">' +
+    '<g class="hfill" transform="translate(0,900) scale(1,-1)">' + D.s.map((d) => '<path d="' + d + '"/>').join('') + '</g>' +
+    '<g class="hnum">';
+  D.m.forEach((med, i) => {
+    if (!med || !med.length) return;
+    const x = med[0][0], y = 900 - med[0][1];
+    s += '<circle cx="' + x + '" cy="' + y + '" r="46"/><text x="' + x + '" y="' + y + '" dy=".36em" text-anchor="middle">' + (i + 1) + '</text>';
+  });
+  return s + '</g></svg>';
+}
+let sheetStrokePlayer = null;
+function sheetStrokeDestroy(){ if (sheetStrokePlayer){ sheetStrokePlayer.destroy(); sheetStrokePlayer = null; } }
+let wrStrokePlayer = null;
+function wrStrokeDestroy(){ if (wrStrokePlayer){ wrStrokePlayer.destroy(); wrStrokePlayer = null; } }
+
 /* ================= 상세 시트 ================= */
 function sheetClose(){
+  if (typeof sheetStrokeDestroy === 'function') sheetStrokeDestroy();
+  St.sheetTrad = '';
+  const __sp = document.getElementById('soPanel'), __sb = document.getElementById('soOpen');
+  if (__sp){ __sp.hidden = true; __sp.innerHTML = ''; }
+  if (__sb){ __sb.setAttribute('aria-expanded', 'false'); const __si = __sb.querySelector('.so-ico'); if (__si) __si.textContent = '▶'; }
   $('#sheetWrap').classList.remove('on');
   $('#sheetWrap').setAttribute('aria-hidden', 'true');
   document.body.classList.remove('sheet-open');
@@ -3196,7 +3491,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-16 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-17 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -3212,6 +3507,9 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSrc()
 function openHanja(trad){
   const h = HANJA.find((x) => x.trad === trad);
   if (!h) return;
+  if (strokeBlocked()) return;   /* 모의고사 진행 중에는 상세 시트(필순 안내)도 열지 않는다 */
+  sheetStrokeDestroy();
+  St.sheetTrad = trad;
   const list = St.sheetList.length ? St.sheetList : HANJA.map((x) => x.trad);
   St.sheetIdx = list.indexOf(trad);
   const star = isStarred(trad), learned = isLearned(trad);
@@ -3248,6 +3546,10 @@ function openHanja(trad){
     '<div class="glyphrow">' +
       '<div class="gbox main"><span class="ch">' + esc(h.trad) + '</span><span class="lb">번체 한자</span></div>' +
       '<div class="gbox side"><span class="ch">' + esc(h.simp) + '</span><span class="lb">' + (h.trad === h.simp ? '간체 · 같음' : '간체 중국어') + '</span></div>' +
+    '</div>' +
+    '<div class="so-block" id="soBlock">' +
+      '<button type="button" class="so-open" id="soOpen" aria-expanded="false" aria-controls="soPanel"><span class="so-ico">▶</span> 필순 보기<em>획 쓰는 순서</em></button>' +
+      '<div class="so-panel" id="soPanel" hidden></div>' +
     '</div>' +
     '<div class="readrow">' +
       '<span class="hun">' + esc(h.hun + ' ' + h.eum) + '</span>' +
@@ -3304,6 +3606,28 @@ function openHanja(trad){
   };
   $('#sPrev').addEventListener('click', () => go(-1));
   $('#sNext').addEventListener('click', () => go(1));
+  /* ✍️ 필순 보기 — data-strokes.js 는 누를 때 한 번만 불러온다(오프라인 정적 파일) */
+  const soBtn = $('#soOpen'), soPanel = $('#soPanel'), soIco = soBtn.querySelector('.so-ico');
+  soBtn.addEventListener('click', () => {
+    if (!soPanel.hidden){
+      sheetStrokeDestroy();
+      soPanel.hidden = true; soPanel.innerHTML = '';
+      soBtn.setAttribute('aria-expanded', 'false'); soIco.textContent = '▶';
+      return;
+    }
+    if (strokeBlocked()) return;
+    soBtn.disabled = true;
+    loadStrokeData().then((ok) => {
+      soBtn.disabled = false;
+      if (!ok || !strokeDataFor(trad)){ toast('필순 자료를 불러오지 못했어요.'); return; }
+      if (St.sheetTrad !== trad || !$('#sheetWrap').classList.contains('on')) return;
+      soPanel.innerHTML = strokeAnimHtml(trad, h.strokes);
+      soPanel.hidden = false;
+      soBtn.setAttribute('aria-expanded', 'true'); soIco.textContent = '▼';
+      sheetStrokePlayer = strokeAnimMount(soPanel, trad, h.strokes);
+      try { soPanel.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    });
+  });
   const rg = $('#sheetBody').querySelector('[data-radgo]');
   if (rg) rg.addEventListener('click', () => { sheetClose(); goRadical(rg.dataset.radgo); });
 }
@@ -5495,6 +5819,7 @@ function trShell(title, meta){
   $('#trMeta').textContent = meta || '';
 }
 function trBody(html){
+  if (typeof wrStrokeDestroy === 'function') wrStrokeDestroy();
   $('#trBody').innerHTML = html;
   $('#trBody').scrollTop = 0;
 }
@@ -5750,12 +6075,13 @@ function memFinish(){
    ============================================================ */
 function startWrite(){
   const pool = trPool(TR.grade);
-  TR.wr = { deck: shuffled(pool), i: 0, marks: 0 };
+  TR.wr = { deck: shuffled(pool), i: 0, marks: 0, hint: false };
   renderWrite();
 }
 function renderWrite(){
   const W = TR.wr;
   if (!W) return;
+  wrStrokeDestroy();
   const h = W.deck[W.i];
   if (!h){ W.i = 0; return renderWrite(); }
   trShell('③ 따라 쓰기', (W.i + 1) + ' / ' + W.deck.length);
@@ -5764,13 +6090,19 @@ function renderWrite(){
       '<p class="sub">' + esc(h.grade) + ' · ' + h.strokes + '획 · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + '</p></div>' +
     '<div class="wrbox" id="wrBox">' +
       '<div class="wrguide" aria-hidden="true">' + esc(h.trad) + '</div>' +
+      '<div class="wrhint-svg" id="wrHintSvg" hidden></div>' +
       '<canvas id="wrCv" aria-label="' + esc(h.trad) + ' 따라 쓰는 칸"></canvas>' +
       '<div class="wrtrue" aria-hidden="true">' + esc(h.trad) + '</div>' +
     '</div>' +
+    '<div class="wrso" id="wrSo" hidden></div>' +
     '<div class="wrtools">' +
       '<button id="wrGuide" aria-pressed="true">가이드 ON</button>' +
       '<button id="wrClear">지우기</button>' +
       '<button id="wrReveal" class="reveal">정답 겹쳐 보기</button>' +
+    '</div>' +
+    '<div class="wrtools wrtools-so">' +
+      '<button type="button" id="wrStroke" aria-pressed="false" aria-expanded="false" aria-controls="wrSo">▶ 필순 보기</button>' +
+      '<button type="button" id="wrOrder" aria-pressed="false">① 획순 힌트</button>' +
     '</div>' +
     '<div class="wrgrade" id="wrGrade">' +
       '<button id="wrOk" class="ok">😊 정확하게 썼어요!</button>' +
@@ -5823,6 +6155,53 @@ function renderWrite(){
     wrClear();
     $('#wrHint').textContent = '한 번 더 — 기억해서 써 보세요.';
   });
+  /* ✍️ 필순 보기 + ① 획순 힌트 — 자유 쓰기·3버튼 자기평가는 그대로 둔다 */
+  const wrBtn = $('#wrStroke'), wrOrd = $('#wrOrder'), wrSo = $('#wrSo');
+  const paintHint = () => {
+    const box = $('#wrHintSvg');
+    if (!box) return;
+    const on = !!(TR.wr && TR.wr.hint);
+    wrOrd.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!on || !window.HJ_STROKES){ box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = strokeHintSvg(h.trad);
+    box.hidden = !box.innerHTML;
+  };
+  wrOrd.addEventListener('click', () => {
+    if (strokeBlocked() || !TR.wr || TR.mode !== 'write') return;
+    if (!TR.wr.hint && !window.HJ_STROKES){
+      wrOrd.disabled = true;
+      loadStrokeData().then((ok) => {
+        wrOrd.disabled = false;
+        if (!ok || !strokeDataFor(h.trad)){ toast('획순 자료를 불러오지 못했어요.'); return; }
+        if (!TR.wr || TR.mode !== 'write' || TR.wr.i !== W.i) return;
+        TR.wr.hint = true; paintHint();
+      });
+      return;
+    }
+    TR.wr.hint = !TR.wr.hint;
+    paintHint();
+  });
+  wrBtn.addEventListener('click', () => {
+    if (strokeBlocked()) return;
+    if (!wrSo.hidden){
+      wrStrokeDestroy();
+      wrSo.hidden = true; wrSo.innerHTML = '';
+      wrBtn.setAttribute('aria-pressed', 'false'); wrBtn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    wrBtn.disabled = true;
+    loadStrokeData().then((ok) => {
+      wrBtn.disabled = false;
+      if (!ok || !strokeDataFor(h.trad)){ toast('필순 자료를 불러오지 못했어요.'); return; }
+      if (!TR.open || TR.mode !== 'write' || !TR.wr || TR.wr.i !== W.i) return;
+      wrSo.innerHTML = strokeAnimHtml(h.trad, h.strokes);
+      wrSo.hidden = false;
+      wrBtn.setAttribute('aria-pressed', 'true'); wrBtn.setAttribute('aria-expanded', 'true');
+      wrStrokePlayer = strokeAnimMount(wrSo, h.trad, h.strokes);
+      try { wrSo.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    });
+  });
+  paintHint();
 }
 function wrClear(){
   const cv = $('#wrCv');
@@ -7624,7 +8003,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-16 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-17 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -7798,6 +8177,7 @@ window.__hanjaApp = {
   buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
   examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,
   appVersion: APP_VERSION,
+  strokeDataFor: strokeDataFor, strokeBlocked: strokeBlocked, loadStrokeData: loadStrokeData, strokeHintSvg: strokeHintSvg,
   race: Rt,
   raceTopics: RACE_TOPICS,
   raceGrades: RACE_GRADES,
