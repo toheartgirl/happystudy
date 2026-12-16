@@ -29,6 +29,7 @@ const PRECACHE = [
   // 2026-12-17(v21): 오프라인 필순(획순) 애니메이션 데이터 + 라이선스 원문
   BASE + 'data-strokes.js',
   BASE + 'ARPHICPL.TXT',
+  BASE + 'ARPHICPL.js',
 ];
 
 async function precache() {
