@@ -3610,7 +3610,7 @@ function saveGame(){
                                             op: opponent, pb: playerBreed, md: mode, df: diff, fl: flip ? 1 : 0,
                                             mc: myColor,
                                             tm: timerPick, cw: Math.floor(clock.w), cb: Math.floor(clock.b),
-                                            ov: over ? 1 : 0}));
+                                            ov: over ? 1 : 0, cg: countedGame ? 1 : 0}));
   } catch(e){}
 }
 
@@ -5320,7 +5320,8 @@ function resumeGame(){
   applyTeamArt();
   refreshSetup();
   over = false; thinking = false; sel = -1; selMoves = []; pendingPromo = null;
-  countedGame = false;
+  /* P1-3: 저장된 판이 이미 전적에 들어간 판이면(무르기로 되살린 판) 다시 집계하지 않는다 */
+  countedGame = !!o.cg;
   if (mode !== 'friend') flip = (myColor === 'b');
   if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
   clockLast = nowMs();
