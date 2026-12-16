@@ -3440,6 +3440,7 @@ var opponent = 'calico';
 var flip = false;
 var thinking = false;
 var over = false;
+var countedGame = false;          /* P1-3: 이 판의 전적을 이미 기록했는지(중복 증가 방지) */
 var gameToken = 0;
 var pendingPromo = null;
 var landSq = -1;
@@ -3580,6 +3581,18 @@ function tickClock(){
   }
   renderClocks();
 }
+/* P2-4: 지금 시각까지 흐른 시간을 현재 차례 시계에서 뺀다(저장·이탈 시점의 남은 시간). */
+function settleClock(){
+  if (clockHold) return;
+  if (timerPick === 'none' || !inGame || over || pendingPromo) return;
+  var now = nowMs();
+  var dt = (now - clockLast) / 1000;
+  clockLast = now;
+  if (dt <= 0) return;
+  if (dt > 1.5) dt = 1.5;
+  clock[st.turn] -= dt;
+  if (clock[st.turn] < 0) clock[st.turn] = 0;
+}
 function readNums(){
   return {
     wins: parseInt(lsGet('catchess_wins','0'),10) || 0,
@@ -3596,7 +3609,8 @@ function saveGame(){
     lsSet('catchess_state', JSON.stringify({s: packState(st), last: lastMove, hist: histPack,
                                             op: opponent, pb: playerBreed, md: mode, df: diff, fl: flip ? 1 : 0,
                                             mc: myColor,
-                                            tm: timerPick, cw: Math.round(clock.w), cb: Math.round(clock.b)}));
+                                            tm: timerPick, cw: Math.floor(clock.w), cb: Math.floor(clock.b),
+                                            ov: over ? 1 : 0}));
   } catch(e){}
 }
 
@@ -3834,6 +3848,7 @@ window.addEventListener('orientationchange', function(){ setTimeout(function(){ 
 function showScreen(name){
   screen = name;
   inGame = (name === 'game');
+  if (!inGame) clockHold = false;
   var home = document.getElementById('home');
   if (home) home.hidden = (name !== 'home');
   var ttl = document.getElementById('titleScreen');
@@ -4123,6 +4138,7 @@ function shuffleQuote(){
   } catch(e){}
 }
 function goHome(){
+  var wasOver = over;               /* P1-3: 이미 끝난 판은 다시 저장(이어 두기)하지 않는다 */
   gameToken++;
   thinking = false;
   over = false;
@@ -4134,7 +4150,7 @@ function goHome(){
   document.getElementById('setOvl').hidden = true;
   document.getElementById('legendOvl').hidden = true;
   if (mode === 'friend' && NET.code) netLeave(true);
-  else if (hist.length) saveGame();
+  else if (hist.length && !wasOver) saveGame();
   fxStop();
   showScreen('home');
   shuffleQuote();
@@ -4343,6 +4359,7 @@ function hasSavedGame(){
     var o = JSON.parse(saved);
     if (!o || !o.s || !o.s.b || o.s.b.length !== 64) return false;
     if (o.md === 'friend') return false;
+    if (o.ov) return false;           /* P1-3: 기권·시간패 등으로 끝난 판은 이어서 두지 않는다 */
     if (!o.hist || !o.hist.length) return false;
     var probe = unpackState(o.s);
     return statusOf(probe) === 'play';
@@ -5009,6 +5026,7 @@ function commitMove(mv, fromNet){
   var epVictim = (epSq >= 0) ? st.b[epSq] : null;
   var captured = !!(victim || epVictim);
 
+  settleClock();   /* P2-4: 두기 직전까지 흐른 시간을 현재 차례(둔 쪽) 시계에 반영 */
   hist.push({s: st, l: lastMove});
   if (hist.length > 400) hist.shift();
   st = applyMove(st, mv);
@@ -5149,12 +5167,15 @@ function paintEnd(){
 function endGame(result, count, winOverride){
   if (over) return;
   over = true;
+  /* P1-3: 한 판의 전적은 한 번만 기록한다(이어 두기·되돌리기 뒤 다시 끝나도 중복 증가 없음) */
+  var doCount = !!(count && mode === 'ai' && !countedGame);
+  if (doCount) countedGame = true;
   var winner = null;
   var line = null;
   if (result === 'mate'){
     winner = winOverride || OTHER[st.turn];
     line = endPick(winner === meColor() ? 'mateLose' : 'mateWin');
-    if (count && mode === 'ai'){
+    if (doCount){
       var n = readNums();
       if (winner === meColor()){ n.wins++; lsSet('catchess_wins', String(n.wins)); }
       else { n.losses++; lsSet('catchess_losses', String(n.losses)); }
@@ -5162,7 +5183,7 @@ function endGame(result, count, winOverride){
   } else if (result === 'resign'){
     winner = winOverride || ((mode === '2p') ? OTHER[st.turn] : opColor());
     line = endPick('mateWin');
-    if (count && mode === 'ai'){
+    if (doCount){
       var nr = readNums(); nr.losses++; lsSet('catchess_losses', String(nr.losses));
     }
   } else if (result === 'left'){
@@ -5170,14 +5191,14 @@ function endGame(result, count, winOverride){
   } else if (result === 'timeout'){
     winner = winOverride || OTHER[st.turn];
     line = endPick(winner === meColor() ? 'mateLose' : 'mateWin');
-    if (count && mode === 'ai'){
+    if (doCount){
       var nt = readNums();
       if (winner === meColor()){ nt.wins++; lsSet('catchess_wins', String(nt.wins)); }
       else { nt.losses++; lsSet('catchess_losses', String(nt.losses)); }
     }
   } else {
     line = endPick('draw');
-    if (count && mode === 'ai'){ var n5 = readNums(); n5.draws++; lsSet('catchess_draws', String(n5.draws)); }
+    if (doCount){ var n5 = readNums(); n5.draws++; lsSet('catchess_draws', String(n5.draws)); }
   }
 
   END = { result: result, winner: winner, count: count, line: line };
@@ -5208,6 +5229,7 @@ function endGame(result, count, winOverride){
 function newGame(){
   if (mode === 'friend'){ netRematch(); return; }
   gameToken++;
+  countedGame = false;
   if (mode === 'ai' || mode === '2p'){
     myColor = resolveMyColor();
     flip = (myColor === 'b');
@@ -5230,10 +5252,13 @@ function newGame(){
   renderGame();
   saveGame();
   flashStart();
+  /* P1-1: 결과 창의 '새 게임'으로 다시 시작할 때도 AI 선공이면 AI 차례를 예약한다 */
+  if (mode === 'ai' && st.turn === opColor() && inGame) scheduleAI();
 }
 
 function undo(){
   if (mode === 'friend' || pendingPromo || !hist.length) return;
+  settleClock();
   gameToken++;
   thinking = false;
   over = false;
@@ -5273,6 +5298,7 @@ function resumeGame(){
   try {
     var o = JSON.parse(saved);
     if (o.md === 'friend') return;
+    if (o.ov) return;               /* P1-3: 끝난 판은 이어서 두지 않는다 */
     st = unpackState(o.s);
     lastMove = o.last || null;
     hist = [];
@@ -5294,6 +5320,7 @@ function resumeGame(){
   applyTeamArt();
   refreshSetup();
   over = false; thinking = false; sel = -1; selMoves = []; pendingPromo = null;
+  countedGame = false;
   if (mode !== 'friend') flip = (myColor === 'b');
   if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
   clockLast = nowMs();
@@ -6377,15 +6404,21 @@ for (var pi=0; pi<pillBtns.length; pi++){
     refreshSetup();
   });
 }
+/* P1-2: 대국 중 시간 설정을 바꾸면 양측 시계를 새 시간으로 다시 맞춘다.
+   (예전에는 시계가 0인 채로 남아 설정 창을 닫자마자 양측 00:00 시간패가 났다) */
+function setTimerPick(v){
+  if (v === timerPick) return;
+  timerPick = v;
+  lsSet('catchess_timer', timerPick);
+  sfx('tap');
+  if (inGame && !over) resetClocks();
+  else renderClocks();
+  refreshSetup();
+}
 var tmBtns = document.querySelectorAll('#timers .pill');
 for (var ti=0; ti<tmBtns.length; ti++){
   tmBtns[ti].addEventListener('click', function(){
-    var v = this.getAttribute('data-tm');
-    if (v === timerPick) return;
-    timerPick = v;
-    lsSet('catchess_timer', timerPick);
-    sfx('tap');
-    refreshSetup();
+    setTimerPick(this.getAttribute('data-tm'));
   });
 }
 var firstBtns = document.querySelectorAll('#firsts .pill');
@@ -6435,6 +6468,7 @@ document.getElementById('homeSet').addEventListener('click', function(){
   sfx('tap');
   syncSoundBtns();
   syncSetTimers();
+  clockHold = false;
   document.getElementById('setOvl').hidden = false;
   applyLangToDom();
 });document.getElementById('homeResume').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
@@ -6452,17 +6486,13 @@ document.getElementById('setBgm').addEventListener('click', toggleBgm);
 document.getElementById('setupHomeBtn').addEventListener('click', function(){ sfx('tap'); goHome(); });
 document.getElementById('setPick').addEventListener('click', function(){
   document.getElementById('setOvl').hidden = true;
+  clockHold = false; clockLast = nowMs();
   showScreen('setup');
 });
 var setTmBtns = document.querySelectorAll('#setTimers .pill');
 for (var sti=0; sti<setTmBtns.length; sti++){
   setTmBtns[sti].addEventListener('click', function(){
-    var v = this.getAttribute('data-tm2');
-    if (v === timerPick) return;
-    timerPick = v;
-    lsSet('catchess_timer', timerPick);
-    sfx('tap');
-    refreshSetup();
+    setTimerPick(this.getAttribute('data-tm2'));
   });
 }
 
@@ -7182,12 +7212,15 @@ document.getElementById('legendClose').addEventListener('click', function(){
 document.getElementById('ruleBtn').addEventListener('click', function(){ sfx('tap'); openLegend(); });
 document.getElementById('settingsBtn').addEventListener('click', function(){
   syncSoundBtns();
+  syncSetTimers();
   renderInfo();
+  if (inGame && !over){ clockHold = true; clockLast = nowMs(); }
   document.getElementById('setOvl').hidden = false;
   applyLangToDom();
 });
 document.getElementById('setClose').addEventListener('click', function(){
   document.getElementById('setOvl').hidden = true;
+  if (clockHold){ clockHold = false; clockLast = nowMs(); }
 });
 
 /* ---------- 시작 ---------- */
@@ -7254,10 +7287,20 @@ applyLangToDom();
 
 /* 첫 터치에서 배경음악 재생 허용 (모바일 자동재생 정책) */
 document.addEventListener('pointerdown', function(){ if (bgmOn) bgmStart(); }, true);
-/* 다른 앱으로 가면 음악은 잠시 멈춤 */
+/* 다른 앱으로 가면 음악은 잠시 멈춤 · P2-4: 탭을 숨길 때 시계를 저장 */
 document.addEventListener('visibilitychange', function(){
-  if (document.hidden) bgmPause();
+  if (document.hidden){
+    bgmPause();
+    if (inGame && !over && mode !== 'friend'){ settleClock(); saveGame(); }
+  }
   else if (bgmOn) bgmStart();
+});
+/* P2-4: 새로고침·페이지 이탈 때도 흐른 시간까지 반영해 시계를 저장한다 */
+window.addEventListener('pagehide', function(){
+  if (inGame && !over && mode !== 'friend'){ settleClock(); saveGame(); }
+});
+window.addEventListener('beforeunload', function(){
+  if (inGame && !over && mode !== 'friend'){ settleClock(); saveGame(); }
 });
 
 if (window.matchMedia){
@@ -7369,7 +7412,7 @@ function __navBack() {
     clockLast = nowMs();
     return;
   }
-  if (__ccOv('setOvl')) { document.getElementById('setOvl').hidden = true; return; }
+  if (__ccOv('setOvl')) { document.getElementById('setOvl').hidden = true; if (clockHold){ clockHold = false; clockLast = nowMs(); } return; }
   if (screen === 'game') { goHome(); return; }
   if (screen === 'setup') { showScreen('title'); return; }
   if (screen === 'home') { showScreen('title'); return; }

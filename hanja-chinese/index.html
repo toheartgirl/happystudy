@@ -7392,14 +7392,31 @@ function exSubmit(auto) {
   });
   st.savedWrong = 0;
   if (addWrong.length) {
-    const ids = {};
-    addWrong.forEach((x) => { ids[x.id] = 1; });
-    const keep = addWrong.slice(0, 20);
-    store.set(WRONG_KEY, keep.concat(wrongList().filter((x) => !ids[x.id])).slice(0, 60));
-    st.savedWrong = keep.length;
+    /* HS-32: 실제로 저장하는 keep(회차당 20건)의 id만 기존 기록에서 교체한다.
+       전체 addWrong으로 제외하면 21번째 이후 오답과 같은 기존 항목까지 함께 사라졌다. */
+    const merged = mergeWrongForExam(addWrong, wrongList(), 20, 60);
+    store.set(WRONG_KEY, merged.list);
+    st.savedWrong = merged.saved;
     renderWrongBadge && renderWrongBadge();
   }
   exResult(res, label, pass, auto);
+}
+/* HS-32: 이번 회차의 오답을 기존 오답노트와 합친다.
+   · 실제 저장할 앞 20건(keep)만 고른다 — 한 회차에 같은 표제어(id)가 여러 번이면 처음 것만
+   · 교체 대상 ids도 keep의 id만 쓴다 — 21번째 이후 오답과 같은 기존 기록은 그대로 둔다
+   · 전체 60건 상한은 그대로 유지 */
+function mergeWrongForExam(addWrong, existing, maxRound, maxAll) {
+  const round = maxRound || 20, total = maxAll || 60;
+  const seen = {}, keep = [];
+  (addWrong || []).forEach((x) => {
+    if (!x || !x.id || seen[x.id] || keep.length >= round) return;
+    seen[x.id] = 1;
+    keep.push(x);
+  });
+  const ids = {};
+  keep.forEach((x) => { ids[x.id] = 1; });
+  const list = keep.concat((existing || []).filter((x) => x && !ids[x.id])).slice(0, total);
+  return { keep: keep, list: list, saved: keep.length };
 }
 function exFmt(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
@@ -7776,7 +7793,7 @@ window.__hanjaApp = {
   hk: HK, closeHkPractice: closeHkPractice,
   /* 검증용 — 간체 획수 표와 임시 저장(이어 풀기) */
   simpStrokes: simpStrokes, wordStrokes: wordStrokes, examPendGet: examPendGet, examResume: examResume,
-  wrongList: wrongList, saveWrongDirect: saveWrongDirect,
+  wrongList: wrongList, saveWrongDirect: saveWrongDirect, mergeWrongForExam: mergeWrongForExam,
   yakjaPairs: YAKJA_PAIRS, openSrc: openSrc, closeSrc: closeSrc,
   buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
   examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,

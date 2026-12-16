@@ -1,0 +1,182 @@
+{
+  "passed": 6,
+  "total": 12,
+  "errors": [],
+  "results": [
+    {
+      "name": "P1-1 AI 선공 → 기권 → 새 게임: AI가 다시 선공수를 둔다",
+      "ok": false,
+      "detail": {
+        "start": {
+          "hist": 1,
+          "turn": "b",
+          "my": "b"
+        },
+        "endVisible": true,
+        "afterNew": {
+          "hist": 0,
+          "turn": "w",
+          "my": "b",
+          "over": false,
+          "thinking": false,
+          "endVisible": false
+        }
+      }
+    },
+    {
+      "name": "P1-2 2인 대국 중 시간 없음→3분 변경·닫기: 즉시 시간패 없이 양측 3분으로 계속",
+      "ok": false,
+      "detail": {
+        "before": {
+          "hist": 2,
+          "tm": "none",
+          "clock": {
+            "w": 0,
+            "b": 0
+          }
+        },
+        "after": {
+          "over": true,
+          "endVisible": true,
+          "tm": "3",
+          "clkMe": "00:00",
+          "clkOpp": "00:00",
+          "clock": {
+            "w": 0,
+            "b": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "P1-2 대국 중 3분→5분 변경: 양측 5분으로 초기화·계속",
+      "ok": false,
+      "detail": "게임이 이미 시간패로 끝나 진행 불가"
+    },
+    {
+      "name": "P1-2 대국 중 없음 선택: 시계 숨김·시간패 없음",
+      "ok": false,
+      "detail": "게임이 이미 시간패로 끝나 진행 불가"
+    },
+    {
+      "name": "P1-3 기권→홈→새로고침: 이어서 두기 숨김·다시 기권해도 패배 1 유지",
+      "ok": false,
+      "detail": {
+        "end": {
+          "losses": "1",
+          "endVisible": true
+        },
+        "home": {
+          "losses": "1",
+          "resumeHidden": false,
+          "saved": "co\",\"pb\":\"dust\",\"md\":\"ai\",\"df\":\"easy\",\"fl\":0,\"mc\":\"w\",\"tm\":\"none\",\"cw\":0,\"cb\":0}"
+        },
+        "reload": {
+          "resumeHidden": false,
+          "hasSaved": true,
+          "losses": "1"
+        },
+        "resumed": true,
+        "after": {
+          "losses": "2",
+          "homeHidden": true,
+          "gameHidden": false
+        }
+      }
+    },
+    {
+      "name": "P2-4 3분 대국 흑 02:52 새로고침→이어서 두기: 남은 시간 유지(증가 없음)",
+      "ok": false,
+      "detail": {
+        "before": {
+          "clkMe": "02:59",
+          "clkOpp": "02:52",
+          "clock": {
+            "w": 179.7623999999999,
+            "b": 172.75
+          }
+        },
+        "home": {
+          "resumeHidden": false
+        },
+        "after": {
+          "clkMe": "03:00",
+          "clkOpp": "02:59",
+          "clock": {
+            "w": 180,
+            "b": 179.72830000000027
+          },
+          "hist": 1,
+          "tm": "3",
+          "over": false
+        }
+      }
+    },
+    {
+      "name": "회귀 대국 중 설정 뒤로가기 닫기: 시계 멈춘 채 남지 않고 계속 흐름",
+      "ok": true,
+      "detail": {
+        "open": {
+          "setVisible": true,
+          "clkOpp": "02:59"
+        },
+        "after": {
+          "setVisible": false,
+          "over": false,
+          "clkOpp": "02:58"
+        }
+      }
+    },
+    {
+      "name": "회귀 체크메이트: foolish mate → mate·결과창·흑 승",
+      "ok": true,
+      "detail": {
+        "END": {
+          "result": "mate",
+          "winner": "b",
+          "count": true
+        },
+        "over": true,
+        "overVisible": true
+      }
+    },
+    {
+      "name": "회귀 캐슬링: e1-g1 → 킹 g1·룩 f1·wK 권리 소멸",
+      "ok": true,
+      "detail": {
+        "hist": 7,
+        "p61": "rw",
+        "p62": "kw",
+        "cast": {
+          "wK": false,
+          "wQ": false,
+          "bK": true,
+          "bQ": true
+        }
+      }
+    },
+    {
+      "name": "회귀 무르기(AI): 내 수+AI 수 → 원래 국면·내 차례",
+      "ok": true,
+      "detail": {
+        "before": 2,
+        "after": 0,
+        "turn": "w"
+      }
+    },
+    {
+      "name": "회귀 무르기(2인): 흑 수 되돌림·흑 차례",
+      "ok": true,
+      "detail": {
+        "before": 2,
+        "after": 1,
+        "turn": "b"
+      }
+    },
+    {
+      "name": "콘솔·페이지 오류 0건",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}
