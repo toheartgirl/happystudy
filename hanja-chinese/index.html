@@ -2711,8 +2711,38 @@ if (location.pathname.indexOf('/happystudy/hanja-chinese/') === 0) {
 }
 if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]') &&
     location.pathname.indexOf('/happystudy/hanja-chinese/') === 0) {
+  /* 2026-12-17(v24): 서비스워커가 오프라인 저장에 실패하면(저장 공간 부족·연결 끊김) 조용히 넘어가지 않고 알린다.
+     그때 install을 실패시키므로 지금 쓰던 정상 캐시와 기존 학습 기록은 그대로 남는다. */
+  var swNoticeShown = false;
+  function swNotice(text){
+    if (swNoticeShown) return;
+    swNoticeShown = true;
+    try {
+      var n = document.createElement('div');
+      n.id = 'swOfflineNotice';
+      n.setAttribute('role', 'status');
+      n.style.cssText = 'position:fixed;left:10px;right:10px;top:calc(54px + env(safe-area-inset-top));z-index:2147482000;' +
+        'padding:9px 12px;border-radius:12px;background:#7A2E1F;color:#FFF3E0;font-size:12px;font-weight:800;' +
+        'line-height:1.45;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)';
+      n.textContent = text;
+      document.body.appendChild(n);
+      setTimeout(function(){ try { n.remove(); } catch (e) {} }, 9000);
+    } catch (e) {}
+  }
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    navigator.serviceWorker.register('./sw.js').catch(function () {
+      swNotice('오프라인 저장을 못 했어요 · 연결을 확인하고 다시 열어 주세요(온라인 학습은 그대로 됩니다)');
+    });
+  });
+  try {
+    navigator.serviceWorker.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || d.type !== 'HJ_SW_PRECACHE_FAIL') return;
+      swNotice('오프라인 저장을 못 했어요 · 저장 공간이나 연결을 확인해 주세요(하던 학습은 그대로 남아 있어요)');
+    });
+  } catch (e) {}
+  window.addEventListener('online', function () {
+    try { navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) {}
   });
 }
 </script>
@@ -2759,7 +2789,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
