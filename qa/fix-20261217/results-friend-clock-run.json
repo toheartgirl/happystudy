@@ -1,0 +1,212 @@
+{
+  "build": "cat-chess-v35 (work/happystudy main + local patch)",
+  "results": [
+    {
+      "name": "V1 친구 대전(3분) 중 설정 5초 열어 둠: clockHold false 유지 · 내 시계 4.0~5.9초 감소 · 화면 시계도 갱신 · 닫을 때 튐(<0.7초) 없음",
+      "ok": true,
+      "detail": {
+        "game": {
+          "mode": "friend",
+          "tm": "3",
+          "clk": [
+            "02:59",
+            "03:00"
+          ]
+        },
+        "open": {
+          "clockHold": false,
+          "myClock": 179.12980000000073,
+          "clkMe": "02:59",
+          "lockHidden": false,
+          "pillDisabledCount": 4
+        },
+        "held5s": {
+          "clockHold": false,
+          "myClock": 174.12980000000073,
+          "clkMe": "02:54",
+          "over": false,
+          "drop": 5.0
+        },
+        "afterClose": {
+          "myClock": 173.62980000000073,
+          "clkMe": "02:53",
+          "jump": 0.5,
+          "setVisible": false
+        },
+        "screenshot": "/workspace/work/happystudy/qa/fix-20261217/shots/after-V1-friend-settings-clock-running.png"
+      }
+    },
+    {
+      "name": "V2 친구 대전(3분) 중 도감 5초 열어 둠: clockHold false · 내 시계 4.0~5.9초 감소 · 닫을 때 튐 없음",
+      "ok": true,
+      "detail": {
+        "open": {
+          "clockHold": false,
+          "myClock": 179.44310000000056,
+          "clkMe": "02:59"
+        },
+        "held5s": {
+          "clockHold": false,
+          "myClock": 174.44310000000058,
+          "clkMe": "02:54",
+          "drop": 5.0
+        },
+        "afterClose": {
+          "myClock": 173.75440000000037,
+          "jump": 0.69
+        }
+      }
+    },
+    {
+      "name": "V3 친구 대전(3분) 중 규칙 창 4초 열어 둠: clockHold false · 내 시계 3.0~4.9초 감소 · 닫을 때 튐 없음",
+      "ok": true,
+      "detail": {
+        "open": {
+          "clockHold": false,
+          "myClock": 179.49709999999962,
+          "clkMe": "02:59"
+        },
+        "held4s": {
+          "clockHold": false,
+          "myClock": 175.49709999999962,
+          "clkMe": "02:55",
+          "drop": 4.0
+        },
+        "afterClose": {
+          "myClock": 175.39519999999925,
+          "jump": 0.1
+        }
+      }
+    },
+    {
+      "name": "V4 친구 대전 중 설정 열고 폰 뒤로가기: 설정 창만 닫히고 앱 유지 · clockHold false · 시계 계속 · 시간패 없음",
+      "ok": true,
+      "detail": {
+        "open": {
+          "setVisible": true,
+          "myClock": 178.82940000000036,
+          "navDepth": 4
+        },
+        "afterBack": {
+          "setVisible": false,
+          "clockHold": false,
+          "myClock": 178.57940000000036
+        },
+        "after0.8s": {
+          "myClock": 177.82649999999998,
+          "over": false,
+          "drop": 1.0
+        }
+      }
+    },
+    {
+      "name": "V5 친구 대전 중 설정을 연 채 0초 도달: 시계가 흐른 채 시간패 · 결과 창 표시 · 열려 있던 설정창 자동 닫힘 · finish POST 1건",
+      "ok": true,
+      "detail": {
+        "settingsOpen": {
+          "setVisible": true,
+          "myClock": 1.855699999999255,
+          "clkMe": "00:01"
+        },
+        "afterTimeout": {
+          "over": true,
+          "END": {
+            "result": "timeout",
+            "winner": "b"
+          },
+          "endVisible": true,
+          "setVisible": false,
+          "clkMe": "00:00",
+          "clockHold": false
+        },
+        "finishPosts": [
+          [
+            "POST",
+            "/api/room/finish"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "V6 AI 대전 회귀: 설정 여는 동안 clockHold true · 3초간 시계 정지(변화 ≤0.05초) · 닫으면 이어서 감소",
+      "ok": true,
+      "detail": {
+        "open": {
+          "clockHold": true,
+          "myClock": 179.34530000000078,
+          "clkMe": "02:59"
+        },
+        "held3s": {
+          "clockHold": true,
+          "myClock": 179.34530000000078,
+          "clkMe": "02:59",
+          "frozen": 0.0
+        },
+        "afterClose": {
+          "clockHold": false,
+          "myClock": 178.1686000000006,
+          "resumed": 1.18
+        }
+      }
+    },
+    {
+      "name": "V7 한 화면 2인 회귀: 도감 여는 동안 clockHold true · 3초간 시계 정지 · 닫으면 이어서 감소 · 수순 유지",
+      "ok": true,
+      "detail": {
+        "start": {
+          "mode": "2p",
+          "hist": 2,
+          "clk": [
+            "02:59",
+            "02:59"
+          ]
+        },
+        "open": {
+          "clockHold": true,
+          "myClock": 179.42769999999925,
+          "clkMe": "02:59"
+        },
+        "held3s": {
+          "clockHold": true,
+          "myClock": 179.42769999999925,
+          "frozen": 0.0
+        },
+        "afterClose": {
+          "clockHold": false,
+          "myClock": 178.40839999999946,
+          "resumed": 1.02,
+          "hist": 2,
+          "over": false
+        }
+      }
+    },
+    {
+      "name": "V8 친구 대전(시간 없음) 중 설정 2.5초: clockHold false · 시간 버튼 4개 잠김 안내 유지 · 시계 0/0 · 시간패 없음",
+      "ok": true,
+      "detail": {
+        "before": {
+          "tm": "none",
+          "clkHidden": true
+        },
+        "open": {
+          "clockHold": false,
+          "pillDisabledCount": 4,
+          "lockHidden": false,
+          "lockText": "🔒 친구 대전 중에는 시간을 바꿀 수 없어요",
+          "clock": {
+            "w": 0,
+            "b": 0
+          }
+        },
+        "afterClose": {
+          "over": false,
+          "endVisible": false,
+          "END": null
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": 8,
+  "total": 8
+}

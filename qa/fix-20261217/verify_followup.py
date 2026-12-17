@@ -35,7 +35,8 @@ def serve(root, port):
 
 
 serve(AFTER_ROOT, 8841)
-serve(BEFORE_ROOT, 8842)
+if BEFORE_ROOT.exists():
+    serve(BEFORE_ROOT, 8842)
 
 from playwright.sync_api import sync_playwright
 
@@ -424,8 +425,11 @@ def c_1_settings_pause(pg, R, label, netlog, build):
     sResume = state(pg)
     paused = (sOpen['clockHold'] is True and sHold['clock'] == sOpen['clock'])
     if build == '수정 후':
-        ok1 = (paused and sResume['clockHold'] is False and sResume['over'] is False
-               and sResume['clock'] != sHold['clock'] and sResume['clock']['w'] > 0)
+        # v35(2026-12-17 공정성) — 친구 대전 중에는 설정을 열어도 시계가 멈추지 않고 계속 흐른다
+        ok1 = (sOpen['clockHold'] is False and sHold['clockHold'] is False
+               and ((sHold['clock']['w'] or 0) <= (sOpen['clock']['w'] or 0) - 1.0)
+               and sResume['clockHold'] is False and sResume['over'] is False
+               and (sResume['clock']['w'] or 0) < (sHold['clock']['w'] or 0))
     else:
         ok1 = (sOpen['clockHold'] is False and sHold['clock'] != sOpen['clock'])
     R('C1 [%s] 친구 대전 중 설정 열기: clockHold로 지역 시계가 멈추는가' % build, ok1,
@@ -448,7 +452,7 @@ def c_2_timer_change(pg, R, label, netlog, build, from_tm='3', to_tm='5'):
     s0 = state(pg)
     base = len(netlog)
     pg.click('#settingsBtn'); pg.wait_for_timeout(120)
-    pg.click('#setTimers .pill[data-tm2="%s"]' % to_tm); pg.wait_for_timeout(160)
+    pg.click('#setTimers .pill[data-tm2="%s"]' % to_tm, force=True); pg.wait_for_timeout(160)
     sCh = state(pg)
     pg.click('#setClose'); pg.wait_for_timeout(600)
     s1 = state(pg)
@@ -457,12 +461,16 @@ def c_2_timer_change(pg, R, label, netlog, build, from_tm='3', to_tm='5'):
     reset = (sCh['timerPick'] == to_tm and (sCh['clkMeSecs'] or 0) >= 295 and (sCh['clkOppSecs'] or 0) >= 295
              and s1['over'] is False and (s1['clkMeSecs'] or 0) >= 294 and not finish_posted)
     if build == '수정 후':
-        ok = reset
+        # v34 이후 친구 대전 중 시간 변경은 잠긴다 — 버튼 비활성·timerPick 유지·시계 리셋 없음·finish 0
+        ok = (sCh['timerPick'] == from_tm and s1['timerPick'] == from_tm
+              and not finish_posted and (sCh['clock']['w'] or 0) <= (s0['clock']['w'] or 999)
+              and abs((sCh['clock']['b'] or 0) - (s0['clock']['b'] or 0)) <= 0.05
+              and s1['over'] is False)
     else:
         ok = (sCh['timerPick'] == to_tm and abs(sCh['clock']['w'] - s0['clock']['w']) <= 1.0
               and abs(sCh['clock']['b'] - s0['clock']['b']) <= 1.0
               and (sCh['clkMeSecs'] or 0) < 190 and not finish_posted)
-    R('C2 [%s] 친구 대전 중 %s분→%s분 변경: 양측 시계 초기화·친구에게 알리는 요청 여부' % (build, from_tm, to_tm),
+    R('C2 [%s] 친구 대전 중 %s분→%s분 변경: 잠금 여부·양측 시계 초기화 여부·친구에게 알리는 요청 여부' % (build, from_tm, to_tm),
       ok,
       {'before': {'tm': s0['timerPick'], 'clock': s0['clock'], 'clk': [s0['clkMe'], s0['clkOpp']],
                   'room': s0['netRoomStatus']},
@@ -502,19 +510,20 @@ def c_4_none_to_timer(pg, R, label, netlog, build):
     s0 = state(pg)
     base = len(netlog)
     pg.click('#settingsBtn'); pg.wait_for_timeout(130)
-    pg.click('#setTimers .pill[data-tm2="5"]'); pg.wait_for_timeout(150)
+    pg.click('#setTimers .pill[data-tm2="5"]', force=True); pg.wait_for_timeout(150)
     sCh = state(pg)
     pg.click('#setClose'); pg.wait_for_timeout(1200)
     s1 = state(pg)
     posted = [x for x in netlog[base:] if '/api/room/' in x[1] and x[0] == 'POST']
     if build == '수정 후':
+        # v34 이후 친구 대전 중 시간 변경은 잠긴다 — '없음' 유지·시계 0/0·시간패 없음
         ok = (s0['timerPick'] == 'none' and s0['clkMeHidden'] and s0['clkOppHidden']
-              and sCh['timerPick'] == '5' and (sCh['clkMeSecs'] or 0) >= 295 and (sCh['clkOppSecs'] or 0) >= 295
-              and s1['over'] is False and not s1['endVisible'] and (s1['clkMeSecs'] or 0) >= 294
+              and sCh['timerPick'] == 'none' and sCh['clock'] == {'w': 0, 'b': 0}
+              and s1['over'] is False and not s1['endVisible'] and s1['END'] is None
               and not [x for x in posted if 'finish' in x[1]])
     else:
         ok = (sCh['clock'] == {'w': 0, 'b': 0} and s1['over'] is True and bool([x for x in posted if 'finish' in x[1]]))
-    R('C4 [%s] 친구 대전(시간 없음) 중 설정에서 5분 선택: 시계 초기화 vs 즉시 시간패·친구에게 결과 통보' % build,
+    R('C4 [%s] 친구 대전(시간 없음) 중 설정에서 5분 선택: 잠금 유지(차단) vs 시계 초기화·즉시 시간패' % build,
       ok,
       {'before': {'tm': s0['timerPick'], 'clock': s0['clock'], 'clkHidden': [s0['clkMeHidden'], s0['clkOppHidden']]},
        'afterChange': {'tm': sCh['timerPick'], 'clock': sCh['clock'], 'clk': [sCh['clkMe'], sCh['clkOpp']],
@@ -572,11 +581,16 @@ def run_build(browser, build, url):
 out = {'after': {}, 'before': {}}
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-    for build, url, key in (('수정 후', 'http://127.0.0.1:8841/cat-chess/index.html', 'after'),
-                            ('수정 전', 'http://127.0.0.1:8842/cat-chess/index.html', 'before')):
+    for build, url, key in (('수정 후', 'http://127.0.0.1:8841/cat-chess/index.html', 'after'),):
         res, errs = run_build(browser, build, url)
         out[key] = {'build': build, 'results': res, 'errors': errs,
                     'passed': sum(1 for r in res if r['ok']), 'total': len(res)}
+    if BEFORE_ROOT.exists():
+        res, errs = run_build(browser, '수정 전', 'http://127.0.0.1:8842/cat-chess/index.html')
+        out['before'] = {'build': '수정 전', 'results': res, 'errors': errs,
+                         'passed': sum(1 for r in res if r['ok']), 'total': len(res)}
+    else:
+        out['before'] = {'build': '수정 전(비교용 스냅숏 없음)', 'results': [], 'errors': [], 'passed': 0, 'total': 0}
     browser.close()
 
 path = HERE / 'results-followup.json'

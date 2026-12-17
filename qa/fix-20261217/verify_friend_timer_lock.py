@@ -221,12 +221,14 @@ def f1_friend_locked(pg, R, netlog):
           and [p for p in sOpen['pills'] if p['tm'] == '3'][0]['cls'].endswith(' active')
           and sClick['timerPick'] == '3' and sEvent['timerPick'] == '3'
           and sDirect['timerPick'] == '3' and sDirect2['timerPick'] == '3'
-          and abs(sDirect['clock']['w'] - sOpen['clock']['w']) <= 0.2
+          # v35(2026-12-17 '공정성' 결정): 친구 대전 중에는 설정을 열어도 시계가 계속 흐른다
+          and sOpen['clockHold'] is False
+          and sDirect['clock']['w'] < sOpen['clock']['w'] - 0.2
           and sAfter['over'] is False and sAfter['endVisible'] is False
           and sAfter['clkMeSecs'] is not None and sAfter['clkMeSecs'] < (sOpen['clkMeSecs'] or 0) + 1
           and sAfter['clkMeSecs'] <= (sOpen['clkMeSecs'] or 0)
           and not finish_posted and len(posted) == 0)
-    R('F1 친구 대전 중 설정: 시간 버튼 4개 disabled·잠금 안내·잠금 스타일, 클릭/이벤트/setTimerPick 직접 호출 모두 차단, 방 API POST 0건, 닫은 뒤 시계 계속',
+    R('F1 친구 대전 중 설정: 시간 버튼 4개 disabled·잠금 안내·잠금 스타일, 클릭/이벤트/setTimerPick 직접 호출 모두 차단, 방 API POST 0건, 열어 둔 동안 시계 계속(v35)·닫은 뒤 시계 계속',
       ok,
       {'preSetup': {'tm': pre['timerPick'], 'setupTimerDisabled': pre['setupTimerDisabled']},
        'game': {'mode': s0['mode'], 'inGame': s0['inGame'], 'tm': s0['timerPick'], 'room': s0['netRoomStatus'],

@@ -3456,6 +3456,10 @@ var timerPick = 'none';          /* 'none' | '3' | '5' | '10' (한 사람당 분
 var clock = {w:0, b:0};          /* 남은 초 */
 var clockLast = 0;
 var clockHold = false;           /* 규칙 보는 동안 시계 멈춤 */
+/* 친구 대전은 공정성 때문에 어떤 창(설정·도감·룰)을 열어도 내 시계가 계속 흐른다.
+   AI 대전·한 화면 2인 대전은 기존처럼 창을 보는 동안 시계를 멈춘다.
+   (현정님 2026-12-17: "친구대전중 정지 안된다고 했자나 그럼 당연히 설정 열때도 안되어야지 공정성!") */
+function canHoldClock(){ return inGame && !over && mode !== 'friend'; }
 var bubbleOn = true;
 var hintsOn = true;                /* 클릭했을 때 갈 수 있는 칸 점/링 보여 주기 */
 var bgmOn = true;
@@ -5211,6 +5215,12 @@ function endGame(result, count, winOverride){
   END = { result: result, winner: winner, count: count, line: line };
   var sound = winner ? ((winner === meColor()) ? 'win' : 'lose') : 'draw';
   if (mode === 'friend' && NET.code) netFinish(result, winner);
+  /* 친구 대전은 창을 열어 둔 채로도 시계가 흐르므로, 결과가 났을 때 열려 있던 창을 닫아 결과 화면을 가리지 않게 한다 */
+  if (mode === 'friend'){
+    document.getElementById('setOvl').hidden = true;
+    document.getElementById('legendOvl').hidden = true;
+    clockHold = false;
+  }
   var banner = document.getElementById('endBanner');
   banner.innerHTML = '';
   var bc = winner || 'w';
@@ -7202,7 +7212,7 @@ function openLegend(){
   showLegendTab('pieces');
   document.getElementById('legendOvl').hidden = false;
   document.getElementById('setOvl').hidden = true;
-  clockHold = inGame && !over;
+  clockHold = canHoldClock();
   clockLast = nowMs();
   applyLangToDom();
 }
@@ -7212,7 +7222,7 @@ function openLegendRules(){
   showLegendTab('rules');
   document.getElementById('legendOvl').hidden = false;
   document.getElementById('setOvl').hidden = true;
-  clockHold = inGame && !over;
+  clockHold = canHoldClock();
   clockLast = nowMs();
   applyLangToDom();
 }
@@ -7235,7 +7245,9 @@ document.getElementById('settingsBtn').addEventListener('click', function(){
   syncSoundBtns();
   syncSetTimers();
   renderInfo();
-  if (inGame && !over){ clockHold = true; clockLast = nowMs(); }
+  /* 친구 대전은 설정을 열어도 시계가 계속 흐른다(공정성) — AI·2인만 멈춘다 */
+  if (canHoldClock()){ clockHold = true; clockLast = nowMs(); }
+  else if (mode === 'friend' && clockHold){ clockHold = false; clockLast = nowMs(); }
   document.getElementById('setOvl').hidden = false;
   applyLangToDom();
 });
