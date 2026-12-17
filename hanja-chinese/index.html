@@ -920,6 +920,12 @@ body.sheet-open #stage{overflow:hidden}
 .tbact b{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
 .tbact span{font-size:10px;color:var(--ink-3);letter-spacing:0}
 .tbact:active{transform:scale(.98)}
+.tbstudy{display:flex;flex-direction:column;gap:1px;align-items:flex-start;margin:0 0 11px;padding:9px 11px;border-radius:12px;
+  text-decoration:none;border:1px solid rgba(63,107,87,.34);background:linear-gradient(135deg,var(--jade-soft),var(--card));color:var(--ink)}
+.tbstudy b{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+.tbstudy span{font-size:10px;font-weight:700;color:var(--jade);letter-spacing:0}
+.tbstudy:active{transform:scale(.98)}
+.tbstudy[hidden]{display:none}
 .tlist{display:flex;flex-direction:column;gap:9px}
 .tcard{
   padding:10px 11px 11px;border-radius:13px;border:1px solid var(--line);
@@ -2186,6 +2192,8 @@ body.entered #app{animation:appIn .5s ease both}
         </button>
       </div>
 
+      <a class="tbstudy" id="tbStudy" href="#" hidden><b>🏫 초등 공부방 관련 단원 풀기</b><span id="tbStudySub"></span></a>
+
       <div class="tlist" id="tbList"></div>
       <div class="empty" id="tbEmpty" hidden>
         <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -2751,7 +2759,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v21';
+const APP_VERSION = 'v23';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -3780,7 +3788,21 @@ function renderTbChips(){
     return '<button class="chip" data-subj="' + esc(g) + '" aria-pressed="' + (TBM.subj === g) + '">' + esc(g) + '<span class="n">' + n + '</span></button>';
   }).join('');
 }
+/* ---------- 초등 공부방 연동: 지금 고른 학년(초1~2·초3~4·초5~6)과 과목의 단원으로 ---------- */
+const TB_STUDY_G = { '초1~2': 2, '초3~4': 4, '초5~6': 6 };
+const TB_STUDY_SUBJ = { '국어': 'kor', '수학': 'math', '사회·역사': 'social', '과학': 'science' };
+function renderTbStudy(){
+  const a = document.getElementById('tbStudy'), sub = document.getElementById('tbStudySub');
+  if (!a) return;
+  const g = TB_STUDY_G[TBM.tier];
+  if (!g){ a.hidden = true; return; }
+  const subj = TB_STUDY_SUBJ[TBM.subj] || '';
+  a.href = '/happystudy/elementary/?from=hanja&g=' + g + (subj ? '&subj=' + subj : '') + '&back=1';
+  if (sub) sub.textContent = TBM.tier + (subj ? ' · ' + TBM.subj : ' · 네 과목') + ' 관련 단원으로 이동';
+  a.hidden = false;
+}
 function renderTerms(){
+  renderTbStudy();
   const list = termPool();
   $('#tbList').innerHTML = list.map((t) =>
     '<article class="tcard">' +

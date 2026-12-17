@@ -766,6 +766,11 @@ h1 em{
 .rnet small{font-size:16px;font-weight:800;letter-spacing:2px;margin-left:8px;vertical-align:7px}
 .rNote{display:none;margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.1px;line-height:1.5;color:#b6acd4}
 .rNote.on{display:block}
+.rStudy{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;padding:11px 12px;border-radius:14px;text-decoration:none;
+  font-family:'Jua','Pretendard',sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#fff;
+  background:linear-gradient(135deg,#2F9E8F,#1E7A6E);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
+.rStudy[hidden]{display:none}
+.rStudy:active{transform:scale(.985)}
 
 /* ---------- 결과: 틀린 문제 복습 ---------- */
 .rev{margin:11px 0 2px;border-radius:14px;overflow:hidden;text-align:left;
@@ -1694,6 +1699,7 @@ body.friendRace #pauseBtn{display:none}
       </button>
       <div class="revList" id="revList"></div>
     </div>
+    <a class="rStudy" id="rStudy" href="#" hidden>📚 부족한 단원 개념 보러 가기</a>
     <div class="rbtns">
       <button class="big" id="retryBtn">한 번 더</button>
       <button class="ghost" id="rBoardBtn">순위표</button>
@@ -1947,6 +1953,7 @@ var DICT={
   best_gates:['{1} gates','{1} 게이트'],
   /* ---------- 결과 버튼 ---------- */
   play_again:['PLAY AGAIN','한 번 더'],
+  study_concept:['📚 Review this unit’s concept','📚 부족한 단원 개념 보러 가기'],
   ranking:['RANKING','순위표'],
   home:['HOME','로비로'],
   /* ---------- v35: 🌐 친구 대전 ---------- */
@@ -2094,6 +2101,7 @@ var STATIC_TXT=[
   ['#rComboLab','res_lab_combo'],
   ['#rStopsLab','res_lab_stops'],
   ['#revTitle','rev_title'],
+  ['#rStudy','study_concept'],
   ['#retryBtn','play_again'],
   ['#rBoardBtn','ranking'],
   ['#rHomeBtn','home'],
@@ -9167,6 +9175,8 @@ function applyEntryFromStudy(){
   var q;
   try{ q = new URLSearchParams(location.search); }catch(e){ return false; }
   if(q.get('from') !== 'study') return false;
+  var eg = parseInt(q.get('g'), 10);
+  if(eg >= 1 && eg <= 6) ELEM_ENTRY_G = eg;
   var k = q.get('k'), lv = q.get('lv'), co = q.get('course');
   var okKind = false, okLv = false;
   for(var i=0;i<PG.KINDS.length;i++) if(PG.KINDS[i].id === k) okKind = true;
@@ -9281,6 +9291,56 @@ function resumeRace(d){
 }
 
 /* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
+/* ================================================================
+   v42 · 패밀리(초등 공부방) 연동 — 이번 판에서 틀린(약한) 연산 유형이 있으면
+   그 유형을 처음 배우는 초등 수학 단원의 개념 애니메이션으로 바로 보낸다.
+   · 결과 화면(100·50게이트 완주 / 60초 타임어택)에 📚 버튼을 띄운다.
+   · 초등 공부방에서 ?from=study&g=학년 으로 들어온 학년을 우선 쓰고,
+     없으면 난이도(쉬움 2 · 보통 4 · 어려움 5)로 짐작한다.
+   ================================================================ */
+var ELEM_URL_BASE='/happystudy/elementary/';
+var ELEM_ENTRY_G=0;
+function elemGradeNow(){
+  if(ELEM_ENTRY_G>=1 && ELEM_ENTRY_G<=6) return ELEM_ENTRY_G;
+  return CFG.level==='low' ? 2 : (CFG.level==='high' ? 5 : 4);
+}
+/* 연산 유형 → [그 개념을 배우는 학년, 초등 공부방 수학 단원 id] (단원 id는 각 학년 실제 단원) */
+var ELEM_CONCEPT_STEPS={
+  add:  [[1,'m1g-3'],[2,'m1-3'],[3,'m3-1'],[5,'m5-1']],
+  sub:  [[1,'m1g-3'],[2,'m1-3'],[3,'m3-1'],[5,'m5-1']],
+  mix:  [[1,'m1g-3'],[2,'m1-3'],[3,'m3-1'],[5,'m5-1']],
+  paren:[[3,'m3-1'],[5,'m5-1']],
+  mul:  [[2,'m1-6'],[3,'m3-4'],[4,'m4-3']],
+  div:  [[3,'m3-3'],[4,'m4-3'],[6,'m6-3']],
+  mdiv: [[3,'m3-3'],[4,'m4-3']],
+  frac: [[3,'m3-6'],[4,'m4-7'],[5,'m5-5'],[6,'m6-1']]
+};
+function elemConceptFor(kind, grade){
+  var steps=ELEM_CONCEPT_STEPS[kind]||ELEM_CONCEPT_STEPS.mix, pick=steps[0], i;
+  for(i=0;i<steps.length;i++){ if(steps[i][0]<=grade) pick=steps[i]; }
+  return { g:pick[0], unit:pick[1] };
+}
+/* 이번 판에서 가장 많이 틀린 연산 유형 (시도 횟수 합, 동률이면 먼저 나온 유형) */
+function weakKindOfRound(){
+  var log=S.wrongLog||[], cnt={}, best='', bestN=0, i;
+  for(i=0;i<log.length;i++){
+    var k=log[i].kind||CFG.kind||'mix';
+    if(k==='paren'||k==='all') k=(CFG.kind && CFG.kind!=='all' && CFG.kind!=='paren') ? CFG.kind : 'mix';
+    cnt[k]=(cnt[k]||0)+(log[i].tries||1);
+    if(cnt[k]>bestN){ bestN=cnt[k]; best=k; }
+  }
+  return best;
+}
+function renderStudyLink(){
+  var a=$('#rStudy'); if(!a) return;
+  var kind=weakKindOfRound();
+  if(!kind){ a.hidden=true; a.setAttribute('href','#'); a.removeAttribute('data-kind'); a.removeAttribute('data-unit'); return; }
+  var c=elemConceptFor(kind, elemGradeNow());
+  a.href=ELEM_URL_BASE+'?from=racing&g='+c.g+'&subj=math&unit='+c.unit+'&concept=1&back=1';
+  a.setAttribute('data-kind', kind);
+  a.setAttribute('data-unit', c.unit);
+  a.hidden=false;
+}
 function resetResultCard(){
   var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
   set('rFlag',T('res_flag_finish'));
@@ -9299,6 +9359,7 @@ function resetResultCard(){
   var frb=$('#rFr'); if(frb){ frb.classList.remove('on'); frb.setAttribute('aria-hidden','true'); }
   var fch=$('#rChal'); if(fch) fch.style.display='';
   var frb2=$('#retryBtn'); if(frb2) frb2.textContent=T('play_again');
+  var rs=$('#rStudy'); if(rs){ rs.hidden=true; rs.setAttribute('href','#'); }
 }
 
 function showResult(repaint){
@@ -9364,6 +9425,7 @@ function showResult(repaint){
   if(nrb && !repaint) nrb.classList.toggle('on', !frLost && prevBest!==null && rec.net<prevBest);
   renderUnlocks();
   renderReview();
+  renderStudyLink();
   refreshBest();
   if(frOn()||friendRace()) frResultCard(!S.frLost);
 }
@@ -9423,6 +9485,7 @@ function showResultTime60(repaint){
   var note=$('#rNote');
   if(note){ note.textContent=T('res_t60_note')+(newGhost?(' '+T('gh_saved')):''); note.classList.add('on'); }
   renderReview();
+  renderStudyLink();
   refreshBest();
 }
 function renderUnlocks(){

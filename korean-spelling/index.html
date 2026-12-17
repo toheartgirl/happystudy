@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>한글 맞춤법 · 받아쓰기</title>
-<meta name="description" content="받아쓰기 60문장 · 맞춤법 퀴즈 80문제 · 공식집 20장 · 오답노트 — 초등 한글 맞춤법 공책.">
+<meta name="description" content="받아쓰기 65문장 · 맞춤법 퀴즈 80문제 · 공식집 20장 · 오답노트 — 초등 한글 맞춤법 공책.">
 <meta name="theme-color" content="#2C3A32" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141A16" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -281,6 +281,11 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 .qfoot .btn{flex:1}
 
 .scorecard{text-align:center;padding:22px 16px 18px}
+.gostudy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:9px 0 0;padding:10px 12px;border-radius:12px;
+  text-decoration:none;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+  color:var(--green);background:var(--green-soft);border:1px solid rgba(46,122,87,.34)}
+.gostudy:active{transform:scale(.985)}
+.gostudy[hidden]{display:none}
 .stamp{
   width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
   border:3px double var(--red);color:var(--red);background:var(--red-soft);
@@ -718,7 +723,7 @@ body.ts-on .tabs{visibility:hidden}
     <span class="slot-ic" aria-hidden="true">✍️</span>
     <span class="slot-tx">한글 맞춤법 · 받아쓰기</span>
   </div>
-  <span class="slot-r" aria-hidden="true">60문장 · 80문제</span>
+  <span class="slot-r" aria-hidden="true">65문장 · 80문제</span>
 </div>
 
 <!-- ── 🎬 시작 화면 (Tier 1) — 풀블리드 3D 고양이 책상 ── -->
@@ -736,7 +741,7 @@ body.ts-on .tabs{visibility:hidden}
         <span>시작하기</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="ts-meta">받아쓰기 60문장 · 퀴즈 80문제 · 공식집 20장</p>
+      <p class="ts-meta">받아쓰기 65문장 · 퀴즈 80문제 · 공식집 20장</p>
     </div>
   </div>
 </div>
@@ -754,14 +759,14 @@ body.ts-on .tabs{visibility:hidden}
       </div>
 
       <div class="pills" role="group" aria-label="학습 기록">
-        <div class="pill p1"><b id="hpDict">0<i>/60</i></b><span>받아쓰기</span></div>
+        <div class="pill p1"><b id="hpDict">0<i>/65</i></b><span>받아쓰기</span></div>
         <div class="pill p2"><b id="hpBest" class="none">—</b><span>최고 레이싱</span></div>
         <div class="pill p3"><b id="hpWrong">0<i>개</i></b><span>오답노트</span></div>
       </div>
 
       <div class="bento">
         <button type="button" class="bc coral wide" data-home-go="dictation">
-          <span class="wm" aria-hidden="true">60</span>
+          <span class="wm" aria-hidden="true">65</span>
           <span class="seal" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4.6 14.6v-2.7a7.4 7.4 0 0 1 14.8 0v2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -772,7 +777,7 @@ body.ts-on .tabs{visibility:hidden}
             </svg>
           </span>
           <span class="ct"><b>받아쓰기</b><i>초1~6 · 소리로 듣고 쓰기</i></span>
-          <span class="cnt">60문장</span>
+          <span class="cnt">65문장</span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
 
@@ -838,12 +843,13 @@ body.ts-on .tabs{visibility:hidden}
       <button type="button" class="home-play" id="homeCta">
         <span class="orb" aria-hidden="true"><svg viewBox="0 0 12 12" fill="#FFC258"><path d="M2.4 1.3l8.2 4.7-8.2 4.7z"/></svg></span>
         <span class="tt" id="homeCtaT">오늘의 받아쓰기 시작</span>
-        <span class="hint" id="homeCtaN">0 / 60</span>
+        <span class="hint" id="homeCtaN">0 / 65</span>
       </button>
     </section>
     <!-- ── 받아쓰기 ── -->
     <section class="screen" id="sc-dictation" data-screen="dictation" aria-label="받아쓰기" hidden>
       <div class="chips" id="levelChips" role="group" aria-label="받아쓰기 단계"></div>
+      <a class="gostudy" id="dictStudy" href="#" aria-label="초등 공부방 국어 단원으로 이동">🏫 초등 공부방 국어</a>
       <div class="meter-row">
         <div class="meter" aria-hidden="true"><i id="dictMeter"></i></div>
         <span class="meter-tx" id="dictCount">1 / 20</span>
@@ -1161,6 +1167,11 @@ function speak(text){
 
 /* ===================== 받아쓰기 ===================== */
 var curLevel = function(){ return DICT.levels[state.level]; };
+/* ---------- 초등 공부방 국어 연동: 받아쓰기 단계(초1~2·초3~4·초5~6)에 맞는 학년으로 ---------- */
+var STUDY_BASE = '/happystudy';
+function dictGradeFor(key){ return key === 'e56' ? 6 : (key === 'e34' ? 4 : 2); }
+function currentStudyGrade(key){ try{ var qg = parseInt(new URLSearchParams(location.search).get('g'), 10); if(qg >= 1 && qg <= 6) return qg; }catch(e){} return dictGradeFor(key); }
+function studyUrlForGrade(g){ return STUDY_BASE + '/elementary/?from=dictation&g=' + g + '&subj=kor&back=1'; }
 var curSent = function(){ return curLevel().sentences[state.idx]; };
 
 function norm(s){
@@ -1218,6 +1229,8 @@ function paintDict(){
   $$('#levelChips .chip').forEach(function(c){
     c.setAttribute('aria-pressed', Number(c.getAttribute('data-level')) === state.level ? 'true' : 'false');
   });
+  var dsStudy = document.getElementById('dictStudy');
+  if(dsStudy) dsStudy.href = studyUrlForGrade(currentStudyGrade(lv.key));
   paintDictHead();
   paintSentGrid();
   $('#dictInput').value = '';
@@ -1445,6 +1458,7 @@ function paintQuiz(){
           '<button type="button" class="btn primary" id="qAgain">다시 풀기</button>' +
           '<button type="button" class="btn ghost" id="qToWrong">오답노트</button>' +
         '</div>' +
+        '<a class="gostudy" id="quizStudy" href="' + studyUrlForGrade(currentStudyGrade(curLevel().key)) + '">🏫 초등 공부방 국어</a>' +
       '</div>';
     var again = $('#qAgain');
     if(again) again.addEventListener('click', function(){ startRound(q.single ? q.round[0].cat : q.cat); });
@@ -2543,7 +2557,8 @@ function applyEntryFromStudy(){
     }
   }
   var back = document.createElement('a');
-  back.id = 'studyBack'; back.href = '/happystudy/elementary/?from=dictation&g=' + (q.get('lv') === 'e34' ? 4 : 2) + '&subj=kor&back=1'; back.textContent = '← 초등 공부방으로';
+  var bg = parseInt(q.get('g'), 10); if (!(bg >= 1 && bg <= 6)) bg = (q.get('lv') === 'e56' ? 6 : (q.get('lv') === 'e34' ? 4 : 2));
+  back.id = 'studyBack'; back.href = '/happystudy/elementary/?from=dictation&g=' + bg + '&subj=kor&back=1'; back.textContent = '← 초등 공부방으로';
   back.style.cssText = 'position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:80;padding:8px 12px;border-radius:999px;background:#3B2416;color:#FFF3E0;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)';
   document.body.appendChild(back);
 }

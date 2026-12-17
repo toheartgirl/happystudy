@@ -1326,11 +1326,19 @@
 
 /* 패밀리 카드 — 고양이 체스 · 복귀 버튼 */
 .fam-ic.chess{background:#EFE8FA}
-.link-back{
-  position:fixed;left:10px;top:calc(54px + env(safe-area-inset-top));z-index:120;
-  border:0;border-radius:99px;padding:8px 12px;font-family:Jua,Pretendard,sans-serif;font-size:12px;
-  background:#3B2416;color:#FFF3E0;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);cursor:pointer;
+/* v8: 복귀 버튼은 position:fixed 로 띄우지 않는다 — 상단 50px 바 아래 흐름(linkBar) 안에 두어
+   홈·단원·개념 애니메이션·문제 화면 어디에서도 < 뒤로가기 버튼과 제목을 가리지 않는다 */
+#linkBar{
+  flex:0 0 auto;width:100%;max-width:560px;margin:0 auto;
+  display:flex;justify-content:flex-end;align-items:center;
+  padding:6px 16px 0;position:relative;z-index:70;
 }
+#linkBar .link-back{
+  border:0;border-radius:99px;padding:7px 13px;font-family:Jua,Pretendard,sans-serif;font-size:12.5px;line-height:1.2;
+  background:#3B2416;color:#FFF3E0;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);cursor:pointer;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#linkBar .link-back:active{transform:scale(.97)}
 #quizConceptBtn{padding:7px 9px;font-size:11px;flex:none}
 
 </style>
@@ -1544,7 +1552,10 @@
   </div>
   <span class="slot-r" aria-hidden="true">초1~초6 전과목 · 2022 개정</span>
 </div>
-<button id="linkBack" class="link-back" type="button" hidden>← 패밀리 앱으로</button>
+<!-- 패밀리 앱에서 들어왔을 때만 나오는 복귀 줄 — 상단 바 바로 아래 흐름 안에 놓아 화면의 < 버튼·제목을 가리지 않는다 -->
+<div id="linkBar" hidden>
+  <button id="linkBack" class="link-back" type="button" hidden>← 패밀리 앱으로</button>
+</div>
 
 <!-- ========== 첫 화면 (Tier 1) ========== -->
 <section id="titleScreen" aria-label="초등 공부방 시작 화면">
@@ -14240,13 +14251,13 @@ var FAMILY = {
   5: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 분수를 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=frac&lv=high&g=5&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초5~6 과학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g56&subj=science&back=1' },
-    { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초3~4 실력 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e34&back=1' },
+    { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초5~6 심화 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e56&g=5&back=1' },
     { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초5 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=5&back=1' }
   ],
   6: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 분수·소수 나눗셈을 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=frac&lv=high&g=6&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초5~6 과학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g56&subj=science&back=1' },
-    { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초3~4 실력 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e34&back=1' },
+    { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초5~6 심화 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e56&g=6&back=1' },
     { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초6 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=6&back=1' }
   ]
 };
@@ -14596,10 +14607,11 @@ function applyLink() {
   var ts = $('titleScreen');
   if (ts) { ts.hidden = true; ts.classList.add('out'); }
   document.body.classList.add('entered');
-  var lb = $('linkBack');
+  var lb = $('linkBack'), bar = $('linkBar');
   if (lb && (q.back || q.from)) {
     var src = LINK_SRC[q.from];
     lb.hidden = false;
+    if (bar) bar.hidden = false;
     lb.textContent = src ? ('← ' + (src.back || '돌아가기')) : '← 돌아가기';
     lb.setAttribute('data-link-from', q.from || '');
   }
