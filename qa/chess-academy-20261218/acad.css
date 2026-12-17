@@ -1,0 +1,145 @@
+/* ============================================================
+   🎓 체스 배움 교실 — 홈 타일 · 교실 화면 · 판
+   ============================================================ */
+.hbtn.acad{
+  background:linear-gradient(180deg,#FFEDC4 0%,#F6C978 48%,#E3A646 100%);
+  border-color:rgba(196,138,71,.5); color:#3F2708;
+  box-shadow:0 12px 26px rgba(180,116,28,.30), inset 0 0 0 1.5px rgba(255,255,255,.55);
+  padding:12px 14px;
+}
+.hbtn.acad .ht b{font-size:14.5px; color:#3F2708}
+.hbtn.acad .ht i{color:rgba(63,39,8,.7)}
+.hbtn.acad .harrow{color:rgba(63,39,8,.62)}
+.hbtn.acad .acadpill{
+  flex:none; font-size:9.5px; font-weight:800; letter-spacing:-.2px;
+  padding:4px 8px; border-radius:999px; color:#3F2708;
+  background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(63,39,8,.14);
+}
+@media (prefers-color-scheme: dark){
+  .hbtn.acad{background:linear-gradient(180deg,#5A4526 0%,#3E2E18 100%); color:#FFE8BE; border-color:rgba(220,164,95,.42)}
+  .hbtn.acad .ht b{color:#FFE8BE}
+  .hbtn.acad .ht i{color:rgba(255,232,190,.72)}
+  .hbtn.acad .harrow{color:rgba(255,232,190,.6)}
+  .hbtn.acad .acadpill{background:rgba(255,255,255,.14); color:#FFE8BE; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+}
+
+.acad{
+  position:relative; z-index:1; max-width:560px; margin:0 auto;
+  min-height:calc(100dvh - 50px);
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:8px;
+}
+.acad > *{min-width:0}
+.acadhd{display:flex; align-items:center; gap:7px; padding:2px 2px 0}
+.acadhd h1{margin:0; font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:19px; line-height:1.1; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acadhd p{margin:2px 0 0; font-size:10px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acadhd .sp{flex:1}
+.acadhd .iconbtn{width:30px;height:30px;font-size:13px}
+.acadhd .langbtn{flex:none}
+
+.acadprog{display:flex; align-items:center; gap:8px; padding:8px 11px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:11px; color:var(--ink-2)}
+.acadprog .bar{flex:1; height:7px; border-radius:999px; background:var(--gray-soft); overflow:hidden}
+.acadprog .bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#FFCE6B,#E09A2C); transition:width .3s ease}
+.acadprog b{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px; color:var(--ink)}
+
+.acadsec{margin-top:2px}
+.acadsec h2{margin:2px 0 6px; font-size:11px; font-weight:800; letter-spacing:-.2px; color:var(--ink-2)}
+.acadsec h2 span{font-weight:600; color:var(--ink-3)}
+.acadgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:6px}
+.acadcard{
+  display:flex; align-items:flex-start; gap:7px; text-align:left;
+  padding:9px 10px; border-radius:14px; border:1px solid var(--line); background:var(--card-2);
+  color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s ease;
+  min-height:52px;
+}
+.acadcard:active{transform:scale(.97)}
+.acadcard .ic{flex:none; font-size:15px; line-height:1.15}
+.acadcard .tx{min-width:0; flex:1}
+.acadcard .tx b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.3px; line-height:1.25}
+.acadcard .tx i{display:block; margin-top:2px; font-style:normal; font-size:9.5px; color:var(--ink-3); line-height:1.3}
+.acadcard .ok{flex:none; font-size:12px; color:#1F9D63; font-weight:800; line-height:1.2}
+.acadcard.done{border-color:rgba(31,157,99,.42); background:linear-gradient(180deg,rgba(31,157,99,.10),rgba(31,157,99,.03))}
+.acadcard.done .tx b{color:var(--ink)}
+.acadcard.cat{min-height:56px}
+.acadcard.cat .tx b{font-size:12px}
+.acadcard.cat .bar{display:flex; gap:2px; margin-top:4px}
+.acadcard.cat .bar u{flex:1; height:4px; border-radius:2px; background:var(--gray-soft); text-decoration:none}
+.acadcard.cat .bar u.on{background:linear-gradient(90deg,#FFCE6B,#E09A2C)}
+.acadlist{display:flex; flex-direction:column; gap:5px}
+.acadlist .row{
+  display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:13px;
+  border:1px solid var(--line); background:var(--card-2); color:var(--ink); cursor:pointer; text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.acadlist .row:active{transform:scale(.985)}
+.acadlist .row .no{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:10px; font-weight:800; background:var(--gray-soft); color:var(--ink-2)}
+.acadlist .row .tx{flex:1; min-width:0; font-size:11.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acadlist .row .lv{flex:none; font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--gray-soft); color:var(--ink-2)}
+.acadlist .row .lv.l1{background:rgba(120,180,255,.22); color:#2C64A8}
+.acadlist .row .lv.l2{background:rgba(255,190,90,.26); color:#8A5A08}
+.acadlist .row .lv.l3{background:rgba(226,88,107,.20); color:#A3243A}
+.acadlist .row.done{border-color:rgba(31,157,99,.4)}
+.acadlist .row.done .no{background:rgba(31,157,99,.16); color:#1F9D63}
+@media (prefers-color-scheme: dark){
+  .acadlist .row .lv.l1{color:#9CC7FF}
+  .acadlist .row .lv.l2{color:#FFD79A}
+  .acadlist .row .lv.l3{color:#FFB2C0}
+}
+
+/* ---------- 플레이 화면 ---------- */
+.acadplay{display:flex; flex-direction:column; gap:7px; min-height:0; flex:1}
+.acadbar{display:flex; align-items:center; gap:7px; padding:1px 2px}
+.acadbar .ttl{flex:1; min-width:0}
+.acadbar .ttl b{display:block; font-size:12px; font-weight:800; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acadbar .ttl i{display:block; margin-top:1px; font-style:normal; font-size:9.5px; color:var(--ink-3)}
+.acadbar .cnt{flex:none; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10.5px; color:var(--ink-3)}
+.acadboxwrap{display:flex; align-items:center; justify-content:center}
+.acadbox{
+  position:relative; border-radius:16px; padding:5px 5px 15px 15px;
+  background:var(--card); border:1px solid var(--line);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(143,228,225,.14) inset;
+}
+.acadbox .board{border-radius:10px}
+.acadbox .cofile{left:15px; bottom:3px}
+.acadbox .corank{top:5px; bottom:15px; left:3px; width:11px}
+.acadsq-star{
+  position:absolute; z-index:5; pointer-events:none; inset:0;
+  display:grid; place-items:center; font-size:17px; line-height:1;
+  color:#E0A32C; text-shadow:0 1px 0 rgba(255,255,255,.75), 0 0 8px rgba(224,163,44,.5);
+  animation:acadstar 1.5s ease-in-out infinite;
+}
+@keyframes acadstar{0%,100%{transform:scale(.94); opacity:.82}50%{transform:scale(1.06); opacity:1}}
+.acadsq-ring{position:absolute; z-index:5; pointer-events:none; inset:6%; border-radius:9px; border:2.5px dashed rgba(226,88,107,.85); animation:acadring 1.4s ease-in-out infinite}
+@keyframes acadring{0%,100%{opacity:.55}50%{opacity:1}}
+.acadsq-hint{position:absolute; z-index:5; pointer-events:none; inset:3%; border-radius:9px; box-shadow:inset 0 0 0 3px rgba(31,157,99,.85); animation:acadring 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){ .acadsq-star,.acadsq-ring,.acadsq-hint{animation:none} }
+
+.acadmsg{
+  flex:1 1 auto; border-radius:15px; padding:10px 12px; background:var(--card); border:1px solid var(--line);
+  font-size:11.5px; line-height:1.5; color:var(--ink-2); letter-spacing:-.2px;
+  min-height:64px; display:flex; flex-direction:column; gap:3px; justify-content:flex-start; padding-top:12px;
+}
+.acadmsg b{color:var(--ink); font-weight:800}
+.acadmsg .goal{font-size:10.5px; color:var(--ink-3)}
+.acadmsg.good{border-color:rgba(31,157,99,.45); background:linear-gradient(180deg,rgba(31,157,99,.10),rgba(31,157,99,.02))}
+.acadmsg.good b{color:#178A55}
+.acadmsg.bad{border-color:rgba(226,88,107,.45); background:linear-gradient(180deg,rgba(226,88,107,.10),rgba(226,88,107,.02))}
+.acadmsg.bad b{color:#C23B52}
+.acadmsg .hintline{color:#8A5A08; font-weight:700}
+@media (prefers-color-scheme: dark){ .acadmsg .hintline{color:#FFD79A} }
+
+.acad.is-play .acadprog{display:none}
+.acadacts{margin-top:auto; display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:6px}
+.acbtn{
+  padding:11px 8px; border-radius:14px; border:1px solid var(--line); background:var(--card-2);
+  color:var(--ink); font-size:11.5px; font-weight:800; letter-spacing:-.2px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; transition:transform .12s ease;
+}
+.acbtn:active{transform:scale(.97)}
+.acbtn.primary{background:linear-gradient(180deg,var(--gray),var(--gray-deep)); color:#fff; border-color:transparent; box-shadow:0 10px 22px rgba(90,97,160,.32)}
+.acbtn[disabled]{opacity:.45; box-shadow:none}
+.acbtn.on{border-color:rgba(31,157,99,.6); color:#178A55}
+.acaddots{display:flex; gap:3px; justify-content:center; padding:2px 0}
+.acaddots i{width:5px; height:5px; border-radius:50%; background:var(--gray-soft)}
+.acaddots i.on{background:#E09A2C}
+.acaddots i.cur{background:var(--gray-deep); transform:scale(1.25)}
