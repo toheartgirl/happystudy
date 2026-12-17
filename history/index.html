@@ -746,6 +746,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <input id="dictSearch" type="search" placeholder="광개토대왕, 청자, 헬레니즘…" autocomplete="off" enterkeyhint="search">
       </label>
       <div class="chips" id="dictChips"></div>
+      <div class="chips" id="dictEraChips" style="margin-top:-2px"></div>
       <div class="dictgrid" id="dictGrid"></div>
     </section>
 
@@ -1236,6 +1237,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
   /* ── 도감 ─────────────────────────────────────────────────── */
   var dictKind = 'all';
+  var dictEra = 'all';
   var dictQ = '';
 
   function renderDict() {
@@ -1248,11 +1250,22 @@ button,input{font-family:inherit;letter-spacing:inherit}
           (dictKind === o.k ? 'true' : 'false') + '">' + o.l + '<span class="n">' + n + '</span></button>';
       }).join('');
     }
+    var eraChips = $('#dictEraChips');
+    if (eraChips) {
+      var eras = [{ key: 'all', label: '전체 시대' }].concat(ERAS);
+      eraChips.innerHTML = eras.map(function (era) {
+        var n = era.key === 'all' ? DICT.length : DICT.filter(function (d) { return d.eraKey === era.key; }).length;
+        return '<button type="button" class="chip" data-dict-era="' + era.key + '" aria-pressed="' +
+          (dictEra === era.key ? 'true' : 'false') + '">' + esc(era.short || era.label) +
+          '<span class="n">' + n + '</span></button>';
+      }).join('');
+    }
     var grid = $('#dictGrid');
     if (!grid) return;
     var q = dictQ.trim().toLowerCase();
     var list = DICT.filter(function (d) {
       if (dictKind !== 'all' && d.kind !== dictKind) return false;
+      if (dictEra !== 'all' && d.eraKey !== dictEra) return false;
       if (!q) return true;
       var hay = [d.name, d.sub, (d.tags || []).join(' '), d.desc.elem, d.desc.mid, d.desc.csat].join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
@@ -2056,6 +2069,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
       tlSel = null;
       $$('#tlChips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
       renderTimeline();
+      return;
+    }
+
+    b = t.closest('[data-dict-era]');
+    if (b) {
+      ev.preventDefault();
+      dictEra = b.getAttribute('data-dict-era');
+      renderDict();
       return;
     }
 
