@@ -37,11 +37,12 @@ AI 대전·13단계 도장깨기가 끝나면 앱 안의 체스 엔진만으로(
   - L5 2인 대전: 잠금 0, 턱시도·클래식 마블 선택, 내 편 자유.
   - L6 친구 대전: 잠금 0, 페르시안 선택.
   - L7 13단계 2단계 도전은 치즈 상대로 정상 시작.
+- `verify_live.py` **13/13 PASS** — 배포본(github.io) 실측: index.html v39·공개본 🧪 0·서비스워커 `cat-chess-v39`·홈 스승님 타일·0판 안내·리포트 열림·AI 상대 14종 잠금(기본 삼색이)·미해금 차단·2인 전부 열림·실대국 결과 카드(`4수째 Qxf7+ 대신 Nc3로 … 퀸을 지킬 수 있었어요!`)·콘솔 오류 0.
 - `verify_offline_v39.py` **9/9 PASS** — 서비스워커 `cat-chess-v39` 프리캐시 34개, 비행기모드 새로고침 후 앱·홈·리포트·대국 분석 모두 동작, 콘솔 오류 0.
 
 ## 파일
 
 - 앱: `cat-chess/index.html` · `cat-chess/sw.js`(`cat-chess-v39`) · `index.html`(허브 카드 문구)
 - 미니앱: `mini-apps/cat-chess/index.html` (공개본 + 🧪 두 블록, `sync_mini.py` 로 동기화)
-- QA: `qa/chess-v39-20261218/{verify_v39,verify_v39b,verify_offline_v39}.py` · `results-v39*.json` · `shots/*.jpg`
+- QA: `qa/chess-v39-20261218/{verify_v39,verify_v39b,verify_offline_v39,verify_live}.py` · `results-v39*.json`·`results-offline.json`·`results-live.json` · `shots/*.jpg`(라이브 `live-*.jpg` 포함)
 - 스크린샷(원본 PNG): `/workspace/work/cat-chess-v39/shots/`
