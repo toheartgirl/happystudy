@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>초등 공부방</title>
-<meta name="description" content="초등 공부방 — 2022 개정 교육과정 초1~초6 전과목. 초1·초2(국어·수학·통합교과), 초3~초6(국어·수학·사회·과학·도덕·음악·미술·체육, 초5~6 실과 포함 9과목) 교과서 단원, 읽기 지문 74편, 수학 71단원 개념 애니메이션과 문제 생성기, 패밀리 앱 양방향 연동. 설치해서 오프라인에서도 공부해요.">
+<meta name="description" content="초등 공부방 — 2022 개정 교육과정 초1~초6 전과목. 187단원 개념 한눈에 보기 그림 카드와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 74편, 부모님 확인을 거친 공식 과학 자료, 패밀리 앱 양방향 연동. 설치해서 오프라인에서도 공부해요.">
 <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1208,6 +1208,8 @@
 }
 .concept-mini:active{transform:scale(.97)}
 .unit-card.unit-focus{outline:3px solid #F29A4A;outline-offset:1px}
+.unit-cell.unit-focus .unit-card{outline:3px solid #F29A4A;outline-offset:1px}
+.unit-cell.unit-focus .concept-mini{outline:2px solid #F29A4A;outline-offset:1px}
 
 /* 개념 화면 */
 #screen-concept .narrow{padding-bottom:6px}
@@ -1340,6 +1342,87 @@
 }
 #linkBar .link-back:active{transform:scale(.97)}
 #quizConceptBtn{padding:7px 9px;font-size:11px;flex:none}
+
+/* =========================================================
+   홈스쿨 v9 — 개념 그림 카드 · 실험 애니메이션 · 활동 미션 · 공식 자료
+   ========================================================= */
+
+/* 개념 화면 안의 추가 블록 */
+#hcExtra{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.hc-block{
+  background:var(--cp-paper,#FFFDF8);border:1px solid var(--cp-line,#EADCC8);border-radius:20px;
+  padding:11px 11px 12px;box-shadow:0 14px 26px -24px rgba(74,52,35,.5);
+}
+.hc-sec-head{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.hcs-ic{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#FFF4E2;border:1px solid #F0D9B8}
+.hcs-tx{min-width:0;flex:1}
+.hcs-tx b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14px;color:#3B2A1E;line-height:1.2}
+.hcs-tx i{display:block;font-style:normal;margin-top:2px;font-size:10px;line-height:1.3;color:#8A7B6C}
+.hcs-cnt{flex:none;border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:800;color:#1E7A6E;background:#EAF5F2;border:1px solid #C9E6DF}
+
+/* ---------- 그림 카드 표 (V.tbl) ---------- */
+.vc-tbl{width:calc(100% - 22px);max-width:296px;margin:10px auto;background:#fff;border:1px solid var(--cp-line,#EADCC8);border-radius:14px;overflow:hidden;box-shadow:0 10px 20px -16px rgba(74,52,35,.6)}
+.vc-tbl-c{padding:8px 10px;font-family:Jua,Pretendard,sans-serif;font-size:12px;color:#3B2A1E;text-align:center;background:linear-gradient(135deg,#FFF3DC,#EAF5F2);border-bottom:1px solid var(--cp-line,#EADCC8)}
+.vc-tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
+.vc-tbl th,.vc-tbl td{padding:6px 6px;font-size:10px;line-height:1.3;text-align:center;color:#4A3A2A;border-bottom:1px solid #F3EADB;border-right:1px solid #F7F0E4;word-break:keep-all}
+.vc-tbl th:last-child,.vc-tbl td:last-child{border-right:0}
+.vc-tbl th{font-weight:800;color:#8A7B6C;background:#FCF7EE;font-size:9.5px}
+.vc-tbl tr:last-child td{border-bottom:0}
+
+/* ---------- 홈스쿨 활동 미션 ---------- */
+.mission-list{display:flex;flex-direction:column;gap:7px}
+.mission-item{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
+  border:1px solid #EADCC8;background:#FFFDF8;border-radius:14px;padding:9px 10px;transition:all .15s;
+}
+.mission-item:active{transform:scale(.99)}
+.mission-item .mi-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:#F7F1E6;border:1px solid #EFE2CE}
+.mission-item .mi-tx{min-width:0;flex:1}
+.mission-item .mi-tx b{display:block;font-size:12px;font-weight:800;color:#3B2A1E;line-height:1.3;word-break:keep-all}
+.mission-item .mi-tx i{display:block;font-style:normal;margin-top:2px;font-size:10px;line-height:1.4;color:#7A6A58;word-break:keep-all}
+.mission-item .mi-chk{flex:none;width:22px;height:22px;border-radius:8px;border:1.5px solid #DCCDB8;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+.mission-item.done{background:#EFF8F4;border-color:#BFE3D6}
+.mission-item.done .mi-ic{background:#E1F2EA;border-color:#C3E5D8}
+.mission-item.done .mi-chk{background:#2F9E8F;border-color:#2F9E8F}
+.mission-item.done .mi-tx b{color:#1E7A6E}
+
+/* ---------- 실험 · 관찰 애니메이션 ---------- */
+.lab-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.lab-tab{
+  flex:none;border:1px solid #EADCC8;background:#FFFDF8;color:#6A5A48;border-radius:99px;
+  padding:6px 10px;font-size:10.5px;font-weight:800;font-family:Jua,Pretendard,sans-serif;cursor:pointer;white-space:nowrap;
+}
+.lab-tab.on{background:linear-gradient(135deg,#2F9E8F,#238074);color:#fff;border-color:#238074;box-shadow:0 6px 12px -8px rgba(35,128,116,.8)}
+.lab-stage{
+  margin-top:8px;border-radius:16px;overflow:hidden;display:grid;place-items:center;min-height:190px;
+  background:radial-gradient(circle at 25% 12%,#FFFDF4,#EFF7F5 70%,#E9F2FA);border:1px solid #E2EFE9;
+}
+.lab-stage .lab-sv{width:100%;height:auto;display:block;max-height:216px}
+.lab-obs{margin:8px 2px 0;font-size:11px;line-height:1.5;color:#5A4A3A;word-break:keep-all}
+.lab-obs b{color:#1E7A6E;font-size:10px;margin-right:4px}
+.lab-next{
+  margin-top:8px;width:100%;border:0;border-radius:13px;padding:10px;cursor:pointer;
+  font-family:Jua,Pretendard,sans-serif;font-size:12.5px;color:#fff;background:linear-gradient(135deg,#2F9E8F,#238074);
+  box-shadow:0 10px 18px -12px rgba(35,128,116,.9);
+}
+.lab-next:active{transform:scale(.99)}
+
+/* ---------- 공식 과학 자료 ---------- */
+.ext-list{display:flex;flex-direction:column;gap:7px}
+.ext-item{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
+  border:1px solid #E3EDF6;background:#F7FBFF;border-radius:14px;padding:9px 10px;
+}
+.ext-item:active{transform:scale(.99)}
+.ext-tx{min-width:0;flex:1}
+.ext-tx b{display:block;font-size:11.5px;font-weight:800;color:#2C4A66;line-height:1.3}
+.ext-tx i{display:block;font-style:normal;margin-top:1px;font-size:9.5px;color:#6A7F92}
+.ext-go{flex:none;font-size:9.5px;font-weight:800;color:#2C6E9E;background:#E7F1FA;border:1px solid #CFE3F2;border-radius:99px;padding:3px 8px}
+
+/* 개념 히어로 — 수학 외 교과 */
+.concept-hero.hc-hero{background:linear-gradient(135deg,#F1F8F5,#FFF6E8 60%,#F3EEFB);border-color:#D8E7DF}
+.concept-hero.hc-hero .concept-launch{background:linear-gradient(135deg,#2F9E8F,#238074);box-shadow:0 8px 14px -8px rgba(35,128,116,.8)}
+.concept-mini.hc{background:#FFF4E2;border-color:#F0D9B8;color:#B4691F}
 
 </style>
 <!--hj-test-remote-core-->
@@ -1573,7 +1656,7 @@
         <span class="ts-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="#4A2400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </span>
     </button>
-    <p class="ts-foot">초1~초6 전과목 · 수학 71단원 개념 애니메이션 · 국어 읽기 지문 74편 · 칭찬 도장판</p>
+    <p class="ts-foot">초1~초6 전과목 · 개념 카드 187단원 · 수학 71단원 애니메이션 · 과학 실험 37장면 · 칭찬 도장판</p>
   </div>
 </section>
 
@@ -1685,7 +1768,7 @@
   </section>
 
   <!-- ========== 수학 개념 애니메이션 ========== -->
-  <section id="screen-concept" class="screen screen-pad" hidden aria-label="수학 개념 애니메이션">
+  <section id="screen-concept" class="screen screen-pad" hidden aria-label="개념 학습">
     <div class="narrow">
       <div class="quiz-top concept-topbar">
         <button id="conceptBack" class="icon-btn" type="button" aria-label="단원 목록으로 돌아가기">
@@ -1710,6 +1793,12 @@
         <button id="conceptNext" class="primary" type="button">다음 단계 →</button>
         <button id="conceptReplay" class="ghost" type="button">↻ 다시 보기</button>
         <button id="conceptQuiz" class="concept-quiz-btn" type="button">문제 풀러 가기 →</button>
+      </div>
+      <!-- 개념 한눈에 보기 카드에서만: 🧪 실험 애니메이션 · ✍️ 홈스쿨 미션 · 🔗 공식 자료 -->
+      <div id="hcExtra" hidden>
+        <div id="hcLab" class="hc-block" hidden></div>
+        <div id="hcMission" class="hc-block" hidden></div>
+        <div id="hcExt" class="hc-block" hidden></div>
       </div>
     </div>
   </section>
@@ -13312,6 +13401,2104 @@ var MATH_CONCEPTS = {
 };
 
 /* =========================================================
+   개념 한눈에 보기 — 그림 카드 빌더 (전 과목 공용, 320×210)
+   모든 카드는 SVG 도해 · 비교 도식 · 표 · 흐름 · 순환으로 직접 그립니다.
+   ========================================================= */
+var VC = {
+  ink: '#3B2A1E', soft: '#8A7B6C', line: '#EADCC8', paper: '#FFFDF8',
+  orange: '#E8893A', teal: '#2F9E8F', blue: '#3F7FD9', pink: '#E05B7A', purple: '#8B63C7',
+  green: '#5BA85A', yellow: '#F2B632', red: '#DD5A4A',
+  cream: '#FFF4E2', mint: '#E3F4EF', sky: '#E6F0FC', rose: '#FCE8EC', lilac: '#EFE8FA', sand: '#FBF0DC'
+};
+var VTONE = { teal: '#2F9E8F', orange: '#E8893A', blue: '#3F7FD9', green: '#5BA85A', purple: '#8B63C7', pink: '#E05B7A', red: '#DD5A4A', yellow: '#C99000' };
+var VBG = { teal: '#E3F4EF', orange: '#FFF0DF', blue: '#E6F0FC', green: '#EAF6E8', purple: '#EFE8FA', pink: '#FCE8EC', red: '#FBE7E4', yellow: '#FBF3D8' };
+function vTone(t) { return VTONE[t] || VTONE.teal; }
+function vBg(t) { return VBG[t] || VBG.teal; }
+function vCaption(t) { return t ? '<span class="c-caption">' + esc(t) + '</span>' : ''; }
+function vSvg(inner) {
+  return '<svg class="cv" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + '</svg>';
+}
+function vTxt(x, y, txt, size, fill, anchor, cls, delay) {
+  return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 11) + '" fill="' + (fill || VC.ink) + '"' +
+    (anchor ? ' text-anchor="' + anchor + '"' : '') + (cls ? ' class="' + cls + '"' : '') +
+    (delay !== undefined ? ' style="--d:' + delay + 's"' : '') + '>' + esc(txt) + '</text>';
+}
+function vEm(x, y, em, size, cls, delay) {
+  return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 24) + '" text-anchor="middle"' +
+    (cls ? ' class="' + cls + '"' : '') + (delay !== undefined ? ' style="--d:' + delay + 's"' : '') + '>' + em + '</text>';
+}
+function vLines(txt, n) {
+  var lines = [], cur = '', words = String(txt).split(' ');
+  for (var i = 0; i < words.length; i++) {
+    var cand = cur ? cur + ' ' + words[i] : words[i];
+    if (cand.length > n && cur) { lines.push(cur); cur = words[i]; } else { cur = cand; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+/* 여러 줄 글 — max글자 수마다 줄바꿈 */
+function vWrap(x, y, txt, size, fill, anchor, maxCh, lineH, cls, delay) {
+  var lines = vLines(txt, maxCh || 12), out = '', d = delay || 0;
+  for (var j = 0; j < lines.length; j++) {
+    out += '<text x="' + x + '" y="' + (y + j * (lineH || (size + 3))) + '" font-size="' + size + '" fill="' + (fill || VC.ink) + '"' +
+      (anchor ? ' text-anchor="' + anchor + '"' : '') + (cls ? ' class="' + cls + '"' : '') +
+      ' style="--d:' + (d + j * 0.08).toFixed(2) + 's">' + esc(lines[j]) + '</text>';
+  }
+  return out;
+}
+function vArrow(x1, x2, y, tone, d) {
+  var c = vTone(tone || 'orange');
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - 7) + '" y2="' + y + '" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round" class="a-fade" style="--d:' + (d || 0) + 's"/>' +
+    '<polygon points="' + x2 + ',' + y + ' ' + (x2 - 8) + ',' + (y - 5) + ' ' + (x2 - 8) + ',' + (y + 5) + '" fill="' + c + '" class="a-fade" style="--d:' + (d || 0) + 's"/>';
+}
+function vEmTitle(str) {
+  var s = String(str).trim();
+  var m = s.match(/^([^\sA-Za-z0-9가-힣]+)\s+(.*)$/);
+  if (!m) return { em: '', t: s };
+  return { em: m[1], t: m[2] };
+}
+
+var V = {};
+
+/* ---------- 1. 흐름 (3~4단계) : '🐣 알 > 🐛 애벌레 > 🦋 나비' ---------- */
+V.flow = function (str, cap, tone) {
+  var its = String(str).split('>').map(function (s) { return s.trim(); }).filter(Boolean);
+  var n = its.length, gap = 14, x0 = 10, w = (300 - gap * (n - 1)) / n, out = '';
+  var tn = tone || 'teal';
+  its.forEach(function (it, i) {
+    var h = vEmTitle(it), x = x0 + i * (w + gap), d = (i * 0.14).toFixed(2);
+    out += '<g class="a-rise" style="--d:' + d + 's">';
+    out += '<rect x="' + x + '" y="44" width="' + w + '" height="112" rx="16" fill="' + VC.paper + '" stroke="' + VC.line + '" stroke-width="1.6"/>';
+    out += '<rect x="' + (x + 5) + '" y="49" width="' + (w - 10) + '" height="17" rx="8.5" fill="' + vBg(tn) + '"/>';
+    out += vTxt(x + w / 2, 61, (i + 1) + '단계', 8.5, vTone(tn), 'middle', 'ts');
+    if (h.em) {
+      out += vEm(x + w / 2, 104, h.em, n > 3 ? 24 : 28);
+      out += vWrap(x + w / 2, 127, h.t, 9.5, VC.ink, 'middle', Math.max(4, Math.floor(w / 9.6)), 12, 't');
+    } else {
+      out += vWrap(x + w / 2, 100, h.t, 10.5, VC.ink, 'middle', Math.max(4, Math.floor(w / 9)), 14, 't');
+    }
+    out += '</g>';
+    if (i < n - 1) out += vArrow(x + w + 2, x + w + gap + 1, 100, tn, (i * 0.14 + 0.12).toFixed(2));
+  });
+  out += vTxt(160, 182, '차례대로 이어지는 모습을 눈으로 따라가 보세요', 9, VC.soft, 'middle', 'ts a-fade', 0.5);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 2. 비교 (두 쪽) : '🐟 물고기|아가미로 숨' ---------- */
+V.vs = function (a, b, cap, toneA, toneB) {
+  var pa = String(a).split('|'), pb = String(b).split('|');
+  var ha = vEmTitle(pa[0]), hb = vEmTitle(pb[0]);
+  var out = '';
+  [[ha, pa[1] || '', 10, toneA || 'blue'], [hb, pb[1] || '', 170, toneB || 'orange']].forEach(function (p, i) {
+    var h = p[0], det = p[1], x = p[2], tn = p[3], d = (i * 0.16).toFixed(2);
+    out += '<g class="a-rise" style="--d:' + d + 's">';
+    out += '<rect x="' + x + '" y="46" width="140" height="128" rx="18" fill="' + VC.paper + '" stroke="' + VC.line + '" stroke-width="1.6"/>';
+    out += '<path d="M' + x + ' 64 a18 18 0 0 1 18 -18 h104 a18 18 0 0 1 18 18 v16 h-140 z" fill="' + vBg(tn) + '"/>';
+    out += vEm(x + 22, 63, h.em, 19);
+    out += vWrap(x + 38, 56, h.t, 10.5, vTone(tn), 'start', 9, 12);
+    var bl = String(det).split(';').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (bl.length > 1) {
+      var by = 98;
+      bl.slice(0, 4).forEach(function (b) {
+        out += vTxt(x + 13, by, '·', 10, vTone(tn), 'start', 't');
+        out += vWrap(x + 22, by, b, 9.3, VC.ink, 'start', 11, 12);
+        by += 20;
+      });
+    } else {
+      out += vWrap(x + 12, 108, det, 10, VC.ink, 'start', 13, 15);
+    }
+    out += '</g>';
+  });
+  out += '<rect x="146" y="28" width="28" height="18" rx="9" fill="#fff" stroke="' + VC.line + '" stroke-width="1.4" class="a-pop" style="--d:.3s"/>';
+  out += vTxt(160, 41, 'VS', 9, VC.soft, 'middle', 'ts');
+  out += vTxt(160, 186, '서로 무엇이 같고 무엇이 다를까요?', 9, VC.soft, 'middle', 'ts a-fade', 0.55);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 3. 핵심 한 줄 ---------- */
+V.key = function (big, sub, cap, tone) {
+  var tn = tone || 'orange', out = '';
+  out += '<defs><linearGradient id="vkg' + tn + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="' + vBg(tn) + '"/></linearGradient></defs>';
+  out += '<rect x="16" y="42" width="288" height="118" rx="24" fill="url(#vkg' + tn + ')" stroke="' + vTone(tn) + '" stroke-opacity=".35" stroke-width="1.6" class="a-pop" style="--d:0s"/>';
+  out += vEm(34, 36, '📌', 14, 'a-bob', 0.3);
+  out += vEm(286, 36, '💡', 14, 'a-bob', 0.45);
+  out += vWrap(160, 92, big, 18, vTone(tn), 'middle', 15, 24, 't a-fade', 0.1);
+  if (sub) out += vWrap(160, 130, sub, 10, VC.ink, 'middle', 28, 14, 'ts a-fade', 0.25);
+  out += vTxt(160, 184, '이 한 문장은 꼭 기억해 두세요', 9, VC.soft, 'middle', 'ts a-fade', 0.6);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 4. 순환 : '🌱 싹 > 🌿 자람 > 🌸 꽃 > 🍎 열매' ---------- */
+V.cyc = function (str, cap, tone) {
+  var its = String(str).split('>').map(function (s) { return s.trim(); }).filter(Boolean);
+  var n = its.length, cx = 160, cy = 100, rx = 96, ry = 54, out = '', tn = tone || 'green';
+  out += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + vTone(tn) + '" stroke-opacity=".25" stroke-width="1.6" stroke-dasharray="4 6" class="a-fade"/>';
+  its.forEach(function (it, i) {
+    var ang = (-90 + i * (360 / n)) * Math.PI / 180;
+    var x = cx + Math.cos(ang) * rx, y = cy + Math.sin(ang) * ry;
+    var h = vEmTitle(it);
+    out += '<g class="a-pop" style="--d:' + (i * 0.14).toFixed(2) + 's">';
+    out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="22" fill="#fff" stroke="' + vTone(tn) + '" stroke-opacity=".45" stroke-width="1.8"/>';
+    out += vEm(x.toFixed(1), (y + 7).toFixed(1), h.em, 19);
+    out += vTxt(x.toFixed(1), (y + 34).toFixed(1), h.t, 9, VC.ink, 'middle', 't');
+    out += '</g>';
+  });
+  for (var k = 0; k < n; k++) {
+    var a1 = (-90 + (k + 0.5) * (360 / n)) * Math.PI / 180;
+    var px = cx + Math.cos(a1) * rx, py = cy + Math.sin(a1) * ry;
+    out += '<polygon points="' + (px + 6).toFixed(1) + ',' + py.toFixed(1) + ' ' + (px - 5).toFixed(1) + ',' + (py - 4).toFixed(1) + ' ' + (px - 5).toFixed(1) + ',' + (py + 4).toFixed(1) + '" fill="' + vTone(tn) + '" transform="rotate(' + ((a1 * 180 / Math.PI) + 90).toFixed(1) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')" class="a-fade" style="--d:' + (0.55 + k * 0.1) + 's"/>';
+  }
+  out += vTxt(160, 182, '끝없이 돌고 돌아요', 9, VC.soft, 'middle', 'ts a-fade', 0.6);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 5. 마인드맵 : '🧠 뇌|감정,생각,기억,판단' ---------- */
+V.mind = function (center, arms, cap, tone) {
+  var h = vEmTitle(center);
+  var list = String(arms).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6);
+  var n = list.length, out = '', cx = 160, cy = 104, tn = tone || 'purple';
+  var pos = n <= 2 ? [[62, cy], [258, cy]]
+    : n === 3 ? [[62, cy - 26], [62, cy + 26], [258, cy]]
+      : n === 4 ? [[62, cy - 30], [62, cy + 30], [258, cy - 30], [258, cy + 30]]
+        : n === 5 ? [[62, cy - 34], [62, cy + 34], [258, cy - 34], [258, cy + 34], [160, cy - 58]]
+          : [[62, cy - 34], [62, cy + 34], [258, cy - 34], [258, cy + 34], [160, cy - 58], [160, cy + 58]];
+  list.forEach(function (it, i) {
+    var x = pos[i][0], y = pos[i][1], d = (0.22 + i * 0.08).toFixed(2);
+    out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="' + vTone(tn) + '" stroke-opacity=".3" stroke-width="1.4" class="a-fade" style="--d:' + d + 's"/>';
+    out += '<g class="a-pop" style="--d:' + d + 's">';
+    out += '<rect x="' + (x - 44) + '" y="' + (y - 12) + '" width="88" height="24" rx="12" fill="#fff" stroke="' + vTone(tn) + '" stroke-opacity=".4" stroke-width="1.4"/>';
+    out += vTxt(x, y + 4, it, 9, VC.ink, 'middle', 't');
+    out += '</g>';
+  });
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="32" fill="' + vBg(tn) + '" stroke="' + vTone(tn) + '" stroke-opacity=".5" stroke-width="2" class="a-pop" style="--d:.05s"/>';
+  out += vEm(cx, cy + 2, h.em, 20);
+  out += vTxt(cx, cy + 20, h.t, 9.5, vTone(tn), 'middle', 't');
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 6. 이름표 붙인 그림 : V.labeled('🌳 나무', '잎:광합성,줄기:물길,뿌리:흡수') ---------- */
+V.labeled = function (center, labels, cap, tone) {
+  var h = vEmTitle(center);
+  var list = String(labels).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+  var out = '', cx = 74, cy = 104, tn = tone || 'green';
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="47" fill="' + vBg(tn) + '" opacity=".8" class="a-pop" style="--d:0s"/>';
+  out += vEm(cx, cy + 14, h.em, 42, 'a-bob');
+  if (h.t) out += vTxt(cx, cy + 36, h.t, 9, VC.soft, 'middle', 'ts');
+  var step = list.length > 1 ? Math.min(42, 116 / (list.length - 1)) : 0;
+  list.forEach(function (it, i) {
+    var p = it.split(':'), nm = p[0], ds = p[1] || '';
+    var y = (list.length === 1 ? cy : 52 + i * step);
+    var d = (0.18 + i * 0.12).toFixed(2);
+    out += '<path d="M' + (cx + 34) + ' ' + (cy - 14 + i * 10) + ' Q 136 ' + y + ' 147 ' + y + '" fill="none" stroke="' + vTone(tn) + '" stroke-opacity=".45" stroke-width="1.4" class="a-fade" style="--d:' + d + 's"/>';
+    out += '<circle cx="147" cy="' + y + '" r="2.8" fill="' + vTone(tn) + '" class="a-pop" style="--d:' + d + 's"/>';
+    out += '<g class="a-slide-r" style="--d:' + d + 's">';
+    out += vTxt(155, y - 1, nm, 10, vTone(tn), 'start', 't');
+    if (ds) out += vTxt(155, y + 13, ds, 8.6, VC.ink, 'start', 'ts');
+    out += '</g>';
+  });
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 7. 표 ---------- */
+V.tbl = function (o) {
+  var head = o.h || [], rows = o.r || [], out = '';
+  out += '<div class="vc-tbl">' + (o.c ? '<div class="vc-tbl-c">' + esc(o.c) + '</div>' : '') + '<table>';
+  if (head.length) out += '<tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>';
+  rows.forEach(function (r) {
+    out += '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+  });
+  out += '</table></div>';
+  return vCaption(o.cap) + out;
+};
+
+/* ---------- 8. 해요 / 하지 않아요 ---------- */
+V.dodont = function (doS, dontS, cap) {
+  var a = String(doS).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  var b = String(dontS).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  var out = '';
+  [[a, 10, '#2F9E8F', '#E3F4EF', '✔️ 꼭 해요'], [b, 170, '#DD5A4A', '#FBE7E4', '✘️ 하지 않아요']].forEach(function (p, i) {
+    var list = p[0], x = p[1], tn = p[2], bg = p[3], title = p[4];
+    out += '<g class="a-rise" style="--d:' + (i * 0.2) + 's">';
+    out += '<rect x="' + x + '" y="40" width="140" height="132" rx="16" fill="' + bg + '" stroke="' + tn + '" stroke-opacity=".25" stroke-width="1.5"/>';
+    out += vTxt(x + 12, 60, title, 10, tn, 'start', 't');
+    var y = 82;
+    list.slice(0, 4).forEach(function (it) {
+      var ls = vLines(it, 12);
+      out += vWrap(x + 12, y, '· ' + it, 9, VC.ink, 'start', 12, 12);
+      y += ls.length * 12 + 5;
+    });
+    out += '</g>';
+  });
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 9. 쌓인 층 ---------- */
+V.layers = function (str, cap, tone) {
+  var list = String(str).split('>').map(function (s) { return s.trim(); }).filter(Boolean);
+  var out = '', n = list.length, h = Math.min(32, 124 / n), top = 44;
+  list.forEach(function (it, i) {
+    var y = top + i * (h + 4), p = vEmTitle(it);
+    var col = ['#EAF6E8', '#E3F4EF', '#E6F0FC', '#FFF0DF', '#EFE8FA'][i % 5];
+    out += '<g class="a-drop" style="--d:' + (i * 0.15).toFixed(2) + 's">';
+    out += '<rect x="24" y="' + y + '" width="248" height="' + h + '" rx="10" fill="' + col + '" stroke="' + vTone(tone || 'blue') + '" stroke-opacity=".2"/>';
+    out += vEm(44, y + h * 0.66, p.em, Math.min(19, h * 0.6));
+    out += vTxt(62, y + h * 0.64, p.t, 9.5, VC.ink, 'start', 't');
+    out += '</g>';
+  });
+  out += vTxt(160, 190, '아래에서 위로 차곡차곡 쌓여요', 9, VC.soft, 'middle', 'ts a-fade', 0.6);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 10. 네 칸 (분류·계절·사분면) : '🍁 봄,☀️ 여름,🍂 가을,❄️ 겨울' ---------- */
+V.quad = function (str, cap, tone) {
+  var list = String(str).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+  var out = '';
+  [[10, 42], [170, 42], [10, 120], [170, 120]].forEach(function (p, i) {
+    var it = list[i]; if (!it) return;
+    var h = vEmTitle(it), x = p[0], y = p[1];
+    out += '<g class="a-pop" style="--d:' + (i * 0.12).toFixed(2) + 's">';
+    out += '<rect x="' + x + '" y="' + y + '" width="140" height="70" rx="14" fill="' + VC.paper + '" stroke="' + VC.line + '" stroke-width="1.5"/>';
+    out += vEm(x + 26, y + 45, h.em, 22);
+    out += vWrap(x + 46, y + 32, h.t, 9.5, VC.ink, 'start', 8, 12, 't');
+    out += '</g>';
+  });
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 11. 큰 낱말 (수치·정의) ---------- */
+V.num = function (big, sub, cap, tone) {
+  var tn = tone || 'blue', out = '';
+  out += '<rect x="26" y="44" width="268" height="116" rx="22" fill="' + vBg(tn) + '" stroke="' + vTone(tn) + '" stroke-opacity=".3" stroke-width="1.6" class="a-pop" style="--d:0s"/>';
+  out += vWrap(160, 100, big, 24, vTone(tn), 'middle', 13, 28, 't');
+  if (sub) out += vWrap(160, 136, sub, 10, VC.ink, 'middle', 26, 14, 'ts');
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 12. 대사 카드 (인물의 말·감정) ---------- */
+V.say = function (line, who, cap, tone) {
+  var out = '', tn = tone || 'pink';
+  out += '<g class="a-pop" style="--d:0s">';
+  out += '<path d="M28 48 h264 a14 14 0 0 1 14 14 v56 a14 14 0 0 1 -14 14 h-146 l-24 20 v-20 h-94 a14 14 0 0 1 -14 -14 v-56 a14 14 0 0 1 14 -14 z" fill="' + vBg(tn) + '" stroke="' + vTone(tn) + '" stroke-opacity=".35" stroke-width="1.6"/>';
+  out += vWrap(160, 88, line, 10, VC.ink, 'middle', 24, 15);
+  out += '</g>';
+  if (who) { out += vEm(44, 178, who, 18, 'a-bob', 0.4); out += vTxt(60, 172, '이야기 속 인물의 마음', 9, VC.soft, 'start', 'ts a-fade', 0.5); }
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 13. 나무 분류 ---------- */
+V.tree = function (root, kids, cap, tone) {
+  var h = vEmTitle(root), tn = tone || 'green';
+  var list = String(kids).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+  var out = '', w = (280 - (list.length - 1) * 10) / list.length;
+  out += '<rect x="105" y="36" width="110" height="34" rx="12" fill="' + vBg(tn) + '" stroke="' + vTone(tn) + '" stroke-opacity=".4" stroke-width="1.5" class="a-pop" style="--d:0s"/>';
+  out += vEm(126, 60, h.em, 15);
+  out += vTxt(142, 59, h.t, 10, vTone(tn), 'start', 't');
+  out += '<line x1="160" y1="70" x2="160" y2="84" stroke="' + vTone(tn) + '" stroke-opacity=".4" stroke-width="1.5" class="a-fade" style="--d:.1s"/>';
+  out += '<line x1="' + (10 + w / 2) + '" y1="84" x2="' + (290 - w / 2) + '" y2="84" stroke="' + vTone(tn) + '" stroke-opacity=".4" stroke-width="1.5" class="a-fade" style="--d:.15s"/>';
+  list.forEach(function (it, i) {
+    var k = vEmTitle(it), x = 10 + i * (w + 10);
+    out += '<line x1="' + (x + w / 2) + '" y1="84" x2="' + (x + w / 2) + '" y2="96" stroke="' + vTone(tn) + '" stroke-opacity=".4" stroke-width="1.5" class="a-fade" style="--d:' + (0.2 + i * 0.08) + 's"/>';
+    out += '<g class="a-rise" style="--d:' + (0.24 + i * 0.1).toFixed(2) + 's">';
+    out += '<rect x="' + x + '" y="96" width="' + w + '" height="62" rx="12" fill="#fff" stroke="' + VC.line + '" stroke-width="1.4"/>';
+    if (k.em) {
+      out += vEm(x + w / 2, 124, k.em, 18);
+      out += vWrap(x + w / 2, 144, k.t, 9, VC.ink, 'middle', Math.max(4, Math.floor(w / 9.6)), 10);
+    } else {
+      out += vWrap(x + w / 2, 130, k.t, 10, VC.ink, 'middle', Math.max(4, Math.floor(w / 10)), 12);
+    }
+    out += '</g>';
+  });
+  out += vTxt(160, 180, '뜻이나 성질에 따라 갈래를 나눠요', 9, VC.soft, 'middle', 'ts a-fade', 0.55);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* ---------- 14. 두 낱말 잇기 (원인 → 결과 등) ---------- */
+V.cause = function (a, b, cap, tone) {
+  var ha = vEmTitle(a), hb = vEmTitle(b), out = '', tn = tone || 'orange';
+  out += '<g class="a-slide" style="--d:0s">';
+  out += '<rect x="14" y="58" width="132" height="92" rx="16" fill="' + VC.paper + '" stroke="' + VC.line + '" stroke-width="1.6"/>';
+  out += vEm(80, 96, ha.em, 22);
+  out += vWrap(80, 122, ha.t, 9.5, VC.ink, 'middle', 12, 11);
+  out += '</g>';
+  out += vArrow(150, 172, 104, tn, 0.3);
+  out += vTxt(160, 88, '그래서', 9, vTone(tn), 'middle', 'ts a-fade', 0.3);
+  out += '<g class="a-slide-r" style="--d:.35s">';
+  out += '<rect x="174" y="58" width="132" height="92" rx="16" fill="' + vBg(tn) + '" stroke="' + vTone(tn) + '" stroke-opacity=".3" stroke-width="1.6"/>';
+  out += vEm(240, 96, hb.em, 22);
+  out += vWrap(240, 122, hb.t, 9.5, VC.ink, 'middle', 12, 11);
+  out += '</g>';
+  out += vTxt(160, 176, '까닭과 결과를 이어서 생각해요', 9, VC.soft, 'middle', 'ts a-fade', 0.6);
+  return vCaption(cap) + vSvg(out);
+};
+
+/* =========================================================
+   개념 한눈에 보기 · 홈스쿨 활동 미션 — 국어(초1~6) · 통합교과(초1~2)
+   ========================================================= */
+var HC = {};
+function hcAdd(g, id, n, st, ms) { HC['g' + g + ':' + id] = { n: n, st: st, m: ms }; }
+function S(t, s, v) { return { t: t, s: s, v: v }; }
+function M(k, t, d) { return { k: k, t: t, d: d }; }
+
+/* ================= 초1 국어 ================= */
+hcAdd(1, 'g1read', '읽기 · 짧은 글', [
+  S('이야기의 차례', '이야기는 처음, 가운데, 끝의 차례로 이어져요. 처음에는 누가 나오는지, 끝에는 어떻게 되었는지 살펴보아요.', V.flow('📖 처음 > 🔎 가운데 > 🌟 끝', '이야기의 짜임', 'pink')),
+  S('이야기 속 알맹이', '글을 읽으며 누가, 언제, 어디서, 무엇을 했는지 찾으면 줄거리가 보여요.', V.mind('📖 이야기', '누가,언제,어디서,무엇을', '찾아야 할 것', 'pink')),
+  S('질문하며 읽어요', '물음표를 마음에 품고 읽으면 그냥 지나치던 내용도 눈에 들어와요.', V.key('누가? 왜? 어떻게?', '읽으면서 스스로 물어보세요', '읽기 태도', 'orange'))
+], [M('write', '내가 읽은 책 소개 카드', '책 제목, 처음-가운데-끝을 한 줄씩 써서 가족에게 소개해 보세요.'),
+  M('talk', '질문 세 가지', '부모님께 읽어 주고, 서로 질문을 세 가지씩 물어보세요.')]);
+
+hcAdd(1, 'g1jamo', '자모와 소리', [
+  S('자음과 모음', '자음은 목소리가 막히며 나는 소리(ㄱ, ㄴ, ㅁ), 모음은 목소리가 막히지 않는 소리(ㅏ, ㅓ, ㅗ)예요.', V.tbl({ c: '글자의 두 갈래', h: ['종류', '예'], r: [['자음', 'ㄱ · ㄴ · ㅁ · ㅅ'], ['모음', 'ㅏ · ㅓ · ㅗ · ㅜ']] }, '자모 살펴보기')),
+  S('두 소리가 만나 글자', '첫소리 자음과 가운뎃소리 모음이 만나 한 글자가 되어요.', V.flow('ㅅ + ㅏ > 사', '글자 만드는 법', 'teal')),
+  S('받침까지 있으면', '받침이 있으면 소리가 막혀 끝나요. 사와 상은 다르게 들려요.', V.labeled('🔤 강', '첫소리:ㄱ,가운뎃소리:ㅏ,받침:ㅇ', '받침 알아보기', 'teal'))
+], [M('make', '자모 카드 만들기', '자음 카드와 모음 카드를 만들어 붙여 보고, 소리 내어 읽어 보세요.'),
+  M('observe', '받침 찾기', '집 안 물건 이름 5개를 말해 보고 받침을 찾아보세요.')]);
+
+hcAdd(1, 'g1word', '기초 낱말', [
+  S('낱말에도 뜻이 있어요', '낱말은 무엇을 가리키는지가 있어요. 사과는 빨갛고 둥근 과일을 가리켜요.', V.labeled('🍎 사과', '빛깔:빨강,모양:둥근 모양,맛:달콤', '낱말과 뜻', 'red')),
+  S('비슷한 말과 반대말', '기쁘다-즐겁다처럼 뜻이 비슷한 말이, 크다-작다처럼 뜻이 반대인 말이 있어요.', V.vs('😊 비슷한 말|기쁘다 = 즐겁다;행복하다 = 좋다', '🙃 반대말|크다 ↔ 작다;높다 ↔ 낮다', '낱말 사이', 'teal', 'orange')),
+  S('낱말끼리 모아요', '같은 갈래의 낱말을 모으면 기억하기 쉬워요.', V.tree('🍎 낱말', '과일,동물,탈것', '갈래로 나누기', 'green'))
+], [M('observe', '우리 집 낱말 찾기', '과일, 동물, 탈것 낱말을 각각 3개씩 찾아 노트에 갈래별로 써 보세요.')]);
+
+hcAdd(1, 'g1sent', '바른 문장', [
+  S('누가 무엇을 해요', '문장은 누가(주어) 무엇을 한다(서술어)가 갖추어져야 온전해져요.', V.key('토끼가 달려요', '누가 + 무엇을 해요', '문장의 짜임', 'teal')),
+  S('끝맺는 말', '문장 끝에는 마침표를 찍고, 물어볼 때는 물음표를 붙여요.', V.dodont('말이 끝나면 마침표,묻는 말에는 물음표', '마침표 없이 쓰기,말하다 만 문장', '문장 부호', 'blue')),
+  S('띄어쓰기', '낱말과 낱말 사이는 띄어 써요. 붙여 쓰면 다른 낱말이 되어요.', V.vs('✂️ 띄어 써요|아버지가 방에 들어가신다', '🚫 붙여 쓰면|아버지가방에들어가신다', '띄어쓰기의 중요함', 'teal', 'red'))
+], [M('write', '문장 다듬기', '내가 쓴 문장 3개를 골라 주어와 서술어가 있는지 확인하고 마침표를 찍어 보세요.')]);
+
+hcAdd(1, 'g1spell', '받아쓰기 기초', [
+  S('소리와 글자가 달라요', '소리 나는 대로 쓰지 않고, 사전에 있는 글자를 쓰는 것이 맞춤법이에요.', V.say('“이거 받아쓰기 하니?”', '🧒', '소리와 글자 사이', 'orange')),
+  S('받침을 살펴요', '받침이 있는지에 따라 뜻이 달라져요. 눈과 누는 전혀 다른 말이에요.', V.vs('❄️ 눈|하늘에서 내리는 눈', '👁️ 누|다른 말이 되어요', '받침 하나', 'blue', 'red')),
+  S('자주 틀리는 말', '아이, 거꾸로, 다음처럼 겹받침과 모음이 헷갈리는 말은 소리 내어 천천히 써요.', V.key('똑같이 쓰지 않고 바르게 써요', '받아쓰기의 기준은 사전이에요', '받아쓰기 태도', 'orange'))
+], [M('write', '오늘의 받아쓰기 5문장', '짧은 문장 5개를 받아쓰고 틀린 글자만 따로 세 번씩 써 보세요.'),
+  M('talk', '소리 내어 비교', '눈·누, 물·뿔처럼 받침이 다른 낱말을 소리 내어 비교해 보세요.')]);
+
+hcAdd(1, 'g1talk', '듣고 말하기', [
+  S('바르게 듣기', '말하는 사람을 바라보고, 끊지 않고 끝까지 들으면 같은 내용도 더 잘 이해돼요.', V.dodont('눈을 맞추고 듣기,끝까지 듣기,고개 끄덕이기', '끊고 말하기,친구와 떠들기', '듣기 자세', 'blue')),
+  S('차례 지키기', '말하고 싶을 때는 손을 들고, 다른 사람이 끝난 뒤에 말해요.', V.flow('손 들기 > 내 차례 기다리기 > 이야기하기', '대화의 차례', 'teal')),
+  S('알맞은 목소리', '교실에서는 알맞은 크기로, 도서관에서는 작게 말해요.', V.quad('🏫 교실:보통 크기,📚 도서관:작게,🤫 조용한 곳:귓속말,🎉 운동장:크게', '장소에 맞는 목소리', 'orange'))
+], [M('talk', '오늘 대화 연습', '가족과 3분 대화에서 손을 들지 않고 차례를 지켜 끝까지 듣고, 내 차례에 말해 보세요.')]);
+
+/* ================= 초2 국어 ================= */
+hcAdd(2, 'read', '읽기 · 짧은 글', [
+  S('나라별 차례', '이야기마다 처음, 가운데, 끝이 있어요. 처음에는 인물과 장소가, 끝에는 어떻게 되었는지가 나와요.', V.flow('📖 처음 > 🔎 가운데 > 🌟 끝', '이야기의 차례', 'pink')),
+  S('인물의 마음', '인물이 한 행동을 보면 그때의 마음을 짐작할 수 있어요.', V.say('“네가 먼저 가.” — 양보하는 마음', '🧒', '행동으로 마음 읽기', 'pink')),
+  S('중심 낱말과 주요 내용', '되풀이되는 낱말이 그 글의 중심이에요.', V.mind('📖 한 편의 글', '인물,사건,장소,마음', '찾아보기', 'pink'))
+], [M('write', '줄거리 3줄', '읽은 이야기를 처음-가운데-끝으로 세 줄에 정리해 보세요.'),
+  M('talk', '인물에게 편지', '주인공에게 하고 싶은 말을 두 문장으로 말해 보세요.')]);
+
+hcAdd(2, 'spell', '맞춤법 훈련', [
+  S('소리와 표기', '받침 뒤에서 소리가 달라도 뜻이 살아 있도록 표기해요. 꽃이[꼬치]처럼 써요.', V.key('소리는 달라도 쓸 때는 원래대로', '꽃이, 씨앗을 — 소리와 글자가 달라요', '맞춤법의 기본', 'orange')),
+  S('자주 헷갈리는 말', '되/돼, 안/않, 와/워는 뜻을 따져 써요.', V.tbl({ c: '헷갈리는 말', h: ['말', '뜻', '예'], r: [['되', '되어의 줄임', '준비가 되었다'], ['돼', '되어의 줄임(어미)', '안 돼!'], ['안', '아니의 줄임', '안 가요'], ['않', '아니하의 줄임', '가지 않아요']] }, '헷갈리는 맞춤법')),
+  S('띄어 쓰기', '조사는 앞말에 붙이고, 두 낱말은 띄어 써요.', V.vs('✅ 맞게|학교에 갔어요', '❌️ 틀리게|학교 에갔어요', '띄어쓰기', 'teal', 'red'))
+], [M('write', '1분 받아쓰기', '오늘 배운 문장 5개를 받아쓰고 틀린 낱말을 소리 내어 세 번 읽어 보세요.')]);
+
+hcAdd(2, 'word', '낱말 박사', [
+  S('낱말의 뜻', '낱말은 하나인데 상황에 따라 여러 뜻을 가지기도 해요. 자리를 보면 알 수 있어요.', V.vs('🌱 “자리가 없다”|앉을 곳', '🎯 “제자리를 찾다”|원래 있어야 할 곳', '같은 낱말, 다른 뜻', 'teal', 'blue')),
+  S('꾸며 주는 말', '크다, 밝다처럼 다른 낱말을 꾸며 주는 말을 넣으면 글이 살아나요.', V.vs('📝 꾸미지 않으면|고양이가 앉았다', '✨ 꾸미면|모든 고양이가 살며시 앉았다', '말 빛깔', 'blue', 'orange')),
+  S('비슷한 말·깊은 말', '말끔하다, 단정하다처럼 뜻이 점점 더 넓어지는 말도 있어요.', V.mind('📚 낱말 고르기', '비슷한 말,반대말,꾸미는 말', '낱말을 고르는 열쇠', 'purple'))
+], [M('write', '낱말 세 개 바꾸기', '내가 쓴 문장에서 낱말 하나를 더 알맞은 낱말로 바꿔 보세요.')]);
+
+hcAdd(2, 'sent', '문장 & 속담', [
+  S('문장의 꼴', '하나의 생각을 담아야 문장이에요. 문장에는 주어와 서술어가 있어요.', V.key('누가 + 무엇을 한다', '둘 중 하나가 없으면 문장이 되지 않아요', '문장의 조건', 'teal')),
+  S('지시하는 말', '이것, 저것처럼 무엇을 가리키는지 분명하게 하는 말이 있어요.', V.say('“이것은 저것보다 맛있어.”', '👧', '가리키는 말', 'blue')),
+  S('속담은 지혜', '속담은 옛사람이 겪은 일을 짧은 말로 남긴 거예요.', V.tbl({ c: '자주 쓰는 속담', h: ['속담', '뜻'], r: [['티끌 모아 태산', '작은 것도 모으면 커져요'], ['가는 말이 고와야 오는 말이 곱다', '내가 먼저 잘해야 해요']] }, '속담 살펴보기'))
+], [M('talk', '우리 집 속담', '할머니·부모님이 자주 하는 말 중 속담을 하나 찾아 어떤 상황에 쓰는지 이야기해 보세요.')]);
+
+hcAdd(2, 'jamo', '자모와 소리', [
+  S('겹모음', 'ㅐ와 ㅔ, ㅚ와 ㅙ처럼 소리가 비슷한 모음이 있어요. 글자로는 구별해 써요.', V.tbl({ c: '비슷한 소리', h: ['모음', '예'], r: [['ㅐ / ㅔ', '개 / 게'], ['ㅚ / ㅙ', '외나무 / 왜']] }, '모음 구별')),
+  S('겹받침', 'ㄳ, ㄵ, ㄺ처럼 받침 두 개가 오는 경우도 있어요.', V.flow('값 > 갑 > 갓? > 소리 줄어요', '겹받침 소리', 'teal')),
+  S('소리의 길이', '길게 소리 내면 뜻이 달라져요. 밤과 밤은 사전에서 다르게 표시돼요.', V.key('장단(길고 짧음)도 뜻을 나눠요', '밤(夜) / 밤(栗)', '소리의 길이', 'blue'))
+], [M('observe', '겹받침 단어 찾기', 'ㄺ, ㄻ, ㄼ이 들어간 낱말을 각각 하나씩 찾아 소리 내어 읽어 보세요.')]);
+
+hcAdd(2, 'talk', '듣기 · 말하기', [
+  S('듣는 이유', '듣기는 상대의 말 속에서 무엇을 부탁하는지 찾는 일이에요.', V.mind('👂 듣기', '내용,마음,부탁', '무엇을 들을까', 'blue')),
+  S('차례와 표정', '고개를 끄덕이고 짧게 맞장구치면 대화가 잘 이어져요.', V.dodont('맞장구치기,눈 맞추기,끝까지 듣기', '끊고 말하기,한눈팔기', '대화 예절', 'teal')),
+  S('상황에 맞게', '부탁할 때, 사과할 때, 거절할 때는 말투가 달라요.', V.quad('🙏 부탁할 때:혹시 도와줄 수 있어요?,😔 사과할 때:내가 잘못했어요,🙅 거절할 때:다음에 하면 안 될까요?,🎉 감사할 때:정말 고마워요', '상황마다 다른 말', 'orange'))
+], [M('act', '상황별 말 연습', '부탁·사과·거절 상황을 하나 골라 가족과 역할을 바꿔 말해 보세요.')]);
+
+hcAdd(2, 'eng', '영어 맛보기', [
+  S('알파벳의 두 얼굴', '알파벳에는 이름과 소리가 따로 있어요. B는 이름이 비, 소리는 [b]예요.', V.vs('🔤 이름|A 에이 · B 비 · C 시', '🔊 소리|A[æ] · B[b] · C[k]', '이름과 소리', 'blue', 'teal')),
+  S('짧은 인사', 'Hi, Hello, Nice to meet you처럼 처음 만날 때 쓰는 말을 익혀요.', V.say('Hi! Nice to meet you.', '🧑', '인사 표현', 'orange')),
+  S('낱말 소리 내기', 'Cat, dog, sun처럼 세 글자 낱말은 소리를 하나씩 이어 붙여 읽어요.', V.flow('c > a > t > cat', '소리 잇기', 'purple'))
+], [M('talk', '영어로 인사', '가족에게 Hi, Nice to meet you라고 말해 보고 대답을 들어 보세요.')]);
+
+/* ================= 초3 국어 ================= */
+hcAdd(3, 'g3read', '읽기 · 지문', [
+  S('중심 생각 찾기', '글에서 가장 하고 싶은 말이 중심 생각이에요. 처음이나 끝 문장에 숨어 있기도 해요.', V.key('이 글에서 하고 싶은 말 한 가지', '처음과 끝 문장을 눈여겨보세요', '중심 생각', 'pink')),
+  S('차례 세우기', '지문의 내용을 처음-가운데-끝으로 나누면 줄거리가 또렷해져요.', V.flow('📖 처음 > 🔎 가운데 > 🌟 끝', '이야기의 짜임', 'pink')),
+  S('인물의 마음 짐작', '인물의 말과 행동이 마음을 알려주는 단서예요.', V.say('“내가 할게.” — 스스로 나서는 마음', '🧒', '행동으로 읽기', 'pink'))
+], [M('write', '중심 생각 한 문장', '오늘 읽은 지문의 중심 생각을 한 문장으로 쓰고, 그 까닭을 한 줄 더 써 보세요.')]);
+
+hcAdd(3, 'g3vocab', '어휘 · 낱말 뜻', [
+  S('문맥으로 뜻 짐작', '모르는 낱말은 앞뒤 문장을 보고 뜻을 짐작해요.', V.cause('🌧️ 비가 억수로 쏟아졌다','🚌 버스가 멈춰 섰다','앞뒤 문장의 힘','blue')),
+  S('다의어', '같은 낱말도 자리에 따라 여러 뜻이에요. 눈, 밤, 말처럼요.', V.quad('👁️ 눈:보기,🌨️ 눈:하늘에서,🌰 밤:열매,🌙 밤:어두운 때', '여러 뜻을 가진 낱말', 'purple')),
+  S('높임말과 예사말', '어른께는 드시다·계시다처럼 높임말을 써요.', V.dodont('드시다로 높이기,계시다 쓰기', '먹으시다 대신 먹다로 말하기', '높임말 쓰기', 'teal'))
+], [M('record', '모르는 낱말 장부', '오늘 읽다가 모르는 낱말 3개를 적고, 앞뒤 문장으로 뜻을 짐작해 적어 보세요.')]);
+
+hcAdd(3, 'g3spell', '맞춤법', [
+  S('소리와 표기', '받침 소리가 나지 않아도 뜻이 살아 있게 써요. 넋이, 값이처럼요.', V.key('소리가 달라도 원래대로 적어요', '넋이[넉씨] · 꽃이[꼬치]', '받침의 원칙', 'orange')),
+  S('헷갈리는 어미', '-(으)려고, -(으)므로처럼 자주 틀리는 어미를 익혀요.', V.tbl({ c: '헷갈리는 말', h: ['바른 표현', '틀린 예'], r: [['가려고', '갈려고'], ['먹으려고', '먹을려고']] }, '어미 바로 쓰기')),
+  S('사이시옷', '순우리말이 합쳐진 말에는 사이시옷을 넣어요. 나뭇잎, 샛별처럼요.', V.vs('🌿 사이시옷이 있어요|나뭇잎 · 햇살 · 샛별', '🚫 없어요|한자어는 그대로 (소나무, 잠자리)', '사이시옷 규칙', 'green', 'red'))
+], [M('write', '바른 말 카드', '자주 틀리는 말 5개를 바르게 고쳐 적고, 소리 내어 세 번 읽어 보세요.')]);
+
+hcAdd(3, 'g3sent', '문장의 짜임', [
+  S('문장의 뼈대', '주어와 서술어는 문장의 꼭 필요한 뼈대예요.', V.key('누가 + 어찌하다', '필요한 성분이 다 있어야 문장이 돼요', '성분의 짜임', 'teal')),
+  S('꾸며 주는 말', '서술어를 꾸며 주는 말을 넣으면 문장이 풍부해져요.', V.flow('철수가 달린다 > 철수가 힘차게 달린다', '꾸며 주는 말 만들기', 'blue')),
+  S('이어 주는 말', '그리고, 그래서, 그러나로 문장과 문장을 이어요.', V.tbl({ c: '이어 주는 말', h: ['말', '쓰임'], r: [['그리고', '나열'], ['그래서', '까닭에 이어'], ['그러나', '반대에 이어']] }, '이음말 고르기'))
+], [M('write', '문장 늘리기', '짧은 문장 하나를 골라 꾸며 주는 말과 이어 주는 말을 넣어 두 문장으로 늘여 보세요.')]);
+
+hcAdd(3, 'g3idiom', '속담 · 관용구', [
+  S('속담의 쓰임', '속담은 짧은 말 안에 옛사람의 지혜를 담았어요.', V.tbl({ c: '자주 쓰는 속담', h: ['속담', '뜻'], r: [['누워서 침 뱉기', '남에게 하려다 내게 해가 되어요'], ['발 없는 말이 천 리 간다', '말은 빨리 퍼져요']] }, '속담 뜻 알아보기')),
+  S('관용구', '낱말 본뜻과 다르게 굳어진 표현이 관용구예요.', V.vs('🖐️ 손이 크다|쓰는 돈이 넉넉하다', '🦶 발이 넓다|아는 사람이 많다', '관용구의 뜻', 'teal', 'blue')),
+  S('상황에 골라 쓰기', '같은 상황에도 알맞은 속담이 따로 있어요.', V.say('“제가 도울게요” — 손이 크다보다는 나섬', '🧒', '상황에 맞는 말', 'orange'))
+], [M('talk', '가족 속담 하나', '부모님이 즐겨 쓰는 속담 하나를 묻고, 비슷한 상황을 이야기로 만들어 보세요.')]);
+
+hcAdd(3, 'g3word', '낱말과 사전', [
+  S('사전 찾는 차례', '사전은 가나다순으로 찾아요. 첫 글자, 둘째 글자 순서로 좁혀 들어가요.', V.flow('ㄱ차례 > 낱말 첫 글자 > 둘째 글자', '사전 찾기', 'blue')),
+  S('사전 항목 읽기', '사전에는 뜻, 활용 예, 발음, 비슷한 말이 함께 있어요.', V.labeled('📕 낱말칸', '뜻풀이:무엇인지 설명,예문:문장 속 쓰임,발음:소리', '사전 항목', 'blue')),
+  S('낱말 분류', '낱말을 갈래로 나누면 기억하기 쉬워요.', V.tree('📚 낱말', '명사,동사,형용사,부사', '품사 갈래', 'green'))
+], [M('record', '사전 낱말 3개', '사전에서 낱말 3개를 찾아 뜻과 예문을 그대로 옮겨 적어 보세요.')]);
+
+/* ================= 초4 국어 ================= */
+hcAdd(4, 'g4read', '읽기 · 지문', [
+  S('중심 내용과 중심 생각', '중심 내용은 무엇에 대한 글인지, 중심 생각은 글쓴이가 하고 싶은 말이에요.', V.vs('📄 중심 내용|글의 주제가 무엇인지', '💭 중심 생각|그 주제로 하고 싶은 말', '비슷하지만 달라요', 'blue', 'pink')),
+  S('추론하며 읽기', '글에 바로 나오지 않아도 단서로 짐작하는 것이 추론이에요.', V.cause('🌧️ 우산이 물에 젖어 있다','☔️ 비가 왔겠다','단서로 짐작하기', 'purple')),
+  S('글의 짜임', '처음-가운데-끝, 원인-결과, 문제-해결의 짜임이 있어요.', V.flow('문제 > 원인 찾기 > 해결', '설명문의 짜임', 'teal'))
+], [M('write', '한 문장 요약', '지문을 20자 이내 한 문장으로 요약하고, 근거 문장을 찾아 밑줄 쳐 보세요.')]);
+
+hcAdd(4, 'g4vocab', '어휘 · 낱말', [
+  S('문맥 속 뜻', '모르는 낱말은 같은 문단의 다른 문장이 힌트가 돼요.', V.mind('🔍 낱말 뜻', '앞 문장,뒤 문장,비슷한 말', '짐작하는 방법', 'blue')),
+  S('낱말의 느낌', '같은 뜻이어도 기쁨과 슬픔처럼 느낌이 달라요.', V.vs('😊 밝은 느낌|환하게 웃다', '😔 어두운 느낌|비웃다', '말의 느낌', 'orange', 'blue')),
+  S('한자어의 짜임', '한자어는 뜻글자가 모여 낱말을 이뤄요. 학교(學校)는 배움과 집이에요.', V.labeled('📚 학교', '學:배우다,校:학교', '한자어 뜯어보기', 'purple'))
+], [M('record', '새 낱말 5개', '오늘 만난 낱말 5개와 뜻, 내 문장을 한 줄씩 적어 보세요.')]);
+
+hcAdd(4, 'g4spell', '맞춤법', [
+  S('받침 뒤 소리', '받침과 받침이 만나 소리가 바뀌어도 표기는 그대로예요. 읽고[일꼬]처럼요.', V.key('소리와 표기는 따로 살아요', '읽고[일꼬] · 맑게[말께]', '표기 원칙', 'orange')),
+  S('같은 소리 다른 말', '다/며, 던/든, 왠지/웬지처럼 소리가 같아 헷갈려요.', V.tbl({ c: '헷갈리는 짝', h: ['말', '뜻'], r: [['던', '지난 일을 돌아봄'], ['든', '여러 중 하나를 고름'], ['왠지', '왜인지'], ['웬', '어찌된']] }, '헷갈리는 짝')),
+  S('한글 맞춤법 원칙', '소리대로 적되 어법에 맞게 적는 것이 원칙이에요.', V.num('소리대로 + 어법에 맞게', '두 원칙이 부딪히면 어법을 먼저 봐요', '맞춤법의 첫 원칙', 'teal'))
+], [M('write', '틀린 곳 찾기', '책이나 안내문에서 틀린 맞춤법 찾아보기 — 2곳을 찾아 바르게 고쳐 적어 보세요.')]);
+
+hcAdd(4, 'g4sent', '문장', [
+  S('문장의 성분', '주성분(주어·서술어·목적어)과 부속 성분(관형어·부사어)이 있어요.', V.mind('문장 성분', '주어,서술어,목적어,관형어,부사어', '성분의 이름', 'teal')),
+  S('문장의 종류', '말하는 목적에 따라 평서문·의문문·명령문·청유문·감탄문이 있어요.', V.quad('📗 평서문:보고해요,❓️ 의문문:볼래요?,📣 명령문:보세요,🤝 청유문:봐요', '문장의 갈래', 'blue')),
+  S('문장 짜임 달라지면 뜻도', '성분의 자리가 바뀌면 뜻이 통하지 않아요.', V.cause('🍚 철수가 밥을 먹었다','🍚 밥이 철수를 먹었다','자리가 뜻을 바꿔요', 'red'))
+], [M('write', '문장 분류', '내가 쓴 문장 5개를 평서문·의문문으로 나누어 적어 보세요.')]);
+
+hcAdd(4, 'g4think', '요약 · 추론', [
+  S('요약하는 법', '중요한 문장을 골라 짧게 줄이고, 내 말로 바꾸면 요약이 돼요.', V.flow('중요 문장 찾기 > 짧게 줄이기 > 내 말로', '요약 세 걸음', 'green')),
+  S('추론의 근거', '짐작에는 반드시 근거가 있어야 해요.', V.key('근거 없는 짐작은 추측이에요', '글 속 단서를 먼저 찾아요', '추론과 추측', 'purple')),
+  S('원인과 결과', '까닭이 먼저, 결과가 뒤에 와요.', V.cause('🌡️ 기온이 내려갔다','🧥 두꺼운 옷을 입었다','설명문에서 자주 보여요', 'blue'))
+], [M('write', '3문장 요약', '오늘 읽은 지문을 세 문장으로 요약하고, 내가 넣은 추론에 근거를 붙여 보세요.')]);
+
+hcAdd(4, 'g4honor', '높임 · 관용 · 속담', [
+  S('높임의 정도', '어른께는 주무시다, 할머니께 여쭈다처럼 높임말을 골라 써요.', V.vs('🙇 어른께|주무시다 · 드시다 · 여쭙다', '🙂 친구에게|자다 · 먹다 · 물어보다', '높임말 고르기', 'blue', 'teal')),
+  S('간접 높임', '물건을 높여 사람을 높이는 표현도 있어요. 진지 드셨어요?', V.say('“선생님, 진지 드셨어요?”', '👩‍🏫', '간접 높임', 'orange')),
+  S('관용구와 속담', '굳어진 표현은 통째로 익혀요.', V.tbl({ c: '관용구', h: ['표현', '뜻'], r: [['발이 넓다', '아는 사람이 많다'], ['손을 씻다', '어떤 일에서 물러나다']] }, '관용 표현'))
+], [M('talk', '높임말 바꾸기', '내가 자주 쓰는 말 3개를 어른께 쓰는 높임말로 바꿔 말해 보세요.')]);
+
+hcAdd(4, 'g4dict', '사전 · 자료 읽기', [
+  S('사전과 자료', '사전은 낱말을, 자료는 사실을 알려줘요. 둘을 함께 보면 더 정확해요.', V.vs('📕 사전|낱말의 뜻과 쓰임', '📊 자료|그림·표·그래프로 사실', '두 가지 도구', 'blue', 'teal')),
+  S('그래프 읽기', '그래프는 눈금과 단위를 먼저 봐요. 눈금이 다르면 크기 비교가 달라져요.', V.num('눈금과 단위를 먼저!', '그래프를 읽는 첫걸음', '그래프 읽기', 'orange')),
+  S('자료의 출처', '언제, 누가 만든 자료인지 확인해야 믿을 수 있어요.', V.mind('📊 자료 확인', '만든 사람,만든 때,조사 방법', '믿을 수 있는 자료', 'green'))
+], [M('record', '그래프 관찰', '집에 있는 신문이나 책에서 그래프 하나를 찾아 눈금·단위·출처를 적어 보세요.')]);
+
+/* ================= 초5 국어 ================= */
+hcAdd(5, 'g5read', '읽기 · 지문', [
+  S('글쓴이의 의도', '글쓴이는 읽는 사람에게 무엇을 하게 하려는지 의도를 담아요.', V.mind('✍️ 글쓴이의 의도', '알려 주기,설득하기,즐겁게 하기', '세 가지 까닭', 'pink')),
+  S('낱말의 뜻', '같은 낱말도 글에 따라 달라요. 문맥이 답을 줘요.', V.cause('📖 앞뒤 문장을 본다','🔍 낱말 뜻이 잡힌다','문맥의 힘', 'blue')),
+  S('표현 방법', '비유, 강조, 반복은 글을 더 생생하게 해요.', V.vs('🎨 비유|마음이 얼음처럼 차가웠다', '🔁 반복|다시, 다시, 다시', '표현 방법', 'purple', 'orange'))
+], [M('write', '글쓴이 마음 읽기', '지문을 읽고 글쓴이의 의도를 한 문장으로 쓰고, 그렇게 생각한 까닭을 두 줄로 적어 보세요.')]);
+
+hcAdd(5, 'g5vocab', '어휘 · 낱말', [
+  S('낱말의 짜임', '한자어는 뜻을 지닌 글자가 모여 있어요.', V.labeled('🚑 구급차', '救:구하다,急:급하다,車:수레', '한자어 뜯어보기', 'blue')),
+  S('속담과 성어', '사자성어는 네 글자에 긴 이야기를 담아요. 오십보백보, 새옹지마처럼요.', V.tbl({ c: '자주 쓰는 성어', h: ['성어', '뜻'], r: [['오십보백보', '조금 다를 뿐 비슷함'], ['새옹지마', '좋고 나쁨은 알 수 없음']] }, '성어 알아보기')),
+  S('어휘의 힘', '알맞은 낱말 하나가 문장을 살려요.', V.key('한 낱말이 글의 온도를 바꿔요', '비슷한 말 중에서도 알맞은 말을 골라요', '어휘력', 'teal'))
+], [M('record', '성어 3개', '오늘 배운 성어 3개를 뜻과 함께 적고, 내 생활에 빗대 한 줄씩 써 보세요.')]);
+
+hcAdd(5, 'g5spell', '맞춤법', [
+  S('어간과 어미', '어간은 뜻을 지닌 부분, 어미는 끝에서 역할을 바꾸는 부분이에요.', V.flow('먹 + 었다 > 먹었다', '어간 + 어미', 'orange')),
+  S('된소리·거센소리', '표준어로 굳어진 소리를 따라 적어요. 똑똑하다, 반짝이다처럼요.', V.key('표준어로 굳어진 대로 적어요', '똑똑하다 · 반짝이다 · 깨끗하다', '표기 기준', 'teal')),
+  S('자주 틀리는 말', '몇 일이 아니라 며칠, 오랫만이 아니라 오랜만이에요.', V.tbl({ c: '바른 표기', h: ['틀리기 쉬운 말', '바른말'], r: [['몇일', '며칠'], ['오랫만에', '오랜만에'], ['금새', '금세']] }, '맞춤법 점검'))
+], [M('write', '맞춤법 점검', '내가 쓴 일기에서 의심 가는 표기 3개를 찾아 사전으로 확인하고 고쳐 보세요.')]);
+
+hcAdd(5, 'g5sent', '문장 성분', [
+  S('성분의 짜임', '주어·목적어·서술어가 문장의 주성분이고, 관형어·부사어는 도움 성분이에요.', V.mind('문장 성분', '주어,목적어,서술어,관형어,부사어', '성분의 역할', 'teal')),
+  S('서술어의 자릿수', '서술어는 필요한 성분의 수가 정해져 있어요. 되다(한 자리), 주다(세 자리).', V.tbl({ c: '서술어의 자릿수', h: ['서술어', '필요한 성분'], r: [['웃다', '무엇이 (한 자리)'], ['좋아하다', '무엇이 무엇을 (두 자리)'], ['주다', '무엇이 무엇을 누구에게 (세 자리)']] }, '자릿수 살펴보기')),
+  S('호응 관계', '문장 성분은 서로 맞부딪히며 뜻을 이뤄요.', V.cause('🚫 성분이 어긋나면','❓️ 무슨 말인지 모른다','호응이 중요해요', 'red'))
+], [M('write', '오문장 고치기', '내가 쓴 문장 하나를 골라 성분을 표시하고, 어색한 부분을 고쳐 보세요.')]);
+
+hcAdd(5, 'g5idiom', '관용 · 속담 · 성어', [
+  S('세 가지 차이', '관용구는 굳어진 말, 속담은 교훈, 성어는 한자 네 글자예요.', V.vs('🗣️ 관용구·속담|손이 크다 · 티끌 모아 태산', '🈶 성어|오십보백보 · 새옹지마', '두 갈래로 나눠요', 'teal', 'purple')),
+  S('뜻을 짚어 쓰기', '비슷한 표현이라도 쓰는 상황이 달라요.', V.tbl({ c: '비슷한 말의 차이', h: ['표현', '쓰는 상황'], r: [['발이 넓다', '아는 사람이 많다'], ['손이 크다', '쓰는 돈이 넉넉하다']] }, '상황에 맞게')),
+  S('내 말로 풀기', '굳어진 표현은 내 말로 풀어 설명할 수 있어야 제 말이 돼요.', V.key('표현 → 뜻 → 쓰는 상황', '세 단계로 정리해 보세요', '표현 익히기', 'orange'))
+], [M('write', '표현 카드', '관용구·성어 하나를 골라 뜻과 쓰는 상황을 적고, 그 상황의 문장을 한 줄 써 보세요.')]);
+
+hcAdd(5, 'g5debate', '토론 · 매체', [
+  S('주장과 근거', '주장에는 반드시 근거가 따라야 해요.', V.cause('💡 주장','📌 근거가 필요해요','토론의 뼈대', 'teal')),
+  S('매체의 특징', '책, 기사, 영상, 누리집은 알려주는 방식이 달라요.', V.quad('📕 책:차례대로,📰 기사:핵심 먼저,🎥 영상:보고 듣기,🌐 누리집:이어진 링크', '매체마다 달라요', 'blue')),
+  S('매체를 비판적으로', '누가 만들었고 무엇을 권하는지 살펴야 해요.', V.mind('📱 매체 읽기', '만든 사람,광고인지,근거가 있는지', '비판적으로 보기', 'purple'))
+], [M('talk', '1분 주장 연습', '내가 좋아하는 것 하나를 골라 주장과 근거를 들어 1분 동안 말해 보세요.')]);
+
+hcAdd(5, 'g5sum', '요약 · 추론', [
+  S('요약의 세 단계', '중요한 문장 고르기, 짧게 줄이기, 내 말로 바꾸기 순서예요.', V.flow('중요 문장 찾기 > 줄이기 > 내 말로', '요약의 차례', 'green')),
+  S('글의 짜임 파악', '설명문은 정의-예-정리, 주장하는 글은 주장-근거로 짜여요.', V.tbl({ c: '글의 짜임', h: ['글', '짜임'], r: [['설명문', '무엇인지 → 예 → 정리'], ['주장하는 글', '주장 → 근거 → 다시 주장']] }, '짜임 살펴보기')),
+  S('추론의 점검', '내 추론이 글의 근거와 맞는지 되돌아봐요.', V.key('추론은 근거로 확인해요', '근거가 없으면 추측일 뿐이에요', '추론 점검', 'purple'))
+], [M('write', '요약문 만들기', '지문 한 편을 5문장에서 3문장으로 줄여 쓰고, 뺀 문장과 남긴 까닭을 적어 보세요.')]);
+
+/* ================= 초6 국어 ================= */
+hcAdd(6, 'g6read', '읽기 · 지문', [
+  S('글쓴이의 의도 찾기', '글은 알리기, 설득하기, 즐겁게 하기의 목적을 가져요.', V.mind('✍️ 글의 목적', '알리기,설득하기,즐겁게 하기', '목적을 먼저 봐요', 'pink')),
+  S('표현의 효과', '비유·반복·강조가 읽는 사람의 느낌을 바꿔요.', V.vs('🌊 비유|마음이 바다처럼 넓다', '🔁 반복|다시 보고 또 봐도', '표현 방법', 'purple', 'orange')),
+  S('낱말의 문맥적 뜻', '사전 뜻과 글 속 뜻이 다를 때가 있어요.', V.cause('📖 문장 속에서 본다','🔍 글 속 뜻이 보인다','문맥 독해', 'blue'))
+], [M('write', '글쓴이에게 답장', '지문을 읽고 글쓴이의 의도에 동의하는지, 까닭은 무엇인지 다섯 문장으로 써 보세요.')]);
+
+hcAdd(6, 'g6vocab', '어휘 · 낱말', [
+  S('한자어의 구조', '한자어는 뜻을 지닌 글자의 결합이에요. 환경(環境)은 둘레와 지경이에요.', V.labeled('🌍 환경', '環:둘레,境:지경', '한자어 뜯어보기', 'blue')),
+  S('고유어와 한자어', '같은 뜻이어도 느낌이 달라요. 엄마(고유어)와 모친(한자어).', V.vs('👩 고유어|엄마 · 따뜻함', '📗 한자어|모친 · 격식 있는 자리', '말의 결', 'orange', 'blue')),
+  S('어휘 늘리기', '낱말을 문장과 함께 익히면 오래 남아요.', V.key('낱말은 문장 속에서 살아요', '내 문장으로 한 번 써 보기', '어휘 공부법', 'teal'))
+], [M('record', '한자어 5개', '교과서에서 한자어 5개를 찾아 뜻글자로 풀어 보고, 내 문장을 지어 보세요.')]);
+
+hcAdd(6, 'g6spell', '맞춤법', [
+  S('어법에 맞게', '맞춤법은 소리대로 적되 어법에 맞게 적는 것이 원칙이에요.', V.key('소리대로 + 어법에 맞게', '두 원칙이 만나는 곳이 맞춤법이에요', '제1원칙', 'orange')),
+  S('준말과 본말', '있어요 → 있어요, 하였다 → 했다처럼 준말을 써요.', V.tbl({ c: '준말', h: ['본말', '준말'], r: [['되어', '돼'], ['것이다', '거다'], ['무엇을', '뭘']] }, '준말 알아보기')),
+  S('띄어쓰기 원칙', '조사는 붙이고, 단위를 나타내는 말은 띄어 써요.', V.vs('✅ 맞게|사과 세 개를 샀다', '❌️ 틀리게|사과세개를샀다', '띄어쓰기', 'teal', 'red'))
+], [M('write', '교정 연습', '안내문이나 글에서 띄어쓰기와 맞춤법이 틀린 곳 3군데를 찾아 바르게 고쳐 보세요.')]);
+
+hcAdd(6, 'g6grammar', '문법 · 문장', [
+  S('문장 성분', '주성분과 부속 성분의 자리와 역할을 알아요.', V.mind('문장 성분', '주어,서술어,목적어,보어,관형어,부사어', '역할 살펴보기', 'teal')),
+  S('문법 요소', '높임, 시간, 피동·사동처럼 말을 바꾸는 틀이 있어요.', V.tbl({ c: '문법 요소', h: ['요소', '예'], r: [['높임', '잡수시다'], ['시간', '먹었다 / 먹겠다'], ['피동', '잡히다']] }, '문법 요소')),
+  S('어문 규정', '한글 맞춤법, 표준어 규정, 외래어 표기법이 있어요.', V.quad('📘 한글 맞춤법:표기,📙 표준어:말,📗 외래어:차용어,📕 로마자:표기', '어문 규정 네 가지', 'blue'))
+], [M('write', '문법 찾기', '내가 쓴 문장에서 높임·시간 표현을 찾아 표시해 보고 바르게 쓰였는지 확인해 보세요.')]);
+
+hcAdd(6, 'g6style', '비유 · 표현', [
+  S('비유의 종류', '원관념과 보조관념을 이어 주는 표현이에요.', V.vs('🌊 직유법|마음이 바다 같다', '✨ 은유법|마음은 바다다', '비유의 두 얼굴', 'purple', 'blue')),
+  S('표현의 효과', '표현 방법은 읽는 이의 느낌과 상상을 키워요.', V.cause('🎨 비유·반복·영탄','💭 느낌이 살아난다','표현의 힘', 'orange')),
+  S('표현과 어조', '같은 내용도 어조에 따라 다르게 들려요.', V.say('“정말 잘했구나.” — 칭찬인가, 반어인가?', '🧑', '어조 읽기', 'pink'))
+], [M('write', '비유 한 줄', '내 방, 내 친구, 오늘 기분 중 하나를 골라 직유와 은유로 각각 한 문장씩 써 보세요.')]);
+
+hcAdd(6, 'g6idiom', '관용 · 속담 · 성어', [
+  S('성어의 유래', '성어에는 옛이야기가 담겨 있어요.', V.tbl({ c: '유래가 있는 성어', h: ['성어', '이야기'], r: [['와신상담', '쓸개를 맛보며 원수를 잊지 않음'], ['형설지공', '반딧불과 눈빛으로 공부함']] }, '성어의 뿌리')),
+  S('속담과 격언', '속담은 민중의 지혜, 격언은 짧은 교훈이에요.', V.vs('🗣️ 속담|입에서 입으로 전해진 지혜', '📜 격언|짧은 문장의 교훈', '두 갈래', 'teal', 'purple')),
+  S('상황에 맞는 표현', '같은 상황에 여러 표현이 있어요. 골라 쓰는 재미가 있어요.', V.key('여러 표현 중 알맞은 하나를', '뜻·어조·상황을 함께 봐요', '표현 고르기', 'orange'))
+], [M('talk', '성어 이야기', '성어 하나를 골라 그 유래 이야기를 가족에게 들려주듯 말해 보세요.')]);
+
+hcAdd(6, 'g6debate', '토론 · 매체 · 추론', [
+  S('토론의 절차', '입론-반론-최종 발언 순서로 진행해요.', V.flow('주장 밝히기 > 근거 대기 > 반론 > 정리', '토론의 차례', 'teal')),
+  S('매체 비판적 읽기', '만든 사람, 목적, 근거를 확인해요.', V.mind('📱 매체 읽기', '만든 사람,목적,근거,광고 여부', '확인할 것', 'blue')),
+  S('근거의 신뢰도', '자료의 출처와 시점이 믿을 만한지 따져요.', V.key('언제, 누가, 어떻게 조사했나', '출처가 분명해야 근거가 돼요', '근거 점검', 'purple'))
+], [M('talk', '양쪽 입장 말해 보기', '하나의 주제를 골라 찬성과 반대 입장을 각각 1분씩 말해 보세요.')]);
+
+/* ================= 초1 통합교과 ================= */
+hcAdd(1, 'integ1:hakgyo', '학교', [
+  S('학교의 여러 곳', '학교에는 배우는 곳, 쉬는 곳, 돌보는 곳이 있어요.', V.tree('🏫 학교', '교실,도서관,급식실,보건실', '학교의 곳곳', 'teal')),
+  S('학교 규칙', '규칙은 모두가 안전하고 즐겁게 지내기 위한 약속이에요.', V.dodont('뛰지 않고 걷기,차례 지키기', '복도에서 장난치기', '학교에서의 약속', 'blue')),
+  S('처음 만난 친구', '먼저 인사하고 이름을 물으면 금세 가까워져요.', V.flow('인사하기 > 이름 묻기 > 함께 놀기', '친구 사귀기', 'pink'))
+], [M('draw', '우리 학교 지도', '학교에서 자주 가는 곳 세 곳을 그려 넣고, 그곳에서 지킬 약속을 적어 보세요.'),
+  M('talk', '선생님께 인사', '아침에 만난 선생님께 바르게 인사하고, 오늘 배운 것을 한 가지 말해 보세요.')]);
+
+hcAdd(1, 'integ1:saram', '사람들', [
+  S('가족과 이웃', '나를 돌봐 주는 사람이 가족, 가까이 사는 사람이 이웃이에요.', V.mind('👨‍👩‍👧 우리를 돕는 사람', '가족,이웃,선생님,친구', '누가 있나요', 'orange')),
+  S('여러 가지 직업', '사람들은 저마다 다른 일을 하며 서로 도와요.', V.quad('👩‍⚕️ 의사:아픈 사람 돌봄,👩‍🏫 선생님:가르침,👨‍🌾 농부:먹을거리,👮 경찰:안전 지킴', '직업마다 하는 일', 'teal')),
+  S('고마운 마음', '도움을 받으면 고맙다고 말하고, 나도 도와줘요.', V.say('“도와주셔서 고마워요!”', '🧒', '고마움 표현', 'pink'))
+], [M('draw', '고마운 사람 카드', '나를 도와준 사람을 떠올려 얼굴을 그리고, 고마운 마음을 한 줄 적어 전해 보세요.')]);
+
+hcAdd(1, 'integ1:nara', '우리나라', [
+  S('태극기', '태극기는 우리나라를 나타내는 깃발이에요. 가운데 태극과 네 모서리 괘가 있어요.', V.labeled('🇰🇷 태극기', '태극:빨강·파랑,괘:네 모서리', '태극기의 모습', 'blue')),
+  S('명절', '설날과 추석은 가족이 모이는 날이에요.', V.vs('🧧 설날|떡국 · 세배', '🌕 추석|송편 · 차례', '우리 명절', 'red', 'orange')),
+  S('한복과 전통음식', '한복은 우리 옷, 김치와 비빔밥은 우리 음식이에요.', V.quad('👘 한복:고운 옷,🍲 김치:익힌 채소,🍚 비빔밥:비벼 먹기,🥮 송편:명절 음식', '우리 생활', 'teal'))
+], [M('draw', '태극기 그리기', '태극기를 보고 태극과 네 괘를 그려 보세요.'),
+  M('talk', '우리 집 명절', '우리 집에서 명절에 하는 일을 가족에게 묻고 세 가지를 말해 보세요.')]);
+
+hcAdd(1, 'integ1:tamheom', '탐험', [
+  S('탐험가의 준비', '탐험은 계획하고, 챙기고, 기록하는 일이에요.', V.flow('계획 세우기 > 준비물 챙기기 > 기록하기', '탐험의 차례', 'orange')),
+  S('우주와 극지방', '우주는 검은 어둠과 별, 남극은 두꺼운 얼음이 있는 곳이에요.', V.vs('🌌 우주|별과 행성이 떠 있어요', '🧊 남극|얼음과 펭귄의 땅', '아주 다른 세계', 'purple', 'blue')),
+  S('사막과 정글', '사막은 뜨겁고 건조하고, 정글은 덥고 비가 많아요.', V.quad('🏜️ 사막:모래·선인장,🌴 정글:큰 나무·비,🐪 낙타:물 저장,🦜 앵무새:정글의 새', '자연의 여러 모습', 'green'))
+], [M('observe', '우리 동네 탐험', '집 근처에서 처음 보는 식물이나 곤충을 찾아 관찰하고, 사진이나 그림으로 남겨 보세요.')]);
+
+hcAdd(1, 'integ1:haru', '하루', [
+  S('아침과 밤', '해가 뜨면 낮, 해가 지면 밤이에요.', V.cyc('🌅 아침 > ☀️ 낮 > 🌇 저녁 > 🌙 밤', '하루의 흐름', 'orange')),
+  S('하루 일과', '때에 맞는 일을 하면 하루가 든든해요.', V.flow('일어나기 > 밥 먹기 > 공부 > 놀기 > 자기', '하루 일과', 'teal')),
+  S('좋은 습관', '일찍 자고 일찍 일어나면 머리가 맑아요.', V.dodont('일찍 자기,이 닦기,정리하기', '늦게까지 화면 보기,이 안 닦기', '건강한 하루', 'blue'))
+], [M('record', '내 하루 기록', '오늘 아침·점심·저녁에 한 일을 그림이나 글로 세 칸에 나눠 적어 보세요.')]);
+
+hcAdd(1, 'integ1:yaksok', '약속', [
+  S('약속이 필요한 까닭', '약속이 있으면 다치지 않고 사이좋게 지낼 수 있어요.', V.cause('🤝 약속을 지킨다','😊 모두가 편안하다','약속의 힘', 'teal')),
+  S('안전 약속', '길을 건널 때, 계단에서, 차 안에서 지킬 약속이 있어요.', V.dodont('초록불에 건너기,손잡이 잡기', '뛰어서 길 건너기', '안전 약속', 'red')),
+  S('환경 약속', '쓰레기는 제자리에, 물과 전기는 아껴 써요.', V.quad('🗑️ 쓰레기:분리수거,💧 물:틀고 닦기,💡 전기:끄기,🌱 식물:돌보기', '지구를 지키는 약속', 'green'))
+], [M('make', '우리 집 약속판', '가족과 함께 지킬 약속 세 가지를 정해 종이에 쓰고 붙여 보세요.')]);
+
+hcAdd(1, 'integ1:sangsang', '상상', [
+  S('상상의 세계', '상상은 없는 것을 그려 보는 힘이에요.', V.mind('🦄 상상', '초능력,거인,공룡,우주', '무엇을 상상할까', 'purple')),
+  S('상상해서 말하기', '내가 만약 ~라면 하고 이야기를 지어 봐요.', V.say('“내가 만약 하늘을 난다면…”', '🧒', '상상 이야기', 'pink')),
+  S('상상과 현실', '상상 속 이야기와 실제로 있을 수 있는 일을 나눠 봐요.', V.vs('🦕 상상 속|공룡이 학교에 온다', '🚌 현실|버스가 학교에 온다', '무엇이 다를까', 'purple', 'blue'))
+], [M('draw', '상상 그림', '내가 만약 ~라면 어떤 모습일지 그림으로 그리고, 한 줄 설명을 붙여 보세요.')]);
+
+hcAdd(1, 'integ1:iyagi', '이야기', [
+  S('이야기의 차례', '이야기는 처음-가운데-끝으로 이어져요.', V.flow('📖 처음 > 🔎 가운데 > 🌟 끝', '이야기의 짜임', 'pink')),
+  S('역할 놀이', '인물이 되어 말해 보면 마음이 더 잘 보여요.', V.say('“내가 주인공이라면 이렇게 말할 거예요.”', '🎭', '역할 놀이', 'orange')),
+  S('소원 이야기', '이야기 속 인물의 소원을 찾아보면 이야기가 더 재미있어요.', V.key('인물의 소원을 찾아라', '소원을 이루려고 무엇을 했나요?', '이야기 읽기', 'purple'))
+], [M('act', '역할 놀이', '가족과 함께 좋아하는 이야기의 인물을 맡아 대사를 주고받아 보세요.')]);
+
+/* ================= 초2 통합교과 ================= */
+hcAdd(2, 'integ:na', '나', [
+  S('나의 몸과 마음', '나를 이루는 것은 몸과 마음이에요.', V.mind('🙋 나', '몸,마음,기분,습관', '나를 살펴봐요', 'orange')),
+  S('기분 알아차리기', '기분에 이름을 붙이면 다스리기 쉬워져요.', V.quad('😊 기쁨:웃음,😢 슬픔:눈물,😡 화남:주먹,😴 피곤:하품', '여러 가지 기분', 'pink')),
+  S('나를 가꾸는 습관', '잘 먹고, 잘 자고, 씻는 습관이 나를 튼튼하게 해요.', V.dodont('손 씻기,제시간에 자기', '과자만 먹기,늦게 자기', '나를 돌보는 습관', 'teal'))
+], [M('record', '기분 일기', '오늘 내 기분을 한 단어로 적고, 그렇게 느낀 까닭을 한 줄 써 보세요.')]);
+
+hcAdd(2, 'integ:maeul', '마을', [
+  S('마을의 시설', '마을에는 사람들이 함께 쓰는 곳이 있어요.', V.tree('🏘️ 마을', '도서관,공원,시장,보건소', '함께 쓰는 곳', 'teal')),
+  S('마을 사람들', '마을 사람들은 일을 나누어 서로 돕고 살아요.', V.quad('🥖 빵집:빵,🚌 버스기사:이동,🧹 청소:깨끗이,👵 이웃:돌봄', '마을의 일', 'orange')),
+  S('마을을 지키는 약속', '시설을 아껴 쓰고, 이웃에게 인사해요.', V.dodont('인사하기,쓰레기 버리기', '밤에 크게 떠들기', '마을 예절', 'blue'))
+], [M('draw', '우리 마을 지도', '집 주변에서 자주 가는 곳 세 곳을 그려 지도를 만들고, 그곳에서 지킬 약속을 적어 보세요.')]);
+
+hcAdd(2, 'integ:jayeon', '자연', [
+  S('자연 속 생물', '식물과 동물은 저마다 사는 곳이 있어요.', V.tree('🌿 자연', '식물,동물,물,흙', '자연의 갈래', 'green')),
+  S('기르고 돌보기', '식물은 물과 햇빛이, 동물은 먹이와 집이 필요해요.', V.dodont('물 주기,햇빛 보여 주기', '그냥 두고 잊기', '생물 돌보기', 'teal')),
+  S('계절과 자연', '자연은 계절에 따라 모습을 바꿔요.', V.quad('🌸 봄:꽃,☀️ 여름:잎이 무성,🍂 가을:단풍,❄️ 겨울:눈', '계절마다 다른 자연', 'green'))
+], [M('observe', '식물 관찰 일기', '집이나 마당의 식물 하나를 정해 3일 동안 잎·키·색이 어떻게 달라지는지 적어 보세요.')]);
+
+hcAdd(2, 'integ:segye', '세계', [
+  S('여러 나라', '세계에는 저마다 다른 언어와 문화가 있는 나라가 있어요.', V.mind('🌏 세계', '언어,음식,옷,명절', '나라마다 달라요', 'blue')),
+  S('인사말 비교', '나라마다 인사하는 말과 몸짓이 달라요.', V.tbl({ c: '세계의 인사', h: ['나라', '인사'], r: [['한국', '안녕하세요'], ['일본', '고니치와'], ['중국', '니하오'], ['미국', 'Hello']] }, '인사말 살펴보기')),
+  S('다름을 존중해요', '다른 문화를 틀렸다고 말하지 않아요.', V.key('다름은 틀림이 아니에요', '궁금해하고 존중하는 마음', '세계 시민의 마음', 'purple'))
+], [M('talk', '다른 나라 인사', '가족과 함께 다른 나라 인사말을 하나씩 골라 연습해 보세요.')]);
+
+hcAdd(2, 'integ:gyejeol', '계절', [
+  S('사계절', '한 해는 봄·여름·가을·겨울로 나뉘어요.', V.cyc('🌸 봄 > ☀️ 여름 > 🍂 가을 > ❄️ 겨울', '한 해의 흐름', 'green')),
+  S('계절별 날씨와 생활', '계절에 따라 날씨와 입는 옷, 하는 일이 달라져요.', V.tbl({ c: '계절의 생활', h: ['계절', '날씨', '생활'], r: [['봄', '따뜻함', '꽃 구경'], ['여름', '더움', '수영'], ['가을', '시원함', '단풍·추수'], ['겨울', '추움', '눈싸움']] }, '계절 살펴보기')),
+  S('계절을 준비해요', '계절이 바뀌면 옷과 집안을 미리 준비해요.', V.key('계절을 미리 준비해요', '날씨 예보를 보고 옷과 계획을 정해요', '계절 준비', 'blue'))
+], [M('observe', '계절 관찰', '오늘 밖의 나무·하늘·옷차림을 보고 지금 계절의 특징을 세 가지 적어 보세요.')]);
+
+hcAdd(2, 'integ:mulgeon', '물건', [
+  S('물건과 쓰임', '물건마다 쓰임이 있고, 쓰임에 맞는 모양이 있어요.', V.vs('✂️ 가위|종이를 자르는 물건', '🥄 숟가락|밥을 뜨는 물건', '쓰임과 모양', 'teal', 'orange')),
+  S('재료에 따라', '같은 물건도 나무·쇠·플라스틱으로 만들 수 있어요.', V.tree('🧰 물건의 재료', '나무,쇠,플라스틱,천', '재료 살펴보기', 'blue')),
+  S('물건을 아껴 써요', '고치고 나눠 쓰면 물건도 지구도 오래가요.', V.dodont('고쳐 쓰기,나눠 쓰기', '조금 망가지면 버리기', '아껴 쓰기', 'green'))
+], [M('observe', '물건 뜯어보기', '집에 있는 물건 하나를 골라 재료와 쓰임을 적고, 더 오래 쓰는 방법을 생각해 보세요.')]);
+
+hcAdd(2, 'integ:inmul', '인물', [
+  S('나를 돕는 사람', '가족·이웃·선생님처럼 나를 돕는 사람이 있어요.', V.mind('🧑‍🤝‍🧑 나를 돕는 사람', '가족,이웃,선생님,친구', '누가 있을까', 'orange')),
+  S('고마움 표현', '고마운 마음은 말과 행동으로 전해요.', V.flow('고마운 일 찾기 > 말로 전하기 > 행동으로 보답', '고마움 전하기', 'pink')),
+  S('존경하는 사람', '닮고 싶은 사람의 좋은 점을 찾아봐요.', V.key('닮고 싶은 점을 찾아요', '그 사람이 하는 좋은 행동을 살펴보세요', '존경', 'purple'))
+], [M('write', '고마운 편지', '고마운 사람에게 짧은 편지를 써서 직접 전해 보세요.')]);
+
+hcAdd(2, 'integ:gieok', '기억', [
+  S('기억과 기록', '기억은 흐려지기 때문에 기록으로 남겨요.', V.cause('🧠 기억은 흐려져요','📝 기록으로 남겨요','왜 기록할까', 'blue')),
+  S('옛날과 오늘날', '옛날에는 지금과 다른 도구를 썼어요.', V.vs('🕯️ 옛날|등잔 · 붓 · 말', '💡 오늘날|전등 · 연필 · 자동차', '생활 도구의 변화', 'orange', 'teal')),
+  S('기록하는 방법', '그림, 사진, 글로 남길 수 있어요.', V.quad('🖍️ 그림:그때 모습,📷 사진:순간,📔 일기:내 마음,🎥 영상:움직임', '기록의 방법', 'purple'))
+], [M('record', '가족 이야기 듣기', '부모님이 어릴 때 쓰던 물건이나 놀이를 묻고, 내가 쓰는 것과 비교해 적어 보세요.')]);
+
+/* =========================================================
+   개념 한눈에 보기 · 홈스쿨 활동 미션 — 사회 (초3~6)
+   ========================================================= */
+
+/* ================= 초3 사회 ================= */
+hcAdd(3, 'soc:1', '우리가 사는 곳', [
+  S('여러 가지 장소', '우리가 사는 곳에는 집, 학교, 마을, 도시처럼 크기가 다른 장소가 있어요.', V.layers('🏠 집 > 🏘️ 마을 > 🏙️ 도시 > 🗺️ 우리나라', '장소의 크기', 'teal')),
+  S('장소를 나타내는 말', '위치를 말할 때는 기준이 되는 곳을 먼저 정해요.', V.vs('📍 기준이 있으면|학교 앞 편의점', '❓️ 기준이 없으면|어딘가에 있는 가게', '위치 말하기', 'blue', 'red')),
+  S('지도로 보는 우리 동네', '지도에는 방위, 기호, 거리 정보가 담겨 있어요.', V.labeled('🗺️ 우리 동네 지도', '방위:북쪽 표시,기호:건물·도로,거리:축척', '지도의 약속', 'green'))
+], [M('draw', '우리 동네 약도', '집에서 학교까지 가는 길을 약도로 그리고, 지나가는 곳 세 곳을 표시해 보세요.'),
+  M('observe', '마을 관찰', '우리 동네에서 사람들이 많이 모이는 곳을 찾아 왜 모이는지 적어 보세요.')]);
+
+hcAdd(3, 'soc:2', '일상에서 만나는 과거', [
+  S('옛것을 만나는 곳', '박물관, 옛 건물, 옛 물건에서 지나간 생활을 만나요.', V.tree('🏺️ 과거를 만나는 곳', '박물관,옛 건물,옛 물건,이야기', '어디서 만날까', 'orange')),
+  S('옛날 생활 도구', '옛날에는 지금과 다른 도구로 같은 일을 했어요.', V.vs('🕯️ 옛날|등잔 · 물레방아 · 절구', '💡 오늘날|전등 · 세탁기 · 믹서', '도구의 변화', 'orange', 'teal')),
+  S('과거를 알려 주는 자료', '유물과 기록은 과거를 짐작하게 하는 단서예요.', V.mind('🔍 과거의 자료', '유물,사진,일기,이야기', '무엇을 보면 알까', 'purple'))
+], [M('observe', '집안 옛 물건', '집에 있는 오래된 물건 하나를 찾아 쓰임과 지금의 비슷한 물건을 비교해 적어 보세요.')]);
+
+hcAdd(3, 'soc:3', '사회 변화와 다양한 문화', [
+  S('사회는 변해요', '사람, 교통, 통신의 변화가 생활 모습을 바꿔요.', V.flow('교통 발달 > 사람 이동 > 생활 범위 넓어짐', '변화의 흐름', 'blue')),
+  S('다양한 문화', '지역과 나라마다 음식, 옷, 집의 모습이 달라요.', V.quad('🍚 밥 문화:쌀,🍞 빵 문화:밀,🏠 온돌:겨울 추위,🌴 고상 가옥:더운 지방', '문화가 다른 까닭', 'orange')),
+  S('서로 다른 문화 존중', '다른 문화를 틀렸다고 하지 않아요.', V.key('다름을 이해하면 함께 살 수 있어요', '궁금해하고 물어보는 태도', '문화 존중', 'teal'))
+], [M('talk', '옛날과 오늘', '할머니·부모님께 어릴 때 학교생활을 묻고, 오늘과 다른 점을 세 가지 적어 보세요.')]);
+
+hcAdd(3, 'soc:4', '옛날과 오늘날의 생활 모습', [
+  S('의·식·주 비교', '옷, 음식, 집은 시대에 따라 모습이 달라졌어요.', V.tbl({ c: '생활 모습 비교', h: ['생활', '옛날', '오늘날'], r: [['옷', '한복·무명', '생활한복·기능성 옷'], ['음식', '제철 음식', '사계절 다양한 음식'], ['집', '초가·기와집', '아파트']] }, '생활의 변화')),
+  S('달라진 까닭', '교통과 통신이 발달하고 산업이 바뀌었어요.', V.cause('🚂 교통·통신 발달','🏙️ 생활 모습이 크게 바뀜','변화의 까닭', 'blue')),
+  S('지켜야 할 옛것', '옛것 중에는 지금도 지킬 가치가 있어요.', V.dodont('전통 놀이 체험,옛이야기 듣기', '옛것은 모두 낡았다고 버리기', '전통의 가치', 'green'))
+], [M('make', '옛날 물건 사전', '옛날 생활 도구 3개를 골라 이름, 쓰임, 오늘날 비슷한 물건을 적은 사전을 만들어 보세요.')]);
+
+/* ================= 초4 사회 ================= */
+hcAdd(4, 'soc4:1', '우리 지역의 자연환경', [
+  S('자연환경의 뜻', '산, 강, 바다, 기후처럼 사람 손이 닿지 않은 환경이 자연환경이에요.', V.tree('🏞️ 자연환경', '산지,하천,바다,기후', '무엇이 있을까', 'green')),
+  S('지형과 기후', '지형은 땅의 생김새, 기후는 오랜 기간의 날씨예요.', V.vs('⛰️ 지형|높낮이·생김새', '🌡️ 기후|오랜 기간의 날씨', '둘은 달라요', 'blue', 'orange')),
+  S('자연환경과 생활', '자연환경에 따라 집, 일, 이동 방법이 달라져요.', V.cause('🌊 바닷가 마을','🐟 고기잡이와 해녀', '환경이 생활을 만든다', 'teal'))
+], [M('draw', '우리 지역 자연환경 지도', '우리 지역의 산·강·바다를 지도에 표시하고, 그 주변에서 하는 일을 적어 보세요.')]);
+
+hcAdd(4, 'soc4:2', '우리 지역의 인문 환경과 중심지', [
+  S('인문 환경', '사람들이 만든 도로, 건물, 시장, 학교가 인문 환경이에요.', V.tree('🏙️ 인문 환경', '도로,건물,시장,학교', '사람이 만든 것', 'orange')),
+  S('중심지의 조건', '사람과 물자가 모이고 교통이 편리한 곳이 중심지가 돼요.', V.flow('교통이 편리 > 사람이 모임 > 중심지가 됨', '중심지의 조건', 'teal')),
+  S('중심지의 기능', '중심지에는 행정, 경제, 문화 기능이 모여 있어요.', V.quad('🏛️ 행정:관공서,🛒 경제:시장·상가,🎭 문화:도서관·공연장,🏥 생활:병원·학교', '중심지의 기능', 'blue'))
+], [M('observe', '우리 지역 중심지', '우리 지역에서 사람이 가장 많이 모이는 곳을 찾아, 그곳에 모인 시설을 다섯 가지 적어 보세요.')]);
+
+hcAdd(4, 'soc4:3', '촌락과 도시의 생활 모습', [
+  S('촌락과 도시', '촌락은 논밭과 자연이 가깝고, 도시는 건물과 사람이 많아요.', V.vs('🌾 촌락|논밭 · 적은 인구 · 자연 가까움', '🏙️ 도시|높은 건물 · 많은 인구 · 일자리', '두 곳의 생활', 'green', 'blue')),
+  S('서로 돕는 관계', '촌락은 먹을거리를, 도시는 물건과 일자리를 주고받아요.', V.cyc('🌾 촌락의 농산물 > 🏙️ 도시의 공산품 > 🛒 시장에서 교환 > 🌾 촌락', '주고받는 관계', 'orange')),
+  S('생활의 어려움', '촌락은 일손 부족, 도시는 주택·교통 문제가 있어요.', V.tbl({ c: '각지의 고민', h: ['곳', '어려움', '해결 노력'], r: [['촌락', '일손 부족', '귀농 지원'], ['도시', '집값·교통', '대중교통 확충']] }, '살기 좋은 곳 만들기'))
+], [M('talk', '우리 집의 촌락·도시', '우리 집 주변에서 촌락 같은 모습과 도시 같은 모습을 각각 하나씩 찾아 이야기해 보세요.')]);
+
+hcAdd(4, 'soc4:4', '경제 활동과 생산', [
+  S('경제 활동', '사고파는 일, 만들고 쓰는 일이 모두 경제 활동이에요.', V.mind('🛒 경제 활동', '생산,분배,소비', '세 가지 얼굴', 'orange')),
+  S('생산의 세 요소', '자연, 노동, 자본이 모여 생산이 이루어져요.', V.tree('🏭 생산', '자연,노동,자본', '생산의 재료', 'teal')),
+  S('현명한 소비', '필요한 것을 먼저 사고, 충동구매를 줄여요.', V.dodont('필요한 것 먼저,가격 비교,계획 세우기', '갖고 싶다는 이유로 바로 사기', '현명한 소비', 'blue'))
+], [M('record', '7일 용돈 기록', '일주일 동안 쓴 돈을 적고, 꼭 필요했던 것과 아니었던 것을 나눠 표시해 보세요.')]);
+
+hcAdd(4, 'soc4:5', '물자 교류와 지역 간 교류', [
+  S('교류의 뜻', '지역끼리 물건, 사람, 정보를 주고받는 것이 교류예요.', V.cyc('🏭 생산 지역 > 🚚 운송 > 🛒 소비 지역 > 💰 이익 > 🏭 생산 지역', '물자의 흐름', 'blue')),
+  S('교통로와 교류', '도로, 철도, 항구가 발달한 곳은 교류가 활발해요.', V.flow('교통로 발달 > 물자 이동 쉬움 > 교류 활발', '교통과 교류', 'teal')),
+  S('교류가 주는 것', '지역 주민의 생활이 풍요로워지고 선택이 넓어져요.', V.key('교류는 서로에게 이득', '없는 것을 채우고 잘하는 것을 나눠요', '교류의 이로움', 'orange'))
+], [M('observe', '우리 집 물건의 고향', '집에 있는 물건 5개를 골라 어디서 만들어졌는지 확인하고 지도에 표시해 보세요.')]);
+
+hcAdd(4, 'soc4:6', '공공기관과 주민 참여', [
+  S('공공기관의 뜻', '모두를 위해 일하는 기관이 공공기관이에요.', V.tree('🏛️ 공공기관', '관공서,도서관,보건소,소방서', '모두를 위해', 'teal')),
+  S('주민 참여', '주민은 의견을 내고, 회의에 참여하고, 함께 결정해요.', V.flow('의견 내기 > 함께 의논 > 결정 > 실천', '주민 참여의 길', 'orange')),
+  S('내가 할 수 있는 일', '작은 불편도 알리고, 공공시설을 아껴 써요.', V.dodont('불편 알리기,시설 아껴 쓰기', '불편해도 그냥 지나치기', '주민의 몫', 'blue'))
+], [M('write', '우리 지역 제안서', '우리 동네에서 고쳤으면 하는 것 하나를 골라 까닭과 함께 제안서를 써 보세요.')]);
+
+/* ================= 초5 사회 ================= */
+hcAdd(5, 'soc5:1', '우리 국토의 위치와 영역', [
+  S('국토의 위치', '우리나라는 아시아 대륙 동쪽, 삼면이 바다인 반도예요.', V.labeled('🗺️ 한반도', '동쪽:동해,서쪽:서해,남쪽:남해', '삼면이 바다', 'blue')),
+  S('영역의 범위', '영토, 영해, 영공을 합쳐 영역이라고 해요.', V.layers('☁️ 영공 > 🌊 영해 > 🏞️ 영토', '국가의 영역', 'teal')),
+  S('영해의 기준', '영해는 기준선에서 12해리까지예요.', V.num('12해리', '기준선에서 12해리까지가 우리 바다예요', '영해의 범위', 'blue'))
+], [M('draw', '우리나라 지도', '우리나라 지도를 그리고 동해·서해·남해와 이웃 나라를 표시해 보세요.')]);
+
+hcAdd(5, 'soc5:2', '우리 국토의 자연환경', [
+  S('산지와 하천', '우리나라는 동쪽과 북쪽이 높고, 하천은 대부분 서쪽과 남쪽으로 흘러요.', V.cause('⛰️ 동쪽이 높다','🌊 하천이 서·남쪽으로 흐른다','지형의 특징', 'green')),
+  S('기후의 특징', '사계절이 뚜렷하고, 여름에는 덥고 비가 많아요.', V.quad('🌸 봄:따뜻,☀️ 여름:덥고 비,🍂 가을:맑고 시원,❄️ 겨울:춥고 건조', '사계절의 모습', 'orange')),
+  S('자연환경과 생활', '산지와 바다, 기후가 사람들의 생활 방식과 산업을 정해요.', V.tbl({ c: '자연환경과 생활', h: ['환경', '생활 모습'], r: [['산지', '밭농사·임업'], ['평야', '논농사'], ['바닷가', '어업·해수욕장']] }, '환경에 맞는 생활'))
+], [M('observe', '우리 지역 기후', '우리 지역의 여름과 겨울 날씨를 비교해 적고, 그에 맞는 생활 모습을 두 가지씩 써 보세요.')]);
+
+hcAdd(5, 'soc5:3', '우리 국토의 인문환경', [
+  S('인문환경', '사람들이 만든 마을, 도시, 교통, 산업 시설이 인문환경이에요.', V.mind('🏙️ 인문환경', '도시,교통,산업,문화 시설', '사람이 만든 것', 'orange')),
+  S('인구 분포', '사람들은 일자리와 생활 편의가 많은 곳에 모여 살아요.', V.cause('💼 일자리와 편의 시설','👥 인구가 모인다','인구가 모이는 까닭', 'blue')),
+  S('국토 개발', '개발과 보전 사이에서 균형을 찾아야 해요.', V.vs('🏗️ 개발|도로·산업 단지', '🌳 보전|숲·습지 지키기', '둘 다 필요해요', 'orange', 'green'))
+], [M('record', '우리 지역 인구', '우리 지역의 인구가 늘었는지 줄었는지 자료로 확인하고 왜 그런지 두 가지 적어 보세요.')]);
+
+hcAdd(5, 'soc5:4', '인권을 존중하는 삶', [
+  S('인권의 뜻', '사람이라면 누구나 태어날 때부터 가지는 권리가 인권이에요.', V.key('사람이면 누구나 인권을 가져요', '나이·성별·장애와 상관없이', '인권의 뜻', 'purple')),
+  S('인권 침해의 모습', '차별, 폭력, 강요는 인권을 침해하는 일이에요.', V.dodont('서로 존중하기,의견 듣기', '차별하는 말,강요하기', '지켜야 할 인권', 'red')),
+  S('인권을 지키는 행동', '작은 관심과 말하기가 인권을 지켜요.', V.flow('차별 알아차리기 > 말로 알리기 > 함께 바꾸기', '인권을 지키는 세 걸음', 'teal'))
+], [M('write', '인권 약속문', '우리 반이나 우리 집에서 지킬 인권 약속 3가지를 정해 써 보세요.')]);
+
+hcAdd(5, 'soc5:5', '인권 보장과 헌법', [
+  S('헌법은 최고법', '헌법은 나라의 기본이 되는 가장 높은 법이에요.', V.layers('📜 헌법 > 법률 > 명령 · 조례', '법의 차례', 'blue')),
+  S('헌법에 담긴 권리', '헌법에는 평등권, 자유권, 참정권 같은 기본권이 담겨 있어요.', V.tree('📜 기본권', '평등권,자유권,참정권,생존권', '헌법이 지켜 주는 것', 'purple')),
+  S('권리에는 의무도', '권리와 의무는 함께 있어요.', V.vs('🎫 권리|교육 받을 권리', '🧹 의무|학교에 다닐 의무', '짝을 이루는 말', 'teal', 'orange'))
+], [M('record', '우리 집 헌법', '인권을 지키기 위한 우리 집 규칙 3개를 만들어 벽에 붙여 보세요.')]);
+
+hcAdd(5, 'soc5:6', '나라의 등장과 발전', [
+  S('고조선', '우리 역사에서 처음 나라를 세웠다고 전해지는 고조선이에요.', V.flow('고조선 > 삼국 > 통일 신라 > 발해', '나라의 발전', 'orange')),
+  S('삼국의 성장', '고구려·백제·신라는 저마다 힘을 키우고 빼앗았어요.', V.tbl({ c: '삼국의 성장', h: ['나라', '특징'], r: [['고구려', '넓은 영토·기마'], ['백제', '따뜻한 바다·문화'], ['신라', '강한 힘·신분 제도']] }, '세 나라의 모습')),
+  S('남북국 시대', '통일 신라와 발해가 남과 북에 함께 있었어요.', V.vs('🕊️ 통일 신라|남쪽 · 불교 문화', '❄️ 발해|북쪽 · 고구려의 후예', '남북국 시대', 'blue', 'purple'))
+], [M('draw', '삼국 가족 지도', '세 나라의 위치를 지도에 표시하고, 각 나라의 특징을 한 줄씩 적어 보세요.')]);
+
+hcAdd(5, 'soc5:7', '고려와 조선 전기의 문화', [
+  S('고려의 문화유산', '고려는 팔만대장경, 청자, 금속 활자로 이름을 남겼어요.', V.tree('🏺️ 고려 문화', '팔만대장경,청자,직지심체요절', '빛난 것들', 'green')),
+  S('조선의 통치와 문화', '조선은 유교를 바탕으로 법과 학문을 가다듬었어요.', V.flow('한양 도읍 > 유교 정치 > 훈민정음 창제', '조선의 길', 'orange')),
+  S('조선의 대표 유산', '한글, 궁궐, 조선 왕조 실록이 조선의 자랑이에요.', V.quad('📖 훈민정음:한글,🏯 궁궐:왕의 집,📜 실록:역사 기록,🏺️ 분청사기:그릇', '조선의 유산', 'teal'))
+], [M('observe', '문화유산 살펴보기', '책이나 누리집에서 고려·조선 유산 하나를 골라 만든 때와 특징을 적어 보세요.')]);
+
+hcAdd(5, 'soc5:8', '새로운 변화와 오늘날의 우리', [
+  S('조선 후기의 변화', '실학과 서민 문화가 새로움을 이끌었어요.', V.mind('🕯️ 조선 후기', '실학,서민 문화,시민 사회의 싹', '새로움이 시작', 'purple')),
+  S('개화와 일제 강점기', '개화로 바뀌다가 일제 강점기를 겪고 광복을 맞았어요.', V.tbl({ c: '근대의 변화', h: ['시기', '일어난 일'], r: [['개화기', '새 문물과 학교'], ['일제 강점기', '빼앗긴 나라 · 저항'], ['8·15', '광복']] }, '우리 역사의 길')),
+  S('오늘날 우리', '민주화와 산업화로 지금의 생활이 만들어졌어요.', V.flow('광복 > 전쟁과 재건 > 산업 · 민주화 > 오늘날', '지금에 이르기까지', 'orange'))
+], [M('talk', '가족 역사 인터뷰', '조부모·부모님께 어릴 때 생활을 묻고, 가장 놀라운 변화를 두 가지 적어 보세요.')]);
+
+/* ================= 초6 사회 ================= */
+hcAdd(6, 'soc6:1', '우리나라 민주주의의 발전', [
+  S('4·19 혁명', '1960년, 부정 선거에 맞서 학생과 시민이 일어났어요.', V.flow('부정 선거 > 시위 > 4·19 혁명 > 대통령 하야', '4·19 혁명', 'red')),
+  S('5·18 민주화 운동', '1980년, 광주에서 민주화를 요구하며 시민이 맞섰어요.', V.key('5·18 민주화 운동', '민주주의를 지키려 한 시민의 희생', '기억해야 할 날', 'orange')),
+  S('6월 민주 항쟁과 민주화', '1987년, 대통령 직선제를 이끌어 냈어요.', V.tbl({ c: '민주화의 발자취', h: ['연도', '사건', '결과'], r: [['1960', '4·19 혁명', '독재 정권 물러남'], ['1980', '5·18 민주화 운동', '민주화 의지 드러냄'], ['1987', '6월 민주 항쟁', '대통령 직선제']] }, '민주주의를 만들어 온 일'))
+], [M('write', '민주화 기념 글', '4·19, 5·18, 6월 항쟁 중 하나를 골라 왜 기억해야 하는지 다섯 줄로 써 보세요.')]);
+
+hcAdd(6, 'soc6:2', '민주 정치와 국가 기관', [
+  S('민주 정치의 원리', '국민이 주인이고, 권력을 나누며, 서로 견제해요.', V.mind('🗳️ 민주 정치', '국민 주권,권력 분립,견제와 균형', '세 가지 원리', 'blue')),
+  S('삼권 분립', '입법·행정·사법이 서로 다른 기관이 맡아 견제해요.', V.tree('🏛️ 국가 기관', '국회,정부,법원', '권력을 나눠요', 'teal')),
+  S('기관의 역할', '국회는 법을 만들고, 정부는 집행하고, 법원은 재판해요.', V.tbl({ c: '기관의 역할', h: ['기관', '하는 일'], r: [['국회', '법률 제정 · 예산 심의'], ['정부', '정책 집행'], ['법원', '재판 · 권리 보호']] }, '역할 비교'))
+], [M('draw', '삼권 분립 그림', '국회·정부·법원을 그림으로 나타내고 서로 견제하는 화살표를 그려 보세요.')]);
+
+hcAdd(6, 'soc6:3', '선거와 시민 참여', [
+  S('선거의 원칙', '선거는 보통·평등·직접·비밀 선거로 치러요.', V.quad('👥 보통:모두 참여,⚖️ 평등:한 표씩,✋️ 직접:내가 찍기,🤫 비밀:누가 찍었는지 모름', '선거의 네 원칙', 'blue')),
+  S('선거의 기능', '선거로 대표를 뽑고, 정책을 평가해요.', V.flow('후보 살피기 > 투표하기 > 대표가 일하기 > 평가하기', '선거의 흐름', 'teal')),
+  S('시민 참여의 방법', '투표 외에도 서명, 캠페인, 토론회가 있어요.', V.tree('🤝 시민 참여', '투표,서명,캠페인,토론회', '참여의 길', 'orange'))
+], [M('talk', '모의 선거', '가족과 우리 집에서 지킬 약속을 정하는 모의 선거를 해 보고, 후보와 공약을 만들어 보세요.')]);
+
+hcAdd(6, 'soc6:4', '경제 발전과 경제생활', [
+  S('경제 성장의 길', '산업화와 수출이 우리 경제를 키웠어요.', V.flow('1960년대 노동 집약 > 1970~80년대 중화학 > 2000년대 지식 산업', '경제 발전의 흐름', 'teal')),
+  S('경제생활의 주체', '가계, 기업, 정부가 서로 영향을 주고받아요.', V.cyc('🏠 가계 > 🏭 기업 > 🏛️ 정부 > 🏠 가계', '세 주체의 관계', 'blue')),
+  S('합리적 선택', '한정된 자원에서 가장 좋은 것을 고르는 것이 합리적 선택이에요.', V.key('기회비용까지 생각해요', '하나를 고르면 다른 하나는 포기해요', '합리적 선택', 'orange'))
+], [M('record', '용돈 예산 짜기', '이번 달 용돈으로 사실 것 3개를 골라 우선순위를 정하고 왜 그렇게 정했는지 적어 보세요.')]);
+
+hcAdd(6, 'soc6:5', '세계 여러 나라의 자연과 문화', [
+  S('세계의 자연환경', '위도와 지형에 따라 기후와 생활이 달라져요.', V.tbl({ c: '기후와 생활', h: ['기후', '생활 모습'], r: [['열대', '연중 더움 · 얇은 옷'], ['건조', '비 적음 · 흰 옷'], ['온대', '사계절 · 농사'], ['한대', '추움 · 두꺼운 옷']] }, '기후에 맞춘 생활')),
+  S('문화의 다양성', '음식, 집, 종교, 명절이 나라마다 달라요.', V.quad('🍛 향신료 음식:인도,🏔️ 고산 마을:티베트,🕌 모스크:이슬람,🎎 축제:일본', '다양한 문화', 'orange')),
+  S('세계 시민의 눈', '다른 문화를 비교하되 우열을 두지 않아요.', V.key('문화는 비교할 수 있어도 차별할 수 없어요', '존중이 세계 시민의 첫걸음', '문화 존중', 'purple'))
+], [M('record', '한 나라 조사', '관심 있는 나라 하나를 골라 수도, 언어, 대표 음식, 명절을 조사해 카드로 만들어 보세요.')]);
+
+hcAdd(6, 'soc6:6', '세계의 교류와 지구촌 문제', [
+  S('세계의 교류', '무역, 인구 이동, 문화 교류로 세계가 가까워졌어요.', V.cyc('🏭 생산 > 🚢 수출입 > 🌍 소비 > 📈 교류 확대 > 🏭 생산', '세계 교류의 고리', 'blue')),
+  S('지구촌 문제', '기후 변화, 빈곤, 분쟁, 감염병은 함께 풀어야 해요.', V.tree('🌍 지구촌 문제', '기후 변화,빈곤,분쟁,감염병', '함께 풀 문제', 'red')),
+  S('국제 협력', '국제기구와 나라들이 함께 약속하고 도와요.', V.flow('문제 알기 > 함께 약속 > 지원하기', '국제 협력의 길', 'teal'))
+], [M('write', '지구촌 행동 하나', '내가 오늘부터 실천할 수 있는 지구촌 문제 해결 행동을 하나 정해 적어 보세요.')]);
+
+hcAdd(6, 'soc6:7', '남북 분단과 통일', [
+  S('분단의 시작', '광복 뒤 남과 북이 정부를 세우며 분단되었어요.', V.flow('광복 > 남북 정부 수립 > 6·25 전쟁 > 휴전', '분단의 길', 'red')),
+  S('분단의 영향', '가족이 헤어지고, 군사적 긴장이 이어졌어요.', V.mind('🚧 분단의 영향', '이산가족,군사 긴장,경제 교류 단절', '남북 사이', 'orange')),
+  S('통일을 향해', '평화와 교류를 키우는 노력이 필요해요.', V.key('평화가 먼저, 교류가 그다음', '서로 이해하는 마음이 통일의 시작', '통일의 조건', 'teal'))
+], [M('talk', '통일 이야기', '통일이 된다면 가장 하고 싶은 일과 가장 걱정되는 일을 하나씩 이야기해 보세요.')]);
+
+hcAdd(6, 'soc6:8', '지속 가능한 미래', [
+  S('지속 가능한 발전', '지금의 필요를 채우되 다음 세대의 환경을 해치지 않는 발전이에요.', V.key('오늘도 좋고 내일도 좋게', '환경·경제·사회를 함께 봐요', '지속 가능성', 'green')),
+  S('자원과 환경', '재생 에너지와 절약이 자원을 지켜요.', V.vs('♻️ 재생 에너지|햇빛 · 바람 · 물', '⛔️ 화석 연료|석탄 · 석유 · 가스', '에너지의 갈래', 'green', 'red')),
+  S('내가 하는 실천', '작은 실천이 모여 미래를 바꿔요.', V.dodont('분리수거,대중교통·자전거,냉난방 줄이기', '일회용품 남발,음식 남기기', '미래를 지키는 습관', 'blue'))
+], [M('make', '우리 집 탄소 줄이기 계획', '일주일 동안 실천할 에너지 절약 계획 세 가지를 정해 표로 만들어 붙여 보세요.')]);
+
+/* =========================================================
+   개념 한눈에 보기 · 홈스쿨 활동 미션 — 과학 (초3~6)
+   실험·관찰 애니메이션은 sci-labs.js 에서 단원별로 이어집니다.
+   ========================================================= */
+
+/* ================= 초3 과학 ================= */
+hcAdd(3, 'sci:1', '힘과 우리 생활', [
+  S('힘은 밀기와 당기기', '물체를 움직이거나 멈추게 하려면 밀거나 당기는 힘이 필요해요.', V.vs('🫸 밀기|물체를 미는 힘', '🫷 당기기|물체를 당기는 힘', '힘의 두 방향', 'orange', 'teal')),
+  S('무게를 비교해요', '손의 느낌은 사람마다 달라요. 무게는 저울로 정확히 재요.', V.vs('✋️ 손으로 들어 보기|사람마다 다르게 느껴요', '⚖️ 저울로 재기|누가 재도 같아요', '정확한 비교', 'blue', 'teal')),
+  S('도구를 쓰면 힘이 줄어요', '지레는 받침점에서 먼 곳을 누를수록, 빗면은 완만할수록 힘이 덜 들어요.', V.labeled('🪜 빗면', '완만할수록:힘이 적게 들어요,길어질수록:이동 거리가 길어요', '빗면의 원리', 'green'))
+], [M('observe', '집 안의 지레 찾기', '병따개, 가위, 장도리처럼 지레를 이용한 도구를 3개 찾아 어디가 받침점인지 표시해 보세요.'),
+  M('make', '빗면 실험', '책을 받침으로 두고 경사로를 만들어 자동차를 올려 보세요. 경사를 바꾸면 힘이 어떻게 달라지나요?')]);
+
+hcAdd(3, 'sci:2', '동물의 생활', [
+  S('사는 곳에 맞는 몸', '물속 동물은 아가미, 하늘을 나는 동물은 날개처럼 사는 곳에 맞는 몸을 가져요.', V.vs('🐟 물속|아가미로 숨 쉼', '🐦 하늘|깃털 날개로 날음', '환경에 맞춘 몸', 'blue', 'teal')),
+  S('숨 쉬는 방법', '고래는 물속에 살지만 폐로 숨을 쉬어 물 위로 올라와요.', V.labeled('🐋 고래', '숨구멍:물 위에서 숨,폐:공기로 숨', '물속의 폐 호흡', 'teal')),
+  S('몸을 지키는 방법', '보호색과 의태로 눈에 잘 띄지 않게 해요.', V.quad('🦎 카멜레온:색 바꾸기,🦗 메뚜기:풀색,🐙 문어:모양 바꾸기,🦉 올빼미:깃털 무늬', '몸을 지키는 지혜', 'green'))
+], [M('observe', '우리 동네 동물', '집 근처에서 만난 동물 3마리를 찾아 사는 곳과 몸의 특징을 적어 보세요.')]);
+
+hcAdd(3, 'sci:3', '식물의 생활', [
+  S('잎의 생김새', '잎의 모양과 두께는 사는 곳에 맞게 달라져요.', V.vs('🌵 선인장|잎이 가시로 변해 물을 지켜요', '🪷 연잎|넓고 물을 튕겨 내요', '잎도 환경에 맞춰', 'green', 'teal')),
+  S('사는 곳과 식물', '습한 곳, 건조한 곳, 물속에 사는 식물이 따로 있어요.', V.layers('🌳 숲:큰 나무 > 🌾 들:풀 > 🏜️ 사막:선인장 > 💧 연못:수초', '식물의 자리', 'green')),
+  S('식물의 특징을 이용해요', '로터스 효과, 솔방울의 움직임을 생활에 활용해요.', V.cause('🪷 연잎의 표면','💧 물이 굴러떨어지는 옷감','생활에 쓰이는 식물', 'teal'))
+], [M('observe', '잎 관찰', '서로 다른 식물의 잎 3장을 관찰해 모양·두께·촉감을 표로 적어 보세요.')]);
+
+hcAdd(3, 'sci:4', '생물의 한살이', [
+  S('한살이의 뜻', '태어나 자라서 자손을 남기고 죽기까지의 과정이 한살이예요.', V.cyc('🥚 알 > 🐛 애벌레 > 🟤 번데기 > 🦋 어른벌레', '배추흰나비의 한살이', 'green')),
+  S('개구리의 한살이', '개구리는 올챙이로 태어나 다리가 생기고 꼬리가 사라져요.', V.flow('🥚 알 > 🐟 올챙이 > 🐸 뒷다리 > 🐸 개구리', '개구리의 변신', 'teal')),
+  S('식물의 한살이', '식물은 씨에서 싹이 트고 꽃이 피어 열매를 맺어요.', V.flow('🌰 씨 > 🌱 싹 > 🌿 잎 > 🌸 꽃 > 🍎 열매', '식물의 한살이', 'green'))
+], [M('record', '한살이 관찰 기록', '배추흰나비나 개구리의 한살이 단계를 그림으로 그리고, 각 단계 모습을 한 줄씩 적어 보세요.'),
+  M('observe', '콩 싹 틔우기', '콩을 젖은 솜에 올려 3일 동안 관찰하고, 날마다 달라지는 점을 적어 보세요.')]);
+
+hcAdd(3, 'sci:5', '물체와 물질', [
+  S('물체와 물질', '물체는 모양이 있는 것, 물질은 물체를 이루는 재료예요.', V.tree('🪑 나무 의자', '물체:의자,물질:나무', '무엇이 다를까', 'orange')),
+  S('물질의 성질', '색, 냄새, 단단함, 무게가 물질마다 달라요.', V.mind('🔍 물질의 성질', '색,냄새,단단함,무게,투명함', '관찰하는 것', 'blue')),
+  S('세 가지 상태', '고체는 모양이 있고, 액체는 모양이 없으며, 기체는 공간을 채워요.', V.tbl({ c: '물질의 세 상태', h: ['상태', '모양', '담으면'], r: [['고체', '있음', '쌓여요'], ['액체', '없음', '바닥까지'], ['기체', '없음', '가득 채워요']] }, '상태 비교', 'teal'))
+], [M('observe', '물질 분류', '집 안 물건 6개를 골라 어떤 물질로 만들었는지 적고, 고체·액체·기체로 나눠 보세요.')]);
+
+hcAdd(3, 'sci:6', '지구와 바다', [
+  S('지구 표면의 모습', '지구 표면은 바다가 약 71%, 육지가 약 29%예요.', V.num('바다 71% : 육지 29%', '지구는 물의 행성이에요', '지구 표면', 'blue')),
+  S('밀물과 썰물', '달의 인력 때문에 바닷물이 하루에 두 번 오르내려요.', V.flow('달의 인력 > 바닷물이 당겨짐 > 밀물 > 썰물', '조수 간만의 까닭', 'blue')),
+  S('갯벌은 살아 있는 땅', '밀물과 썰물이 드나드는 갯벌에는 생물이 많아요.', V.quad('🦀 게:갯벌 구멍,🐚 조개:모래 속,🪱 갯지렁이:진흙,🦐 새우:물속', '갯벌의 생물', 'teal'))
+], [M('record', '바닷가 조사', '밀물과 썰물이 드나드는 곳을 조사해, 갯벌에서 사는 생물 3가지를 적어 보세요.')]);
+
+hcAdd(3, 'sci:7', '소리의 성질', [
+  S('소리는 떨림에서', '물체가 떨리면 소리가 나고, 떨림이 멈추면 소리도 멈춰요.', V.vs('🥁 북을 친다|가죽이 떨려요', '🤫 손으로 누른다|떨림이 멈춰 소리가 나지 않아요', '떨림과 소리', 'orange', 'blue')),
+  S('소리의 세기와 높낮이', '세게 치면 소리가 크고, 짧고 얇은 물체일수록 높은 소리가 나요.', V.tbl({ c: '소리의 두 얼굴', h: ['구분', '커지려면'], r: [['세기(크기)', '더 세게 떨리게'], ['높낮이', '더 빨리 떨리게']] }, '세기와 높낮이')),
+  S('소리는 어떻게 전달될까', '소리는 공기, 물, 고체를 통해 떨림으로 전달돼요.', V.flow('떨림 > 공기 > 귀 > 소리로 듣기', '소리의 이동', 'teal'))
+], [M('observe', '소리 실험', '컵과 고무줄로 북을 만들어 세게·약하게 쳐 보고, 소리의 세기가 어떻게 달라지는지 적어 보세요.')]);
+
+hcAdd(3, 'sci:8', '감염병과 건강한 생활', [
+  S('감염병이란', '병원체가 몸에 들어와 생기는 병이 감염병이에요.', V.mind('🦠 감염병', '세균,바이러스,곰팡이', '병을 일으키는 것', 'red')),
+  S('예방하는 생활', '손 씻기, 마스크, 안전한 음식이 감염을 막아요.', V.dodont('비누로 30초 손 씻기,기침 예절,음식 익혀 먹기', '손 안 씻고 먹기,친구와 물건 나눠 쓰기', '감염병 예방', 'teal')),
+  S('건강한 생활', '잘 먹고, 충분히 자고, 규칙적으로 움직여요.', V.quad('🥗 골고루 먹기,😴 충분히 자기,🏃 매일 움직이기,🧼 깨끗이 씻기', '건강 습관 네 가지', 'green'))
+], [M('record', '손 씻기 점검', '일주일 동안 손 씻기 횟수와 시간을 표에 체크하고, 하루 평균을 구해 보세요.')]);
+
+/* ================= 초4 과학 ================= */
+hcAdd(4, 'sci4:1', '지층과 화석', [
+  S('지층이 만들어지는 과정', '자갈·모래·진흙이 물에 쓸려 쌓이고 오래 굳으면 지층이 돼요.', V.flow('깎임 > 운반 > 쌓임 > 굳어짐', '지층이 생기는 과정', 'orange')),
+  S('줄무늬가 생기는 까닭', '쌓이는 물질의 색과 종류가 달라지며 층이 생겨요.', V.layers('🟫 진흙층>🟨 모래층>⬜ 자갈층>🟫 진흙층', '층마다 다른 흙', 'blue')),
+  S('화석은 옛 생물의 기록', '단단한 뼈·껍데기가 지층 속에 남은 것이 화석이에요.', V.cause('🐚 조개가 진흙에 묻힘','🪨 오랜 세월 굳어 화석이 됨','화석이 되는 길', 'teal'))
+], [M('observe', '지층 관찰', '공사장이나 절개지, 사진에서 지층 줄무늬를 찾아 색과 두께가 어떻게 다른지 적어 보세요.'),
+  M('make', '화석 모형 만들기', '찰흙에 조개껍데기나 잎을 눌러 자국을 남기고 굳혀 화석 모형을 만들어 보세요.')]);
+
+hcAdd(4, 'sci4:2', '식물의 한살이', [
+  S('씨에서 싹으로', '씨가 물을 머금으면 싹이 트고, 뿌리가 먼저 나와요.', V.flow('🌰 씨 > 💧 물 흡수 > 🌱 뿌리 > 🌿 떡잎', '싹이 트는 차례', 'green')),
+  S('자라서 꽃이 피고', '잎이 늘고 키가 커지며 꽃이 피어요.', V.layers('🌸 꽃 > 🌿 잎 > 🌱 줄기 > 🌰 뿌리', '식물의 몸', 'green')),
+  S('열매와 씨', '꽃이 진 자리에 열매가 맺고 그 안에 씨가 들어 있어요.', V.cyc('🌰 씨 > 🌱 싹 > 🌸 꽃 > 🍎 열매 > 🌰 씨', '다시 씨로 돌아와요', 'green'))
+], [M('record', '씨 관찰 일기', '강낭콩을 화분에 심고 2주 동안 키와 잎 수를 재어 표로 기록해 보세요.')]);
+
+hcAdd(4, 'sci4:3', '물체의 무게', [
+  S('무게를 재는 도구', '양팔저울은 수평으로, 용수철저울은 늘어난 길이로 무게를 재요.', V.vs('⚖️ 양팔저울|수평을 맞춰 비교', '🌀 용수철저울|늘어난 길이로 재기', '두 가지 저울', 'blue', 'teal')),
+  S('무게와 부피', '부피가 커도 무게가 가벼운 물체가 있어요.', V.tbl({ c: '무게와 부피', h: ['물체', '부피', '무게'], r: [['솜', '큼', '가벼움'], ['쇠', '작음', '무거움']] }, '같지 않아요')),
+  S('무게의 단위', '무게는 g, kg으로 나타내고 1kg은 1000g이에요.', V.num('1kg = 1000g', '무게의 단위를 바꿔 생각해요', '단위', 'orange'))
+], [M('observe', '무게 비교', '집에 있는 물건 3개를 손으로 들어 보고 순서를 정한 뒤, 저울로 재어 예상과 맞는지 확인해 보세요.')]);
+
+hcAdd(4, 'sci4:4', '그림자와 거울', [
+  S('빛은 곧게 나아가요', '빛은 직진하기 때문에 물체 뒤에 그림자가 생겨요.', V.cause('🔦 빛이 곧게 나아감','🌑 물체 뒤에 그림자','그림자가 생기는 까닭', 'blue')),
+  S('그림자의 크기와 길이', '빛을 비스듬히 비추면 그림자가 길어져요.', V.vs('☀️ 해가 높을 때|그림자가 짧아요', '🌇 해가 낮을 때|그림자가 길어요', '태양 고도와 그림자', 'orange', 'blue')),
+  S('거울에 비친 모습', '거울은 빛을 반사해 물체 모습을 비춰요.', V.flow('빛 > 거울에 닿음 > 반사 > 눈으로', '거울의 반사', 'teal'))
+], [M('observe', '그림자 관찰', '같은 물체로 아침·점심·저녁에 그림자를 관찰해 길이와 방향을 적어 보세요.'),
+  M('make', '거울 반사 놀이', '손거울 두 개로 빛을 반사해 벽에 비춰 보고, 각도를 바꾸면 어떻게 달라지는지 적어 보세요.')]);
+
+hcAdd(4, 'sci4:5', '물의 상태 변화', [
+  S('물의 세 가지 모습', '물은 얼음, 물, 수증기로 모습을 바꿔요.', V.flow('🧊 얼음 > 💧 물 > 💨 수증기', '가열하면', 'blue')),
+  S('증발과 응결', '물이 수증기로 되는 것이 증발, 수증기가 물로 되는 것이 응결이에요.', V.vs('💨 증발|물 → 수증기', '💧 응결|수증기 → 물', '서로 반대', 'blue', 'teal')),
+  S('상태가 바뀌어도 무게는 그대로', '모양은 변해도 물질의 양은 변하지 않아요.', V.key('녹아도 사라지지 않아요', '물질의 양은 그대로예요', '상태 변화의 법칙', 'teal'))
+], [M('observe', '증발 관찰', '물을 담은 컵 두 개를 두고 하나는 뚜껑을 덮어 며칠 뒤 물의 양을 비교해 보세요.'),
+  M('observe', '응결 관찰', '차가운 컵 표면에 맺힌 물방울을 관찰하고 어디서 왔는지 생각해 적어 보세요.')]);
+
+hcAdd(4, 'sci4:6', '물의 순환', [
+  S('물은 돌고 돌아요', '물은 증발, 응결, 강수, 흐름의 과정으로 계속 돌아요.', V.cyc('💧 증발 > ☁️ 구름 > 🌧️ 비 > 🏞️ 땅 > 💧 증발', '물의 순환', 'blue')),
+  S('구름과 비', '수증기가 모여 구름이 되고, 무거워지면 비가 돼요.', V.flow('💨 수증기 > ☁️ 작은 구름 > 🌥️ 큰 구름 > 🌧️ 비', '비가 오는 과정', 'blue')),
+  S('물을 아껴 써요', '물은 한정된 자원이에요.', V.dodont('양치할 때 컵 쓰기,빗물 받아 쓰기', '수도꼭지 계속 틀기', '물 절약', 'teal'))
+], [M('record', '우리 집 물 사용', '하루에 우리 집에서 물을 쓰는 일을 적고, 줄일 수 있는 방법을 두 가지 찾아 보세요.')]);
+
+hcAdd(4, 'sci4:7', '화산과 지진', [
+  S('화산이 분출하면', '마그마가 지표로 나오면 용암, 화산재, 화산 가스가 나와요.', V.layers('🌋 화산재 > 🔥 용암 > 💨 화산 가스', '화산 분출물', 'red')),
+  S('지진은 땅이 흔들려요', '땅속 암석이 갈라지며 흔들림이 생겨요.', V.cause('⛰️ 갈라진 암석','📳 흔들림이 번짐','지진의 원인', 'orange')),
+  S('안전한 대피', '지진이 나면 책상 아래로, 화산 근처에서는 탐방 자제!', V.dodont('책상 아래 대피,머리 보호,안내 따라 대피', '엘리베이터 타기,문 옆에 서 있기', '지진 대피 요령', 'teal'))
+], [M('record', '비상 대피 지도', '우리 집에서 지진이 났을 때 안전한 곳과 대피 장소를 그려 표시해 보세요.')]);
+
+hcAdd(4, 'sci4:8', '빛과 소리의 전달', [
+  S('빛의 반사', '빛이 물체에 닿아 나오는 방향이 바뀌는 것이 반사예요.', V.flow('🔦 빛 > 🪞 거울 > ↗ 반사 > 👁️ 보임', '반사의 길', 'orange')),
+  S('소리는 물체를 떨림으로', '소리는 공기까지 떨림으로 전달돼요.', V.flow('🥁 북 떨림 > 공기 떨림 > 고막 > 소리', '소리의 이동', 'teal')),
+  S('소리를 막으면', '소리는 물체 없이 전달되지 못해요. 진공에서는 들리지 않아요.', V.key('소리도 전달할 물체가 필요해요', '떨림이 이어져야 소리가 들려요', '전달의 조건', 'blue'))
+], [M('observe', '소리 전달 실험', '컵 두 개를 실로 이어 전화를 만들어, 실을 팽팽히 했을 때와 늘렸을 때 소리를 비교해 보세요.')]);
+
+/* ================= 초5 과학 ================= */
+hcAdd(5, 'sci5:1', '온도와 열', [
+  S('온도 재기', '온도센서는 액체가 늘고 줄는 정도로 온도를 보여 줘요.', V.vs('🌡️ 온도와 열|온도는 차가움·따뜻함', '🔥 열|온도가 높은 곳에서 낮은 곳으로 이동', '둘은 달라요', 'blue', 'red')),
+  S('열은 높은 곳에서 낮은 곳으로', '열은 온도 차가 없어질 때까지 이동해요.', V.cause('☕️ 뜨거운 물 옆에 찬 물','🌡️ 두 물의 온도가 같아짐','열평형', 'orange')),
+  S('단열로 지켜요', '열의 이동을 막는 것이 단열이에요.', V.tree('🧣 열을 지키는 것', '보온병,스티로폼,무명옷', '열을 막는 재료', 'teal'))
+], [M('observe', '온도 측정', '하루 동안 같은 자리에서 물컵의 온도를 세 번 재어 보고 어떤 규칙이 있는지 적어 보세요.')]);
+
+hcAdd(5, 'sci5:2', '태양계와 별', [
+  S('태양계의 식구들', '태양, 8개 행성, 위성, 소행성이 태양계를 이뤄요.', V.tree('☀️ 태양계', '태양,행성,위성,소행성', '무엇이 있나요', 'orange')),
+  S('행성의 순서', '수성-금성-지구-화성-목성-토성-천왕성-해왕성 순서예요.', V.flow('수 > 금 > 지 > 화 > 목 > 토 > 천 > 해', '태양에서 가까운 순서', 'blue')),
+  S('별과 별자리', '빛나는 별이 모여 별자리를 이뤄요. 북극성은 방향을 알려 줘요.', V.mind('✨ 별자리', '북극성,큰곰자리,카시오페이아', '하늘의 길잡이', 'purple'))
+], [M('observe', '밤하늘 관찰', '밤에 하늘에서 밝게 보이는 별 5개를 찾아 위치를 그리고, 북극성이 어디 있는지 확인해 보세요.')]);
+
+hcAdd(5, 'sci5:3', '용해와 용액', [
+  S('용질 · 용매 · 용액', '녹는 물질이 용질, 녹이는 물질이 용매, 섞인 것이 용액이에요.', V.labeled('🥤 설탕물', '용질:설탕,용매:물,용액:설탕물', '용어를 구별해요', 'teal')),
+  S('용해량과 온도', '용매와 온도에 따라 녹는 양이 달라져요.', V.vs('💧 물 100mL|설탕 약 200g이 녹아요', '🌡️ 물을 데우면|더 많이 녹아요', '녹는 양', 'blue', 'orange')),
+  S('포화 용액', '더 이상 녹지 않을 만큼 녹은 상태가 포화 상태예요.', V.key('녹는 양에는 한계가 있어요', '포화 상태가 되면 더 이상 녹지 않아요', '용해의 한계', 'teal'))
+], [M('observe', '용해 실험', '물컵에 설탕을 한 숟가락씩 넣으며 녹는 양을 세어 보고, 더 이상 녹지 않을 때까지 넣어 보세요.')]);
+
+hcAdd(5, 'sci5:4', '다양한 생물과 우리 생활', [
+  S('균류 · 세균 · 바이러스', '곰팡이와 버섯은 균류, 눈에 보이지 않는 작은 생물도 있어요.', V.tree('🔬 작은 생물', '균류,세균,바이러스', '어떤 것들이 있을까', 'teal')),
+  S('발효의 힘', '효모가 설탕을 먹고 기체를 내어 반죽을 부풀려요.', V.cause('🍞 효모 + 설탕','🫧 기체가 생겨 반죽이 부풀어요','발효의 원리', 'orange')),
+  S('생활 속 이용', '요구르트, 치즈, 된장도 미생물이 만든 것이에요.', V.quad('🥛 요구르트:유산균,🧀 치즈:세균 숙성,🫘 된장:곰팡이,🍞 빵:효모', '우리 생활의 미생물', 'green'))
+], [M('observe', '발효 관찰', '따뜻한 물에 설탕과 효모를 넣고 10분 뒤 부풀어 오르는지 확인해 보세요(부모님과 함께).')]);
+
+hcAdd(5, 'sci5:5', '생물과 환경', [
+  S('생태계', '생물과 비생물 요소가 서로 영향을 주고받는 것이 생태계예요.', V.mind('🌍 생태계', '생물 요소,비생물 요소,관계', '함께 사는 세계', 'green')),
+  S('먹이 사슬', '풀을 먹는 동물, 그를 먹는 동물이 이어져요.', V.flow('🌿 풀 > 🐛 애벌레 > 🐦 새 > 🦊 여우', '먹이 사슬', 'green')),
+  S('환경에 적응하기', '생물은 환경에 맞게 몸과 습성을 바꿔요.', V.vs('🌵 사막 식물|잎이 가시 · 물 저장', '🐧 남극 동물|두꺼운 지방층', '환경에 맞춘 몸', 'orange', 'blue'))
+], [M('draw', '우리 주변 먹이 사슬', '집 근처에서 볼 수 있는 생물로 먹이 사슬을 그리고, 가장 아래 생물이 무엇인지 적어 보세요.')]);
+
+hcAdd(5, 'sci5:6', '날씨와 우리 생활', [
+  S('날씨를 나타내는 값', '기온, 습도, 바람, 구름의 양으로 날씨를 나타내요.', V.tbl({ c: '날씨 요소', h: ['요소', '재는 방법'], r: [['기온', '온도계'], ['습도', '습도계'], ['바람', '풍향계']] }, '날씨 측정')),
+  S('구름이 비가 되기까지', '수증기가 올라가 구름이 되고, 물방울이 커지면 비가 돼요.', V.flow('💨 수증기 > ☁️ 구름 > 💧 물방울 > 🌧️ 비', '비의 과정', 'blue')),
+  S('일기도 읽기', '일기도에는 기온, 기압, 바람, 날씨 기호가 담겨 있어요.', V.labeled('🗺️ 일기도', '등압선:기압이 같음,바람 화살표:방향과 세기', '일기도 보기', 'teal'))
+], [M('record', '날씨 일기', '일주일 동안 하늘·기온·바람을 아침저녁으로 관찰해 표로 기록해 보세요.')]);
+
+hcAdd(5, 'sci5:7', '물체의 운동', [
+  S('운동과 기준', '운동은 시간에 따라 위치가 바뀌는 것이에요.', V.cause('⏱ 시간이 흐르고','📍 위치가 바뀐다','운동의 조건', 'blue')),
+  S('속력', '속력은 단위 시간 동안 이동한 거리예요.', V.num('속력 = 거리 ÷ 시간', '100m를 20초에 달리면 속력은 5m/s', '속력의 계산', 'teal')),
+  S('등속 운동', '속력이 변하지 않는 운동이 등속 운동이에요.', V.tbl({ c: '운동 비교', h: ['운동', '그래프'], r: [['등속 운동', '직선'], ['점점 빨라짐', '위로 굽은 곡선']] }, '그래프로 보기'))
+], [M('observe', '속력 재기', '복도나 마당에서 10m를 걷는 데 걸린 시간을 재고 속력을 계산해 보세요.')]);
+
+hcAdd(5, 'sci5:8', '산과 염기', [
+  S('산성과 염기성', '산성은 신맛, 염기성은 미끌미끌한 느낌이에요. (맛으로 확인하지 않아요!)', V.vs('🍋 산성|레몬 · 식초 · 비눗물?', '🧴 염기성|비눗물 · 베이킹파우더', '두 갈래 성질', 'orange', 'teal')),
+  S('지시약의 색 변화', '양배추 지시약은 산성에서 붉게, 염기성에서 푸르게 변해요.', V.tbl({ c: '지시약 색', h: ['용액', '색'], r: [['산성(식초)', '빨강'], ['중성(물)', '보라'], ['염기성(비눗물)', '초록·파랑']] }, '색으로 알아보기')),
+  S('중화 반응', '산과 염기가 만나 서로의 성질을 없애요.', V.cause('🧪 산 + 염기','💧 물과 소금에 가까워짐','중화 반응', 'purple'))
+], [M('observe', '지시약 실험', '양배추 잎을 으깨 물을 우려낸 뒤 식초·물·비눗물에 떨어뜨려 색을 비교해 보세요(부모님과 함께).')]);
+
+/* ================= 초6 과학 ================= */
+hcAdd(6, 'sci6:1', '지구와 달의 운동', [
+  S('자전과 낮과 밤', '지구가 하루에 한 바퀴 도는 것이 자전이에요.', V.cyc('🌍 지구 자전 > 🌞 낮 > 🌙 밤 > 🌍 자전', '자전이 만드는 낮과 밤', 'blue')),
+  S('공전과 계절', '지구가 태양 둘레를 1년에 한 바퀴 도는 것이 공전이에요.', V.flow('☀️ 태양 둘레 > 🌍 1년에 한 바퀴 > 🌈 계절 변화', '공전의 결과', 'orange')),
+  S('달의 위상', '달은 스스로 빛을 내지 못하고 반사된 햇빛으로 보여요.', V.cyc('🌑 삭 > 🌓 상현 > 🌕 망 > 🌗 하현', '달의 모양 변화', 'purple'))
+], [M('observe', '달 관찰', '2주 동안 같은 시각에 보이는 달의 모양을 그려 보고, 모양이 어떻게 바뀌는지 적어 보세요.')]);
+
+hcAdd(6, 'sci6:2', '여러 가지 기체', [
+  S('산소', '산소는 물질이 타는 것을 도와요. 꺼진 성냥을 대면 다시 타요.', V.flow('💨 산소 > 🔥 불을 살림 > ✨ 활활', '산소의 성질', 'blue')),
+  S('이산화탄소', '이산화탄소는 불을 끄고 무거워 아래로 가라앉아요.', V.cause('🫧 이산화탄소','🕯️ 촛불이 꺼져요','소화기의 원리', 'teal')),
+  S('수소', '수소는 가장 가볍고, 불을 대면 작은 소리로 탈 때도 있어요.', V.tbl({ c: '세 기체의 성질', h: ['기체', '무게', '불'], r: [['산소', '공기보다 조금 무거움', '타는 것을 도움'], ['이산화탄소', '무거움', '끔'], ['수소', '가장 가벼움', '타요']] }, '기체의 성질 비교'))
+], [M('observe', '기체 확인', '식초와 베이킹파우더를 섞어 생기는 기체를 문장으로 확인하고, 촛불에 대 보세요(부모님과 함께).')]);
+
+hcAdd(6, 'sci6:3', '식물의 구조와 기능', [
+  S('뿌리 · 줄기 · 잎', '뿌리는 물과 양분을 빨아들이고, 줄기는 길을, 잎은 양분을 만들어요.', V.labeled('🌿 식물', '뿌리:물·양분 흡수,줄기:물이 지나감,잎:광합성', '식물의 부분', 'green')),
+  S('광합성', '잎은 햇빛, 물, 이산화탄소로 양분을 만들어요.', V.flow('☀️ 햇빛 + 💧 물 + 💨 이산화탄소 > 🍬 양분 + 산소', '광합성의 재료와 결과', 'green')),
+  S('증산 작용', '잎으로 물이 빠져나가 뿌리에서 물을 끌어올려요.', V.cause('🍃 잎에서 물이 빠져나감','💧 뿌리에서 물이 올라옴','증산 작용', 'teal'))
+], [M('observe', '증산 실험', '비닐봉지를 잎에 씌워 두고 물방울이 맺히는지 관찰해 보세요(부모님과 함께).')]);
+
+hcAdd(6, 'sci6:4', '빛과 렌즈', [
+  S('빛의 직진과 반사', '빛은 곧게 나아가다 거울에 닿으면 반사돼요.', V.flow('🔦 빛 > 🪞 반사 > 👁️ 보기', '빛의 길', 'orange')),
+  S('빛의 굴절', '빛이 공기와 물의 경계에서 꺾이는 것이 굴절이에요.', V.cause('💡 물속 막대가 꺾여 보임','🔀 빛이 굴절됨','굴절의 모습', 'blue')),
+  S('볼록 렌즈와 오목 렌즈', '볼록 렌즈는 빛을 모으고, 오목 렌즈는 빛을 퍼뜨려요.', V.vs('🔍 볼록 렌즈|빛을 모아 확대', '🕳️ 오목 렌즈|빛을 퍼뜨려 축소', '두 렌즈의 차이', 'teal', 'purple'))
+], [M('observe', '물 렌즈 실험', '투명한 컵에 물을 담고 글자 위에 올려 보세요. 글자가 어떻게 보이는지 적어 보세요.')]);
+
+hcAdd(6, 'sci6:5', '전기의 이용', [
+  S('전기 회로', '전지, 전선, 전구가 끊김 없이 이어져야 불이 켜져요.', V.flow('🔋 전지 > 🔌 전선 > 💡 전구 > 🔋 전지', '회로의 고리', 'orange')),
+  S('직렬과 병렬', '직렬은 한 줄로, 병렬은 여러 갈래로 이어요.', V.vs('💡 직렬|한 줄 · 하나 끊기면 모두 꺼짐', '💡💡 병렬|갈래마다 켜짐', '두 연결 방법', 'teal', 'blue')),
+  S('전자석', '전선에 전류를 흘리면 자석이 되는 것이 전자석이에요.', V.cause('⚡️ 전류가 흐름','🧲 자석이 됨','전자석의 원리', 'purple'))
+], [M('make', '전지 회로 만들기', '전지·전선·작은 전구로 회로를 만들어 불을 켜고, 선을 끊으면 어떻게 되는지 확인해 보세요(부모님과 함께).')]);
+
+hcAdd(6, 'sci6:6', '계절의 변화', [
+  S('태양 고도와 기온', '태양이 높이 떠 있을수록 지면이 많이 데워져요.', V.vs('☀️ 태양 고도 높음|기온이 높아요', '🌤️ 태양 고도 낮음|기온이 낮아요', '고도와 기온', 'orange', 'blue')),
+  S('낮의 길이', '여름에는 낮이 길고, 겨울에는 짧아요.', V.tbl({ c: '계절과 낮의 길이', h: ['계절', '낮의 길이'], r: [['여름', '길어요'], ['가을', '비슷해요'], ['겨울', '짧아요']] }, '낮의 길이 비교')),
+  S('계절이 생기는 까닭', '지구의 자전축이 기울어진 채 공전하기 때문이에요.', V.key('자전축이 기울어 있어요', '그래서 태양 고도와 낮의 길이가 달라져요', '계절의 원인', 'teal'))
+], [M('record', '해 그림자 기록', '한 달에 한 번씩 같은 시각에 해 그림자 길이를 재어 계절에 따라 어떻게 달라지는지 적어 보세요.')]);
+
+hcAdd(6, 'sci6:7', '연소와 소화', [
+  S('연소의 세 조건', '탈 물질, 산소, 발화점 이상의 온도가 모두 필요해요.', V.tree('🔥 연소의 세 조건', '탈 물질,산소,높은 온도', '셋 다 있어야', 'red')),
+  S('소화의 방법', '산소를 막거나 온도를 낮추면 불이 꺼져요.', V.dodont('뚜껑 덮기,물 붓기,소화기 사용', '바람만 불기', '불을 끄는 법', 'teal')),
+  S('불조심 생활', '가스레인지와 불 옆에서는 조심해요.', V.quad('🧯 소화기:사용법 익히기,🚨 화재경보기:작동 확인,🕯️ 촛불:사용 후 끄기,🔥 불 옆:종이 두지 않기', '불조심 습관', 'red'))
+], [M('observe', '소화 실험', '유리컵에 촛불을 켜고 뚜껑을 덮으면 얼마 만에 꺼지는지 재어 보세요(부모님과 함께).')]);
+
+hcAdd(6, 'sci6:8', '우리 몸의 구조와 기능', [
+  S('뼈와 근육', '뼈는 몸을 지지하고, 근육은 뼈를 움직여요.', V.labeled('🦴 우리 몸', '뼈:몸을 지탱,근육:움직임,관절:구부러짐', '몸을 움직이는 짝', 'teal')),
+  S('소화 · 순환 · 호흡', '음식이 소화되고, 피가 돌며, 숨으로 산소를 받아요.', V.flow('🍚 소화 > 🩸 순환 > 🫁 호흡 > 🚽 배설', '몸속의 일', 'orange')),
+  S('기관의 역할', '각 기관이 맡은 일을 하며 몸을 지켜요.', V.tbl({ c: '기관의 역할', h: ['기관', '하는 일'], r: [['위', '음식 소화'], ['심장', '피를 내보냄'], ['폐', '기체 교환'], ['콩팥', '노폐물 걸러냄']] }, '기관 살펴보기'))
+], [M('record', '몸 관찰 기록', '운동 전후 맥박과 호흡 수를 재어 변화표를 만들고, 왜 달라지는지 적어 보세요.')]);
+
+hcAdd(6, 'sci6:9', '에너지와 생활', [
+  S('에너지의 형태', '빛, 열, 운동, 소리, 전기 에너지가 있어요.', V.tree('⚡️ 에너지', '빛,열,운동,소리,전기', '여러 가지 모습', 'orange')),
+  S('에너지 전환', '에너지는 다른 형태로 바뀌어요. 전기 → 빛 + 열.', V.flow('🔋 전기 > 💡 빛 + 🔥 열', '전환의 예', 'yellow')),
+  S('에너지 절약', '쓰지 않는 전원을 끄고, 대기 전력을 줄여요.', V.dodont('플러그 뽑기,LED 사용,햇빛 활용', '켜 놓고 나가기,냉방 낮추기', '에너지 절약', 'green'))
+], [M('record', '에너지 전환 찾기', '집 안에서 에너지가 바뀌는 예를 3가지 찾아 적어 보세요. 예: 다리미(전기→열)')]);
+
+/* =========================================================
+   개념 한눈에 보기 · 홈스쿨 활동 미션 — 도덕 · 실과 · 음악 · 미술 · 체육 (초3~6)
+   ========================================================= */
+
+/* ================= 초3 도덕 ================= */
+hcAdd(3, 'mor:1', '소중한 나', [
+  S('나는 소중한 사람', '나를 아끼는 마음이 바르게 사는 첫걸음이에요.', V.mind('🙋 나', '장점,다짐,꿈,감정', '나를 들여다봐요', 'orange')),
+  S('좋은 습관', '작은 습관이 나를 만든다', V.flow('스스로 정하기 > 매일 해 보기 > 칭찬하기', '습관 만드는 세 걸음', 'teal')),
+  S('나를 아끼는 말', '스스로에게 하는 말도 힘이 있어요.', V.dodont('잘하고 있어,다시 해 보자', '나는 안 돼,또 실패했어', '나에게 하는 말', 'pink'))
+], [M('write', '나의 장점 3가지', '내가 잘하는 것 3가지를 적고, 그것을 어떻게 더 키울지 한 줄씩 써 보세요.')]);
+
+hcAdd(3, 'mor:2', '더불어 사는 우리', [
+  S('함께 사는 지혜', '나와 다른 사람이 함께 살아가려면 배려가 필요해요.', V.key('내가 편한 만큼 남도 편해야 해요', '배려는 작은 관심에서 시작해요', '더불어 사는 삶', 'teal')),
+  S('감정 알아주기', '상대의 마음을 알아주는 한마디가 관계를 지켜요.', V.say('“많이 속상했겠다.”', '🧒', '공감하는 말', 'pink')),
+  S('갈등 해결', '서로의 입장을 듣고 함께 방법을 찾아요.', V.flow('내 마음 말하기 > 상대 마음 듣기 > 함께 방법 찾기', '갈등 해결의 차례', 'orange'))
+], [M('talk', '감정 대화', '가족과 오늘 있었던 일을 이야기하며, 상대 마음을 말로 확인해 보세요.')]);
+
+hcAdd(3, 'mor:3', '규칙과 약속을 지키는 삶', [
+  S('규칙이 필요한 까닭', '규칙은 모두가 안전하고 공평하게 지내기 위한 약속이에요.', V.tree('📜 규칙', '안전,공평,질서', '왜 필요할까', 'blue')),
+  S('지키는 힘', '규칙을 지키는 것은 나 자신과의 약속이에요.', V.dodont('스스로 지키기,어기면 사과', '남이 볼 때만 지키기', '규칙을 지키는 태도', 'teal')),
+  S('규칙이 불편할 때', '불편한 규칙은 함께 이야기해 바꿔요.', V.cause('🤔 불편한 규칙','🗣️ 함께 의논해 고쳐요','더 나은 규칙', 'orange'))
+], [M('make', '우리 반 규칙 만들기', '지키고 싶은 규칙 3개를 정해 이유와 함께 적고, 서명해 보세요.')]);
+
+hcAdd(3, 'mor:4', '자연을 사랑하는 삶', [
+  S('자연과 나', '우리는 자연에 기대어 살아요.', V.mind('🌳 자연', '물,공기,먹을거리,쉼', '자연이 주는 것', 'green')),
+  S('생명 존중', '작은 벌레와 풀도 소중한 생명이에요.', V.dodont('생물 집 지켜 주기,쓰레기 되가져오기', '애벌레 밟기,꽃 꺾기', '생명을 대하는 마음', 'teal')),
+  S('환경을 지키는 행동', '작은 행동이 자연을 지켜요.', V.quad('♻️ 분리수거,💧 물 아끼기,🌱 나무 심기,🚶 가까운 곳 걷기', '자연을 지키는 일', 'green'))
+], [M('observe', '자연 관찰', '집 근처에서 생물 하나를 찾아 보고, 그 생물을 지키려면 무엇을 해야 할지 적어 보세요.')]);
+
+/* ================= 초4 도덕 ================= */
+hcAdd(4, 'mor:1', '소중한 나', [
+  S('스스로 하는 생활', '스스로 계획하고 실천하는 힘이 자라요.', V.flow('계획 세우기 > 실천하기 > 돌아보기', '스스로 하는 생활', 'orange')),
+  S('감정 다스리기', '감정은 생기는 대로 느끼되, 행동은 고를 수 있어요.', V.vs('😤 화가 나도|말로 차분히', '🚫 화가 나서|때리거나 소리치기', '감정과 행동', 'orange', 'red')),
+  S('나의 꿈', '꿈은 좋아하는 일에서 자라요.', V.mind('🌟 꿈', '좋아하는 것,잘하는 것,하고 싶은 것', '꿈을 찾는 길', 'purple'))
+], [M('write', '한 주 계획표', '내가 스스로 지킬 계획 3가지를 정하고 일주일 동안 체크해 보세요.')]);
+
+hcAdd(4, 'mor:2', '함께 살아가는 우리', [
+  S('다름을 이해하기', '사람마다 좋아하는 것과 생각이 달라요.', V.key('다름은 틀림이 아니에요', '서로의 다름을 인정하면 함께 살 수 있어요', '다름과 이해', 'teal')),
+  S('협력의 힘', '역할을 나누면 더 큰일을 해요.', V.flow('역할 나누기 > 서로 돕기 > 함께 이루기', '협력의 방법', 'orange')),
+  S('감사와 사과', '감사와 사과는 관계를 튼튼하게 해요.', V.dodont('고맙다고 말하기,잘못을 인정하고 미안하다 말하기', '자존심 때문에 넘어가기', '관계의 기술', 'pink'))
+], [M('talk', '감사 인터뷰', '가족 한 사람에게 감사한 점을 물어보고, 직접 말로 전해 보세요.')]);
+
+hcAdd(4, 'mor:3', '공동체의 규칙과 민주 생활', [
+  S('공동체의 약속', '공동체에는 함께 지키는 규칙이 있어요.', V.tree('🏫 공동체 규칙', '안전,공평,서로의 권리', '무엇을 지킬까', 'blue')),
+  S('민주적으로 결정하기', '의견을 모으고 다수결로 정하되 소수 의견도 존중해요.', V.flow('의견 모으기 > 토의하기 > 결정하기 > 실천하기', '민주적 결정', 'teal')),
+  S('주인의식', '공동체의 자리와 물건은 모두의 것이에요.', V.dodont('쓴 자리 정리,공용 물건 아껴 쓰기', '내 것처럼 망가뜨리기', '공동체의 주인', 'orange'))
+], [M('make', '모의 학급 회의', '가족과 간단한 생활 문제를 정해 의견 모으기-결정-실천 과정을 해 보세요.')]);
+
+hcAdd(4, 'mor:4', '자연과 더불어 사는 삶', [
+  S('환경 문제 | 사람의 영향', '생활 속 편리함이 환경 문제를 만들었어요.', V.cause('🏭 화석 연료 사용','🌡️ 기후 변화·미세먼지','환경 문제의 원인', 'red')),
+  S('지속 가능한 생활', '아껴 쓰고 다시 쓰는 생활이 필요해요.', V.dodont('다시 쓰기,에너지 아끼기,안 쓰는 물건 나누기', '새것만 사기,일회용품', '지속 가능한 생활', 'green')),
+  S('함께 실천하기', '혼자보다 함께 할 때 더 크게 바뀌어요.', V.mind('🌍 함께 하는 실천', '가족,학교,지역,나라', '실천의 범위', 'teal'))
+], [M('record', '우리 집 환경 점검', '집 안에서 한 번 쓰고 버리는 것 3가지를 찾아 대체할 방법을 적어 보세요.')]);
+
+/* ================= 초5 도덕 ================= */
+hcAdd(5, 'mor:1', '바르고 참된 삶', [
+  S('정직의 의미', '정직은 사실과 다르게 하지 않는 삶이에요.', V.key('정직은 가장 든든한 재산', '거짓은 작은 이익, 정직은 큰 신뢰', '정직', 'teal')),
+  S('양심의 목소리', '양심은 옳고 그름을 알려 주는 마음이에요.', V.say('“이건 내가 잘못했어.”', '🧑', '양심의 목소리', 'orange')),
+  S('성실의 힘', '꾸준히 하는 사람이 결국 해내요.', V.flow('작게 시작 > 매일 하기 > 쌓여 가기', '성실의 힘', 'blue'))
+], [M('write', '정직 일기', '이번 주에 정직하게 행동한 일과 그때의 마음을 네 줄로 적어 보세요.')]);
+
+hcAdd(5, 'mor:2', '더불어 사는 삶', [
+  S('배려와 존중', '배려는 상대가 불편하지 않게 먼저 살피는 일이에요.', V.mind('💗 배려', '말,행동,시간,자리', '배려가 담기는 곳', 'pink')),
+  S('공정과 정의', '같은 것은 같게, 다른 것은 다르게 대하는 것이 공정이에요.', V.vs('⚖️ 공정|규칙을 똑같이 적용', '❌️ 불공정|친한 사람만 봐주기', '공정의 뜻', 'blue', 'red')),
+  S('용기 있는 행동', '작은 용기가 꺼져 가는 마음을 살려요.', V.cause('🗣️ 어려운 친구 편에서 말한다','🤝 혼자가 아니게 된다','용기의 힘', 'orange'))
+], [M('act', '배려 실천', '오늘 한 번, 말없이 누군가를 도와주고 나서 느낀 점을 적어 보세요.')]);
+
+hcAdd(5, 'mor:3', '정의롭고 평화로운 세상', [
+  S('평화의 뜻', '평화는 다툼이 없는 것만이 아니라 서로 존중하는 상태예요.', V.key('평화는 함께 만드는 약속', '말로 해결하려는 노력이 평화를 만들어요', '평화', 'green')),
+  S('갈등과 해결', '갈등은 자연스러운 것, 해결이 중요해요.', V.flow('갈등 알아차리기 > 대화하기 > 합의하기', '갈등 해결의 길', 'teal')),
+  S('차별과 인권', '차별을 멈추는 것이 인권을 지키는 일이에요.', V.dodont('이름 부르지 않고 말 걸기,친구가 놀림받으면 말리기', '생김새로 놀리기', '차별을 멈추기', 'purple'))
+], [M('talk', '평화 이야기', '우리 주변에서 평화가 필요한 상황을 하나 찾아, 어떻게 말할지 연습해 보세요.')]);
+
+hcAdd(5, 'mor:4', '자연과 함께하는 삶', [
+  S('생태계 위기', '사라지는 숲과 늘어나는 쓰레기가 생태계를 위협해요.', V.cause('🌳 숲이 사라진다','🐾️ 사는 곳을 잃는 동물','생태계의 위기', 'red')),
+  S('공존하는 생활', '자연의 속도를 존중하는 생활이 필요해요.', V.dodont('걷고 자전거 타기,다회용기 사용,음식 남기지 않기', '필요 이상으로 사기', '자연과 공존', 'green')),
+  S('세대를 이어', '지금의 선택이 다음 세대의 환경을 정해요.', V.num('지금의 선택 = 내일의 환경', '다음 세대를 생각한 소비', '지속 가능성', 'teal'))
+], [M('record', '탄소 발자국 계산', '오늘 한 이동 수단과 전기 사용을 적고, 줄일 수 있는 부분을 찾아보세요.')]);
+
+/* ================= 초6 도덕 ================= */
+hcAdd(6, 'mor6:1', '나를 아끼고 가꾸는 삶', [
+  S('자존감', '자존감은 스스로를 가치 있는 사람으로 여기는 마음이에요.', V.mind('💫 자존감', '장점 알아보기,실패 다루기,계획하기', '자존감의 뿌리', 'purple')),
+  S('진로와 적성', '적성과 흥미를 살피면 진로를 찾기 쉬워요.', V.vs('🧭 적성|잘하는 것', '❤️ 흥미|좋아하는 것', '둘 다 살펴요', 'orange', 'pink')),
+  S('스스로 돌보기', '건강과 마음을 돌보는 것이 진짜 자기 사랑이에요.', V.dodont('충분한 수면,자기 마음 말로 표현하기', '무리한 일정,감정 숨기기', '나를 돌보는 일', 'teal'))
+], [M('write', '나의 강점 카드', '강점 3가지와 그것을 펼칠 일(활동·직업)을 한 줄씩 적어 카드로 만들어 보세요.')]);
+
+hcAdd(6, 'mor6:2', '서로 다른 우리', [
+  S('차이와 차별', '차이는 사실, 차별은 부당한 대우예요.', V.vs('🌈 차이|성별·문화·장애', '⛔️ 차별|기준 없는 무시와 배제', '구별해서 봐요', 'teal', 'red')),
+  S('포용과 공존', '포용은 다름을 포함해 함께 가는 일이에요.', V.flow('서로 소개하기 > 이해하기 > 함께 하기', '포용의 과정', 'orange')),
+  S('말의 힘', '무심코 한 말도 누군가를 아프게 해요.', V.say('“그건 놀림이 아니라 아픔이었어.”', '🧑', '말의 무게', 'pink'))
+], [M('talk', '말 바꾸기', '무심코 쓰는 놀림 표현 하나를 골라, 기분 상하게 하지 않는 말로 바꿔 보세요.')]);
+
+hcAdd(6, 'mor6:3', '정의롭고 평화로운 세상', [
+  S('정의의 기준', '공정한 규칙과 인권이 정의의 바탕이에요.', V.tree('⚖️ 정의', '공정한 규칙,인권 보장,약자 배려', '정의의 세 기둥', 'blue')),
+  S('평화를 만드는 사람', '평화는 대화와 타협으로 이뤄요.', V.cause('🗣️ 대화를 이어 간다','🕊️ 다툼이 줄어든다','평화의 과정', 'green')),
+  S('세계의 평화', '분쟁과 빈곤은 국제 협력으로 풀어 가요.', V.mind('🌏 세계의 평화', '분쟁 해결,빈곤 줄이기,기후 대응', '세계 시민의 과제', 'purple'))
+], [M('write', '평화 편지', '분쟁으로 고통받는 또래에게 보내는 응원 편지를 다섯 줄로 써 보세요.')]);
+
+hcAdd(6, 'mor6:4', '자연과 더불어 사는 삶', [
+  S('지구의 한계', '지구가 감당할 수 있는 양에는 한계가 있어요.', V.layers('🌡️ 기후 위기 > 🐾️ 생물 감소 > 🌊 오염 > 👥 자원 부족', '겹쳐지는 위기', 'red')),
+  S('지속 가능한 선택', '오늘의 편리함과 내일의 환경을 함께 봐요.', V.vs('♻️ 지속 가능|고쳐 쓰고 나눠 쓰기', '🗑️ 일회용|쓰고 버리기', '두 가지 선택', 'green', 'red')),
+  S('함께 만드는 변화', '시민과 정부와 기업이 함께해야 바뀌어요.', V.tree('🌍 함께하는 실천', '시민,정부,기업,국제기구', '변화의 주체', 'teal'))
+], [M('make', '우리 집 탄소 다이어트', '가족과 함께 일주일 실천할 온실가스 줄이기 3가지를 정해 표로 붙여 보세요.')]);
+
+/* ================= 초5 실과 ================= */
+hcAdd(5, 'pra:1', '인간 발달과 가족', [
+  S('성장과 발달', '몸과 마음은 단계를 거치며 자라요.', V.flow('유아 > 아동 > 청소년 > 성인', '사람의 성장', 'orange')),
+  S('가족의 역할', '가족은 서로 돌보고 역할을 나눠요.', V.cyc('🏠 가족 > 🤝 역할 나누기 > 💗 서로 돌봄 > 🏠 가족', '가족의 순환', 'pink')),
+  S('나의 역할', '집안일도 내가 맡을 수 있는 몫이 있어요.', V.dodont('내 방 정리,식사 준비 돕기,빨래 개기', '모두 부모님께 맡기기', '가족의 한 사람', 'teal'))
+], [M('act', '집안일 맡기', '일주일 동안 내가 맡을 집안일 하나를 정해 매일 해 보고 체크해 보세요.')]);
+
+hcAdd(5, 'pra:2', '생활 환경과 안전', [
+  S('생활 속 안전사고', '넘어짐, 화상, 감전, 식중독은 생활에서 자주 생겨요.', V.mind('⚠️ 생활 안전', '넘어짐,화상,감전,식중독', '조심할 일', 'red')),
+  S('안전한 조리', '칼과 불을 쓸 때는 손과 자세를 먼저 살펴요.', V.dodont('칼날 반대쪽 잡기,불 끄고 자리 떠나기,손 씻고 조리하기', '뜨거운 냄비에 물 붓기', '부엌 안전', 'orange')),
+  S('비상 대처', '불이 나면 소화기를, 응급이면 119를 불러요.', V.flow('불 확인 > 소화기 사용 > 119 신고 > 대피', '비상 시 행동', 'red'))
+], [M('observe', '집안 안전 점검', '집 안에서 위험한 곳 5군데를 찾아 표시하고, 안전하게 고치는 방법을 적어 보세요.')]);
+
+hcAdd(5, 'pra:3', '자원 관리와 자립', [
+  S('균형 있는 식생활', '골고루 먹는 것이 건강의 기본이에요.', V.quad('🍚 곡류:힘,🥬 채소:비타민,🥚 단백질:몸,🥛 유제품:뼈', '식품군의 역할', 'green')),
+  S('용돈 관리', '용돈은 계획과 기록으로 관리해요.', V.flow('계획 세우기 > 기록하기 > 돌아보기', '용돈 관리의 세 걸음', 'orange')),
+  S('자립의 기술', '바느질, 요리, 정리처럼 스스로 사는 기술을 익혀요.', V.tree('🧵 자립의 기술', '바느질,요리,청소,정리', '내 힘으로', 'teal'))
+], [M('record', '한 끼 만들기', '부모님과 함께 간단한 한 끼를 만들고, 재료와 순서를 글로 남겨 보세요.')]);
+
+hcAdd(5, 'pra:4', '기술 · 발명과 소프트웨어', [
+  S('기술과 생활', '기술은 생활의 불편을 해결하려고 생겨요.', V.cause('😣 불편함','💡 기술이 생겨남','기술의 시작', 'blue')),
+  S('발명의 과정', '문제를 찾고 아이디어를 내고 만들어 봐요.', V.flow('문제 찾기 > 아이디어 > 만들기 > 시험하기', '발명의 차례', 'orange')),
+  S('소프트웨어와 순서도', '순서도는 일의 차례를 그림으로 나타낸 것이에요.', V.flow('입력 > 처리 > 출력', '순서도의 기본', 'purple'))
+], [M('make', '생활 발명품', '우리 집 불편한 점 하나를 골라 아이디어를 스케치하고, 왜 좋은지 설명해 보세요.')]);
+
+/* ================= 초6 실과 ================= */
+hcAdd(6, 'pra6:1', '가족과 함께하는 생활', [
+  S('가족의 변화', '가족의 모습은 시대에 따라 달라져요.', V.tbl({ c: '가족의 변화', h: ['옛날', '오늘날'], r: [['대가족', '다양한 가족'], ['역할 고정', '함께 나눔']] }, '가족의 모습')),
+  S('의사소통', '가족과 잘 말하려면 듣기와 표현이 모두 필요해요.', V.vs('👂 듣기|끝까지 듣고 확인', '🗣️ 표현|내 마음을 나로 말하기', '대화의 두 날개', 'teal', 'orange')),
+  S('함께하는 시간', '함께 밥을 먹고 이야기하는 시간이 가족을 이어요.', V.dodont('함께 식사,안부 묻기,함께 정리', '각자 화면만 보기', '가족 시간', 'pink'))
+], [M('act', '가족 회의 열기', '이번 주 가족 회의 안건 하나를 정해 직접 진행해 보고, 결정한 일을 적어 보세요.')]);
+
+hcAdd(6, 'pra6:2', '생활 환경과 안전', [
+  S('주거와 안전', '집은 안전하고 편안한 공간이어야 해요.', V.mind('🏠 주거 안전', '환기,조명,전기,수납', '살펴볼 것', 'blue')),
+  S('전기와 가스 안전', '플러그와 가스 밸브는 사용 후 확인해요.', V.dodont('사용 후 플러그 뽑기,가스 밸브 잠그기,환기하기', '젖은 손으로 콘센트 만지기', '전기·가스 안전', 'orange')),
+  S('재난 대비', '지진·화재·폭염에 대비한 행동을 알아 둬요.', V.quad('🔥 화재:119 대피,🌏 지진:책상 아래,🌡️ 폭염:물·그늘,🌪️ 태풍:창문 점검', '재난별 행동', 'red'))
+], [M('make', '가족 비상 연락망', '가족 비상 연락처와 대피 장소를 적은 카드를 만들어 냉장고에 붙여 보세요.')]);
+
+hcAdd(6, 'pra6:3', '자원 관리와 자립', [
+  S('생활 자원의 종류', '시간, 돈, 물, 에너지가 생활 자원이에요.', V.tree('🧺 생활 자원', '시간,돈,물,에너지', '무엇을 아낄까', 'teal')),
+  S('시간 관리', '중요한 일을 먼저 하는 것이 시간 관리예요.', V.flow('할 일 적기 > 순서 정하기 > 실행 > 점검', '시간 관리', 'orange')),
+  S('소비 계획', '필요와 욕구를 구별하면 소비가 합리적이 돼요.', V.vs('🧾 필요|없으면 불편한 것', '🎁 욕구|있으면 좋은 것', '구별해요', 'blue', 'pink'))
+], [M('record', '일주일 시간표', '지난 일주일 내가 쓴 시간을 적고, 줄일 시간과 늘릴 시간을 하나씩 정해 보세요.')]);
+
+hcAdd(6, 'pra6:4', '기술 · 발명과 소프트웨어', [
+  S('생활 속 기술', '우리 주변의 물건에는 생활을 돕는 기술이 담겨 있어요.', V.tree('🔧 생활 기술', '가전,교통,통신,의료', '기술의 자리', 'blue')),
+  S('발명과 문제 해결', '발명은 문제를 푸는 과정이에요.', V.flow('문제 정의 > 아이디어 내기 > 만들기 > 평가하기', '문제 해결 과정', 'orange')),
+  S('프로그램의 순서', '프로그램은 차례대로 실행되는 명령이에요.', V.flow('입력 > 처리(조건·반복) > 출력', '프로그램의 흐름', 'purple'))
+], [M('make', '순서도 그리기', '아침 준비 과정을 순서도로 그려 보고, 조건이 필요한 곳을 표시해 보세요.')]);
+
+/* ================= 초3 음악 ================= */
+hcAdd(3, 'mus:1', '즐겁게 노래해요', [
+  S('바른 자세로 노래해요', '허리를 펴고 어깨를 내린 자세에서 목소리가 잘 나와요.', V.dodont('허리 펴기,어깨 힘 빼기,입 크게 벌리기', '고개 숙이고 부르기', '노래 자세', 'pink')),
+  S('셈여림과 빠르기', '같은 노래도 세기와 빠르기를 바꾸면 느낌이 달라져요.', V.tbl({ c: '셈여림 기호', h: ['기호', '뜻'], r: [['p', '여리게'], ['mf', '조금 세게'], ['f', '세게']] }, '셈여림 살펴보기'))
+], [M('act', '가족 노래', '좋아하는 노래를 여리게·세게 두 번 불러 보고 느낌 차이를 이야기해 보세요.')]);
+
+hcAdd(3, 'mus:2', '악기와 함께해요', [
+  S('악기의 갈래', '악기는 소리를 내는 방법에 따라 나눠요.', V.tree('🎻 악기', '현악기,관악기,타악기', '소리 내는 방법', 'orange')),
+  S('리듬 악기', '손뼉, 북, 캐스터네츠로 리듬을 만들어요.', V.flow('셈여림 세기 > 리듬 치기 > 합주', '리듬 합주', 'teal'))
+], [M('make', '생활 악기 만들기', '컵, 숟가락, 병 등으로 악기를 만들어 소리의 높낮이를 비교해 보세요.')]);
+
+hcAdd(3, 'mus:3', '리듬과 가락을 만들어요', [
+  S('리듬 만들기', '리듬은 길고 짧은 소리의 배열이에요.', V.num('긴 소리 + 짧은 소리', '리듬은 시간의 모양이에요', '리듬', 'purple')),
+  S('가락 만들기', '가락은 높고 낮은 소리의 흐름이에요.', V.flow('도 > 미 > 솔 > 미 > 도', '가락의 오름내림', 'teal'))
+], [M('make', '나만의 리듬', '네 박자 리듬을 만들어 손뼉으로 쳐 보고, 기호로 적어 보세요.')]);
+
+hcAdd(3, 'mus:4', '음악을 듣고 느껴요', [
+  S('음색', '악기마다 다른 소리의 빛깔이 음색이에요.', V.vs('🎹 피아노|맑고 둥근 소리', '🎺 트럼펫|밝고 힘찬 소리', '악기의 음색', 'orange', 'blue')),
+  S('느낌을 말로', '음악을 듣고 떠오르는 장면과 기분을 표현해요.', V.say('“이 음악은 햇살이 비치는 아침 같아요.”', '🧒', '음악 감상', 'pink'))
+], [M('talk', '음악 감상', '좋아하는 음악을 듣고 떠오르는 장면을 그림이나 말로 표현해 보세요.')]);
+
+/* ================= 초4 음악 ================= */
+hcAdd(4, 'mus:1', '노래로 마음 나누기', [
+  S('목소리의 종류', '높은 소리와 낮은 소리의 목소리가 어울리면 화음이 돼요.', V.vs('🎼 소프라노·알토|높은 소리', '🎼 테너·베이스|낮은 소리', '목소리의 갈래', 'pink', 'blue')),
+  S('노래로 표현하기', '가사와 어울리게 세기와 빠르기를 살려 불러요.', V.flow('가사 뜻 알기 > 세기 정하기 > 호흡 조절', '노래 표현', 'orange'))
+], [M('act', '가사 낭독', '노래 가사를 먼저 시처럼 읽고, 느낌에 맞는 셈여림을 표시해 보세요.')]);
+
+hcAdd(4, 'mus:2', '악기로 소리 빚기', [
+  S('관악기와 현악기', '입으로 부는 악기와 줄을 튕기는 악기가 있어요.', V.tree('🎵 악기 갈래', '관악기,현악기,타악기,건반', '소리 내는 방법', 'orange')),
+  S('기악 합주', '여러 악기가 자기 몫을 하면 합주가 돼요.', V.cyc('🎻 악보 보기 > ☝️ 내 차례 > 🎵 함께 > 🎻 처음', '합주의 순환', 'teal'))
+], [M('observe', '악기 소리 관찰', '주변에서 들리는 소리 3가지를 골라 어떤 악기나 물체에서 나는지 적어 보세요.')]);
+
+hcAdd(4, 'mus:3', '리듬과 가락 만들기', [
+  S('장단', '우리 음악에는 장단이 있어요. 굿거리, 자진모리처럼요.', V.tbl({ c: '우리 장단', h: ['장단', '느낌'], r: [['굿거리', '느긋함'], ['자진모리', '빠름']] }, '장단 알아보기')),
+  S('가락 짓기', '가락은 오르고 내리는 모양으로 만들어요.', V.flow('도 > 레 > 미 > 레 > 도', '가락 만들기', 'purple'))
+], [M('make', '장단 쳐 보기', '굿거리 장단을 손뼉과 무릎으로 쳐 보고 느낌을 적어 보세요.')]);
+
+hcAdd(4, 'mus:4', '음악을 듣고 느끼기', [
+  S('빠르기와 셈여림', '빠르기와 셈여림은 음악의 기분을 바꿔요.', V.vs('🐢 느리게|차분하고 무겁게', '🐇 빠르게|들뜨고 가볍게', '같은 곡, 다른 느낌', 'blue', 'orange')),
+  S('감상 예절', '감상할 때는 조용히 듣고 박수로 고마움을 전해요.', V.dodont('조용히 듣기,끝나고 박수', '중간에 말하기', '감상 예절', 'teal'))
+], [M('talk', '음악 비교 듣기', '빠른 곡과 느린 곡을 하나씩 듣고, 기분이 어떻게 달라지는지 두 문장으로 적어 보세요.')]);
+
+/* ================= 초5 음악 ================= */
+hcAdd(5, 'mus:1', '노래 부르기', [
+  S('발성', '배로 숨을 쉬고 소리를 앞으로 보내요.', V.dodont('깊게 숨 쉬기,입 안 넓히기', '어깨로 숨 쉬기', '좋은 발성', 'pink')),
+  S('가창 표현', '가사의 뜻과 어울리는 표정과 세기로 불러요.', V.flow('가사 이해 > 세기·빠르기 정하기 > 표정 짓기', '노래 표현 세 걸음', 'orange'))
+], [M('record', '노래 녹음', '좋아하는 노래 한 소절을 녹음해 듣고, 더 나아질 점을 한 가지 적어 보세요.')]);
+
+hcAdd(5, 'mus:2', '악기 연주하기', [
+  S('악보 읽기', '오선과 음표로 소리의 높낮이와 길이를 나타내요.', V.labeled('🎼 오선지', '음표:소리의 길이,계이름:높낮이', '악보의 약속', 'blue')),
+  S('연주 자세', '손 모양과 자세가 소리를 바꿔요.', V.dodont('바른 손 모양,팔 힘 빼기', '손가락 웅크리기', '연주 자세', 'teal'))
+], [M('observe', '리코더 소리', '리코더로 낮은 도와 높은 도를 불어 보고, 숨의 세기가 어떻게 다른지 적어 보세요.')]);
+
+hcAdd(5, 'mus:3', '음악 만들기', [
+  S('리듬과 가락 짓기', '리듬을 먼저 만들고 가락을 얹으면 쉽게 만들어요.', V.flow('리듬 짓기 > 가락 얹기 > 가사 붙이기', '작곡의 차례', 'purple')),
+  S('형식 만들기', '처음-가운데-끝의 형식으로 곡을 만들어요.', V.flow('A > B > A', '가락의 형식', 'teal'))
+], [M('make', '네 마디 곡', '네 마디 리듬과 가락을 만들어 기호로 적고, 가족 앞에서 발표해 보세요.')]);
+
+hcAdd(5, 'mus:4', '음악 감상하기', [
+  S('시대와 음악', '시대마다 음악의 모습이 달라요.', V.tbl({ c: '음악의 흐름', h: ['시대', '특징'], r: [['고전', '정돈된 형식'], ['낭만', '감정의 표현'], ['현대', '새로운 소리']] }, '시대별 음악')),
+  S('감상의 길', '음악을 들으며 요소를 찾으면 더 깊이 들려요.', V.mind('🎧 감상', '가락,리듬,셈여림,음색', '무엇을 들을까', 'blue'))
+], [M('write', '감상문', '들은 곡의 리듬·셈여림·분위기를 세 문장으로 적어 감상문을 써 보세요.')]);
+
+/* ================= 초6 음악 ================= */
+hcAdd(6, 'mus6:1', '노래 부르기', [
+  S('가사의 전달', '가사를 분명하게 전달하는 것이 노래의 힘이에요.', V.flow('가사 뜻 새기기 > 또박또박 발음 > 표정으로 전하기', '가사 전달', 'pink')),
+  S('부분과 전체', '소절마다 세기를 다르게 하면 곡이 살아나요.', V.vs('🎵 A부분|여리게 시작', '🎵 B부분|힘있게', '곡의 짜임', 'blue', 'orange'))
+], [M('act', '셈여림 표시', '노래 악보에 내가 느낀 셈여림을 표시하고 그대로 불러 보세요.')]);
+
+hcAdd(6, 'mus6:2', '악기 연주하기', [
+  S('화음과 화성', '두 소리가 함께 울리면 화음이 돼요.', V.num('도 + 미 = 화음', '두 소리가 어울리면 화성이에요', '화음', 'teal')),
+  S('합주에서의 역할', '가락과 반주가 어울려야 합주가 돼요.', V.tree('🎶 합주의 역할', '가락,반주,리듬', '각자의 몫', 'orange'))
+], [M('observe', '화음 들어 보기', '피아노나 앱으로 두 음을 함께 눌러 보고, 어울리는 소리와 어색한 소리를 찾아보세요.')]);
+
+hcAdd(6, 'mus6:3', '음악 만들기', [
+  S('주제와 변주', '하나의 주제를 바꿔 가며 만드는 것이 변주예요.', V.cyc('주제 > 리듬 바꾸기 > 셈여림 바꾸기 > 주제', '변주의 방법', 'purple')),
+  S('기보하기', '만든 곡을 다른 사람도 알 수 있게 적어요.', V.flow('가락 적기 > 리듬 표시 > 악보 완성', '기보의 차례', 'purple'))
+], [M('make', '변주 곡 만들기', '한 마디 가락을 정하고 리듬을 바꾼 변주 두 가지를 만들어 보세요.')]);
+
+hcAdd(6, 'mus6:4', '음악 감상하기', [
+  S('음악의 구조', '곡은 반복과 대조로 짜여 있어요.', V.vs('🔁 반복|같은 가락이 다시', '🔀 대조|다른 가락이 이어짐', '곡의 짜임', 'teal', 'orange')),
+  S('음악과 삶', '음악은 기념일, 노동, 놀이와 함께해 왔어요.', V.mind('🎵 음악과 함께', '명절,운동,공부,쉼', '음악이 있는 곳', 'pink'))
+], [M('write', '나의 플레이리스트', '기분에 따른 음악 3곡을 골라 왜 그 곡을 고르는지 한 줄씩 적어 보세요.')]);
+
+/* ================= 초3 미술 ================= */
+hcAdd(3, 'art:1', '아름다움을 찾아요', [
+  S('아름다움은 어디에나', '자연과 생활 속에서 아름다움을 발견해요.', V.mind('🌸 아름다움', '자연,생활,모양,빛깔', '찾아보기', 'green')),
+  S('관찰하며 보기', '천천히 보면 새로 보이는 것이 많아요.', V.vs('👀 그냥 보기|스쳐 지나감', '🔍 관찰하기|결·색·모양 발견', '관찰의 힘', 'blue', 'teal'))
+], [M('observe', '아름다운 것 5개', '오늘 하루 아름답다고 느낀 것 5개를 찾아 사진이나 그림으로 남겨 보세요.')]);
+
+hcAdd(3, 'art:2', '점 · 선 · 면 · 색', [
+  S('조형 요소', '점이 모여 선, 선이 모여 면이 돼요.', V.flow('⚫ 점 > 〰️ 선 > ⬛ 면', '그림의 재료', 'orange')),
+  S('색의 느낌', '색마다 주는 느낌이 달라요.', V.quad('🔴 빨강:활기,🔵 파랑:차분,🟡 노랑:밝음,🟢 초록:편안', '색의 느낌', 'teal'))
+], [M('draw', '점·선·면 작품', '점, 선, 면만으로 한 장을 채워 그리고 어떤 느낌인지 적어 보세요.')]);
+
+hcAdd(3, 'art:3', '생각을 표현해요', [
+  S('표현의 방법', '그리기, 만들기, 찍기로 생각을 나타내요.', V.tree('🎨 표현하기', '그리기,만들기,판화,콜라주', '여러 방법', 'purple')),
+  S('재료의 느낌', '크레파스·물감·종이마다 느낌이 달라요.', V.vs('🖍️ 크레파스|진하고 거칠게', '🎨 물감|번지고 부드럽게', '재료의 성질', 'orange', 'blue'))
+], [M('draw', '내 마음 그림', '오늘 기분을 색과 모양으로만 표현해 보고, 제목을 붙여 보세요.')]);
+
+hcAdd(3, 'art:4', '작품을 감상해요', [
+  S('작품 읽기', '작품에서 무엇을, 어떻게, 왜 그렸는지 살펴요.', V.mind('🖼️ 감상', '무엇을,어떻게,왜', '질문하며 보기', 'blue')),
+  S('감상 예절', '작품을 소중히 보고 내 느낌을 말해요.', V.dodont('가까이서 천천히 보기,느낌 나누기', '손으로 만지기', '감상 태도', 'teal'))
+], [M('talk', '가족 그림 감상', '집에 있는 그림이나 사진 한 장을 골라 무엇이 보이는지, 어떤 느낌인지 이야기해 보세요.')]);
+
+/* ================= 초4 미술 ================= */
+hcAdd(4, 'art:1', '미적 체험과 관찰', [
+  S('관찰과 표현', '관찰한 것을 그대로가 아니라 느낌대로 그려도 좋아요.', V.cause('🔍 자세히 본다','✏️ 특징이 살아난다','관찰에서 표현으로', 'green')),
+  S('자연과 어울림', '자연의 색과 모양을 작품에 담아요.', V.quad('🍂 가을 색,🌊 바다 무늬,🌳 나무 결,🌸 꽃잎 모양', '자연에서 배우기', 'green'))
+], [M('observe', '잎 관찰화', '나뭇잎 하나를 관찰해 결·색·모양을 그리고, 이름을 붙여 보세요.')]);
+
+hcAdd(4, 'art:2', '조형 요소와 원리', [
+  S('조형 원리', '균형, 비례, 반복, 강조가 조형 원리예요.', V.tree('🎨 조형 원리', '균형,비례,반복,강조', '작품의 질서', 'purple')),
+  S('균형 잡기', '같은 무게로 균형을 잡아요.', V.vs('⚖️ 대칭 균형|양쪽이 같음', '🎈 비대칭 균형|무게가 달라도 안정', '두 가지 균형', 'blue', 'orange'))
+], [M('draw', '대칭 그림', '종이를 반으로 접어 한쪽만 그리고 펼쳐 대칭 그림을 완성해 보세요.')]);
+
+hcAdd(4, 'art:3', '표현하기', [
+  S('재료와 기법', '재료와 기법을 고르면 생각이 더 잘 드러나요.', V.flow('주제 정하기 > 재료 고르기 > 표현하기', '표현의 차례', 'orange')),
+  S('표현의 다양성', '같은 주제도 다르게 표현할 수 있어요.', V.tbl({ c: '같은 주제, 다른 표현', h: ['방법', '특징'], r: [['판화', '찍어 내는 맛'], ['콜라주', '붙이는 재미']] }, '표현 비교'))
+], [M('make', '재료 그림', '신문지·천·나뭇잎 중 하나를 붙여 한 장을 완성해 보세요.')]);
+
+hcAdd(4, 'art:4', '감상하기', [
+  S('감상의 질문', '무엇이 보이나요? 왜 그랬을까요? 어떤 느낌인가요?', V.flow('무엇? > 왜? > 느낌?', '세 가지 질문', 'blue')),
+  S('작품과 시대', '작품에는 만든 사람과 시대의 생각이 담겨요.', V.key('작품은 그 시대의 대화', '시대 배경을 함께 보면 더 잘 보여요', '작품 읽기', 'teal'))
+], [M('write', '작품 감상문', '미술관이나 인터넷에서 작품 하나를 골라 세 가지 질문에 답해 보세요.')]);
+
+/* ================= 초5 미술 ================= */
+hcAdd(5, 'art:1', '미적 체험', [
+  S('감각을 열기', '보고 만지고 들어 보며 감각을 열어요.', V.mind('🌈 미적 체험', '보기,만지기,듣기,느끼기', '감각의 문', 'green')),
+  S('아이디어 얻기', '경험과 관찰이 아이디어가 돼요.', V.cause('👀 다양한 경험','💡 새로운 아이디어','창작의 시작', 'orange'))
+], [M('record', '감각 노트', '오늘 만진 것, 들은 것, 본 것 중 인상 깊은 것 3개를 적고 느낌을 붙여 보세요.')]);
+
+hcAdd(5, 'art:2', '조형 요소와 원리', [
+  S('색의 원리', '색은 밝기와 채도로 달라 보여요.', V.tbl({ c: '색의 세 요소', h: ['요소', '뜻'], r: [['색상', '빨강 같은 색의 이름'], ['명도', '밝고 어두움'], ['채도', '맑고 탁함']] }, '색의 요소')),
+  S('구성의 원리', '반복과 강조로 시선을 이끌어요.', V.vs('🔁 반복|같은 모양을 되풀이', '💥 강조|하나를 튀게', '구성의 두 방법', 'blue', 'red'))
+], [M('draw', '색 대비 실험', '보색이나 밝고 어두운 색을 나란히 칠해 눈에 뜨거운지를 비교해 보세요.')]);
+
+hcAdd(5, 'art:3', '표현하기', [
+  S('작품 계획', '계획하고 표현하면 완성도가 높아져요.', V.flow('스케치 > 재료 고르기 > 제작 > 다듬기', '제작의 차례', 'orange')),
+  S('내 생각 담기', '기술보다 내 생각이 중요해요.', V.key('왜 이렇게 그렸는지 설명할 수 있어야 해요', '내 표현에 이유가 있어요', '표현의 의미', 'purple'))
+], [M('draw', '한 장의 작품', '주제를 정해 스케치-제작-다듬기 과정을 거쳐 작품을 완성하고 설명을 붙여 보세요.')]);
+
+hcAdd(5, 'art:4', '감상하기', [
+  S('다양한 감상', '같은 작품도 보는 사람마다 느낌이 달라요.', V.say('“나는 이 부분이 가장 마음에 들어요.”', '🧒', '감상 나누기', 'pink')),
+  S('작품과 사회', '미술은 사회 문제를 이야기하기도 해요.', V.mind('🖼️ 미술의 역할', '아름다움,기록,소통', '미술이 하는 일', 'teal'))
+], [M('talk', '가족 그림 회', '가족이 각자 좋아하는 그림을 하나씩 골라 느낌을 나눠 보세요.')]);
+
+/* ================= 초6 미술 ================= */
+hcAdd(6, 'art6:1', '미적 체험', [
+  S('새로운 시선', '평소와 다르게 보는 것이 창의력의 시작이에요.', V.vs('👀 익숙한 시선|늘 보던 대로', '🔭 새로운 시선|가까이·위에서·뒤집어', '보는 방법', 'blue', 'purple')),
+  S('기록과 아이디어', '스케치가 아이디어를 키워요.', V.flow('관찰 > 스케치 > 아이디어 > 작품', '창작의 흐름', 'green'))
+], [M('record', '아이디어 스케치', '한 가지 물건을 세 방향에서 그려 보고, 그중 가장 재미있는 것을 골라 보세요.')]);
+
+hcAdd(6, 'art6:2', '조형 요소와 원리', [
+  S('색과 감정', '색은 감정을 전달해요.', V.quad('🔴 빨강:열정,🔵 파랑:차분,🟡 노랑:기쁨,🟣 보라:신비', '색과 감정', 'purple')),
+  S('질감과 두께', '재료의 질감이 느낌을 만들어요.', V.vs('🪨 거친 질감|모래·천', '🫧 매끈한 질감|유리·플라스틱', '질감의 차이', 'orange', 'teal'))
+], [M('make', '질감 콜라주', '집에서 구할 수 있는 재료로 질감이 다른 콜라주를 만들어 보세요.')]);
+
+hcAdd(6, 'art6:3', '표현하기', [
+  S('주제와 메시지', '작품에는 전하고 싶은 메시지가 있어요.', V.cause('💬 메시지 정하기','🎨 표현으로 드러남','표현의 방향', 'orange')),
+  S('표현의 마무리', '다듬기는 작품을 완성시키는 마지막 단계예요.', V.dodont('스스로 보고 고치기,친구 의견 듣기', '처음 그린 대로 끝내기', '다듬기', 'teal'))
+], [M('make', '메시지가 있는 작품', '환경이나 우정 같은 메시지를 담은 작품을 만들고 설명 카드를 써 보세요.')]);
+
+hcAdd(6, 'art6:4', '감상하기', [
+  S('작품의 맥락', '작품이 만들어진 배경을 알면 더 깊이 보여요.', V.mind('🖼️ 작품 읽기', '만든 사람,시대,재료,의도', '맥락 읽기', 'blue')),
+  S('다양한 관점', '여러 관점으로 보면 서로 다른 것이 보여요.', V.flow('인물 > 배경 > 색 > 감정', '관점 바꿔 보기', 'purple'))
+], [M('write', '작품 소개서', '좋아하는 작품 하나를 골라 배경·재료·감상을 두 문단으로 소개해 보세요.')]);
+
+/* ================= 초3 체육 ================= */
+hcAdd(3, 'pe:1', '튼튼한 몸과 건강', [
+  S('건강 체력', '힘, 지구력, 유연성이 튼튼한 몸을 만들어요.', V.tree('💪 체력', '근력,지구력,유연성,순발력', '체력의 요소', 'teal')),
+  S('준비와 정리 운동', '준비 운동은 몸을 깨우고, 정리 운동은 몸을 가라앉혀요.', V.flow('준비 운동 > 활동 > 정리 운동', '운동의 순서', 'orange'))
+], [M('record', '일주일 운동 기록', '일주일 동안 한 운동과 시간을 표로 기록하고, 오늘의 체력 후기를 적어 보세요.')]);
+
+hcAdd(3, 'pe:2', '달리고 뛰고 던져요', [
+  S('달리기 자세', '달리기는 팔과 다리를 번갈아 쓰는 운동이에요.', V.dodont('팔 앞뒤로 흔들기,발 앞쪽으로 딛기', '고개 숙이고 달리기', '달리기 자세', 'teal')),
+  S('던지기 요령', '던지기는 순서대로 힘을 모아요.', V.flow('다리 > 허리 > 팔 > 손', '힘의 전달', 'orange'))
+], [M('act', '던지기 게임', '종이나 양말을 뭉쳐 목표물에 던지는 게임을 하고 성공 횟수를 세어 보세요.')]);
+
+hcAdd(3, 'pe:3', '함께하는 게임', [
+  S('규칙 지키기', '게임은 규칙을 지킬 때 재미있어요.', V.dodont('규칙 확인,심판 판정 존중', '반칙하기,떼쓰기', '게임의 약속', 'blue')),
+  S('협동 전략', '역할을 나누고 패스를 이으면 이겨요.', V.flow('역할 정하기 > 격려하기 > 함께 작전', '협동의 힘', 'teal'))
+], [M('act', '가족 게임', '가족과 규칙이 있는 게임을 하고, 서로 좋았던 점을 한 가지씩 말해 보세요.')]);
+
+hcAdd(3, 'pe:4', '즐겁게 움직이고 안전하게', [
+  S('안전한 운동장', '운동 전후에는 주변을 살피고 장비를 점검해요.', V.mind('🧢 운동 안전', '준비 운동,장비,물,주변 살피기', '안전 수칙', 'orange')),
+  S('물과 휴식', '목이 마르기 전에 자주 마셔요.', V.dodont('자주 물 마시기,그늘에서 쉬기', '힘들어도 참고 계속하기', '여름철 운동', 'teal'))
+], [M('observe', '안전 점검', '우리 집 주변 운동할 곳을 살펴보고 위험한 곳을 세 곳 적어 보세요.')]);
+
+/* ================= 초4 체육 ================= */
+hcAdd(4, 'pe:1', '건강한 몸과 체력', [
+  S('체력 측정', '체력은 측정해서 알 수 있어요.', V.tbl({ c: '체력 측정', h: ['종목', '재는 것'], r: [['50m 달리기', '순발력'], ['오래 달리기', '지구력'], ['앉아 윗몸 앞으로 굽히기', '유연성']] }, '체력의 측정')),
+  S('운동 계획', '꾸준한 계획이 체력을 길러요.', V.flow('측정 > 계획 > 실천 > 다시 측정', '체력 키우기', 'teal'))
+], [M('record', '나의 체력 기록', '한 가지 체력 종목을 정해 재어 보고, 2주 뒤 다시 재어 비교해 보세요.')]);
+
+hcAdd(4, 'pe:2', '기본 운동 능력', [
+  S('균형과 협응', '균형은 몸을 바로 세우는 힘, 협응은 몸의 움직임을 맞추는 힘이에요.', V.vs('🧍 균형|한 발 서기', '🤸 협응|팔과 다리 함께', '기본 능력', 'blue', 'teal')),
+  S('도전 활동', '조금 어려운 목표에 도전하면 실력이 늘어요.', V.flow('목표 정하기 > 연습하기 > 성공 확인', '도전의 과정', 'orange'))
+], [M('act', '균형 도전', '한 발 서기 30초에 도전하고, 성공까지 며칠 걸렸는지 기록해 보세요.')]);
+
+hcAdd(4, 'pe:3', '게임과 스포츠', [
+  S('공격과 수비', '게임에는 공격과 수비 역할이 있어요.', V.vs('🎯 공격|골을 넣기', '🛡️ 수비|막기', '역할의 짝', 'red', 'blue')),
+  S('공정한 경쟁', '이겨도 지켜도 예의를 지켜요.', V.dodont('인사하기,상대 격려', '이기려고 반칙하기', '스포츠 정신', 'teal'))
+], [M('act', '역할 바꾸기', '가족과 간단한 공놀이를 하며 공격과 수비를 번갈아 해 보고 느낌을 적어 보세요.')]);
+
+hcAdd(4, 'pe:4', '움직임 표현과 안전', [
+  S('표현 활동', '움직임에 감정과 이야기를 담아요.', V.mind('🕺️ 표현 활동', '동작,표정,리듬,이야기', '움직임의 언어', 'pink')),
+  S('안전한 활동', '몸 상태와 날씨를 살펴 활동해요.', V.dodont('준비 운동,수분 섭취,손짓 신호', '무리한 동작', '안전한 활동', 'orange'))
+], [M('act', '동작 이야기', '좋아하는 이야기를 몸동작으로 표현하고 가족이 맞히게 해 보세요.')]);
+
+/* ================= 초5 체육 ================= */
+hcAdd(5, 'pe:1', '건강과 체력', [
+  S('체력과 건강', '체력은 건강한 생활의 바탕이에요.', V.tree('💪 건강 체력', '심폐 지구력,근력,유연성,순발력', '체력의 종류', 'teal')),
+  S('생활 속 운동', '운동은 특별한 시간만이 아니라 생활 속에서 해요.', V.dodont('계단 이용,걷기,줄넘기', '하루 종일 앉아 있기', '생활 운동', 'orange'))
+], [M('record', '오늘의 걸음', '오늘 걸은 걸음 수를 세고, 내일은 몇 걸음 늘릴지 목표를 정해 보세요.')]);
+
+hcAdd(5, 'pe:2', '도전 활동', [
+  S('도전의 의미', '도전은 내 기록을 넘어서는 일이에요.', V.flow('기록 측정 > 연습 > 기록 갱신', '도전의 순환', 'orange')),
+  S('안전한 도전', '안전 장비와 자세가 먼저예요.', V.dodont('장비 점검,보조 받기', '무리한 시도', '안전 수칙', 'teal'))
+], [M('act', '줄넘기 도전', '1분 줄넘기 횟수를 재고, 일주일 뒤 얼마나 늘었는지 적어 보세요.')]);
+
+hcAdd(5, 'pe:3', '경쟁 활동', [
+  S('전략 세우기', '경쟁 활동에는 작전이 필요해요.', V.mind('🧠 작전 세우기', '상대 분석,역할 나누기,연습', '이기는 지혜', 'blue')),
+  S('패배 다루기', '지는 경험도 배움이에요.', V.say('“다음에는 이렇게 해 보자.”', '🧒', '지는 법 배우기', 'teal'))
+], [M('talk', '경기 되돌아보기', '오늘 한 게임에서 잘한 점과 아쉬운 점을 하나씩 이야기해 보세요.')]);
+
+hcAdd(5, 'pe:4', '표현 · 여가 활동', [
+  S('여가의 의미', '여가는 스스로 고른 자유 시간이에요.', V.tree('🌤️ 여가 활동', '운동,만들기,감상,산책', '무엇을 할까', 'pink')),
+  S('표현 활동 만들기', '동작과 리듬을 엮어 작품을 만들어요.', V.flow('주제 정하기 > 동작 만들기 > 음악 얹기 > 발표', '표현 작품의 차례', 'purple'))
+], [M('act', '여가 계획', '주말에 할 여가 활동 하나를 정해 가족에게 알리고 실천해 보세요.')]);
+
+/* ================= 초6 체육 ================= */
+hcAdd(6, 'pe6:1', '건강과 체력', [
+  S('생애 체력', '평생 이어 갈 수 있는 운동을 찾아요.', V.mind('🏃 평생 운동', '달리기,수영,자전거,줄넘기', '오래 하는 운동', 'teal')),
+  S('운동 습관', '규칙적인 운동이 몸과 마음을 지켜요.', V.dodont('주 3회 30분,준비·정리 운동', '몰아서 한 번만 하기', '운동 습관', 'orange'))
+], [M('record', '운동 일지 2주', '2주 동안 운동 종류와 시간, 몸의 변화를 표로 기록해 보세요.')]);
+
+hcAdd(6, 'pe6:2', '도전 활동', [
+  S('한계 넘기', '조금씩 목표를 높이면 한계를 넘어요.', V.flow('작은 목표 > 달성 > 목표 올리기', '점진적 도전', 'orange')),
+  S('자세와 호흡', '도전 활동은 자세와 호흡이 열쇠예요.', V.dodont('몸의 중심 잡기,호흡 맞추기', '힘만 주기', '동작의 원리', 'teal'))
+], [M('act', '플랭크 도전', '플랭크 시간을 재고 하루에 5초씩 늘려 1주일 기록을 적어 보세요.')]);
+
+hcAdd(6, 'pe6:3', '경쟁 활동', [
+  S('규칙과 전략', '규칙을 이해해야 전략을 세울 수 있어요.', V.flow('규칙 알기 > 약점 찾기 > 연습 > 경기', '전략의 차례', 'blue')),
+  S('팀워크', '칭찬과 격려가 팀을 강하게 해요.', V.say('“지금 좋았어, 계속 가자!”', '🧑', '팀을 살리는 말', 'pink'))
+], [M('act', '작전 회의', '가족 게임 전에 역할을 나누는 작전 회의를 해 보고 결과를 적어 보세요.')]);
+
+hcAdd(6, 'pe6:4', '표현 · 여가 활동', [
+  S('창작 표현', '주제와 어울리는 움직임을 만들어요.', V.mind('🎭 창작 표현', '주제,동작,음악,표정', '표현의 요소', 'purple')),
+  S('생활 속 여가', '쉼과 활동의 균형이 건강을 지켜요.', V.quad('🚶 산책:가볍게,🎨 만들기:집중,🎵 음악:쉼,🏀 운동:활력', '여가의 갈래', 'teal'))
+], [M('make', '여가 달력', '한 달 동안 해 보고 싶은 여가 활동을 달력에 계획해 실천해 보세요.')]);
+
+/* =========================================================
+   🧪 실험 · 관찰 애니메이션 — 과학 전 단원 자체 SVG/CSS 장면
+   단계 버튼을 누르면 장면과 관찰 기록이 실제로 바뀝니다.
+   ========================================================= */
+function lSvg(inner) {
+  return '<svg class="cv lab-sv" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + '</svg>';
+}
+function lT(x, y, t, sz, fill, anchor, cls, d) {
+  return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 11) + '" fill="' + (fill || VC.ink) + '"' +
+    (anchor ? ' text-anchor="' + anchor + '"' : '') + (cls ? ' class="' + cls + '"' : '') +
+    (d !== undefined ? ' style="--d:' + d + 's"' : '') + '>' + esc(t) + '</text>';
+}
+function lE(x, y, e, sz, cls, d) {
+  return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 24) + '" text-anchor="middle"' +
+    (cls ? ' class="' + cls + '"' : '') + (d !== undefined ? ' style="--d:' + d + 's"' : '') + '>' + e + '</text>';
+}
+function lBox(x, y, w, h, r, fill, stroke) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 8) + '" fill="' + (fill || '#fff') + '"' +
+    (stroke ? ' stroke="' + stroke + '" stroke-width="1.5"' : '') + '/>';
+}
+function lLine(x1, y1, x2, y2, tone, w, dash, cls, d) {
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (tone || VC.line) + '" stroke-width="' + (w || 1.6) + '"' +
+    (dash ? ' stroke-dasharray="' + dash + '"' : '') + (cls ? ' class="' + cls + '"' : '') + (d !== undefined ? ' style="--d:' + d + 's"' : '') + '/>';
+}
+function lArr(x1, y1, x2, y2, tone, cls, d) {
+  var c = tone || VC.orange;
+  var ang = Math.atan2(y2 - y1, x2 - x1), L = 7;
+  var ax = x2 - Math.cos(ang) * L, ay = y2 - Math.sin(ang) * L;
+  return lLine(x1, y1, ax, ay, c, 2.4, '', cls || 'a-fade', d) +
+    '<polygon points="' + x2 + ',' + y2 + ' ' + (ax + Math.sin(ang) * 4.4).toFixed(1) + ',' + (ay - Math.cos(ang) * 4.4).toFixed(1) + ' ' +
+    (ax - Math.sin(ang) * 4.4).toFixed(1) + ',' + (ay + Math.cos(ang) * 4.4).toFixed(1) + '" fill="' + c + '" class="' + (cls || 'a-fade') + '" style="--d:' + (d || 0) + 's"/>';
+}
+function lSun(x, y, r, tone, cls) {
+  var out = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (tone || '#F9C846') + '" class="' + (cls || 'a-pop') + '"/>';
+  for (var i = 0; i < 8; i++) {
+    var a = i * Math.PI / 4;
+    out += lLine((x + Math.cos(a) * (r + 3)).toFixed(1), (y + Math.sin(a) * (r + 3)).toFixed(1),
+      (x + Math.cos(a) * (r + 9)).toFixed(1), (y + Math.sin(a) * (r + 9)).toFixed(1), '#F0B429', 2, '', 'a-fade', 0.1 + i * 0.03);
+  }
+  return out;
+}
+function lBeaker(x, y, w, h, level, color, label) {
+  var lh = h * level, out = '';
+  out += '<path d="M' + x + ' ' + y + ' h' + w + ' v' + h + ' a6 6 0 0 1 -6 6 h-' + (w - 12) + ' a6 6 0 0 1 -6 -6 z" fill="#F7FBFD" stroke="#9FB6C4" stroke-width="1.8"/>';
+  if (level > 0) out += '<rect x="' + (x + 2) + '" y="' + (y + h - lh) + '" width="' + (w - 4) + '" height="' + (lh - 4) + '" rx="4" fill="' + color + '" class="a-rise" style="--d:.1s"/>';
+  out += lLine(x, y, x + w, y, '#9FB6C4', 2);
+  if (label) out += lT(x + w / 2, y + h + 22, label, 9, VC.soft, 'middle', 'ts');
+  return out;
+}
+function lThermo(x, y, h, pct, tone, label) {
+  var c = tone || '#DD5A4A', hh = (h - 14) * pct;
+  return lBox(x, y, 16, h, 8, '#fff', '#9FB6C4') +
+    '<circle cx="' + (x + 8) + '" cy="' + (y + h + 8) + '" r="9" fill="' + c + '"/>' +
+    '<rect x="' + (x + 4) + '" y="' + (y + h - hh) + '" width="8" height="' + hh + '" rx="4" fill="' + c + '" class="a-rise" style="--d:.12s"/>' +
+    (label ? lT(x + 8, y - 6, label, 8.5, c, 'middle', 'ts') : '');
+}
+function lGround(y, tone) {
+  return '<rect x="0" y="' + y + '" width="320" height="' + (200 - y) + '" fill="' + (tone || '#EADFC8') + '"/>';
+}
+
+var SCI_LABS = {};
+function lab(name, hint, st) { return { n: name, hint: hint, st: st }; }
+function L(label, obs, svg) { return { l: label, o: obs, v: svg }; }
+
+/* ================= 초3 ================= */
+SCI_LABS['g3:sci:1'] = lab('힘의 밀기 · 당기기 · 지레', '손의 화살표 방향과 지레의 기울기를 보세요.', [
+  L('밀기', '상자가 오른쪽으로 밀려 갔어요. 힘의 방향은 오른쪽!', lSvg(lGround(150, '#F0E4CE') + lBox(96, 112, 48, 38, 6, '#E0A96D', '#C08442') + lE(120, 146, '📦', 22) +
+    lArr(40, 130, 86, 130, '#E8893A', 'a-move-loop') + lE(30, 138, '🫸', 22) + lT(160, 74, '밀면 → 오른쪽으로', 10, VC.soft, 'middle', 'ts a-fade', 0.3))),
+  L('당기기', '상자가 왼쪽으로 끌려왔어요. 힘의 방향이 반대예요.', lSvg(lGround(150, '#F0E4CE') + lBox(150, 112, 48, 38, 6, '#E0A96D', '#C08442') + lE(174, 146, '📦', 22) +
+    lArr(280, 130, 210, 130, '#3F7FD9', 'a-move-loop') + lE(292, 138, '🫷', 22) + lT(160, 74, '당기면 ← 왼쪽으로', 10, VC.soft, 'middle', 'ts a-fade', 0.3))),
+  L('지레로 들어 올리기', '받침점에서 먼 곳을 누르면 작은 힘으로 무거운 것을 들어요.', lSvg(lLine(30, 150, 290, 150, '#C08442', 4) +
+    '<polygon points="160,150 145,120 175,120" fill="#B4754A"/>' + lE(150, 112, '🪨', 30, 'a-rise', 0.1) + lE(250, 100, '✋️', 26, 'a-bob', 0.3) +
+    lArr(292, 104, 262, 116, '#2F9E8F') + lT(160, 52, '받침점', 9, VC.soft, 'middle', 'ts') + lLine(160, 116, 160, 58, VC.line, 1.4, '3 3') +
+    lT(160, 186, '왼쪽(무거운 쪽)이 내려가고 오른쪽이 올라가요', 8.5, VC.soft, 'middle', 'ts a-fade', 0.5))),
+  L('빗면을 쓰면', '빗면이 완만할수록 힘이 적게 들지만 길은 길어져요.', lSvg(lGround(160, '#F0E4CE') +
+    '<polygon points="40,160 270,160 270,90" fill="#EADCC8" stroke="#C08442" stroke-width="1.6" class="a-fade"/>' +
+    lE(120, 132, '🚚', 20, 'a-move', 0.2) + lArr(70, 106, 150, 96, '#2F9E8F', 'a-fade', 0.4) +
+    lT(160, 46, '빗면 — 힘은 적게, 거리는 길게', 9.5, VC.soft, 'middle', 'ts a-fade', 0.2)))
+]);
+
+SCI_LABS['g3:sci:2'] = lab('동물의 숨 쉬는 방법', '사는 곳에 따라 숨 쉬는 기관이 달라요.', [
+  L('물속 — 아가미', '물고기는 아가미로 물속의 공기를 이용해요. 기포가 올라와요.', lSvg(lBox(0, 0, 320, 200, 0, '#DDEEF9', '') +
+    lE(150, 118, '🐟', 46, 'a-move-loop') + lE(196, 104, '💨', 18, 'a-rise', 0.2) + lE(206, 88, '🫧', 14, 'a-rise', 0.3) +
+    lT(160, 40, '아가미로 숨 쉬기', 11, '#2F7FB8', 'middle', 't') + lT(160, 176, '물속의 공기를 걸러 써요', 8.5, '#3F7FB0', 'middle', 'ts'))),
+  L('물 위 — 고래의 숨구멍', '고래는 폐로 숨 쉬어서 물 위로 올라와 숨을 내뿜어요.', lSvg(lBox(0, 0, 320, 200, 0, '#DDEEF9', '') +
+    lE(140, 130, '🐋', 48, 'a-bob') + lE(150, 78, '💦', 22, 'a-rise', 0.2) + lE(150, 58, '💨', 18, 'a-rise', 0.35) +
+    lT(160, 34, '폐로 숨 쉬기 — 물 위로!', 10.5, '#2F7FB8', 'middle', 't'))),
+  L('땅 위 — 폐', '땅 위 동물은 폐로 공기를 들이마셔요. 가슴이 부풀어요.', lSvg(lGround(158, '#E6F0D9') + lE(150, 132, '🐕', 44, 'a-bob') +
+    lT(160, 44, '공기를 들이마시면 가슴이 부풀어요', 9.5, VC.soft, 'middle', 'ts') + lE(200, 112, '🌬️', 16, 'a-fade', 0.3))),
+  L('몸을 지키는 색', '보호색은 주변과 비슷해 눈에 잘 띄지 않아요.', lSvg(lGround(150, '#D7E9C4') +
+    lE(90, 140, '🦗', 26, 'a-pop', 0.1) + lE(230, 140, '🦗', 26, 'a-pop', 0.3) + lBox(200, 118, 60, 26, 8, '#B9D6A0', '') +
+    lT(160, 44, '왼쪽은 잘 보이고, 오른쪽은 숨어 있네요', 9, VC.soft, 'middle', 'ts a-fade', 0.4)))
+]);
+
+SCI_LABS['g3:sci:3'] = lab('식물의 잎과 사는 곳', '잎의 모양이 사는 곳에 맞게 달라져요.', [
+  L('선인장', '잎이 가시로 변해 물이 빠져나가지 않아요.', lSvg(lGround(150, '#F5E5C8') + lE(150, 132, '🌵', 46, 'a-pop') +
+    lT(160, 44, '잎 → 가시, 줄기에 물을 저장', 9.5, '#5BA85A', 'middle', 'ts'))),
+  L('연잎', '넓은 잎에 물이 닿아도 굴러떨어져요.', lSvg(lBox(0, 0, 320, 200, 0, '#E3F4EF', '') + lE(150, 130, '🪷', 48, 'a-bob') +
+    lE(120, 96, '💧', 14, 'a-rise', 0.2) + lE(160, 90, '💧', 12, 'a-rise', 0.35) + lE(186, 100, '💧', 10, 'a-rise', 0.5) +
+    lT(160, 40, '물을 튕겨 내는 넓은 잎', 9.5, '#2F9E8F', 'middle', 'ts'))),
+  L('그늘에서 사는 식물', '잎이 넓고 얇아 적은 햇빛도 받아요.', lSvg(lGround(152, '#DCEBD2') + lE(96, 128, '🌿', 40, 'a-pop', 0.1) +
+    lE(210, 132, '🍃', 36, 'a-pop', 0.3) + lT(160, 44, '넓고 얇은 잎 = 그늘에 적응', 9.5, '#5BA85A', 'middle', 'ts')))
+]);
+
+SCI_LABS['g3:sci:4'] = lab('배추흰나비의 한살이', '알에서 어른벌레까지 모습이 바뀌어요.', [
+  L('알', '잎에 붙은 작은 알에서 시작해요.', lSvg(lGround(150, '#EAF3DE') + lE(116, 144, '🥬', 36, 'a-pop') + lE(186, 116, '🥚', 18, 'a-pop', 0.2) +
+    lT(160, 44, '1단계 · 알', 11, '#5BA85A', 'middle', 't'))),
+  L('애벌레', '알에서 깨어난 애벌레가 잎을 먹으며 자라요.', lSvg(lGround(150, '#EAF3DE') + lE(120, 148, '🥬', 32) + lE(196, 122, '🐛', 26, 'a-move-loop') +
+    lT(160, 44, '2단계 · 애벌레', 11, '#5BA85A', 'middle', 't'))),
+  L('번데기', '번데기 속에서 몸이 어른벌레로 바뀌어요.', lSvg(lGround(150, '#EAF3DE') + lE(160, 132, '🪵', 30) + lE(160, 116, '🟤', 22, 'a-pop') +
+    lT(160, 44, '3단계 · 번데기', 11, '#5BA85A', 'middle', 't'))),
+  L('어른벌레', '날개가 돋고 짝을 지어 알을 낳아요.', lSvg(lGround(150, '#EAF3DE') + lE(110, 130, '🌸', 30) + lE(190, 124, '🦋', 32, 'a-float') +
+    lT(160, 44, '4단계 · 어른벌레 (다시 알로!)', 10.5, '#5BA85A', 'middle', 't')))
+]);
+
+SCI_LABS['g3:sci:5'] = lab('물질의 세 가지 상태', '입자가 어떻게 배열되는지 보세요.', [
+  L('고체', '입자가 촘촘히 붙어 있어 모양이 그대로예요.', lSvg(lBox(60, 60, 200, 100, 14, '#FFF4E2', '#E0A96D') +
+    (function () { var o = ''; for (var i = 0; i < 5; i++) for (var j = 0; j < 3; j++) o += '<circle cx="' + (82 + i * 34) + '" cy="' + (80 + j * 30) + '" r="9" fill="#E8893A" class="a-pop" style="--d:' + ((i + j) * 0.05) + 's"/>'; return o; })() +
+    lT(160, 40, '고체 — 제자리에 고정', 10, '#C9752F', 'middle', 't'))),
+  L('액체', '입자가 조금 움직이며 그릇 모양을 따라가요.', lSvg(lBox(60, 64, 200, 96, 14, '#F7FBFD', '#9FB6C4') +
+    '<rect x="62" y="106" width="196" height="52" rx="8" fill="#BFE0F2"/>' +
+    (function () { var o = ''; for (var i = 0; i < 5; i++) for (var j = 0; j < 2; j++) o += '<circle cx="' + (84 + i * 34) + '" cy="' + (120 + j * 24) + '" r="9" fill="#3F7FD9" class="a-bob" style="--d:' + ((i + j) * 0.08) + 's"/>'; return o; })() +
+    lT(160, 44, '액체 — 흐르며 모양이 바뀜', 10, '#2F6FB8', 'middle', 't'))),
+  L('기체', '입자가 넓게 퍼져 그릇을 가득 채워요.', lSvg(lBox(60, 50, 200, 120, 14, '#F4FAFF', '#9FB6C4', '') + lBox(60, 50, 200, 120, 14, 'none', '#9FB6C4') +
+    (function () { var o = ''; var ps = [[90, 76], [130, 100], [170, 70], [210, 120], [250, 88], [110, 140], [200, 150], [246, 146], [160, 128], [76, 110]];
+      for (var i = 0; i < ps.length; i++) o += '<circle cx="' + ps[i][0] + '" cy="' + ps[i][1] + '" r="7" fill="#8B63C7" opacity=".8" class="a-float" style="--d:' + (i * 0.07) + 's"/>'; return o; })() +
+    lT(160, 40, '기체 — 넓게 퍼짐', 10, '#6E4BA8', 'middle', 't')))
+]);
+
+SCI_LABS['g3:sci:6'] = lab('밀물과 썰물', '달의 위치에 따라 바닷물 높이가 달라져요.', [
+  L('밀물', '달이 당겨 바닷물이 높아져요.', lSvg(lBox(0, 0, 320, 110, 0, '#E9F3FB', '') + lE(250, 46, '🌕', 22, 'a-fade', 0.1) +
+    lLine(250, 56, 250, 78, '#C7B9E8', 1.4, '3 3') + '<path d="M0 120 Q 80 104 160 120 T 320 120 L320 200 L0 200 Z" fill="#7FBEE8"/>' +
+    lE(70, 104, '🌊', 24, 'a-bob') + lT(160, 170, '물이 가장 높은 때', 10, '#2F7FB8', 'middle', 'ts'))),
+  L('썰물', '달이 멀어지면 바닷물이 빠져요.', lSvg(lBox(0, 0, 320, 130, 0, '#E9F3FB', '') + lE(60, 40, '🌕', 18, 'a-fade', 0.1) +
+    '<path d="M0 150 Q 80 140 160 150 T 320 150 L320 200 L0 200 Z" fill="#7FBEE8"/>' + lGround(168, '#E5D6B8') +
+    lE(96, 148, '🦀', 20, 'a-pop', 0.3) + lT(160, 60, '물이 빠져 갯벌이 드러나요', 9.5, '#2F7FB8', 'middle', 'ts'))),
+  L('갯벌 관찰', '갯벌에는 게, 조개, 갯지렁이가 살아요.', lSvg(lGround(120, '#E5D6B8') + lE(80, 152, '🦀', 26, 'a-pop', 0.1) + lE(150, 158, '🐚', 22, 'a-pop', 0.25) +
+    lE(220, 152, '🪱', 22, 'a-pop', 0.4) + lT(160, 60, '밀물·썰물이 만든 살아 있는 땅', 9, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g3:sci:7'] = lab('소리의 세기와 높낮이', '파형의 크기와 촘촘함을 비교해요.', [
+  L('세게 치기', '크게 떨리면 소리가 커요. 파형이 커요.', lSvg(lT(160, 34, '큰 소리 (파형이 큼)', 10, '#E8893A', 'middle', 't') +
+    (function () { var o = '', p = 'M20 130'; for (var i = 0; i <= 40; i++) { p += ' L' + (20 + i * 7) + ' ' + (130 - Math.sin(i / 2) * 42); } return '<path d="' + p + '" fill="none" stroke="#E8893A" stroke-width="2.6" class="a-draw"/>'; })() +
+    lE(60, 70, '🥁', 26, 'a-wiggle'))),
+  L('약하게 치기', '작게 떨리면 소리가 작아요. 파형이 작아요.', lSvg(lT(160, 34, '작은 소리 (파형이 작음)', 10, '#2F9E8F', 'middle', 't') +
+    (function () { var o = '', p = 'M20 130'; for (var i = 0; i <= 40; i++) { p += ' L' + (20 + i * 7) + ' ' + (130 - Math.sin(i / 2) * 12); } return '<path d="' + p + '" fill="none" stroke="#2F9E8F" stroke-width="2.6" class="a-draw"/>'; })() +
+    lE(60, 70, '🥁', 26, 'a-pop'))),
+  L('높은 소리', '빠르게 떨리면 높은 소리가 나요. 파형이 촘촘해요.', lSvg(lT(160, 34, '높은 소리 (촘촘함)', 10, '#8B63C7', 'middle', 't') +
+    (function () { var p = 'M20 130'; for (var i = 0; i <= 80; i++) { p += ' L' + (20 + i * 3.5) + ' ' + (130 - Math.sin(i / 1) * 26); } return '<path d="' + p + '" fill="none" stroke="#8B63C7" stroke-width="2.2" class="a-draw"/>'; })() +
+    lE(60, 66, '🎻', 24, 'a-bob')))
+]);
+
+SCI_LABS['g3:sci:8'] = lab('손 씻기 전과 후', '세균이 얼마나 줄어드는지 관찰해요.', [
+  L('손 씻기 전', '세균이 손에 가득해요.', lSvg(lE(160, 140, '🖐️', 78, 'a-pop') +
+    (function () { var ps = [[120, 90], [150, 70], [190, 84], [210, 110], [140, 120], [180, 130]]; var o = ''; for (var i = 0; i < ps.length; i++) o += lE(ps[i][0], ps[i][1], '🦠', 15, 'a-float', i * 0.1); return o; })() +
+    lT(160, 40, '세균이 많아요', 11, '#DD5A4A', 'middle', 't'))),
+  L('비누로 30초', '비누 거품이 세균을 씻어 내요.', lSvg(lE(160, 140, '🧼', 60, 'a-bob') + lE(120, 100, '🫧', 20, 'a-rise', 0.1) + lE(200, 110, '🫧', 16, 'a-rise', 0.3) +
+    lT(160, 40, '비누로 30초 동안', 11, '#2F9E8F', 'middle', 't') + lT(160, 178, '손바닥·손등·손가락 사이까지', 8.5, VC.soft, 'middle', 'ts'))),
+  L('손 씻은 후', '세균이 거의 사라졌어요.', lSvg(lE(160, 140, '🖐️', 78, 'a-pop') + lE(196, 96, '✨', 16, 'a-fade', 0.3) +
+    lT(160, 40, '깨끗해졌어요', 11, '#2F9E8F', 'middle', 't')))
+]);
+
+/* ================= 초4 ================= */
+SCI_LABS['g4:sci4:1'] = lab('지층이 쌓이고 화석이 생기기까지', '층이 쌓이는 모습과 화석의 자리를 보세요.', [
+  L('흙이 쓸려 내려와요', '자갈·모래·진흙이 물에 쓸려 내려와요.', lSvg(lGround(150, '#E7D9BE') + '<path d="M40 40 Q 90 90 160 150" stroke="#7FBEE8" stroke-width="7" fill="none" class="a-draw"/>' +
+    lE(70, 70, '🪨', 18, 'a-move', 0.1) + lE(96, 100, '🟡', 14, 'a-move', 0.2) + lE(120, 124, '🟤', 12, 'a-move', 0.35) +
+    lT(160, 186, '물이 흙을 운반해요', 8.5, VC.soft, 'middle', 'ts'))),
+  L('층이 쌓여요', '무거운 자갈이 아래, 가벼운 진흙이 위에 쌓여요.', lSvg(lGround(56, '#C8AF87') +
+    '<g class="a-rise" style="--d:.05s">' + lBox(30, 134, 260, 40, 4, '#C8AF87', '') + '</g>' +
+    '<g class="a-rise" style="--d:.25s">' + lBox(30, 108, 260, 26, 4, '#E7D6B4', '') + '</g>' +
+    '<g class="a-rise" style="--d:.45s">' + lBox(30, 82, 260, 26, 4, '#D8C08A', '') + '</g>' +
+    '<g class="a-rise" style="--d:.65s">' + lBox(30, 56, 260, 26, 4, '#B99B6C', '') + '</g>' +
+    lT(160, 186, '아래에서 위로 차곡차곡', 8.5, VC.soft, 'middle', 'ts'))),
+  L('화석을 찾았어요', '지층 속에서 조개 화석이 나왔어요. 옛날 이곳은 바다였어요.', lSvg(lBox(30, 56, 260, 26, 4, '#B99B6C', '') + lBox(30, 82, 260, 26, 4, '#D8C08A', '') +
+    lBox(30, 108, 260, 26, 4, '#E7D6B4', '') + lBox(30, 134, 260, 40, 4, '#C8AF87', '') + lE(160, 122, '🐚', 26, 'a-pop', 0.2) +
+    lT(160, 186, '화석은 옛 생물의 기록', 9, '#2F9E8F', 'middle', 'ts')))
+]);
+
+SCI_LABS['g4:sci4:2'] = lab('식물의 한살이', '씨에서 열매까지 자라는 모습을 따라가요.', [
+  L('씨', '단단한 씨 속에 새 생명이 잠들어 있어요.', lSvg(lGround(152, '#E7D9BE') + lE(160, 136, '🌰', 34, 'a-pop') + lT(160, 44, '1 · 씨', 11, '#5BA85A', 'middle', 't'))),
+  L('싹', '물을 머금어 뿌리가 먼저 나와요.', lSvg(lGround(152, '#E7D9BE') + lE(160, 138, '🌰', 22) + lE(160, 118, '🌱', 28, 'a-rise', 0.1) +
+    lT(160, 44, '2 · 싹', 11, '#5BA85A', 'middle', 't'))),
+  L('잎과 줄기', '잎이 늘고 키가 커져요.', lSvg(lGround(152, '#E7D9BE') + lE(160, 120, '🌿', 50, 'a-growy') + lT(160, 44, '3 · 잎과 줄기', 11, '#5BA85A', 'middle', 't'))),
+  L('꽃과 열매', '꽃이 피고 열매 속에 다시 씨가 생겨요.', lSvg(lGround(152, '#E7D9BE') + lE(140, 116, '🌸', 30, 'a-pop', 0.1) + lE(190, 122, '🍎', 30, 'a-pop', 0.3) +
+    lT(160, 44, '4 · 꽃과 열매 (다시 씨로!)', 10, '#5BA85A', 'middle', 't')))
+]);
+
+SCI_LABS['g4:sci4:3'] = lab('무게를 재는 저울', '용수철이 늘어난 길이로 무게를 알아요.', [
+  L('가벼운 물체', '용수철이 조금만 늘어나요.', lSvg(lLine(160, 30, 160, 60, '#8A7B6C', 2) + lBox(146, 60, 28, 14, 4, '#BFBFBF', '') +
+    '<path d="M160 74 q -12 10 0 20 q 12 10 0 20 q -12 10 0 20" stroke="#8A7B6C" stroke-width="2.4" fill="none"/>' +
+    lLine(140, 138, 180, 138, '#8A7B6C', 2.4) + lE(160, 160, '🪶', 24, 'a-bob') + lT(160, 46, '조금 늘어남', 9, '#2F9E8F', 'middle', 'ts'))),
+  L('무거운 물체', '용수철이 많이 늘어나요.', lSvg(lLine(160, 30, 160, 60, '#8A7B6C', 2) + lBox(146, 60, 28, 14, 4, '#BFBFBF', '') +
+    '<path d="M160 74 q -12 10 0 20 q 12 10 0 20 q -12 10 0 20 q -12 10 0 20" stroke="#8A7B6C" stroke-width="2.4" fill="none"/>' +
+    lLine(140, 158, 180, 158, '#8A7B6C', 2.4) + lE(160, 182, '🧱', 24, 'a-bob') + lT(160, 46, '많이 늘어남', 9, '#DD5A4A', 'middle', 'ts')))
+]);
+
+SCI_LABS['g4:sci4:4'] = lab('태양 고도와 그림자', '해의 높이에 따라 그림자 길이가 달라져요.', [
+  L('해가 높을 때', '그림자가 짧아요. 한낮이에요.', lSvg(lGround(150, '#EDE4CF') + lSun(90, 40, 20) + lE(160, 150, '🧍', 28, 'a-pop') +
+    lBox(176, 150, 46, 8, 3, '#9C8C74', '') + lT(160, 52, '그림자 짧음', 9, '#C9752F', 'middle', 'ts'))),
+  L('해가 낮을 때', '그림자가 길어요. 아침이나 저녁이에요.', lSvg(lGround(150, '#EDE4CF') + lSun(24, 120, 16) + lE(120, 150, '🧍', 28, 'a-pop') +
+    lBox(136, 150, 130, 8, 3, '#9C8C74', '') + lT(160, 60, '그림자 김', 9, '#8B63C7', 'middle', 'ts'))),
+  L('거울에 비친 모습', '거울은 빛을 반사해 모습을 비춰요.', lSvg(lBox(200, 60, 16, 90, 4, '#DDEFF7', '#9FB6C4') + lE(250, 120, '👧', 30, 'a-pop') +
+    lE(160, 120, '🙂', 26, 'a-pop', 0.2) + lArr(180, 104, 200, 104, '#3F7FD9', 'a-fade', 0.3) + lArr(200, 124, 216, 124, '#3F7FD9', 'a-fade', 0.45) +
+    lT(160, 44, '빛이 부딪혀 반사돼요', 9.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g4:sci4:5'] = lab('물의 상태 변화', '온도에 따라 얼음·물·수증기로 바뀌어요.', [
+  L('얼음 (-10℃)', '물이 얼면 부피가 커지고 단단해져요.', lSvg(lThermo(30, 60, 90, 0.08, '#3F7FD9', '-10℃') + lE(160, 130, '🧊', 46, 'a-pop') +
+    lT(160, 44, '얼음 — 입자가 촘촘히', 10, '#3F7FD9', 'middle', 't'))),
+  L('물 (20℃)', '얼음이 녹아 물이 되었어요.', lSvg(lThermo(30, 60, 90, 0.45, '#2F9E8F', '20℃') + lBeaker(120, 82, 80, 78, 0.6, '#BFE0F2', '물') +
+    lT(160, 44, '물 — 흐르는 액체', 10, '#2F9E8F', 'middle', 't'))),
+  L('수증기 (100℃)', '끓으면 수증기로 날아가요.', lSvg(lThermo(30, 60, 90, 0.95, '#DD5A4A', '100℃') + lBeaker(120, 82, 80, 78, 0.25, '#BFE0F2', '끓는 물') +
+    lE(160, 70, '💨', 20, 'a-rise', 0.2) + lE(146, 54, '💨', 16, 'a-rise', 0.35) + lE(176, 58, '💨', 14, 'a-rise', 0.5) +
+    lT(160, 44, '수증기 — 위로 퍼짐', 10, '#DD5A4A', 'middle', 't')))
+]);
+
+SCI_LABS['g4:sci4:6'] = lab('물의 순환', '물이 하늘과 땅을 돌아요.', [
+  L('증발', '햇빛에 데워진 물이 수증기로 올라가요.', lSvg(lBox(0, 0, 320, 130, 0, '#EAF4FB', '') + lSun(60, 40, 16) + lBox(60, 110, 200, 40, 6, '#BFE0F2', '') +
+    lE(110, 92, '💨', 18, 'a-rise', 0.1) + lE(160, 80, '💨', 16, 'a-rise', 0.3) + lE(210, 92, '💨', 14, 'a-rise', 0.5) +
+    lT(160, 176, '물 → 수증기 (증발)', 9, '#2F7FB8', 'middle', 'ts'))),
+  L('응결', '수증기가 높은 곳에서 식어 작은 물방울이 돼요.', lSvg(lBox(0, 0, 320, 140, 0, '#EAF4FB', '') + lE(120, 70, '☁️', 40, 'a-float') + lE(200, 88, '☁️', 28, 'a-float', 0.3) +
+    lT(160, 176, '수증기 → 물방울 (응결)', 9, '#2F7FB8', 'middle', 'ts'))),
+  L('강수', '물방울이 무거워지면 비가 되어 내려요.', lSvg(lBox(0, 0, 320, 100, 0, '#EAF4FB', '') + lE(140, 70, '☁️', 40) + lGround(150, '#CFE3B8') +
+    lE(130, 108, '💧', 12, 'a-drop', 0.1) + lE(160, 118, '💧', 12, 'a-drop', 0.25) + lE(190, 110, '💧', 12, 'a-drop', 0.4) +
+    lT(160, 184, '구름 → 비 (강수) → 다시 땅으로', 9, '#2F7FB8', 'middle', 'ts'))),
+  L('다시 강으로', '흐른 물이 강과 바다로 모여 다시 증발해요.', lSvg(lGround(120, '#CFE3B8') + '<path d="M0 150 Q 80 130 160 150 T 320 150 L320 200 L0 200 Z" fill="#7FBEE8"/>' +
+    lE(220, 100, '🌊', 26, 'a-bob') + lT(160, 50, '순환은 끝없이 이어져요', 9.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g4:sci4:7'] = lab('화산 분출과 지진', '화산이 터지고 땅이 흔들리는 모습이에요.', [
+  L('분출 전', '아직 조용한 화산이에요. 땅속에서 마그마가 움직이고 있어요.', lSvg(lGround(150, '#E7D9BE') +
+    '<polygon points="160,50 100,150 220,150" fill="#8C7A66"/>' + lE(160, 96, '💤', 15, 'a-float', 0.2) +
+    '<ellipse cx="160" cy="146" rx="46" ry="7" fill="#DD5A4A" opacity=".25" class="a-pulse"/>' +
+    lT(160, 178, '겉은 조용해 보여요', 9, VC.soft, 'middle', 'ts'))),
+  L('분출', '마그마가 용암이 되어 흘러내려요.', lSvg(lGround(150, '#E7D9BE') + '<polygon points="160,50 100,150 220,150" fill="#8C7A66"/>' +
+    lE(160, 44, '💨', 20, 'a-rise', 0.1) + lE(150, 30, '🌫️', 16, 'a-rise', 0.3) +
+    '<path d="M160 50 q -10 40 -30 96" stroke="#DD5A4A" stroke-width="7" fill="none" class="a-draw" stroke-linecap="round"/>' +
+    '<path d="M160 50 q 14 40 34 96" stroke="#F28B3C" stroke-width="6" fill="none" class="a-draw" stroke-linecap="round" style="--d:.2s"/>' +
+    lT(160, 178, '용암 · 화산재 · 화산 가스', 9, '#DD5A4A', 'middle', 'ts'))),
+  L('지진', '땅속 암석이 갈라지며 흔들려요.', lSvg(lGround(120, '#E7D9BE') + lBox(60, 84, 60, 40, 6, '#D9C9A8', '#B49A72') + lBox(180, 90, 70, 34, 6, '#D9C9A8', '#B49A72') +
+    '<path d="M150 120 l 10 -22 l -14 4 l 12 -20" stroke="#DD5A4A" stroke-width="3" fill="none" class="a-wiggle"/>' +
+    lT(160, 60, '흔들림이 퍼져요 (~)', 10, '#DD5A4A', 'middle', 'ts') + lT(160, 176, '지진! 책상 아래로 대피', 9, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g4:sci4:8'] = lab('빛의 반사와 소리의 전달', '빛은 튕기고 소리는 떨림으로 전해져요.', [
+  L('빛의 반사', '거울에 닿은 빛이 반대 방향으로 튕겨 나가요.', lSvg(lBox(240, 50, 14, 100, 4, '#DDEFF7', '#9FB6C4') + lE(60, 100, '🔦', 24, 'a-pop') +
+    lArr(80, 100, 236, 100, '#F2B632', 'a-fade', 0.2) + lArr(240, 100, 140, 40, '#F2B632', 'a-fade', 0.4) +
+    lT(160, 176, '들어온 각도만큼 튕겨 나가요', 9, VC.soft, 'middle', 'ts'))),
+  L('소리의 전달', '떨림이 공기를 타고 귀까지 와요.', lSvg(lE(50, 110, '🔔', 30, 'a-wiggle') + lE(200, 110, '👂', 30, 'a-pop', 0.4) +
+    (function () { var o = ''; for (var i = 0; i < 4; i++) o += '<path d="M' + (80 + i * 26) + ' 90 q 10 20 0 40" stroke="#8B63C7" stroke-width="2.2" fill="none" class="a-fade" style="--d:' + (0.2 + i * 0.15) + 's"/>'; return o; })() +
+    lT(160, 176, '떨림 → 공기 → 귀', 9.5, '#8B63C7', 'middle', 'ts'))),
+  L('소리를 막으면', '진공에서는 소리가 전달되지 않아요.', lSvg(lE(90, 110, '🔔', 30, 'a-wiggle') + lBox(140, 70, 60, 80, 10, '#EFF3F7', '#B9C6D2') +
+    lT(170, 114, '진공', 10, '#8A7B6C', 'middle', 'ts') + lE(240, 110, '👂', 30) + lT(160, 176, '전달할 물체가 없으면 들리지 않아요', 8.5, '#DD5A4A', 'middle', 'ts')))
+]);
+
+/* ================= 초5 ================= */
+SCI_LABS['g5:sci5:1'] = lab('열의 이동', '열은 온도가 높은 곳에서 낮은 곳으로 이동해요.', [
+  L('열이 이동해요', '뜨거운 물의 열이 찬 물 쪽으로 이동해요.', lSvg(lBeaker(60, 70, 70, 80, 0.7, '#F6C9B4', '뜨거운 물') + lBeaker(190, 70, 70, 80, 0.7, '#C7E3F5', '찬 물') +
+    lArr(136, 110, 184, 110, '#DD5A4A', 'a-move-loop') + lThermo(40, 70, 80, 0.85, '#DD5A4A', '60℃') + lThermo(266, 70, 80, 0.3, '#3F7FD9', '10℃') +
+    lT(160, 186, '열은 온도가 높은 → 낮은 곳으로', 8.5, VC.soft, 'middle', 'ts'))),
+  L('온도가 같아져요', '열이 오가다 온도가 같아져요.', lSvg(lBox(40, 74, 240, 78, 12, '#EFF6FA', '#B9C6D2') + '<rect x="42" y="112" width="236" height="38" rx="8" fill="#DCEAF4"/>' +
+    lThermo(70, 84, 60, 0.55, '#8A7B6C', '35℃') + lThermo(230, 84, 60, 0.55, '#8A7B6C', '35℃') +
+    lT(160, 90, '열평형', 11, VC.soft, 'middle', 't') + lT(160, 186, '더 이상 온도가 변하지 않아요', 8.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g5:sci5:2'] = lab('태양계와 별자리', '태양 주위를 도는 행성과 별자리를 보세요.', [
+  L('행성의 순서', '태양에서 가까운 순서로 8개 행성이 있어요.', lSvg(lSun(40, 100, 18) + (function () {
+    var names = ['수', '금', '지', '화', '목', '토', '천', '해'], o = '';
+    for (var i = 0; i < 8; i++) o += '<circle cx="' + (78 + i * 28) + '" cy="100" r="' + (5 + (i === 4 ? 5 : 0)) + '" fill="' + ['#C9B79C', '#E8C07A', '#5FA8E8', '#E0785A', '#D9A46B', '#E8D2A0', '#9FD6E8', '#6F8FD8'][i] + '" class="a-pop" style="--d:' + (i * 0.08) + 's"/>' +
+      lT(78 + i * 28, 130, names[i], 8.5, VC.soft, 'middle', 'ts');
+    return o;
+  })() + lT(160, 176, '수금지화목토천해', 10, '#C9752F', 'middle', 't'))),
+  L('지구의 공전', '지구가 태양 둘레를 돌면 별자리가 달라 보여요.', lSvg(lSun(160, 100, 22) +
+    '<ellipse cx="160" cy="100" rx="112" ry="54" fill="none" stroke="#C7B9E8" stroke-width="1.4" stroke-dasharray="4 5"/>' +
+    lE(160, 60, '🌍', 20, 'a-spin') + lE(60, 150, '✨', 14, 'a-blink', 0.3) + lE(266, 60, '✨', 14, 'a-blink', 0.5) +
+    lT(160, 186, '1년에 한 바퀴 — 계절과 별자리가 바뀌어요', 8.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g5:sci5:3'] = lab('용해와 포화 용액', '설탕이 녹는 양의 한계를 보세요.', [
+  L('설탕이 녹아요', '설탕이 물에 녹아 눈에 보이지 않아요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#CFE9F5', '물') + lE(160, 60, '🍬', 18, 'a-drop', 0.1) +
+    lE(150, 130, '·', 22, 'a-fade', 0.5) + lE(172, 140, '·', 22, 'a-fade', 0.65) + lT(160, 40, '설탕 → 눈에 안 보여요', 9.5, '#2F9E8F', 'middle', 't'))),
+  L('더 넣으면 가라앉아요', '녹지 않은 설탕이 바닥에 쌓여요. 포화 상태예요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#CFE9F5', '포화 용액') +
+    lE(140, 158, '🍬', 12, 'a-pop', 0.2) + lE(166, 160, '🍬', 12, 'a-pop', 0.3) + lE(182, 156, '🍬', 10, 'a-pop', 0.4) +
+    lT(160, 40, '더 이상 녹지 않아요', 9.5, '#DD5A4A', 'middle', 't'))),
+  L('데우면 더 녹아요', '물을 데우면 더 많은 설탕이 녹아요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#F6D9C9', '따뜻한 물') + lThermo(232, 70, 80, 0.8, '#DD5A4A', '60℃') +
+    lE(160, 60, '🍬', 16, 'a-drop', 0.1) + lE(160, 130, '·', 20, 'a-fade', 0.5) +
+    lT(160, 40, '온도가 높으면 더 많이 녹아요', 9, '#C9752F', 'middle', 't')))
+]);
+
+SCI_LABS['g5:sci5:4'] = lab('효모와 발효', '효모가 기체를 만들어 반죽이 부풀어요.', [
+  L('효모와 설탕을 넣어요', '따뜻한 물에 효모와 설탕을 넣어요.', lSvg(lBeaker(110, 70, 100, 84, 0.6, '#F1E4C7', '효모 + 설탕물') + lE(160, 62, '🥄', 18, 'a-bob') +
+    lT(160, 40, '시작', 10, VC.soft, 'middle', 't'))),
+  L('기체가 생겨요', '효모가 설탕을 먹고 기체를 내보내요.', lSvg(lBeaker(110, 70, 100, 84, 0.6, '#F1E4C7', '효모 + 설탕물') +
+    lE(140, 62, '🫧', 14, 'a-rise', 0.1) + lE(160, 56, '🫧', 12, 'a-rise', 0.3) + lE(180, 64, '🫧', 10, 'a-rise', 0.5) +
+    lT(160, 40, '기체 발생', 10, '#2F9E8F', 'middle', 't'))),
+  L('반죽이 부풀어요', '기체가 반죽 속에 갇혀 부풀어요.', lSvg('<ellipse cx="160" cy="130" rx="86" ry="44" fill="#F0DCB4" stroke="#D8BE8C" stroke-width="1.6" class="a-pop"/>' +
+    lE(130, 126, '🫧', 12, 'a-float', 0.2) + lE(170, 120, '🫧', 10, 'a-float', 0.35) + lE(196, 134, '🫧', 9, 'a-float', 0.5) +
+    lT(160, 44, '빵이 부풀어요', 10.5, '#C9752F', 'middle', 't')))
+]);
+
+SCI_LABS['g5:sci5:5'] = lab('먹이 사슬과 먹이 그물', '에너지가 어디로 흐르는지 보세요.', [
+  L('먹이 사슬', '풀 → 애벌레 → 새 → 여우로 이어져요.', lSvg(lGround(160, '#D7E9C4') + lE(50, 140, '🌿', 26, 'a-pop', 0.05) + lE(120, 142, '🐛', 24, 'a-pop', 0.2) +
+    lE(190, 138, '🐦', 26, 'a-pop', 0.35) + lE(260, 140, '🦊', 24, 'a-pop', 0.5) +
+    lArr(64, 120, 104, 120, '#5BA85A', 'a-fade', 0.15) + lArr(134, 120, 174, 120, '#5BA85A', 'a-fade', 0.3) + lArr(206, 120, 246, 120, '#5BA85A', 'a-fade', 0.45) +
+    lT(160, 60, '먹히면 에너지가 옮겨 가요', 9, VC.soft, 'middle', 'ts'))),
+  L('먹이 그물', '여러 먹이 사슬이 얽혀 먹이 그물이 돼요.', lSvg(lGround(160, '#D7E9C4') + lE(60, 140, '🌿', 24) + lE(160, 148, '🐛', 20) + lE(250, 140, '🐦', 22) +
+    lE(120, 74, '🦗', 18) + lE(220, 76, '🐍', 20) +
+    lLine(70, 130, 150, 140, '#5BA85A', 1.6, '3 3', 'a-fade', 0.15) + lLine(150, 136, 120, 86, '#5BA85A', 1.6, '3 3', 'a-fade', 0.3) +
+    lLine(170, 138, 240, 132, '#5BA85A', 1.6, '3 3', 'a-fade', 0.45) + lLine(130, 82, 210, 78, '#5BA85A', 1.6, '3 3', 'a-fade', 0.6) +
+    lT(160, 40, '얽히고설킨 먹이 그물', 9.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g5:sci5:6'] = lab('구름과 비', '수증기가 모여 비가 되기까지예요.', [
+  L('수증기가 올라가요', '물이 증발해 수증기가 되어 위로 올라가요.', lSvg(lBox(0, 0, 320, 140, 0, '#EAF4FB', '') + lSun(50, 40, 14) + lBox(40, 118, 240, 32, 6, '#BFE0F2', '') +
+    lE(110, 96, '💨', 16, 'a-rise', 0.1) + lE(160, 86, '💨', 14, 'a-rise', 0.3) + lE(210, 96, '💨', 12, 'a-rise', 0.5))),
+  L('구름이 만들어져요', '수증기가 식어 작은 물방울로 모여요.', lSvg(lBox(0, 0, 320, 150, 0, '#EAF4FB', '') + lE(120, 66, '☁️', 40, 'a-float') + lE(196, 84, '☁️', 30, 'a-float', 0.25) +
+    lT(160, 176, '수증기 → 물방울 (응결)', 9, '#2F7FB8', 'middle', 'ts'))),
+  L('비가 내려요', '물방울이 무거워지면 비가 돼요.', lSvg(lBox(0, 0, 320, 100, 0, '#EAF4FB', '') + lE(140, 66, '☁️', 40) + lGround(150, '#CFE3B8') +
+    lE(128, 104, '💧', 12, 'a-drop', 0.1) + lE(160, 116, '💧', 12, 'a-drop', 0.25) + lE(192, 108, '💧', 12, 'a-drop', 0.4) +
+    lT(160, 182, '강수 — 다시 땅으로', 9, '#2F7FB8', 'middle', 'ts')))
+]);
+
+SCI_LABS['g5:sci5:7'] = lab('등속 운동과 속력', '같은 시간에 얼마나 갔는지 보세요.', [
+  L('일정한 속력', '같은 시간 동안 같은 거리를 가요.', lSvg(lGround(140, '#E7E9EF') + lE(54, 126, '🚗', 26, 'a-move') +
+    lT(50, 96, '1초', 8, VC.soft) + lT(110, 96, '2초', 8, VC.soft) + lT(170, 96, '3초', 8, VC.soft) + lT(230, 96, '4초', 8, VC.soft) +
+    '<circle cx="60" cy="158" r="3" fill="#8A7B6C"/><circle cx="120" cy="158" r="3" fill="#8A7B6C"/><circle cx="180" cy="158" r="3" fill="#8A7B6C"/><circle cx="240" cy="158" r="3" fill="#8A7B6C"/>' +
+    lT(160, 184, '같은 간격 = 등속 운동', 9, '#2F9E8F', 'middle', 'ts'))),
+  L('점점 빨라져요', '시간이 갈수록 간격이 벌어져요.', lSvg(lGround(140, '#E7E9EF') + lE(30, 126, '🚙', 24, 'a-move') +
+    '<circle cx="40" cy="158" r="3" fill="#8A7B6C"/><circle cx="80" cy="158" r="3" fill="#8A7B6C"/><circle cx="150" cy="158" r="3" fill="#8A7B6C"/><circle cx="260" cy="158" r="3" fill="#8A7B6C"/>' +
+    lT(160, 96, '속력이 커져요', 9, '#DD5A4A', 'middle', 'ts'))),
+  L('그래프로 보기', '등속은 직선, 빨라지면 위로 굽어요.', lSvg(lLine(50, 30, 50, 150, '#8A7B6C', 1.8) + lLine(50, 150, 280, 150, '#8A7B6C', 1.8) +
+    '<path d="M50 150 L 150 100" stroke="#2F9E8F" stroke-width="3" fill="none" class="a-draw"/>' +
+    '<path d="M50 150 Q 150 148 230 60" stroke="#DD5A4A" stroke-width="3" fill="none" class="a-draw" style="--d:.3s"/>' +
+    lT(30, 100, '거리', 8.5, VC.soft, 'middle', 'ts') + lT(270, 168, '시간', 8.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g5:sci5:8'] = lab('지시약으로 산과 염기 구별', '용액 색이 어떻게 바뀌는지 보세요.', [
+  L('산성 (식초)', '지시약이 빨갛게 변해요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#F2A7A7', '식초') + lE(160, 60, '🍋', 18, 'a-drop') +
+    lT(160, 40, '산성 → 빨강', 10, '#DD5A4A', 'middle', 't'))),
+  L('중성 (물)', '지시약 색이 그대로예요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#C4B8E0', '물') + lT(160, 40, '중성 → 보라', 10, '#8B63C7', 'middle', 't'))),
+  L('염기성 (비눗물)', '지시약이 파랗게 변해요.', lSvg(lBeaker(110, 66, 100, 88, 0.7, '#A7D8E8', '비눗물') + lE(160, 60, '🧴', 18, 'a-drop') +
+    lT(160, 40, '염기성 → 파랑', 10, '#3F7FD9', 'middle', 't'))),
+  L('중화 반응', '산과 염기가 만나면 성질이 약해져요.', lSvg(lBeaker(60, 66, 80, 88, 0.7, '#F2A7A7', '산') + lBeaker(180, 66, 80, 88, 0.7, '#A7D8E8', '염기') +
+    lArr(146, 110, 176, 110, '#8B63C7') + lE(160, 170, '💧', 20, 'a-fade', 0.4) + lT(160, 40, '산 + 염기 → 물과 소금', 9.5, '#8B63C7', 'middle', 't')))
+]);
+
+/* ================= 초6 ================= */
+SCI_LABS['g6:sci6:1'] = lab('지구 자전과 달의 위상', '지구가 돌고 달의 모양이 바뀌어요.', [
+  L('자전 — 낮과 밤', '지구가 돌면서 낮과 밤이 생겨요.', lSvg(lSun(40, 100, 20) + lE(180, 108, '🌍', 54, 'a-spin') +
+    lT(120, 150, '밤', 10, '#3F7FD9', 'middle', 't') + lT(240, 150, '낮', 10, '#C9752F', 'middle', 't') +
+    lT(160, 186, '하루에 한 바퀴', 9, VC.soft, 'middle', 'ts'))),
+  L('달의 위상', '달은 반사된 햇빛으로 보여서 모양이 바뀌어요.', lSvg(lSun(40, 40, 16) + lE(160, 110, '🌍', 40) +
+    '<ellipse cx="160" cy="110" rx="108" ry="46" fill="none" stroke="#C7B9E8" stroke-width="1.3" stroke-dasharray="4 5"/>' +
+    lE(160, 58, '🌑', 16, 'a-pop', 0.1) + lE(268, 110, '🌓', 16, 'a-pop', 0.3) + lE(160, 166, '🌕', 16, 'a-pop', 0.5) + lE(52, 110, '🌗', 16, 'a-pop', 0.7) +
+    lT(160, 24, '삭 → 상현 → 망 → 하현', 9, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g6:sci6:2'] = lab('산소·이산화탄소·수소', '기체마다 성질이 달라요.', [
+  L('산소 — 불을 살려요', '꺼진 성냥을 대면 다시 타요.', lSvg(lBeaker(100, 60, 120, 96, 0.15, '#DDEFFB', '산소') + lE(160, 130, '🔥', 26, 'a-pulse', 0.2) +
+    lE(160, 74, '💨', 16, 'a-fade', 0.3) + lT(160, 40, '산소는 타는 것을 도와요', 9.5, '#3F7FD9', 'middle', 't'))),
+  L('이산화탄소 — 불을 꺼요', '촛불 위에 부으면 불이 꺼져요.', lSvg(lBeaker(100, 44, 120, 84, 0.5, '#D8E3E8', '이산화탄소') + lE(160, 36, '🕯️', 20, 'a-fade', 0.1) +
+    lE(160, 76, '💨', 18, 'a-drop', 0.3) + lT(160, 178, '무거워 아래로 가라앉아요', 8.5, VC.soft, 'middle', 'ts'))),
+  L('수소 — 가장 가벼워요', '수소를 채운 비닐봉지는 위로 떠올라요.', lSvg(lE(160, 120, '🎈', 46, 'a-rise', 0.2) + lE(160, 70, '💨', 14, 'a-fade', 0.4) +
+    lT(160, 44, '가장 가벼운 기체', 9.5, '#8B63C7', 'middle', 't')))
+]);
+
+SCI_LABS['g6:sci6:3'] = lab('광합성과 증산 작용', '잎에서 양분과 물이 오가는 모습이에요.', [
+  L('광합성', '햇빛·물·이산화탄소로 양분을 만들어요.', lSvg(lGround(158, '#D7E9C4') + lE(160, 126, '🌿', 46, 'a-pop') + lSun(50, 46, 16) +
+    lArr(72, 60, 132, 96, '#F0B429', 'a-fade', 0.2) + lE(200, 96, '💨', 14, 'a-fade', 0.35) + lE(238, 78, '🍬', 14, 'a-rise', 0.5) +
+    lT(160, 186, '햇빛 + 물 + 이산화탄소 → 양분 + 산소', 8, VC.soft, 'middle', 'ts'))),
+  L('증산 작용', '잎에서 물이 빠져나가 뿌리에서 물을 당겨요.', lSvg(lGround(158, '#D7E9C4') + lE(160, 124, '🌿', 46) +
+    lE(140, 96, '💧', 12, 'a-rise', 0.15) + lE(170, 88, '💧', 11, 'a-rise', 0.3) + lE(186, 98, '💧', 10, 'a-rise', 0.45) +
+    lArr(160, 172, 160, 146, '#3F7FD9', 'a-fade', 0.5) + lT(160, 44, '잎 → 공기로 물이 나가요', 9.5, '#3F7FD9', 'middle', 'ts')))
+]);
+
+SCI_LABS['g6:sci6:4'] = lab('볼록 렌즈와 오목 렌즈', '빛이 모이거나 퍼지는 모습이에요.', [
+  L('볼록 렌즈', '빛을 한 점으로 모아요.', lSvg('<ellipse cx="160" cy="100" rx="14" ry="54" fill="#EAF6FB" stroke="#9FB6C4" stroke-width="1.8" class="a-pop"/>' +
+    lArr(30, 70, 150, 92, '#F2B632', 'a-fade', 0.2) + lArr(30, 130, 150, 108, '#F2B632', 'a-fade', 0.2) +
+    lArr(172, 96, 236, 100, '#F2B632', 'a-fade', 0.4) + lArr(172, 104, 236, 100, '#F2B632', 'a-fade', 0.4) +
+    lT(160, 178, '빛이 한 점에 모여요', 9, VC.soft, 'middle', 'ts'))),
+  L('오목 렌즈', '빛을 넓게 퍼뜨려요.', lSvg('<path d="M150 50 q -16 50 0 100 q 26 -50 0 -100" fill="#EAF6FB" stroke="#9FB6C4" stroke-width="1.8" class="a-pop"/>' +
+    lArr(30, 92, 148, 96, '#F2B632', 'a-fade', 0.2) + lArr(30, 108, 148, 104, '#F2B632', 'a-fade', 0.2) +
+    lArr(156, 96, 260, 44, '#F2B632', 'a-fade', 0.4) + lArr(156, 104, 260, 158, '#F2B632', 'a-fade', 0.4) +
+    lT(160, 186, '빛이 넓게 퍼져요', 9, VC.soft, 'middle', 'ts'))),
+  L('물에서 굴절', '물속 막대가 꺾여 보여요.', lSvg(lBeaker(90, 70, 140, 84, 0.6, '#CFE9F5', '물') + lLine(160, 40, 150, 96, '#B4754A', 4, '', '', 0) +
+    lLine(150, 96, 178, 148, '#B4754A', 4, '', 'a-fade', 0.2) + lT(160, 40, '빛이 꺾여 보여요 (굴절)', 9, '#3F7FD9', 'middle', 't')))
+]);
+
+SCI_LABS['g6:sci6:5'] = lab('전기 회로와 전자석', '스위치를 켜면 불이 켜져요.', [
+  L('스위치 OFF', '회로가 끊겨 전구에 불이 안 들어와요.', lSvg(lBox(70, 60, 180, 90, 12, '#F7FAFC', '#B9C6D2') + lE(110, 116, '🔋', 24, 'a-bob') + lE(200, 116, '💡', 24) +
+    lLine(126, 100, 186, 100, '#8A7B6C', 2.6) + lLine(126, 128, 150, 128, '#8A7B6C', 2.6) +
+    lLine(168, 128, 186, 128, '#8A7B6C', 2.6) +
+    '<circle cx="159" cy="128" r="4" fill="#DD5A4A" class="a-blink" style="--d:.2s"/>' +
+    lT(160, 174, '스위치가 열려 있어요', 9, VC.soft, 'middle', 'ts') + lT(160, 44, 'OFF', 12, '#8A7B6C', 'middle', 't'))),
+  L('스위치 ON', '회로가 이어져 전구에 불이 켜져요.', lSvg(lBox(70, 60, 180, 90, 12, '#FFFBEC', '#F2CE7A') + lE(110, 116, '🔋', 24) + lE(200, 115, '💡', 26, 'a-pulse') +
+    lLine(126, 100, 186, 100, '#E8893A', 2.8) + lLine(126, 128, 186, 128, '#E8893A', 2.8) +
+    lE(160, 146, '⚡️', 14, 'a-blink', 0.3) + lT(160, 174, '전류가 흘러요', 9, '#C9752F', 'middle', 'ts') + lT(160, 44, 'ON', 12, '#E8893A', 'middle', 't'))),
+  L('전자석', '전류를 흘리면 못을 끌어당겨요.', lSvg(lBox(120, 90, 60, 24, 6, '#B9C6D2', '#8A7B6C') + lE(104, 104, '🔋', 18) +
+    lLine(116, 104, 104, 104, '#E8893A', 2.4) + lE(214, 96, '📎', 16, 'a-pop', 0.3) + lE(232, 100, '📎', 14, 'a-pop', 0.45) +
+    lT(160, 46, '전류가 흐르면 자석이 돼요', 9.5, '#8B63C7', 'middle', 't') + lT(160, 174, '전원을 끄면 붙지 않아요', 8.5, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g6:sci6:6'] = lab('계절의 변화', '태양 고도와 낮의 길이가 달라져요.', [
+  L('여름', '태양이 높이 떠 낮이 길어요.', lSvg(lGround(150, '#D7E9C4') + lSun(160, 34, 18) + lE(160, 148, '🌳', 34, 'a-bob') +
+    lBox(190, 150, 30, 8, 3, '#9C8C74', '') + lT(160, 186, '낮이 길고 기온이 높아요', 9, '#C9752F', 'middle', 'ts'))),
+  L('겨울', '태양이 낮게 떠 낮이 짧아요.', lSvg(lGround(150, '#EAF1F8') + lSun(40, 120, 14) + lE(160, 146, '🌲', 32, 'a-bob') +
+    lBox(186, 150, 74, 8, 3, '#9C8C74', '') + lT(160, 186, '낮이 짧고 기온이 낮아요', 9, '#3F7FD9', 'middle', 'ts'))),
+  L('까닭', '지구 자전축이 기울어진 채 공전해요.', lSvg(lSun(160, 100, 20) + '<ellipse cx="160" cy="100" rx="110" ry="52" fill="none" stroke="#C7B9E8" stroke-width="1.4" stroke-dasharray="4 5"/>' +
+    lE(78, 128, '🌍', 26, 'a-spin', 0.2) + lT(240, 60, '축이 기울어짐', 9, VC.soft, 'middle', 'ts') +
+    lLine(232, 72, 200, 96, VC.line, 1.3, '3 3') + lT(160, 186, '기울기 때문에 계절이 생겨요', 9, VC.soft, 'middle', 'ts')))
+]);
+
+SCI_LABS['g6:sci6:7'] = lab('연소와 소화', '산소가 있어야 타고, 막으면 꺼져요.', [
+  L('촛불이 타요', '산소와 만나 활활 타요.', lSvg(lE(160, 150, '🕯️', 44, 'a-bob') + lE(160, 108, '🔥', 20, 'a-pulse', 0.2) +
+    lT(160, 44, '연소 중 — 산소 사용', 9.5, '#DD5A4A', 'middle', 't'))),
+  L('컵을 덮으면', '산소가 줄어 불이 작아져요.', lSvg(lBox(120, 70, 80, 96, 10, 'rgba(220,235,245,.45)', '#9FB6C4') + lE(160, 148, '🕯️', 30) +
+    lE(160, 116, '🔥', 12, 'a-blink', 0.2) + lT(160, 44, '산소가 부족해져요', 9.5, '#8A7B6C', 'middle', 't'))),
+  L('불이 꺼져요', '산소가 없으면 연소가 멈춰요.', lSvg(lBox(120, 70, 80, 96, 10, 'rgba(220,235,245,.45)', '#9FB6C4') + lE(160, 148, '🕯️', 30) +
+    lE(160, 112, '💨', 14, 'a-rise', 0.2) + lT(160, 44, '소화 — 산소 차단', 9.5, '#2F9E8F', 'middle', 't')))
+]);
+
+SCI_LABS['g6:sci6:8'] = lab('소화와 순환', '음식과 피가 몸을 도는 길이에요.', [
+  L('소화의 길', '음식이 차례로 지나가며 잘게 나뉘어요.', lSvg(lE(160, 116, '🧍', 60, 'a-pop') + lE(160, 84, '🍚', 16, 'a-drop', 0.2) +
+    lLine(160, 96, 160, 148, '#E8893A', 2.4, '4 4', 'a-fade', 0.3) +
+    lT(72, 112, '입', 9, VC.soft, 'middle', 'ts') + lT(250, 132, '위', 9, VC.soft, 'middle', 'ts') +
+    lT(160, 186, '입 → 식도 → 위 → 작은창자 → 큰창자', 8.5, VC.soft, 'middle', 'ts'))),
+  L('순환의 길', '심장이 피를 온몸으로 보내요.', lSvg(lE(160, 112, '🫀', 50, 'a-pulse') + lArr(120, 100, 60, 86, '#DD5A4A', 'a-fade', 0.2) +
+    lArr(120, 124, 60, 138, '#DD5A4A', 'a-fade', 0.3) + lArr(200, 100, 260, 86, '#3F7FD9', 'a-fade', 0.4) + lArr(200, 124, 260, 138, '#3F7FD9', 'a-fade', 0.5) +
+    lT(160, 44, '심장 → 온몸 → 심장', 9.5, '#DD5A4A', 'middle', 't')))
+]);
+
+SCI_LABS['g6:sci6:9'] = lab('에너지의 전환', '에너지가 다른 모습으로 바뀌어요.', [
+  L('전기 → 빛 + 열', '전구는 전기 에너지를 빛과 열로 바꿔요.', lSvg(lE(120, 120, '🔋', 26) + lArr(146, 110, 186, 110, '#E8893A') + lE(214, 116, '💡', 28, 'a-pulse', 0.2) +
+    lE(250, 90, '✨', 14, 'a-blink', 0.4) + lE(250, 140, '🔥', 14, 'a-bob', 0.5) +
+    lT(160, 44, '전기 → 빛 + 열', 10, '#C9752F', 'middle', 't'))),
+  L('운동 → 전기', '자전거 바퀴를 돌리면 전기가 생겨요.', lSvg(lE(120, 124, '🚲', 34, 'a-move') + lArr(152, 112, 196, 112, '#2F9E8F') + lE(224, 116, '🔌', 26, 'a-pulse', 0.3) +
+    lT(160, 44, '운동 → 전기', 10, '#2F9E8F', 'middle', 't'))),
+  L('절약', '쓰지 않는 전원을 끄면 에너지를 아껴요.', lSvg(lE(110, 116, '💡', 30, 'a-pop', 0.1) + lE(210, 116, '🔌', 28, 'a-fade', 0.3) +
+    lLine(88, 76, 132, 156, '#DD5A4A', 3, '', 'a-draw', 0.4) + lT(160, 44, '끄면 아껴요', 10, '#2F9E8F', 'middle', 't')))
+]);
+
+/* ================= 초1·2 통합교과 ================= */
+SCI_LABS['g1:integ1:haru'] = lab('낮과 밤', '해의 위치에 따라 하늘이 달라져요.', [
+  L('낮', '해가 하늘에 떠 있어요.', lSvg(lBox(0, 0, 320, 200, 0, '#DDEEF9', '') + lSun(160, 54, 22) + lGround(156, '#CFE3B8') +
+    lE(120, 146, '🌳', 30, 'a-bob') + lT(160, 186, '해가 떠 있으면 낮', 9.5, '#C9752F', 'middle', 'ts'))),
+  L('밤', '해가 지고 달과 별이 보여요.', lSvg(lBox(0, 0, 320, 200, 0, '#1F2A44', '') + lE(150, 66, '🌙', 28, 'a-float') + lE(70, 50, '⭐️', 12, 'a-blink', 0.2) + lE(220, 60, '⭐️', 10, 'a-blink', 0.4) +
+    lGround(156, '#2C3A56') + lT(160, 186, '해가 지면 밤', 9.5, '#DDE7F7', 'middle', 'ts')))
+]);
+
+SCI_LABS['g1:integ1:tamheom'] = lab('우주 탐험', '지구와 달이 어떻게 움직이는지 보세요.', [
+  L('지구 주위의 달', '달은 지구 둘레를 돌아요.', lSvg(lBox(0, 0, 320, 200, 0, '#1F2A44', '') + lE(160, 108, '🌍', 54, 'a-spin') +
+    '<ellipse cx="160" cy="108" rx="112" ry="48" fill="none" stroke="#5A6C90" stroke-width="1.3" stroke-dasharray="4 5"/>' +
+    lE(160, 58, '🌕', 16, 'a-float', 0.2) + lT(160, 186, '달은 지구의 친구', 9.5, '#DDE7F7', 'middle', 'ts'))),
+  L('태양까지', '태양은 아주 멀고 뜨거워요.', lSvg(lBox(0, 0, 320, 200, 0, '#1F2A44', '') + lE(60, 84, '☀️', 34, 'a-pulse') + lE(230, 130, '🌍', 30, 'a-spin') +
+    lLine(92, 92, 210, 126, '#F2B632', 1.6, '5 5', 'a-draw', 0.2) + lT(160, 52, '지구에서 아주 먼 거리', 9.5, '#DDE7F7', 'middle', 'ts')))
+]);
+
+SCI_LABS['g2:integ:jayeon'] = lab('식물 기르기', '물을 주면 식물이 어떻게 달라질까요?', [
+  L('물을 주기 전', '흙이 말라 잎이 힘이 없어요.', lSvg(lGround(142, '#C8AF87') + '<path d="M160 142 l0 -46" stroke="#B9A56E" stroke-width="5" class="a-fade"/>' +
+    lE(160, 92, '🥀', 34, 'a-pop') + lT(160, 186, '잎이 축 처졌어요', 9, '#DD5A4A', 'middle', 'ts'))),
+  L('물 주기', '흙에 물이 스며들어요.', lSvg(lGround(142, '#A88D63') + lE(160, 60, '💧', 18, 'a-drop', 0.1) + lE(160, 106, '🌱', 32, 'a-pop', 0.3) +
+    lT(160, 186, '물을 듬뿍 주었어요', 9, '#3F7FD9', 'middle', 'ts'))),
+  L('물을 준 뒤', '잎이 살아나고 새싹이 올라와요.', lSvg(lGround(142, '#A88D63') + lE(160, 96, '🌿', 42, 'a-growy') +
+    lT(160, 186, '잎이 힘차게 폈어요', 9, '#2F9E8F', 'middle', 'ts')))
+]);
+
+SCI_LABS['g2:integ:gyejeol'] = lab('계절에 따른 나무', '계절마다 나무의 모습이 달라져요.', [
+  L('봄', '나무에 꽃이 피어나요. 봄이 왔어요.', lSvg(lGround(150, '#D7E9C4') + lE(160, 122, '🌸', 46, 'a-pop') + lT(160, 44, '봄 — 꽃이 피어요', 10, '#E05B7A', 'middle', 't'))),
+  L('여름', '잎이 무성해요.', lSvg(lGround(150, '#C9E0B4') + lE(160, 122, '🌳', 48, 'a-bob') + lT(160, 44, '여름 — 잎이 무성해요', 10, '#5BA85A', 'middle', 't'))),
+  L('가을', '잎이 단풍이 들어요.', lSvg(lGround(150, '#E7D9BE') + lE(160, 122, '🍂', 44, 'a-fall') + lE(120, 140, '🍁', 20, 'a-fall', 0.3) +
+    lT(160, 44, '가을 — 단풍이 들어요', 10, '#E8893A', 'middle', 't'))),
+  L('겨울', '나뭇가지에 눈이 쌓여요.', lSvg(lGround(150, '#EAF1F8') + lE(160, 122, '🌲', 44, 'a-pop') + lE(120, 100, '❄️', 14, 'a-fall', 0.2) +
+    lT(160, 44, '겨울 — 눈이 내려요', 10, '#3F7FD9', 'middle', 't')))
+]);
+
+/* =========================================================
+   홈스쿨 개념 카드 · 활동 미션 · 실험 애니메이션 · 공식 자료 링크
+   ========================================================= */
+var MISSION_KEY = 'el:v2:mission:';
+var MISSION_ICON = { write: '✍️', draw: '🎨', observe: '🔍', talk: '💬', make: '🛠️', record: '📝', act: '🎭', read: '📖' };
+var MISSION_KIND = { write: '글쓰기', draw: '그리기', observe: '관찰', talk: '대화', make: '만들기', record: '기록', act: '해 보기', read: '읽기' };
+
+function hcOf(grade, unitId) { return HC['g' + (grade || state.grade) + ':' + unitId] || null; }
+function labOf(grade, unitId) { return SCI_LABS['g' + (grade || state.grade) + ':' + unitId] || null; }
+
+function missionMap(grade) { return readJSON(MISSION_KEY + (grade || state.grade), {}); }
+function missionDone(grade, unitId, i) {
+  var m = missionMap(grade), a = m[unitId];
+  return !!(a && a[i]);
+}
+function missionCount(grade, unitId) {
+  var m = missionMap(grade), a = m[unitId] || [], n = 0;
+  for (var i = 0; i < a.length; i++) if (a[i]) n++;
+  return n;
+}
+function toggleMission(unitId, i) {
+  var g = state.grade, m = missionMap(g), a = (m[unitId] || []).slice();
+  while (a.length < i + 1) a.push(false);
+  a[i] = !a[i];
+  m[unitId] = a;
+  lsSet(MISSION_KEY + g, JSON.stringify(m));
+  return a[i];
+}
+
+/* ---------- 홈스쿨 활동 미션 ---------- */
+function renderMissions() {
+  var box = $('hcMission'); if (!box) return;
+  var ms = (concept && concept.missions) || [];
+  if (!ms.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  var uid = concept.unitId, g = concept.grade;
+  var done = 0;
+  var items = ms.map(function (m, i) {
+    var on = missionDone(g, uid, i);
+    if (on) done++;
+    return '<button class="mission-item' + (on ? ' done' : '') + '" type="button" data-mission="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="mi-ic" aria-hidden="true">' + (MISSION_ICON[m.k] || '✍️') + '</span>' +
+      '<span class="mi-tx"><b>' + esc(m.t) + '</b><i>' + esc(m.d) + '</i></span>' +
+      '<span class="mi-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+      '</button>';
+  }).join('');
+  box.innerHTML = '<div class="hc-sec-head"><span class="hcs-ic">✍️</span>' +
+    '<span class="hcs-tx"><b>홈스쿨 활동 미션</b><i>손으로 해 보고 눌러서 저장해요</i></span>' +
+    '<span class="hcs-cnt" id="missionCnt">' + done + ' / ' + ms.length + '</span></div>' +
+    '<div class="mission-list">' + items + '</div>';
+}
+
+/* ---------- 실험 · 관찰 애니메이션 ---------- */
+var labIdx = 0;
+function renderLab() {
+  var box = $('hcLab'); if (!box) return;
+  var lab = concept && concept.lab;
+  if (!lab) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  labIdx = 0;
+  var st = lab.st[0];
+  box.innerHTML = '<div class="hc-sec-head labhead"><span class="hcs-ic">🧪</span>' +
+    '<span class="hcs-tx"><b>' + esc(lab.n) + '</b><i>' + esc(lab.hint) + '</i></span>' +
+    '<span class="hcs-cnt" id="labCnt">1 / ' + lab.st.length + '</span></div>' +
+    '<div class="lab-tabs" role="group" aria-label="실험 단계">' + lab.st.map(function (s, i) {
+      return '<button class="lab-tab' + (i === 0 ? ' on' : '') + '" type="button" data-lab="' + i + '">' + (i + 1) + '. ' + esc(s.l) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="lab-stage" id="labStage">' + st.v + '</div>' +
+    '<p class="lab-obs" id="labObs"><b>관찰</b> ' + esc(st.o) + '</p>' +
+    '<button class="lab-next" type="button" data-lab-next="1">다음 단계 실험 →</button>';
+}
+function labStep(i) {
+  if (!concept || !concept.lab) return;
+  var lab = concept.lab, n = lab.st.length;
+  i = ((i % n) + n) % n;
+  labIdx = i;
+  var s = lab.st[i];
+  var stage = $('labStage'), obs = $('labObs'), cnt = $('labCnt');
+  if (stage) stage.innerHTML = s.v;
+  if (obs) obs.innerHTML = '<b>관찰</b> ' + esc(s.o);
+  if (cnt) cnt.textContent = (i + 1) + ' / ' + n;
+  var tabs = document.querySelectorAll('#hcLab .lab-tab');
+  for (var k = 0; k < tabs.length; k++) tabs[k].classList.toggle('on', k === i);
+  var nx = document.querySelector('#hcLab [data-lab-next]');
+  if (nx) nx.setAttribute('data-lab-next', String((i + 1) % n));
+  try { if (stage && stage.scrollIntoView && i > 0) stage.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+
+/* ---------- 공식 과학 자료 (부모님 확인 뒤 열림) ---------- */
+var SCI_RES = {
+  default: [
+    { n: '사이언스올 — 과학백과', u: 'https://www.scienceall.com/', d: '과학 개념·실험 영상 백과' },
+    { n: 'EBS 초등 — 과학', u: 'https://primary.ebs.co.kr/', d: '초등 과학 학습 자료' }
+  ],
+  space: [
+    { n: '한국천문연구원', u: 'https://www.kasi.re.kr/', d: '별·달·태양계 자료' },
+    { n: '사이언스올 — 천문', u: 'https://www.scienceall.com/', d: '우주·천문 이야기' }
+  ],
+  weather: [
+    { n: '기상청 날씨누리', u: 'https://www.weather.go.kr/', d: '날씨·지진 정보' },
+    { n: 'EBS 초등 — 과학', u: 'https://primary.ebs.co.kr/', d: '날씨 학습 자료' }
+  ],
+  life: [
+    { n: '국립생태원', u: 'https://www.nie.re.kr/', d: '생물과 생태 자료' },
+    { n: '사이언스올 — 생물', u: 'https://www.scienceall.com/', d: '생물 관찰 자료' }
+  ],
+  earth: [
+    { n: '기상청 날씨누리', u: 'https://www.weather.go.kr/', d: '지진·화산 정보' },
+    { n: '사이언스올 — 지구', u: 'https://www.scienceall.com/', d: '지구과학 자료' }
+  ]
+};
+function sciResOf(unitId) {
+  if (unitId === 'sci5:2' || unitId === 'sci6:1' || unitId === 'integ1:tamheom') return SCI_RES.space;
+  if (unitId === 'sci5:6' || unitId === 'sci6:6' || unitId === 'integ:gyejeol') return SCI_RES.weather;
+  if (unitId === 'sci5:4' || unitId === 'sci5:5' || unitId === 'sci:2' || unitId === 'sci:3' || unitId === 'integ:jayeon') return SCI_RES.life;
+  if (unitId === 'sci4:1' || unitId === 'sci4:7' || unitId === 'sci:6') return SCI_RES.earth;
+  return SCI_RES.default;
+}
+function renderExtRes() {
+  var box = $('hcExt'); if (!box) return;
+  var lab = concept && concept.lab;
+  if (!lab) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  var list = sciResOf(concept.unitId);
+  box.innerHTML = '<div class="hc-sec-head"><span class="hcs-ic">🔗</span>' +
+    '<span class="hcs-tx"><b>공식 과학 자료</b><i>부모님 확인을 통과하면 열려요</i></span>' +
+    '<span class="hcs-cnt">🔒</span></div>' +
+    '<div class="ext-list">' + list.map(function (r) {
+      return '<button class="ext-item" type="button" data-ext="' + encodeURIComponent(JSON.stringify({ u: r.u, n: r.n })) + '">' +
+        '<span class="ext-tx"><b>' + esc(r.n) + '</b><i>' + esc(r.d) + '</i></span><span class="ext-go">🔒 확인</span></button>';
+    }).join('') + '</div>';
+}
+
+/* ---------- 개념 카드 화면 렌더 (개념 카드·미션·실험·자료) ---------- */
+function renderHcExtras() {
+  var ex = $('hcExtra');
+  if (!ex) return;
+  if (!concept || concept.kind !== 'card') {
+    ex.hidden = true;
+    ['hcLab', 'hcMission', 'hcExt'].forEach(function (id) {
+      var b = $(id);
+      if (b) { b.hidden = true; b.innerHTML = ''; }
+    });
+    return;
+  }
+  ex.hidden = false;
+  renderLab();
+  renderMissions();
+  renderExtRes();
+}
+
+/* =========================================================
    초등 공부방 — 통합 셸 (2022 개정 · 초2 완전판)
    데이터: LEGACY_Q(기존 116문항) + korean-extra.js + math.js
    저장: el:v2:* (기존 math2_* · study2_* 는 건드리지 않고 한 번만 이전)
@@ -14367,6 +16554,14 @@ function chooseGrade(g) {
 /* =========================================================
    10. 교과 단원 목록 · 지문 목록
    ========================================================= */
+function unitCellHtml(u) {
+  var hasC = !!MATH_CONCEPTS[u.id];
+  var hasH = hasC ? false : !!hcOf(state.grade, u.id);
+  var btn = hasC ? '<button class="concept-mini" type="button" data-concept="' + u.id + '">▶ 개념 애니메이션</button>'
+    : (hasH ? '<button class="concept-mini hc" type="button" data-concept="' + u.id + '">📖 개념 한눈에</button>' : '');
+  if (!btn) return unitCardHtml(u);
+  return '<div class="unit-cell">' + unitCardHtml(u) + btn + '</div>';
+}
 function unitCardHtml(u) {
   var st = unitStat(u.id);
   var meta = st.solved > 0 ? ('푼 문제 ' + st.solved + ' · ' + pct(st.solved, st.correct) + '%') : '';
@@ -14408,9 +16603,7 @@ function showSubject(sub) {
       var termUnits = mUnits.filter(function (u) { return u.term === term; });
       html += '<div class="unit-group"><div class="ug-head">' + term + '학기 <small>1~' + termUnits.length + '단원</small></div><div class="unit-grid">';
       termUnits.forEach(function (u) {
-        var hasC = !!MATH_CONCEPTS[u.id];
-        html += '<div class="unit-cell">' + unitCardHtml({ id: u.id, sub: 'math', name: u.num + ' ' + u.name, hint: u.hint, icon: mathIconOf(grade, u.id), type: 'unit' }) +
-          (hasC ? '<button class="concept-mini" type="button" data-concept="' + u.id + '">▶ 개념 애니메이션</button>' : '') + '</div>';
+        html += unitCellHtml({ id: u.id, sub: 'math', name: u.num + ' ' + u.name, hint: u.hint, icon: mathIconOf(grade, u.id), type: 'unit' });
       });
       html += '</div></div>';
     });
@@ -14421,7 +16614,7 @@ function showSubject(sub) {
       html += '<div class="unit-group"><div class="ug-head">' + g.name + ' <small>' + g.sub + '</small></div><div class="unit-grid">';
       g.ids.forEach(function (id) {
         var u = kUnits.filter(function (x) { return x.id === id; })[0];
-        if (u) html += unitCardHtml(u);
+        if (u) html += unitCellHtml(u);
       });
       html += '</div></div>';
     });
@@ -14430,7 +16623,7 @@ function showSubject(sub) {
     var iSubs = grade === 1 ? ['학교 · 사람들 · 우리나라 · 탐험', '하루 · 약속 · 상상 · 이야기'] : ['나 · 마을 · 자연 · 세계', '계절 · 물건 · 인물 · 기억'];
     ['1학기', '2학기'].forEach(function (term, ti) {
       html += '<div class="unit-group"><div class="ug-head">' + term + ' <small>' + iSubs[ti] + '</small></div><div class="unit-grid">';
-      iUnits.filter(function (u) { return u.group === term; }).forEach(function (u) { html += unitCardHtml(u); });
+      iUnits.filter(function (u) { return u.group === term; }).forEach(function (u) { html += unitCellHtml(u); });
       html += '</div></div>';
     });
   } else if (sub === 'social' || sub === 'science') {
@@ -14439,7 +16632,7 @@ function showSubject(sub) {
       var list = units4.filter(function (u) { return u.term === term; });
       html += '<div class="unit-group"><div class="ug-head">' + term + '학기 <small>' + list.length + '단원</small></div><div class="unit-grid">';
       list.forEach(function (u) {
-        html += unitCardHtml({ id: u.id, sub: sub, name: u.num + ' ' + u.name, hint: u.hint, icon: u.icon, type: 'unit' });
+        html += unitCellHtml({ id: u.id, sub: sub, name: u.num + ' ' + u.name, hint: u.hint, icon: u.icon, type: 'unit' });
       });
       html += '</div></div>';
     });
@@ -14449,10 +16642,23 @@ function showSubject(sub) {
       var list = vUnits.filter(function (u) { return u.term === term; });
       html += '<div class="unit-group"><div class="ug-head">' + term + '학기 <small>' + list.length + '단원</small></div><div class="unit-grid">';
       list.forEach(function (u) {
-        html += unitCardHtml({ id: u.id, sub: sub, name: u.num + ' ' + u.name, hint: u.hint, icon: u.icon, type: 'unit' });
+        html += unitCellHtml({ id: u.id, sub: sub, name: u.num + ' ' + u.name, hint: u.hint, icon: u.icon, type: 'unit' });
       });
       html += '</div></div>';
     });
+  }
+  if (sub !== 'math') {
+    var allIds = unitsForSubject(grade, sub), firstH = '', hCnt = 0;
+    for (var hi = 0; hi < allIds.length; hi++) {
+      if (hcOf(grade, allIds[hi])) { hCnt++; if (!firstH) firstH = allIds[hi]; }
+    }
+    if (firstH) {
+      html = '<div class="concept-hero hc-hero">' +
+        '<span class="concept-hero-ic" aria-hidden="true">📖</span>' +
+        '<span class="concept-hero-tx"><b>개념 한눈에 + 홈스쿨 미션</b><i>' + grade + '학년 ' + hCnt + '단원을 그림 카드로 먼저 익히고, 손으로 하는 활동까지</i></span>' +
+        '<button class="concept-launch" type="button" data-concept="' + firstH + '">📖 개념 보기</button>' +
+        '</div>' + html;
+    }
   }
   $('unitList').innerHTML = html;
   __navScreen = 'subject';
@@ -14461,7 +16667,11 @@ function showSubject(sub) {
     var fu = state.focusUnit; state.focusUnit = null;
     try {
       var el = document.querySelector('#unitList [data-unit="' + fu + '"]');
-      if (el) { var cell = el.closest('.unit-cell') || el; cell.classList.add('unit-focus'); el.classList.add('unit-focus'); el.scrollIntoView({ block: 'center' }); }
+      if (el) {
+        var cell = el.closest('.unit-cell');
+        if (cell && cell !== el) cell.classList.add('unit-focus'); else el.classList.add('unit-focus');
+        el.scrollIntoView({ block: 'nearest' });
+      }
     } catch (e) {}
   }
 }
@@ -14492,15 +16702,47 @@ function goHome() {
 var concept = null;
 var conceptReturn = 'subject';
 
+function unitObjOf(grade, sub, unitId) {
+  var list;
+  if (sub === 'math') list = mathUnitsOf(grade);
+  else if (sub === 'kor') list = korUnitsOf(grade);
+  else if (sub === 'integ') list = integUnitsOf(grade);
+  else if (sub === 'social') list = socialUnitsOf(grade);
+  else if (sub === 'science') list = scienceUnitsOf(grade);
+  else list = extraUnitsOf(grade, sub);
+  for (var i = 0; i < (list || []).length; i++) if (list[i].id === unitId) return list[i];
+  return null;
+}
+function subjectOfUnit(grade, unitId) {
+  var order = ['math', 'kor', 'integ', 'social', 'science', 'moral', 'music', 'art', 'pe', 'practical'];
+  for (var i = 0; i < order.length; i++) {
+    if (!subjectsOf(grade)[order[i]]) continue;
+    if (unitsForSubject(grade, order[i]).indexOf(unitId) >= 0) return order[i];
+  }
+  return '';
+}
 function openConcept(unitId, opts) {
   opts = opts || {};
-  var c = MATH_CONCEPTS[unitId];
-  if (!c) { toast('이 단원의 개념 애니메이션을 준비하고 있어요.'); return; }
-  var mu = mathUnitById(unitId);
-  concept = { unitId: unitId, def: c, idx: 0, grade: state.grade, title: (mu ? (mu.num + ' ' + mu.name) : c.name) };
+  var grade = (opts.grade >= 1 && opts.grade <= 6) ? opts.grade : state.grade;
+  var sub = opts.subject || subjectOfUnit(grade, unitId);
+  var c = MATH_CONCEPTS[unitId], h = hcOf(grade, unitId);
+  var uo = unitObjOf(grade, sub, unitId);
+  var title = uo ? ((uo.num ? uo.num + ' ' : '') + uo.name) : (c ? c.name : (h ? h.n : ''));
+  if (sub === 'math' || (!h && c)) {
+    if (!c) { toast('이 단원의 개념 애니메이션을 준비하고 있어요.'); return; }
+    concept = { kind: 'math', unitId: unitId, subject: 'math', def: c, idx: 0, grade: grade, title: title, name: c.name };
+  } else {
+    if (!h) { toast('이 단원의 개념 카드를 준비하고 있어요.'); return; }
+    concept = {
+      kind: 'card', unitId: unitId, subject: sub, def: { name: h.n, steps: h.st }, idx: 0, grade: grade,
+      title: title, name: h.n, missions: h.m || [], lab: labOf(grade, unitId), extrasShown: false
+    };
+  }
   conceptReturn = (opts.from === 'quiz' && session && session.unitId === unitId) ? 'quiz' : 'subject';
   unlockAudio();
   renderConcept();
+  renderHcExtras();
+  concept.extrasShown = true;
   showOnly('concept');
 }
 
@@ -14527,10 +16769,11 @@ function renderConcept() {
   if (!concept) return;
   var st = concept.def.steps[concept.idx];
   var total = concept.def.steps.length;
-  $('conceptMode').textContent = '개념 애니메이션 · ' + concept.title;
+  var isCard = concept.kind === 'card';
+  $('conceptMode').textContent = (isCard ? '개념 한눈에 보기 · ' : '개념 애니메이션 · ') + concept.title;
   $('conceptStepChip').textContent = (concept.idx + 1) + ' / ' + total;
   $('conceptStage').innerHTML = st.v;
-  $('conceptKicker').textContent = '개념 ' + (concept.idx + 1) + ' · ' + concept.def.name;
+  $('conceptKicker').textContent = (isCard ? '그림 카드 ' : '개념 ') + (concept.idx + 1) + ' · ' + concept.def.name;
   $('conceptStepTitle').textContent = st.t;
   $('conceptSay').textContent = st.s;
   var dots = '';
@@ -14550,16 +16793,19 @@ function conceptPrev() { if (!concept) return; if (concept.idx > 0) { concept.id
 function conceptReplay() { if (concept) renderConcept(); }
 function conceptGoQuiz() {
   if (!concept) return;
-  var uid = concept.unitId;
+  var uid = concept.unitId, sub = concept.subject || 'math';
   conceptReturn = 'subject';
   concept = null;
-  startSession({ kind: 'unit', subject: 'math', unitId: uid });
+  renderHcExtras();
+  startSession({ kind: 'unit', subject: sub, unitId: uid });
 }
 function conceptBack() {
   var ret = conceptReturn;
+  var sub = (concept && concept.subject) || 'math';
   concept = null;
+  renderHcExtras();
   if (ret === 'quiz' && session) { renderQuestion(); showOnly('quiz'); return; }
-  showSubject('math');
+  showSubject(sub);
 }
 
 /* ---------- 패밀리 앱에서 공부방으로 들어오기 (?from=racing&g=5&subj=math&unit=m5-2&concept=1&back=1) ---------- */
@@ -14599,7 +16845,6 @@ function parseLinkParams() {
     var list = unitsForSubject(q.g || state.grade || 2, q.subj);
     if (list.indexOf(q.unit) < 0) q.unit = '';
   }
-  if (q.concept && q.subj !== 'math') q.concept = false;
   return q;
 }
 function applyLink() {
@@ -14622,8 +16867,8 @@ function applyLink() {
     state.focusUnit = q.unit || null;
     showSubject(q.subj);
   }
-  if (q.concept && q.unit && q.subj === 'math' && MATH_CONCEPTS[q.unit]) {
-    openConcept(q.unit, { from: 'link' });
+  if (q.concept && q.unit && q.subj && (MATH_CONCEPTS[q.unit] || hcOf(q.g || state.grade, q.unit))) {
+    openConcept(q.unit, { from: 'link', subject: q.subj, grade: q.g || state.grade });
     conceptReturn = 'subject';
   }
 }
@@ -14830,7 +17075,7 @@ function renderQuestion() {
   $('quizCount').textContent = n + ' / ' + total;
   $('qIndex').textContent = '문제 ' + n;
   var qcb = $('quizConceptBtn');
-  if (qcb) { qcb.hidden = !(session.subject === 'math' && session.unitId && MATH_CONCEPTS[session.unitId]); }
+  if (qcb) { qcb.hidden = !(session.unitId && (MATH_CONCEPTS[session.unitId] || hcOf(state.grade, session.unitId))); }
 
   var pBox = $('qPassage');
   if (src.passage) {
@@ -15083,25 +17328,29 @@ function speakCurrent() {
 var gateOpen = false;
 var gateTarget = null;
 var gateAnswer = 0;
-function openGate(famId) {
-  var f = familyFor(state.grade).filter(function (x) { return x.id === famId; })[0];
+function openGate(target) {
+  var f = (typeof target === 'string') ? familyFor(state.grade).filter(function (x) { return x.id === target; })[0] : target;
   if (!f) return;
   gateTarget = f;
   var a = randInt(6, 9), b = randInt(6, 9);
   gateAnswer = a * b;
   gateOpen = true;
-  $('gateSub').textContent = '‘' + f.name + '’ 앱으로 이동하기 전에, 부모님과 함께 간단한 곱셈을 풀어 주세요.';
+  var what = f.ext ? ('‘' + f.name + '’ 자료를 열기 전에') : ('‘' + f.name + '’ 앱으로 이동하기 전에');
+  $('gateSub').textContent = what + ', 부모님과 함께 간단한 곱셈을 풀어 주세요.';
   $('gateQ').textContent = a + ' × ' + b + ' = ?';
   $('gateInput').value = '';
   $('gateMsg').textContent = '';
   $('gateMsg').className = 'gate-msg';
   $('gateReveal').hidden = true;
   $('gateLink').setAttribute('href', f.href);
+  if (f.ext) { $('gateLink').setAttribute('target', '_blank'); $('gateLink').setAttribute('rel', 'noopener noreferrer'); }
+  else { $('gateLink').removeAttribute('target'); }
   $('gateOk').hidden = false;
   $('gateInput').hidden = false;
   $('gateModal').hidden = false;
   try { setTimeout(function () { $('gateInput').focus(); }, 40); } catch (e) {}
 }
+function openGateUrl(url, name) { openGate({ name: name, href: url, ext: true }); }
 function closeGate() {
   gateOpen = false; gateTarget = null;
   $('gateModal').hidden = true;
@@ -15171,6 +17420,29 @@ function wire() {
     var cbtn = t.closest('[data-concept]');
     if (cbtn) { unlockAudio(); openConcept(cbtn.getAttribute('data-concept'), { from: __navScreen === 'quiz' ? 'quiz' : 'subject' }); return; }
 
+    var mb = t.closest('[data-mission]');
+    if (mb && concept) {
+      var mi = parseInt(mb.getAttribute('data-mission'), 10);
+      if (isFinite(mi)) {
+        var on = toggleMission(concept.unitId, mi);
+        mb.classList.toggle('done', !!on);
+        mb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var chk = mb.querySelector('.mi-chk'); if (chk) chk.textContent = on ? '✓' : '';
+        var mc = $('missionCnt');
+        if (mc) mc.textContent = missionCount(state.grade, concept.unitId) + ' / ' + (concept.missions || []).length;
+      }
+      return;
+    }
+    var lbt = t.closest('[data-lab]');
+    if (lbt) { var li = parseInt(lbt.getAttribute('data-lab'), 10); if (isFinite(li)) labStep(li); return; }
+    var lnb = t.closest('[data-lab-next]');
+    if (lnb) { var nx = parseInt(lnb.getAttribute('data-lab-next'), 10); if (isFinite(nx)) labStep(nx); return; }
+    var exb = t.closest('[data-ext]');
+    if (exb) {
+      try { var o = JSON.parse(decodeURIComponent(exb.getAttribute('data-ext'))); openGateUrl(o.u, o.n); } catch (err) {}
+      return;
+    }
+
     var choice = t.closest('.choice');
     if (choice && !choice.disabled) {
       var pos = parseInt(choice.getAttribute('data-pos'), 10);
@@ -15209,7 +17481,7 @@ function wire() {
   $('conceptPrev').addEventListener('click', conceptPrev);
   $('conceptReplay').addEventListener('click', conceptReplay);
   $('conceptQuiz').addEventListener('click', conceptGoQuiz);
-  $('quizConceptBtn').addEventListener('click', function () { if (session && session.unitId) openConcept(session.unitId, { from: 'quiz' }); });
+  $('quizConceptBtn').addEventListener('click', function () { if (session && session.unitId) openConcept(session.unitId, { from: 'quiz', subject: session.subject || '' }); });
   $('linkBack').addEventListener('click', goLinkBack);
 
   $('gateOk').addEventListener('click', submitGate);
@@ -15344,11 +17616,19 @@ try {
     mathUnits5: MATH_UNITS5.length,
     mathUnits6: MATH_UNITS6.length,
     conceptUnits: Object.keys(MATH_CONCEPTS).length,
+    conceptCards: Object.keys(HC).length,
+    sciLabs: Object.keys(SCI_LABS).length,
     legacyMerged: readJSON('el:v2:migratedInfo', null)
   };
   if (location.search.indexOf('eldebug=1') >= 0) {
     window.__EL_TEST__ = {
       buildMathQuestions: buildMathQuestions, MATH_UNITS: MATH_UNITS, MATH_UNITS1: MATH_UNITS1, MATH_UNITS3: MATH_UNITS3, MATH_UNITS4: MATH_UNITS4, MATH_UNITS5: MATH_UNITS5, MATH_UNITS6: MATH_UNITS6, BANK: BANK, byId: byId,
+      HC: HC, SCI_LABS: SCI_LABS, hcOf: hcOf, labOf: labOf, missionMap: missionMap, missionCount: missionCount,
+      KOR_UNITS: KOR_UNITS, KOR1_UNITS: KOR1_UNITS, KOR3_UNITS: KOR3_UNITS, KOR4_UNITS: KOR4_UNITS, KOR5_UNITS: KOR5_UNITS, KOR6_UNITS: KOR6_UNITS,
+      SOCIAL_UNITS3: SOCIAL_UNITS3, SOCIAL_UNITS4: SOCIAL_UNITS4, SOCIAL_UNITS5: SOCIAL_UNITS5, SOCIAL_UNITS6: SOCIAL_UNITS6,
+      SCIENCE_UNITS3: SCIENCE_UNITS3, SCIENCE_UNITS4: SCIENCE_UNITS4, SCIENCE_UNITS5: SCIENCE_UNITS5, SCIENCE_UNITS6: SCIENCE_UNITS6,
+      INTEG_UNITS: INTEG_UNITS, INTEG1_UNITS: INTEG1_UNITS, unitsForSubject: unitsForSubject, subjectsOf: subjectsOf,
+      chooseGrade: chooseGrade, openGateUrl: openGateUrl, showSubject: showSubject,
       KOREAN_READING: KOREAN_READING, KOREAN_READING1: KOREAN_READING1, KOREAN_READING3: KOREAN_READING3, KOREAN_READING4: KOREAN_READING4, KOREAN_READING5: KOREAN_READING5, KOREAN_READING6: KOREAN_READING6, state: state, poolOf: poolOf, MATH_CONCEPTS: MATH_CONCEPTS, openConcept: openConcept
     };
   }
