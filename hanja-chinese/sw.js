@@ -3,6 +3,9 @@
    · 페이지(index.html)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 아이콘·매니페스트 등 정적 파일은 캐시 우선 + 뒤에서 갱신.
 
+   2026-12-18 v25 (필순 안내 — 한국 정자·중국 표준 둘 다)
+   · 캐시 이름만 v25로 올렸다(내용 변경 없음). index.html v25와 짝을 맞춘다.
+
    2026-12-17 v24 (P1-OFFLINE 수정)
    · install: 필수 파일을 하나라도 저장하지 못하면(catch로 삼키지 않고) install을 실패시킨다.
      그러면 브라우저가 새 워커를 버리고 기존 정상 워커·캐시를 그대로 둔다.
@@ -11,7 +14,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v24';
+const CACHE = 'hanja-chinese-v25';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
   BASE + 'index.html',
