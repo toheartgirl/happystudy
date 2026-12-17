@@ -9256,7 +9256,16 @@ function startStage(n){
   startGame();
   return true;
 }
+var __campResetAt = 0;
 function campReset(){
+  /* 도장은 한 번에 다 지워지므로 두 번 눌러야 지운다 */
+  var now = Date.now();
+  if (now - __campResetAt > 3000 || !__campResetAt){
+    __campResetAt = now;
+    ccToast(T('한 번 더 누르면 도전 기록이 지워져요', 'Tap again to clear your stage progress'));
+    return;
+  }
+  __campResetAt = 0;
   try { localStorage.removeItem(CAMP_KEY); } catch (e) {}
   campRender();
   campHome();

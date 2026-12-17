@@ -126,8 +126,10 @@ with sync_playwright() as pw:
     chk('C17 새로고침 뒤 진행 유지', pg.inner_text('#homeCampPill') == '1/13', pg.inner_text('#homeCampPill'))
     # 기록 지우기
     pg.click('#homeCamp'); pg.wait_for_timeout(300)
+    pg.click('#campReset'); pg.wait_for_timeout(300)
+    chk('C18a 기록 지우기 1차 확인 요청', pg.inner_text('#campCount') == '1/13' and '한 번 더' in pg.evaluate("() => document.getElementById('ccToast').textContent"), pg.evaluate("() => document.getElementById('ccToast').textContent"))
     pg.click('#campReset'); pg.wait_for_timeout(400)
-    chk('C18 기록 지우기', pg.inner_text('#campCount') == '0/13' and pg.eval_on_selector_all('.ccard.lock', 'e=>e.length') == 12)
+    chk('C18b 두 번 눌러 기록 지우기', pg.inner_text('#campCount') == '0/13' and pg.eval_on_selector_all('.ccard.lock', 'e=>e.length') == 12)
     pg.click('#campBack'); pg.wait_for_timeout(300)
 
     # ══════════════════ D. 뒤로가기 ══════════════════
