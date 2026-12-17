@@ -59,6 +59,12 @@ LD_LIBRARY_PATH=... python3 work/happystudy/qa/hanja-offline-20261217/verify_min
 | `results-miniapp-smoke.json` | 미니앱 스모크 결과 |
 | `shots/` | 화면 증거(S1·S2·S3·S4·S5, 수정 전 B1·B2, 미니앱) |
 
+## 라이브 배포본 실측 (`results-live.json`)
+
+공개 주소 https://toheartgirl.github.io/happystudy/hanja-chinese/ 를 그대로 열어 확인했습니다.
+프리캐시 `hanja-chinese-v24` 20건 완료·서비스워커 activated **2.0초**, 온라인/오프라인 모두 `v24`,
+오프라인 재접속 한자 카드 **1,800장**, 실패 안내 없음, 콘솔 오류 0. 화면 `shots/LIVE-v24-offline.png`.
+
 ## 미검증
 
 - 실제 안드로이드 폰(Chrome)·iOS Safari에서는 확인하지 않았습니다(Chromium 데스크톱 엔진, 390×844 뷰포트).
