@@ -5,7 +5,7 @@
      (사건·퀴즈를 고쳐 올려도 다음에 열 때 새 내용이 됩니다.)
    · 데이터를 크게 바꾸면 CACHE 이름의 번호를 올려 주세요. */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/history/)·로컬 모두 대응
-const CACHE = 'history-v2';
+const CACHE = 'history-v3';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
