@@ -112,3 +112,10 @@ AI 대전과 똑같이 남아 있었다. v35는 **친구 대전에 한해 `clock
 
 - 실제 폰 두 대 P2P·실제 백엔드 방에서의 확인은 이번에도 하지 않았다(샌드박스 WebRTC 제한, 방 API 목킹).
 - 친구 대전 시계는 기존 구조상 기기별 로컬 시계다(방으로 시간 변경 메시지를 보내지 않는다).
+
+### 미니앱 동기화 확인 (같은 v35 코드)
+
+- `mini-app update 87e13908-4d34-4fc3-9f79-57085d0e2e07 --file mini-apps/cat-chess/index.html` → 31개 파일·백엔드 `api/load` 200
+- `mini-app pull` 결과 로컬과 바이트 동일 (md5 `47ed931b077b2a09373f09d16aa3a49c`), 🧪 테스트 리모컨 **5건 보존** · 공개 PWA **0건**
+- 미니앱 파일(🧪 리모컨 블록 포함)을 로컬 서빙해 같은 조건으로 확인: 친구 대전 중 설정 5초 → `clockHold` false · 내 시계 **5.00초 감소** · 닫은 뒤 차이 **0.25초** · 콘솔 오류 0건 · 리모컨 `on:false`(피클 밖)
+  화면: `shots/after-V1b-miniapp-friend-settings-clock-running.png`
