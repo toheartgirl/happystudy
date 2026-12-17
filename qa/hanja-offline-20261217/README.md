@@ -16,7 +16,7 @@
 
 ## 결과
 
-- **수정 후**: `results-v24.json` — **38/38 PASS** (콘솔 오류 0)
+- **수정 후**: `results-v24.json` — **43/43 PASS** (콘솔 오류 0)
 - **수정 전 재현**: `before-v23.json` — QA가 본 증상 그대로 재현됨
   - B1: 신규 설치·쿼터 1.5MB → **11/21만 캐시된 채 SW가 activated**, 오프라인 재접속 **카드 0장**, `Cannot read properties of undefined (reading 'concat')`
   - B2: 저장공간 부족 업데이트 → 구버전 v22 캐시(21건) 삭제 후 새 캐시 **0건**, 오프라인 재접속 `net::ERR_FAILED`
@@ -24,6 +24,7 @@
   - S2: 쿼터 1.5MB → install 실패, 반쪽 캐시 0건, 안내 표시, 온라인 학습 정상 → 쿼터 회복 후 재설치 성공·오프라인 학습
   - S3: 저장공간 부족 업데이트 → 구버전 **v23 캐시 21건 그대로**, 학습기록(`hj.learned` 7·`hj.star` 3·`hj.wrong` 2·`hj.daily`) 그대로, 오프라인 재접속 **카드 1,800장**
   - S4: `data-strokes.js` 응답 끊김 → install 실패·안내, 복구 후 재설치 성공
+  - S6: **업데이트 중** 연결 끊김(구버전 정상 캐시 보유) → v23 캐시 21건·학습기록 그대로, 오프라인 카드 1,800장
   - S5: 정상 업데이트 v23→v24 → v24 활성·v23 정리·학습기록 보존·**파일별 중복 다운로드 0**(각 1회)
   - S1: 정상 오프라인 재접속 → v24·카드 1,800장·카드 상세 열림·콘솔 오류 0
 
@@ -54,10 +55,10 @@ LD_LIBRARY_PATH=... python3 work/happystudy/qa/hanja-offline-20261217/verify_min
 | `verify_sw_v24.py` | S1~S5 재검수 스크립트 |
 | `verify_before_v23.py` | 수정 전(v23) 재현 — B1·B2 |
 | `verify_miniapp_v24.py` | 미니앱 사본 스모크 |
-| `results-v24.json` | 수정 후 38/38 PASS 원본 |
+| `results-v24.json` | 수정 후 43/43 PASS 원본 |
 | `before-v23.json` | 수정 전 재현 원본 |
 | `results-miniapp-smoke.json` | 미니앱 스모크 결과 |
-| `shots/` | 화면 증거(S1·S2·S3·S4·S5, 수정 전 B1·B2, 미니앱) |
+| `shots/` | 화면 증거(S1~S6, 수정 전 B1·B2, 미니앱, 라이브) |
 
 ## 라이브 배포본 실측 (`results-live.json`)
 

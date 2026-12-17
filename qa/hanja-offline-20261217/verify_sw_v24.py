@@ -463,6 +463,38 @@ def s5(browser):
     return {'requests': len(reqs), 'counts': counts, 'dur': dur, 'cache': info24}
 
 
+# ---------------- S6 ----------------
+def s6(browser):
+    print('\n=== S6 업데이트 중 네트워크 중단(기존 정상 캐시) ===', flush=True)
+    swap_sw('old')
+    MODE['drop'] = MODE['fail'] = None
+    ctx, pg, errs, _ = new_ctx(browser, quota=64 * 1024 * 1024)
+    pg.goto(BASE, wait_until='load', timeout=90000)
+    info, ok = wait_cache(pg, OLD_CACHE, 21)
+    reg, okr = wait_active(pg)
+    chk('S6 준비: v23 프리캐시 21건 · active', ok and okr, {'n': info.get('n')})
+    store_seed(pg)
+    before = pg.evaluate(JS_STORE)
+    swap_sw('new')
+    MODE['drop'] = 'data-strokes.js'
+    pg.reload(wait_until='load')
+    pg.wait_for_timeout(8000)
+    keys = pg.evaluate(JS_KEYS)
+    v23 = pg.evaluate(JS_CACHE, OLD_CACHE)
+    after = pg.evaluate(JS_STORE)
+    chk('S6 업데이트 중 연결 끊김: 구버전 v23 캐시 그대로(21건)', v23.get('n') == 21 and NEW_CACHE not in keys, {'v23': v23.get('n'), 'keys': keys})
+    chk('S6 업데이트 중 연결 끊김: 학습기록 보존', after == before, {'before': before, 'after': after})
+    MODE['drop'] = None
+    ctx.set_offline(True)
+    pg.reload(wait_until='load', timeout=60000)
+    pg.wait_for_timeout(1200)
+    cards, sheet = enter_and_learn(pg)
+    pg.screenshot(path=str(SHOTS / 'S6-update-drop-offline.png'))
+    chk('S6 업데이트 중 연결 끊김: 오프라인 재접속 학습 가능', cards and cards > 0, {'cards': cards, 'sheet': sheet})
+    chk('S6 업데이트 중 연결 끊김: concat/undefined 오류 0', not concat_errors(errs), concat_errors(errs)[:3])
+    ctx.close()
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch(args=['--no-sandbox'])
@@ -473,6 +505,7 @@ if __name__ == '__main__':
             summary['S3'] = s3(browser)
             s4(browser)
             summary['S5'] = s5(browser)
+            s6(browser)
         finally:
             try:
                 swap_sw('new')
