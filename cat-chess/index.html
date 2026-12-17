@@ -869,6 +869,23 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .sq .pc[data-t="b"],
 .sq .pc[data-t="n"]{left:5.5%; top:auto; bottom:0.8%; width:89%; height:89%}
 .sq .pc[data-t="p"]{left:13.5%; top:auto; bottom:1.2%; width:73%; height:73%}
+/* v38:PAWN-CSS:BEGIN */
+/* v38: 폰(Pawn) 크기·정렬 통일 — 13품종 폰의 "그림 폭"을 칸의 약 58%로 맞추고 칸 정중앙에 놓는다.
+   터키시 앙고라는 지금 크기(73%) 그대로, 클래식 세트는 규칙을 만들지 않아 기존 모양 그대로다. */
+.sq .pc[data-t="p"][data-breed="angora"]{left:13.50%; top:13.50%; bottom:auto; width:73.00%; height:73.00%}
+.sq .pc[data-t="p"][data-breed="abyssinian"],
+.sq .pc[data-t="p"][data-breed="ameshort"],
+.sq .pc[data-t="p"][data-breed="bengal"],
+.sq .pc[data-t="p"][data-breed="blackcat"],
+.sq .pc[data-t="p"][data-breed="cheese"],
+.sq .pc[data-t="p"][data-breed="dust"],
+.sq .pc[data-t="p"][data-breed="mackerel"],
+.sq .pc[data-t="p"][data-breed="tuxedo"]{left:17.16%; top:17.16%; bottom:auto; width:65.68%; height:65.68%}
+.sq .pc[data-t="p"][data-breed="calico"]{left:17.35%; top:17.35%; bottom:auto; width:65.29%; height:65.29%}
+.sq .pc[data-t="p"][data-breed="ragdoll"]{left:17.55%; top:17.55%; bottom:auto; width:64.91%; height:64.91%}
+.sq .pc[data-t="p"][data-breed="scottishfold"]{left:18.82%; top:18.82%; bottom:auto; width:62.37%; height:62.37%}
+.sq .pc[data-t="p"][data-breed="persian"]{left:20.15%; top:20.15%; bottom:auto; width:59.70%; height:59.70%}
+/* v38:PAWN-CSS:END */
 .sq.sel .pc{transform:scale(1.07)}
 .sq.sel{box-shadow:inset 0 0 0 3px var(--gray)}
 .sq.sel.c{box-shadow:inset 0 0 0 3px var(--opp)}
@@ -1381,37 +1398,133 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .mdlegend .ring{width:8px; height:8px; border-radius:50%; border:2px solid var(--danger); display:inline-block}
 .mdlegend .arr{color:var(--team-me); font-weight:700}
 /* ============================================================
+   🏆 13단계 왕국 도장깨기 (v38) — 홈 타일 · 단계 화면 · 토스트
+   ============================================================ */
+.hbtn.campcard{
+  width:100%; height:auto; flex:none; flex-direction:row; align-items:center;
+  background:linear-gradient(180deg,#EFE6FF 0%,#D3BCF8 48%,#AA86E8 100%);
+  border-color:rgba(123,79,214,.44); color:#2C1A4D;
+  box-shadow:0 12px 26px rgba(103,64,180,.26), inset 0 0 0 1.5px rgba(255,255,255,.5);
+  padding:12px 14px;
+}
+.hbtn.campcard .ht b{font-size:14.5px; color:#2C1A4D}
+.hbtn.campcard .ht i{color:rgba(44,26,77,.72)}
+.hbtn.campcard .harrow{color:rgba(44,26,77,.62)}
+.hbtn.campcard .acadpill{
+  flex:none; font-size:9.5px; font-weight:800; letter-spacing:-.2px;
+  padding:4px 8px; border-radius:999px; color:#2C1A4D;
+  background:rgba(255,255,255,.66); box-shadow:inset 0 0 0 1px rgba(44,26,77,.14);
+}
+@media (prefers-color-scheme: dark){
+  .hbtn.campcard{background:linear-gradient(180deg,#4B3670 0%,#352454 100%); color:#EBDFFF; border-color:rgba(178,140,232,.44)}
+  .hbtn.campcard .ht b{color:#EBDFFF}
+  .hbtn.campcard .ht i{color:rgba(235,223,255,.72)}
+  .hbtn.campcard .harrow{color:rgba(235,223,255,.6)}
+  .hbtn.campcard .acadpill{background:rgba(255,255,255,.14); color:#EBDFFF; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+}
+
+main.camp{
+  position:relative; z-index:1; max-width:560px; margin:0 auto;
+  min-height:calc(100dvh - 50px);
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:8px;
+}
+main.camp > *{min-width:0}
+.camphero{
+  display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:18px;
+  background:linear-gradient(165deg,#F4ECFF,#E4D6FA); border:1px solid rgba(123,79,214,.28);
+  box-shadow:0 10px 22px rgba(103,64,180,.14);
+}
+.camphero .hface{width:52px; height:52px; flex:none; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(160deg,#fff,#EDE3FB); border:2px solid rgba(123,79,214,.35)}
+.camphero .hface .pc{width:44px; height:44px}
+.camphero .htx{flex:1; min-width:0}
+.camphero .htx b{display:block; font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:15px; color:#2C1A4D; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.camphero .htx i{display:block; margin-top:2px; font-style:normal; font-size:10px; font-weight:700; color:rgba(44,26,77,.66)}
+.camphero .hcnt{flex:none; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:13px; font-weight:800; color:#5A38A6}
+@media (prefers-color-scheme: dark){
+  .camphero{background:linear-gradient(165deg,#3C2C5C,#2B2044); border-color:rgba(178,140,232,.34)}
+  .camphero .htx b{color:#EBDFFF}
+  .camphero .htx i{color:rgba(235,223,255,.68)}
+  .camphero .hcnt{color:#D9C4FF}
+  .camphero .hface{background:linear-gradient(160deg,#4A3868,#33254F); border-color:rgba(178,140,232,.4)}
+}
+.campgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+.ccard{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:9px 4px 7px; border-radius:16px; border:1px solid var(--line); background:var(--card);
+  color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, box-shadow .15s ease; font-family:inherit;
+}
+.ccard:active{transform:scale(.96)}
+.ccard .cn{position:absolute; left:6px; top:5px; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:9.5px; font-weight:800; color:var(--ink-3); line-height:1}
+.ccard .cf{width:46px; height:46px; flex:none}
+.ccard .cf .pc{width:100%; height:100%}
+.ccard .cnm{font-size:10.5px; font-weight:800; letter-spacing:-.3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ccard .ctr{font-size:8.5px; font-weight:700; color:var(--ink-3)}
+.ccard .cst{margin-top:2px; font-size:9px; font-weight:800; letter-spacing:-.2px; padding:2px 7px; border-radius:999px;
+  background:var(--gray-soft); color:var(--ink-2)}
+.ccard.lock{cursor:default; opacity:.72}
+.ccard.lock .cf{filter:grayscale(1) opacity(.5)}
+.ccard.lock .cst{background:rgba(120,120,140,.14); color:var(--ink-3)}
+.ccard.lock::after{content:"🔒"; position:absolute; right:6px; top:4px; font-size:11px; line-height:1}
+.ccard.now{border-color:rgba(123,79,214,.75); box-shadow:0 0 0 2px rgba(123,79,214,.22), 0 8px 18px rgba(103,64,180,.18)}
+.ccard.now .cst{background:linear-gradient(180deg,#8B5BE8,#6C3FCB); color:#fff}
+.ccard.clear .cst{background:linear-gradient(180deg,#FFD978,#E6A62B); color:#4A2F04}
+.ccard.clear::after{content:"👑"; position:absolute; right:5px; top:2px; font-size:13px; line-height:1}
+.ccard.clear{background:linear-gradient(180deg,var(--card),#FFF6E2)}
+.ccard.boss{background:linear-gradient(180deg,#3B2B5E,#241A3D); border-color:rgba(178,140,232,.5); color:#F3EAFF}
+.ccard.boss .cnm{color:#F3EAFF}
+.ccard.boss .ctr{color:rgba(243,234,255,.66)}
+.ccard.boss .cst{background:linear-gradient(180deg,#FFD978,#E6A62B); color:#4A2F04}
+.ccard.boss.lock{opacity:.66}
+.campnote{margin:2px 2px 0; font-size:10px; line-height:1.5; color:var(--ink-3); word-break:keep-all}
+.campreset{align-self:center; margin-top:auto; padding:8px 13px; border-radius:12px; font-size:10.5px; font-weight:700;
+  color:var(--ink-3); background:transparent; border:1px dashed var(--line); cursor:pointer; font-family:inherit}
+
+.cctoast{
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 14px); z-index:2147482000;
+  padding:10px 16px; border-radius:999px; background:rgba(26,21,40,.92); color:#fff;
+  font-size:12px; font-weight:800; letter-spacing:-.2px; white-space:nowrap;
+  box-shadow:0 10px 24px rgba(20,14,34,.34); opacity:0; pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.cctoast.on{opacity:1; transform:translate(-50%, 0)}
+
+/* ============================================================
    🎓 체스 배움 교실 — 홈 타일 · 교실 화면 · 판
    ============================================================ */
-.hbtn.acad{
+.hbtn.acadcard{
+  width:100%; height:auto; flex:none; flex-direction:row; align-items:center;
   background:linear-gradient(180deg,#FFEDC4 0%,#F6C978 48%,#E3A646 100%);
   border-color:rgba(196,138,71,.5); color:#3F2708;
   box-shadow:0 12px 26px rgba(180,116,28,.30), inset 0 0 0 1.5px rgba(255,255,255,.55);
   padding:12px 14px;
 }
-.hbtn.acad .ht b{font-size:14.5px; color:#3F2708}
-.hbtn.acad .ht i{color:rgba(63,39,8,.7)}
-.hbtn.acad .harrow{color:rgba(63,39,8,.62)}
-.hbtn.acad .acadpill{
+.hbtn.acadcard .ht b{font-size:14.5px; color:#3F2708}
+.hbtn.acadcard .ht i{color:rgba(63,39,8,.7)}
+.hbtn.acadcard .harrow{color:rgba(63,39,8,.62)}
+.hbtn.acadcard .acadpill{
   flex:none; font-size:9.5px; font-weight:800; letter-spacing:-.2px;
   padding:4px 8px; border-radius:999px; color:#3F2708;
   background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(63,39,8,.14);
 }
 @media (prefers-color-scheme: dark){
-  .hbtn.acad{background:linear-gradient(180deg,#5A4526 0%,#3E2E18 100%); color:#FFE8BE; border-color:rgba(220,164,95,.42)}
-  .hbtn.acad .ht b{color:#FFE8BE}
-  .hbtn.acad .ht i{color:rgba(255,232,190,.72)}
-  .hbtn.acad .harrow{color:rgba(255,232,190,.6)}
-  .hbtn.acad .acadpill{background:rgba(255,255,255,.14); color:#FFE8BE; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .hbtn.acadcard{background:linear-gradient(180deg,#5A4526 0%,#3E2E18 100%); color:#FFE8BE; border-color:rgba(220,164,95,.42)}
+  .hbtn.acadcard .ht b{color:#FFE8BE}
+  .hbtn.acadcard .ht i{color:rgba(255,232,190,.72)}
+  .hbtn.acadcard .harrow{color:rgba(255,232,190,.6)}
+  .hbtn.acadcard .acadpill{background:rgba(255,255,255,.14); color:#FFE8BE; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 }
 
-.acad{
+main.acad{
   position:relative; z-index:1; max-width:560px; margin:0 auto;
   min-height:calc(100dvh - 50px);
   padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
   display:flex; flex-direction:column; gap:8px;
 }
-.acad > *{min-width:0}
+main.acad > *{min-width:0}
 .acadhd{display:flex; align-items:center; gap:7px; padding:2px 2px 0}
 .acadhd h1{margin:0; font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:19px; line-height:1.1; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .acadhd p{margin:2px 0 0; font-size:10px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -1423,6 +1536,51 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .acadprog .bar{flex:1; height:7px; border-radius:999px; background:var(--gray-soft); overflow:hidden}
 .acadprog .bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#FFCE6B,#E09A2C); transition:width .3s ease}
 .acadprog b{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px; color:var(--ink)}
+
+/* ── v38: 허브 정리 — 이어서 하기 + 탭 ── */
+.acadresume{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  padding:13px 14px; border-radius:18px; border:1px solid rgba(196,138,71,.5);
+  background:linear-gradient(180deg,#FFEDC4 0%,#F6C978 52%,#E3A646 100%);
+  color:#3F2708; cursor:pointer; font-family:inherit;
+  box-shadow:0 12px 26px rgba(180,116,28,.28), inset 0 0 0 1.5px rgba(255,255,255,.55);
+  -webkit-tap-highlight-color:transparent; transition:transform .12s ease;
+}
+.acadresume:active{transform:scale(.98)}
+.acadresume .ic{
+  flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(255,255,255,.7); font-size:15px; color:#7A4C10;
+  box-shadow:inset 0 0 0 1px rgba(63,39,8,.18);
+}
+.acadresume .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.acadresume .tx b{font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:17px; letter-spacing:-.2px}
+.acadresume .tx i{font-style:normal; font-size:10.5px; font-weight:700; color:rgba(63,39,8,.72);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acadresume .go{flex:none; font-size:20px; line-height:1; color:rgba(63,39,8,.6)}
+.acadresume.done{background:linear-gradient(180deg,#E9E4F7,#D6CDEE); border-color:rgba(123,107,178,.4); color:#3B2F63}
+.acadresume.done .ic{color:#5B4A93}
+.acadresume.done .tx i{color:rgba(59,47,99,.66)}
+@media (prefers-color-scheme: dark){
+  .acadresume{background:linear-gradient(180deg,#5A4526 0%,#3E2E18 100%); color:#FFE8BE; border-color:rgba(220,164,95,.42)}
+  .acadresume .ic{background:rgba(255,255,255,.14); color:#FFE8BE; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .acadresume .tx i{color:rgba(255,232,190,.72)}
+  .acadresume .go{color:rgba(255,232,190,.6)}
+}
+
+.acadtabs{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:2px;
+  padding:4px; border-radius:16px; background:var(--gray-soft); border:1px solid var(--line);
+}
+.acadtab{
+  display:flex; flex-direction:column; align-items:flex-start; gap:1px;
+  padding:8px 10px; border-radius:12px; border:1px solid transparent; background:transparent;
+  color:var(--ink-2); cursor:pointer; font-family:inherit; text-align:left;
+  -webkit-tap-highlight-color:transparent; transition:background .15s ease, color .15s ease;
+}
+.acadtab b{font-size:11.5px; font-weight:800; letter-spacing:-.2px}
+.acadtab i{font-style:normal; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10px; font-weight:700; opacity:.72}
+.acadtab.on{background:var(--card); color:var(--ink); border-color:var(--line); box-shadow:0 3px 9px rgba(60,50,100,.1)}
+.acadpane{margin-top:2px}
 
 .acadsec{margin-top:2px}
 .acadsec h2{margin:2px 0 6px; font-size:11px; font-weight:800; letter-spacing:-.2px; color:var(--ink-2)}
@@ -1624,7 +1782,13 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     <span class="ht"><b>AI 대전</b><i id="homeAiSub">똑똑 냥이 · 시간 없음</i></span>
     <span class="harrow" aria-hidden="true">›</span>
   </button>
-  <button class="hbtn acad" id="homeAcademy" type="button">
+  <button class="hbtn campcard" id="homeCamp" type="button">
+    <span class="hi" aria-hidden="true">🏆</span>
+    <span class="ht"><b>13단계 왕국 도장깨기</b><i id="homeCampSub">1단계 · 삼색이부터</i></span>
+    <span class="acadpill" id="homeCampPill">0/13</span>
+    <span class="harrow" aria-hidden="true">›</span>
+  </button>
+  <button class="hbtn acadcard" id="homeAcademy" type="button">
     <span class="hi" aria-hidden="true">🎓</span>
     <span class="ht"><b>체스 배움 교실</b><i>기초 레슨 12 · 전술 퍼즐 60</i></span>
     <span class="acadpill" id="homeAcadPill">0/72</span>
@@ -1708,8 +1872,11 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     </div>
     <div class="diffs" id="diffs">
       <button class="pill" type="button" data-diff="easy">아기 냥이</button>
+      <button class="pill" type="button" data-diff="sprout">새싹 냥이</button>
       <button class="pill active" type="button" data-diff="normal">똑똑 냥이</button>
+      <button class="pill" type="button" data-diff="tactics">전략 냥이</button>
       <button class="pill" type="button" data-diff="hard">마스터 냥이</button>
+      <button class="pill" type="button" data-diff="king">킹냥이</button>
     </div>
     <div class="tmrow">
       <span class="tmlabel">⏱ 시간</span>
@@ -1783,6 +1950,30 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
     <button class="btn resume" id="resumeBtn" type="button" hidden>이어서 두기</button>
     <button class="btn primary" id="startBtn" type="button">대국 시작!</button>
   </div>
+</main>
+
+<!-- ==================== 🏆 13단계 왕국 도장깨기 ==================== -->
+<main class="camp" id="campaign" hidden>
+  <header class="brand">
+    <button class="backtitle" id="campBack" type="button" aria-label="홈으로">‹</button>
+    <div class="crest"><div class="pc w" id="campKing" data-t="k" aria-hidden="true"></div></div>
+    <div>
+      <h1>13단계 왕국 도장깨기</h1>
+      <p id="campSub">1단계부터 차례로 이겨요</p>
+    </div>
+    <span class="sp"></span>
+    <button class="langbtn" id="langBtnCamp" type="button" aria-label="Language EN / KR"><b data-l="en" class="on">EN</b><i>/</i><b data-l="ko">KO</b></button>
+  </header>
+
+  <div class="camphero">
+    <span class="hface"><div class="pc b" id="campFace" data-t="k" aria-hidden="true"></div></span>
+    <span class="htx"><b id="campNext">1단계 · 삼색이</b><i id="campGoal">13마리를 모두 이기면 왕관을 받아요</i></span>
+    <span class="hcnt" id="campCount">0/13</span>
+  </div>
+
+  <div class="campgrid" id="campGrid" role="list"></div>
+  <p class="campnote" id="campNote">내 냥이·판 색·친구 대전은 처음부터 모두 열려 있어요. 이 모드에서만 AI 단계가 하나씩 열려요.</p>
+  <button class="campreset" id="campReset" type="button">도전 기록 지우기</button>
 </main>
 
 <!-- ==================== 게임 화면 ==================== -->
@@ -1903,6 +2094,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
   </div>
 </div>
 
+<div class="cctoast" id="ccToast" role="status" aria-live="polite"></div>
 <div class="mateflash" id="mateFlash" aria-hidden="true"></div>
 <div class="startflash" id="startFlash" aria-hidden="true"></div>
 <div class="ovl" id="endOvl" hidden>
@@ -1915,6 +2107,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
       <h2 id="endTitle">체크메이트</h2>
       <p id="endText">브숏 왕국 승리!</p>
       <p class="endline" id="endLine" hidden></p>
+      <p class="endline" id="endCamp" hidden></p>
       <button class="btn primary" id="endNew" type="button">새 게임</button>
       <button class="btn" id="endSetup" type="button">🏠 홈으로</button>
       <button class="btn" id="endClose" type="button">이 판 계속 보기</button>
@@ -2062,6 +2255,15 @@ Object.assign(EN_UI, {
   '상대': 'Rival',
   '대진을 누르면 냥이를 바꿀 수 있어요': 'Tap the matchup to change cats',
   'AI 대전': 'AI Match',
+  '13단계 왕국 도장깨기': '13-Stage Challenge',
+  '1단계 · 삼색이부터': 'Stage 1 · from Calico',
+  '1단계부터 차례로 이겨요': 'Clear the stages one by one',
+  '13마리를 모두 이기면 왕관을 받아요': 'Beat all 13 to collect every crown',
+  '내 냥이·판 색·친구 대전은 처음부터 모두 열려 있어요. 이 모드에서만 AI 단계가 하나씩 열려요.': 'Your cats, board colours and friend battles are all open from the start — only these AI stages unlock one by one.',
+  '도전 기록 지우기': 'Reset stage progress',
+  '새싹 냥이': 'Sprout Cat',
+  '전략 냥이': 'Tactics Cat',
+  '킹냥이': 'King Cat',
   '온라인 친구 대전': 'Friend Battle',
   '4자리 코드': '4-digit code',
   '한 화면 2인 대전': '2P Local',
@@ -3403,22 +3605,50 @@ function bookMove(s, objMoves){
   return null;
 }
 
-/* 난이도
-   아기 냥이   — 1수 얕은 평가(되잡기·정적 탐색 없음) + 40%는 아무 수나
-   똑똑 냥이   — 2수 탐색 + 22%는 2~4순위 수 중 아무거나
-   마스터 냥이 — 예전 그대로(5수 반복 심화 + PVS) */
-var LEVEL_TIME = {easy: 40, normal: 150, hard: 1050};
-var LEVEL_DEPTH = {easy: 1, normal: 2, hard: 5};
-var EASY_RANDOM = 0.40;     /* 아기 냥이가 완전히 엉뚱한 수를 두는 비율 */
-var NORMAL_RANDOM = 0.22;   /* 똑똑 냥이가 상위 3~4수 중 아무거나 고르는 비율 */
+/* 난이도 — 자유 대전 6단계 + 13단계 왕국 도장깨기 계단
+   (cat-chess v38)
+   d    : 탐색 깊이 (1 = 한 수만 보는 얕은 평가)
+   t    : 생각 시간 상한(ms)
+   q    : 정적 탐색(되잡기·교환) 사용 — 0이면 얕은 평가만
+   slip : 아무 수나 두는 실수율 (입문 계단)
+   alt  : 2~4순위 차선수 중에서 고르는 비율 (초·중급 계단의 '실수')
+   난이도는 d → q → slip/alt → t 순서로 조금씩만 강해진다. */
+var AI_LV = {
+  /* 자유 AI 대전 6단계 */
+  easy:    {d:1, t:40,   q:0, slip:0.40, alt:0},
+  sprout:  {d:1, t:70,   q:1, slip:0.10, alt:0},
+  normal:  {d:2, t:150,  q:1, slip:0,    alt:0.22},
+  tactics: {d:2, t:240,  q:1, slip:0,    alt:0.08},
+  hard:    {d:5, t:1050, q:1, slip:0,    alt:0},
+  king:    {d:6, t:1400, q:1, slip:0,    alt:0},
+
+  /* 13단계 왕국 도장깨기 — 1 삼색이 … 13 브숏(최종 보스) */
+  s1:  {d:1, t:60,  q:0, slip:0.65, alt:0},   /* 입문 */
+  s2:  {d:1, t:60,  q:0, slip:0.45, alt:0},
+  s3:  {d:1, t:60,  q:0, slip:0.25, alt:0},
+  s4:  {d:1, t:80,  q:1, slip:0.10, alt:0},   /* 초급 */
+  s5:  {d:2, t:160, q:1, slip:0,    alt:0.35},
+  s6:  {d:2, t:180, q:1, slip:0,    alt:0.20},
+  s7:  {d:2, t:260, q:1, slip:0,    alt:0.08}, /* 중급 */
+  s8:  {d:3, t:320, q:1, slip:0,    alt:0.12},
+  s9:  {d:3, t:380, q:1, slip:0,    alt:0.05},
+  s10: {d:3, t:420, q:1, slip:0,    alt:0},    /* 상급 */
+  s11: {d:4, t:250, q:1, slip:0,    alt:0},
+  s12: {d:5, t:500, q:1, slip:0,    alt:0},
+  s13: {d:6, t:900, q:1, slip:0,    alt:0}     /* 최종 보스 */
+};
+function aiCfg(level){ return AI_LV[level] || AI_LV.normal; }
+/* 마지막 탐색 요약 — 검증 스크립트가 단계별 깊이·시간을 읽는다 */
+var AI_LAST = { lv: null, depth: 0, ms: 0 };
 
 function pickAIMove(s, level){
+  var cfg = aiCfg(level);
   var objMoves = legalMoves(s);
   if (!objMoves.length) return null;
-  if (objMoves.length === 1) return objMoves[0];
+  if (objMoves.length === 1){ AI_LAST = { lv: level, depth: 1, ms: 0, note: 'forced' }; return objMoves[0]; }
 
   var bk = bookMove(s, objMoves);
-  if (bk) return bk;
+  if (bk){ AI_LAST = { lv: level, depth: 1, ms: 0, note: 'book' }; return bk; }
 
   loadPosition(s);
   SP = 0; NODES = 0; STOPPED = false;
@@ -3426,9 +3656,8 @@ function pickAIMove(s, level){
   killers1.fill(0); killers2.fill(0); HIST.fill(0);
   if (TT.size >= TT_MAX) TT.clear();
 
-  var budget = LEVEL_TIME[level] || 320;
-  var maxDepth = LEVEL_DEPTH[level] || 3;
-  STOP_AT = Date.now() + budget;
+  var T0 = Date.now();
+  STOP_AT = T0 + (cfg.t || 320);
 
   var rootMoves = [], rootScores = [];
   var n0 = genMoves(0), a0 = ML[0], i, mv;
@@ -3442,10 +3671,10 @@ function pickAIMove(s, level){
 
   var pick = 0, q, cands;
 
-  /* ---------- 아기 냥이: 1수만 보는 얕은 평가 ---------- */
-  if (level === 'easy'){
-    /* 되잡기(qsearch)를 안 하니 내 말이 잡히는 걸 못 보고, 실수를 벌하지 않는다 */
-    if (Math.random() < EASY_RANDOM){
+  /* ---------- 한 수만 보는 얕은 평가 (되잡기 없음) ---------- */
+  if (cfg.d <= 1 && !cfg.q){
+    if (cfg.slip && Math.random() < cfg.slip){
+      AI_LAST = { lv: level, depth: 1, ms: Date.now() - T0, note: 'slip' };
       return matchUiMove(objMoves, rootMoves[(Math.random() * rootMoves.length) | 0]);
     }
     for (i = 0; i < rootMoves.length; i++){
@@ -3455,32 +3684,30 @@ function pickAIMove(s, level){
       if (STOPPED) break;
     }
     if (!STOPPED) orderRoot(rootMoves, rootScores);
+    AI_LAST = { lv: level, depth: 1, ms: Date.now() - T0 };
     return matchUiMove(objMoves, rootMoves[0]);
   }
 
-  /* ---------- 똑똑 냥이: 2수 탐색 + 가끔 차선수 ---------- */
-  if (level === 'normal'){
+  /* ---------- 한 수 + 정적 탐색 (되잡기를 봐서 공짜 말을 안 준다) ---------- */
+  if (cfg.d <= 1){
+    if (cfg.slip && Math.random() < cfg.slip){
+      AI_LAST = { lv: level, depth: 1, ms: Date.now() - T0, note: 'slip' };
+      return matchUiMove(objMoves, rootMoves[(Math.random() * rootMoves.length) | 0]);
+    }
     for (i = 0; i < rootMoves.length; i++){
       mkMove(rootMoves[i]);
-      rootScores[i] = -negamax(maxDepth - 1, -INF, INF, 1);
+      rootScores[i] = -qsearch(-INF, INF, 0, 1);
       unmkMove();
       if (STOPPED) break;
     }
     if (!STOPPED) orderRoot(rootMoves, rootScores);
-    if (Math.random() < NORMAL_RANDOM && rootMoves.length > 1){
-      cands = [];
-      for (q = 1; q < rootMoves.length && q <= 3; q++){
-        if (rootScores[q] >= rootScores[0] - 110) cands.push(q);
-      }
-      if (cands.length) pick = cands[(Math.random() * cands.length) | 0];
-    }
-    return matchUiMove(objMoves, rootMoves[pick]);
+    AI_LAST = { lv: level, depth: 1, ms: Date.now() - T0 };
+    return matchUiMove(objMoves, rootMoves[0]);
   }
 
-  /* ---------- 마스터 냥이: 기존 탐색 그대로 ---------- */
-
-  var bestMv = rootMoves[0], bestSc = -INF;
-  for (var depth = 1; depth <= maxDepth; depth++){
+  /* ---------- 두 수 이상: 반복 심화 + PVS ---------- */
+  var bestMv = rootMoves[0], bestSc = -INF, reached = 0;
+  for (var depth = 1; depth <= cfg.d; depth++){
     var alpha = -INF, beta = INF;
     var iterBest = 0, iterBestSc = -INF;
     var iterScores = new Array(rootMoves.length);
@@ -3492,7 +3719,7 @@ function pickAIMove(s, level){
       if (k === 0) sc = -negamax(depth - 1, -beta, -alpha, 1);
       else {
         sc = -negamax(depth - 1, -alpha - 1, -alpha, 1);
-        if (sc > alpha) sc = -negamax(depth - 1, -beta, -alpha, 1);
+        if (sc > alpha && sc < beta) sc = -negamax(depth - 1, -beta, -alpha, 1);
       }
       unmkMove();
       if (STOPPED){ done = false; break; }
@@ -3501,12 +3728,24 @@ function pickAIMove(s, level){
       if (sc > alpha) alpha = sc;
     }
     if (!done) break;
+    reached = depth;
     bestMv = iterBest; bestSc = iterBestSc;
     orderRoot(rootMoves, iterScores);
+    rootScores = iterScores;
     if (bestSc > MATE - 1000) break;
     if (Date.now() >= STOP_AT) break;
   }
-  return matchUiMove(objMoves, bestMv);
+
+  /* 차선수 고르기 — 초·중급 계단이 사람처럼 가끔 실수하게 */
+  if (cfg.alt && rootMoves.length > 1 && Math.random() < cfg.alt){
+    cands = [];
+    for (q = 1; q < rootMoves.length && q <= 3; q++){
+      if (rootScores[q] >= rootScores[0] - 110) cands.push(q);
+    }
+    if (cands.length) pick = cands[(Math.random() * cands.length) | 0];
+  }
+  AI_LAST = { lv: level, depth: Math.max(1, reached), ms: Date.now() - T0 };
+  return matchUiMove(objMoves, rootMoves[pick]);
 }
 
 function packState(s){
@@ -3822,6 +4061,7 @@ function saveGame(){
                                             op: opponent, pb: playerBreed, md: mode, df: diff, fl: flip ? 1 : 0,
                                             mc: myColor,
                                             tm: timerPick, cw: Math.floor(clock.w), cb: Math.floor(clock.b),
+                                            cp: campaign | 0,
                                             ov: over ? 1 : 0, cg: countedGame ? 1 : 0}));
   } catch(e){}
 }
@@ -4069,6 +4309,8 @@ function showScreen(name){
   document.getElementById('game').hidden = (name !== 'game');
   var acadEl = document.getElementById('academy');
   if (acadEl) acadEl.hidden = (name !== 'academy');
+  var campEl = document.getElementById('campaign');
+  if (campEl) campEl.hidden = (name !== 'campaign');
   try { window.scrollTo(0, 0); } catch(e){}
   if (inGame){
     renderGame();
@@ -4083,6 +4325,7 @@ function showScreen(name){
     bgmStart();
   }
   applyLangToDom();
+  try { if (typeof __navD === 'number') __navSyncNow(); } catch (e) {}
   __navSync();
 }
 
@@ -4233,8 +4476,14 @@ function refreshSetup(){
     hint.textContent = T('한 기기로 번갈아 두는 모드예요. 위아래 냥이를 함께 움직일 수 있어요.', 'Two players on one device, taking turns.');
   } else if (diff === 'easy'){
     hint.textContent = T('아기 냥이는 한 수만 보고, 가끔 엉뚱한 수도 둬요. 처음 배우기 딱 좋아요.', 'Kitten sees just one move ahead and sometimes plays a silly move — perfect for learning.');
+  } else if (diff === 'sprout'){
+    hint.textContent = T('새싹 냥이는 한 수 앞만 보지만 공짜 말은 놓치지 않아요. 이제 막 배운 아이에게 좋아요.', 'Sprout Cat sees one move ahead but never gives away a free piece — good for a child who just learned the moves.');
+  } else if (diff === 'tactics'){
+    hint.textContent = T('전략 냥이는 두 수 앞을 읽으며 포크·핀을 노리고, 가끔 실수도 해요.', 'Tactics Cat reads two moves ahead and hunts forks and pins, with the odd slip.');
   } else if (diff === 'hard'){
     hint.textContent = T('마스터 냥이는 다섯 수 앞까지 읽어요. 잡을 수 있는 말은 절대 놓치지 않아요.', 'Master Cat reads five moves ahead and never misses a capture.');
+  } else if (diff === 'king'){
+    hint.textContent = T('킹냥이는 여섯 수 앞을 읽는 최고수예요. 실수하면 바로 응징당해요.', 'King Cat reads six moves ahead — any slip is punished at once.');
   } else {
     hint.textContent = T('똑똑 냥이는 두 수 앞을 내다보고, 가끔 실수도 해요. 가볍게 즐기기 좋아요.', 'Smart Cat looks two moves ahead and slips up now and then — a relaxed game.');
   }
@@ -4314,7 +4563,18 @@ function toggleMoveSfx(){
 /* =====================================================================
    홈 (로비)
    ===================================================================== */
-var DIFF_LABEL = {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'};
+var DIFF_LABEL = {easy:'아기 냥이', sprout:'새싹 냥이', normal:'똑똑 냥이', tactics:'전략 냥이', hard:'마스터 냥이', king:'킹냥이'};
+/* 난이도 이름 (13단계 도전은 'n단계 · 품종'으로 표시) */
+function diffLabel(d){
+  if (DIFF_LABEL[d]) return DIFF_LABEL[d];
+  if (/^s\d+$/.test(d)){
+    var n = parseInt(d.slice(1), 10);
+    var stg = null;
+    try { stg = CAMP_STAGES[n - 1]; } catch (e) {}
+    if (stg) return T(n + '단계 · ' + breedById(stg.id).short, 'Stage ' + n + ' · ' + breedById(stg.id).short);
+  }
+  return DIFF_LABEL.normal;
+}
 function timerLabel(){ return timerPick === 'none' ? T('시간 없음', 'No timer') : T('한 사람 ' + timerPick + '분', timerPick + ' min each'); }
 function refreshHome(){
   if (!document.getElementById('heroMeNm')) return;
@@ -4326,7 +4586,8 @@ function refreshHome(){
   document.getElementById('heroMeNm').textContent = breedById(playerBreed).name;
   document.getElementById('heroOppNm').textContent = (mode === 'friend' && NET.code) ? T('친구 · ' + opB.short, 'Friend · ' + opB.short) : opB.name;
   var sub = document.getElementById('homeAiSub');
-  if (sub) sub.textContent = DIFF_LABEL[diff] + ' · ' + timerLabel();
+  if (sub) sub.textContent = diffLabel(diff) + ' · ' + timerLabel();
+  try { if (typeof CAMP_STAGES !== 'undefined' && CAMP_STAGES) campHome(); } catch (e) {}
   var n = readNums();
   var elW = document.getElementById('hW'), elL = document.getElementById('hL'), elD = document.getElementById('hD');
   if (elW) elW.textContent = String(n.wins);
@@ -4365,6 +4626,11 @@ function goHome(){
   document.getElementById('legendOvl').hidden = true;
   if (mode === 'friend' && NET.code) netLeave(true);
   else if (hist.length && !wasOver) saveGame();
+  campaign = 0;
+  if (/^s\d+$/.test(diff)){                 /* 도전 난이도는 홈으로 나올 때 자유 대전 값으로 되돌린다 */
+    var df0 = lsGet('catchess_diff', 'normal');
+    diff = (df0 && AI_LV[df0]) ? df0 : 'normal';
+  }
   fxStop();
   showScreen('home');
   shuffleQuote();
@@ -4380,7 +4646,8 @@ function bgmInit(){
   try { bgmEl.volume = 0.32; } catch(e){}
 }
 function bgmStart(){
-  if (!bgmOn || !bgmEl) return;
+  /* v38: 첫 화면에서 소리를 끄면 BGM 도 함께 꺼진다 */
+  if (!bgmOn || !soundOn || !bgmEl) return;
   if (!bgmEl.paused) return;
   try {
     var p = bgmEl.play();
@@ -4393,7 +4660,7 @@ function bgmPause(){
 }
 /* 모바일 WebView·Chrome 자동재생 정책: 탭 이벤트 안에서 곧바로 play()를 부른다 */
 function bgmKick(){
-  if (!bgmOn) return;
+  if (!bgmOn || !soundOn) return;
   if (!bgmEl) bgmInit();
   if (!bgmEl) return;
   try {
@@ -4404,14 +4671,23 @@ function bgmKick(){
   } catch(e){}
 }
 function toggleBgm(){
-  bgmOn = !bgmOn;
+  /* 버튼은 '지금 실제로 들리는지'를 기준으로 켜고 끈다.
+     음소거 상태에서 누르면 음악과 소리를 함께 켠다(음악만 켜져 조용한 혼란 방지). */
+  var hearing = !!(bgmOn && soundOn);
+  bgmOn = !hearing;
   lsSet('catchess_bgm', bgmOn ? '1' : '0');
-  if (bgmOn) bgmStart(); else bgmPause();
+  if (bgmOn){
+    if (!soundOn){ soundOn = true; lsSet('catchess_sound', '1'); }
+    bgmStart();
+  } else {
+    bgmPause();
+  }
   syncSoundBtns();
+  if (typeof syncBgmBtns === 'function') syncBgmBtns();
   sfx('tap');
 }
 function syncBgmBtns(){
-  var ic = bgmOn ? '🎵' : '🔇';
+  var ic = (bgmOn && soundOn) ? '🎵' : '🔇';
   var ids = ['homeBgm', 'bgmBtn'];
   for (var i=0;i<ids.length;i++){
     var el = document.getElementById(ids[i]);
@@ -4777,8 +5053,8 @@ function buildLangTables(){
   GEN_B = isEn()? GEN_B_EN : GEN_B_KO;
   GEN_C = isEn()? GEN_C_EN : GEN_C_KO;
   DIFF_LABEL = isEn()
-    ? {easy:'Kitten', normal:'Smart Cat', hard:'Master Cat'}
-    : {easy:'아기 냥이', normal:'똑똑 냥이', hard:'마스터 냥이'};
+    ? {easy:'Kitten', sprout:'Sprout Cat', normal:'Smart Cat', tactics:'Tactics Cat', hard:'Master Cat', king:'King Cat'}
+    : {easy:'아기 냥이', sprout:'새싹 냥이', normal:'똑똑 냥이', tactics:'전략 냥이', hard:'마스터 냥이', king:'킹냥이'};
   buildChatter();
 }
 function syncLangBtns(){
@@ -4810,6 +5086,7 @@ function setLang(v){
   seatBubbleHide('them'); seatBubbleHide('me');
   shuffleQuote();
   if (screen === 'academy' && window.__ccAcad) window.__ccAcad.refresh();
+  if (screen === 'campaign') { try { campRender(); } catch (e) {} }
   var rulesBox = document.getElementById('lgRules');
   if (rulesBox){ rulesBox.removeAttribute('data-built'); rulesBox.innerHTML = ''; buildRules(); }
   var endBox = document.getElementById('endOvl');
@@ -5174,7 +5451,7 @@ function renderSeats(){
 function renderInfo(){
   var m = document.getElementById('infoMode');
   if (!m) return;
-  var dn = DIFF_LABEL[diff] || DIFF_LABEL.normal;
+  var dn = diffLabel(diff);
   m.textContent = (mode === 'ai') ? T('AI · ' + dn, 'AI · ' + dn) : (mode === 'friend' ? T('친구 대전 · ' + (NET.code || ''), 'Friend · ' + (NET.code || '')) : T('한 화면 2인', '2P Local'));
   document.getElementById('infoOpp').textContent = ((mode === 'friend') ? T('친구 · ', 'Friend · ') + theirNickLabel() : opp().name);
   var n = readNums();
@@ -5377,6 +5654,24 @@ function paintEnd(){
     lineEl.hidden = !show;
     lineEl.textContent = show ? ('"' + o.catLine + '"') : '';
   }
+  /* 🏆 13단계 도전 결과 한 줄 */
+  var campEl = document.getElementById('endCamp');
+  if (campEl){
+    if (campaign > 0){
+      var won = (END.winner === meColor());
+      campEl.hidden = false;
+      campEl.textContent = won
+        ? (campaign < 13
+            ? T('👑 ' + campaign + '단계 클리어! ' + (campaign + 1) + '단계가 열렸어요',
+                '👑 Stage ' + campaign + ' cleared! Stage ' + (campaign + 1) + ' unlocked')
+            : T('👑 13단계 완전 정복! 왕관을 모두 모았어요', '👑 All 13 stages beaten — every crown is yours'))
+        : T('🏆 ' + campaign + '단계 · 마음먹고 다시 도전해 봐요',
+            '🏆 Stage ' + campaign + ' — take a breath and try again');
+    } else {
+      campEl.hidden = true;
+      campEl.textContent = '';
+    }
+  }
 }
 
 function endGame(result, count, winOverride){
@@ -5416,6 +5711,9 @@ function endGame(result, count, winOverride){
     if (doCount){ var n5 = readNums(); n5.draws++; lsSet('catchess_draws', String(n5.draws)); }
   }
 
+  /* 🏆 13단계 왕국 도장깨기 — 한 단계라도 이기면 도장을 찍고 다음 단계를 연다 */
+  if (campaign > 0 && mode === 'ai' && winner === meColor()) campMarkClear(campaign);
+
   END = { result: result, winner: winner, count: count, line: line };
   var sound = winner ? ((winner === meColor()) ? 'win' : 'lose') : 'draw';
   if (mode === 'friend' && NET.code) netFinish(result, winner);
@@ -5452,7 +5750,8 @@ function newGame(){
   gameToken++;
   countedGame = false;
   if (mode === 'ai' || mode === '2p'){
-    myColor = resolveMyColor();
+    /* 🏆 13단계 도전은 늘 내가 흰색(선공)으로 둔다 — 단계별 공정한 비교 */
+    myColor = (campaign > 0) ? 'w' : resolveMyColor();
     flip = (myColor === 'b');
   }
   st = freshState();
@@ -5530,7 +5829,9 @@ function resumeGame(){
     if (o.pb && BREED_IDS[o.pb]) playerBreed = o.pb;
     if (o.md === 'ai' || o.md === '2p') mode = o.md;
     if (o.mc === 'w' || o.mc === 'b') myColor = o.mc;
-    if (o.df === 'easy' || o.df === 'normal' || o.df === 'hard') diff = o.df;
+    if (typeof o.df === 'string' && AI_LV[o.df]) diff = o.df;
+    campaign = (typeof o.cp === 'number' && o.cp > 0 && o.cp <= 13) ? o.cp : 0;
+    if (campaign > 0) diff = 's' + campaign;
     if (o.tm === 'none' || o.tm === '3' || o.tm === '5' || o.tm === '10') timerPick = o.tm;
     if (typeof o.cw === 'number' && typeof o.cb === 'number'){ clock.w = o.cw; clock.b = o.cb; }
   } catch(e){ return; }
@@ -5556,6 +5857,7 @@ function leaveToSetup(){
   gameToken++;
   thinking = false;
   over = false;
+  campaign = 0;
   sel = -1; selMoves = [];
   document.getElementById('leaveOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
@@ -6377,7 +6679,7 @@ function rebuildFromRoom(room){
 /* =====================================================================
    버튼 · 시작
    ===================================================================== */
-document.getElementById('startBtn').addEventListener('click', function(){ sfx('tap'); bgmKick(); startGame(); });
+document.getElementById('startBtn').addEventListener('click', function(){ sfx('tap'); campaign = 0; bgmKick(); startGame(); });
 document.getElementById('resumeBtn').addEventListener('click', function(){ sfx('tap'); resumeGame(); });
 document.getElementById('undoBtn').addEventListener('click', undo);
 document.getElementById('resignBtn').addEventListener('click', function(){
@@ -6419,12 +6721,16 @@ function bumpBtn(id){
 function toggleSound(){
   soundOn = !soundOn;
   lsSet('catchess_sound', soundOn ? '1' : '0');
+  /* v38: 소리를 끄면 배경음악도 같이 멈춘다(첫 화면에서 끈 채 PLAY 해도 BGM 이 울리지 않게) */
+  if (!soundOn) bgmPause();
+  else if (bgmOn) bgmStart();
   syncSoundBtns();
+  if (typeof syncBgmBtns === 'function') syncBgmBtns();
   bumpBtn('homeSfx'); bumpBtn('sSound'); bumpBtn('titleSfx');
   if (soundOn) sfx('tap');
 }
 document.getElementById('sSound').addEventListener('click', toggleSound);
-var langBtnEls = ['langBtn', 'langBtnHome', 'langBtnTitle'];
+var langBtnEls = ['langBtn', 'langBtnHome', 'langBtnTitle', 'langBtnCamp'];
 for (var lbi=0; lbi<langBtnEls.length; lbi++){
   (function(id){
     var el = document.getElementById(id);
@@ -6689,6 +6995,7 @@ function openSetupFor(m){
 }
 function quickStart(m){
   if (mode === 'friend' && NET.code) netLeave(true);
+  campaign = 0;
   mode = m;
   lsSet('catchess_mode', m);
   refreshSetup();
@@ -7469,7 +7776,7 @@ function restore(){
   var m = lsGet('catchess_mode', null);
   if (m === 'ai' || m === '2p') mode = m;
   var d = lsGet('catchess_diff', null);
-  if (d === 'easy' || d === 'normal' || d === 'hard') diff = d;
+  if (d && AI_LV[d] && !/^s\d+$/.test(d)) diff = d;
   var s2 = lsGet('catchess_sound', null);
   if (s2 === '0') soundOn = false;
   if (s2 === '1') soundOn = true;
@@ -7550,18 +7857,30 @@ if (window.matchMedia){
 }
 
 
-/* ══════════ 폰 뒤로가기(안드로이드 시스템 back) 지원 ══════════
+/* ══════════ 폰 뒤로가기(안드로이드 시스템 back) 지원 — v38 강화 ══════════
    화면·시트·모달이 한 겹 열릴 때마다 history 항목을 하나씩 쌓고,
-   시스템 뒤로가기가 오면(popstate) 그 겹을 하나 닫는다.
-   홈(루트)에서는 쌓을 항목이 없으므로 브라우저 기본 동작(앱 종료)이 된다. */
-var __navD = 0, __navSkip = 0, __navMax = 20, __navBusy = 0;
-/* 새로고침해도 이전에 쌓아 둔 히스토리 항목이 남아 있다 → 그 수를 이어받아 바로 정리한다 */
+   시스템 뒤로가기가 오면(popstate) 그 겹을 하나만 닫는다.
+
+   v38에서 달라진 점
+   1) 첫 화면(타이틀)에도 '안전 겹' 1개를 늘 유지한다 → 어느 화면에서든
+      뒤로가기를 눌러도 앱이 갑자기 종료되지 않는다.
+   2) popstate 마다 history.state.pnav 로 실제 깊이를 다시 맞춘다 →
+      빠르게 화면을 오가도 겹 수가 어긋나지 않는다.
+   3) 타이틀에서 두 번 연속(2.6초 안) 누를 때만 앱을 나간다. */
+var __navD = 0, __navSkip = 0, __navMax = 24, __navBusy = 0, __navExitAt = 0;
+/* 새로고침해도 이전에 쌓아 둔 히스토리 항목이 남아 있다 → 그 수를 이어받는다 */
 try {
   var __navSt = history.state;
   if (__navSt && typeof __navSt.pnav === 'number' && __navSt.pnav > 0 && __navSt.pnav <= __navMax) {
     __navD = __navSt.pnav;
   }
 } catch (e) {}
+function __navWant() {
+  var want = 0;
+  try { want = __navState(); } catch (e) { want = 0; }
+  if (typeof want !== 'number' || !isFinite(want) || want < 1) want = 1;  /* 안전 겹 */
+  return want > __navMax ? __navMax : want;
+}
 function __navPush() {
   if (__navD >= __navMax) { return; }
   __navD++;
@@ -7572,15 +7891,18 @@ function __navDrop(n) {
   if (__navD <= 0) { return; }
   if (n > __navD) { n = __navD; }
   __navD -= n;
-  __navSkip += n;
-  try { history.go(-n); } catch (e) { __navSkip = 0; }
+  /* history.go(-n) 은 몇 칸을 건너든 popstate 를 '한 번'만 보낸다 */
+  __navSkip++;
+  var had = __navSkip;
+  try { history.go(-n); } catch (e) { __navSkip = Math.max(0, __navSkip - 1); return; }
+  /* 팝 이벤트가 오지 않으면(브라우저가 이동을 건너뛴 경우) skip 을 풀어 둔다 */
+  setTimeout(function () { if (had > 0 && __navSkip === had) __navSkip = Math.max(0, had - 1); }, 900);
 }
 function __navSyncNow() {
-  var want;
-  try { want = __navState(); } catch (e) { return; }
-  if (typeof want !== 'number' || !isFinite(want) || want < 0) { return; }
+  var want = __navWant();
+  if (typeof __navD !== 'number' || !isFinite(__navD)) __navD = 0;
   if (want > __navD) {
-    var n = Math.min(want, __navMax) - __navD;
+    var n = want - __navD;
     for (var i = 0; i < n; i++) { __navPush(); }
   } else if (want < __navD) {
     __navDrop(__navD - want);
@@ -7596,9 +7918,27 @@ function __navSync() {
   if (window.Promise) { Promise.resolve().then(run); } else { setTimeout(run, 0); }
 }
 window.addEventListener('popstate', function () {
-  if (__navSkip > 0) { __navSkip--; return; }
-  if (__navD > 0) { __navD--; }
-  try { __navBack(); } catch (e) {}
+  var st = null;
+  try { st = history.state; } catch (e) {}
+  var actual = (st && typeof st.pnav === 'number' && st.pnav > 0) ? st.pnav : 0;
+  if (__navSkip > 0) { __navSkip--; __navD = actual; return; }   /* 우리가 만든 이동 */
+  __navD = actual;
+  var closed = false;
+  try { closed = !!__navBack(); } catch (e) { closed = false; }
+  if (!closed && actual === 0) {
+    /* 첫 화면에서 뒤로가기 — 앱을 바로 끄지 않고 한 번 더 묻는다 */
+    var now = Date.now();
+    if (__navExitAt && now - __navExitAt < 2600) {
+      __navExitAt = 0;
+      try { history.back(); } catch (e) {}   /* 두 번째 누름: 그때 앱을 나간다 */
+      return;
+    }
+    __navExitAt = now;
+    __navD = 1;
+    try { history.pushState({ pnav: 1 }, ''); } catch (e) {}
+    ccToast(T('한 번 더 누르면 앱을 나가요', 'Press back once more to exit'));
+    return;
+  }
   __navSyncNow();
 });
 __navSync();
@@ -7615,7 +7955,8 @@ function __ccOv(id) {
   return !!(e && !e.hidden);
 }
 function __navState() {
-  var n = (screen === 'title') ? 0 : (screen === 'home' ? 1 : (screen === 'setup' ? 2
+  var n = (screen === 'title') ? 0 : (screen === 'home' ? 1
+    : ((screen === 'setup' || screen === 'campaign') ? 2
     : (screen === 'academy' ? (window.__ccAcad ? window.__ccAcad.depth() : 2) : 3)));
   if (__ccOv('setOvl')) { n++; }
   if (__ccOv('themeOvl')) { n++; }
@@ -7626,35 +7967,37 @@ function __navState() {
   return n;
 }
 function __navBack() {
-  if (screen === 'academy' && window.__ccAcad && window.__ccAcad.back()) return;
+  if (screen === 'academy' && window.__ccAcad && window.__ccAcad.back()) return true;
   if (__ccOv('themeOvl')) {
     document.getElementById('themeOvl').hidden = true;
     refreshSetup();
-    return;
+    return true;
   }
   if (__ccOv('promoOvl')) {
     document.getElementById('promoOvl').hidden = true;
     pendingPromo = null;
     sel = -1; selMoves = [];
     renderGame();
-    return;
+    return true;
   }
-  if (__ccOv('leaveOvl')) { document.getElementById('leaveOvl').hidden = true; return; }
+  if (__ccOv('leaveOvl')) { document.getElementById('leaveOvl').hidden = true; return true; }
   if (__ccOv('endOvl')) {
     document.getElementById('endOvl').hidden = true;
     fxStop();
-    return;
+    return true;
   }
   if (__ccOv('legendOvl')) {
     document.getElementById('legendOvl').hidden = true;
     clockHold = false;
     clockLast = nowMs();
-    return;
+    return true;
   }
-  if (__ccOv('setOvl')) { document.getElementById('setOvl').hidden = true; if (clockHold){ clockHold = false; clockLast = nowMs(); } return; }
-  if (screen === 'game') { goHome(); return; }
-  if (screen === 'setup') { showScreen('title'); return; }
-  if (screen === 'home') { showScreen('title'); return; }
+  if (__ccOv('setOvl')) { document.getElementById('setOvl').hidden = true; if (clockHold){ clockHold = false; clockLast = nowMs(); } return true; }
+  if (screen === 'game') { goHome(); return true; }
+  if (screen === 'campaign') { showScreen('home'); return true; }
+  if (screen === 'setup') { showScreen('title'); return true; }
+  if (screen === 'home') { showScreen('title'); return true; }
+  return false;
 }
 ['setOvl', 'themeOvl', 'legendOvl', 'leaveOvl', 'endOvl', 'promoOvl'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['hidden']);
@@ -7706,6 +8049,8 @@ var ACAD = (function () {
     mate2: false,
     cells: [],
     built: false,
+    tab: 0,          /* 허브 탭: 0 코스1 · 1 코스2 */
+    autoTok: 0,      /* 레슨 자동 넘김 취소 토큰 */
     marks: {},
     solvedThis: false
   };
@@ -8082,6 +8427,17 @@ var ACAD = (function () {
     updateNext();
     updateProg();
     render();
+    /* 레슨: 마지막 단계가 아니면 1.5초 뒤 다음 단계로 자동 전환 (그 사이 '다음'을 누르면 바로 넘어간다) */
+    if (A.isLesson && A.step < A.item.steps.length - 1) {
+      var tok = A.autoTok = (A.autoTok || 0) + 1;
+      A.autoT = setTimeout(function () {
+        if (tok !== A.autoTok) return;
+        if (!A.open || A.view !== 'play' || !A.isLesson) return;
+        if (A.phase !== 'done' || A.step >= A.item.steps.length - 1) return;
+        A.step++;
+        loadStep();
+      }, 1500);
+    }
   }
 
   function fail(mv, why) {
@@ -8149,14 +8505,86 @@ var ACAD = (function () {
     hub.innerHTML = '';
     hub.hidden = false;
 
-    /* 코스 1 */
-    var sec1 = document.createElement('div');
-    sec1.className = 'acadsec';
-    var h1 = document.createElement('h2');
-    h1.textContent = T('코스 1 · 기물과 규칙 실전 레슨', 'Course 1 · Piece & rule lessons');
-    sec1.appendChild(h1);
-    var g1 = document.createElement('div');
-    g1.className = 'acadgrid';
+    /* ── ① 이어서 하기 (가장 크게) ── */
+    var nxt = nextStudy();
+    var rs = document.createElement('button');
+    rs.type = 'button';
+    rs.id = 'acadResume';
+    rs.className = 'acadresume' + (nxt ? '' : ' done');
+    var rsi = document.createElement('span'); rsi.className = 'ic'; rsi.textContent = nxt ? '▶' : '🎉';
+    var rst = document.createElement('span'); rst.className = 'tx';
+    var rsb = document.createElement('b');
+    rsb.textContent = nxt ? T('이어서 하기', 'Continue') : T('모든 코스를 마쳤어요', 'Every course is finished');
+    var rss = document.createElement('i');
+    rss.textContent = nxt ? nxt.sub : T('다시 보고 싶은 코스를 골라도 좋아요', 'Pick any course to look again');
+    rst.appendChild(rsb); rst.appendChild(rss);
+    rs.appendChild(rsi); rs.appendChild(rst);
+    if (nxt) {
+      var rsa = document.createElement('span'); rsa.className = 'go'; rsa.textContent = '›';
+      rs.appendChild(rsa);
+      rs.addEventListener('click', function () { nxt.go(); });
+    }
+    hub.appendChild(rs);
+
+    /* ── ② 탭 2개 ── */
+    var tabs = document.createElement('div');
+    tabs.className = 'acadtabs';
+    tabs.setAttribute('role', 'tablist');
+    var nLesson = 0;
+    for (var q = 0; q < DATA.lessons.length; q++) if (isSolved(DATA.lessons[q].id)) nLesson++;
+    var nPuzzle = 0;
+    for (var q2 = 0; q2 < DATA.puzzles.length; q2++) if (isSolved(DATA.puzzles[q2].id)) nPuzzle++;
+    var TABS = [
+      ['코스 1 · 기초 레슨', 'Course 1 · Lessons', nLesson + '/' + DATA.lessons.length],
+      ['코스 2 · 전술 퍼즐', 'Course 2 · Tactics', nPuzzle + '/' + DATA.puzzles.length]
+    ];
+    var tabBtns = [];
+    for (var ti = 0; ti < 2; ti++) {
+      (function (k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'acadtab' + (A.tab === k ? ' on' : '');
+        b.setAttribute('role', 'tab');
+        b.setAttribute('data-tab', String(k));
+        b.setAttribute('aria-selected', A.tab === k ? 'true' : 'false');
+        var t1 = document.createElement('b'); t1.textContent = T(TABS[k][0], TABS[k][1]);
+        var t2 = document.createElement('i'); t2.textContent = TABS[k][2];
+        b.appendChild(t1); b.appendChild(t2);
+        b.addEventListener('click', function () { A.tab = k; paintTabs(); });
+        tabs.appendChild(b);
+        tabBtns.push(b);
+      })(ti);
+    }
+    hub.appendChild(tabs);
+
+    /* ── ③ 지금 탭의 내용만 펼친다 ── */
+    var pane = document.createElement('div');
+    pane.className = 'acadpane';
+    hub.appendChild(pane);
+
+    function paintTabs() {
+      for (var b2 = 0; b2 < tabBtns.length; b2++) {
+        var on = (b2 === A.tab);
+        tabBtns[b2].className = 'acadtab' + (on ? ' on' : '');
+        tabBtns[b2].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      pane.innerHTML = '';
+      if (A.tab === 0) pane.appendChild(buildLessonGrid());
+      else pane.appendChild(buildPuzzleGrid());
+    }
+    paintTabs();
+    updateProg();
+  }
+
+  /* 레슨 12개 그리드 */
+  function buildLessonGrid() {
+    var sec = document.createElement('div');
+    sec.className = 'acadsec';
+    var h = document.createElement('h2');
+    h.textContent = T('기물·규칙을 판에서 직접 익혀요', 'Learn each piece and rule on the board');
+    sec.appendChild(h);
+    var grid = document.createElement('div');
+    grid.className = 'acadgrid';
     for (var i = 0; i < DATA.lessons.length; i++) {
       (function (L, idx) {
         var done = isSolved(L.id);
@@ -8173,20 +8601,22 @@ var ACAD = (function () {
         card.appendChild(ic); card.appendChild(tx);
         if (done) { var ok = document.createElement('span'); ok.className = 'ok'; ok.textContent = '✓'; card.appendChild(ok); }
         card.addEventListener('click', function () { startLesson(idx); });
-        g1.appendChild(card);
+        grid.appendChild(card);
       })(DATA.lessons[i], i);
     }
-    sec1.appendChild(g1);
-    hub.appendChild(sec1);
+    sec.appendChild(grid);
+    return sec;
+  }
 
-    /* 코스 2 */
-    var sec2 = document.createElement('div');
-    sec2.className = 'acadsec';
-    var h2 = document.createElement('h2');
-    h2.textContent = T('코스 2 · 체계적 전술 퍼즐 60', 'Course 2 · 60 tactics puzzles');
-    sec2.appendChild(h2);
-    var g2 = document.createElement('div');
-    g2.className = 'acadgrid';
+  /* 퍼즐 갈래 5개 그리드 */
+  function buildPuzzleGrid() {
+    var sec = document.createElement('div');
+    sec.className = 'acadsec';
+    var h = document.createElement('h2');
+    h.textContent = T('갈래를 고르면 12문제가 이어져요', 'Pick a theme — 12 puzzles each');
+    sec.appendChild(h);
+    var grid = document.createElement('div');
+    grid.className = 'acadgrid';
     for (var c = 0; c < DATA.cats.length; c++) {
       (function (ci) {
         var cat = DATA.cats[ci];
@@ -8209,15 +8639,56 @@ var ACAD = (function () {
         tx.appendChild(b); tx.appendChild(it); tx.appendChild(bar);
         card.appendChild(tx);
         card.addEventListener('click', function () { openCat(ci); });
-        g2.appendChild(card);
+        grid.appendChild(card);
       })(c);
     }
-    sec2.appendChild(g2);
-    hub.appendChild(sec2);
-    updateProg();
+    sec.appendChild(grid);
+    return sec;
   }
 
-  function openCat(c) {
+  /* ── '이어서 하기' 대상 찾기 ──────────────────────────────
+     마지막에 보던 문제가 아직 안 풀렸으면 그것부터,
+     아니면 순서상 첫 번째 미완료 레슨 → 첫 번째 미완료 퍼즐. */
+  function acadLastGet() {
+    try { return JSON.parse(localStorage.getItem('catchess_acad_last') || 'null'); } catch (e) { return null; }
+  }
+  function acadLastSet(o) { try { localStorage.setItem('catchess_acad_last', JSON.stringify(o)); } catch (e) {} }
+
+  function nextStudy() {
+    var lp = acadLastGet();
+    if (lp && lp.kind === 'lesson' && DATA.lessons[lp.idx]) {
+      var L = DATA.lessons[lp.idx];
+      if (!isSolved(L.id)) {
+        return { sub: T('코스 1 · ' + L.ko, 'Course 1 · ' + L.en), go: function () { startLesson(lp.idx); } };
+      }
+    }
+    if (lp && lp.kind === 'puzzle' && lp.cat >= 0) {
+      var pl = puzzleList(lp.cat);
+      var pz = pl[lp.idx];
+      if (pz && !isSolved(pz.id)) {
+        return { sub: T('코스 2 · ' + pz.ko, 'Course 2 · ' + pz.en), go: function () { startPuzzle(lp.cat, lp.idx); } };
+      }
+    }
+    for (var i = 0; i < DATA.lessons.length; i++) {
+      if (!isSolved(DATA.lessons[i].id)) {
+        var Li = DATA.lessons[i];
+        return { sub: T('코스 1 · ' + Li.ko, 'Course 1 · ' + Li.en), go: (function (k) { return function () { startLesson(k); }; })(i) };
+      }
+    }
+    for (var c = 0; c < DATA.cats.length; c++) {
+      var list = puzzleList(c);
+      for (var j = 0; j < list.length; j++) {
+        if (!isSolved(list[j].id)) {
+          var p2 = list[j];
+          return { sub: T('코스 2 · ' + p2.ko, 'Course 2 · ' + p2.en), go: (function (cc, jj) { return function () { startPuzzle(cc, jj); }; })(c, j) };
+        }
+      }
+    }
+    return null;
+  }
+
+function openCat(c) {
+    autoCancel();
     A.cat = c;
     A.view = 'cat';
     var acEl2 = el('academy');
@@ -8255,9 +8726,16 @@ var ACAD = (function () {
     lv.appendChild(head);
     updateProg();
     try { window.scrollTo(0, 0); } catch (e) {}
+    if (typeof __navSync === 'function') __navSync();   /* v38: 하위 화면도 뒤로가기 겹에 반영 */
   }
 
   /* ---------- 레슨 / 퍼즐 시작 ---------- */
+  /* v38: 레슨 정답 뒤 자동으로 다음 단계로 넘어갈 때, 사용자가 먼저 다른 걸 누르면 취소한다 */
+  function autoCancel() {
+    A.autoTok = (A.autoTok || 0) + 1;
+    if (A.autoT) { try { clearTimeout(A.autoT); } catch (e) {} A.autoT = null; }
+  }
+
   function puzzleList(c) {
     var out = [];
     for (var i = 0; i < DATA.puzzles.length; i++) if (DATA.puzzles[i].cat === c) out.push(DATA.puzzles[i]);
@@ -8265,16 +8743,21 @@ var ACAD = (function () {
   }
 
   function startLesson(idx) {
+    autoCancel();
     A.isLesson = true;
     A.item = DATA.lessons[idx];
     A.step = 0;
     A.view = 'play';
     A.cat = -1;
+    A.tab = 0;
+    acadLastSet({ kind: 'lesson', idx: idx });
     showPlay();
     loadStep();
+    if (typeof __navSync === 'function') __navSync();
   }
 
   function loadStep() {
+    autoCancel();
     var step = A.item.steps[A.step];
     A.start = parseFen(step.fen);
     A.st = A.start;
@@ -8296,6 +8779,9 @@ var ACAD = (function () {
     var list = puzzleList(c);
     var pz = list[idx];
     if (!pz) return;
+    autoCancel();
+    acadLastSet({ kind: 'puzzle', cat: c, idx: idx });
+    A.tab = 1;
     A.isLesson = false;
     A.item = pz;
     A.cat = c;
@@ -8313,6 +8799,7 @@ var ACAD = (function () {
     updateNext();
     render();
     fitBoard();
+    if (typeof __navSync === 'function') __navSync();
   }
 
   function renderPlayHead() {
@@ -8391,6 +8878,7 @@ var ACAD = (function () {
   }
 
   function doNext() {
+    autoCancel();
     if (A.phase !== 'done') return;
     if (A.isLesson) {
       if (A.step < A.item.steps.length - 1) {
@@ -8415,12 +8903,14 @@ var ACAD = (function () {
   }
 
   function showHub() {
+    autoCancel();
     A.view = 'hub';
     A.item = null;
     el('acadPlayView').hidden = true;
     el('acadListView').hidden = true;
     renderHub();
     try { window.scrollTo(0, 0); } catch (e) {}
+    if (typeof __navSync === 'function') __navSync();
   }
 
   /* ---------- 화면 열기/닫기 ---------- */
@@ -8477,7 +8967,8 @@ var ACAD = (function () {
   /* ---------- 뒤로가기 ---------- */
   function depth() {
     if (!A.open) return 2;
-    if (A.view === 'play') return 4;
+    /* 레슨은 허브에서 바로 들어가므로 겹이 하나 적다 (허브 → 레슨 = 3) */
+    if (A.view === 'play') return (A.isLesson ? 3 : 4);
     if (A.view === 'cat') return 3;
     return 2;
   }
@@ -8592,6 +9083,212 @@ var ACAD = (function () {
 })();
 window.__ccAcad = ACAD;
 
+
+/* ==============================================================
+   🏆 13단계 왕국 도장깨기 (cat-chess v38)
+   · 내가 고르는 냥이·판 색·친구 대전·2인 대전·자유 AI 대전은
+     처음부터 100% 열려 있다.
+   · 이 모드에서만 1단계(삼색이)부터 차례로 이겨야 다음 AI 왕국이 열린다.
+   · 도장은 localStorage['catchess_campaign_v1'] 에만 따로 저장한다.
+   ============================================================== */
+var CAMP_KEY = 'catchess_campaign_v1';
+var CAMP_STAGES = [
+  {n:1,  id:'calico',       lv:'s1',  tier:0},   /* 입문 */
+  {n:2,  id:'cheese',       lv:'s2',  tier:0},
+  {n:3,  id:'mackerel',     lv:'s3',  tier:0},
+  {n:4,  id:'scottishfold', lv:'s4',  tier:1},   /* 초급 */
+  {n:5,  id:'ameshort',     lv:'s5',  tier:1},
+  {n:6,  id:'tuxedo',       lv:'s6',  tier:1},
+  {n:7,  id:'angora',       lv:'s7',  tier:2},   /* 중급 */
+  {n:8,  id:'ragdoll',      lv:'s8',  tier:2},
+  {n:9,  id:'persian',      lv:'s9',  tier:2},
+  {n:10, id:'abyssinian',   lv:'s10', tier:3},   /* 상급 */
+  {n:11, id:'bengal',       lv:'s11', tier:3},
+  {n:12, id:'blackcat',     lv:'s12', tier:3},
+  {n:13, id:'dust',         lv:'s13', tier:4}    /* 최종 보스 */
+];
+var CAMP_TIER = [['입문', 'Novice'], ['초급', 'Beginner'], ['중급', 'Intermediate'],
+                 ['상급', 'Advanced'], ['최종 보스', 'Final boss']];
+var campaign = 0;              /* 지금 도전 중인 단계 (0 = 자유 대전) */
+
+function campTierName(t){ return T(CAMP_TIER[t][0], CAMP_TIER[t][1]); }
+function campProg(){
+  try {
+    var o = JSON.parse(localStorage.getItem(CAMP_KEY) || '{}');
+    if (!o || typeof o !== 'object') o = {};
+    if (!o.clear || typeof o.clear !== 'object') o.clear = {};
+    return o;
+  } catch (e) { return { clear: {} }; }
+}
+function campSave(o){ try { localStorage.setItem(CAMP_KEY, JSON.stringify(o)); } catch (e) {} }
+function campCleared(n){ return !!campProg().clear[n]; }
+function campUnlocked(n){ return n <= 1 || campCleared(n - 1); }
+function campCount(){
+  var o = campProg(), c = 0;
+  for (var i = 1; i <= CAMP_STAGES.length; i++) if (o.clear[i]) c++;
+  return c;
+}
+function campMarkClear(n){
+  var o = campProg();
+  if (!o.clear[n]){ o.clear[n] = Date.now(); o.last = n; campSave(o); }
+}
+/* 아직 못 이긴 첫 단계 (모두 이겼으면 13) */
+function campNext(){
+  for (var i = 1; i <= CAMP_STAGES.length; i++) if (!campCleared(i)) return i;
+  return CAMP_STAGES.length;
+}
+function campHome(){
+  var sub = document.getElementById('homeCampSub');
+  var pill = document.getElementById('homeCampPill');
+  var c = campCount();
+  if (pill) pill.textContent = c + '/' + CAMP_STAGES.length;
+  if (sub){
+    var n = campNext();
+    var b = breedById(CAMP_STAGES[n - 1].id);
+    sub.textContent = (c >= CAMP_STAGES.length)
+      ? T('13단계 완전 정복 · 왕관 ' + c + '개', 'All 13 cleared · ' + c + ' crowns')
+      : T(n + '단계 · ' + b.short + '부터', 'Stage ' + n + ' · ' + b.short);
+  }
+}
+function campRender(){
+  var grid = document.getElementById('campGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var prog = campProg();
+  var next = campNext();
+  for (var i = 0; i < CAMP_STAGES.length; i++){
+    (function (stg) {
+      var b = breedById(stg.id);
+      var open = campUnlocked(stg.n);
+      var done = !!prog.clear[stg.n];
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ccard'
+        + (open ? '' : ' lock')
+        + (done ? ' clear' : '')
+        + (!done && open && stg.n === next ? ' now' : '')
+        + (stg.tier === 4 ? ' boss' : '');
+      card.setAttribute('data-stage', String(stg.n));
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('aria-label', stg.n + T('단계 ', ' ') + b.short + ' — '
+        + (done ? T('클리어', 'cleared') : (open ? T('도전 가능', 'ready') : T('잠김', 'locked'))));
+      if (!open) card.disabled = true;
+
+      var num = document.createElement('span');
+      num.className = 'cn';
+      num.textContent = String(stg.n);
+      card.appendChild(num);
+
+      var face = document.createElement('span');
+      face.className = 'cf';
+      var pc = document.createElement('div');
+      pc.className = 'pc b';
+      pc.setAttribute('data-t', 'k');
+      pc.setAttribute('aria-hidden', 'true');
+      pieceBg(pc, stg.id, 'k', 'b');
+      face.appendChild(pc);
+      card.appendChild(face);
+
+      var nm = document.createElement('span');
+      nm.className = 'cnm';
+      nm.textContent = b.short;
+      card.appendChild(nm);
+
+      var tr = document.createElement('span');
+      tr.className = 'ctr';
+      tr.textContent = campTierName(stg.tier);
+      card.appendChild(tr);
+
+      var st = document.createElement('span');
+      st.className = 'cst';
+      st.textContent = done ? T('👑 클리어', '👑 Cleared') : (open ? T('도전', 'Play') : T('잠김', 'Locked'));
+      card.appendChild(st);
+
+      grid.appendChild(card);
+    })(CAMP_STAGES[i]);
+  }
+  var c = campCount();
+  var cnt = document.getElementById('campCount');
+  if (cnt) cnt.textContent = c + '/' + CAMP_STAGES.length;
+  var nx = document.getElementById('campNext');
+  var face = document.getElementById('campFace');
+  var goal = document.getElementById('campGoal');
+  var n = campNext();
+  var nb = breedById(CAMP_STAGES[n - 1].id);
+  if (face) pieceBg(face, CAMP_STAGES[n - 1].id, 'k', 'b');
+  if (nx) nx.textContent = (c >= CAMP_STAGES.length)
+    ? T('13단계 완전 정복!', 'All 13 stages cleared!')
+    : T(n + '단계 · ' + nb.short + ' (' + campTierName(CAMP_STAGES[n - 1].tier) + ')',
+        'Stage ' + n + ' · ' + nb.short + ' (' + campTierName(CAMP_STAGES[n - 1].tier) + ')');
+  if (goal) goal.textContent = (c >= CAMP_STAGES.length)
+    ? T('13마리 왕국을 모두 이겼어요 · 왕관 ' + c + '개', 'You beat all 13 kingdoms · ' + c + ' crowns')
+    : T('이기면 다음 왕국이 열려요 · ' + (c + 1) + '/' + CAMP_STAGES.length + ' 도전 중',
+        'Win to unlock the next kingdom · ' + (c + 1) + ' of ' + CAMP_STAGES.length);
+  var sub = document.getElementById('campSub');
+  if (sub) sub.textContent = T('1단계부터 차례로 이겨요', 'Clear the stages one by one');
+  var crest = document.getElementById('campKing');
+  if (crest) pieceBg(crest, playerBreed, 'k', 'w');
+}
+function campOpen(){
+  campaign = 0;
+  campRender();
+  showScreen('campaign');
+  applyLangToDom();
+}
+function startStage(n){
+  var stg = null;
+  for (var i = 0; i < CAMP_STAGES.length; i++) if (CAMP_STAGES[i].n === n) stg = CAMP_STAGES[i];
+  if (!stg) return false;
+  if (!campUnlocked(n)){
+    ccToast(T('이전 단계를 먼저 이겨야 열려요', 'Clear the previous stage first'));
+    return false;
+  }
+  campaign = n;
+  mode = 'ai';
+  diff = stg.lv;
+  opponent = stg.id;
+  myColor = 'w';
+  flip = false;
+  timerPick = 'none';
+  lsSet('catchess_opponent', opponent);
+  lsSet('catchess_mode', 'ai');
+  sfx('tap');
+  startGame();
+  return true;
+}
+function campReset(){
+  try { localStorage.removeItem(CAMP_KEY); } catch (e) {}
+  campRender();
+  campHome();
+  ccToast(T('도전 기록을 지웠어요 · 1단계부터 다시', 'Stage progress cleared — back to stage 1'));
+}
+function ccToast(msg){
+  var el = document.getElementById('ccToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'cctoast on';
+  clearTimeout(ccToast._t);
+  ccToast._t = setTimeout(function(){ el.className = 'cctoast'; el.textContent = ''; }, 1900);
+}
+(function campInit(){
+  var grid = document.getElementById('campGrid');
+  if (grid){
+    grid.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && t !== grid && !t.getAttribute('data-stage')) t = t.parentNode;
+      if (!t || t === grid) return;
+      var n = parseInt(t.getAttribute('data-stage'), 10);
+      if (n > 0 && !t.disabled) startStage(n);
+    });
+  }
+  var hb = document.getElementById('homeCamp');
+  if (hb) hb.addEventListener('click', function(){ sfx('tap'); campOpen(); });
+  var cb = document.getElementById('campBack');
+  if (cb) cb.addEventListener('click', function(){ sfx('tap'); showScreen('home'); });
+  var rb = document.getElementById('campReset');
+  if (rb) rb.addEventListener('click', function(){ sfx('tap'); campReset(); });
+  campHome();
+})();
 
 /* 테스트 · 진단용 */
 window.__diag = function(){
