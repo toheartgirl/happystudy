@@ -8140,6 +8140,29 @@ renderWrong();
 renderWrongBadge();
 showPanel('setup');
 
+/* ================= 공부방에서 들어오기 (?from=study&go=textbook&tier=g12&subj=math) ================= */
+function applyEntryFromStudy(){
+  var q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+  if(q.get('from') !== 'study') return;
+  try{ enterApp(); }catch(e){}
+  var tierMap = { g12: '초1~2', g34: '초3~4', g56: '초5~6', '초1~2': '초1~2', '초3~4': '초3~4', '초5~6': '초5~6' };
+  var subjMap = { math: '수학', korean: '국어', social: '사회·역사', science: '과학' };
+  var go = q.get('go') || 'textbook';
+  if(go === 'textbook'){
+    var t = tierMap[q.get('tier')]; var sb = subjMap[q.get('subj')];
+    if(t){ TBM.tier = t; }
+    if(sb){ TBM.subj = sb; }
+    renderTbChips(); renderTerms();
+    setTab('textbook');
+  } else if(go === 'hanja' || go === 'page-hanja'){ setTab('hanja'); }
+  else { setTab(go); }
+  var back = document.createElement('a');
+  back.id = 'studyBack'; back.href = '/happystudy/elementary/'; back.textContent = '← 초등 공부방으로';
+  back.style.cssText = 'position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:120;padding:8px 12px;border-radius:999px;background:#3B2416;color:#FFF3E0;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)';
+  document.body.appendChild(back);
+}
+try{ applyEntryFromStudy(); }catch(e){}
+
 /* 다른 탭의 발음 버튼이 겹치지 않도록 한 번만 재생 */
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch (e) {} });
 

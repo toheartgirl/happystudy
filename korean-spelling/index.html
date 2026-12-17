@@ -2523,6 +2523,32 @@ paintRules();
 paintHome();
 rInit();
 
+/* ===================== 공부방에서 들어오기 (?from=study&tab=dictation&lv=e12) ===================== */
+function applyEntryFromStudy(){
+  var q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+  if(q.get('from') !== 'study') return;
+  var ts = document.getElementById('titleScreen');
+  if(ts){ ts.classList.add('gone'); }
+  document.body.classList.remove('ts-on');
+  var tab = q.get('tab');
+  if(tab === 'quiz'){ setQuizMode('normal'); switchTab('quiz'); }
+  else if(tab === 'dictation'){ switchTab('dictation'); }
+  else if(tab === 'rules'){ switchTab('rules'); }
+  else if(tab === 'wrong'){ switchTab('wrong'); }
+  else { switchTab('home'); }
+  var lv = q.get('lv');
+  if(lv){
+    for(var i = 0; i < DICT.levels.length; i++){
+      if(DICT.levels[i].key === lv){ state.level = i; state.idx = 0; paintDict(); break; }
+    }
+  }
+  var back = document.createElement('a');
+  back.id = 'studyBack'; back.href = '/happystudy/elementary/'; back.textContent = '← 초등 공부방으로';
+  back.style.cssText = 'position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:80;padding:8px 12px;border-radius:999px;background:#3B2416;color:#FFF3E0;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)';
+  document.body.appendChild(back);
+}
+try{ applyEntryFromStudy(); }catch(e){}
+
 /* 검증용 훅 — window.__KSRACE_DEBUG__ 를 켰을 때만 열린다(사용자에게는 없음) */
 try{
   if(window.__KSRACE_DEBUG__) window.KSRACE = { state: RACE, launch: rLaunch, exit: rExit, answer: rAnswer, gates: function(){ return RACE.gates; } };

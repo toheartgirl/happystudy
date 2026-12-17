@@ -9162,6 +9162,29 @@ function applyChallengeFromUrl(){
   return did;
 }
 
+/* 공부방에서 들어오기 (?from=study&k=mul&lv=low&g=2&course=50) — 그 종류·난이도로 맞추고 바로 홈으로 */
+function applyEntryFromStudy(){
+  var q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ return false; }
+  if(q.get('from') !== 'study') return false;
+  var k = q.get('k'), lv = q.get('lv'), co = q.get('course');
+  var okKind = false, okLv = false;
+  for(var i=0;i<PG.KINDS.length;i++) if(PG.KINDS[i].id === k) okKind = true;
+  for(var j=0;j<PG.LEVELS.length;j++) if(PG.LEVELS[j].id === lv) okLv = true;
+  if(okKind){ CFG.kind = k; saveCfg('kind'); }
+  if(okLv){ CFG.level = lv; saveCfg('level'); }
+  if(co === '100' || co === 'time60' || co === '50'){ CFG.course = co; saveCfg('course'); }
+  try{ paintModeSeg(); paintPaceRow(); buildHome(); }catch(e){}
+  try{
+    var back = document.createElement('a');
+    back.id = 'studyBack'; back.href = '/happystudy/elementary/'; back.textContent = '← 초등 공부방으로';
+    back.style.cssText = 'position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:9999;padding:8px 12px;border-radius:999px;background:#3B2416;color:#FFF3E0;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)';
+    document.body.appendChild(back);
+  }catch(e){}
+  setTimeout(function(){ try{ enterGame(); }catch(e){} }, 40);
+  return true;
+}
+
 /* ================================================================
    v34 자동 저장 · 이어하기 — 피클 미니앱 안에서 폰 뒤로가기로 앱이 닫혀도
    진행(모드·차·게이트·문제·맞춘 수·콤보·보너스·오답·경과 시간)을 그대로 이어간다.
@@ -14966,6 +14989,7 @@ function init(){
   /* v34: 도전 링크(?code=…&pace=…) — 열자마자 같은 문제 + 상대 기록 페이스메이커로 세팅 */
   try{ if(applyChallengeFromUrl()){ paintModeSeg(); paintPaceRow(); buildHome(); } }catch(e){}
   try{ paintPaceRow(); }catch(e){}
+  try{ applyEntryFromStudy(); }catch(e){}
   requestAnimationFrame(loop);
 }
 
