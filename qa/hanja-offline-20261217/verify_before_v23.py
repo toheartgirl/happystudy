@@ -18,8 +18,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 APP = pathlib.Path('/workspace/work/happystudy/hanja-chinese')
 SERVE = pathlib.Path('/workspace/work/hanja-sw-test/root')
 OLD_SW = pathlib.Path('/workspace/work/backup/hanja-sw-v23-20261217/sw.js')
-SW22 = HERE / '_old-v22-sw.js'
-NEWSW = HERE / '_new-sw.js'
+TMP = pathlib.Path('/workspace/work/hanja-sw-test')
+TMP.mkdir(parents=True, exist_ok=True)
+SW22 = TMP / '_old-v22-sw.js'
+NEWSW = TMP / '_new-sw.js'
 NEWSW.write_bytes((APP / 'sw.js').read_bytes())   # 지금 공개본(v24) 스냅숏 — 끝나고 되돌린다
 SW22.write_text(OLD_SW.read_text(encoding='utf-8').replace('hanja-chinese-v23', 'hanja-chinese-v22'), encoding='utf-8')
 OUT = HERE / 'shots'

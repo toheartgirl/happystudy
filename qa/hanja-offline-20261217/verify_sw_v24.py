@@ -38,7 +38,9 @@ ORIGIN = f'http://127.0.0.1:{PORT}'
 BASE = ORIGIN + '/happystudy/hanja-chinese/'
 OLD_CACHE = 'hanja-chinese-v23'
 NEW_CACHE = 'hanja-chinese-v24'
-NEW_SW = HERE / '_new-sw.js'          # 실행 중 v24 sw.js 스냅숏(공개본을 그대로 쓴다)
+TMP = pathlib.Path('/workspace/work/hanja-sw-test')          # 임시 파일은 저장소 밖에
+TMP.mkdir(parents=True, exist_ok=True)
+NEW_SW = TMP / '_new-sw.js'          # 실행 중 v24 sw.js 스냅숏(공개본을 그대로 쓴다)
 NEW_SW.write_bytes((APP / 'sw.js').read_bytes())
 
 REQ = []          # (path, bytes)
