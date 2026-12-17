@@ -12883,10 +12883,20 @@ C.classify = function (items, aLabel, bLabel, aCount) {
 };
 
 /* ---------- 30. 쌓기 / 분수 조각 합치기 등 보조 ---------- */
+/* 글자 폭을 어림해 상자 안에 들어가도록 크기를 줄인다 (v10) */
+function cPick(txt, max, base, min) {
+  var units = 0;
+  for (var i = 0; i < txt.length; i++) {
+    var c = txt.charCodeAt(i);
+    units += (c > 0x1100 ? 1.0 : 0.56);
+  }
+  var size = Math.floor(max / Math.max(1, units));
+  return Math.max(min, Math.min(base, size));
+}
 C.big = function (txt, sub, color) {
-  var out = '<rect x="40" y="62" width="240" height="76" rx="22" fill="' + (color || CC.cream) + '" stroke="' + CC.orange + '" stroke-width="2.4" class="a-pop"/>';
-  out += cCx(160, 112, txt, 34, CC.ink, 't a-pop', 0.15);
-  if (sub) out += cH(sub, 172, 13, CC.teal, 0.5);
+  var out = '<rect x="24" y="62" width="272" height="76" rx="22" fill="' + (color || CC.cream) + '" stroke="' + CC.orange + '" stroke-width="2.4" class="a-pop"/>';
+  out += cCx(160, 112, txt, cPick(txt, 244, 34, 15), CC.ink, 't a-pop', 0.15);
+  if (sub) out += cCx(160, 172, sub, cPick(sub, 244, 13, 10), CC.teal, 'ts a-fade', 0.5);
   return cSvg(out);
 };
 
