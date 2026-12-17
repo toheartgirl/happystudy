@@ -672,7 +672,7 @@ h1 em{
 .rtChip.new{background:linear-gradient(135deg,rgba(255,201,60,.3),rgba(255,46,126,.22));border-color:#ffd166;color:#fff;
   animation:rtPulse 1.2s ease-out 2}
 @keyframes rtPulse{0%{transform:scale(.9)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
-.rUnlock{display:none;margin:9px 0 0;padding:8px 11px;border-radius:12px;text-align:left;font-size:11.5px;font-weight:800;line-height:1.5;color:#fff;
+.rUnlock{display:none;margin:6px 0 0;padding:6px 9px;border-radius:11px;text-align:left;font-size:11px;font-weight:800;line-height:1.4;color:#fff;
   background:linear-gradient(120deg,rgba(255,201,60,.24),rgba(255,46,126,.16));border:1px solid rgba(255,209,102,.6)}
 .rUnlock.on{display:block}
 .rUnlock b{color:#ffe066}
@@ -756,10 +756,10 @@ h1 em{
 .rule b{color:#d9cff2}
 
 /* ---------- result ---------- */
-#result{align-items:center;justify-content:flex-start;padding:calc(var(--adH) + 16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+#result{align-items:center;justify-content:flex-start;padding:calc(var(--adH) + 12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 .rcard{margin:auto 0}
 .rcard{
-  width:100%;max-width:420px;border-radius:22px;padding:18px 16px 16px;text-align:center;
+  width:100%;max-width:420px;border-radius:22px;padding:14px 14px 12px;text-align:center;
   background:linear-gradient(180deg,rgba(46,24,80,.97),rgba(13,8,26,.98));
   border:1px solid rgba(255,255,255,.15);
   box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.13);
@@ -767,29 +767,39 @@ h1 em{
 }
 @keyframes rIn{0%{transform:translateY(18px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
 .rflag{font-size:11px;letter-spacing:3px;font-family:'Barlow Condensed',sans-serif;color:#ffb3cd}
-.rtitle{font-family:'Black Han Sans',sans-serif;font-size:26px;letter-spacing:-.6px;margin:2px 0 8px}
-.rnet{font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:800;letter-spacing:-2px;line-height:1;
+/* v44: 라벨이 비어 있으면 자리도 차지하지 않는다 — 결과창의 '결승선/FINISH LINE' 중복 제거 */
+.rflag:empty{display:none}
+.rtitle{font-family:'Black Han Sans',sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1.15;margin:0 0 6px}
+.rnet{font-family:'JetBrains Mono',monospace;font-size:40px;font-weight:800;letter-spacing:-2px;line-height:1;
   background:linear-gradient(180deg,#fff,#ffd166 60%,#ff8a3d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.rnetLab{font-size:10px;letter-spacing:2px;color:#a79ec6;margin-top:2px}
-.rrows{margin:13px 0 4px;display:flex;flex-direction:column;gap:5px}
-.rrow{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
-.rrow span{color:#a79ec6}
-.rrow b{font-family:'JetBrains Mono',monospace;font-size:13px}
+.rnetLab{font-size:9.5px;letter-spacing:1.8px;color:#a79ec6;margin-top:1px}
+/* v44: 세로 5줄 → 3열 타일 그리드 — 5개면 3+2, 4개면 2+2(.n4)로 폭을 채운다 */
+.rrows{margin:10px 0 3px;display:flex;flex-wrap:wrap;gap:5px}
+.rrow{flex:1 1 calc(33.333% - 4px);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:4px;border-radius:10px;background:rgba(255,255,255,.055);text-align:center}
+.rrow span{max-width:100%;font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1.15;color:#a79ec6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow b{max-width:100%;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:-.2px;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TIME 60은 4칸 — 3+1 대신 2+2로 고르게 */
+.rrows.n4 .rrow{flex:1 1 calc(50% - 3px)}
 .rrow b.up{color:#6dffbf}
-.rankLine{margin:10px 0 0;font-size:13px;font-weight:800;color:#ffe066}
+.rankLine{margin:7px 0 0;font-size:12.5px;font-weight:800;color:#ffe066}
 .rnet small{font-size:16px;font-weight:800;letter-spacing:2px;margin-left:8px;vertical-align:7px}
-.rNote{display:none;margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.1px;line-height:1.5;color:#b6acd4}
+.rNote{display:none;margin:5px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.1px;line-height:1.5;color:#b6acd4}
 .rNote.on{display:block}
 
 /* ---------- 결과: 틀린 문제 복습 ---------- */
-.rev{margin:11px 0 2px;border-radius:14px;overflow:hidden;text-align:left;
+.rev{margin:8px 0 2px;border-radius:12px;overflow:hidden;text-align:left;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13)}
-.revBtn{display:flex;align-items:center;gap:7px;width:100%;padding:10px 12px;background:none;
-  font-size:12.5px;font-weight:800;color:#ffe3ee;letter-spacing:-.2px;text-align:left}
-.revBtn .rvN{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:1px 7px;border-radius:8px;color:#fff;
+.revBtn{display:flex;align-items:center;gap:7px;width:100%;padding:8px 10px;background:none;
+  font-size:12px;font-weight:800;color:#ffe3ee;letter-spacing:-.2px;text-align:left}
+.revBtn .rvN{font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 6px;border-radius:7px;color:#fff;
   background:linear-gradient(180deg,#ff4f9b,#c1106a);box-shadow:0 2px 0 rgba(90,0,40,.5)}
 .revBtn .rvN.zero{background:linear-gradient(180deg,#4df0ad,#0d8b62);color:#02271d;box-shadow:0 2px 0 rgba(0,60,40,.4)}
-.revBtn i{margin-left:auto;font-style:normal;font-size:9.5px;color:#b6acd4;transition:transform .18s}
+.revBtn i{margin-left:auto;font-style:normal;font-size:11px;line-height:1;color:#b6acd4;transition:transform .18s}
+/* 개수 배지가 비면 알약 모양도 남기지 않는다(0개일 때 제목에 이미 들어 있음) */
+.revBtn .rvN:empty{display:none}
 .rev.open .revBtn i{transform:rotate(180deg)}
 .revList{display:none;max-height:212px;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 9px}
 .rev.open .revList{display:block}
@@ -806,8 +816,8 @@ h1 em{
 .rvt{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#ffd166;
   background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.4);border-radius:6px;padding:0 4px;margin-left:5px;flex:none}
 .rvEmpty{padding:11px 8px 3px;text-align:center;font-size:12.5px;font-weight:800;color:#8dffd0}
-.rbtns{display:flex;gap:8px;margin-top:14px}
-.rbtns .big{font-size:16px;padding:13px 12px;box-shadow:0 5px 0 #5c0634,inset 0 1px 0 rgba(255,255,255,.3)}
+.rbtns{display:flex;gap:8px;margin-top:10px}
+.rbtns .big{font-size:15px;padding:11px 12px;box-shadow:0 5px 0 #5c0634,inset 0 1px 0 rgba(255,255,255,.3)}
 
 /* ---------- leaderboard ---------- */
 #board .wrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
@@ -1075,10 +1085,10 @@ body.paceMode #paceChip{display:inline-flex}
 #paceChip.ahead b{color:#7bffb0}
 #paceChip.behind b{color:#ff9a8a}
 /* 기록 카드의 도전 코드 */
-.rChal{margin-top:10px;padding:9px 11px;border-radius:14px;background:rgba(255,190,80,.09);border:1px solid rgba(255,190,80,.32)}
-.rChal .rcHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;color:#ffd9a0}
-.rChal .rcHead b{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2.5px;color:#fff;text-shadow:0 0 12px rgba(255,190,80,.45)}
-.chalBtn{width:100%;margin-top:8px;padding:10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffd88a,#ffb02e);border:1px solid rgba(255,222,155,.75);box-shadow:0 4px 14px rgba(255,170,40,.26)}
+.rChal{margin-top:7px;padding:7px 9px;border-radius:12px;background:rgba(255,190,80,.09);border:1px solid rgba(255,190,80,.32)}
+.rChal .rcHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;font-weight:800;color:#ffd9a0}
+.rChal .rcHead b{font-family:'JetBrains Mono',monospace;font-size:14.5px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px rgba(255,190,80,.45)}
+.chalBtn{width:100%;margin-top:6px;padding:8px;border-radius:10px;font-size:12px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffd88a,#ffb02e);border:1px solid rgba(255,222,155,.75);box-shadow:0 4px 14px rgba(255,170,40,.26)}
 .chalBtn:active{transform:translateY(1px)}
 #rShareNote{display:none;margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(0,0,0,.36);
   border:1px dashed rgba(255,190,80,.5);font-size:10.5px;font-weight:700;color:#ffe9c4;line-height:1.5;
@@ -1678,7 +1688,7 @@ body.friendRace #pauseBtn{display:none}
 
 <div id="result" class="screen">
   <div class="rcard">
-    <div class="rflag" id="rFlag">FINISH LINE</div>
+    <div class="rflag" id="rFlag"></div>
     <div class="rNewRec" id="rNewRec">🏆 NEW RECORD!</div>
     <div class="rtitle" id="rTitle">🏁 결승선 통과!</div>
     <div id="rFr" aria-hidden="true">
@@ -1687,7 +1697,7 @@ body.friendRace #pauseBtn{display:none}
     </div>
     <div class="rnet" id="rNet">0:00.0</div>
     <div class="rnetLab" id="rNetLab">최종 기록 (주행 + 오답 − 콤보 보너스)</div>
-    <div class="rrows">
+    <div class="rrows" id="rRows">
       <div class="rrow"><span id="rLab1">주행 시간</span><b id="rElapsed">0:00.0</b></div>
       <div class="rrow"><span id="rLab2">Wrong Penalty</span><b id="rPen" style="color:#ff8fa8">0 wrong · +0s</b></div>
       <div class="rrow" id="rRowBonus"><span id="rBonusLab">Combo Bonus</span><b id="rBonus" class="up">−0s</b></div>
@@ -1703,8 +1713,8 @@ body.friendRace #pauseBtn{display:none}
     </div>
     <div class="rNote" id="rNote"></div>
     <div class="rev" id="rev">
-      <button class="revBtn" id="revToggle" aria-expanded="true">
-        <span id="revTitle">틀린 문제 다시 보기</span><span class="rvN" id="revN">0</span><i>▲</i>
+      <button class="revBtn" id="revToggle" aria-expanded="false">
+        <span id="revTitle">틀린 문제</span><span class="rvN" id="revN">0개</span><i>▾</i>
       </button>
       <div class="revList" id="revList"></div>
     </div>
@@ -1712,7 +1722,7 @@ body.friendRace #pauseBtn{display:none}
       <button class="big" id="retryBtn">한 번 더</button>
       <button class="ghost" id="rBoardBtn">순위표</button>
     </div>
-    <button class="ghost sm" id="rHomeBtn" style="width:100%;margin-top:8px">로비로</button>
+    <button class="ghost sm" id="rHomeBtn" style="width:100%;margin-top:6px">로비로</button>
   </div>
 </div>
 
@@ -1938,7 +1948,8 @@ var DICT={
   /* ---------- 오답 복습 ---------- */
   rev_sheet_title:['📝 REVIEW','📝 오답 복습'],
   rev_sheet_aria:['Wrong Answer Review','오답 복습'],
-  rev_title:['Wrong Answer Review','틀린 문제 다시 보기'],
+  rev_title:['Wrong answers','틀린 문제'],
+  rev_n:['{1}','{1}개'],
   rev_perfect:['Perfect! 0 wrong answers!','완벽해요! 틀린 문제 0개!'],
   rev_empty_round:['🎉 You got every answer right this run!','🎉 이번 판은 전부 맞혔어요!'],
   rev_empty_saved:['No wrong answers in your last race','최근 레이스 틀린 문제가 없어요'],
@@ -9276,12 +9287,13 @@ function resumeRace(d){
 /* 결과 카드를 기본(HALF·FULL) 모양으로 되돌린다 — 타임어택 결과와 같은 카드를 쓴다 */
 function resetResultCard(){
   var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
-  set('rFlag',T('res_flag_finish'));
+  set('rFlag','');   /* v44: 제목 위 작은 결승선 라벨 없음 */
   set('rTitle',T('res_title'));
   set('rNetLab',T('res_net_lab'));
   set('rLab1',T('res_lab_drive'));
   set('rLab2',T('res_lab_pen'));
   var rb=$('#rRowBonus'); if(rb) rb.style.display='';
+  var rr=$('#rRows'); if(rr) rr.classList.remove('n4');
   var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
   /* v34: 도전 코드 · 도전장 */
   var rc=$('#rCode'); if(rc) rc.textContent=S.code||'------';
@@ -9369,7 +9381,7 @@ function showResultTime60(repaint){
   var passed=S.finalGates||0;
   var wrongs=S.finalWrongs||0;
   var cut=Math.round((S.timeCut||0)*10)/10;
-  $('#rFlag').textContent=courseLabel('time60');
+  var rfl=$('#rFlag'); if(rfl) rfl.textContent=courseLabel('time60');   /* v44: TIME 모드에서만 코스 라벨 */
   $('#rTitle').textContent=tf('res_t60_title',passed);
   $('#rNet').innerHTML=passed+'<small>'+esc(T('res_t60_unit'))+'</small>';
   $('#rNetLab').textContent=clearedTxt(passed);
@@ -9378,6 +9390,7 @@ function showResultTime60(repaint){
   $('#rLab2').textContent=T('res_t60_lab_pen');
   $('#rPen').textContent=wrongs? tf('res_t60_pen',wrongs,cut) : T('res_t60_pen_zero');
   $('#rRowBonus').style.display='none';
+  var rr=$('#rRows'); if(rr) rr.classList.add('n4');   /* v44: 4칸은 2+2 */
   $('#rCombo').textContent=tf('res_streak',S.bestCombo||0);
   $('#rStops').textContent=tf('res_times',S.stops||0);
 
@@ -9444,15 +9457,17 @@ function renderReview(){
   if(!wrap||!list) return;
   var log=(S.wrongLog||[]).slice();
   log.sort(function(a,b){ return a.g-b.g; });
+  /* v44: 기본은 접힘 — 오답이 많아도 아래 버튼이 화면 밖으로 밀리지 않는다 */
+  wrap.classList.remove('open');
+  if(tg) tg.setAttribute('aria-expanded','false');
   if(!log.length){
-    wrap.classList.add('open');
+
     if(title) title.textContent=T('rev_perfect');
-    if(nEl){ nEl.textContent='0'; nEl.classList.add('zero'); }
-    if(tg) tg.setAttribute('aria-expanded','true');
+    if(nEl){ nEl.textContent=''; nEl.classList.add('zero'); }
     list.innerHTML='<div class="rvEmpty">'+esc(T('rev_empty_round'))+'</div>';
     return;
   }
-  if(nEl){ nEl.textContent=String(log.length); nEl.classList.remove('zero'); }
+  if(nEl){ nEl.textContent=tf('rev_n',log.length); nEl.classList.remove('zero'); }
   if(title) title.textContent=T('rev_title');
   var html='';
   for(var i=0;i<log.length;i++){
@@ -9464,8 +9479,7 @@ function renderReview(){
       + '</div>';
   }
   list.innerHTML=html;
-  wrap.classList.add('open');
-  if(tg) tg.setAttribute('aria-expanded','true');
+
 }
 
 /* ---------- 시트 열기/닫기 ---------- */
