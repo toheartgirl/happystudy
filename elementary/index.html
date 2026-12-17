@@ -8586,6 +8586,27 @@ function g5FracBar(parts, shaded, w, h) {
   }
   return out;
 }
+/* 두 분수를 막대그림으로 나란히 보여 준다 */
+function g5FracVis(a, b) {
+  var w = 150, h = 24;
+  var out =
+    '<g transform="translate(16,12)">' + g5FracBar(a[1], a[0], w, h) + '</g>' + g5Txt(176, 30, a[0] + '/' + a[1], 12, 'start') +
+    '<g transform="translate(16,52)">' + g5FracBar(b[1], b[0], w, h) + '</g>' + g5Txt(176, 70, b[0] + '/' + b[1], 12, 'start');
+  return g5Svg(228, 92, out);
+}
+/* 수의 범위를 수직선으로 보여 준다: lo 이상 hi 미만 → 채운 점 ~ 빈 점 */
+function g5LineVis(lo, hi) {
+  var W = 250, x0 = 22, x1 = 228, max = hi + 1;
+  var out = '<line x1="' + x0 + '" y1="46" x2="' + x1 + '" y2="46" stroke="#8A6A4A" stroke-width="1.8"/>';
+  for (var v = 0; v <= max; v++) {
+    var x = x0 + (x1 - x0) * (v / max);
+    out += '<line x1="' + x.toFixed(1) + '" y1="40" x2="' + x.toFixed(1) + '" y2="52" stroke="#8A6A4A" stroke-width="1.4"/>';
+    out += g5Txt(x.toFixed(1), 70, String(v), 10);
+    if (v >= lo && v < hi) out += '<circle cx="' + x.toFixed(1) + '" cy="46" r="4" fill="#C2542F"/>';
+    if (v === hi) out += '<circle cx="' + x.toFixed(1) + '" cy="46" r="4" fill="#FFFDF8" stroke="#C2542F" stroke-width="2"/>';
+  }
+  return g5Svg(W, 80, out);
+}
 
 /* ================= 5-1 ① 자연수의 혼합 계산 ================= */
 function g5MixMulAdd() {
@@ -8766,7 +8787,7 @@ function g5CompareFrac() {
   return g5C(a[0] + '/' + a[1] + '와 ' + b[0] + '/' + b[1] + '의 크기를 바르게 비교한 것은?',
     a[0] + '/' + a[1] + ' ' + sym + ' ' + b[0] + '/' + b[1],
     [a[0] + '/' + a[1] + ' ' + (sym === '>' ? '<' : '>') + ' ' + b[0] + '/' + b[1], '두 분수의 크기가 같다.', '비교할 수 없다.'],
-    '통분하여 분자를 비교하면 됩니다. ' + a[0] + '/' + a[1] + '는 ' + (a[0] * b[1]) + '/' + (a[1] * b[1]) + ', ' + b[0] + '/' + b[1] + '는 ' + (b[0] * a[1]) + '/' + (a[1] * b[1]) + '이에요.');
+    '통분하여 분자를 비교하면 됩니다. ' + a[0] + '/' + a[1] + '는 ' + (a[0] * b[1]) + '/' + (a[1] * b[1]) + ', ' + b[0] + '/' + b[1] + '는 ' + (b[0] * a[1]) + '/' + (a[1] * b[1]) + '이에요.', { visual: g5FracVis(a, b) });
 }
 function g5ReduceToDen() {
   var d2 = [12, 18, 20, 24][g5r(0, 3)];
@@ -8922,7 +8943,7 @@ function g5RangeList() {
   var w2 = nums.filter(function (v) { return v >= lo && v <= hi; }).join(', ');
   var w3 = nums.filter(function (v) { return v > lo && v < hi; }).join(', ');
   return g5C(lo + ' 이상 ' + hi + ' 미만인 수를 모두 고른 것은?', right, [w1, w2, w3],
-    '이상은 그 수를 포함하고, 미만은 그 수를 포함하지 않아요. ' + lo + ' 이상 ' + hi + ' 미만은 ' + right + '입니다.');
+    '이상은 그 수를 포함하고, 미만은 그 수를 포함하지 않아요. ' + lo + ' 이상 ' + hi + ' 미만은 ' + right + '입니다.', { visual: g5LineVis(lo, hi) });
 }
 function g5RangeSymbol() {
   var n = g5r(3, 9);
