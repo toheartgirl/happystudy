@@ -1034,10 +1034,13 @@ body.sheet-open #stage{overflow:hidden}
 .fcx{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
 .fcx-card{
   position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:10px;padding:58px 18px 26px;
+  align-items:center;justify-content:flex-start;gap:10px;padding:58px 18px 26px;
   border-radius:22px;border:1px solid var(--line);text-align:center;overflow-y:auto;cursor:pointer;
   background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:var(--shadow);
 }
+/* R29-06: 내용이 짧으면 가운데 정렬(자동 마진), 넘치면 위부터 스크롤되어 첫 줄이 잘리지 않는다 */
+.fcx-card > .fcx-tag + *{margin-top:auto}
+.fcx-card > :last-child{margin-bottom:auto}
 .fcx-card:active{transform:scale(.995)}
 .fcx-tag{position:absolute;left:16px;top:14px;max-width:calc(100% - 32px);font-size:11.5px;font-weight:800;letter-spacing:.01em;
   color:var(--joo);padding:4px 10px;border-radius:999px;background:var(--joo-soft);border:1px solid rgba(178,58,44,.26);
@@ -1415,7 +1418,18 @@ body.sheet-open #stage{overflow:hidden}
   background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:var(--shadow);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 16px;
 }
-.fcb{transform:rotateY(180deg);justify-content:center;gap:10px;overflow-y:auto}
+.fcb{transform:rotateY(180deg);justify-content:flex-start;gap:10px;overflow-y:auto}
+.fcf{justify-content:flex-start}
+.fcf > .gp + *{margin-top:auto}
+.fcf > :last-child{margin-bottom:auto}
+.fcb > :first-child{margin-top:auto}
+.fcb > :last-child{margin-bottom:auto}
+@media (max-height:520px){
+  .fcx-card{padding:40px 14px 14px;gap:8px}
+  .fcx-card .fcx-w.hkw{font-size:clamp(44px,16vh,96px)}
+  .fcx-card .fcx-w.hy{font-size:clamp(46px,17vh,84px)}
+  .fcx-card .fcx-ex,.fcx-card .fcx-mn{font-size:clamp(14px,3.4vw,19px)}
+}
 .fcf .gp{
   position:absolute;left:16px;top:14px;font-size:11.5px;font-weight:800;color:var(--joo);
   padding:4px 10px;border-radius:999px;background:var(--joo-soft);border:1px solid rgba(178,58,44,.26);
@@ -1852,7 +1866,8 @@ body.entered #app{animation:appIn .5s ease both}
 .expy-show{flex:none;padding:0 12px;height:44px;border-radius:11px;border:1px solid var(--line);
   background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2)}
 .expy-hint{margin:0;font-size:11.5px;color:var(--ink-3)}
-.expy-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.expy-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px;max-height:196px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.expy-opts .more{grid-column:1/-1;height:34px;border-radius:10px;border:1px dashed var(--line);background:var(--card-2);font-size:11px;font-weight:800;color:var(--ink-2)}
 .expy-opts button.g{font-family:var(--hanja);font-size:23px;height:54px;border-radius:12px;
   border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .expy-opts button.sel{border-color:var(--joo);background:var(--joo-soft)}
@@ -3684,7 +3699,8 @@ function filteredHanja(){
     if (St.same === 'same' && h.trad !== h.simp) return false;
     if (St.same === 'diff' && h.trad === h.simp) return false;
     if (!q) return true;
-    const hay = norm(h.trad + ' ' + h.simp + ' ' + h.hun + h.eum + ' ' + h.eum + ' ' + h.pinyin + ' ' + h.krWords.join(' '));
+    const cmp = STROKE_CMP[h.trad];
+    const hay = norm(h.trad + ' ' + h.simp + (cmp ? ' ' + cmp.cn : '') + ' ' + h.hun + h.eum + ' ' + h.eum + ' ' + h.pinyin + ' ' + h.krWords.join(' '));
     return hay.indexOf(q) !== -1;
   });
 }
@@ -3977,7 +3993,7 @@ const STROKE_CMP = {
   '緖': { cn: '緒', n: 14, note: '者의 점 유무가 달라요.' },
   '隣': { cn: '鄰', n: 14, note: '隣은 왼쪽에 阝(阜)가 오고 粦이 오른쪽, 鄰은 粦이 왼쪽에 오고 阝(邑)가 오른쪽 — 阝 자리(부수 위치)가 달라요.' },
   '隷': { cn: '隸', n: 17, note: '隷는 왼쪽 위가 士(선비 사), 隸는 木 — 위쪽 부품이 달라요(아래 隶는 같아요).' },
-  '飮': { cn: '飲', n: 12, note: '두 글자 모두 오른쪽은 欠(하품 흠)이고, 왼쪽 食(밥 식) 부수 자형이 달라요 — 한국 정자 飮은 食을 9획 그대로 쓰고, 중국 표준 飲은 왼쪽을 飠(8획)로 써요.' },
+  '飮': { cn: '飲', n: 12, note: '오른쪽은 欠(하품 흠)으로 같고, 왼쪽 食 부수 자형이 달라요 — 한국 정자 飮 13획(食 9획) · 중국 번체 飲 12획(飠 8획) · 중국 간체 饮 7획.' },
   '鬪': { cn: '鬥', n: 10, note: '鬪는 鬥+豆+寸(20획)인데 이 자료의 鬥는 앞부분 鬥만 10획으로 그려요 — 뒤쪽 부품이 통째로 달라요.',
          warn: '이 애니메이션은 鬪 전체(20획)가 아니라 앞부분 鬥(10획)만 그려요. 모양이 다른 글자예요.' },
   '粧': { cn: '妝', n: 7, note: '粧은 米+庄, 妝은 爿+女 — 구성이 달라요.',
@@ -4033,7 +4049,7 @@ function strokeNoteText(ch, n, koreanStrokes, mode){
     if (k){
       const m = koStrokesOf(k.t);
       return '중국 표준 간체 ' + ch + ' ' + ns + '획 기준 필순이에요. 한국 한자 정자 ' + k.t +
-        (m ? ' ' + m + '획' : '') + '와는 자형·획 순서가 달라요.';
+        (m ? ' ' + m + '획' : '') + ' — 자형·획 순서가 달라요.';
     }
     const m = koStrokesOf(ch);
     return '중국 표준 간체 ' + ch + ' ' + ns + '획 기준 필순이에요. 한국 한자와 자형이 같은 글자예요' +
@@ -4148,7 +4164,7 @@ function strokeResolve(ch, lang, ctx){
     if (ko.differs){
       kind = 'glyph';
       note = ko.note || '';
-      if (!note) note = '한국 한자 정자 ' + ko.t + (koCnt.h ? ' ' + koCnt.h + '획' : '') + '와는 자형·획 순서가 달라요.';
+      if (!note) note = '한국 한자 정자 ' + ko.t + (koCnt.h ? ' ' + koCnt.h + '획' : '') + ' · 중국 간체 ' + ch + (cnN ? ' ' + cnN + '획' : '') + ' — 자형·획 순서가 달라요.';
       warn = ko.warn || '';
     } else if (info){
       kind = info.k; note = info.note || ''; warn = info.warn || '';
@@ -4170,7 +4186,7 @@ function strokeResolve(ch, lang, ctx){
     }
     let note = ko.note || '';
     if (tInfo && tInfo.note && note.indexOf(tInfo.note) === -1) note = note ? note + ' ' + tInfo.note : tInfo.note;
-    if (!note) note = '한국 한자 정자 ' + t + (tCnt.h ? ' ' + tCnt.h + '획' : '') + '와 중국 간체 ' + ch + '는 자형·획수가 달라요.';
+    if (!note) note = '한국 한자 정자 ' + t + (tCnt.h ? ' ' + tCnt.h + '획' : '') + ' · 중국 간체 ' + ch + (cnN ? ' ' + cnN + '획' : '') + ' — 자형·획수가 달라요.';
     let warn = ko.warn || '';
     if (tInfo && tInfo.warn && tCnt.kr !== tCnt.h) warn = warn || tInfo.warn;
     return { D: tKr, dispCh: t, origCh: ch, koCh: t, kind: 'glyph', note: note, warn: warn, lang: lang, ctx: ctx,
@@ -4205,7 +4221,12 @@ function strokeLeadHtml(res, showLead){
     if (res.lang === 'cn'){
       tag = '🇨🇳 중국 표준 획순';
       text = '중국 간체 ' + res.origCh + ' ' + (c.cn || (res.D && res.D.s.length)) + '획';
-      if (res.koCh && res.koCh !== res.origCh && c.h) text += ' · 한국 정자 ' + res.koCh + ' ' + c.h + '획';
+      if (res.koCh && res.koCh !== res.origCh && c.h){
+        text += ' · 한국 정자 ' + res.koCh + ' ' + c.h + '획';
+        /* R29-03: 飮(한국 정자 13) · 飲(중국 번체 12) · 饮(중국 간체 7)을 함께 구분한다 */
+        const cinfo = strokeCmpOf(res.koCh), ccnt = strokeCountsOf(res.koCh);
+        if (cinfo && cinfo.cn && cinfo.cn !== res.origCh && ccnt && ccnt.cn && ccnt.cn !== c.cn) text += ' · 중국 번체 ' + cinfo.cn + ' ' + ccnt.cn + '획';
+      }
     } else {
       tag = '🇰🇷 한국 획순';
       if (res.dispCh !== res.origCh) text = '한국 정자 ' + res.dispCh + ' ' + (c.h || '') + '획' + (c.h && c.kr !== c.h ? ' (쓰는 획 ' + c.kr + '획)' : '');
@@ -8131,6 +8152,50 @@ function pyPlain(s) {
     .replace(/[ōóǒò]/g, 'o').replace(/[ūúǔù]/g, 'u').replace(/[ǖǘǚǜü]/g, 'v')
     .replace(/[0-5]/g, '').replace(/[\s'’·]/g, '').toLowerCase();
 }
+/* v30 R29-01 — 성조까지 반영하는 병음 후보 찾기.
+   · 입력에 성조를 쓰면(숫자 1~4 또는 성조 부호) 그 성조와 맞는 단어만 후보로 낸다.
+   · 성조를 안 쓰면 성조를 가리지 않고 병음 앞부분 일치(입력 "xue" → 学生 xué sheng, "ji" → 几·鸡·极·急·记·季…)
+   · 모든 일치 후보를 다 보여 준다(예전: 4개로 잘라 季·记·旧·市·试·室·碗이 후보에 없었다). */
+const PY_TONE_MAP = {'ā':['a',1],'á':['a',2],'ǎ':['a',3],'à':['a',4],'ē':['e',1],'é':['e',2],'ě':['e',3],'è':['e',4],'ī':['i',1],'í':['i',2],'ǐ':['i',3],'ì':['i',4],'ō':['o',1],'ó':['o',2],'ǒ':['o',3],'ò':['o',4],'ū':['u',1],'ú':['u',2],'ǔ':['u',3],'ù':['u',4],'ǖ':['v',1],'ǘ':['v',2],'ǚ':['v',3],'ǜ':['v',4],'ü':['v',0],'ń':['n',2],'ň':['n',3],'ǹ':['n',4],'ḿ':['m',2]};
+function pyInputParse(s){
+  let base = '';
+  const tones = [];   /* [base 길이, 성조] — 그 위치(마지막 글자)가 속한 음절의 성조 */
+  for (const ch of String(s || '').toLowerCase()){
+    const m = PY_TONE_MAP[ch];
+    if (m){ base += m[0]; if (m[1]) tones.push([base.length, m[1]]); }
+    else if (ch >= 'a' && ch <= 'z') base += ch;
+    else if (ch >= '1' && ch <= '5'){ if (ch !== '5') tones.push([base.length, +ch]); }
+  }
+  return { base: base, tones: tones };
+}
+function pyWordSyls(py){
+  const out = []; let pos = 0;
+  String(py || '').toLowerCase().split(/[\s'’·-]+/).filter(Boolean).forEach((syl) => {
+    let b = '', t = 0;
+    for (const ch of syl){
+      const m = PY_TONE_MAP[ch];
+      if (m){ b += m[0]; if (m[1]) t = m[1]; }
+      else if (ch >= 'a' && ch <= 'z') b += ch;
+      else if (ch >= '1' && ch <= '4') t = +ch;
+    }
+    if (b){ out.push({ b: b, t: t, start: pos, end: pos + b.length }); pos += b.length; }
+  });
+  return out;
+}
+function pyCandidateScore(wordPy, input){
+  const q = pyInputParse(input);
+  if (!q.base) return 0;
+  const syls = pyWordSyls(wordPy);
+  if (!syls.length) return 0;
+  const wb = syls.map((x) => x.b).join('');
+  if (wb.indexOf(q.base) !== 0) return 0;
+  for (const tt of q.tones){
+    const k = tt[0] - 1;
+    const syl = syls.find((x) => k >= x.start && k < x.end);
+    if (!syl || syl.t !== tt[1]) return 0;
+  }
+  return q.base.length === wb.length ? 2 : 1;
+}
 function qHskWriteChar(pool, used) {
   const w = hskTake(pool, used);
   const plain = pyPlain(w.py);
@@ -8640,8 +8705,8 @@ function exBindWrite(q) {
     ctx.clearRect(0, 0, cv.width, cv.height);
     delete st.draw[st.i];
   });
-  $('#exMarkO').addEventListener('click', () => exAnswered(q, 1, { mark: 1 }));
-  $('#exMarkX').addEventListener('click', () => exAnswered(q, 0, { mark: 0 }));
+  $('#exMarkO').addEventListener('click', () => exAnswered(q, null, { mark: 1 }));
+  $('#exMarkX').addEventListener('click', () => exAnswered(q, null, { mark: 0 }));
 }
 /* HSK 쓰기 — 병음 입력칸 + 후보 한자 (IBT 방식) */
 function exPyWriteHtml(q, ans) {
@@ -8663,64 +8728,73 @@ function exBindPyWrite(q) {
   const cur = st.ans[st.i] || null;
   const pool = hskPool(parseInt(st.level, 10));
   st.typed = st.typed || {};
-  /* 입력한 병음과 상관없이 정답 단어를 후보에 끼워 넣지 않는다(예전 동작이 답을 노출했다) */
-  const HINT_TYPING = '같은 병음의 한자 중에서 골라요.';
-  const HINT_BASE = '알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요.';
-  let drawnFor = null;
+  const HINT_TYPING = '같은 병음의 한자 중에서 골라요. 성조 숫자(예: ji4)를 넣으면 성조까지 맞춰요.';
+  const HINT_BASE = '알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요(ji4처럼 쓰면 성조까지 맞춰요).';
+  let drawnFor = null, shown = 12;
   const draw = (all) => {
-    const plain = pyPlain(inp.value);
+    const raw = inp.value;
     let words = [];
     if (all) {
-      words = q.options.map((o) => o.label);
+      /* 연습 모드 후보 보기 — 입력한 병음의 전체 후보(비어 있으면 이 문항의 보기)를 보여 준다 */
+      const seen = {};
+      pool.forEach((x) => { if (pyCandidateScore(x.py, raw) > 0 && !seen[x.w]){ seen[x.w] = 1; words.push(x.w); } });
+      const ansW = q.pywrite && q.pywrite.word;
+      if (ansW && words.indexOf(ansW) < 0) words.unshift(ansW);
+      if (!words.length) words = q.options.map((o) => o.label);
     } else {
       /* HS-07: 결과가 없으면 이전 후보를 지운다 */
-      if (!plain) { box.hidden = true; box.innerHTML = ''; hint.textContent = HINT_BASE; return; }
-      const hit = pool.filter((x) => pyPlain(x.py).indexOf(plain) === 0);
-      const exact = hit.filter((x) => pyPlain(x.py) === plain);
-      /* HS-27: 같은 글자가 후보에 두 번 서지 않게 표기 기준으로 중복을 없앤다 */
+      if (!pyInputParse(raw).base) { box.hidden = true; box.innerHTML = ''; hint.textContent = HINT_BASE; return; }
+      const scored = [];
       const seen = {};
-      words = [];
-      exact.concat(hit.filter((x) => pyPlain(x.py) !== plain)).forEach((x) => {
-        if (words.length < 4 && !seen[x.w]) { seen[x.w] = 1; words.push(x.w); }
+      pool.forEach((x) => {
+        const sc = pyCandidateScore(x.py, raw);
+        if (sc > 0 && !seen[x.w]){ seen[x.w] = 1; scored.push({ w: x.w, sc: sc }); }
       });
+      scored.sort((a, b) => b.sc - a.sc);
+      words = scored.map((x) => x.w);
       if (!words.length) {
         box.hidden = true;
         box.innerHTML = '';
-        hint.textContent = '이 병음으로 시작하는 한자가 후보에 없어요. 병음을 다시 확인해요.';
+        hint.textContent = '이 병음으로 시작하는 한자가 후보에 없어요. 병음(성조 숫자 포함)을 다시 확인해요.';
         return;
       }
     }
+    const total = words.length;
+    const view = words.slice(0, shown);
     box.hidden = false;
-    box.innerHTML = words.map((word) =>
+    box.innerHTML = view.map((word) =>
       '<button class="' + (cur && cur.done && cur.label === word ? 'sel' : '') + '" data-word="' + esc(word) + '">' + esc(word) + '</button>'
-    ).join('');
+    ).join('') + (total > view.length ? '<button type="button" class="more" data-pymore="1">더 보기 (' + (total - view.length) + '개)</button>' : '');
     box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
       const picked = btn.dataset.word;
       const idx = q.options.findIndex((o) => o.label === picked);
-      /* HS-07: 지금 목록에 없는 후보는 기록하지 않는다(예전엔 0번 보기로 저장됐다) */
-      if (idx < 0) return;
       st.typed[st.i] = inp.value;
-      exAnswered(q, idx, { label: picked, typed: inp.value });
+      /* R29-02: 문항 보기 4개 밖의 후보도 고른 그대로 저장한다(채점·해설은 label 글자 기준) */
+      exAnswered(q, idx >= 0 ? idx : null, { label: picked, typed: inp.value });
     }));
+    const more = box.querySelector('[data-pymore]');
+    if (more) more.addEventListener('click', () => { shown += 12; draw(all); });
   };
   /* HS-06: 'change'가 blur 순간 후보 DOM을 갈아 끼워 첫 탭이 사라졌다 —
      값이 실제로 바뀔 때만 다시 그리고 change 리스너는 두지 않는다. */
   const onType = () => {
     st.typed[st.i] = inp.value;
     hint.textContent = HINT_TYPING;
-    const key = pyPlain(inp.value);
+    const p = pyInputParse(inp.value);
+    const key = p.base + '|' + p.tones.map((t) => t[0] + ':' + t[1]).join(',');
     if (key === drawnFor) return;
     drawnFor = key;
+    shown = 12;
     draw(false);
   };
   inp.addEventListener('input', onType);
   inp.addEventListener('keyup', onType);
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
   const show = $('#exPyShow');
-  if (show) show.addEventListener('click', () => { draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
+  if (show) show.addEventListener('click', () => { shown = 12; draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
   /* 이동해 돌아와도 입력·선택이 그대로 남는다 */
   const keep = (cur && cur.typed) || st.typed[st.i] || '';
-  if (keep) { inp.value = keep; draw(false); }
+  if (keep) { inp.value = keep; onType(); }
 }
 function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
@@ -8915,7 +8989,10 @@ function exSubmit(auto) {
         const word = q.word || (q.pywrite && (q.pywrite.word || '')) || '';
         const mean = q.mean || (q.pywrite && q.pywrite.mean) || '';
         if (!word) return;
-        const picked = a && (a.label || (q.options && q.options[a.pick] ? q.options[a.pick].label : ''));
+        /* R29-04: 필기(○/×)의 pick=null을 선택지 번호 0으로 해석하지 않는다 — 필기 ×는 '×', 빈칸은 '' */
+        let picked = a && a.label ? a.label : '';
+        if (!picked && a && a.done && q.write && a.mark === 0) picked = '×';
+        else if (!picked && a && a.pick != null && q.options && q.options[a.pick]) picked = q.options[a.pick].label;
         addWrong.push({
           id: 'ex:hsk:' + word, mode: 'hsk', sub: 'word', src: word,
           prompt: word + (q.pywrite && q.pywrite.py ? '  ' + q.pywrite.py : ''), ask: '다음 단어의 뜻은?', correct: mean,
@@ -9140,6 +9217,8 @@ $('#wList').addEventListener('click', (e) => {
 function retryOne(it){
   let src = null;
   if (it.mode === 'hsk') src = it;
+  /* R29-05: 교과서 어휘 오답은 TERMS의 ko 필드로 찾는다(단건 복습이 '더 이상 없어요'로 끝나던 문제) */
+  else if (it.mode === 'tb') src = TERMS.find((x) => x.ko === it.src);
   else src = it.mode === 'idiom' ? IDIOMS.find((x) => x.trad === it.src) : HANJA.find((x) => x.trad === it.src);
   if (!src) { toast('이 항목은 더 이상 없어요.'); return; }
   Q.mode = it.mode;

@@ -23,11 +23,28 @@ def chk(name, ok, detail=None):
 
 HASH_FILES = ['index.html', 'sw.js', 'data-audio-zh.js', 'data-hanja.js', 'data-strokes-kr.js', 'data-stroke-info.js',
               'fonts/hanja-zh.woff2', 'assets/zh-chunk-01.mp3', 'assets/zh-chunk-12.mp3', 'assets/zh-chunk-24.mp3']
+
+
+def fetch_live(name):
+    sep = '&' if '?' in name else '?'
+    with urllib.request.urlopen(LIVE + name + sep + 't=' + str(int(time.time() * 1000)), timeout=60) as r:
+        return r.read()
+
+
+# Pages 배포가 끝날 때까지(최대 4분) 라이브 index.html 해시가 로컬과 같아질 때까지 기다린다
+loc_index_sha = hashlib.sha256((LOCAL / 'index.html').read_bytes()).hexdigest()
+for _ in range(48):
+    try:
+        if hashlib.sha256(fetch_live('index.html')).hexdigest() == loc_index_sha:
+            break
+    except Exception:
+        pass
+    print('Pages 배포 대기… 5초')
+    time.sleep(5)
 hashes = {}
 for name in HASH_FILES:
     try:
-        with urllib.request.urlopen(LIVE + name + '?v=30', timeout=60) as r:
-            live_b = r.read()
+        live_b = fetch_live(name)
         loc_b = (LOCAL / name).read_bytes()
         hashes[name] = {'live': len(live_b), 'local': len(loc_b),
                         'same': hashlib.sha256(live_b).hexdigest() == hashlib.sha256(loc_b).hexdigest(),
@@ -148,6 +165,31 @@ with sync_playwright() as p:
         and bool(st['st']) and st['idx'] and abs(st['st']['offset'] - st['idx'][1] / 1000) < 0.01 and pk > 0.03, (jian, st, pk))
     pg.screenshot(path=str(SH / 'live-v30-02-sheet-jian.png'))
     pg.evaluate("() => window.__hanjaApp.sheetClose()"); pg.wait_for_timeout(200)
+
+    # R29-03: 飲·饮·飮 검색 → 飮 · HSK 饮 필순 리드에 13/12/7획 구분
+    pg.evaluate("() => window.__hanjaApp.setTab('hanja')"); pg.wait_for_timeout(250)
+    r03live = {}
+    for q in ['饮', '飲', '飮']:
+        pg.fill('#hSearch', q); pg.wait_for_timeout(300)
+        r03live[q] = pg.evaluate("() => [...document.querySelectorAll('#hGrid .hcard')].map(b => b.dataset.t)")
+    pg.fill('#hSearch', ''); pg.wait_for_timeout(150)
+    chk('라이브 R29-03 검색: 饮·飲·飮 모두 飮 카드', all(r03live[q] == ['飮'] for q in ['饮', '飲', '飮']), r03live)
+    pg.evaluate("() => window.__hanjaApp.openHanja('飮')"); pg.wait_for_timeout(350)
+    chk('라이브 R29-03 飮 상세: 간체 饮 · 중국어 활용 饮料/饮食', pg.evaluate("() => ({ ch: document.querySelector('.gbox.side .ch').innerText, zw: [...document.querySelectorAll('.zwords .zw')].map(e => e.innerText) })") == {'ch': '饮', 'zw': ['饮料', '饮食']})
+    pg.evaluate("() => window.__hanjaApp.sheetClose()"); pg.wait_for_timeout(150)
+    pg.evaluate("() => window.__hanjaApp.setTab('hsk')"); pg.wait_for_timeout(300)
+    pg.fill('#hkSearch', '饮料'); pg.wait_for_timeout(300)
+    pg.click('#hkList [data-hkstroke]')
+    t0 = time.time()
+    while time.time() - t0 < 12:
+        if pg.evaluate("() => !!document.querySelector('#hkList .hkso [data-hkbody] .so-stroke')"):
+            break
+        time.sleep(0.1)
+    pg.click('#hkList .hkso-chips [data-hkch="饮"]'); pg.wait_for_timeout(700)
+    dl = pg.evaluate("() => { const p = document.querySelector('#hkList .hkso [data-hkbody]'); return { lead: (p.querySelector('.so-lead') || {}).innerText.replace(/\\s+/g, ' '), note: (p.querySelector('.so-diff-n') || {}).innerText || '', n: p.querySelectorAll('.so-stroke').length }; }")
+    chk('라이브 R29-03 HSK 饮 중국 획순: 饮 7획 · 한국 정자 飮 13획 · 중국 번체 飲 12획', dl['n'] == 7 and '중국 간체 饮 7획' in dl['lead'] and '한국 정자 飮 13획' in dl['lead'] and '중국 번체 飲 12획' in dl['lead'] and '와는' not in dl['note'], dl)
+    pg.screenshot(path=str(SH / 'live-v30-05-drink-hsk.png'))
+    pg.evaluate("() => window.__hanjaApp.setTab('hanja')"); pg.wait_for_timeout(200)
 
     # 따라 쓰기 SVG 통일 (淚)
     pg.evaluate("() => window.__hanjaApp.openTrain('write')"); pg.wait_for_timeout(300)
