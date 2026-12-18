@@ -11,7 +11,7 @@ from browser_helper import sync_playwright, launch, ARGS_SINGLE
 ROOT = Path('/workspace/work/happystudy/qa/mk-v26-20261219')
 SHOTS = ROOT / 'shots'
 SHOTS.mkdir(parents=True, exist_ok=True)
-URL = 'http://127.0.0.1:8891/happystudy/middle-korean/'
+URL = os.environ.get('MK_URL', 'http://127.0.0.1:8891/happystudy/middle-korean/')
 LETTERS = '①②③④⑤'
 RESULTS = []
 CUR = {'group': ''}
@@ -545,7 +545,7 @@ def main():
                     time.sleep(2)
             if not ok_done:
                 chk(gname + ' completed', False, 'browser crashed repeatedly')
-    out = ROOT / 'results-local-v26.json'
+    out = ROOT / ('results-%s-v26.json' % os.environ.get('MK_TAG', 'local'))
     out.write_text(json.dumps(RESULTS, ensure_ascii=False, indent=1), encoding='utf-8')
     passed = sum(1 for r in RESULTS if r['ok'])
     print('\nTOTAL %d/%d passed' % (passed, len(RESULTS)), flush=True)
