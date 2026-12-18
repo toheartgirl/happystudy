@@ -1,10 +1,19 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
-   · 페이지(index.html)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
-   · 아이콘·매니페스트 등 정적 파일은 캐시 우선 + 뒤에서 갱신.
 
-   2026-12-18 v25 (필순 안내 — 한국 정자·중국 표준 둘 다)
-   · 캐시 이름만 v25로 올렸다(내용 변경 없음). index.html v25와 짝을 맞춘다.
+   2026-12-18 v26 (P1-OFFLINE 후속 — 버전별 불변 캐시)
+   · 캐시는 이 버전 하나만 담는다(hanja-chinese-v26). 설치할 때 저장한 필수 파일이
+     이 버전의 유일한 사본이고, 설치가 끝난 뒤에는 어떤 요청도 이 캐시의 파일을
+     덮어쓰지 않는다 → 구버전 캐시에 새 파일이, 새 캐시에 구버전 파일이 섞이지 않는다.
+   · 캐시 조회는 전역 caches.match가 아니라 이 버전 캐시의 cache.match로만 한다.
+     (전역 조회는 다른 버전 캐시의 index.html을 집어 와 화면과 데이터 버전이 갈라졌다)
+   · 페이지(navigation)는 네트워크 우선이지만 받은 HTML을 캐시에 저장하지 않는다.
+     저장하면 새 버전 HTML이 구버전 데이터·화면과 섞인다. 오프라인에서는 설치 때
+     저장한 이 버전의 index.html로만 연다.
+   · 정적 파일도 이 버전 캐시에 없을 때만 네트워크에서 받는다(덮어쓰기 없음).
+     파일을 고칠 때는 반드시 CACHE 이름을 함께 올린다.
+   · 새 버전이 활성화되면 열린 화면에 알림을 보낸다(HJ_SW_ACTIVE). 자동 새로고침은
+     하지 않는다 — 시험·학습 중에 화면이 튕기지 않게, 새로고침은 사용자가 고른다.
 
    2026-12-17 v24 (P1-OFFLINE 수정)
    · install: 필수 파일을 하나라도 저장하지 못하면(catch로 삼키지 않고) install을 실패시킨다.
@@ -14,7 +23,8 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v25';
+const CACHE = 'hanja-chinese-v26';
+const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
   BASE + 'index.html',
@@ -44,6 +54,21 @@ const PRECACHE = [
 ];
 
 const shortName = (url) => String(url).replace(BASE, '');
+
+/* 이 버전 캐시만 연다 — 다른 버전 캐시는 읽지도 쓰지도 않는다 */
+function openVersionCache() {
+  return caches.open(CACHE);
+}
+
+/* 이 버전 캐시에서만 찾는다 (전역 caches.match 금지) */
+async function matchVersion(req) {
+  try {
+    const cache = await openVersionCache();
+    return (await cache.match(req)) || null;
+  } catch (e) {
+    return null;
+  }
+}
 
 /* 캐시에 없는 필수 파일 목록 */
 async function missingFiles() {
@@ -141,9 +166,11 @@ self.addEventListener('activate', (event) => {
     }
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((k) => k !== CACHE && k.indexOf('hanja-chinese') === 0)
+      .filter((k) => k !== CACHE && k.indexOf(CACHE_PREFIX) === 0)
       .map((k) => caches.delete(k)));
     await self.clients.claim();
+    // 열린 화면에는 '새 버전 준비됨'만 알린다. 새로고침은 화면(사용자)이 고른다.
+    await notifyClients({ type: 'HJ_SW_ACTIVE', cache: CACHE });
   })());
 });
 
@@ -155,45 +182,43 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
 
-  // 페이지 이동: 네트워크 우선(2.5초), 실패하면 캐시
+  // 페이지 이동: 네트워크 우선(2.5초), 실패하면 이 버전 캐시의 index.html.
+  // 네트워크로 받은 HTML은 캐시에 넣지 않는다 — 버전이 섞이지 않게.
   if (req.mode === 'navigate') {
-    event.respondWith(new Promise((resolve) => {
-      let settled = false;
-      const fallback = () => {
-        if (settled) return;
-        settled = true;
-        caches.match(BASE + 'index.html').then((hit) => resolve(hit || Response.error()));
-      };
-      const timer = setTimeout(fallback, 2500);
-      fetch(req).then((res) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(BASE + 'index.html', copy)).catch(() => {});
-        }
-        resolve(res);
-      }).catch(() => {
-        clearTimeout(timer);
-        fallback();
-      });
-    }));
+    event.respondWith((async () => {
+      const cached = await matchVersion(BASE + 'index.html');
+      let timer = null;
+      try {
+        const res = await new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error('timeout')), 2500);
+          fetch(req).then(resolve, reject);
+        });
+        if (res && res.ok) return res;
+        return cached || res;
+      } catch (e) {
+        if (cached) return cached;
+        return new Response(
+          '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+          + '<body style="font-family:system-ui;padding:28px;text-align:center">'
+          + '<h1 style="font-size:18px">인터넷 연결을 확인해 주세요</h1>'
+          + '<p style="font-size:13px;color:#666">오프라인 저장이 끝난 뒤에는 연결 없이도 열립니다.</p></body>',
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+        );
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    })());
     return;
   }
 
-  // 정적 파일: 캐시 우선 + 뒤에서 갱신
-  event.respondWith(
-    caches.match(req).then((hit) => {
-      const network = fetch(req).then((res) => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
-      if (hit) { network.catch(() => {}); return hit; }
-      return network;
-    })
-  );
+  // 정적 파일: 이 버전 캐시 우선. 캐시에 없을 때만 네트워크에서 받는다(덮어쓰기 없음).
+  event.respondWith((async () => {
+    const hit = await matchVersion(req);
+    if (hit) return hit;
+    try {
+      return await fetch(req);
+    } catch (e) {
+      return Response.error();
+    }
+  })());
 });

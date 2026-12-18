@@ -135,7 +135,7 @@ def run_public(browser):
     # ---------- ② 자형이 다른 39자 ----------
     cases = {
         '氷': dict(cn='冰', kr=5, cn_n=6, note_kw='水 위에 점', warn=False),
-        '飮': dict(cn='飲', kr=13, cn_n=12, note_kw='今(飮)', warn=False),
+        '飮': dict(cn='飲', kr=13, cn_n=12, note_kw='오른쪽은 欠', warn=False),  # 2026-12-18 정정: 오른쪽은 둘 다 欠, 왼쪽 食/飠 자형이 다르다
         '鬪': dict(cn='鬥', kr=20, cn_n=10, note_kw='앞부분 鬥만', warn=True),
         '慙': dict(cn='慚', kr=15, cn_n=14, note_kw='부품 배치', warn=False),
     }
