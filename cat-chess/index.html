@@ -1804,6 +1804,40 @@ main.acad > *{min-width:0}
 .crempty b{display:block; margin:7px 0 3px; font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:14px}
 .crempty p{margin:0; font-size:10.8px; line-height:1.5; color:var(--ink-2)}
 
+/* ============================================================
+   📐 v41 (CC-04): 가로로 짧은 화면(폰 회전 740×360 등)
+   · 판은 왼쪽 기둥의 실제 높이·폭 안에서만 커진다 (버튼·시계를 덮지 않음)
+   · 명패 2개 · 차례 안내 · 조작 버튼 · 대사 바는 오른쪽 기둥에 차례로 놓는다
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 500px){
+  .gamewrap{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(168px, 36vw, 310px);
+    grid-template-rows:auto auto auto 1fr auto;
+    align-items:start; align-content:stretch;
+    gap:4px 8px;
+    padding:calc(52px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom));
+  }
+  .wrap{display:contents}
+  .side{display:contents}
+  .boardbox{grid-column:1; grid-row:1 / span 5; align-self:center; justify-self:center; max-width:100%}
+  #seatOpp{grid-column:2; grid-row:1}
+  #seatMe{grid-column:2; grid-row:2}
+  .hud{grid-column:2; grid-row:3; width:100%; min-width:0; padding:0; gap:5px}
+  .hud .htxt .t2{display:none}
+  .hud .iconbtn{width:26px; height:26px; font-size:12px}
+  .gbtns{grid-column:2; grid-row:4; align-self:end; width:100%; gap:4px}
+  .gbtns .btn{padding:8px 3px; font-size:11.5px; border-radius:10px}
+  .emotebar{grid-column:2; grid-row:5; width:100%; min-width:0; position:static; left:auto; right:auto; bottom:auto; margin:0}
+  .emotestrip{padding:3px 5px}
+  .infocard{display:none}
+  .seatrow{width:100%; max-width:100%; padding:3px 6px; gap:5px}
+  .seatrow .avatar{width:22px; height:22px}
+  .seatrow .avatar .pc{width:18px; height:18px}
+  .seatrow .cap{display:none}
+  .clk{font-size:12px; min-width:46px; padding:4px 6px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3f5b45">
@@ -2207,7 +2241,7 @@ main.acad > *{min-width:0}
   </div>
 </main>
 
-<script type="application/json" id="ccAcadData">{"cats": [{"ko": "1수 체크메이트 & 백랭크·질식 메이트", "en": "Mate in 1 · back rank & smothered"}, {"ko": "포크 & 더블 어택", "en": "Fork & double attack"}, {"ko": "핀 & 스큐어", "en": "Pin & skewer"}, {"ko": "디스커버드 어택 & 더블 체크", "en": "Discovered attack & double check"}, {"ko": "수비수 제거·유인 & 2수 체크메이트", "en": "Remove the defender · mate in 2"}], "lessons": [{"id": "L01", "icon": "♟️", "ko": "폰 — 앞으로 한 칸, 잡을 땐 대각선", "en": "Pawn — forward one, capture diagonally", "steps": [{"fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e4"], "pc": "p"}, "ko": "폰을 e4까지 두 칸 전진시켜 보세요.", "en": "Move the pawn two squares to e4.", "okKo": "폰은 처음 자리에서만 두 칸 갈 수 있어요.", "okEn": "A pawn can jump two squares from its starting square.", "hintKo": "e2에 있는 폰을 눌러 보세요.", "hintEn": "Tap the pawn on e2."}, {"fen": "4k3/8/8/4p3/3P4/8/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["e5"]}, "ko": "폰은 앞으로는 못 잡아요. 대각선 e5의 적을 잡아 보세요.", "en": "Pawns capture diagonally. Take the piece on e5.", "okKo": "잡을 때는 대각선으로 움직여요.", "okEn": "Capturing is diagonal.", "hintKo": "d4 폰을 누르면 갈 수 있는 칸이 보여요.", "hintEn": "Tap the d4 pawn to see its moves."}]}, {"id": "L02", "icon": "♜", "ko": "룩 — 가로·세로 직선", "en": "Rook — straight lines", "steps": [{"fen": "4k3/p6p/8/8/8/8/8/R3K3 w - - 0 1", "goal": {"t": "goto", "sq": ["a5"], "pc": "r"}, "ko": "룩을 a5까지 움직여 보세요.", "en": "Move the rook to a5.", "okKo": "룩은 가로·세로로만 움직여요.", "okEn": "A rook moves on ranks and files.", "hintKo": "a1 룩을 눌러 보세요.", "hintEn": "Tap the rook on a1."}, {"fen": "4k3/p7/8/2nR4/8/8/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["c5"]}, "ko": "룩으로 c5의 나이트를 잡아 보세요.", "en": "Capture the knight on c5 with the rook.", "okKo": "룩은 같은 줄에 있는 적을 잡을 수 있어요.", "okEn": "A rook takes along its line.", "hintKo": "d5 룩을 누르고 c5를 눌러요.", "hintEn": "Tap d5, then c5."}]}, {"id": "L03", "icon": "♝", "ko": "비숍 — 대각선", "en": "Bishop — diagonals", "steps": [{"fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "goto", "sq": ["h6"], "pc": "b"}, "ko": "비숍을 h6까지 움직여 보세요.", "en": "Move the bishop to h6.", "okKo": "비숍은 대각선으로만 움직여요.", "okEn": "A bishop moves only diagonally.", "hintKo": "c1 비숍을 눌러 대각선을 확인해요.", "hintEn": "Tap the c1 bishop."}, {"fen": "4k3/8/7p/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "capture", "sq": ["h6"]}, "ko": "대각선 끝 h6의 폰을 잡아 보세요.", "en": "Capture the pawn on h6.", "okKo": "비숍은 대각선 위의 적을 잡아요.", "okEn": "Bishops take on their diagonal.", "hintKo": "c1에서 h6까지 대각선이 열려 있어요.", "hintEn": "The diagonal from c1 to h6 is open."}]}, {"id": "L04", "icon": "♞", "ko": "나이트 — L자로 뛰기", "en": "Knight — the L jump", "steps": [{"fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", "goal": {"t": "goto", "sq": ["c3"], "pc": "n"}, "ko": "나이트를 c3으로 뛰게 해 보세요.", "en": "Jump the knight to c3.", "okKo": "나이트는 한 칸 옆으로 두 칸 앞으로 뛰어요.", "okEn": "A knight jumps two-and-one.", "hintKo": "b1 나이트를 눌러 보세요.", "hintEn": "Tap the knight on b1."}, {"fen": "4k3/8/8/8/8/8/1PPP4/1N2K3 w - - 0 1", "goal": {"t": "goto", "sq": ["a3"], "pc": "n"}, "ko": "나이트는 말을 뛰어넘어요. a3으로 뛰어 보세요.", "en": "Knights jump over pieces. Jump to a3.", "okKo": "앞에 말이 있어도 뛰어넘을 수 있어요.", "okEn": "Pieces in the way do not block a knight.", "hintKo": "b1 나이트는 a3으로도 갈 수 있어요.", "hintEn": "From b1 the knight can also reach a3."}, {"fen": "4k3/8/8/4n3/8/3N4/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["e5"]}, "ko": "e5의 나이트를 잡아 보세요.", "en": "Capture the knight on e5.", "okKo": "나이트도 자기 자리에서 잡을 수 있어요.", "okEn": "Knights capture on the square they land on.", "hintKo": "d3 나이트를 눌러 보세요.", "hintEn": "Tap the knight on d3."}]}, {"id": "L05", "icon": "♛", "ko": "퀸 — 가로·세로·대각선", "en": "Queen — every line", "steps": [{"fen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "goal": {"t": "goto", "sq": ["h5"], "pc": "q"}, "ko": "퀸을 h5까지 움직여 보세요.", "en": "Move the queen to h5.", "okKo": "퀸은 대각선으로도 갈 수 있어요.", "okEn": "The queen also moves diagonally.", "hintKo": "d1 퀸을 눌러 보세요.", "hintEn": "Tap the queen on d1."}, {"fen": "4k3/8/8/7p/8/8/8/3QK3 w - - 0 1", "goal": {"t": "capture", "sq": ["h5"]}, "ko": "h5의 폰을 퀸으로 잡아 보세요.", "en": "Capture the pawn on h5 with the queen.", "okKo": "퀸은 가로·세로·대각선 어디로든 잡아요.", "okEn": "The queen captures on any line.", "hintKo": "d1에서 h5까지 대각선이에요.", "hintEn": "d1 to h5 is a diagonal."}]}, {"id": "L06", "icon": "♚", "ko": "킹 — 한 칸씩, 안전한 곳으로", "en": "King — one step, stay safe", "steps": [{"fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e2"], "pc": "k"}, "ko": "킹을 한 칸 e2로 움직여 보세요.", "en": "Step the king one square to e2.", "okKo": "킹은 한 칸씩만 움직여요.", "okEn": "The king moves one square at a time.", "hintKo": "e1 킹을 눌러 보세요.", "hintEn": "Tap the king on e1."}, {"fen": "4k3/8/8/8/8/8/3p4/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["d2"]}, "ko": "d2의 폰을 킹으로 잡아 보세요.", "en": "Take the pawn on d2 with the king.", "okKo": "킹도 잡을 수 있어요. 대신 공격받는 칸으로는 못 가요.", "okEn": "The king can capture, but never into check.", "hintKo": "d2는 안전한지 먼저 확인해요.", "hintEn": "Check that d2 is safe first."}]}, {"id": "L07", "icon": "🏰", "ko": "캐슬링 — 킹을 안전하게", "en": "Castling — hide the king", "steps": [{"fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1", "goal": {"t": "castle", "side": "K"}, "ko": "킹사이드 캐슬링을 해 보세요.", "en": "Castle kingside.", "okKo": "킹은 두 칸, 룩은 킹을 뛰어넘어 옆으로 와요.", "okEn": "King two squares, rook jumps beside it.", "hintKo": "킹을 g1로 옮기면 캐슬링이에요.", "hintEn": "Move the king to g1 to castle."}, {"fen": "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1", "goal": {"t": "castle", "side": "Q"}, "ko": "퀸사이드 캐슬링도 해 보세요.", "en": "Now castle queenside.", "okKo": "퀸사이드는 킹이 c1, 룩이 d1로 와요.", "okEn": "Queenside: king to c1, rook to d1.", "hintKo": "킹을 c1로 옮겨 보세요.", "hintEn": "Move the king to c1."}]}, {"id": "L08", "icon": "💨", "ko": "앙파상 — 지나가는 폰 잡기", "en": "En passant", "steps": [{"fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", "goal": {"t": "capture", "sq": ["d6"]}, "ko": "검은 폰이 d7에서 d5로 한 번에 뛰었어요. 앙파상으로 잡아 보세요.", "en": "Black just ran d7-d5. Capture it en passant.", "okKo": "지나가는 폰은 그 순간에만 잡을 수 있어요.", "okEn": "En passant is only possible right away.", "hintKo": "e5 폰을 누르면 d6이 보여요.", "hintEn": "Tap the e5 pawn: d6 appears."}]}, {"id": "L09", "icon": "👑", "ko": "폰 승급 — 퀸이 되다", "en": "Promotion", "steps": [{"fen": "4k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "promo", "pc": "q"}, "ko": "b7 폰을 끝까지 보내 퀸으로 승급시켜 보세요.", "en": "Push the b7 pawn home and make a queen.", "okKo": "끝 줄에 닿으면 원하는 말로 승급해요.", "okEn": "Reaching the last rank promotes the pawn.", "hintKo": "b7 폰을 b8로 움직여요.", "hintEn": "Move b7 to b8."}, {"fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "promo", "pc": "q"}, "ko": "a8의 룩을 잡으면서 승급해 보세요.", "en": "Capture on a8 and promote at the same time.", "okKo": "잡으면서 승급하면 더 강해요.", "okEn": "Capturing into promotion is even better.", "hintKo": "b7 폰은 a8을 대각선으로 잡을 수 있어요.", "hintEn": "The b7 pawn takes diagonally on a8."}]}, {"id": "L10", "icon": "🛡️", "ko": "체크 탈출 — 잡기와 막기", "en": "Escaping check", "steps": [{"fen": "4k3/8/8/2b5/8/3N4/8/6K1 w - - 0 1", "goal": {"t": "capture", "sq": ["c5"]}, "ko": "비숍이 체크를 걸었어요. 체크를 건 비숍을 나이트로 잡아 보세요.", "en": "The bishop checks you. Capture it with the knight.", "okKo": "체크를 건 말을 잡으면 바로 벗어나요.", "okEn": "Taking the checker ends the check.", "hintKo": "d3 나이트는 c5를 공격해요.", "hintEn": "The d3 knight hits c5."}, {"fen": "3kr3/8/8/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e3"], "pc": "b"}, "ko": "룩이 e파일로 체크! 비숍을 e3에 놓아 막아 보세요.", "en": "The rook checks along the e-file. Block it with the bishop on e3.", "okKo": "말을 사이에 넣으면 체크가 막혀요.", "okEn": "Blocking the line stops the check.", "hintKo": "c1 비숍은 e3으로 갈 수 있어요.", "hintEn": "c1 to e3 is a bishop move."}]}, {"id": "L11", "icon": "🎯", "ko": "오프닝 3원칙 — 중앙·전개·캐슬링", "en": "Opening: centre, develop, castle", "steps": [{"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1", "goal": {"t": "goto", "sq": ["e4", "d4"], "pc": "p"}, "ko": "첫 번째 원칙: 중앙 폰을 움직여 중앙을 차지해요.", "en": "Rule 1: take the centre with a central pawn.", "okKo": "중앙 폰이 길을 열어 다른 말이 나올 수 있어요.", "okEn": "A central pawn opens the road for your pieces.", "hintKo": "e2나 d2 폰을 눌러 두 칸 가요.", "hintEn": "Push the e2 or d2 pawn two squares."}, {"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w - - 0 1", "goal": {"t": "goto", "sq": ["f3", "c3"], "pc": "n"}, "ko": "두 번째 원칙: 나이트를 전개해요.", "en": "Rule 2: develop a knight.", "okKo": "나이트는 f3·c3에서 중앙을 지켜요.", "okEn": "Knights on f3 or c3 guard the centre.", "hintKo": "g1 나이트는 f3으로, b1은 c3으로.", "hintEn": "g1 goes f3; b1 goes c3."}, {"fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/5N2/PPPP1PPP/RN1QK2R w K - 0 1", "goal": {"t": "castle", "side": "K"}, "ko": "세 번째 원칙: 캐슬링으로 킹을 안전하게!", "en": "Rule 3: castle the king to safety.", "okKo": "킹이 안전해지고 룩도 바로 싸울 수 있어요.", "okEn": "The king is safe and the rook joins in.", "hintKo": "킹을 g1로 옮겨 보세요.", "hintEn": "Move the king to g1."}]}, {"id": "L12", "icon": "🏁", "ko": "기초 엔드게임 — 킹과 친구들", "en": "Basic endgames", "steps": [{"fen": "7k/p7/5KQ1/8/8/8/8/8 w - - 0 1", "goal": {"t": "mate1"}, "ko": "퀸과 킹으로 1수 체크메이트를 만들어 보세요.", "en": "Mate in one with king and queen.", "okKo": "퀸이 킹 바로 옆에 붙어 도망 칸을 모두 막았어요.", "okEn": "The queen hugs the king and covers every square.", "hintKo": "킹 바로 옆 칸 g7로 퀸을 옮겨요.", "hintEn": "Put the queen right beside the king, on g7."}, {"fen": "7k/1p6/6K1/8/8/8/R7/8 w - - 0 1", "goal": {"t": "mate1"}, "ko": "룩과 킹으로도 1수 체크메이트가 있어요.", "en": "Rook and king mate in one too.", "okKo": "킹이 g7·h7을 지켜 주니 룩이 a8에서 끝내요.", "okEn": "The king covers g7 and h7, so a8 is mate.", "hintKo": "룩을 a8로 올려 보세요.", "hintEn": "Send the rook up to a8."}]}], "puzzles": [{"id": "P101", "cat": 0, "lv": 1, "fen": "6k1/5ppp/8/8/r7/8/5PPP/3R2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "백랭크 메이트", "en": "Back-rank mate", "hintKo": "8번 줄이 텅 비어 있어요. 룩이 들어갈 자리를 찾아보세요.", "hintEn": "The 8th rank is bare. Send the rook in.", "whyKo": "킹이 자기 폰 세 개에 갇혀 8번 줄로 도망갈 수 없어요. 룩이 d8로 들어가면 끝!", "whyEn": "The king is boxed in by its own pawns, so the rook lands on d8 for mate.", "san": "Rd8#"}, {"id": "P102", "cat": 0, "lv": 1, "fen": "1n4k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "퀸의 백랭크 메이트", "en": "Queen back-rank mate", "hintKo": "퀸도 8번 줄로 들어갈 수 있어요.", "hintEn": "The queen can invade the 8th rank too.", "whyKo": "퀸이 d8에 내려앉으면 킹은 폰에 갇힌 채 도망 칸이 없어요.", "whyEn": "The queen on d8 mates because the pawns trap the king.", "san": "Qd8#"}, {"id": "P103", "cat": 0, "lv": 1, "fen": "6rk/p5pp/8/6N1/8/8/P7/R5K1 w - - 0 1", "sol": "g5f7", "goal": "mate1", "ko": "질식 메이트", "en": "Smothered mate", "hintKo": "나이트가 h8 옆 칸으로 뛰면요?", "hintEn": "Where can the knight jump beside h8?", "whyKo": "나이트가 f7에 뛰면 h8의 킹을 공격해요. 킹은 자기 룩과 폰에 갇혀 움직일 수 없어요.", "whyEn": "Nf7 checks the king on h8, which is smothered by its own rook and pawns.", "san": "Nf7#"}, {"id": "P104", "cat": 0, "lv": 1, "fen": "6k1/p7/5K1Q/8/8/8/P7/8 w - - 0 1", "sol": "h6g7", "goal": "mate1", "ko": "킹과 퀸의 박스 메이트", "en": "King-and-queen box mate", "hintKo": "퀸을 킹 바로 옆 칸에 붙여 보세요.", "hintEn": "Hug the enemy king with your queen.", "whyKo": "킹이 퀸을 지켜 주니 g7의 퀸을 잡을 수 없어요. 도망 칸도 모두 막혔어요.", "whyEn": "Your king defends the queen on g7, and every escape square is covered.", "san": "Qg7#"}, {"id": "P105", "cat": 0, "lv": 2, "fen": "7k/1p6/6K1/8/8/8/RP6/8 w - - 0 1", "sol": "a2a8", "goal": "mate1", "ko": "킹과 룩의 끝줄 메이트", "en": "King-and-rook edge mate", "hintKo": "룩을 8번 줄 끝으로 보내 보세요.", "hintEn": "Send the rook to the far end of the 8th rank.", "whyKo": "킹이 g7·h7을 막아 주니 a8의 룩을 피할 곳이 없어요.", "whyEn": "The king covers g7 and h7, so the rook on a8 mates.", "san": "Ra8#"}, {"id": "P106", "cat": 0, "lv": 2, "fen": "1r5k/p6p/8/7Q/8/3B4/P7/5K2 w - - 0 1", "sol": "h5h7", "goal": "mate1", "ko": "h7 희생 메이트", "en": "Queen sacrifice on h7", "hintKo": "비숍이 h7을 지켜 주고 있어요.", "hintEn": "Your bishop guards h7.", "whyKo": "퀸이 h7을 잡으면 비숍이 지켜 줘서 킹이 잡을 수 없어요. g8도 퀸이 막아요.", "whyEn": "Qxh7 is mate: the bishop defends the queen and g8 is covered.", "san": "Qxh7#"}, {"id": "P107", "cat": 0, "lv": 2, "fen": "7k/R5pp/8/r7/8/8/P7/1R4K1 w - - 0 1", "sol": "b1b8", "goal": "mate1", "ko": "두 룩의 사다리 메이트", "en": "Two-rook ladder mate", "hintKo": "한 룩이 7번 줄, 다른 룩이 8번 줄을 맡아요.", "hintEn": "One rook holds the 7th, the other takes the 8th.", "whyKo": "a7의 룩이 7번 줄을 잠그고, b8의 룩이 8번 줄을 마무리해요.", "whyEn": "The rook on a7 seals the 7th rank; the other rook mates on b8.", "san": "Rb8#"}, {"id": "P108", "cat": 0, "lv": 2, "fen": "r6k/R6p/5N2/8/8/8/8/6K1 w - - 0 1", "sol": "a7h7", "goal": "mate1", "ko": "아라비안 메이트", "en": "Arabian mate", "hintKo": "나이트가 지켜 주는 칸으로 룩을 옮겨요.", "hintEn": "Put the rook where the knight defends it.", "whyKo": "나이트가 h7을 지켜 주니 킹이 룩을 잡을 수 없어요. g8은 나이트가 막아요.", "whyEn": "The knight guards h7 and covers g8 — a classic Arabian mate.", "san": "Rxh7#"}, {"id": "P109", "cat": 0, "lv": 3, "fen": "3q2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "퀸을 잡으며 백랭크", "en": "Back-rank, taking the queen", "hintKo": "d8에 있는 검은 퀸이 오히려 표적이에요.", "hintEn": "The black queen on d8 is the target.", "whyKo": "룩이 퀸을 잡으면서 8번 줄을 뚫어요. 다시 잡을 말이 없어 체크메이트!", "whyEn": "Rxd8 removes the queen and mates along the 8th rank.", "san": "Rxd8#"}, {"id": "P110", "cat": 0, "lv": 3, "fen": "6k1/2rR1ppp/8/7K/8/8/6P1/8 w - - 0 1", "sol": "d7d8", "goal": "mate1", "ko": "룩 대 룩 백랭크", "en": "Back rank in a rook ending", "hintKo": "검은 룩이 d7을 노려도, 먼저 8번 줄로 들어가면 끝이에요.", "hintEn": "Black eyes d7, but the 8th rank decides it first.", "whyKo": "d8로 들어가면 킹은 폰에 갇혀 있고, 검은 룩은 d8을 잡을 수 없어요.", "whyEn": "Rd8 mates: the king is trapped by pawns and the black rook cannot take it.", "san": "Rd8#"}, {"id": "P111", "cat": 0, "lv": 3, "fen": "6k1/5ppp/8/5Q2/8/8/8/1B4K1 w - - 0 1", "sol": "f5c8", "goal": "mate1", "ko": "대각선을 따라 8번 줄로", "en": "Up the diagonal to the 8th", "hintKo": "퀸은 대각선으로도 8번 줄에 닿아요.", "hintEn": "A queen can reach the 8th rank diagonally.", "whyKo": "퀸이 c8로 가면 8번 줄을 가로질러 체크! 킹은 폰에 갇혀 도망 칸이 없어요.", "whyEn": "Qc8 checks along the 8th rank; the pawns leave the king no escape.", "san": "Qc8#"}, {"id": "P112", "cat": 0, "lv": 3, "fen": "6k1/2K2ppp/5r2/R7/8/8/7P/8 w - - 0 1", "sol": "a5a8", "goal": "mate1", "ko": "킹이 지켜 주는 끝줄", "en": "Protected by the king", "hintKo": "룩을 a8로 올려 보세요.", "hintEn": "Send the rook to a8.", "whyKo": "a8의 룩은 검은 룩이 잡을 수 없고, 킹은 폰 세 개에 갇혀 있어요.", "whyEn": "The black rook cannot reach a8, and the pawns jail the king.", "san": "Ra8#"}, {"id": "P201", "cat": 1, "lv": 1, "fen": "6k1/p4p2/8/3q4/4N3/8/1P4P1/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "나이트 포크: 킹과 퀸", "en": "Knight fork: king and queen", "hintKo": "나이트가 킹과 퀸을 동시에 노릴 자리를 찾아요.", "hintEn": "Find a knight jump that hits king and queen.", "whyKo": "나이트가 f6으로 뛰면 킹을 체크하면서 퀸도 공격해요. 킹이 피하면 퀸을 잡아요.", "whyEn": "Nf6 checks the king and attacks the queen — one of them falls.", "san": "Nf6+"}, {"id": "P202", "cat": 1, "lv": 1, "fen": "6k1/p1p2ppp/3b1n2/8/3PP3/8/P4PPP/3R2K1 w - - 0 1", "sol": "e4e5", "goal": "win", "ko": "폰 포크", "en": "Pawn fork", "hintKo": "폰을 한 칸 밀면 두 말이 동시에 걸려요.", "hintEn": "One pawn push hits two pieces at once.", "whyKo": "e5로 밀면 비숍과 나이트가 한꺼번에 공격받아요. 하나를 옮겨도 다른 하나를 잡아요.", "whyEn": "e5 forks bishop and knight; only one can escape.", "san": "e5"}, {"id": "P203", "cat": 1, "lv": 1, "fen": "6k1/7N/5p2/2p4r/8/8/1P2P3/6K1 w - - 0 1", "sol": "h7f6", "goal": "win", "ko": "나이트 포크: 킹과 룩", "en": "Knight fork: king and rook", "hintKo": "나이트가 f6의 폰을 잡으면서 두 곳을 노려요.", "hintEn": "The knight can capture on f6 and fork.", "whyKo": "Nxf6+는 킹을 체크하면서 h5의 룩까지 공격해요. 룩을 잃게 돼요.", "whyEn": "Nxf6+ checks the king and hits the rook on h5.", "san": "Nxf6+"}, {"id": "P204", "cat": 1, "lv": 1, "fen": "4k3/p4q1p/4p3/1N6/8/8/2P3P1/6K1 w - - 0 1", "sol": "b5d6", "goal": "win", "ko": "나이트 포크: 킹과 퀸", "en": "Knight fork: king and queen", "hintKo": "나이트가 e8과 f7을 동시에 노릴 칸이 있어요.", "hintEn": "One knight jump hits both e8 and f7.", "whyKo": "Nd6+는 e8의 킹을 체크하면서 f7의 퀸을 공격해요. 퀸을 잃게 돼요.", "whyEn": "Nd6+ checks the king and forks the queen on f7.", "san": "Nd6+"}, {"id": "P205", "cat": 1, "lv": 2, "fen": "r5k1/2p3p1/8/8/7q/8/5PPP/3Q2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "퀸 포크: 킹과 룩", "en": "Queen fork: king and rook", "hintKo": "퀸으로 체크하면서 룩도 함께 노려 보세요.", "hintEn": "Check the king and eye the rook at once.", "whyKo": "Qd5+는 대각선으로 킹을 체크하고, 같은 대각선 끝의 a8 룩도 노려요.", "whyEn": "Qd5+ checks the king and lines up the rook on a8.", "san": "Qd5+"}, {"id": "P206", "cat": 1, "lv": 2, "fen": "2r3k1/pp3p2/2N5/3P4/8/8/6P1/6K1 w - - 0 1", "sol": "c6e7", "goal": "win", "ko": "두 룩을 동시에", "en": "Forking two rooks", "hintKo": "나이트가 8번 줄의 두 칸을 노릴 수 있어요.", "hintEn": "The knight can hit two squares on the 8th.", "whyKo": "Ne7+는 킹을 체크하고 c8 룩까지 공격해요. 킹이 피하면 룩을 잡아요.", "whyEn": "Ne7+ forks king and rook; the rook falls.", "san": "Ne7+"}, {"id": "P207", "cat": 1, "lv": 2, "fen": "r3k3/5p2/8/1q1N4/8/8/2P3P1/6K1 w - - 0 1", "sol": "d5c7", "goal": "win", "ko": "세 갈래 포크", "en": "A three-way fork", "hintKo": "나이트가 킹·퀸·룩을 한 번에 노릴 자리가 있어요.", "hintEn": "One knight jump can hit king, queen and rook.", "whyKo": "Nc7+는 킹을 체크하면서 a8 룩과 b5 퀸을 동시에 노려요. 퀸을 잃고 말아요.", "whyEn": "Nc7+ checks the king and forks rook and queen — Black loses the queen.", "san": "Nc7+"}, {"id": "P208", "cat": 1, "lv": 2, "fen": "8/pp1q1kpp/8/4PP2/3P4/8/7P/5RK1 w - - 0 1", "sol": "e5e6", "goal": "win", "ko": "체크로 거는 폰 포크", "en": "Pawn fork with check", "hintKo": "f5의 폰이 e6을 지켜 줘요.", "hintEn": "The f5 pawn covers e6.", "whyKo": "e6+는 킹을 체크하고 d7의 퀸을 공격해요. 퀸이 폰을 잡아도 f5가 되잡아요.", "whyEn": "e6+ checks the king and attacks the queen; the f5 pawn backs it up.", "san": "e6+"}, {"id": "P209", "cat": 1, "lv": 3, "fen": "q7/5ppp/8/3k4/8/8/4BP2/6K1 w - - 0 1", "sol": "e2f3", "goal": "win", "ko": "비숍의 긴 대각선 포크", "en": "Long-diagonal bishop fork", "hintKo": "대각선 하나가 킹과 퀸을 꿰뚫어요.", "hintEn": "One diagonal skewers king and queen.", "whyKo": "Bf3+는 d5의 킹을 체크하고, 같은 대각선 끝의 a8 퀸도 함께 노려요.", "whyEn": "Bf3+ checks the king and lines up the queen on a8.", "san": "Bf3+"}, {"id": "P210", "cat": 1, "lv": 3, "fen": "3k4/p3qp1p/8/1P2N3/8/8/6P1/6K1 w - - 0 1", "sol": "e5c6", "goal": "win", "ko": "지켜 주는 나이트 포크", "en": "Protected knight fork", "hintKo": "나이트가 뛸 칸을 폰이 지켜 줘요.", "hintEn": "A pawn supports the knight landing square.", "whyKo": "Nc6+는 킹을 체크하면서 e7의 퀸을 함께 노려요. b5 폰이 나이트를 지켜 줘요.", "whyEn": "Nc6+ checks the king and forks the queen on e7; the b5 pawn guards the knight.", "san": "Nc6+"}, {"id": "P211", "cat": 1, "lv": 3, "fen": "r3k3/5pp1/1P6/3N4/8/8/5P2/6K1 w - - 0 1", "sol": "d5c7", "goal": "win", "ko": "폰이 지키는 포크 칸", "en": "Fork square held by a pawn", "hintKo": "c7은 b6 폰이 지켜 주는 자리예요.", "hintEn": "The b6 pawn guards c7.", "whyKo": "Nc7+는 킹과 a8 룩을 동시에 공격해요. b6 폰이 나이트를 지켜 줘서 안전해요.", "whyEn": "Nc7+ forks king and rook while the b6 pawn shields the knight.", "san": "Nc7+"}, {"id": "P212", "cat": 1, "lv": 3, "fen": "6k1/pp3q1p/8/5N2/8/8/1P4P1/6K1 w - - 0 1", "sol": "f5h6", "goal": "win", "ko": "구석에서 거는 포크", "en": "Fork from the corner side", "hintKo": "나이트가 g8 옆 칸으로 뛰어 보세요.", "hintEn": "Jump the knight next to g8.", "whyKo": "Nh6+는 g8의 킹을 체크하면서 f7의 퀸을 공격해요. 퀸을 잃게 돼요.", "whyEn": "Nh6+ checks the king and forks the queen on f7.", "san": "Nh6+"}, {"id": "P301", "cat": 2, "lv": 1, "fen": "3r4/5pp1/8/3k4/8/8/5PP1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "스큐어: 킹 뒤의 룩", "en": "Skewer: rook behind the king", "hintKo": "룩을 d파일로 옮겨 킹과 룩을 한 줄에 세워요.", "hintEn": "Line up king and rook on the d-file.", "whyKo": "Rd1+로 체크하면 킹이 먼저 피해야 해요. 그다음 d8의 룩을 잡아요.", "whyEn": "Rd1+ checks; the king must step aside and the rook on d7 falls.", "san": "Rd1+"}, {"id": "P302", "cat": 2, "lv": 1, "fen": "q7/5ppp/8/3k4/8/8/4BP2/6K1 w - - 0 1", "sol": "e2f3", "goal": "win", "ko": "스큐어: 킹 뒤의 퀸", "en": "Skewer: queen behind the king", "hintKo": "비숍을 대각선에 올려 킹과 퀸을 꿰뚫어요.", "hintEn": "Put the bishop on the diagonal through the king.", "whyKo": "Bf3+는 king을 체크하고 같은 대각선 끝의 a8 퀸을 노려요. 퀸을 잃어요.", "whyEn": "Bf3+ checks the king and skewers the queen on a8.", "san": "Bf3+"}, {"id": "P303", "cat": 2, "lv": 1, "fen": "4k3/1p3ppp/2n5/1B6/3P4/4P3/5PP1/6K1 w - - 0 1", "sol": "d4d5", "goal": "win", "ko": "핀: 움직일 수 없는 나이트", "en": "Pin: the knight cannot move", "hintKo": "나이트는 킹에 묶여 있어요. 폰으로 한 번 더 공격해요.", "hintEn": "The knight is tied to the king. Hit it with a pawn.", "whyKo": "Nc6은 킹에 핀되어 움직이면 안 돼요. d5 폰이 공격하면 나이트를 잃어요.", "whyEn": "The knight is pinned to the king; d5 wins it.", "san": "d5", "must": "c6"}, {"id": "P304", "cat": 2, "lv": 1, "fen": "4k3/5pp1/8/3p4/4n3/8/5PPP/4R1K1 w - - 0 1", "sol": "f2f3", "goal": "win", "ko": "핀: e파일에 묶인 나이트", "en": "Pin: knight stuck on the e-file", "hintKo": "나이트는 e파일을 떠날 수 없어요. 폰으로 공격해요.", "hintEn": "The knight cannot leave the e-file. Attack it.", "whyKo": "e4의 나이트는 킹과 같은 줄에 있어 움직이면 체크가 돼요. f3이면 나이트를 잃어요.", "whyEn": "The knight is pinned on the e-file; f3 wins it.", "san": "f3", "must": "e4"}, {"id": "P305", "cat": 2, "lv": 2, "fen": "8/p6p/8/q3k3/8/8/1P4P1/6KR w - - 0 1", "sol": "h1h5", "goal": "win", "ko": "가로줄 스큐어", "en": "Rank skewer", "hintKo": "5번 줄에 킹과 퀸이 나란히 있어요.", "hintEn": "King and queen share the 5th rank.", "whyKo": "Rh5+로 체크하면 킹이 5번 줄을 떠나야 하고, a5의 퀸이 잡혀요.", "whyEn": "Rh5+ drives the king off the rank and the queen on a5 falls.", "san": "Rh5+"}, {"id": "P306", "cat": 2, "lv": 2, "fen": "7r/5p1p/8/8/3kP3/8/5P2/2B3K1 w - - 0 1", "sol": "c1b2", "goal": "win", "ko": "긴 대각선 스큐어", "en": "Long-diagonal skewer", "hintKo": "b2에서 h8까지 대각선이 열려 있어요.", "hintEn": "The b2-h8 diagonal is open.", "whyKo": "Bb2+는 d4의 킹을 체크하고 h8의 룩까지 꿰뚫어요.", "whyEn": "Bb2+ checks the king on d4 and skewers the rook on h8.", "san": "Bb2+"}, {"id": "P307", "cat": 2, "lv": 2, "fen": "4k3/5pp1/3p4/4n3/8/8/5PPP/4R1K1 w - - 0 1", "sol": "f2f4", "goal": "win", "ko": "핀: e파일에 묶인 나이트", "en": "Pin: knight stuck on the e-file", "hintKo": "나이트는 e파일을 떠날 수 없어요. 폰으로 공격해요.", "hintEn": "The knight cannot leave the e-file. Attack it.", "whyKo": "e5의 나이트는 킹과 같은 줄이라 움직이면 체크! f4로 공격하면 나이트를 잃어요.", "whyEn": "The knight is pinned on the e-file, so f4 wins it.", "san": "f4"}, {"id": "P308", "cat": 2, "lv": 2, "fen": "4k3/1p3pp1/2n5/1B6/3r4/8/5PP1/3R2K1 w - - 0 1", "sol": "d1d4", "goal": "win", "ko": "핀이 지켜 주지 못하는 룩", "en": "A rook its defender cannot save", "hintKo": "d4의 룩을 지키는 나이트가 핀되어 있어요.", "hintEn": "The knight guarding d4 is pinned.", "whyKo": "Nc6이 핀되어 있어 Rxd4를 되잡을 수 없어요. 룩을 그냥 얻어요.", "whyEn": "The pinned knight cannot recapture, so Rxd4 simply wins a rook.", "san": "Rxd4", "must": "d4"}, {"id": "P309", "cat": 2, "lv": 3, "fen": "3r4/5pp1/8/8/3k4/8/5PP1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "킹을 사이에 둔 스큐어", "en": "Skewer through the king", "hintKo": "d8의 룩이 킹 뒤에 숨어 있어요.", "hintEn": "The rook on d8 hides behind its king.", "whyKo": "Rd1+는 d파일로 체크하고, 킹이 비키면 d8 룩이 그대로 드러나요.", "whyEn": "Rd1+ checks down the file; when the king steps away the rook is exposed.", "san": "Rd1+"}, {"id": "P310", "cat": 2, "lv": 3, "fen": "3k4/5pp1/2p5/3n4/8/8/4PPP1/3R2K1 w - - 0 1", "sol": "e2e4", "goal": "win", "ko": "핀: d파일에 묶인 나이트", "en": "Pin: knight stuck on the d-file", "hintKo": "나이트는 d파일을 떠날 수 없어요.", "hintEn": "The knight cannot leave the d-file.", "whyKo": "d5의 나이트는 킹과 같은 줄에 핀되어 있어요. e4로 공격하면 나이트를 얻어요.", "whyEn": "The knight is pinned on the d-file, so e4 wins it.", "san": "e4"}, {"id": "P311", "cat": 2, "lv": 3, "fen": "7q/5p1p/8/8/3k4/8/5PP1/2Q3K1 w - - 0 1", "sol": "c1b2", "goal": "win", "ko": "퀸 스큐어", "en": "Queen skewer", "hintKo": "퀸으로 체크하면서 그 뒤의 퀸을 노려요.", "hintEn": "Check the king and look at the queen behind it.", "whyKo": "Qb2+는 d4의 킹을 체크하고, 같은 대각선 끝의 h8 퀸을 노려요.", "whyEn": "Qb2+ checks the king and skewers the queen on h8.", "san": "Qb2+"}, {"id": "P312", "cat": 2, "lv": 3, "fen": "3q4/5ppp/8/8/3k4/8/1P4P1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "킹을 사이에 둔 퀸 스큐어", "en": "Queen skewered through the king", "hintKo": "d8의 퀸이 킹 바로 뒤에 있어요.", "hintEn": "The queen sits right behind its king.", "whyKo": "Rd1+로 체크하면 킹은 d파일을 떠야 해요. 그 순간 d8의 퀸이 드러나 잡혀요.", "whyEn": "Rd1+ forces the king off the file, exposing the queen on d8.", "san": "Rd1+"}, {"id": "P401", "cat": 3, "lv": 1, "fen": "7k/pp5p/5N2/3q4/8/8/1B4P1/6K1 w - - 0 1", "sol": "f6d5", "goal": "win", "ko": "디스커버드 체크: 퀸을 잡으며", "en": "Discovered check with a capture", "hintKo": "나이트가 비켜 주면 비숍의 대각선이 열려요.", "hintEn": "Move the knight and the bishop opens up.", "whyKo": "Nxd5는 퀸을 잡으면서 f6을 비켜 b2 비숍의 체크를 엽니다. 두 가지 이득이에요.", "whyEn": "Nxd5 grabs the queen and uncovers the b2 bishop check at the same time.", "san": "Nxd5+"}, {"id": "P402", "cat": 3, "lv": 1, "fen": "4k3/p4pp1/8/3n4/4P3/8/5P2/4R1K1 w - - 0 1", "sol": "e4d5", "goal": "win", "ko": "폰이 열어 주는 룩 체크", "en": "A pawn uncovers the rook", "hintKo": "e파일의 폰이 룩을 가리고 있어요.", "hintEn": "Your e-pawn blocks the rook on the e-file.", "whyKo": "exd5는 나이트를 잡으면서 e파일을 열어 룩 체크! 잡은 것도 이득이에요.", "whyEn": "exd5 wins a knight and uncovers the rook check on the e-file.", "san": "exd5+"}, {"id": "P403", "cat": 3, "lv": 1, "fen": "7k/p4pp1/8/5q2/7N/4P3/8/6KR w - - 0 1", "sol": "h4f5", "goal": "win", "ko": "나이트가 비켜 주는 룩 체크", "en": "Knight steps aside for the rook", "hintKo": "h파일 끝의 킹이 룩을 기다리고 있어요.", "hintEn": "The king on the h-file is a rook target.", "whyKo": "Nxf5는 퀸을 잡으면서 h파일을 열어 룩 체크를 만듭니다.", "whyEn": "Nxf5 wins the queen and opens the h-file for a discovered check.", "san": "Nxf5+"}, {"id": "P404", "cat": 3, "lv": 2, "fen": "8/5p1k/5q1p/8/4N3/3B4/5P2/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "더블 체크: 나이트와 비숍", "en": "Double check: knight and bishop", "hintKo": "나이트가 뛰면 비숍 대각선도 같이 열려요.", "hintEn": "The knight jump opens the bishop diagonal too.", "whyKo": "Nxf6은 퀸을 잡으면서 나이트와 비숍이 동시에 체크하는 더블 체크!", "whyEn": "Nxf6 wins the queen and gives check from both knight and bishop.", "san": "Nxf6+"}, {"id": "P405", "cat": 3, "lv": 2, "fen": "6k1/3q1pp1/8/8/3N4/2P1Pb2/8/3R2K1 w - - 0 1", "sol": "d4f3", "goal": "win", "ko": "디스커버드 어택: 퀸을 노려요", "en": "Discovered attack on the queen", "hintKo": "나이트가 비키면 d파일의 룩이 열려요.", "hintEn": "The knight steps away and the rook opens the d-file.", "whyKo": "Nxf3은 비숍을 잡으면서 d파일을 열어 퀸을 공격해요. 퀸이 도망가는 사이 비숍을 얻어요.", "whyEn": "Nxf3 wins a bishop and uncovers the rook against the queen.", "san": "Nxf3"}, {"id": "P406", "cat": 3, "lv": 2, "fen": "6k1/p3r1pp/8/3N4/8/1B2P3/8/6K1 w - - 0 1", "sol": "d5e7", "goal": "win", "ko": "더블 체크로 룩을", "en": "Double check wins a rook", "hintKo": "d5의 나이트가 비숍을 가리고 있어요.", "hintEn": "The d5 knight is blocking your bishop.", "whyKo": "Nxe7은 룩을 잡으면서 나이트와 비숍이 함께 체크해요. 킹은 체크부터 피해야 해요.", "whyEn": "Nxe7 wins a rook and gives double check from knight and bishop.", "san": "Nxe7+"}, {"id": "P407", "cat": 3, "lv": 3, "fen": "7k/1p1r3p/5N2/8/4q3/4P3/1B4P1/6K1 w - - 0 1", "sol": "f6e4", "goal": "win", "ko": "디스커버드 체크로 퀸을", "en": "Discovered check takes the queen", "hintKo": "나이트가 퀸을 잡으면서 대각선을 열 수 있어요.", "hintEn": "The knight can take the queen and open the diagonal.", "whyKo": "Nxe4는 퀸을 잡고 b2 비숍의 체크를 엽니다. 체크라서 되잡을 틈도 없어요.", "whyEn": "Nxe4 grabs the queen and uncovers check from b2 — Black has no time to recapture.", "san": "Nxe4+"}, {"id": "P408", "cat": 3, "lv": 3, "fen": "8/3q1p1k/7p/8/4N3/3B4/5P1P/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "더블 체크 + 포크", "en": "Double check with a fork", "hintKo": "더블 체크 뒤에 퀸이 남아 있어요.", "hintEn": "A queen is waiting after the double check.", "whyKo": "Nf6+는 나이트와 비숍의 더블 체크이면서 d7의 퀸을 노려요. 킹이 피하면 퀸을 잡아요.", "whyEn": "Nf6+ is double check and also attacks the queen on d7.", "san": "Nf6+"}, {"id": "P409", "cat": 3, "lv": 3, "fen": "7k/2q2pp1/8/5n2/7N/3PP3/8/6KR w - - 0 1", "sol": "h4f5", "goal": "win", "ko": "나이트가 룩 체크를 열며 잡기", "en": "Knight captures and uncovers check", "hintKo": "h파일이 비면 룩이 체크를 걸어요.", "hintEn": "An open h-file means a rook check.", "whyKo": "Nxf5는 나이트를 잡으면서 룩 체크를 열어요. 체크를 피하는 사이 하나를 더 잃어요.", "whyEn": "Nxf5 wins a knight and uncovers check; Black must answer the check first.", "san": "Nxf5+"}, {"id": "P410", "cat": 3, "lv": 3, "fen": "8/5p1k/7p/6b1/4N3/3B4/5P1P/6K1 w - - 0 1", "sol": "e4g5", "goal": "win", "ko": "더블 체크: 비숍을 잡으며", "en": "Double check with a capture", "hintKo": "나이트가 g5로 뛰면 두 말이 동시에 체크해요.", "hintEn": "A knight hop to g5 checks with two pieces.", "whyKo": "Nxg5+는 비숍을 잡으면서 나이트와 비숍이 함께 체크하는 더블 체크예요.", "whyEn": "Nxg5+ wins a bishop and gives double check from knight and bishop.", "san": "Nxg5+"}, {"id": "P411", "cat": 3, "lv": 3, "fen": "4r2k/1p5p/5N2/8/4P3/8/1B6/6K1 w - - 0 1", "sol": "f6e8", "goal": "win", "ko": "디스커버드 체크로 룩을", "en": "Discovered check wins a rook", "hintKo": "나이트가 룩을 잡으면서 대각선을 열 수 있어요.", "hintEn": "The knight can take the rook and open the diagonal.", "whyKo": "Nxe8은 룩을 잡으면서 b2 비숍의 체크를 엽니다. 체크라서 룩을 되찾을 수 없어요.", "whyEn": "Nxe8 wins a rook and uncovers the bishop check.", "san": "Nxe8+"}, {"id": "P412", "cat": 3, "lv": 3, "fen": "7k/1p1q3p/5N2/8/4P3/8/1B4P1/6K1 w - - 0 1", "sol": "f6d7", "goal": "win", "ko": "디스커버드 체크로 퀸을 잡아요", "en": "Discovered check on the queen", "hintKo": "나이트가 d7로 가면 퀸과 대각선이 한꺼번에!", "hintEn": "A knight hop to d7 hits the queen and opens a diagonal.", "whyKo": "Nxd7은 퀸을 잡으면서 b2 비숍의 체크를 엽니다. 체크라서 퀸을 되찾을 수 없어요.", "whyEn": "Nxd7 takes the queen and uncovers check — Black cannot win it back.", "san": "Nxd7+"}, {"id": "P501", "cat": 4, "lv": 1, "fen": "3q2k1/5ppp/8/3r4/8/1Q2P3/6P1/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "수비수 제거: 과부하된 퀸", "en": "Remove the defender: overloaded queen", "hintKo": "퀸이 룩을 지키느라 d5에 묶여 있어요.", "hintEn": "The queen is tied to the rook on d5.", "whyKo": "Rxd5! 퀸이 되잡으면 내 퀸이 다시 잡아요. 룩을 잃게 돼요.", "whyEn": "Rxd5! If the queen recaptures, your queen takes it — Black loses a rook.", "san": "Rxd5"}, {"id": "P502", "cat": 4, "lv": 1, "fen": "3q2k1/5pp1/8/3r3R/8/4P3/8/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "두 룩으로 수비수 제거", "en": "Two rooks remove the defender", "hintKo": "룩 두 개가 d파일에 나란히 있어요.", "hintEn": "Your two rooks share the d-file.", "whyKo": "Rxd5! Qxd5이면 두 번째 룩이 다시 잡아 퀸을 얻어요.", "whyEn": "Rxd5! After Qxd5 the second rook takes the queen.", "san": "Rdxd5"}, {"id": "P503", "cat": 4, "lv": 2, "fen": "3q2k1/5ppp/8/3r4/8/1B2P3/6P1/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "비숍이 받쳐 주는 제거", "en": "Backed by the bishop", "hintKo": "b3 비숍이 d5를 지켜 줄 수 있어요.", "hintEn": "The b3 bishop can cover d5.", "whyKo": "Rxd5! Qxd5이면 Bxd5+로 퀸을 잡아요. 룩 하나로 퀸을 얻는 셈이에요.", "whyEn": "Rxd5! After Qxd5, Bxd5+ wins the queen — a rook for a queen.", "san": "Rxd5"}, {"id": "P504", "cat": 4, "lv": 2, "fen": "3q2k1/5pp1/8/3r3Q/8/4P3/8/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "퀸이 같은 줄에서 기다려요", "en": "The queen waits on the same rank", "hintKo": "퀸이 5번 줄을 보고 있어요.", "hintEn": "Your queen looks along the 5th rank.", "whyKo": "Rxd5! Qxd5이면 Qxd5로 퀸을 잡아요. 룩과 퀸을 맞바꿔도 크게 이득이에요.", "whyEn": "Rxd5! After Qxd5, Qxd5 wins the queen — a big material gain.", "san": "Rxd5"}, {"id": "P505", "cat": 4, "lv": 1, "fen": "5r1k/6pp/7N/3Q4/8/8/6P1/6K1 w - - 0 1", "sol": "d5g8", "goal": "mate2", "ko": "2수 메이트: 퀸 희생", "en": "Mate in 2: queen sacrifice", "hintKo": "퀸을 g8에 내줘 보세요. 나이트가 마무리해요.", "hintEn": "Give the queen on g8 — the knight finishes.", "whyKo": "Qg8+! Rxg8밖에 없어요(나이트가 g8을 지켜요). 그다음 Nf7#로 끝!", "whyEn": "Qg8+! The rook must take (the knight guards g8). Then Nf7#.", "san": "Qg8+"}, {"id": "P506", "cat": 4, "lv": 1, "fen": "7k/6pp/2n5/8/8/8/1R5P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 막으면 잡아요", "en": "Mate in 2: block and capture", "hintKo": "a8로 체크하면 나이트가 막을 수밖에 없어요.", "hintEn": "Ra8+ forces the knight to block.", "whyKo": "Ra8+! Nb8로 막는 수밖에 없어요. 그다음 Rxb8#로 끝이에요.", "whyEn": "Ra8+! The knight must block on b8, and Rxb8 is mate.", "san": "Ra8+"}, {"id": "P507", "cat": 4, "lv": 2, "fen": "7k/6pp/2n5/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 나이트가 막아도", "en": "Mate in 2: even a knight block fails", "hintKo": "체크하면 막을 말이 하나뿐이에요.", "hintEn": "Only one piece can block the check.", "whyKo": "Ra8+! Nb8 하나뿐이고, Rxb8#로 끝나요. 룩이 8번 줄을 독차지해요.", "whyEn": "Ra8+! Nb8 is the only block, and Rxb8 mates.", "san": "Ra8+"}, {"id": "P508", "cat": 4, "lv": 2, "fen": "7k/6pp/1b6/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 비숍이 막아도", "en": "Mate in 2: bishop block falls too", "hintKo": "비숍은 f8로밖에 막을 수 없어요.", "hintEn": "The bishop can only block on f8.", "whyKo": "Ra8+! Bf8로 막으면 Rxf8#. 8번 줄이 완전히 뚫려요.", "whyEn": "Ra8+! Bf8 blocks, and Rxf8 is mate.", "san": "Ra8+"}, {"id": "P509", "cat": 4, "lv": 2, "fen": "7k/6pp/5q2/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 퀸이 막아도", "en": "Mate in 2: queen block falls too", "hintKo": "퀸이 f8로 막아도 잡으면 끝이에요.", "hintEn": "If the queen blocks on f8, take it.", "whyKo": "Ra8+! Qf8로 막아도 Rxf8#. 퀸이 사라지고 8번 줄은 그대로 뚫려요.", "whyEn": "Ra8+! Qf8 blocks, and Rxf8 mates after removing the queen.", "san": "Ra8+"}, {"id": "P510", "cat": 4, "lv": 3, "fen": "7k/1p4pp/2n5/8/3N4/8/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 나이트가 있어도", "en": "Mate in 2 with a knight on the board", "hintKo": "체크를 막는 수는 하나뿐이에요.", "hintEn": "There is only one way to block.", "whyKo": "Ra8+! Nb8이 유일한 막기예요. Rxb8#로 마무리해요.", "whyEn": "Ra8+! Nb8 is the only block; Rxb8 is mate.", "san": "Ra8+"}, {"id": "P511", "cat": 4, "lv": 3, "fen": "7k/6pp/8/4b3/8/8/1Q5P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 대각선이 열려 있어도", "en": "Mate in 2 with an open diagonal", "hintKo": "비숍이 f8로 막는 순간이 기회예요.", "hintEn": "The bishop block is exactly the chance.", "whyKo": "Ra8+! Bf8밖에 없어요. Rxf8#로 킹을 가두어 끝내요.", "whyEn": "Ra8+! Only Bf8 blocks; Rxf8 mates.", "san": "Ra8+"}, {"id": "P512", "cat": 4, "lv": 3, "fen": "7k/6pp/2n5/8/8/4P3/3R3P/3R2K1 w - - 0 1", "sol": "d2d8", "goal": "mate2", "ko": "2수 메이트: 8번 줄로 먼저", "en": "Mate in 2 from the 8th rank", "hintKo": "룩이 8번 줄로 들어가면 막을 말이 하나예요.", "hintEn": "A rook on the 8th leaves only one block.", "whyKo": "Rd8+! Nb8이 유일한 막기이고, Rxb8#로 끝나요.", "whyEn": "Rd8+! Nb8 is forced, and Rxb8 mates.", "san": "Rd8+"}]}</script>
+<script type="application/json" id="ccAcadData">{"cats": [{"ko": "1수 체크메이트 & 백랭크·질식 메이트", "en": "Mate in 1 · back rank & smothered"}, {"ko": "포크 & 더블 어택", "en": "Fork & double attack"}, {"ko": "핀 & 스큐어", "en": "Pin & skewer"}, {"ko": "디스커버드 어택 & 더블 체크", "en": "Discovered attack & double check"}, {"ko": "수비수 제거·유인 & 2수 체크메이트", "en": "Remove the defender · mate in 2"}], "lessons": [{"id": "L01", "icon": "♟️", "ko": "폰 — 앞으로 한 칸, 잡을 땐 대각선", "en": "Pawn — forward one, capture diagonally", "steps": [{"fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e4"], "pc": "p"}, "ko": "폰을 e4까지 두 칸 전진시켜 보세요.", "en": "Move the pawn two squares to e4.", "okKo": "폰은 처음 자리에서만 두 칸 갈 수 있어요.", "okEn": "A pawn can jump two squares from its starting square.", "hintKo": "e2에 있는 폰을 눌러 보세요.", "hintEn": "Tap the pawn on e2."}, {"fen": "4k3/8/8/4p3/3P4/8/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["e5"]}, "ko": "폰은 앞으로는 못 잡아요. 대각선 e5의 적을 잡아 보세요.", "en": "Pawns capture diagonally. Take the piece on e5.", "okKo": "잡을 때는 대각선으로 움직여요.", "okEn": "Capturing is diagonal.", "hintKo": "d4 폰을 누르면 갈 수 있는 칸이 보여요.", "hintEn": "Tap the d4 pawn to see its moves."}]}, {"id": "L02", "icon": "♜", "ko": "룩 — 가로·세로 직선", "en": "Rook — straight lines", "steps": [{"fen": "4k3/p6p/8/8/8/8/8/R3K3 w - - 0 1", "goal": {"t": "goto", "sq": ["a5"], "pc": "r"}, "ko": "룩을 a5까지 움직여 보세요.", "en": "Move the rook to a5.", "okKo": "룩은 가로·세로로만 움직여요.", "okEn": "A rook moves on ranks and files.", "hintKo": "a1 룩을 눌러 보세요.", "hintEn": "Tap the rook on a1."}, {"fen": "4k3/p7/8/2nR4/8/8/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["c5"]}, "ko": "룩으로 c5의 나이트를 잡아 보세요.", "en": "Capture the knight on c5 with the rook.", "okKo": "룩은 같은 줄에 있는 적을 잡을 수 있어요.", "okEn": "A rook takes along its line.", "hintKo": "d5 룩을 누르고 c5를 눌러요.", "hintEn": "Tap d5, then c5."}]}, {"id": "L03", "icon": "♝", "ko": "비숍 — 대각선", "en": "Bishop — diagonals", "steps": [{"fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "goto", "sq": ["h6"], "pc": "b"}, "ko": "비숍을 h6까지 움직여 보세요.", "en": "Move the bishop to h6.", "okKo": "비숍은 대각선으로만 움직여요.", "okEn": "A bishop moves only diagonally.", "hintKo": "c1 비숍을 눌러 대각선을 확인해요.", "hintEn": "Tap the c1 bishop."}, {"fen": "4k3/8/7p/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "capture", "sq": ["h6"]}, "ko": "대각선 끝 h6의 폰을 잡아 보세요.", "en": "Capture the pawn on h6.", "okKo": "비숍은 대각선 위의 적을 잡아요.", "okEn": "Bishops take on their diagonal.", "hintKo": "c1에서 h6까지 대각선이 열려 있어요.", "hintEn": "The diagonal from c1 to h6 is open."}]}, {"id": "L04", "icon": "♞", "ko": "나이트 — L자로 뛰기", "en": "Knight — the L jump", "steps": [{"fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", "goal": {"t": "goto", "sq": ["c3"], "pc": "n"}, "ko": "나이트를 c3으로 뛰게 해 보세요.", "en": "Jump the knight to c3.", "okKo": "나이트는 한 칸 옆으로 두 칸 앞으로 뛰어요.", "okEn": "A knight jumps two-and-one.", "hintKo": "b1 나이트를 눌러 보세요.", "hintEn": "Tap the knight on b1."}, {"fen": "4k3/8/8/8/8/8/1PPP4/1N2K3 w - - 0 1", "goal": {"t": "goto", "sq": ["a3"], "pc": "n"}, "ko": "나이트는 말을 뛰어넘어요. a3으로 뛰어 보세요.", "en": "Knights jump over pieces. Jump to a3.", "okKo": "앞에 말이 있어도 뛰어넘을 수 있어요.", "okEn": "Pieces in the way do not block a knight.", "hintKo": "b1 나이트는 a3으로도 갈 수 있어요.", "hintEn": "From b1 the knight can also reach a3."}, {"fen": "4k3/8/8/4n3/8/3N4/8/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["e5"]}, "ko": "e5의 나이트를 잡아 보세요.", "en": "Capture the knight on e5.", "okKo": "나이트도 자기 자리에서 잡을 수 있어요.", "okEn": "Knights capture on the square they land on.", "hintKo": "d3 나이트를 눌러 보세요.", "hintEn": "Tap the knight on d3."}]}, {"id": "L05", "icon": "♛", "ko": "퀸 — 가로·세로·대각선", "en": "Queen — every line", "steps": [{"fen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "goal": {"t": "goto", "sq": ["h5"], "pc": "q"}, "ko": "퀸을 h5까지 움직여 보세요.", "en": "Move the queen to h5.", "okKo": "퀸은 대각선으로도 갈 수 있어요.", "okEn": "The queen also moves diagonally.", "hintKo": "d1 퀸을 눌러 보세요.", "hintEn": "Tap the queen on d1."}, {"fen": "4k3/8/8/7p/8/8/8/3QK3 w - - 0 1", "goal": {"t": "capture", "sq": ["h5"]}, "ko": "h5의 폰을 퀸으로 잡아 보세요.", "en": "Capture the pawn on h5 with the queen.", "okKo": "퀸은 가로·세로·대각선 어디로든 잡아요.", "okEn": "The queen captures on any line.", "hintKo": "d1에서 h5까지 대각선이에요.", "hintEn": "d1 to h5 is a diagonal."}]}, {"id": "L06", "icon": "♚", "ko": "킹 — 한 칸씩, 안전한 곳으로", "en": "King — one step, stay safe", "steps": [{"fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e2"], "pc": "k"}, "ko": "킹을 한 칸 e2로 움직여 보세요.", "en": "Step the king one square to e2.", "okKo": "킹은 한 칸씩만 움직여요.", "okEn": "The king moves one square at a time.", "hintKo": "e1 킹을 눌러 보세요.", "hintEn": "Tap the king on e1."}, {"fen": "4k3/8/8/8/8/8/3p4/4K3 w - - 0 1", "goal": {"t": "capture", "sq": ["d2"]}, "ko": "d2의 폰을 킹으로 잡아 보세요.", "en": "Take the pawn on d2 with the king.", "okKo": "킹도 잡을 수 있어요. 대신 공격받는 칸으로는 못 가요.", "okEn": "The king can capture, but never into check.", "hintKo": "d2는 안전한지 먼저 확인해요.", "hintEn": "Check that d2 is safe first."}]}, {"id": "L07", "icon": "🏰", "ko": "캐슬링 — 킹을 안전하게", "en": "Castling — hide the king", "steps": [{"fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1", "goal": {"t": "castle", "side": "K"}, "ko": "킹사이드 캐슬링을 해 보세요.", "en": "Castle kingside.", "okKo": "킹은 두 칸, 룩은 킹을 뛰어넘어 옆으로 와요.", "okEn": "King two squares, rook jumps beside it.", "hintKo": "킹을 g1로 옮기면 캐슬링이에요.", "hintEn": "Move the king to g1 to castle."}, {"fen": "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1", "goal": {"t": "castle", "side": "Q"}, "ko": "퀸사이드 캐슬링도 해 보세요.", "en": "Now castle queenside.", "okKo": "퀸사이드는 킹이 c1, 룩이 d1로 와요.", "okEn": "Queenside: king to c1, rook to d1.", "hintKo": "킹을 c1로 옮겨 보세요.", "hintEn": "Move the king to c1."}]}, {"id": "L08", "icon": "💨", "ko": "앙파상 — 지나가는 폰 잡기", "en": "En passant", "steps": [{"fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", "goal": {"t": "capture", "sq": ["d6"]}, "ko": "검은 폰이 d7에서 d5로 한 번에 뛰었어요. 앙파상으로 잡아 보세요.", "en": "Black just ran d7-d5. Capture it en passant.", "okKo": "지나가는 폰은 그 순간에만 잡을 수 있어요.", "okEn": "En passant is only possible right away.", "hintKo": "e5 폰을 누르면 d6이 보여요.", "hintEn": "Tap the e5 pawn: d6 appears."}]}, {"id": "L09", "icon": "👑", "ko": "폰 승급 — 퀸이 되다", "en": "Promotion", "steps": [{"fen": "4k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "promo", "pc": "q"}, "ko": "b7 폰을 끝까지 보내 퀸으로 승급시켜 보세요.", "en": "Push the b7 pawn home and make a queen.", "okKo": "끝 줄에 닿으면 원하는 말로 승급해요.", "okEn": "Reaching the last rank promotes the pawn.", "hintKo": "b7 폰을 b8로 움직여요.", "hintEn": "Move b7 to b8."}, {"fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1", "goal": {"t": "promo", "pc": "q"}, "ko": "a8의 룩을 잡으면서 승급해 보세요.", "en": "Capture on a8 and promote at the same time.", "okKo": "잡으면서 승급하면 더 강해요.", "okEn": "Capturing into promotion is even better.", "hintKo": "b7 폰은 a8을 대각선으로 잡을 수 있어요.", "hintEn": "The b7 pawn takes diagonally on a8."}]}, {"id": "L10", "icon": "🛡️", "ko": "체크 탈출 — 잡기와 막기", "en": "Escaping check", "steps": [{"fen": "4k3/8/8/2b5/8/3N4/8/6K1 w - - 0 1", "goal": {"t": "capture", "sq": ["c5"]}, "ko": "비숍이 체크를 걸었어요. 체크를 건 비숍을 나이트로 잡아 보세요.", "en": "The bishop checks you. Capture it with the knight.", "okKo": "체크를 건 말을 잡으면 바로 벗어나요.", "okEn": "Taking the checker ends the check.", "hintKo": "d3 나이트는 c5를 공격해요.", "hintEn": "The d3 knight hits c5."}, {"fen": "3kr3/8/8/8/8/8/8/2B1K3 w - - 0 1", "goal": {"t": "goto", "sq": ["e3"], "pc": "b"}, "ko": "룩이 e파일로 체크! 비숍을 e3에 놓아 막아 보세요.", "en": "The rook checks along the e-file. Block it with the bishop on e3.", "okKo": "말을 사이에 넣으면 체크가 막혀요.", "okEn": "Blocking the line stops the check.", "hintKo": "c1 비숍은 e3으로 갈 수 있어요.", "hintEn": "c1 to e3 is a bishop move."}]}, {"id": "L11", "icon": "🎯", "ko": "오프닝 3원칙 — 중앙·전개·캐슬링", "en": "Opening: centre, develop, castle", "steps": [{"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1", "goal": {"t": "goto", "sq": ["e4", "d4"], "pc": "p"}, "ko": "첫 번째 원칙: 중앙 폰을 움직여 중앙을 차지해요.", "en": "Rule 1: take the centre with a central pawn.", "okKo": "중앙 폰이 길을 열어 다른 말이 나올 수 있어요.", "okEn": "A central pawn opens the road for your pieces.", "hintKo": "e2나 d2 폰을 눌러 두 칸 가요.", "hintEn": "Push the e2 or d2 pawn two squares."}, {"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w - - 0 1", "goal": {"t": "goto", "sq": ["f3", "c3"], "pc": "n"}, "ko": "두 번째 원칙: 나이트를 전개해요.", "en": "Rule 2: develop a knight.", "okKo": "나이트는 f3·c3에서 중앙을 지켜요.", "okEn": "Knights on f3 or c3 guard the centre.", "hintKo": "g1 나이트는 f3으로, b1은 c3으로.", "hintEn": "g1 goes f3; b1 goes c3."}, {"fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/5N2/PPPP1PPP/RN1QK2R w K - 0 1", "goal": {"t": "castle", "side": "K"}, "ko": "세 번째 원칙: 캐슬링으로 킹을 안전하게!", "en": "Rule 3: castle the king to safety.", "okKo": "킹이 안전해지고 룩도 바로 싸울 수 있어요.", "okEn": "The king is safe and the rook joins in.", "hintKo": "킹을 g1로 옮겨 보세요.", "hintEn": "Move the king to g1."}]}, {"id": "L12", "icon": "🏁", "ko": "기초 엔드게임 — 킹과 친구들", "en": "Basic endgames", "steps": [{"fen": "7k/p7/5KQ1/8/8/8/8/8 w - - 0 1", "goal": {"t": "mate1"}, "ko": "퀸과 킹으로 1수 체크메이트를 만들어 보세요.", "en": "Mate in one with king and queen.", "okKo": "퀸이 킹 바로 옆에 붙어 도망 칸을 모두 막았어요.", "okEn": "The queen hugs the king and covers every square.", "hintKo": "킹 바로 옆 칸 g7로 퀸을 옮겨요.", "hintEn": "Put the queen right beside the king, on g7."}, {"fen": "7k/1p6/6K1/8/8/8/R7/8 w - - 0 1", "goal": {"t": "mate1"}, "ko": "룩과 킹으로도 1수 체크메이트가 있어요.", "en": "Rook and king mate in one too.", "okKo": "킹이 g7·h7을 지켜 주니 룩이 a8에서 끝내요.", "okEn": "The king covers g7 and h7, so a8 is mate.", "hintKo": "룩을 a8로 올려 보세요.", "hintEn": "Send the rook up to a8."}]}], "puzzles": [{"id": "P101", "cat": 0, "lv": 1, "fen": "6k1/5ppp/8/8/r7/8/5PPP/3R2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "백랭크 메이트", "en": "Back-rank mate", "hintKo": "8번 줄이 텅 비어 있어요. 룩이 들어갈 자리를 찾아보세요.", "hintEn": "The 8th rank is bare. Send the rook in.", "whyKo": "킹이 자기 폰 세 개에 갇혀 8번 줄로 도망갈 수 없어요. 룩이 d8로 들어가면 끝!", "whyEn": "The king is boxed in by its own pawns, so the rook lands on d8 for mate.", "san": "Rd8#"}, {"id": "P102", "cat": 0, "lv": 1, "fen": "1n4k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "퀸의 백랭크 메이트", "en": "Queen back-rank mate", "hintKo": "퀸도 8번 줄로 들어갈 수 있어요.", "hintEn": "The queen can invade the 8th rank too.", "whyKo": "퀸이 d8에 내려앉으면 킹은 폰에 갇힌 채 도망 칸이 없어요.", "whyEn": "The queen on d8 mates because the pawns trap the king.", "san": "Qd8#"}, {"id": "P103", "cat": 0, "lv": 1, "fen": "6rk/p5pp/8/6N1/8/8/P7/R5K1 w - - 0 1", "sol": "g5f7", "goal": "mate1", "ko": "질식 메이트", "en": "Smothered mate", "hintKo": "나이트가 h8 옆 칸으로 뛰면요?", "hintEn": "Where can the knight jump beside h8?", "whyKo": "나이트가 f7에 뛰면 h8의 킹을 공격해요. 킹은 자기 룩과 폰에 갇혀 움직일 수 없어요.", "whyEn": "Nf7 checks the king on h8, which is smothered by its own rook and pawns.", "san": "Nf7#"}, {"id": "P104", "cat": 0, "lv": 1, "fen": "6k1/p7/5K1Q/8/8/8/P7/8 w - - 0 1", "sol": "h6g7", "goal": "mate1", "ko": "킹과 퀸의 박스 메이트", "en": "King-and-queen box mate", "hintKo": "퀸을 킹 바로 옆 칸에 붙여 보세요.", "hintEn": "Hug the enemy king with your queen.", "whyKo": "킹이 퀸을 지켜 주니 g7의 퀸을 잡을 수 없어요. 도망 칸도 모두 막혔어요.", "whyEn": "Your king defends the queen on g7, and every escape square is covered.", "san": "Qg7#"}, {"id": "P105", "cat": 0, "lv": 2, "fen": "7k/1p6/6K1/8/8/8/RP6/8 w - - 0 1", "sol": "a2a8", "goal": "mate1", "ko": "킹과 룩의 끝줄 메이트", "en": "King-and-rook edge mate", "hintKo": "룩을 8번 줄 끝으로 보내 보세요.", "hintEn": "Send the rook to the far end of the 8th rank.", "whyKo": "킹이 g7·h7을 막아 주니 a8의 룩을 피할 곳이 없어요.", "whyEn": "The king covers g7 and h7, so the rook on a8 mates.", "san": "Ra8#"}, {"id": "P106", "cat": 0, "lv": 2, "fen": "1r5k/p6p/8/7Q/8/3B4/P7/5K2 w - - 0 1", "sol": "h5h7", "goal": "mate1", "ko": "h7 희생 메이트", "en": "Queen sacrifice on h7", "hintKo": "비숍이 h7을 지켜 주고 있어요.", "hintEn": "Your bishop guards h7.", "whyKo": "퀸이 h7을 잡으면 비숍이 지켜 줘서 킹이 잡을 수 없어요. g8도 퀸이 막아요.", "whyEn": "Qxh7 is mate: the bishop defends the queen and g8 is covered.", "san": "Qxh7#"}, {"id": "P107", "cat": 0, "lv": 2, "fen": "7k/R5pp/8/r7/8/8/P7/1R4K1 w - - 0 1", "sol": "b1b8", "goal": "mate1", "ko": "두 룩의 사다리 메이트", "en": "Two-rook ladder mate", "hintKo": "한 룩이 7번 줄, 다른 룩이 8번 줄을 맡아요.", "hintEn": "One rook holds the 7th, the other takes the 8th.", "whyKo": "a7의 룩이 7번 줄을 잠그고, b8의 룩이 8번 줄을 마무리해요.", "whyEn": "The rook on a7 seals the 7th rank; the other rook mates on b8.", "san": "Rb8#"}, {"id": "P108", "cat": 0, "lv": 2, "fen": "r6k/R6p/5N2/8/8/8/8/6K1 w - - 0 1", "sol": "a7h7", "goal": "mate1", "ko": "아라비안 메이트", "en": "Arabian mate", "hintKo": "나이트가 지켜 주는 칸으로 룩을 옮겨요.", "hintEn": "Put the rook where the knight defends it.", "whyKo": "나이트가 h7을 지켜 주니 킹이 룩을 잡을 수 없어요. g8은 나이트가 막아요.", "whyEn": "The knight guards h7 and covers g8 — a classic Arabian mate.", "san": "Rxh7#"}, {"id": "P109", "cat": 0, "lv": 3, "fen": "3q2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "sol": "d1d8", "goal": "mate1", "ko": "퀸을 잡으며 백랭크", "en": "Back-rank, taking the queen", "hintKo": "d8에 있는 검은 퀸이 오히려 표적이에요.", "hintEn": "The black queen on d8 is the target.", "whyKo": "룩이 퀸을 잡으면서 8번 줄을 뚫어요. 다시 잡을 말이 없어 체크메이트!", "whyEn": "Rxd8 removes the queen and mates along the 8th rank.", "san": "Rxd8#"}, {"id": "P110", "cat": 0, "lv": 3, "fen": "6k1/2rR1ppp/8/7K/8/8/6P1/8 w - - 0 1", "sol": "d7d8", "goal": "mate1", "ko": "룩 대 룩 백랭크", "en": "Back rank in a rook ending", "hintKo": "검은 룩이 d7을 노려도, 먼저 8번 줄로 들어가면 끝이에요.", "hintEn": "Black eyes d7, but the 8th rank decides it first.", "whyKo": "d8로 들어가면 킹은 폰에 갇혀 있고, 검은 룩은 d8을 잡을 수 없어요.", "whyEn": "Rd8 mates: the king is trapped by pawns and the black rook cannot take it.", "san": "Rd8#"}, {"id": "P111", "cat": 0, "lv": 3, "fen": "6k1/5ppp/8/5Q2/8/8/8/1B4K1 w - - 0 1", "sol": "f5c8", "goal": "mate1", "ko": "대각선을 따라 8번 줄로", "en": "Up the diagonal to the 8th", "hintKo": "퀸은 대각선으로도 8번 줄에 닿아요.", "hintEn": "A queen can reach the 8th rank diagonally.", "whyKo": "퀸이 c8로 가면 8번 줄을 가로질러 체크! 킹은 폰에 갇혀 도망 칸이 없어요.", "whyEn": "Qc8 checks along the 8th rank; the pawns leave the king no escape.", "san": "Qc8#"}, {"id": "P112", "cat": 0, "lv": 3, "fen": "6k1/2K2ppp/5r2/R7/8/8/7P/8 w - - 0 1", "sol": "a5a8", "goal": "mate1", "ko": "킹이 지켜 주는 끝줄", "en": "Protected by the king", "hintKo": "룩을 a8로 올려 보세요.", "hintEn": "Send the rook to a8.", "whyKo": "a8의 룩은 검은 룩이 잡을 수 없고, 킹은 폰 세 개에 갇혀 있어요.", "whyEn": "The black rook cannot reach a8, and the pawns jail the king.", "san": "Ra8#"}, {"id": "P201", "cat": 1, "lv": 1, "fen": "6k1/p4p2/8/3q4/4N3/8/1P4P1/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "나이트 포크: 킹과 퀸", "en": "Knight fork: king and queen", "hintKo": "나이트가 킹과 퀸을 동시에 노릴 자리를 찾아요.", "hintEn": "Find a knight jump that hits king and queen.", "whyKo": "나이트가 f6으로 뛰면 킹을 체크하면서 퀸도 공격해요. 킹이 피하면 퀸을 잡아요.", "whyEn": "Nf6 checks the king and attacks the queen — one of them falls.", "san": "Nf6+"}, {"id": "P202", "cat": 1, "lv": 1, "fen": "6k1/p1p2ppp/3b1n2/8/3PP3/8/P4PPP/3R2K1 w - - 0 1", "sol": "e4e5", "goal": "win", "ko": "폰 포크", "en": "Pawn fork", "hintKo": "폰을 한 칸 밀면 두 말이 동시에 걸려요.", "hintEn": "One pawn push hits two pieces at once.", "whyKo": "e5로 밀면 비숍과 나이트가 한꺼번에 공격받아요. 하나를 옮겨도 다른 하나를 잡아요.", "whyEn": "e5 forks bishop and knight; only one can escape.", "san": "e5"}, {"id": "P203", "cat": 1, "lv": 1, "fen": "6k1/7N/5p2/2p4r/8/8/1P2P3/6K1 w - - 0 1", "sol": "h7f6", "goal": "win", "ko": "나이트 포크: 킹과 룩", "en": "Knight fork: king and rook", "hintKo": "나이트가 f6의 폰을 잡으면서 두 곳을 노려요.", "hintEn": "The knight can capture on f6 and fork.", "whyKo": "Nxf6+는 킹을 체크하면서 h5의 룩까지 공격해요. 룩을 잃게 돼요.", "whyEn": "Nxf6+ checks the king and hits the rook on h5.", "san": "Nxf6+"}, {"id": "P204", "cat": 1, "lv": 1, "fen": "4k3/p4q1p/4p3/1N6/8/8/2P3P1/6K1 w - - 0 1", "sol": "b5d6", "goal": "win", "ko": "나이트 포크: 킹과 퀸", "en": "Knight fork: king and queen", "hintKo": "나이트가 e8과 f7을 동시에 노릴 칸이 있어요.", "hintEn": "One knight jump hits both e8 and f7.", "whyKo": "Nd6+는 e8의 킹을 체크하면서 f7의 퀸을 공격해요. 퀸을 잃게 돼요.", "whyEn": "Nd6+ checks the king and forks the queen on f7.", "san": "Nd6+"}, {"id": "P205", "cat": 1, "lv": 2, "fen": "r5k1/2p3p1/8/8/7q/8/5PPP/3Q2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "퀸 포크: 킹과 룩", "en": "Queen fork: king and rook", "hintKo": "퀸으로 체크하면서 룩도 함께 노려 보세요.", "hintEn": "Check the king and eye the rook at once.", "whyKo": "Qd5+는 대각선으로 킹을 체크하고, 같은 대각선 끝의 a8 룩도 노려요.", "whyEn": "Qd5+ checks the king and lines up the rook on a8.", "san": "Qd5+"}, {"id": "P206", "cat": 1, "lv": 2, "fen": "2r3k1/pp3p2/2N5/3P4/8/8/6P1/6K1 w - - 0 1", "sol": "c6e7", "goal": "win", "ko": "두 룩을 동시에", "en": "Forking two rooks", "hintKo": "나이트가 8번 줄의 두 칸을 노릴 수 있어요.", "hintEn": "The knight can hit two squares on the 8th.", "whyKo": "Ne7+는 킹을 체크하고 c8 룩까지 공격해요. 킹이 피하면 룩을 잡아요.", "whyEn": "Ne7+ forks king and rook; the rook falls.", "san": "Ne7+"}, {"id": "P207", "cat": 1, "lv": 2, "fen": "r3k3/5p2/8/1q1N4/8/8/2P3P1/6K1 w - - 0 1", "sol": "d5c7", "goal": "win", "ko": "세 갈래 포크", "en": "A three-way fork", "hintKo": "나이트가 킹·퀸·룩을 한 번에 노릴 자리가 있어요.", "hintEn": "One knight jump can hit king, queen and rook.", "whyKo": "Nc7+는 킹을 체크하면서 a8 룩과 b5 퀸을 동시에 노려요. 퀸을 잃고 말아요.", "whyEn": "Nc7+ checks the king and forks rook and queen — Black loses the queen.", "san": "Nc7+"}, {"id": "P208", "cat": 1, "lv": 2, "fen": "8/pp1q1kpp/8/4PP2/3P4/8/7P/5RK1 w - - 0 1", "sol": "e5e6", "goal": "win", "ko": "체크로 거는 폰 포크", "en": "Pawn fork with check", "hintKo": "f5의 폰이 e6을 지켜 줘요.", "hintEn": "The f5 pawn covers e6.", "whyKo": "e6+는 킹을 체크하고 d7의 퀸을 공격해요. 퀸이 폰을 잡아도 f5가 되잡아요.", "whyEn": "e6+ checks the king and attacks the queen; the f5 pawn backs it up.", "san": "e6+"}, {"id": "P209", "cat": 1, "lv": 3, "fen": "q7/5ppp/8/3k4/8/8/4BP2/6K1 w - - 0 1", "sol": "e2f3", "goal": "win", "ko": "비숍의 긴 대각선 포크", "en": "Long-diagonal bishop fork", "hintKo": "대각선 하나가 킹과 퀸을 꿰뚫어요.", "hintEn": "One diagonal skewers king and queen.", "whyKo": "Bf3+는 d5의 킹을 체크하고, 같은 대각선 끝의 a8 퀸도 함께 노려요.", "whyEn": "Bf3+ checks the king and lines up the queen on a8.", "san": "Bf3+"}, {"id": "P210", "cat": 1, "lv": 3, "fen": "3k4/p3qp1p/8/1P2N3/8/8/6P1/6K1 w - - 0 1", "sol": "e5c6", "goal": "win", "ko": "지켜 주는 나이트 포크", "en": "Protected knight fork", "hintKo": "나이트가 뛸 칸을 폰이 지켜 줘요.", "hintEn": "A pawn supports the knight landing square.", "whyKo": "Nc6+는 킹을 체크하면서 e7의 퀸을 함께 노려요. b5 폰이 나이트를 지켜 줘요.", "whyEn": "Nc6+ checks the king and forks the queen on e7; the b5 pawn guards the knight.", "san": "Nc6+"}, {"id": "P211", "cat": 1, "lv": 3, "fen": "r3k3/5pp1/1P6/3N4/8/8/5P2/6K1 w - - 0 1", "sol": "d5c7", "goal": "win", "ko": "폰이 지키는 포크 칸", "en": "Fork square held by a pawn", "hintKo": "c7은 b6 폰이 지켜 주는 자리예요.", "hintEn": "The b6 pawn guards c7.", "whyKo": "Nc7+는 킹과 a8 룩을 동시에 공격해요. b6 폰이 나이트를 지켜 줘서 안전해요.", "whyEn": "Nc7+ forks king and rook while the b6 pawn shields the knight.", "san": "Nc7+"}, {"id": "P212", "cat": 1, "lv": 3, "fen": "6k1/pp3q1p/8/5N2/8/8/1P4P1/6K1 w - - 0 1", "sol": "f5h6", "goal": "win", "ko": "구석에서 거는 포크", "en": "Fork from the corner side", "hintKo": "나이트가 g8 옆 칸으로 뛰어 보세요.", "hintEn": "Jump the knight next to g8.", "whyKo": "Nh6+는 g8의 킹을 체크하면서 f7의 퀸을 공격해요. 퀸을 잃게 돼요.", "whyEn": "Nh6+ checks the king and forks the queen on f7.", "san": "Nh6+"}, {"id": "P301", "cat": 2, "lv": 1, "fen": "3r4/5pp1/8/3k4/8/8/5PP1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "스큐어: 킹 뒤의 룩", "en": "Skewer: rook behind the king", "hintKo": "룩을 d파일로 옮겨 킹과 룩을 한 줄에 세워요.", "hintEn": "Line up king and rook on the d-file.", "whyKo": "Rd1+로 체크하면 킹이 먼저 피해야 해요. 그다음 d8의 룩을 잡아요.", "whyEn": "Rd1+ checks; the king must step aside and the rook on d7 falls.", "san": "Rd1+"}, {"id": "P302", "cat": 2, "lv": 1, "fen": "q7/5ppp/8/3k4/8/8/4BP2/6K1 w - - 0 1", "sol": "e2f3", "goal": "win", "ko": "스큐어: 킹 뒤의 퀸", "en": "Skewer: queen behind the king", "hintKo": "비숍을 대각선에 올려 킹과 퀸을 꿰뚫어요.", "hintEn": "Put the bishop on the diagonal through the king.", "whyKo": "Bf3+는 king을 체크하고 같은 대각선 끝의 a8 퀸을 노려요. 퀸을 잃어요.", "whyEn": "Bf3+ checks the king and skewers the queen on a8.", "san": "Bf3+"}, {"id": "P303", "cat": 2, "lv": 1, "fen": "4k3/1p3ppp/2n5/1B6/3P4/4P3/5PP1/6K1 w - - 0 1", "sol": "d4d5", "goal": "win", "ko": "핀: 움직일 수 없는 나이트", "en": "Pin: the knight cannot move", "hintKo": "나이트는 킹에 묶여 있어요. 폰으로 한 번 더 공격해요.", "hintEn": "The knight is tied to the king. Hit it with a pawn.", "whyKo": "Nc6은 킹에 핀되어 움직이면 안 돼요. d5 폰이 공격하면 나이트를 잃어요.", "whyEn": "The knight is pinned to the king; d5 wins it.", "san": "d5", "must": "c6"}, {"id": "P304", "cat": 2, "lv": 1, "fen": "4k3/5pp1/8/3p4/4n3/8/5PPP/4R1K1 w - - 0 1", "sol": "f2f3", "goal": "win", "ko": "핀: e파일에 묶인 나이트", "en": "Pin: knight stuck on the e-file", "hintKo": "나이트는 e파일을 떠날 수 없어요. 폰으로 공격해요.", "hintEn": "The knight cannot leave the e-file. Attack it.", "whyKo": "e4의 나이트는 킹과 같은 줄에 있어 움직이면 체크가 돼요. f3이면 나이트를 잃어요.", "whyEn": "The knight is pinned on the e-file; f3 wins it.", "san": "f3", "must": "e4"}, {"id": "P305", "cat": 2, "lv": 2, "fen": "8/p6p/8/q3k3/8/8/1P4P1/6KR w - - 0 1", "sol": "h1h5", "goal": "win", "ko": "가로줄 스큐어", "en": "Rank skewer", "hintKo": "5번 줄에 킹과 퀸이 나란히 있어요.", "hintEn": "King and queen share the 5th rank.", "whyKo": "Rh5+로 체크하면 킹이 5번 줄을 떠나야 하고, a5의 퀸이 잡혀요.", "whyEn": "Rh5+ drives the king off the rank and the queen on a5 falls.", "san": "Rh5+"}, {"id": "P306", "cat": 2, "lv": 2, "fen": "7r/5p1p/8/8/3kP3/8/5P2/2B3K1 w - - 0 1", "sol": "c1b2", "goal": "win", "ko": "긴 대각선 스큐어", "en": "Long-diagonal skewer", "hintKo": "b2에서 h8까지 대각선이 열려 있어요.", "hintEn": "The b2-h8 diagonal is open.", "whyKo": "Bb2+는 d4의 킹을 체크하고 h8의 룩까지 꿰뚫어요.", "whyEn": "Bb2+ checks the king on d4 and skewers the rook on h8.", "san": "Bb2+"}, {"id": "P307", "cat": 2, "lv": 2, "fen": "4k3/5pp1/3p4/4n3/8/8/5PPP/4R1K1 w - - 0 1", "sol": "f2f4", "goal": "win", "ko": "핀: e파일에 묶인 나이트", "en": "Pin: knight stuck on the e-file", "hintKo": "나이트는 e파일을 떠날 수 없어요. 폰으로 공격해요.", "hintEn": "The knight cannot leave the e-file. Attack it.", "whyKo": "e5의 나이트는 킹과 같은 줄이라 움직이면 체크! f4로 공격하면 나이트를 잃어요.", "whyEn": "The knight is pinned on the e-file, so f4 wins it.", "san": "f4"}, {"id": "P308", "cat": 2, "lv": 2, "fen": "4k3/1p3pp1/2n5/1B6/3r4/8/5PP1/3R2K1 w - - 0 1", "sol": "d1d4", "goal": "win", "ko": "핀이 지켜 주지 못하는 룩", "en": "A rook its defender cannot save", "hintKo": "d4의 룩을 지키는 나이트가 핀되어 있어요.", "hintEn": "The knight guarding d4 is pinned.", "whyKo": "Nc6이 핀되어 있어 Rxd4를 되잡을 수 없어요. 룩을 그냥 얻어요.", "whyEn": "The pinned knight cannot recapture, so Rxd4 simply wins a rook.", "san": "Rxd4", "must": "d4"}, {"id": "P309", "cat": 2, "lv": 3, "fen": "3r4/5pp1/8/8/3k4/8/5PP1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "킹을 사이에 둔 스큐어", "en": "Skewer through the king", "hintKo": "d8의 룩이 킹 뒤에 숨어 있어요.", "hintEn": "The rook on d8 hides behind its king.", "whyKo": "Rd1+는 d파일로 체크하고, 킹이 비키면 d8 룩이 그대로 드러나요.", "whyEn": "Rd1+ checks down the file; when the king steps away the rook is exposed.", "san": "Rd1+"}, {"id": "P310", "cat": 2, "lv": 3, "fen": "3k4/5pp1/2p5/3n4/8/8/4PPP1/3R2K1 w - - 0 1", "sol": "e2e4", "goal": "win", "ko": "핀: d파일에 묶인 나이트", "en": "Pin: knight stuck on the d-file", "hintKo": "나이트는 d파일을 떠날 수 없어요.", "hintEn": "The knight cannot leave the d-file.", "whyKo": "d5의 나이트는 킹과 같은 줄에 핀되어 있어요. e4로 공격하면 나이트를 얻어요.", "whyEn": "The knight is pinned on the d-file, so e4 wins it.", "san": "e4"}, {"id": "P311", "cat": 2, "lv": 3, "fen": "7q/5p1p/8/8/3k4/8/5PP1/2Q3K1 w - - 0 1", "sol": "c1b2", "goal": "win", "ko": "퀸 스큐어", "en": "Queen skewer", "hintKo": "퀸으로 체크하면서 그 뒤의 퀸을 노려요.", "hintEn": "Check the king and look at the queen behind it.", "whyKo": "Qb2+는 d4의 킹을 체크하고, 같은 대각선 끝의 h8 퀸을 노려요.", "whyEn": "Qb2+ checks the king and skewers the queen on h8.", "san": "Qb2+"}, {"id": "P312", "cat": 2, "lv": 3, "fen": "3q4/5ppp/8/8/3k4/8/1P4P1/R5K1 w - - 0 1", "sol": "a1d1", "goal": "win", "ko": "킹을 사이에 둔 퀸 스큐어", "en": "Queen skewered through the king", "hintKo": "d8의 퀸이 킹 바로 뒤에 있어요.", "hintEn": "The queen sits right behind its king.", "whyKo": "Rd1+로 체크하면 킹은 d파일을 떠야 해요. 그 순간 d8의 퀸이 드러나 잡혀요.", "whyEn": "Rd1+ forces the king off the file, exposing the queen on d8.", "san": "Rd1+"}, {"id": "P401", "cat": 3, "lv": 1, "fen": "7k/pp5p/5N2/3q4/8/8/1B4P1/6K1 w - - 0 1", "sol": "f6d5", "goal": "win", "ko": "디스커버드 체크: 퀸을 잡으며", "en": "Discovered check with a capture", "hintKo": "나이트가 비켜 주면 비숍의 대각선이 열려요.", "hintEn": "Move the knight and the bishop opens up.", "whyKo": "Nxd5는 퀸을 잡으면서 f6을 비켜 b2 비숍의 체크를 엽니다. 두 가지 이득이에요.", "whyEn": "Nxd5 grabs the queen and uncovers the b2 bishop check at the same time.", "san": "Nxd5+"}, {"id": "P402", "cat": 3, "lv": 1, "fen": "4k3/p4pp1/8/3n4/4P3/8/5P2/4R1K1 w - - 0 1", "sol": "e4d5", "goal": "win", "ko": "폰이 열어 주는 룩 체크", "en": "A pawn uncovers the rook", "hintKo": "e파일의 폰이 룩을 가리고 있어요.", "hintEn": "Your e-pawn blocks the rook on the e-file.", "whyKo": "exd5는 나이트를 잡으면서 e파일을 열어 룩 체크! 잡은 것도 이득이에요.", "whyEn": "exd5 wins a knight and uncovers the rook check on the e-file.", "san": "exd5+"}, {"id": "P403", "cat": 3, "lv": 1, "fen": "7k/p4pp1/8/5q2/7N/4P3/8/6KR w - - 0 1", "sol": "h4f5", "goal": "win", "ko": "나이트가 비켜 주는 룩 체크", "en": "Knight steps aside for the rook", "hintKo": "h파일 끝의 킹이 룩을 기다리고 있어요.", "hintEn": "The king on the h-file is a rook target.", "whyKo": "Nxf5는 퀸을 잡으면서 h파일을 열어 룩 체크를 만듭니다.", "whyEn": "Nxf5 wins the queen and opens the h-file for a discovered check.", "san": "Nxf5+"}, {"id": "P404", "cat": 3, "lv": 2, "fen": "8/5p1k/5q1p/8/4N3/3B4/5P2/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "더블 체크: 나이트와 비숍", "en": "Double check: knight and bishop", "hintKo": "나이트가 뛰면 비숍 대각선도 같이 열려요.", "hintEn": "The knight jump opens the bishop diagonal too.", "whyKo": "Nxf6은 퀸을 잡으면서 나이트와 비숍이 동시에 체크하는 더블 체크!", "whyEn": "Nxf6 wins the queen and gives check from both knight and bishop.", "san": "Nxf6+"}, {"id": "P405", "cat": 3, "lv": 2, "fen": "6k1/3q1pp1/8/8/3N4/2P1Pb2/8/3R2K1 w - - 0 1", "sol": "d4f3", "goal": "win", "ko": "디스커버드 어택: 퀸을 노려요", "en": "Discovered attack on the queen", "hintKo": "나이트가 비키면 d파일의 룩이 열려요.", "hintEn": "The knight steps away and the rook opens the d-file.", "whyKo": "Nxf3은 비숍을 잡으면서 d파일을 열어 퀸을 공격해요. 퀸이 도망가는 사이 비숍을 얻어요.", "whyEn": "Nxf3 wins a bishop and uncovers the rook against the queen.", "san": "Nxf3"}, {"id": "P406", "cat": 3, "lv": 2, "fen": "6k1/p3r1pp/8/3N4/8/1B2P3/8/6K1 w - - 0 1", "sol": "d5e7", "goal": "win", "ko": "더블 체크로 룩을", "en": "Double check wins a rook", "hintKo": "d5의 나이트가 비숍을 가리고 있어요.", "hintEn": "The d5 knight is blocking your bishop.", "whyKo": "Nxe7은 룩을 잡으면서 나이트와 비숍이 함께 체크해요. 킹은 체크부터 피해야 해요.", "whyEn": "Nxe7 wins a rook and gives double check from knight and bishop.", "san": "Nxe7+"}, {"id": "P407", "cat": 3, "lv": 3, "fen": "7k/1p1r3p/5N2/8/4q3/4P3/1B4P1/6K1 w - - 0 1", "sol": "f6e4", "goal": "win", "ko": "디스커버드 체크로 퀸을", "en": "Discovered check takes the queen", "hintKo": "나이트가 퀸을 잡으면서 대각선을 열 수 있어요.", "hintEn": "The knight can take the queen and open the diagonal.", "whyKo": "Nxe4는 퀸을 잡고 b2 비숍의 체크를 엽니다. 체크라서 되잡을 틈도 없어요.", "whyEn": "Nxe4 grabs the queen and uncovers check from b2 — Black has no time to recapture.", "san": "Nxe4+"}, {"id": "P408", "cat": 3, "lv": 3, "fen": "8/3q1p1k/7p/8/4N3/3B4/5P1P/6K1 w - - 0 1", "sol": "e4f6", "goal": "win", "ko": "더블 체크 + 포크", "en": "Double check with a fork", "hintKo": "더블 체크 뒤에 퀸이 남아 있어요.", "hintEn": "A queen is waiting after the double check.", "whyKo": "Nf6+는 나이트와 비숍의 더블 체크이면서 d7의 퀸을 노려요. 킹이 피하면 퀸을 잡아요.", "whyEn": "Nf6+ is double check and also attacks the queen on d7.", "san": "Nf6+"}, {"id": "P409", "cat": 3, "lv": 3, "fen": "7k/2q2pp1/8/5n2/7N/3PP3/8/6KR w - - 0 1", "sol": "h4f5", "goal": "win", "ko": "나이트가 룩 체크를 열며 잡기", "en": "Knight captures and uncovers check", "hintKo": "h파일이 비면 룩이 체크를 걸어요.", "hintEn": "An open h-file means a rook check.", "whyKo": "Nxf5는 나이트를 잡으면서 룩 체크를 열어요. 체크를 피하는 사이 하나를 더 잃어요.", "whyEn": "Nxf5 wins a knight and uncovers check; Black must answer the check first.", "san": "Nxf5+"}, {"id": "P410", "cat": 3, "lv": 3, "fen": "8/5p1k/7p/6b1/4N3/3B4/5P1P/6K1 w - - 0 1", "sol": "e4g5", "goal": "win", "ko": "더블 체크: 비숍을 잡으며", "en": "Double check with a capture", "hintKo": "나이트가 g5로 뛰면 두 말이 동시에 체크해요.", "hintEn": "A knight hop to g5 checks with two pieces.", "whyKo": "Nxg5+는 비숍을 잡으면서 나이트와 비숍이 함께 체크하는 더블 체크예요.", "whyEn": "Nxg5+ wins a bishop and gives double check from knight and bishop.", "san": "Nxg5+"}, {"id": "P411", "cat": 3, "lv": 3, "fen": "4r2k/1p5p/5N2/8/4P3/8/1B6/6K1 w - - 0 1", "sol": "f6e8", "goal": "win", "ko": "디스커버드 체크로 룩을", "en": "Discovered check wins a rook", "hintKo": "나이트가 룩을 잡으면서 대각선을 열 수 있어요.", "hintEn": "The knight can take the rook and open the diagonal.", "whyKo": "Nxe8은 룩을 잡으면서 b2 비숍의 체크를 엽니다. 체크라서 룩을 되찾을 수 없어요.", "whyEn": "Nxe8 wins a rook and uncovers the bishop check.", "san": "Nxe8+"}, {"id": "P412", "cat": 3, "lv": 3, "fen": "7k/1p1q3p/5N2/8/4P3/8/1B4P1/6K1 w - - 0 1", "sol": "f6d7", "goal": "win", "ko": "디스커버드 체크로 퀸을 잡아요", "en": "Discovered check on the queen", "hintKo": "나이트가 d7로 가면 퀸과 대각선이 한꺼번에!", "hintEn": "A knight hop to d7 hits the queen and opens a diagonal.", "whyKo": "Nxd7은 퀸을 잡으면서 b2 비숍의 체크를 엽니다. 체크라서 퀸을 되찾을 수 없어요.", "whyEn": "Nxd7 takes the queen and uncovers check — Black cannot win it back.", "san": "Nxd7+"}, {"id": "P501", "cat": 4, "lv": 1, "fen": "3q2k1/5ppp/8/3r4/8/1Q2P3/6P1/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "수비수 제거: 과부하된 퀸", "en": "Remove the defender: overloaded queen", "hintKo": "퀸이 룩을 지키느라 d5에 묶여 있어요.", "hintEn": "The queen is tied to the rook on d5.", "whyKo": "Rxd5! 퀸이 되잡으면 내 퀸이 다시 잡아요. 룩을 잃게 돼요.", "whyEn": "Rxd5! If the queen recaptures, your queen takes it — Black loses a rook.", "san": "Rxd5"}, {"id": "P502", "cat": 4, "lv": 1, "fen": "3q2k1/5pp1/8/3r3R/8/4P3/8/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "두 룩으로 수비수 제거", "en": "Two rooks remove the defender", "hintKo": "룩 두 개가 d파일에 나란히 있어요.", "hintEn": "Your two rooks share the d-file.", "whyKo": "Rxd5! Qxd5이면 두 번째 룩이 다시 잡아 퀸을 얻어요.", "whyEn": "Rxd5! After Qxd5 the second rook takes the queen.", "san": "Rdxd5"}, {"id": "P503", "cat": 4, "lv": 2, "fen": "3q2k1/5ppp/8/3r4/8/1B2P3/6P1/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "비숍이 받쳐 주는 제거", "en": "Backed by the bishop", "hintKo": "b3 비숍이 d5를 지켜 줄 수 있어요.", "hintEn": "The b3 bishop can cover d5.", "whyKo": "Rxd5! Qxd5이면 Bxd5+로 퀸을 잡아요. 룩 하나로 퀸을 얻는 셈이에요.", "whyEn": "Rxd5! After Qxd5, Bxd5+ wins the queen — a rook for a queen.", "san": "Rxd5"}, {"id": "P504", "cat": 4, "lv": 2, "fen": "3q2k1/5pp1/8/3r3Q/8/4P3/8/3R2K1 w - - 0 1", "sol": "d1d5", "goal": "win", "ko": "퀸이 같은 줄에서 기다려요", "en": "The queen waits on the same rank", "hintKo": "퀸이 5번 줄을 보고 있어요.", "hintEn": "Your queen looks along the 5th rank.", "whyKo": "Rxd5! Qxd5이면 Qxd5로 퀸을 잡아요. 룩과 퀸을 맞바꿔도 크게 이득이에요.", "whyEn": "Rxd5! After Qxd5, Qxd5 wins the queen — a big material gain.", "san": "Rxd5"}, {"id": "P505", "cat": 4, "lv": 1, "fen": "5r1k/6pp/7N/3Q4/8/8/6P1/6K1 w - - 0 1", "sol": "d5g8", "goal": "mate2", "ko": "2수 메이트: 퀸 희생", "en": "Mate in 2: queen sacrifice", "hintKo": "퀸을 g8에 내줘 보세요. 나이트가 마무리해요.", "hintEn": "Give the queen on g8 — the knight finishes.", "whyKo": "Qg8+! Rxg8밖에 없어요(나이트가 g8을 지켜요). 그다음 Nf7#로 끝!", "whyEn": "Qg8+! The rook must take (the knight guards g8). Then Nf7#.", "san": "Qg8+"}, {"id": "P506", "cat": 4, "lv": 1, "fen": "7k/6pp/2n5/8/8/8/1R5P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 막으면 잡아요", "en": "Mate in 2: block and capture", "hintKo": "a8로 체크하면 나이트가 b8이나 d8로 막을 수밖에 없어요.", "hintEn": "Ra8+ forces the knight to block on b8 or d8.", "whyKo": "Ra8+! 나이트는 Nb8이나 Nd8로밖에 막지 못해요. Nb8이면 Raxb8#(또는 Rbxb8#), Nd8이면 Rxd8#로 끝나요.", "whyEn": "Ra8+! The knight can only block on b8 or d8: after Nb8, Raxb8# (or Rbxb8#); after Nd8, Rxd8#.", "san": "Ra8+"}, {"id": "P507", "cat": 4, "lv": 2, "fen": "7k/6pp/2n5/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 나이트가 막아도", "en": "Mate in 2: even a knight block fails", "hintKo": "a8로 체크하면 나이트가 b8이나 d8로 막아요.", "hintEn": "Ra8+ forces the knight to block on b8 or d8.", "whyKo": "Ra8+! 나이트가 Nb8이나 Nd8로 막을 수 있어요. Nb8이면 Rxb8#, Nd8이면 Rxd8#로 끝나요.", "whyEn": "Ra8+! The knight can block on b8 or d8: Rxb8# after Nb8, Rxd8# after Nd8.", "san": "Ra8+"}, {"id": "P508", "cat": 4, "lv": 2, "fen": "7k/6pp/1b6/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 비숍이 막아도", "en": "Mate in 2: bishop block falls too", "hintKo": "비숍은 d8로밖에 막을 수 없어요.", "hintEn": "The bishop can only block on d8.", "whyKo": "Ra8+! Bd8로 막는 수밖에 없어요. Rxd8#로 8번 줄이 완전히 뚫려요.", "whyEn": "Ra8+! Bd8 is the only block, and Rxd8# is mate.", "san": "Ra8+"}, {"id": "P509", "cat": 4, "lv": 2, "fen": "7k/6pp/5q2/8/8/4P3/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 퀸이 막아도", "en": "Mate in 2: queen block falls too", "hintKo": "퀸이 f8이나 d8로 막아도 잡으면 끝이에요.", "hintEn": "If the queen blocks on f8 or d8, take it.", "whyKo": "Ra8+! Qf8로 막으면 Rxf8#, Qd8로 막으면 Rxd8#. 퀸이 사라지고 8번 줄은 그대로 뚫려요.", "whyEn": "Ra8+! Qf8 blocks and Rxf8# mates; Qd8 blocks and Rxd8# mates.", "san": "Ra8+"}, {"id": "P510", "cat": 4, "lv": 3, "fen": "7k/1p4pp/2n5/8/3N4/8/7P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 나이트가 있어도", "en": "Mate in 2 with a knight on the board", "hintKo": "체크를 막는 수는 Nb8·Nd8 나이트 두 가지뿐이에요.", "hintEn": "Only the knight can block: Nb8 or Nd8.", "whyKo": "Ra8+! Nb8이나 Nd8로 막는 수밖에 없어요. Nb8이면 Rxb8#, Nd8이면 Rxd8#로 끝나요.", "whyEn": "Ra8+! The knight can only block on b8 or d8: Rxb8# after Nb8, Rxd8# after Nd8.", "san": "Ra8+"}, {"id": "P511", "cat": 4, "lv": 3, "fen": "7k/6pp/8/4b3/8/8/1Q5P/R5K1 w - - 0 1", "sol": "a1a8", "goal": "mate2", "ko": "2수 메이트: 대각선이 열려 있어도", "en": "Mate in 2 with an open diagonal", "hintKo": "비숍이 b8로 막는 순간이 기회예요.", "hintEn": "The bishop's block on b8 is your chance.", "whyKo": "Ra8+! Bb8으로 막는 수밖에 없어요. Rxb8#(또는 Qxb8#)로 킹을 가두어 끝내요.", "whyEn": "Ra8+! Bb8 is the only block; Rxb8# (or Qxb8#) mates.", "san": "Ra8+"}, {"id": "P512", "cat": 4, "lv": 3, "fen": "7k/6pp/2n5/8/8/4P3/3R3P/3R2K1 w - - 0 1", "sol": "d2d8", "goal": "mate2", "ko": "2수 메이트: 8번 줄로 먼저", "en": "Mate in 2 from the 8th rank", "hintKo": "룩이 8번 줄로 들어가면 나이트가 잡으러 오는 수 하나뿐이에요.", "hintEn": "A rook on the 8th leaves the knight only one answer: Nxd8.", "whyKo": "Rd8+! Nxd8로 잡는 수밖에 없어요. 그다음 Rxd8#로 끝이에요.", "whyEn": "Rd8+! Nxd8 is the only reply; then Rxd8#.", "san": "Rd8+"}]}</script>
 
 <!-- ==================== 오버레이 ==================== -->
 <div class="ovl" id="promoOvl" hidden>
@@ -2583,6 +2617,10 @@ Object.assign(EN_UI, {
   '연결하지 못했어요. 잠시 뒤 다시 해 보세요.': 'Could not connect. Please try again shortly.',
   '그 코드의 방을 찾지 못했어요. 코드를 다시 확인해 주세요.': 'No room with that code. Please check the code.',
   '친구 방에 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.': 'Could not reach your friend. Check both phones\' internet.',
+  '연결 서비스를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not load the connection service. Check your internet connection.',
+  '연결 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not reach the connection service. Check your internet connection.',
+  '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.': 'Could not connect directly to your friend\'s phone. Check both phones\' internet (Wi-Fi or data).',
+  '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인하거나 방을 새로 만들어 주세요.': 'Could not connect directly to your friend\'s phone. Check both phones\' internet (Wi-Fi or data) or create a new room.',
   '그 코드의 방이 없어요. 코드를 다시 확인해 주세요.': 'No room with that code. Please check the code.',
   '들어가지 못했어요. 인터넷 연결을 확인해 주세요.': 'Could not join. Check your internet connection.',
   '친구와의 연결이 끝났어요.': 'The connection with your friend ended.',
@@ -4052,6 +4090,10 @@ var flip = false;
 var thinking = false;
 var over = false;
 var countedGame = false;          /* P1-3: 이 판의 전적을 이미 기록했는지(중복 증가 방지) */
+/* 🐱 v41 (R39-03): 한 판의 고유 ID — 새 게임마다 새로 만들고 저장·이어두기에서도 유지한다.
+   같은 ID 의 킹냥이 리포트 분석은 누적 판수·태그를 다시 더하지 않는다(덮어쓰기만). */
+var gameId = '';
+function newGameId(){ return 'g' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e9).toString(36); }
 var gameToken = 0;
 var pendingPromo = null;
 var landSq = -1;
@@ -4104,7 +4146,11 @@ var NET = {
   isHost: false,          /* 내가 방을 만든 쪽인가 */
   hostSide: 'w',          /* 방장이 둘 색 — 다시 대국하면 뒤바뀐다 */
   hostBreed: null,
-  guestBreed: null
+  guestBreed: null,
+  /* 🐱 v41 (R39-02): 친구 대전 공유 시계 — 방장이 정한 제한시간(tm)과 기준 시각(t0, epoch ms) */
+  clock: null,
+  clockOffset: 0,         /* 손님 기기 시계 → 방장 기기 시계 보정(ms) */
+  apiSkipped: false       /* CC-10: 정적 배포라 api/ping 을 부르지 않았음 */
 };
 
 var cells = [];
@@ -4226,7 +4272,7 @@ function saveGame(){
                                             mc: myColor,
                                             tm: timerPick, cw: Math.floor(clock.w), cb: Math.floor(clock.b),
                                             cp: campaign | 0, ml: moveLog.slice(-120),
-                                            ov: over ? 1 : 0, cg: countedGame ? 1 : 0}));
+                                            ov: over ? 1 : 0, cg: countedGame ? 1 : 0, gid: gameId || ''}));
   } catch(e){}
 }
 
@@ -4443,15 +4489,42 @@ function onBoardClick(ev){
 }
 
 /* ---------- 판 크기: 화면에 꽉 차게 ---------- */
+/* v41 (CC-04): 가로로 짧은 화면에서는 .wrap 이 grid 안으로 펼쳐지므로(display:contents)
+   왼쪽 기둥의 실제 폭·높이(상단 바·여백 제외) 안에서만 판을 키운다.
+   예전에는 가용 높이가 120px 미만이면 무조건 320px 판으로 되돌려 가로 화면에서
+   판이 아래 기권 버튼·차례 안내를 덮었다. 이제 그런 되돌림 없이 있는 자리에 맞춘다. */
 function fitBoard(){
+  if (!inGame) return;
   var wrap = document.getElementById('wrap');
-  if (!wrap || !inGame) return;
-  var so = document.getElementById('seatOpp'), sm = document.getElementById('seatMe');
-  var seatsH = (so ? so.offsetHeight : 0) + (sm ? sm.offsetHeight : 0) + 12;
-  var availH = wrap.clientHeight - seatsH;
+  var game = document.getElementById('game');
+  if (!wrap || !game) return;
   var pad = 24;   /* boardbox padding(5+17) + border(1*2) — 좌표 여백 포함 */
-  var s = Math.floor(Math.min(wrap.clientWidth, availH) - pad);
-  if (!isFinite(s) || s < 120) s = Math.min(320, wrap.clientWidth - pad);
+  var wcs = null;
+  try { wcs = window.getComputedStyle(wrap); } catch(e){}
+  var s = 0, maxW = 0;
+  if (wcs && wcs.display === 'contents'){
+    /* 가로 짧은 화면(landscape): 판 = 왼쪽 기둥 */
+    var gc = null;
+    try { gc = window.getComputedStyle(game); } catch(e){}
+    var innerH = game.clientHeight - ((gc ? parseFloat(gc.paddingTop) : 0) || 0) - ((gc ? parseFloat(gc.paddingBottom) : 0) || 0);
+    var cols = String((gc && gc.gridTemplateColumns) || '').split(/\s+/);
+    var colW = parseFloat(cols[0]) || 0;
+    if (!(colW > 0)){
+      var hdEl = document.getElementById('hud');
+      var hr = hdEl ? hdEl.getBoundingClientRect() : null;
+      colW = game.clientWidth - 12 - 8 - (hr ? hr.width : 0);
+    }
+    maxW = Math.max(0, Math.floor(colW - pad));
+    s = Math.floor(Math.min(colW, innerH) - pad);
+  } else {
+    var so = document.getElementById('seatOpp'), sm = document.getElementById('seatMe');
+    var seatsH = (so ? so.offsetHeight : 0) + (sm ? sm.offsetHeight : 0) + 12;
+    var availH = wrap.clientHeight - seatsH;
+    maxW = Math.max(0, Math.floor(wrap.clientWidth - pad));
+    s = Math.floor(Math.min(wrap.clientWidth, availH) - pad);
+  }
+  if (!isFinite(s) || s < 64) s = Math.min(320, maxW);   /* 아주 작은 화면: 넘치지 않는 선에서만 */
+  if (s < 40) s = 40;
   elBoard.style.width = s + 'px';
   elBoard.style.height = s + 'px';
   document.documentElement.style.setProperty('--bw', (s + pad) + 'px');
@@ -4536,9 +4609,9 @@ function makeBreedGrid(gridId, which){
       b.addEventListener('click', function(){
         if (which === 'opp'){
           if (oppLocked(k.id)){
-            var stg = oppStageOf(k.id);
-            ccToast(stg
-              ? T(stg + '단계 클리어 시 해금', 'Clear stage ' + stg + ' to unlock')
+            var need = oppLockNeed(k.id);
+            ccToast(need
+              ? T(need + '단계 클리어 시 해금', 'Clear stage ' + need + ' to unlock')
               : T('AI 상대로는 잠긴 기물이에요 · 2인·친구 대전에서 골라주세요', 'Locked as a rival · pick it in 2P or Friend play'));
             sfx('tap');
             return;
@@ -4566,8 +4639,8 @@ function selectOppBreed(id){
   if (!BREED_IDS[id] || id === opponent) return;
   if (mode === 'friend' && NET.code) return;
   if (oppLocked(id)){   /* 🐱 v39: AI 상대로는 해금된 고양이만 */
-    var stg0 = oppStageOf(id);
-    ccToast(stg0 ? T(stg0 + '단계 클리어 시 해금', 'Clear stage ' + stg0 + ' to unlock')
+    var need0 = oppLockNeed(id);
+    ccToast(need0 ? T(need0 + '단계 클리어 시 해금', 'Clear stage ' + need0 + ' to unlock')
                  : T('AI 상대로는 잠긴 기물이에요 · 2인·친구 대전에서 골라주세요', 'Locked as a rival · pick it in 2P or Friend play'));
     return;
   }
@@ -4587,6 +4660,12 @@ function oppStageOf(id){
   for (var i = 0; i < CAMP_STAGES.length; i++) if (CAMP_STAGES[i].id === id) return CAMP_STAGES[i].n;
   return 0;                      /* 0 = 13단계에 없는 기물(클래식) */
 }
+/* 🐱 v41 (R39-05): 이 고양이를 AI 상대로 열려면 먼저 이길 단계 = 바로 앞 단계(n-1).
+   잠금 판정과 안내 문구가 같은 이 함수를 쓴다(1단계 밀린 안내 방지). */
+function oppLockNeed(id){
+  var n = oppStageOf(id);
+  return n > 1 ? n - 1 : 0;
+}
 function campReady(){
   return (typeof CAMP_STAGES !== 'undefined') && !!CAMP_STAGES && CAMP_STAGES.length > 0;
 }
@@ -4597,7 +4676,7 @@ function oppLocked(id){
   if (!oppLockedNow()) return false;
   var n = oppStageOf(id);
   if (!n) return true;           /* 클래식은 AI 상대로 잠김 */
-  return n > 1 && !campCleared(n - 1);
+  return n > 1 && !campCleared(oppLockNeed(id));
 }
 function oppUnlockedBest(){
   var best = CAMP_STAGES[0].id;
@@ -4666,8 +4745,8 @@ function refreshSetup(){
       cards[i].setAttribute('aria-disabled', lkd ? 'true' : 'false');
       var lkn = cards[i].querySelector('.lkn');
       if (lkn){
-        var stg = oppStageOf(id);
-        lkn.textContent = !lkd ? '' : (stg ? T(stg + '단계 클리어', 'Stage ' + stg) : T('2인·친구만', '2P/Friend'));
+        var needC = oppLockNeed(id);
+        lkn.textContent = !lkd ? '' : (needC ? T(needC + '단계 클리어', 'Stage ' + needC) : T('2인·친구만', '2P/Friend'));
       }
     } else {
       cards[i].removeAttribute('aria-disabled');
@@ -6001,7 +6080,7 @@ function coachAfterGame(){
   var res = 'draw';
   if (END && END.winner) res = (END.winner === meColor()) ? 'win' : 'loss';
   var meta = { me: meColor(), result: res, reason: (END && END.result) || '',
-               campaign: campaign | 0, mode: mode };
+               campaign: campaign | 0, mode: mode, gid: gameId || '' };
   window.__ccCoach.startEnd(moveLog.slice(0), meta);
 }
 
@@ -6010,6 +6089,7 @@ function newGame(){
   if (mode === 'friend'){ netRematch(); return; }
   gameToken++;
   countedGame = false;
+  gameId = newGameId();          /* v41 (R39-03): 새 판 = 새 대국 ID */
   if (mode === 'ai' || mode === '2p'){
     /* 🏆 13단계 도전은 늘 내가 흰색(선공)으로 둔다 — 단계별 공정한 비교 */
     myColor = (campaign > 0) ? 'w' : resolveMyColor();
@@ -6121,7 +6201,11 @@ function resumeGame(){
   over = false; thinking = false; sel = -1; selMoves = []; pendingPromo = null;
   /* P1-3: 저장된 판이 이미 전적에 들어간 판이면(무르기로 되살린 판) 다시 집계하지 않는다 */
   countedGame = !!o.cg;
-  if (mode !== 'friend') flip = (myColor === 'b');
+  /* v41 (R39-03): 같은 판이면(무르기·이어두기·재접속) 같은 대국 ID 를 유지한다 */
+  gameId = (typeof o.gid === 'string' && o.gid) ? o.gid : newGameId();
+  /* 🐱 v41 (CC-07): 저장한 판 방향(fl)을 우선 복원한다. fl 이 없는 예전 저장본만 선후공 기본 방향으로 */
+  if (o.fl === 0 || o.fl === 1) flip = !!o.fl;
+  else if (mode !== 'friend') flip = (myColor === 'b');
   if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
   clockLast = nowMs();
   showScreen('game');
@@ -6164,6 +6248,51 @@ function netMsg(text, isErr){
   el.className = 'netmsg' + (isErr ? ' err' : '');
   applyLangToDom(el);
 }
+/* 🐱 v41 (CC-10/12): 피클 미니앱(자체 백엔드 api/... 가 있는 곳)인지 판별한다.
+   GitHub Pages·로컬 정적 서버·내려받은 단일 HTML 에서는 api/ping 이 404 이므로 아예 부르지 않는다.
+   (실제 피클 미니앱 주소는 pickle-artifact: 스킴 — envProbe 확인값) */
+function netHasApiBackend(){
+  try {
+    var w = window;
+    if (w.__PICKLE_MINIAPP__ === true || w.__PICKLE__ === true || w.__PICKLE_ENV__ === true) return true;
+    if (w.PickleMiniApp || w.pickleMiniApp || w.__pickleMiniApp || w.PickleBridge || w.__pickleBridge) return true;
+    var p = String(location.protocol || '').toLowerCase();
+    if (p === 'pickle:' || p.indexOf('pickle') === 0) return true;
+    var h = String(location.hostname || '').toLowerCase();
+    if (h && h.indexOf('github.io') < 0 && h.indexOf('pickle') >= 0) return true;
+    var ua = String(navigator.userAgent || '');
+    if (p.indexOf('http') === 0 && h.indexOf('github.io') < 0 && /pickle/i.test(ua)) return true;
+  } catch (e) {}
+  return false;
+}
+/* 🐱 v41 (R39-02): 방장의 제한시간과 기준 시각으로 양쪽 시계를 똑같이 맞춘다 */
+function netValidTimer(v){ return (v === 'none' || v === '3' || v === '5' || v === '10') ? v : ''; }
+function netHostNowMs(){ return Date.now() + (NET.clockOffset || 0); }
+function netApplyClock(tm, t0){
+  var v = netValidTimer(tm);
+  if (!v) return false;
+  timerPick = v;
+  var sec = timerSecs();
+  var t0n = (typeof t0 === 'number' && isFinite(t0) && t0 > 0) ? t0 : 0;
+  var el = 0;
+  if (v !== 'none' && t0n){
+    el = (netHostNowMs() - t0n) / 1000;
+    if (!(el > 0)) el = 0;
+    if (el > sec) el = sec;
+  }
+  clock.w = Math.max(0, sec - el);   /* 선공(백) 차례이므로 기준 시각부터 흐른 만큼만 백 시계에서 빠진다 */
+  clock.b = sec;
+  clockLast = nowMs();
+  renderClocks();
+  return true;
+}
+function netClockFromRoom(room){
+  if (!room) return null;
+  var tm = netValidTimer(room.timer);
+  if (!tm) return null;
+  var t0 = (typeof room.t0 === 'number' && isFinite(room.t0) && room.t0 > 0) ? room.t0 : 0;
+  return { tm: tm, t0: t0 };
+}
 function netProbe(cb){
   var done = function(ok, transport){
     NET.available = ok;
@@ -6173,6 +6302,12 @@ function netProbe(cb){
     if (cb) cb(ok);
     netInviteJoin(ok);     /* 🐾 v40: ?room=XXXX 초대 링크로 들어왔으면 연결되는 대로 바로 참가 */
   };
+  if (!netHasApiBackend()){
+    /* 정적 배포 — api/ping 404 를 만들지 않고 곧바로 온라인 연결 서비스(PeerJS)로 간다 */
+    NET.apiSkipped = true;
+    try { loadPeerJS(function(pok){ done(pok, 'peer'); }); } catch(e){ done(false, 'peer'); }
+    return;
+  }
   var ctl = window.AbortController ? new AbortController() : null;
   var t = setTimeout(function(){ if (ctl) try { ctl.abort(); } catch(e){} }, 2500);
   try {
@@ -6279,7 +6414,7 @@ function peerCreate(tries, forcedSide){
   loadPeerJS(function(ok){
     if (!ok){
       NET.busy = false;
-      netMsg('온라인 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      netMsg('연결 서비스를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
       return;
     }
     peerDestroy();
@@ -6300,6 +6435,8 @@ function peerCreate(tries, forcedSide){
       NET.room = {code: code, status: 'waiting', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
       NET.movesApplied = 0;
       NET.busy = false;
+      NET.clock = null;
+      NET.clockOffset = 0;
       netMsg('');
       refreshSetup();
     });
@@ -6312,8 +6449,12 @@ function peerCreate(tries, forcedSide){
       NET.busy = false;
       var type = err && err.type;
       if (type === 'unavailable-id' && tries < 4){ peerCreate(tries + 1, forcedSide); return; }
-      if (type === 'network' || type === 'server-error' || type === 'socket-error'){
-        netMsg('온라인 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      if (type === 'network' || type === 'server-error' || type === 'socket-error' || type === 'disconnected' || type === 'ssl-unavailable'){
+        /* 연결 서비스(시그널링 서버) 실패 */
+        netMsg('연결 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      } else if (type === 'webrtc' || type === 'negotiation' || type === 'browser-incompatible'){
+        /* 서비스는 열렸지만 기기 간 직접 통신이 안 됨 */
+        netMsg('친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인하거나 방을 새로 만들어 주세요.', true);
       } else if (type !== 'peer-unavailable'){
         netMsg('방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.', true);
       }
@@ -6329,7 +6470,7 @@ function peerJoin(code, tries){
   loadPeerJS(function(ok){
     if (!ok){
       NET.busy = false;
-      netMsg('온라인 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      netMsg('연결 서비스를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
       return;
     }
     peerDestroy();
@@ -6345,8 +6486,9 @@ function peerJoin(code, tries){
       NET.joinTimer = setTimeout(function(){
         if (NET.code) return;
         NET.busy = false;
+        /* 연결 서비스에는 붙었으나(내 Peer 열림) 친구 폰과 직접 통신(WebRTC)이 열리지 못함 */
         netMsg(NET.peerCodeWrong ? '그 코드의 방을 찾지 못했어요. 코드를 다시 확인해 주세요.'
-          : '친구 방에 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', true);
+          : '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', true);
         peerDestroy();
         refreshSetup();
       }, 12000);
@@ -6361,8 +6503,14 @@ function peerJoin(code, tries){
         setTimeout(function(){ peerJoin(code, tries + 1); }, 1500);
         return;
       }
-      netMsg(type === 'peer-unavailable' ? '그 코드의 방이 없어요. 코드를 다시 확인해 주세요.'
-        : '들어가지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      if (type === 'network' || type === 'server-error' || type === 'socket-error' || type === 'disconnected' || type === 'ssl-unavailable'){
+        netMsg('연결 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      } else if (type === 'peer-unavailable'){
+        netMsg('그 코드의 방이 없어요. 코드를 다시 확인해 주세요.', true);
+      } else {
+        /* 서비스는 열렸으나 기기 간 직접 통신 실패(webrtc·negotiation 등) */
+        netMsg('친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', true);
+      }
       peerDestroy();
       refreshSetup();
     });
@@ -6376,7 +6524,11 @@ function peerWire(){
     if (NET.room && NET.room.status === 'playing') return;
     var hs = NET.hostSide || 'w';
     NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
-    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs});
+    /* 🐱 v41 (R39-02): 방장이 정한 제한시간(timer)과 기준 시각(t0)을 양쪽 공통으로 넣는다 */
+    var t0 = Date.now();
+    NET.clockOffset = 0;
+    NET.clock = { tm: timerPick, t0: t0 };
+    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs, timer: timerPick, t0: t0});
     enterNetGame();
   };
   conn.on('open', hostBegin);
@@ -6393,7 +6545,15 @@ function peerWire(){
       refreshSetup();
     }
   });
-  conn.on('error', function(){});
+  conn.on('error', function(err){
+    /* v41: 서비스에는 붙었지만 기기 간 직접 연결이 열리기 전에 끊긴 경우를 따로 안내 */
+    if (!inGame && NET.code && mode === 'friend'){
+      var t = err && err.type;
+      if (t === 'webrtc' || t === 'negotiation' || t === 'ice'){
+        netMsg('친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', true);
+      }
+    }
+  });
 }
 function peerOnData(msg){
   if (!msg || !msg.t) return;
@@ -6410,12 +6570,31 @@ function peerOnData(msg){
     NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: NET.seat, hostSide: NET.hostSide};
     NET.movesApplied = 0;
     NET.busy = false;
+    /* 🐱 v41 (R39-02): 방장의 제한시간과 기준 시각을 그대로 받아 같은 시계로 시작 */
+    NET.clockOffset = 0;
+    NET.clock = netValidTimer(msg.timer) ? { tm: msg.timer, t0: (typeof msg.t0 === 'number' && isFinite(msg.t0) && msg.t0 > 0) ? msg.t0 : Date.now() } : null;
     netMsg('');
-    peerSend({t: 'hello'});
+    /* 내 시계가 방장 시계와 얼마나 다른지 한 번 재어 오차를 줄인다 */
+    peerSend({t: 'hello', tc: Date.now()});
     enterNetGame();
     return;
   }
-  if (msg.t === 'hello') return;
+  if (msg.t === 'hello'){
+    /* 방장: 손님의 왕복 시간 측정에 응답 */
+    if (typeof msg.tc === 'number' && isFinite(msg.tc) && NET.isHost) peerSend({t: 'helloAck', tc: msg.tc, th: Date.now()});
+    return;
+  }
+  if (msg.t === 'helloAck'){
+    /* 손님: 방장과 내 기기 시계 차이(offset)를 추정해 공유 시계에 반영 */
+    if (!NET.isHost && typeof msg.tc === 'number' && isFinite(msg.tc) && typeof msg.th === 'number' && isFinite(msg.th)){
+      var rtt = Date.now() - msg.tc;
+      if (rtt >= 0 && rtt < 8000){
+        NET.clockOffset = msg.th - (msg.tc + rtt / 2);
+        if (NET.clock && NET.clock.tm && inGame && mode === 'friend') netApplyClock(NET.clock.tm, NET.clock.t0);
+      }
+    }
+    return;
+  }
   if (msg.t === 'chat'){
     chatPeerIn(msg.k === 'stamp' ? 'stamp' : 'text', msg.v);
     return;
@@ -6444,6 +6623,8 @@ function peerOnData(msg){
           NET.room.side = NET.seat;
           NET.room.status = 'playing';
         }
+        /* 🐱 v41 (R39-02): 재대국도 방장의 제한시간·기준 시각을 그대로 따라간다 */
+        NET.clock = netValidTimer(msg.timer) ? { tm: msg.timer, t0: (typeof msg.t0 === 'number' && isFinite(msg.t0) && msg.t0 > 0) ? msg.t0 : Date.now() } : null;
       }
       enterNetGame();
     }
@@ -6698,7 +6879,8 @@ function netCreate(forceSide){
   netMsg('');
   netPost('api/room/create', {hostSide: hs,
       wBreed: (hs === 'w') ? playerBreed : opponent,
-      bBreed: (hs === 'b') ? playerBreed : opponent})
+      bBreed: (hs === 'b') ? playerBreed : opponent,
+      timer: timerPick})
     .then(function(j){
       if (!j || !j.ok || !j.code) throw new Error((j && j.error) || 'fail');
       var realHs = (j.room && (j.room.hostSide === 'w' || j.room.hostSide === 'b')) ? j.room.hostSide
@@ -6712,6 +6894,9 @@ function netCreate(forceSide){
       NET.room = j.room || {code: j.code, status: 'waiting', breeds: netBreedsFor(realHs), moves: [], side: NET.seat, hostSide: realHs};
       NET.breeds = NET.room.breeds || netBreedsFor(realHs);
       NET.movesApplied = 0;
+      /* v41 (R39-02): 서버 방에 저장된 제한시간·기준 시각을 따른다 */
+      NET.clockOffset = 0;
+      NET.clock = netClockFromRoom(NET.room);
       enterNetGame();
     })
     .catch(function(){ netMsg('방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.', true); })
@@ -6735,6 +6920,9 @@ function netJoin(){
       NET.hostSide = (NET.room && NET.room.hostSide === 'b') ? 'b' : ((NET.seat === 'b') ? 'w' : 'b');
       NET.breeds = (NET.room && NET.room.breeds) || null;
       NET.movesApplied = 0;
+      /* v41 (R39-02): 방장이 정한 제한시간·기준 시각을 방에서 받아 똑같이 시작 */
+      NET.clockOffset = 0;
+      NET.clock = netClockFromRoom(NET.room);
       enterNetGame();
     })
     .catch(function(e){
@@ -6748,6 +6936,8 @@ function netJoin(){
 }
 function netLeave(silent){
   stopNetPoll();
+  NET.clock = null;
+  NET.clockOffset = 0;
   if (NET.transport === 'peer'){
     peerSend({t: 'bye'});
     peerDestroy();
@@ -6791,9 +6981,10 @@ function netRematch(){
     return;
   }
   netMsg('다시 대국을 준비하는 중이에요...');
-  netPost('api/room/rematch', {code: old})
+  netPost('api/room/rematch', {code: old, timer: timerPick})
     .then(function(j){
       if (!j || !j.ok || !j.room) throw new Error((j && j.error) || 'fail');
+      NET.clock = netClockFromRoom(j.room);
       applyRoom(j.room);
       enterNetGame();
     })
@@ -6820,7 +7011,11 @@ function hostRematch(){
     NET.room.side = hs;
     NET.room.status = 'playing';
   }
-  peerSend({t: 'rematch', hostSide: hs, breeds: NET.breeds});
+  /* 🐱 v41 (R39-02): 재대국에도 방장의 제한시간·새 기준 시각을 실어 보낸다 */
+  var t0 = Date.now();
+  NET.clockOffset = 0;
+  NET.clock = { tm: timerPick, t0: t0 };
+  peerSend({t: 'rematch', hostSide: hs, breeds: NET.breeds, timer: timerPick, t0: t0});
   enterNetGame();
 }
 function enterNetGame(){
@@ -6850,7 +7045,9 @@ function enterNetGame(){
   seat = NET.seat || 'w';
   flip = (seat === 'b');
   if (NET.room) applyRoomNicks(NET.room);
-  resetClocks();
+  /* 🐱 v41 (R39-02): 방장이 정한 공유 시계가 있으면 그 시간·기준 시각으로 양쪽 똑같이 맞춘다 */
+  if (NET.clock && netValidTimer(NET.clock.tm)) netApplyClock(NET.clock.tm, NET.clock.t0);
+  else resetClocks();
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
   showScreen('game');
@@ -6944,7 +7141,10 @@ function applyRoom(room){
     fxStop();
     hideCheckBadge();
     hideMateFlash();
-    resetClocks();
+    /* v41 (R39-02): 재대국도 서버 방의 제한시간·기준 시각으로 양쪽 동일 */
+    var rc = netClockFromRoom(room);
+    if (rc) { NET.clock = rc; netApplyClock(rc.tm, rc.t0); }
+    else resetClocks();
     clockLast = nowMs();
     renderGame();
     flashStart();
@@ -6955,7 +7155,10 @@ function applyRoom(room){
     return;
   }
   if (prevStatus === 'waiting' && room.status === 'playing' && inGame){
-    resetClocks();
+    /* v41 (R39-02): 방장·손님이 같은 제한시간·기준 시각으로 시계를 시작 */
+    var wc = netClockFromRoom(room);
+    if (wc) { NET.clock = wc; netApplyClock(wc.tm, wc.t0); }
+    else resetClocks();
     clockLast = nowMs();
   }
   while (NET.movesApplied < room.moves.length){
@@ -8453,6 +8656,8 @@ var ACAD = (function () {
     built: false,
     tab: 0,          /* 허브 탭: 0 코스1 · 1 코스2 */
     autoTok: 0,      /* 레슨 자동 넘김 취소 토큰 */
+    replyTok: 0,     /* v41: 2수 메이트 지연 응수 취소 토큰 (R39-04) */
+    replyT: 0,
     marks: {},
     solvedThis: false
   };
@@ -8784,7 +8989,15 @@ var ACAD = (function () {
           T('상대는 막는 수밖에 없어요. 이어서 마무리해요!', 'The only reply is forced — finish it off!'));
         A.solvedThis = false;
         render();
-        setTimeout(function () {
+        /* v41 (R39-04): 예약 당시의 문제·차례·시도 토큰이 그대로일 때만 응수를 둔다 */
+        var rTok = A.replyTok = (A.replyTok || 0) + 1;
+        var rItem = A.item, rCat = A.cat, rIdx = A.idx, rLesson = A.isLesson, rTry = A.tries;
+        A.replyT = setTimeout(function () {
+          A.replyT = 0;
+          if (rTok !== A.replyTok) return;
+          if (!A.open || A.view !== 'play' || A.phase !== 'reply') return;
+          if (A.item !== rItem || A.cat !== rCat || A.idx !== rIdx || A.isLesson !== rLesson) return;
+          if (A.tries !== rTry) return;
           var lm = legalMoves(A.st);
           if (!lm.length) return;
           var r = lm[0];
@@ -9133,9 +9346,13 @@ function openCat(c) {
 
   /* ---------- 레슨 / 퍼즐 시작 ---------- */
   /* v38: 레슨 정답 뒤 자동으로 다음 단계로 넘어갈 때, 사용자가 먼저 다른 걸 누르면 취소한다 */
+  /* v41 (R39-04): 2수 메이트의 지연 응수 타이머도 같이 취소한다 —
+     다시·목록·뒤로가기·문항 교체 순간에 이전 타이머가 새 판을 움직이지 못하게 */
   function autoCancel() {
     A.autoTok = (A.autoTok || 0) + 1;
     if (A.autoT) { try { clearTimeout(A.autoT); } catch (e) {} A.autoT = null; }
+    A.replyTok = (A.replyTok || 0) + 1;
+    if (A.replyT) { try { clearTimeout(A.replyT); } catch (e) {} A.replyT = 0; }
   }
 
   function puzzleList(c) {
@@ -9360,6 +9577,7 @@ function openCat(c) {
   }
 
   function close() {
+    autoCancel();
     A.open = false;
     var ac = el('academy');
     if (ac) ac.hidden = true;
@@ -9789,7 +10007,7 @@ var COACH = (function () {
   var RUN = 0;            /* 분석 실행 토큰 */
 
   /* ---------- 저장소 ---------- */
-  function blank() { return { v: 1, games: 0, wins: 0, losses: 0, draws: 0, tags: {}, lastAt: 0 }; }
+  function blank() { return { v: 1, games: 0, wins: 0, losses: 0, draws: 0, tags: {}, lastAt: 0, seen: {} }; }
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -9801,6 +10019,15 @@ var COACH = (function () {
         for (var k in o.tags) {
           if (Object.prototype.hasOwnProperty.call(o.tags, k) && Object.prototype.hasOwnProperty.call(TAG, k)) {
             r.tags[k] = o.tags[k] | 0;
+          }
+        }
+      }
+      /* v41 (R39-03): 이미 반영한 대국 ID 목록 */
+      if (o.seen && typeof o.seen === 'object') {
+        for (var g in o.seen) {
+          if (Object.prototype.hasOwnProperty.call(o.seen, g)) {
+            var sv = o.seen[g];
+            r.seen[g] = { t: (sv && sv.t) | 0, r: (sv && sv.r) || '' };
           }
         }
       }
@@ -10105,6 +10332,14 @@ var COACH = (function () {
   function record(res, meta) {
     if (!res || !res.ok) return;
     var o = load();
+    var gid = (meta && typeof meta.gid === 'string') ? meta.gid : '';
+    /* v41 (R39-03): 같은 대국 ID 는 이미 반영됐다 — 결과만 갱신하고 판수·패수·태그는 다시 더하지 않는다 */
+    if (gid && o.seen[gid]) {
+      o.seen[gid] = { t: Date.now(), r: meta.result || '' };
+      o.lastAt = Date.now();
+      save(o);
+      return;
+    }
     o.games++;
     if (meta.result === 'win') o.wins++;
     else if (meta.result === 'loss') o.losses++;
@@ -10112,6 +10347,15 @@ var COACH = (function () {
     for (var k in res.tags) {
       if (!res.tags[k] || !Object.prototype.hasOwnProperty.call(TAG, k)) continue;
       o.tags[k] = (o.tags[k] | 0) + 1;
+    }
+    if (gid) {
+      o.seen[gid] = { t: Date.now(), r: meta.result || '' };
+      /* 목록은 최근 200판만 남긴다 */
+      var sk = []; for (var g in o.seen) if (Object.prototype.hasOwnProperty.call(o.seen, g)) sk.push(g);
+      if (sk.length > 200) {
+        sk.sort(function (a, b) { return (o.seen[a].t | 0) - (o.seen[b].t | 0); });
+        for (var z = 0; z < sk.length - 200; z++) delete o.seen[sk[z]];
+      }
     }
     o.lastAt = Date.now();
     save(o);
@@ -10503,7 +10747,15 @@ window.__diag = function(){
     netCode: NET.code,
     netStatus: NET.room && NET.room.status,
     overflow: document.documentElement.scrollWidth - window.innerWidth,
-    boardW: elBoard.offsetWidth
+    boardW: elBoard.offsetWidth,
+    /* v41 진단값 */
+    gameId: gameId,
+    timer: timerPick,
+    clockW: clock.w,
+    clockB: clock.b,
+    countedGame: countedGame,
+    apiSkipped: NET.apiSkipped,
+    netTimer: NET.clock ? NET.clock.tm : null
   };
 };
 
