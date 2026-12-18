@@ -1,6 +1,10 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-18 v28 (한국 정자 획순 100% — 남은 12자 + 어문회 隣)
+   · data-strokes-kr.js·data-stroke-info.js 내용만 갱신하고 캐시 이름을 v28로 올렸다.
+   · 필수 파일 목록(22건)은 v27과 같다.
+
    2026-12-18 v27 (한국·중국 이중 획순 애니메이션)
    · 데이터 추가: data-strokes-kr.js(한국 획순, 차이 나는 글자만) · data-stroke-info.js(글자별 차이 안내)
    · 두 파일 모두 PRECACHE에 넣어 오프라인에서도 한국·중국 획순을 모두 볼 수 있게 한다.
@@ -28,7 +32,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v27';
+const CACHE = 'hanja-chinese-v28';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다

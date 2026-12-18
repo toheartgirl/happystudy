@@ -2572,7 +2572,7 @@ body.entered #app{animation:appIn .5s ease both}
         <li><b>급수·훈음·부수·획수</b> — 사단법인 한국어문회 급수별 선정한자(공개 학습자료를 정리한 rycont/hanja-grade-dataset) · 데이터 저작권 한국어문회</li>
         <li><b>병음</b> — Unicode Unihan Database · <em>Unicode License v3</em></li>
         <li><b>중국어 어휘와 뜻</b> — CC-CEDICT · <em>CC BY-SA 4.0</em> / 《표준국어대사전》 기반 공개 자료</li>
-        <li><b>필순(획순) 애니메이션 — 한국·중국 두 가지</b> — 중국 표준은 Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1)의 strokes·medians에서 추출했고, 한국 획순은 한자 무브 공개 자료(AnimCJK Kr·Ja·Zh 기반)를 한국 정자 획수에 맞게 보정해 썼습니다(艹 4획 · 辶 점 두 개 4획 · 阝 3획 · 示 5획 · 成 7획 · 者(丶) 9획 · 廴 3획 · 밥식변 9획 등). 두 자료 모두 <em>Arphic Public License</em>이며, 한국 정자 이체 일부는 중국 표준자 자형으로 매핑하고 畓은 水·田 자형을 조합해 만들었습니다. <b>한자 급수 메뉴는 한국 획순, HSK 메뉴는 중국 획순이 기본</b>이고 옆 탭으로 나라를 바꿔 볼 수 있으며, 두 나라의 획순·자형이 다른 글자는 차이를 함께 안내합니다.</li>
+        <li><b>필순(획순) 애니메이션 — 한국·중국 두 가지</b> — 중국 표준은 Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1)의 strokes·medians에서 추출했고, 한국 획순은 한자 무브 공개 자료(AnimCJK Kr·Ja·Zh 기반)를 한국 정자 획수에 맞게 보정해 썼습니다(艹 4획 · 辶 점 두 개 4획 · 阝 3획 · 示 5획 · 成 7획 · 者(丶) 9획 · 廴 3획 · 밥식변 9획 등). 두 자료 모두 <em>Arphic Public License</em>이며, 한국 정자 이체 일부는 중국 표준자 자형으로 매핑하고 畓은 水·田 자형을 조합해 만들었습니다. <b>한자 급수 메뉴는 한국 획순, HSK 메뉴는 중국 획순이 기본</b>이고 옆 탭으로 나라를 바꿔 볼 수 있으며, 두 나라의 획순·자형이 다른 글자는 차이를 함께 안내합니다. <b>v28</b>에서는 남아 있던 12자(慨·槪·旣·屛·殺·御·與·譽·爵·奬·響·戱)와 어문회 추가 글자 隣까지 한국 정자의 획수·필순으로 새로 만들어, <b>기초한자 1,800자 전부와 어문회 배정 21자 전부</b>의 애니메이션 획수가 한국 사전 획수와 같습니다.</li>
       </ul>
       <h4>HSK 3.0</h4>
       <ul>
@@ -2877,7 +2877,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v27';
+const APP_VERSION = 'v28';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -4124,7 +4124,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-18 v27 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-18 v28 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -8718,7 +8718,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-18 v27 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-18 v28 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
