@@ -14,12 +14,12 @@ class Q(http.server.SimpleHTTPRequestHandler):
 
 
 socketserver.TCPServer.allow_reuse_address = True
-httpd = socketserver.TCPServer(('127.0.0.1', 8882), functools.partial(Q, directory=str(ROOT)))
+httpd = socketserver.TCPServer(('127.0.0.1', 8896), functools.partial(Q, directory=str(ROOT)))
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
 from playwright.sync_api import sync_playwright
 
-BASE = 'http://127.0.0.1:8882/cat-chess/index.html'
+BASE = 'http://127.0.0.1:8896/cat-chess/index.html'
 
 
 def chk(name, cond, extra=''):
