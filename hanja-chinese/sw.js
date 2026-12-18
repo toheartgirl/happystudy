@@ -1,6 +1,16 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-19 v30 (따라 쓰기 가이드·정답 겹쳐 보기 글자체를 필순 SVG와 통일)
+   · ③ 따라 쓰기의 .wrguide(가이드)·.wrtrue(정답 겹쳐 보기)를 시스템 글꼴 텍스트에서
+     필순 애니메이션과 같은 SVG 붓글씨 경로(strokeResolve의 D.s·D.c)로 그린다.
+     필순 자료가 이미 있으면 즉시, 없으면 loadStrokeAll()이 끝나는 대로 교체(오프라인 실패 때만 텍스트 fallback).
+   · 필순 보기의 🇰🇷 한국 획순 ↔ 🇨🇳 중국 획순 탭을 바꾸면 가이드·정답 겹쳐 보기·① 획순 힌트도 같은 기준 자형으로 따라 바뀐다.
+   · 중국어 발음 스프라이트를 재빌드했다: 클립마다 뒤에 순수 무음 180ms(인접 클립 간격 179ms 이상 검증),
+     Web Audio decodeAudioData 메모리 때문에 클립 경계에서 자른 작은 조각 24개(assets/zh-chunk-01..24.mp3, 각 ≈0.4MB)로 분할.
+     PRECACHE가 zh-sprite-1·2.mp3 2건 → zh-chunk-01..24.mp3 24건으로 바뀐다.
+   · 캐시 이름만 hanja-chinese-v30으로 올렸다(파일 목록·동작 원칙은 v29와 같다).
+
    2026-12-18 v29 (중국어 발음 오프라인 스프라이트 + 풀스크린 플래시카드)
    · data-audio-zh.js(발음 인덱스) · assets/zh-sprite-1.mp3 · zh-sprite-2.mp3(중국어 음성 스프라이트,
      미니앱 파일당 5MB 제한 때문에 3.8MB씩 둘로 나눔)를 PRECACHE에 넣어 오프라인에서도 모든 🔊 발음이 선다(프리캐시 25건).
@@ -34,7 +44,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v29';
+const CACHE = 'hanja-chinese-v30';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
@@ -51,6 +61,8 @@ const PRECACHE = [
   // HS-25: CSS가 요청하는 .woff와 사전 저장 경로를 맞춘다(오프라인에서 글꼴 누락)
   BASE + 'fonts/jua-400.woff',
   BASE + 'fonts/black-han-sans.woff',
+  // 2026-12-19(v30): 간체·중국어 글자 서브셋(Noto Serif CJK KR 3,234자 · OFL) — 안드로이드 간체자 ☒ 깨짐 방지
+  BASE + 'fonts/hanja-zh.woff2',
   // 2026-12-15(v18): 1,800자·어문회 배정 범위·약자·HSK 3.0 1,000단어·모의고사 데이터도 오프라인에 남긴다
   BASE + 'data-hanja.js',
   BASE + 'data-official.js',
@@ -65,10 +77,32 @@ const PRECACHE = [
   BASE + 'data-stroke-info.js',
   BASE + 'ARPHICPL.TXT',
   BASE + 'ARPHICPL.js',
-  // 2026-12-18(v29): 중국어 발음 오프라인 스프라이트 — 인덱스 + MP3 2개(각 3.8MB, 합 7.6MB)
+  // 2026-12-19(v30): 중국어 발음 스프라이트 재빌드 — 클립 사이 무음 180ms · 작은 조각 24개(각 ≈0.4MB, 합 9.9MB)
   BASE + 'data-audio-zh.js',
-  BASE + 'assets/zh-sprite-1.mp3',
-  BASE + 'assets/zh-sprite-2.mp3',
+  BASE + 'assets/zh-chunk-01.mp3',
+  BASE + 'assets/zh-chunk-02.mp3',
+  BASE + 'assets/zh-chunk-03.mp3',
+  BASE + 'assets/zh-chunk-04.mp3',
+  BASE + 'assets/zh-chunk-05.mp3',
+  BASE + 'assets/zh-chunk-06.mp3',
+  BASE + 'assets/zh-chunk-07.mp3',
+  BASE + 'assets/zh-chunk-08.mp3',
+  BASE + 'assets/zh-chunk-09.mp3',
+  BASE + 'assets/zh-chunk-10.mp3',
+  BASE + 'assets/zh-chunk-11.mp3',
+  BASE + 'assets/zh-chunk-12.mp3',
+  BASE + 'assets/zh-chunk-13.mp3',
+  BASE + 'assets/zh-chunk-14.mp3',
+  BASE + 'assets/zh-chunk-15.mp3',
+  BASE + 'assets/zh-chunk-16.mp3',
+  BASE + 'assets/zh-chunk-17.mp3',
+  BASE + 'assets/zh-chunk-18.mp3',
+  BASE + 'assets/zh-chunk-19.mp3',
+  BASE + 'assets/zh-chunk-20.mp3',
+  BASE + 'assets/zh-chunk-21.mp3',
+  BASE + 'assets/zh-chunk-22.mp3',
+  BASE + 'assets/zh-chunk-23.mp3',
+  BASE + 'assets/zh-chunk-24.mp3',
 ];
 
 const shortName = (url) => String(url).replace(BASE, '');

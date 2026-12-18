@@ -16,6 +16,8 @@
 <style>
 @font-face{font-family:'Jua';src:url('fonts/jua-400.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Black Han Sans';src:url('fonts/black-han-sans.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+/* v30 — 간체·중국어 글자 서브셋(Noto Serif CJK KR, OFL) — 앱 데이터의 한자 3,234자 전부 포함 → 안드로이드 간체자 ☒ 깨짐 방지 */
+@font-face{font-family:'HanjaZh';src:url('fonts/hanja-zh.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 /* ============================================================
    한자 · 사자성어 · 중국어
    한지(韓紙) 위의 묵서(墨書)와 주인(朱印) — 종이빛 바탕, 먹빛 글씨,
@@ -38,9 +40,11 @@
   --jade-soft:rgba(63,107,87,.12);
   --gold:#9A7A2E;
   --shadow:0 12px 24px -18px rgba(60,45,20,.55), 0 1px 2px rgba(60,45,20,.10);
-  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
-  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR',ui-serif,Georgia,serif;
-  --hanja:'Hahmlet','Apple SD Gothic Neo','Noto Serif CJK KR','Source Han Serif KR','Nanum Myeongjo',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK SC','Noto Sans SC','HanjaZh',system-ui,sans-serif;
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK SC','HanjaZh',ui-serif,Georgia,serif;
+  --hanja:'Hahmlet','Apple SD Gothic Neo','Noto Serif CJK KR','Source Han Serif KR','Nanum Myeongjo','Noto Serif CJK SC','Noto Sans CJK SC','HanjaZh',serif;
+  /* v30 — 간체·중국어 표시 전용(중국어 글꼴 우선, 없으면 내장 HanjaZh 서브셋) */
+  --zhcn:'Noto Serif CJK SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','HanjaZh',sans-serif;
   --navH:56px;
 }
 @media (prefers-color-scheme: dark){
@@ -1299,6 +1303,17 @@ body.sheet-open #stage{overflow:hidden}
   background:var(--joo);border-radius:999px;padding:1.5px 6px;line-height:1.2;
 }
 .mode.race[aria-pressed="true"]{border-color:var(--joo);background:var(--joo-soft)}
+/* v30 — 퀴즈 탭 안의 실전 모의고사 버튼 */
+.mode.exam{
+  border-color:rgba(178,58,44,.45);
+  background:linear-gradient(135deg,rgba(154,122,46,.16),rgba(178,58,44,.08) 60%,transparent);
+}
+.mode.exam b{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mode.exam b .tag{
+  font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#FDF3E0;
+  background:var(--joo);border-radius:999px;padding:1.5px 6px;line-height:1.2;
+}
+.mode.exam:active{transform:scale(.99)}
 #qRaceSetup{margin-top:11px}
 #qRaceSetup[hidden]{display:none}
 #qRaceSetup .qrow:first-child{margin-top:0}
@@ -1469,6 +1484,9 @@ body.sheet-open #stage{overflow:hidden}
   position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
   font-family:var(--hanja);font-size:160px;line-height:1;font-weight:500;
 }
+/* v30 — 가이드·정답 겹쳐 보기도 필순 애니메이션과 같은 SVG 붓글씨 자형으로 그린다 */
+.wrguide svg,.wrtrue svg{width:100%;height:100%;display:block}
+.wrguide path,.wrtrue path{fill:currentColor}
 .wrguide{color:var(--ink);opacity:.16;transition:opacity .2s}
 .wrbox.noguide .wrguide{opacity:0}
 .wrtrue{color:var(--joo);opacity:0;transition:opacity .24s ease}
@@ -1744,6 +1762,21 @@ body.entered #app{animation:appIn .5s ease both}
   background:rgba(255,255,255,.9);color:#123A28;font-family:'Jua',var(--sans);font-size:10.5px;
   letter-spacing:-.2px;box-shadow:0 3px 9px rgba(10,50,30,.16)}
 .hv-secexam:active{transform:scale(.96)}
+.hv-secgo{display:flex;gap:5px;flex:none;align-items:center}
+.hv-secgo .hv-secexam{padding:4px 8px;font-size:10px}
+/* v30 — 필순 애니메이션이 열려 있을 때는 위 쓰기 칸을 줄여 애니메이션·칸이 한 화면에 들어오게 */
+.wrbox.soopen{width:min(184px,56vw)}
+.wrbox.soopen + .wrso{width:min(160px,100%)}
+.wrbox.soopen ~ .wrtools{margin-top:8px}
+.wrbox.soopen ~ .wrtools.wrtools-so{margin-top:5px}
+.wrbox.soopen ~ .wrhint{margin-top:6px}
+.wrbox.soopen + .wrso .so-tabs{margin-bottom:5px}
+.wrbox.soopen + .wrso .so-tab{height:32px}
+.wrbox.soopen + .wrso .so-lead{margin-bottom:4px}
+.wrbox.soopen + .wrso .so-diff{margin-bottom:4px}
+.wrbox.soopen + .wrso .so-ctrl{margin-top:5px}
+.wrbox.soopen ~ .wrtools,
+.wrbox.soopen ~ .wrtools.wrtools-so{width:min(300px,100%)}
 .exnofallback{margin:6px 0 0;font-size:10.5px;color:var(--ink-3);font-weight:700}
 .expoly{margin:6px 0 0;font-size:10.5px;color:var(--joo-ink);font-weight:700}
 .exmode{display:flex;gap:6px;margin:8px 0 2px}
@@ -1930,6 +1963,11 @@ body.entered #app{animation:appIn .5s ease both}
 .so-open .so-ico{font-size:10px;line-height:1;color:var(--joo)}
 .so-open em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-3);margin-left:2px}
 .so-open[aria-expanded="true"]{border-color:var(--joo);background:var(--joo-soft)}
+/* v30 — 상세 시트의 필순 보기 + ✍️ 따라 쓰기 나란히 */
+.so-acts{display:flex;gap:7px}
+.so-acts .so-open{flex:1 1 0;min-width:0;width:auto;padding:0 6px;gap:4px;white-space:nowrap}
+.so-acts .so-open em{display:none}
+.so-acts .so-open.go-write{flex:0 0 auto;padding:0 10px;border-color:var(--jade);color:var(--jade);background:linear-gradient(180deg,var(--jade-soft),var(--card))}
 .so-panel{margin:10px auto 0;width:min(260px,100%)}
 .wrso{margin:10px auto 0;width:min(236px,100%)}
 .so-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
@@ -2009,6 +2047,10 @@ body.entered #app{animation:appIn .5s ease both}
 .wrbox .wrguide{z-index:0}
 #wrCv{z-index:2}
 .wrbox .wrtrue{z-index:3}
+/* v30 — 간체·중국어 글자 표시 요소는 중국어 글꼴 스택(SC)을 쓴다(한국 한자 글꼴에 없는 간체자 ☒ 깨짐 방지) */
+[lang="zh-CN"],
+.gbox.side .ch,.zwords .zw,.zwords .zw b,.izh .zw2,.izh-same b,.verse .vz,.tzh b,.tword .sm,.hkw,.fcx-w,.fcx-sm,.hkchip .g,.expy-opts button.g,.exarr-ans button,.exarr-pool button,.fcb .row .s,.exwans .hw{font-family:var(--zhcn) !important}
+.zwords .zempty{list-style:none;padding:9px 10px;border-radius:11px;border:1px dashed var(--line);background:var(--card-2);font-size:11.5px;line-height:1.55;color:var(--ink-3);text-align:center;word-break:keep-all}
 .src-lic{margin-top:6px}
 .src-lic summary{cursor:pointer;font-size:11px;font-weight:800;color:var(--ink-2)}
 .src-lic pre{margin:6px 0 0;padding:9px 10px;max-height:180px;overflow:auto;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:9.5px;line-height:1.5;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
@@ -2086,7 +2128,10 @@ body.entered #app{animation:appIn .5s ease both}
 
         <div class="hv-sec">
           <span><b>오늘은 <em>어디로</em> 갈까요?</b></span>
-          <button class="hv-secexam" id="homeExam" type="button" data-go="exam" aria-label="실전 모의고사 — 한자급수 8~3급, HSK 3.0 1~3급">🏅 모의고사 ›</button>
+          <div class="hv-secgo">
+            <button class="hv-secexam" id="homeWrite" type="button" data-go="write" aria-label="손가락 따라 쓰기 — 획순 애니메이션과 함께 바로 쓰기">✍️ 따라 쓰기 ›</button>
+            <button class="hv-secexam" id="homeExam" type="button" data-go="exam" aria-label="실전 모의고사 — 한자급수 8~3급, HSK 3.0 1~3급">🏅 모의고사 ›</button>
+          </div>
         </div>
 
         <div class="hv-grid" id="homeModes">
@@ -2108,7 +2153,7 @@ body.entered #app{animation:appIn .5s ease both}
             <i>유래 · 뜻 · 중국 표현</i>
             <span class="wm" aria-hidden="true">四</span>
           </button>
-          <button class="hv-card g4" type="button" data-go="race" aria-label="레이싱과 모의고사 — 스피드 레이싱">
+          <button class="hv-card g4" type="button" data-go="race" aria-label="레이싱·모의고사 — 스피드 레이싱, 실전 모의고사">
             <span class="top"><span class="ic"><img src="assets/icon-racer.webp" alt=""></span><span class="go" aria-hidden="true">›</span></span>
             <b>레이싱·모의고사</b>
             <i>스피드 레이싱 · 최고 <span id="homeRace">—</span></i>
@@ -2302,7 +2347,7 @@ body.entered #app{animation:appIn .5s ease both}
         <span class="seal" aria-hidden="true">問</span>
         <div class="thtext">
           <h2>퀴즈</h2>
-          <p>10문제 한 판 · 🏎️ 20게이트 스피드 레이싱</p>
+          <p>10문제 한 판 · 스피드 레이싱 · 실전 모의고사</p>
         </div>
       </div>
 
@@ -2325,6 +2370,10 @@ body.entered #app{animation:appIn .5s ease both}
             <button class="mode race" data-mode="race" aria-pressed="false">
               <b>🏎️ 스피드 레이싱 <span class="tag">20게이트</span></b>
               <span>문제 게이트를 터보로 뚫는 타임어택 · 틀리면 +1.0초</span>
+            </button>
+            <button class="mode exam" id="qExamMode" type="button">
+              <b>🏅 실전 모의고사 <span class="tag">8~3급 · HSK</span></b>
+              <span>한국어문회 8~3급 · HSK 3.0 1~3급 — 실제 시험처럼 PBT·IBT</span>
             </button>
           </div>
           <div class="qrow" id="qGradeRow">
@@ -2907,7 +2956,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -2924,6 +2973,9 @@ const ZH_IDX = window.HJ_AUDIO_ZH || {};
 const ZH_META = window.HJ_AUDIO_ZH_META || { files: ['assets/zh-sprite-1.mp3'] };
 const TTS = {
   zh: null, warned: false,
+  /* v30 — 1순위 엔진: Web Audio(디코딩한 AudioBuffer를 BufferSource로 [s, s+d]만 정확히 재생) */
+  ctx: null, srcs: [], bufs: {}, bufP: {}, ab: {}, abP: {}, lru: [], BUFS_MAX: 6,
+  /* v29 폴백 엔진: HTMLAudioElement(AudioContext가 없거나 decodeAudioData가 실패할 때만) */
   audio: null, els: {}, token: 0, timer: null, curBtn: null, pending: null,
   pick(){
     if (!('speechSynthesis' in window)) return;
@@ -2936,11 +2988,80 @@ const TTS = {
   canZh(text){ return this.has(text) || ('speechSynthesis' in window); },
   _url(fi){
     const fs = ZH_META.files || [];
-    return fs[fi] || fs[0] || 'assets/zh-sprite-1.mp3';
+    return fs[fi] || fs[0] || 'assets/zh-chunk-01.mp3';
   },
-  /* 스프라이트 파일(fi)을 미리 받아 blob 주소로 붙인다.
-     파일이 둘인 이유: 피클 미니앱은 파일 하나에 5MB 제한이라 7.6MB를 3.8MB×2로 나눴다.
-     blob은 서버 Range 지원 여부와 상관없이 모든 WebView에서 구간 이동(seek)이 확실하다. */
+  /* ── Web Audio 엔진 ─────────────────────────────────────────────
+     · unlock(): 클릭 핸들러와 같은 동기 시점에 AudioContext 생성 + resume() → 모바일 자동재생 잠금 해제.
+       이후 디코딩이 끝난 콜백에서 BufferSource.start()를 해도 안드로이드 WebView에서 차단되지 않는다.
+     · 스프라이트는 24개 작은 조각(assets/zh-chunk-01..24.mp3, 각 ≈0.4MB)이다. 조각 하나만 받아
+       decodeAudioData로 풀어 AudioBuffer LRU(6개)에 둔다 → 한 조각 ≈18MB, 전체를 풀지 않는다.
+     · 클립 사이 순수 무음 180ms가 들어 있어 start(0, s, d)로 구간을 정확히 잘라도 다음 글자가 섞이지 않는다. */
+  unlock(){
+    try {
+      if (this.ctx){
+        if (this.ctx.state === 'suspended' && this.ctx.resume){ try { const pr = this.ctx.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
+        return this.ctx;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      let c = null;
+      try { c = new AC(ZH_META && ZH_META.sr ? { sampleRate: ZH_META.sr } : undefined); } catch (e) { c = new AC(); }
+      this.ctx = c;
+      if (c.state === 'suspended' && c.resume){ try { const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
+      return c;
+    } catch (e) { this.ctx = null; return null; }
+  },
+  _fetchAb(fi){
+    if (this.ab[fi]) return Promise.resolve(this.ab[fi]);
+    if (this.abP[fi]) return this.abP[fi];
+    const url = this._url(fi);
+    const p = fetch(url, { cache: 'force-cache' })
+      .then((r) => { if (!r || !r.ok) throw new Error('http ' + (r && r.status)); return r.arrayBuffer(); })
+      .then((ab) => { this.ab[fi] = ab; return ab; })
+      .catch((err) => { if (this.abP[fi] === p) this.abP[fi] = null; throw err; });
+    this.abP[fi] = p;
+    return p;
+  },
+  _touch(fi){ const i = this.lru.indexOf(fi); if (i !== -1) this.lru.splice(i, 1); this.lru.push(fi); },
+  _put(fi, b){
+    this.bufs[fi] = b; this._touch(fi);
+    while (this.lru.length > this.BUFS_MAX){
+      const old = this.lru[0];
+      if (old === fi){ this._touch(fi); break; }
+      this.lru.shift();
+      delete this.bufs[old]; this.bufP[old] = null;
+    }
+  },
+  _decode(fi){
+    if (this.bufs[fi]){ this._touch(fi); return Promise.resolve(this.bufs[fi]); }
+    if (this.bufP[fi]) return this.bufP[fi];
+    const c = this.unlock();
+    if (!c) return Promise.reject(new Error('no audio context'));
+    const p = this._fetchAb(fi).then((ab) => new Promise((res, rej) => {
+      let done = false;
+      const ok = (b) => { if (done) return; done = true; if (!b) { rej(new Error('empty buffer')); return; } this._put(fi, b); res(b); };
+      const bad = (e) => { if (done) return; done = true; rej(e || new Error('decode failed')); };
+      try {
+        /* decodeAudioData는 넘긴 ArrayBuffer를 detach하므로 캐시본의 복사본을 넘긴다 */
+        const ret = c.decodeAudioData(ab.slice(0), ok, bad);
+        if (ret && ret.then) ret.then(ok, bad);
+      } catch (e) { bad(e); }
+    }));
+    this.bufP[fi] = p;
+    p.catch(() => { if (this.bufP[fi] === p) this.bufP[fi] = null; });
+    return p;
+  },
+  warm(){
+    try {
+      const n = Math.max(1, (ZH_META.files || []).length);
+      for (let i = 0; i < n; i++) this._fetchAb(i).catch(() => {});
+    } catch (e) {}
+  },
+  _stopSrcs(){
+    const ss = this.srcs || []; this.srcs = [];
+    ss.forEach((s) => { try { s.onended = null; } catch (e) {} try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} });
+  },
+  /* ── HTMLAudioElement 폴백 (v29 방식 보완) ───────────────────── */
   load(fi){
     fi = fi | 0;
     if (this.els[fi]) return this.els[fi].a;
@@ -2965,27 +3086,29 @@ const TTS = {
     const p = this.pending; this.pending = null;
     p.begin();
   },
-  warm(){
-    try {
-      const n = Math.max(1, (ZH_META.files || []).length);
-      for (let i = 0; i < n; i++) this.load(i);
-    } catch (e) {}
-  },
   stop(){
     this.token++;
     if (this.timer){ clearTimeout(this.timer); this.timer = null; }
     this.pending = null;
+    this._stopSrcs();
     Object.keys(this.els).forEach((k) => { try { this.els[k].a.pause(); } catch (e) {} });
     if (this.curBtn){ try { this.curBtn.classList.remove('speaking'); } catch (e) {} }
     this.curBtn = null;
   },
-  /* [파일번호, 시작ms, 길이ms] 구간들 — 여러 개면 이어서 재생(시 낭송). 파일이 다르면 그 파일로 바꿔 튼다 */
+  _toastPlayFail(){
+    const now = Date.now();
+    if (this._failToastT && now - this._failToastT < 2400) return;
+    this._failToastT = now;
+    try { toast('발음을 재생하지 못했어요 — 다시 눌러 주세요.'); } catch (e) {}
+  },
+  /* [조각번호, 조각 안 시작ms, 길이ms] 구간들 — 여러 개면 이어서 재생(시 낭송) */
   playClip(entries, btn){
     const list = (entries || []).filter((e) => e && e.length >= 3 && e[2] > 0);
     if (!list.length) return;
     const my = ++this.token;
     if (this.timer){ clearTimeout(this.timer); this.timer = null; }
     this.pending = null;
+    this._stopSrcs();
     if (this.curBtn && this.curBtn !== btn){ try { this.curBtn.classList.remove('speaking'); } catch (e) {} }
     this.curBtn = btn || null;
     if (btn){ try { btn.classList.add('speaking'); } catch (e) {} }
@@ -2995,42 +3118,97 @@ const TTS = {
       if (btn){ try { btn.classList.remove('speaking'); } catch (e) {} }
       if (this.curBtn === btn) this.curBtn = null;
     };
-    const playFrom = (i) => {
+    /* 같은 클릭 핸들러 안(동기)에서 AudioContext를 깨운다 */
+    const c = this.unlock();
+    if (c){ this._playWeb(list, 0, my, btn, finish, c); return; }
+    /* AudioContext가 아예 없을 때: 클릭 시점(동기)에 <audio>를 한 번 재생해 잠금 해제 */
+    try {
+      const el0 = this.load(list[0][0] | 0);
+      const pr0 = el0.play();
+      if (pr0 && pr0.catch) pr0.catch(() => {});
+      /* 재생 준비가 아직 안 됐으면 잠금 해제용 재생을 잠시 뒤 멈춘다(이미 begin()이 시작했으면 그대로 둔다) */
+      setTimeout(() => { if (my === this.token && this.pending && this.pending.tok === my){ try { el0.pause(); } catch (e) {} } }, 30);
+    } catch (e) {}
+    this._playEl(list, 0, my, btn, finish);
+  },
+  _playWeb(list, i, my, btn, finish, c){
+    if (my !== this.token) return;
+    if (i >= list.length){ finish(); return; }
+    const fi = list[i][0] | 0;
+    const s = Math.max(0, (list[i][1] || 0) / 1000);
+    const d = Math.max(0.05, (list[i][2] || 0) / 1000);
+    this._decode(fi).then((buf) => {
       if (my !== this.token) return;
-      if (i >= list.length){ finish(); return; }
-      const fi = list[i][0] | 0;
-      const s = (list[i][1] || 0) / 1000;
-      const d = Math.max(0.05, (list[i][2] || 0) / 1000);
-      const end = s + d;
-      const el = this.load(fi);
-      this.audio = el;
-      Object.keys(this.els).forEach((k) => { const o = this.els[k].a; if (o !== el){ try { o.pause(); } catch (e) {} } });
+      try {
+        if (c.state === 'suspended' && c.resume){ try { const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.connect(c.destination);
+        let done = false;
+        src.onended = () => {
+          if (done) return; done = true;
+          const k = this.srcs.indexOf(src); if (k !== -1) this.srcs.splice(k, 1);
+          if (my !== this.token) return;
+          if (i + 1 < list.length) this._playWeb(list, i + 1, my, btn, finish, c);
+          else finish();
+        };
+        this.srcs.push(src);
+        const off = Math.min(s, Math.max(0, buf.duration - 0.02));
+        const dur = Math.min(d, Math.max(0.05, buf.duration - off));
+        /* v30: setTimeout 감시 없이 BufferSource가 [s, s+d]만 정확히 재생하고 끝나면 onended */
+        src.start(0, off, dur);
+      } catch (e) {
+        this._playEl(list, i, my, btn, finish);
+      }
+    }).catch(() => {
+      if (my !== this.token) return;
+      /* 디코딩 실패 → HTMLAudioElement 폴백 */
+      this._playEl(list, i, my, btn, finish);
+    });
+  },
+  _playEl(list, i, my, btn, finish){
+    if (my !== this.token) return;
+    if (i >= list.length){ finish(); return; }
+    const fi = list[i][0] | 0;
+    const s = (list[i][1] || 0) / 1000;
+    const d = Math.max(0.05, (list[i][2] || 0) / 1000);
+    const end = s + d;
+    const el = this.load(fi);
+    this.audio = el;
+    Object.keys(this.els).forEach((k) => { const o = this.els[k].a; if (o !== el){ try { o.pause(); } catch (e) {} } });
+    const begin = () => {
+      if (my !== this.token) return;
+      let seeked = false;
+      try { el.addEventListener('seeked', () => { seeked = true; }, { once: true }); } catch (e) {}
       try { el.currentTime = s; } catch (e) {}
       let pr = null;
       try { pr = el.play(); } catch (e) {}
-      if (pr && pr.catch) pr.catch(() => { finish(); });
+      if (pr && pr.catch) pr.catch(() => {
+        /* v30: play() 거부를 조용히 삼키지 않는다 */
+        if (my === this.token) this._toastPlayFail();
+        finish();
+      });
       const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
       const poll = () => {
         if (my !== this.token) return;
         const now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (el.seeking){ this.timer = setTimeout(poll, 15); return; }
         if (el.paused || el.ended){
-          if (now - t0 > 180){ finish(); return; }
-        } else if (el.currentTime >= end - 0.004){
+          if (now - t0 > 260){ finish(); return; }
+        } else if ((seeked || now - t0 > 90) && el.currentTime >= end - 0.004){
+          /* v30: seek가 끝난 뒤에만 끝 지점을 판정한다(이전엔 오래된 currentTime으로 즉시 정지) */
           try { el.pause(); } catch (e) {}
-          if (i + 1 < list.length) playFrom(i + 1); else finish();
+          if (i + 1 < list.length) this._playEl(list, i + 1, my, btn, finish); else finish();
           return;
         }
         this.timer = setTimeout(poll, 10);
       };
       this.timer = setTimeout(poll, 15);
     };
-    const el0 = this.load(list[0][0] | 0);
-    this.audio = el0;
-    if (el0.readyState >= 1){ playFrom(0); }
+    if (el.readyState >= 1 && !el.seeking) begin();
     else {
-      /* 아직 불러오는 중: 시작 위치를 기본 재생 위치로 잡아 두고 준비되면 바로 재생 */
-      try { el0.currentTime = (list[0][1] || 0) / 1000; } catch (e) {}
-      this.pending = { tok: my, begin: () => playFrom(0) };
+      try { el.currentTime = s; } catch (e) {}
+      this.pending = { tok: my, begin: begin };
     }
   },
   speak(text, btn, py){
@@ -3444,6 +3622,7 @@ function renderHome(){
 function goHomeDest(go){
   if (!go) return;
   if (go === 'poem'){ setTab('poem'); return; }
+  if (go === 'write'){ TR.writeSeed = ''; setTab('train'); trOpen('write'); return; }
   if (go === 'exam'){ HJE.tab = 'hanja'; HJE.lv = '8급'; trOpen('exam'); return; }
   if (go === 'race'){
     setTab('quiz');
@@ -3458,7 +3637,7 @@ function goHomeDest(go){
   }
   setTab(go);
 }
-['#homeModes', '#homeMore', '#homeExam'].forEach((sel) => {  const box = $(sel);
+['#homeModes', '#homeMore', '#homeExam', '#homeWrite'].forEach((sel) => {  const box = $(sel);
   if (!box) return;
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -4035,7 +4214,7 @@ function strokeLeadHtml(res, showLead){
     }
   } else if (res.lang === 'kr'){
     tag = '🇰🇷 한국 획순';
-    text = '한국 정자 ' + (c.h || '') + '획' + (c.kr !== c.h ? ' · 애니메이션 ' + c.kr + '획' : '');
+    text = '한국 정자 ' + (c.h || '') + '획' + (c.kr && c.kr !== c.h ? ' · 애니메이션 ' + c.kr + '획' : '');
     if (c.cn && c.cn !== c.h) text += ' · 중국 표준 ' + c.cn + '획';
   } else {
     tag = '🇨🇳 중국 표준 획순';
@@ -4117,7 +4296,9 @@ function strokePlay(root, ch, ctx, lang, opts){
     btn.addEventListener('click', function () {
       const nl = btn.getAttribute('data-solang');
       if (nl === root.__lang || strokeBlocked()) return;
-      strokePlay(root, ch, ctx, nl, opts);
+      const np = strokePlay(root, ch, ctx, nl, opts);
+      /* v30 — 탭으로 기준을 바꾸면 같은 패널을 쓰는 가이드·정답·힌트도 함께 맞춘다 */
+      if (np && opts && opts.onLang){ try { opts.onLang(nl); } catch (e) {} }
     });
   });
   return player;
@@ -4242,6 +4423,28 @@ function strokeHintSvg(ch, ctx, lang){
   });
   return s + '</g></svg>';
 }
+/* v30 — 따라 쓰기 가이드(.wrguide)·정답 겹쳐 보기(.wrtrue) 글자를 필순 애니메이션과 똑같은
+   SVG 경로(D.s·D.c · viewBox 0 0 1024 1024 · transform translate(0,900) scale(1,-1))로 그린다.
+   strokeHintSvg 와 같은 좌표계라 가이드·획순 힌트·정답 겹쳐 보기·필순 애니메이션이 1:1로 겹친다. */
+function strokeGlyphSvg(ch, ctx, lang){
+  ctx = ctx === 'hsk' ? 'hsk' : 'hanja';
+  lang = lang === 'cn' ? 'cn' : 'kr';
+  const res = strokeResolve(ch, lang, ctx);
+  const D = res && res.D;
+  if (!D || !D.s) return '';
+  const uid = 'wg' + (++__soSeq);
+  let defs = '';
+  const clipOf = (i) => (D.c && D.c[i]) ? ' clip-path="url(#' + uid + 'c' + i + ')"' : '';
+  if (D.c){
+    D.c.forEach(function (r, i) {
+      if (!r) return;
+      defs += '<clipPath id="' + uid + 'c' + i + '" clipPathUnits="userSpaceOnUse"><rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '"/></clipPath>';
+    });
+  }
+  return '<svg class="wr-glyph-svg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">' +
+    (defs ? '<defs>' + defs + '</defs>' : '') +
+    '<g transform="translate(0,900) scale(1,-1)">' + D.s.map((d, i) => '<path d="' + d + '"' + clipOf(i) + '/>').join('') + '</g></svg>';
+}
 let sheetStrokePlayer = null;
 function sheetStrokeDestroy(){ if (sheetStrokePlayer){ sheetStrokePlayer.destroy(); sheetStrokePlayer = null; } }
 let wrStrokePlayer = null;
@@ -4271,7 +4474,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-18 v29 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-19 v30 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -4296,11 +4499,13 @@ function openHanja(trad){
   const scmp = strokeCmpOf(trad);
   const soRes0 = strokeResolve(trad, 'kr', 'hanja');
   const soBadge0 = strokeKindBadge(soRes0);
-  const zw = h.zhWords.map((z) =>
-    '<li><span class="zw">' + esc(z.w) + '</span><span class="zp">' + esc(z.py) + '</span>' +
+  const zw = h.zhWords.length ? h.zhWords.map((z) =>
+    '<li><span class="zw" lang="zh-CN">' + esc(z.w) + '</span><span class="zp">' + esc(z.py) + '</span>' +
     '<span class="zm">' + esc(z.mean) + '</span>' +
     '<button class="spk" data-tts="' + esc(z.w) + '" data-py="' + esc(z.py) + '" aria-label="' + esc(z.w) + ' 중국어 발음 듣기">🔊</button></li>'
-  ).join('');
+  ).join('') : '<li class="zempty">' + (h.trad === '畓'
+      ? '한국에서 만든 국자(국내 한자)라 중국어 활용 단어가 없어요.'
+      : '이 글자는 중국어 활용 단어가 아직 없어요.') + '</li>';
   const kw = h.krWords.map((w) => {
     const p = kwPair(w);
     return '<li>' + (p ? esc(p.ko) + '(<b>' + esc(p.hanja) + '</b>)' : esc(w)) + '</li>';
@@ -4328,12 +4533,15 @@ function openHanja(trad){
     '</div>' +
     '<div class="glyphrow">' +
       '<div class="gbox main"><span class="ch">' + esc(h.trad) + '</span><span class="lb">번체 한자</span></div>' +
-      '<div class="gbox side"><span class="ch">' + esc(h.simp) + '</span><span class="lb">' + (h.trad === h.simp ? '간체 · 같음' : '간체 중국어') + '</span></div>' +
+      '<div class="gbox side"><span class="ch" lang="zh-CN">' + esc(h.simp) + '</span><span class="lb">' + (h.trad === h.simp ? '간체 · 같음' : '간체 중국어') + '</span></div>' +
     '</div>' +
     '<div class="so-block" id="soBlock">' +
       strokeLeadHtml(soRes0, true) +
       '<div class="so-diff ' + soBadge0.cls + '"><span class="so-diff-b">' + soBadge0.icon + ' ' + esc(soBadge0.label) + '</span></div>' +
-      '<button type="button" class="so-open" id="soOpen" aria-expanded="false" aria-controls="soPanel"><span class="so-ico">▶</span> 필순 보기<em>한국 획순 · 중국 획순</em></button>' +
+      '<div class="so-acts">' +
+        '<button type="button" class="so-open" id="soOpen" aria-expanded="false" aria-controls="soPanel"><span class="so-ico">▶</span> 필순 보기<em>한국 획순 · 중국 획순</em></button>' +
+        '<button type="button" class="so-open go-write" id="soWriteGo" aria-label="이 글자를 바로 따라 쓰기"><span class="so-ico">✍️</span> 따라 쓰기<em>이 글자 바로</em></button>' +
+      '</div>' +
       '<div class="so-panel" id="soPanel" hidden></div>' +
     '</div>' +
     '<div class="readrow">' +
@@ -4350,7 +4558,7 @@ function openHanja(trad){
     '</div>' +
     (YAKJA[h.trad]
       ? '<p class="yaknote">약자 ' + esc(YAKJA[h.trad]) + '는 한국어문회가 인정하는 약자예요. 중국 간체자' +
-        (h.simp === YAKJA[h.trad] ? '도 같은 글자예요.' : '는 ' + esc(h.simp) + '로 달라요.') + '</p>'
+        (h.simp === YAKJA[h.trad] ? '도 같은 글자예요.' : '는 <span lang="zh-CN">' + esc(h.simp) + '</span>로 달라요.') + '</p>'
       : '') +
     (h.yuk ? '<div class="yukblk">' +
       '<div class="yh"><span class="ybadge">' + esc(h.yuk.hanja) + ' ' + esc(h.yuk.key) + '</span>' +
@@ -4359,7 +4567,7 @@ function openHanja(trad){
     pic + 
     '<div class="sech"><h3>한국어 활용</h3><span class="line"></span></div>' +
     '<ul class="words">' + kw + '</ul>' +
-    '<div class="sech"><h3>중국어 활용</h3><span class="line"></span><span class="hint">🔊 로 발음</span></div>' +
+    '<div class="sech"><h3>중국어 활용</h3><span class="line"></span>' + (h.zhWords.length ? '<span class="hint">🔊 로 발음</span>' : '') + '</div>' +
     '<ul class="zwords">' + zw + '</ul>' +
     '<div class="acts">' +
       '<button class="star" id="sStar" aria-pressed="' + star + '">' + (star ? '★ 즐겨찾기' : '☆ 즐겨찾기') + '</button>' +
@@ -4391,6 +4599,12 @@ function openHanja(trad){
   };
   $('#sPrev').addEventListener('click', () => go(-1));
   $('#sNext').addEventListener('click', () => go(1));
+  /* v30 — ✍️ 따라 쓰기: 보고 있던 한자를 첫 글자로 ③ 따라 쓰기(필순 애니메이션 자동 열림) */
+  const wrGo = $('#soWriteGo');
+  if (wrGo) wrGo.addEventListener('click', () => {
+    if (strokeBlocked()) return;
+    startWriteFor(trad);
+  });
   /* ✍️ 필순 보기 — data-strokes.js 는 누를 때 한 번만 불러온다(오프라인 정적 파일) */
   const soBtn = $('#soOpen'), soPanel = $('#soPanel'), soIco = soBtn.querySelector('.so-ico');
   soBtn.addEventListener('click', () => {
@@ -4471,12 +4685,12 @@ function renderTerms(){
         '<button class="spk" data-tts="' + esc(zhText(t)) + '" data-py="' + esc(zhPy(t)) + '" aria-label="' + esc(zhText(t)) + ' 중국어 발음">🔊 중국어</button>' +
       '</div>' +
       '<div class="tword"><span class="ko">' + esc(t.ko) + '</span><span class="hy">' + esc(t.trad) + '</span>' +
-        (t.trad !== t.simp ? '<span class="sm">' + esc(t.simp) + '</span>' : '<span class="sm">간체 같음</span>') +
+        (t.trad !== t.simp ? '<span class="sm" lang="zh-CN">' + esc(t.simp) + '</span>' : '<span class="sm">간체 같음</span>') +
         '<span class="py">' + esc(t.pinyin) + '</span></div>' +
       '<div class="tparts">' + esc(t.parts) + '</div>' +
       '<p class="tmean"><b>뜻</b>' + esc(t.mean) + '</p>' +
       '<p class="tex"><b>예</b> ' + esc(t.example) + '</p>' +
-      (t.zh ? '<div class="tzh">중국어로는 <b>' + esc(t.zh.w) + '</b> ' + esc(t.zh.py) + '</div>' : '') +
+      (t.zh ? '<div class="tzh">중국어로는 <b lang="zh-CN">' + esc(t.zh.w) + '</b> ' + esc(t.zh.py) + '</div>' : '') +
     '</article>'
   ).join('');
   $('#tbEmpty').hidden = list.length > 0;
@@ -4561,12 +4775,12 @@ function tbBackHtml(t){
   return '<div class="fcx-card tbback" id="tbFlip" role="button" tabindex="0" aria-label="' + esc(t.ko + ' 카드 뒤집기') + '">' +
     '<span class="fcx-tag">' + tag + '</span>' +
     '<span class="fcx-w hy">' + esc(t.trad) + '</span>' +
-    (t.trad !== t.simp ? '<span class="fcx-sm">' + esc(t.simp) + '</span>' : '') +
+    (t.trad !== t.simp ? '<span class="fcx-sm" lang="zh-CN">' + esc(t.simp) + '</span>' : '') +
     '<span class="fcx-py">' + esc(t.pinyin) + '</span>' +
     '<span class="fcx-parts">' + esc(t.parts) + '</span>' +
     '<p class="fcx-mn mn">' + esc(t.mean) + '</p>' +
     '<p class="fcx-ex">' + esc(t.example) + '</p>' +
-    (t.zh ? '<p class="fcx-expy">중국어로는 ' + esc(t.zh.w) + ' · ' + esc(t.zh.py) + '</p>' : '') +
+    (t.zh ? '<p class="fcx-expy">중국어로는 <span lang="zh-CN">' + esc(t.zh.w) + '</span> · ' + esc(t.zh.py) + '</p>' : '') +
     '<div class="fcx-aud">' +
       '<button class="fcx-btn sm" type="button" data-ktts="' + esc(t.ko) + '" aria-label="' + esc(t.ko) + ' 한국어 발음">🔊 한국어</button>' +
       '<button class="fcx-btn" type="button" data-tts="' + esc(zhw) + '" data-py="' + esc(zhp) +
@@ -4695,8 +4909,8 @@ function renderHsk(){
         '<button class="spk" data-tts="' + esc(h.w) + '" data-py="' + esc(h.py) +
           '" aria-label="' + esc(h.w) + ' 중국어 발음">🔊 중국어</button>' +
       '</div>' +
-      '<div class="tword"><span class="ko hkw">' + esc(h.w) + '</span>' +
-        (h.trad !== h.w ? '<span class="hy">' + esc(h.trad) + '</span>' : '') +
+      '<div class="tword"><span class="ko hkw" lang="zh-CN">' + esc(h.w) + '</span>' +
+        (h.trad !== h.w ? '<span class="hy" lang="zh-CN">' + esc(h.trad) + '</span>' : '') +
         '<span class="py">' + esc(h.py) + '</span></div>' +
       '<p class="tmean"><b>뜻</b>' + esc(h.mean) + (h.pos ? ' <span class="hpos">' + esc(h.pos) + '</span>' : '') + '</p>' +
       (h.ex ? '<p class="tex"><b>예</b> ' + esc(h.ex) + '</p><p class="tzh">' + esc(h.exPy || '') + '</p>' : '') +
@@ -4999,7 +5213,7 @@ function renderIdioms(){
     '<article class="icard">' +
       '<div class="ihead">' +
         '<div class="igas"><span class="t">' + esc(i.trad) + '</span>' +
-          (i.trad !== i.simp ? '<span class="s">간체 ' + esc(i.simp) + '</span>' : '<span class="s">간체 같음</span>') +
+          (i.trad !== i.simp ? '<span class="s">간체 <b lang="zh-CN">' + esc(i.simp) + '</b></span>' : '<span class="s">간체 같음</span>') +
         '</div>' +
         '<button class="spk" data-tts="' + esc(i.simp) + '" data-py="' + esc(i.pinyin) + '" aria-label="' + esc(i.trad + ' ' + i.pinyin) + ' 중국어 발음 듣기">🔊 <span class="py">발음</span></button>' +
       '</div>' +
@@ -5009,12 +5223,12 @@ function renderIdioms(){
       (i.story ? '<details class="istory"><summary>유래 이야기</summary><p>' + esc(i.story) + '</p></details>' : '') +
       (i.zhAlt
         ? '<div class="izh">' +
-            '<div class="izh-top"><span class="zw2">' + esc(i.zhAlt.simp) + '</span>' +
+            '<div class="izh-top"><span class="zw2" lang="zh-CN">' + esc(i.zhAlt.simp) + '</span>' +
               '<span class="zp2">' + esc(i.zhAlt.py) + '</span>' +
               '<button class="spk" data-tts="' + esc(i.zhAlt.simp) + '" data-py="' + esc(i.zhAlt.py) + '" aria-label="' + esc(i.zhAlt.simp) + ' 중국어 발음 듣기">🔊 중국어</button></div>' +
             '<p class="izh-n">' + esc(i.zhAlt.note) + '</p>' +
           '</div>'
-        : '<div class="izh-same">중국에서도 그대로 써요 <b>' + esc(i.simp) + '</b>' +
+        : '<div class="izh-same">중국에서도 그대로 써요 <b lang="zh-CN">' + esc(i.simp) + '</b>' +
             '<button class="spk" data-tts="' + esc(i.simp) + '" data-py="' + esc(i.pinyin) + '" aria-label="' + esc(i.simp) + ' 중국어 발음 듣기">🔊</button></div>') +
     '</article>'
   ).join('');
@@ -5054,7 +5268,7 @@ function renderPoems(){
           '<button class="verse" data-tts="' + esc(l.simp) + '" data-py="' + esc(l.py) + '" aria-label="' + esc(l.dok) + ' 낭송 듣기">' +
             '<span class="vt">' + esc(l.trad) + '</span>' +
             '<span class="vl"><span class="vd">' + esc(l.dok) + '</span>' +
-              '<span class="vz">' + esc(l.simp) + '</span>' +
+              '<span class="vz" lang="zh-CN">' + esc(l.simp) + '</span>' +
               '<span class="vp">' + esc(l.py) + '</span></span>' +
           '</button>'
         ).join('') +
@@ -6721,7 +6935,7 @@ function trOpen(mode){
   document.body.classList.add('train-open');
   if (mode === 'flash') startFlash();
   else if (mode === 'memory') startMemory();
-  else if (mode === 'write') startWrite();
+  else if (mode === 'write'){ const sd = TR.writeSeed || ''; TR.writeSeed = ''; startWrite(sd); }
   else if (mode === 'blank') startBlank();
   else if (mode === 'radical') renderRadicals();
   else if (mode === 'twins') renderTwins();
@@ -6965,15 +7179,29 @@ function memFinish(){
 /* ============================================================
    ③ 손가락 따라 쓰기 + 기억해서 쓰기
    ============================================================ */
-function startWrite(){
+function startWrite(seedTrad){
   const pool = trPool(TR.grade);
-  TR.wr = { deck: shuffled(pool), i: 0, marks: 0, hint: false };
+  let deck;
+  if (seedTrad){
+    const h0 = HANJA.find((x) => x.trad === seedTrad);
+    deck = h0 ? [h0].concat(shuffled(pool.filter((x) => x.trad !== seedTrad))) : shuffled(pool);
+  } else deck = shuffled(pool);
+  TR.wr = { deck: deck, i: 0, marks: 0, hint: false, lang: 'kr', autoSo: true };
   renderWrite();
+}
+/* v30 — 한자 상세 시트의 ✍️ 따라 쓰기: 그 글자를 첫 글자로, 획순 애니메이션을 연 상태로 시작 */
+function startWriteFor(trad){
+  if (strokeBlocked()) return;
+  TR.writeSeed = trad || '';
+  sheetClose();
+  setTab('train');
+  trOpen('write');
 }
 function renderWrite(){
   const W = TR.wr;
   if (!W) return;
   wrStrokeDestroy();
+  W.lang = 'kr';   /* v30 — 글자마다 한국 획순(한자 급수 기본) 자형으로 시작, 필순 보기 탭에서 중국 획순으로 전환 */
   const h = W.deck[W.i];
   if (!h){ W.i = 0; return renderWrite(); }
   const wcmp = strokeCmpOf(h.trad);
@@ -6984,10 +7212,10 @@ function renderWrite(){
       '<p class="sub">' + esc(h.grade) + ' · 한국 ' + h.strokes + '획' + (wcnt.cn && wcnt.cn !== h.strokes ? ' · 중국 ' + wcnt.cn + '획' : '') +
         ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + '</p></div>' +
     '<div class="wrbox" id="wrBox">' +
-      '<div class="wrguide" aria-hidden="true">' + esc(h.trad) + '</div>' +
+      '<div class="wrguide" id="wrGuideBox" aria-hidden="true">' + esc(h.trad) + '</div>' +
       '<div class="wrhint-svg" id="wrHintSvg" hidden></div>' +
       '<canvas id="wrCv" aria-label="' + esc(h.trad) + ' 따라 쓰는 칸"></canvas>' +
-      '<div class="wrtrue" aria-hidden="true">' + esc(h.trad) + '</div>' +
+      '<div class="wrtrue" id="wrTrueBox" aria-hidden="true">' + esc(h.trad) + '</div>' +
     '</div>' +
     '<div class="wrso" id="wrSo" hidden></div>' +
     '<div class="wrtools">' +
@@ -7052,15 +7280,68 @@ function renderWrite(){
   });
   /* ✍️ 필순 보기 + ① 획순 힌트 — 자유 쓰기·3버튼 자기평가는 그대로 둔다 */
   const wrBtn = $('#wrStroke'), wrOrd = $('#wrOrder'), wrSo = $('#wrSo');
+  /* v30 — 가이드·정답 겹쳐 보기 글자를 SVG 자형으로 교체(자료 없으면 esc(h.trad) 텍스트 fallback 유지) */
+  const paintGuide = () => {
+    const box = $('#wrBox');
+    if (!box || !TR.wr || TR.mode !== 'write') return false;
+    const cur = TR.wr.deck[TR.wr.i];
+    if (!cur) return false;
+    const g = box.querySelector('.wrguide'), t = box.querySelector('.wrtrue');
+    const sg = strokeGlyphSvg(cur.trad, 'hanja', TR.wr.lang);
+    if (!sg) return false;
+    if (g) g.innerHTML = sg;
+    if (t) t.innerHTML = strokeGlyphSvg(cur.trad, 'hanja', TR.wr.lang);
+    return true;
+  };
   const paintHint = () => {
     const box = $('#wrHintSvg');
     if (!box) return;
     const on = !!(TR.wr && TR.wr.hint);
+    const lang = (TR.wr && TR.wr.lang) || 'kr';
     wrOrd.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (!on || !window.HJ_STROKES){ box.hidden = true; box.innerHTML = ''; return; }
-    box.innerHTML = strokeHintSvg(h.trad, 'hanja', 'kr');
+    box.innerHTML = strokeHintSvg(h.trad, 'hanja', lang);
     box.hidden = !box.innerHTML;
   };
+  /* 필순 보기 탭(한국 ↔ 중국)이 바뀌면 가이드·정답 겹쳐 보기·획순 힌트도 같은 기준 자형으로 */
+  const syncStrokeLang = (nl) => {
+    if (!TR.wr) return;
+    TR.wr.lang = nl === 'cn' ? 'cn' : 'kr';
+    paintGuide();
+    paintHint();
+  };
+  const openSo = () => {
+    if (strokeBlocked() || !wrSo.hidden) return;
+    const rr = strokeResolve(h.trad, W.lang, 'hanja');
+    if (!rr || !rr.D || !rr.D.s) return;
+    wrSo.hidden = false;
+    const bx = $('#wrBox'); if (bx) bx.classList.add('soopen');
+    wrBtn.setAttribute('aria-pressed', 'true'); wrBtn.setAttribute('aria-expanded', 'true');
+    wrStrokePlayer = strokePlay(wrSo, h.trad, 'hanja', W.lang, {
+      onPlayer: function (p) { wrStrokePlayer = p; },
+      onLang: syncStrokeLang
+    });
+    try { wrSo.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  };
+  const closeSo = () => {
+    wrStrokeDestroy();
+    strokeStop(wrSo);
+    wrSo.hidden = true; wrSo.innerHTML = '';
+    const bx = $('#wrBox'); if (bx) bx.classList.remove('soopen');
+    wrBtn.setAttribute('aria-pressed', 'false'); wrBtn.setAttribute('aria-expanded', 'false');
+  };
+  const afterStrokeData = () => {
+    if (!TR.open || TR.mode !== 'write' || !TR.wr || TR.wr.i !== W.i) return;
+    paintGuide();
+    /* v30 — ③ 따라 쓰기에 들어오면 획순 애니메이션을 기본으로 열어 두고 위 칸에 바로 따라 쓴다 */
+    if (W.autoSo && wrSo.hidden) openSo();
+  };
+  if (!paintGuide()){
+    /* 아직 필순 자료를 안 불러왔으면 불러온 뒤 즉시 SVG 자형 + 애니메이션 열기 */
+    loadStrokeAll().then((ok) => { if (ok) afterStrokeData(); });
+  } else if (W.autoSo && wrSo.hidden){
+    openSo();
+  }
   wrOrd.addEventListener('click', () => {
     if (strokeBlocked() || !TR.wr || TR.mode !== 'write') return;
     if (!TR.wr.hint && !window.HJ_STROKES_KR){
@@ -7078,22 +7359,13 @@ function renderWrite(){
   });
   wrBtn.addEventListener('click', () => {
     if (strokeBlocked()) return;
-    if (!wrSo.hidden){
-      wrStrokeDestroy();
-      strokeStop(wrSo);
-      wrSo.hidden = true; wrSo.innerHTML = '';
-      wrBtn.setAttribute('aria-pressed', 'false'); wrBtn.setAttribute('aria-expanded', 'false');
-      return;
-    }
+    if (!wrSo.hidden){ closeSo(); return; }
     wrBtn.disabled = true;
     loadStrokeAll().then((ok) => {
       wrBtn.disabled = false;
       if (!ok || !strokeDataFor(h.trad)){ toast('필순 자료를 불러오지 못했어요.'); return; }
       if (!TR.open || TR.mode !== 'write' || !TR.wr || TR.wr.i !== W.i) return;
-      wrSo.hidden = false;
-      wrBtn.setAttribute('aria-pressed', 'true'); wrBtn.setAttribute('aria-expanded', 'true');
-      wrStrokePlayer = strokePlay(wrSo, h.trad, 'hanja', 'kr', { onPlayer: function (p) { wrStrokePlayer = p; } });
-      try { wrSo.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      openSo();
     });
   });
   paintHint();
@@ -8798,6 +9070,8 @@ function openExReview(i, fromBtn){
   const goExam = (tab, lv) => () => { HJE.tab = tab; HJE.lv = lv; trOpen('exam'); };
   const a = document.getElementById('hjExamGo'); if (a) a.addEventListener('click', goExam('hanja', '8급'));
   const b = document.getElementById('hkExam'); if (b) b.addEventListener('click', goExam('hsk', '1'));
+  /* v30 — 퀴즈 탭 안의 🏅 실전 모의고사 버튼 */
+  const c = document.getElementById('qExamMode'); if (c) c.addEventListener('click', goExam('hanja', '8급'));
 })();
 
 /* ---------- 허브 · 오버레이 배선 ---------- */
@@ -8898,7 +9172,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-18 v29 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-19 v30 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -9101,6 +9375,7 @@ window.__hanjaApp = {
   loadStrokeKrData: loadStrokeKrData, loadStrokeAll: loadStrokeAll, strokeKrDataFor: strokeKrDataFor, strokeInfoOf: strokeInfoOf,
   strokeResolve: strokeResolve, strokeCountsOf: strokeCountsOf, strokeKindBadge: strokeKindBadge,
   strokePlay: strokePlay, strokeStop: strokeStop, strokeAnimHtml: strokeAnimHtml, koInfoOf: koInfoOf,
+  strokeGlyphSvg: strokeGlyphSvg, startWriteFor: startWriteFor,
   race: Rt,
   raceTopics: RACE_TOPICS,
   raceGrades: RACE_GRADES,
