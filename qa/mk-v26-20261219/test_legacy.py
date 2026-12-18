@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """v25 형식(optv 없음) 저장 시험을 v26이 새 보기 순서로 옮겨 채점하는지 확인."""
 import json, sys, time
-sys.path.insert(0, '/workspace/work/qa-mk6')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from browser_helper import sync_playwright, launch
 
 URL = 'http://127.0.0.1:8891/happystudy/middle-korean/'

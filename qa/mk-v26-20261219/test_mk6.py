@@ -5,7 +5,7 @@
 """
 import json, os, sys, time, traceback
 from pathlib import Path
-sys.path.insert(0, '/workspace/work/qa-mk6')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from browser_helper import sync_playwright, launch, ARGS_SINGLE
 
 ROOT = Path('/workspace/work/happystudy/qa/mk-v26-20261219')
