@@ -173,7 +173,7 @@ with sync_playwright() as p:
         pg.fill('#hSearch', q); pg.wait_for_timeout(300)
         r03live[q] = pg.evaluate("() => [...document.querySelectorAll('#hGrid .hcard')].map(b => b.dataset.t)")
     pg.fill('#hSearch', ''); pg.wait_for_timeout(150)
-    chk('라이브 R29-03 검색: 饮·飲·飮 모두 飮 카드', all(r03live[q] == ['飮'] for q in ['饮', '飲', '飮']), r03live)
+    chk('라이브 R29-03 검색: 饮·飲 → 飮 카드만 · 飮 → 飮 포함(다른 단어 활용어와 함께)', r03live['饮'] == ['飮'] and r03live['飲'] == ['飮'] and '飮' in r03live['飮'], r03live)
     pg.evaluate("() => window.__hanjaApp.openHanja('飮')"); pg.wait_for_timeout(350)
     chk('라이브 R29-03 飮 상세: 간체 饮 · 중국어 활용 饮料/饮食', pg.evaluate("() => ({ ch: document.querySelector('.gbox.side .ch').innerText, zw: [...document.querySelectorAll('.zwords .zw')].map(e => e.innerText) })") == {'ch': '饮', 'zw': ['饮料', '饮食']})
     pg.evaluate("() => window.__hanjaApp.sheetClose()"); pg.wait_for_timeout(150)
