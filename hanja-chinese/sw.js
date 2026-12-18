@@ -1,9 +1,11 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
-   2026-12-18 v28 (한국 정자 획순 100% — 남은 12자 + 어문회 隣)
-   · data-strokes-kr.js·data-stroke-info.js 내용만 갱신하고 캐시 이름을 v28로 올렸다.
-   · 필수 파일 목록(22건)은 v27과 같다.
+   2026-12-18 v29 (중국어 발음 오프라인 스프라이트 + 풀스크린 플래시카드)
+   · data-audio-zh.js(발음 인덱스) · assets/zh-sprite.mp3(중국어 음성 스프라이트)를 PRECACHE에 넣어
+     오프라인에서도 모든 🔊 발음이 선다(프리캐시 24건).
+   · <audio>의 Range 요청은 캐시에 저장된 같은 파일을 잘라 206으로 답한다(구간 이동이 확실하게).
+   · 캐시 이름만 hanja-chinese-v29로 올렸다(그 밖의 동작 원칙은 v26과 같다).
 
    2026-12-18 v27 (한국·중국 이중 획순 애니메이션)
    · 데이터 추가: data-strokes-kr.js(한국 획순, 차이 나는 글자만) · data-stroke-info.js(글자별 차이 안내)
@@ -32,7 +34,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v28';
+const CACHE = 'hanja-chinese-v29';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
@@ -63,6 +65,9 @@ const PRECACHE = [
   BASE + 'data-stroke-info.js',
   BASE + 'ARPHICPL.TXT',
   BASE + 'ARPHICPL.js',
+  // 2026-12-18(v29): 중국어 발음 오프라인 스프라이트 — 인덱스 + MP3(약 7.6MB)
+  BASE + 'data-audio-zh.js',
+  BASE + 'assets/zh-sprite.mp3',
 ];
 
 const shortName = (url) => String(url).replace(BASE, '');
@@ -224,6 +229,43 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 정적 파일: 이 버전 캐시 우선. 캐시에 없을 때만 네트워크에서 받는다(덮어쓰기 없음).
+  // 미디어(<audio>)가 보내는 Range 요청은 캐시에 든 같은 파일을 잘라 206으로 답한다.
+  const range = req.headers.get('range');
+  if (range) {
+    event.respondWith((async () => {
+      const hit = await matchVersion(req);
+      if (!hit) {
+        try { return await fetch(req); } catch (e) { return Response.error(); }
+      }
+      try {
+        const buf = await hit.arrayBuffer();
+        const total = buf.byteLength;
+        const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+        let start = m && m[1] ? parseInt(m[1], 10) : 0;
+        let end = m && m[2] ? parseInt(m[2], 10) : total - 1;
+        if (isNaN(start)) start = 0;
+        if (isNaN(end) || end >= total) end = total - 1;
+        const type = hit.headers.get('Content-Type') || 'audio/mpeg';
+        if (start > end || start >= total) {
+          return new Response('', { status: 416, headers: { 'Content-Range': 'bytes */' + total } });
+        }
+        const slice = buf.slice(start, end + 1);
+        return new Response(slice, {
+          status: 206,
+          statusText: 'Partial Content',
+          headers: {
+            'Content-Type': type,
+            'Content-Range': 'bytes ' + start + '-' + end + '/' + total,
+            'Content-Length': String(slice.byteLength),
+            'Accept-Ranges': 'bytes'
+          }
+        });
+      } catch (e) {
+        return hit;
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const hit = await matchVersion(req);
     if (hit) return hit;
