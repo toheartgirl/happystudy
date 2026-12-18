@@ -3,7 +3,7 @@ title: "한자 아지트 v28 — 남은 12자 + 어문회 隣 한국 정자 획�
 kind: qa-evidence
 ---
 
-> 대상: `hanja-chinese` **v28** (서비스워커 `hanja-chinese-v28`)
+> 대상: `hanja-chinese` **v28** (서비스워커 `hanja-chinese-v28`) · 커밋 `toheartgirl/happystudy` `105c749`
 > 요구(현정님 2026-12-18): "1788?? 12자는 왜 안됨? 100% 정확해야지ㅡ방법없어?" → **1,800/1,800(100%) + 어문회 21/21(100%)**
 > 추가 지시: ① 추측 금지 — 권위 있는 한국 사전 자료로 **획수·필순을 교차 확인** ② 12+1자 **단계별(번호·색) 검수 시트**를 만들고 직접 눈으로 확인 ③ Issue #3에 "어느 기준으로 대조했는지" 명시
 
@@ -80,7 +80,7 @@ kind: qa-evidence
 | [`verify_sw_v28.py`](verify_sw_v28.py) | **26/26 PASS** ([`results-sw-v28.json`](results-sw-v28.json)) | v28 프리캐시 22건 · v29가 올라와도 v28 캐시 해시 불변 · 업데이트 실패 시 반쪽 캐시 0 · 열린 탭 알림·학습기록 보존 |
 | [`regress_smoke.py`](regress_smoke.py) | **12/12 PASS** ([`results-regress-v28.json`](results-regress-v28.json)) | 홈·한자 그리드·HSK 플래시카드/4지선다·사자성어·교과서·모의고사·오답노트 |
 | [`qa_sheets.py`](qa_sheets.py) | 13자 획수 13/13 · 순서 12/13(槪 제외) ([`results-sheets.json`](results-sheets.json)) | 단계별 시트 생성 + 참조 대조 수치 |
-| [`live_check.py`](live_check.py) | 라이브 확인 ([`results-live-v28.json`](results-live-v28.json)) | `toheartgirl.github.io` v28 · SW 캐시 `hanja-chinese-v28` · 파일 해시 로컬=라이브 |
+| [`live_check.py`](live_check.py) | 라이브 **v28** 확인 ([`results-live-v28.json`](results-live-v28.json)) | `toheartgirl.github.io` v28 · 캐시 22건 · **파일 5개 해시 로컬=라이브 일치** · 草 10↔9 · 必 · 飮 · HSK 饮 · 오프라인 · 콘솔 오류 0 |
 
 ## 7. 남은 것 / 한계
 
