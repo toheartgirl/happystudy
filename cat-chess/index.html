@@ -1234,6 +1234,10 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
 .netfield input::placeholder{font-family:Pretendard, sans-serif; font-size:11.5px; letter-spacing:0; font-weight:600; color:var(--ink-3)}
 .netfield input:focus{outline:2px solid var(--team-me); outline-offset:-1px}
 .netfield .btn{flex:none; padding:11px 15px}
+/* 🐾 v40: 방 코드 버튼 — 코드 복사·공유는 한 줄에 같은 폭으로 나란히, 방 나가기는 아래 한 줄 */
+#netRoom .netfield{flex-wrap:wrap}
+#netRoom .netfield .btn{flex:1 1 0; min-width:0; padding:11px 8px; white-space:nowrap}
+#netRoom #netCancel{flex:1 1 100%}
 .netcode{display:flex; align-items:center; gap:9px; padding:10px 13px; border-radius:15px; background:var(--card); border:1.5px solid var(--team-me); margin-bottom:7px}
 .netcode span{font-size:11px; font-weight:700; color:var(--ink-3)}
 .netcode b{font-family:"JetBrains Mono", ui-monospace, monospace; font-size:26px; letter-spacing:.18em; color:var(--team-me); margin-left:auto; line-height:1}
@@ -2032,6 +2036,7 @@ main.acad > *{min-width:0}
         <p class="netmsg" id="netRoomMsg">친구가 코드를 넣으면 바로 시작해요.</p>
         <div class="netfield">
           <button class="btn" id="netCopy" type="button">📋 코드 복사</button>
+          <button class="btn" id="netShare" type="button">📤 공유</button>
           <button class="btn" id="netCancel" type="button">방 나가기</button>
         </div>
       </div>
@@ -2455,6 +2460,9 @@ Object.assign(EN_UI, {
   '친구와 채팅 열기': 'Open chat with friend',
   '방 코드': 'Room code',
   '📋 코드 복사': '📋 Copy code',
+  '📤 공유': '📤 Share',
+  '초대 문구를 공유했어요! 친구에게 보내 보세요.': 'Invite shared! Send it to your friend.',
+  '공유 기능을 쓸 수 없어 초대 문구를 복사했어요! 친구에게 붙여넣어 보내 주세요.': 'Sharing isn’t available here, so I copied the invite. Paste it to your friend!',
   '방 나가기': 'Leave room',
   '🎲 방 만들기': '🎲 Create room',
   '참가': 'Join',
@@ -6163,6 +6171,7 @@ function netProbe(cb){
     if (ok) NET.transport = transport || 'api';
     renderFriendPanel();
     if (cb) cb(ok);
+    netInviteJoin(ok);     /* 🐾 v40: ?room=XXXX 초대 링크로 들어왔으면 연결되는 대로 바로 참가 */
   };
   var ctl = window.AbortController ? new AbortController() : null;
   var t = setTimeout(function(){ if (ctl) try { ctl.abort(); } catch(e){} }, 2500);
@@ -6176,6 +6185,35 @@ function netProbe(cb){
       })
       .catch(function(){ clearTimeout(t); loadPeerJS(function(pok){ done(pok, 'peer'); }); });
   } catch(e){ clearTimeout(t); loadPeerJS(function(pok){ done(pok, 'peer'); }); }
+}
+/* 🐾 v40 — 초대 링크(?room=XXXX)로 들어오면 친구 대전 참가 칸에 코드를 채우고, 연결되는 대로 바로 참가한다 */
+var NET_INVITE = '';
+function netRoomFromUrl(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var v = q.get('room');
+    return (v && /^\d{4}$/.test(v)) ? v : '';
+  } catch(e){ return ''; }
+}
+function netInviteJoin(ok){
+  if (!NET_INVITE || !ok) return;
+  if (NET.code || inGame) return;
+  var code = NET_INVITE;
+  NET_INVITE = '';
+  var inp = document.getElementById('netCode');
+  if (inp) inp.value = code;
+  netJoin();
+}
+function netApplyRoomFromUrl(){
+  var code = netRoomFromUrl();
+  if (!code) return false;
+  NET_INVITE = code;
+  var inp = document.getElementById('netCode');
+  if (inp) inp.value = code;
+  openSetupFor('friend');     /* 설정 화면의 🌐 친구 대전 패널을 열고 연결을 확인한다 */
+  netMsg(T('초대받은 방 코드 ' + code + ' 를 넣었어요. 바로 참가할게요!',
+           'Invite code ' + code + ' is filled in — joining the room now!'), false);
+  return true;
 }
 
 /* ---------- WebRTC P2P (PeerJS) — 피클 밖 단독 배포용 ---------- */
@@ -6788,6 +6826,14 @@ function hostRematch(){
 function enterNetGame(){
   gameToken++;
   mode = 'friend';
+  /* 🐾 v40: 초대 링크(?room=)로 들어와 방에 들어갔으면 주소에서 room 을 지운다 — 새로고침해도 다시 참가하지 않게 */
+  try {
+    if (/[?&]room=/.test(location.search)){
+      var nu = new URL(location.href);
+      nu.searchParams.delete('room');
+      history.replaceState(history.state, '', nu.pathname + nu.search + nu.hash);
+    }
+  } catch(e){}
   st = freshState();
   hist = [];
   lastMove = null;
@@ -7349,6 +7395,87 @@ if (copyBtn) copyBtn.addEventListener('click', function(){
     } else fallback();
   } catch(e){ fallback(); }
 });
+/* =====================================================================
+   🐾 v40 — 📤 공유: 기기 공유 시트(카톡·문자 등)로 친구 대전 초대를 바로 보낸다.
+   · navigator.share({title, text, url}) 가 되면 공유 시트가 뜬다.
+   · 미지원 환경이거나 취소(AbortError) 외의 이유로 실패하면 클립보드에 초대 문구를 복사하고
+     #netRoomMsg 로 안내한다. 복사도 막히면 방 코드와 링크를 그 자리에 보여 준다.
+   · 받는 친구는 링크(?room=XXXX)를 열면 참가 칸에 코드가 채워지고 바로 참가한다.
+   ===================================================================== */
+var NET_SHARE_BASE = 'https://toheartgirl.github.io/happystudy/cat-chess/';
+function netShareUrl(code){
+  var base = '';
+  try { base = String(location.href || '').split('#')[0].split('?')[0]; } catch(e){ base = ''; }
+  /* 피클 미니앱(pickle://)·file·blob 처럼 http(s)가 아닌 주소면 누구나 열 수 있는 공개 PWA 주소로 */
+  if (!base || base.indexOf('http') !== 0) base = NET_SHARE_BASE;
+  return base + '?room=' + encodeURIComponent(code);
+}
+function netShareTitle(){ return T('고양이 체스 — 친구 대전', 'Cat Chess — Friend Battle'); }
+function netShareText(code){
+  var url = netShareUrl(code);
+  return T('🐾 고양이 체스 — 친구 대전\n방 코드: ' + code + '\n링크를 누르면 바로 방에 들어와요!\n' + url,
+           '🐾 Cat Chess — Friend Battle\nRoom code: ' + code + '\nTap the link to jump straight into the room!\n' + url);
+}
+function netRoomSay(text){
+  var el = document.getElementById('netRoomMsg');
+  if (el) el.textContent = text || '';
+}
+/* 공유 실패 → 초대 문구 복사 + #netRoomMsg 안내 */
+function netShareFallback(code, text, url){
+  var done = function(){
+    netMsg('');
+    netRoomSay(T('공유 기능을 쓸 수 없어 초대 문구를 복사했어요! 친구에게 붙여넣어 보내 주세요.',
+                 'Sharing isn’t available here, so I copied the invite. Paste it to your friend!'));
+  };
+  var showText = function(){
+    netRoomSay(T('공유 기능을 쓸 수 없어요. 이 문구를 복사해 친구에게 보내 주세요.\n' + text,
+                 'Sharing isn’t available here. Copy this and send it to your friend.\n' + text));
+  };
+  var naive = function(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      if (ok) done(); else showText();
+    } catch(e){ showText(); }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, naive);
+    } else naive();
+  } catch(e){ naive(); }
+}
+function netShareRoom(){
+  var el = document.getElementById('netRoomCode');
+  var code = String(NET.code || (el ? el.textContent : '') || '').replace(/\D/g, '');
+  if (code.length !== 4) return;
+  var title = netShareTitle(), text = netShareText(code), url = netShareUrl(code);
+  var shared = function(){ netMsg(T('초대 문구를 공유했어요! 친구에게 보내 보세요.', 'Invite shared! Send it to your friend.')); };
+  var failed = function(err){
+    if (err && err.name === 'AbortError') return;   /* 사용자가 공유 시트를 닫은 것 — 오류가 아니다 */
+    netShareFallback(code, text, url);
+  };
+  try {
+    if (navigator.share){
+      var p = navigator.share({ title: title, text: text, url: url });
+      if (p && typeof p.then === 'function'){ p.then(shared, failed); return; }
+      shared();
+      return;
+    }
+  } catch(e){
+    if (e && e.name === 'AbortError') return;
+  }
+  netShareFallback(code, text, url);
+}
+var netShareBtn = document.getElementById('netShare');
+if (netShareBtn) netShareBtn.addEventListener('click', function(){ sfx('tap'); netShareRoom(); });
 var netLeaveBtn = document.getElementById('setNetLeave');
 if (netLeaveBtn) netLeaveBtn.addEventListener('click', function(){
   document.getElementById('setOvl').hidden = true;
@@ -8097,6 +8224,7 @@ shuffleQuote();
 showScreen('title');
 syncLangBtns();
 applyLangToDom();
+netApplyRoomFromUrl();   /* 🐾 v40: ?room=XXXX 초대 링크로 들어왔으면 친구 대전 참가로 바로 연결 */
 
 /* 첫 터치에서 배경음악 재생 허용 (모바일 자동재생 정책) */
 document.addEventListener('pointerdown', function(){ if (bgmOn) bgmStart(); }, true);
