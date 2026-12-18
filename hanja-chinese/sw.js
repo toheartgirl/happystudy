@@ -1,6 +1,11 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-18 v27 (한국·중국 이중 획순 애니메이션)
+   · 데이터 추가: data-strokes-kr.js(한국 획순, 차이 나는 글자만) · data-stroke-info.js(글자별 차이 안내)
+   · 두 파일 모두 PRECACHE에 넣어 오프라인에서도 한국·중국 획순을 모두 볼 수 있게 한다.
+   · 캐시 이름만 hanja-chinese-v27로 올렸다(내용·버전 불변 원칙은 v26과 같다).
+
    2026-12-18 v26 (P1-OFFLINE 후속 — 버전별 불변 캐시)
    · 캐시는 이 버전 하나만 담는다(hanja-chinese-v26). 설치할 때 저장한 필수 파일이
      이 버전의 유일한 사본이고, 설치가 끝난 뒤에는 어떤 요청도 이 캐시의 파일을
@@ -23,7 +28,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v26';
+const CACHE = 'hanja-chinese-v27';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
@@ -49,6 +54,9 @@ const PRECACHE = [
   BASE + 'data-rest.js',
   // 2026-12-17(v21): 오프라인 필순(획순) 애니메이션 데이터 + 라이선스 원문
   BASE + 'data-strokes.js',
+  // 2026-12-18(v27): 한국 획순(차이 나는 글자만) + 글자별 차이 안내
+  BASE + 'data-strokes-kr.js',
+  BASE + 'data-stroke-info.js',
   BASE + 'ARPHICPL.TXT',
   BASE + 'ARPHICPL.js',
 ];

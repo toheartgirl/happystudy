@@ -1942,6 +1942,20 @@ body.entered #app{animation:appIn .5s ease both}
 .cmp-note{margin:6px 0 0;font-size:10px;line-height:1.5;color:var(--ink-2);text-align:center;letter-spacing:-.01em;word-break:keep-all}
 .cmp-warn{margin:5px 0 0;padding:5px 7px;border-radius:8px;background:rgba(178,58,44,.10);font-size:10px;line-height:1.5;color:var(--joo-ink);text-align:left;letter-spacing:-.01em;word-break:keep-all}
 .cmp-warn b{font-weight:800}
+/* v27 — 한국·중국 이중 획순 탭 · 차이 배지 */
+.so-tabs{display:flex;gap:6px;justify-content:center;margin:0 0 8px}
+.so-tab{flex:1 1 0;min-width:0;height:36px;padding:0 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:2px}
+.so-tab.on{border-color:var(--joo);background:var(--joo-soft);color:var(--joo-ink)}
+.so-tab:active{transform:scale(.97)}
+.so-diff{margin:0 0 8px;text-align:center}
+.so-diff-b{display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:100%;padding:3px 9px;border-radius:10px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.so-diff.ord .so-diff-b{background:#fff2d9;color:#7a4b00;border:1px solid #f0cf8a}
+.so-diff.gly .so-diff-b{background:var(--joo-soft);color:var(--joo-ink);border:1px solid rgba(178,58,44,.3)}
+.so-diff.same .so-diff-b{background:var(--jade-soft);color:var(--jade);border:1px solid rgba(30,120,90,.25)}
+.so-diff.dict .so-diff-b{background:#eef1ff;color:#33408a;border:1px solid #c7cff5}
+.so-diff-n{margin:5px 0 0;padding:6px 8px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink-2);text-align:left;letter-spacing:-.01em;word-break:keep-all}
+.so-diff-w{margin:5px 0 0;padding:5px 7px;border-radius:8px;background:rgba(178,58,44,.10);font-size:10px;line-height:1.5;color:var(--joo-ink);text-align:left;letter-spacing:-.01em;word-break:keep-all}
+.wrtools-so button em.ko{color:var(--joo-ink)}
 .so-open.hk{height:34px;font-size:11.5px;border-radius:10px;gap:5px;box-shadow:none}
 .so-open.hk em{font-size:9.5px}
 .hkso-row{margin-top:7px}
@@ -2558,7 +2572,7 @@ body.entered #app{animation:appIn .5s ease both}
         <li><b>급수·훈음·부수·획수</b> — 사단법인 한국어문회 급수별 선정한자(공개 학습자료를 정리한 rycont/hanja-grade-dataset) · 데이터 저작권 한국어문회</li>
         <li><b>병음</b> — Unicode Unihan Database · <em>Unicode License v3</em></li>
         <li><b>중국어 어휘와 뜻</b> — CC-CEDICT · <em>CC BY-SA 4.0</em> / 《표준국어대사전》 기반 공개 자료</li>
-        <li><b>필순(획순) 애니메이션</b> — Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1)의 strokes·medians에서 추출 · <em>Arphic Public License</em> · 한국 정자 이체 일부는 중국 표준자 자형으로 매핑하고 畓은 水·田 자형을 조합해 만들었습니다. 애니메이션은 <b>중국 표준 자료 기준</b>이며, 화면에는 <b>한국 정자 획수</b>를 함께 보여 줍니다. 자형·획수가 다른 글자는 <b>중국 표준과 나란히</b> 대조합니다.</li>
+        <li><b>필순(획순) 애니메이션 — 한국·중국 두 가지</b> — 중국 표준은 Make Me a Hanzi / Hanzi Writer(hanzi-writer-data 2.0.1)의 strokes·medians에서 추출했고, 한국 획순은 한자 무브 공개 자료(AnimCJK Kr·Ja·Zh 기반)를 한국 정자 획수에 맞게 보정해 썼습니다(艹 4획 · 辶 점 두 개 4획 · 阝 3획 · 示 5획 · 成 7획 · 者(丶) 9획 · 廴 3획 · 밥식변 9획 등). 두 자료 모두 <em>Arphic Public License</em>이며, 한국 정자 이체 일부는 중국 표준자 자형으로 매핑하고 畓은 水·田 자형을 조합해 만들었습니다. <b>한자 급수 메뉴는 한국 획순, HSK 메뉴는 중국 획순이 기본</b>이고 옆 탭으로 나라를 바꿔 볼 수 있으며, 두 나라의 획순·자형이 다른 글자는 차이를 함께 안내합니다.</li>
       </ul>
       <h4>HSK 3.0</h4>
       <ul>
@@ -2826,6 +2840,7 @@ if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]
 <script src="data-hsk.js"></script>
 <script src="data-exam.js"></script>
 <script src="data-rest.js"></script>
+<script src="data-stroke-info.js"></script>
 <script>
 (function(){
 'use strict';
@@ -2862,7 +2877,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v26';
+const APP_VERSION = 'v27';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -3535,11 +3550,57 @@ function loadStrokeData(){
   });
   return __strokeLoadP;
 }
+/* v27 — 한국 획순(kr) 자료: data-strokes-kr.js (cn과 다른 글자만) · 차이 안내는 data-stroke-info.js */
+let __strokeKrLoadP = null;
+function loadStrokeKrData(){
+  if (window.HJ_STROKES_KR) return Promise.resolve(true);
+  if (__strokeKrLoadP) return __strokeKrLoadP;
+  __strokeKrLoadP = new Promise((resolve) => {
+    const finish = (ok) => { if (!ok) __strokeKrLoadP = null; resolve(ok); };
+    const s = document.createElement('script');
+    s.src = 'data-strokes-kr.js';
+    s.async = true;
+    s.onload = () => {
+      const gz = window.HJ_STROKES_KR_GZ;
+      if (!gz){ finish(false); return; }
+      inflateStrokes(gz).then((obj) => {
+        const D = { __meta: obj.meta || {} };
+        const d = obj.d || {};
+        for (const k in d){
+          const v = d[k];
+          D[k] = { s: v[0], m: v[1], c: v[2] || null };
+        }
+        window.HJ_STROKES_KR = D;
+        if (!window.HJ_STROKE_INFO && obj.info) window.HJ_STROKE_INFO = obj.info;
+        try { delete window.HJ_STROKES_KR_GZ; } catch (e) { window.HJ_STROKES_KR_GZ = ''; }
+        finish(true);
+      }).catch(() => finish(false));
+    };
+    s.onerror = () => finish(false);
+    document.head.appendChild(s);
+  });
+  return __strokeKrLoadP;
+}
+/* 두 나라 획순을 다 보여 주려면 중국(cn) + 한국(kr) 자료가 모두 있어야 한다 */
+function loadStrokeAll(){
+  return Promise.all([loadStrokeData(), loadStrokeKrData()]).then((r) => !!(r[0] && r[1]));
+}
 function strokeDataFor(ch){
   const D = window.HJ_STROKES || null;
   if (!D || !ch) return null;
   const d = D[ch];
   return (d && d.s && d.m) ? d : null;
+}
+function strokeKrDataFor(ch){
+  const D = window.HJ_STROKES_KR || null;
+  if (!D || !ch) return null;
+  const d = D[ch];
+  return (d && d.s && d.m) ? d : null;
+}
+function strokeInfoOf(ch){
+  const I = window.HJ_STROKE_INFO || null;
+  if (!I || !ch) return null;
+  return I[ch] || null;
 }
 function strokeBlocked(){
   /* 모의고사(실전·연습, PBT·IBT) 진행 중에는 필순 안내·힌트·정답을 절대 띄우지 않는다.
@@ -3692,59 +3753,239 @@ function strokeCmpHtml(ch, n, koreanStrokes, mode){
     '<p class="cmp-warn">' + w + '</p>' +
   '</div>';
 }
+/* ── v27: 한국·중국 이중 획순 해석 ────────────────────────────────
+   · 한자 급수 메뉴(ctx='hanja'): 기본 = 한국 획순(kr), 탭으로 중국 획순(cn)
+   · HSK 메뉴(ctx='hsk'): 기본 = 중국 획순(cn), 탭으로 한국 획순(kr)
+   · 한국 획순은 data-strokes-kr.js(차이가 있는 글자) → 없으면 cn 자료(같은 획순) */
+const SO_LANG_LABEL = { kr: '🇰🇷 한국 획순', cn: '🇨🇳 중국 획순' };
+let __koTradMap = null;
+function __buildKoTradMap(){
+  __koTradMap = {};
+  const put = function (s, t) { if (s && t && s.length === 1 && t.length === 1 && !__koTradMap[s]) __koTradMap[s] = t; };
+  (DATA.hsk || []).forEach(function (h) {
+    const w = String(h.w || ''), t = String(h.trad || '');
+    if (w.length !== t.length) return;
+    for (let i = 0; i < w.length; i++) put(w[i], t[i]);
+  });
+  HANJA.forEach(function (h) { if (h.simp && h.simp !== h.trad) put(h.simp, h.trad); });
+}
+/* 간체·중국 글자 → 한국 한자 정자(다르면) + 기존 대조표 설명 */
+function koInfoOf(cn){
+  if (!cn) return { t: '', differs: false, note: '', warn: '' };
+  if (typeof STROKE_CMP_CN !== 'undefined' && STROKE_CMP_CN[cn]){
+    const e = STROKE_CMP_CN[cn];
+    return { t: e.kr, differs: true, note: e.note || '', warn: e.warn || '' };
+  }
+  if (!__koTradMap) __buildKoTradMap();
+  const t = __koTradMap[cn] || cn;
+  if (t !== cn){
+    if (typeof STROKE_CMP_CN !== 'undefined' && STROKE_CMP_CN[t]){
+      const e = STROKE_CMP_CN[t];
+      return { t: e.kr, differs: true, note: e.note || '', warn: e.warn || '' };
+    }
+    return { t: t, differs: true, note: '', warn: '' };
+  }
+  return { t: cn, differs: false, note: '', warn: '' };
+}
+/* 글자 하나의 획수 요약 */
+function strokeCountsOf(ch){
+  const info = strokeInfoOf(ch);
+  const hN = (typeof koStrokesOf === 'function' && koStrokesOf(ch)) || (info && info.h) || 0;
+  if (info) return { kr: info.kr, cn: info.cn, h: info.h || hN };
+  return { kr: hN, cn: hN, h: hN };
+}
+/* 해석 결과: { D, dispCh, kind, note, warn, counts:{kr,cn,h}, koCh, origCh } */
+function strokeResolve(ch, lang, ctx){
+  lang = lang === 'cn' ? 'cn' : 'kr';
+  ctx = ctx === 'hsk' ? 'hsk' : 'hanja';
+  const info = strokeInfoOf(ch);
+  const cnD = strokeDataFor(ch);
+  const krOnly = strokeKrDataFor(ch);
+  const krD = krOnly || cnD;
+  const cnN = cnD ? cnD.s.length : ((info && info.cn) || 0);
+  const krN = krOnly ? krOnly.s.length : ((info && info.kr) || cnN);
+  const hN = (typeof koStrokesOf === 'function' && koStrokesOf(ch)) || (info && info.h) || 0;
+  if (ctx === 'hanja'){
+    const kind = info ? info.k : 'same';
+    let note = info ? (info.note || '') : '';
+    let warn = info ? (info.warn || '') : '';
+    if (lang === 'kr' && krN === hN) warn = '';
+    const D = lang === 'kr' ? krD : cnD;
+    return { D: D, dispCh: ch, origCh: ch, koCh: ch, kind: kind, note: note, warn: warn, lang: lang, ctx: ctx,
+             counts: { kr: krN, cn: cnN, h: hN || (info && info.h) || 0 }, info: info };
+  }
+  /* HSK */
+  const ko = koInfoOf(ch);
+  const koCnt = ko.differs ? strokeCountsOf(ko.t) : null;
+  if (lang === 'cn'){
+    let kind = 'same', note = '', warn = '';
+    if (ko.differs){
+      kind = 'glyph';
+      note = ko.note || '';
+      if (!note) note = '한국 한자 정자 ' + ko.t + (koCnt.h ? ' ' + koCnt.h + '획' : '') + '와는 자형·획 순서가 달라요.';
+      warn = ko.warn || '';
+    } else if (info){
+      kind = info.k; note = info.note || ''; warn = info.warn || '';
+      if (kind === 'alias' && krN === hN) warn = '';
+    }
+    return { D: cnD, dispCh: ch, origCh: ch, koCh: ko.t, kind: kind, note: note, warn: warn, lang: lang, ctx: ctx,
+             counts: { kr: koCnt ? koCnt.kr : krN, cn: cnN, h: koCnt ? koCnt.h : hN }, info: info };
+  }
+  /* HSK 한국 획순 */
+  if (ko.differs){
+    const t = ko.t;
+    const tInfo = strokeInfoOf(t);
+    const tKr = strokeKrDataFor(t) || strokeDataFor(t);
+    const tCnt = koCnt;
+    if (!tKr){
+      /* 한국에서도 간체와 같은 자형으로 쓰는 글자(예: 床·面·吃) → 중국 간체 획순 그대로 */
+      return { D: cnD, dispCh: ch, origCh: ch, koCh: ch, kind: 'same', note: '한국에서도 중국 간체와 같은 자형으로 써요 — 중국 간체 획순으로 보여 줘요.', warn: '', lang: lang, ctx: ctx,
+               counts: { kr: cnN, cn: cnN, h: cnN }, info: tInfo };
+    }
+    let note = ko.note || '';
+    if (tInfo && tInfo.note && note.indexOf(tInfo.note) === -1) note = note ? note + ' ' + tInfo.note : tInfo.note;
+    if (!note) note = '한국 한자 정자 ' + t + (tCnt.h ? ' ' + tCnt.h + '획' : '') + '와 중국 간체 ' + ch + '는 자형·획수가 달라요.';
+    let warn = ko.warn || '';
+    if (tInfo && tInfo.warn && tCnt.kr !== tCnt.h) warn = warn || tInfo.warn;
+    return { D: tKr, dispCh: t, origCh: ch, koCh: t, kind: 'glyph', note: note, warn: warn, lang: lang, ctx: ctx,
+             counts: { kr: tCnt.kr, cn: cnN, h: tCnt.h }, info: tInfo };
+  }
+  /* 한국과 같은 자형(또는 한국 정자 자형이 중국과 같은 글자) */
+  const D = strokeKrDataFor(ch) || cnD;
+  let kind = info ? info.k : 'same', note = info ? (info.note || '') : '', warn = info ? (info.warn || '') : '';
+  if (kind === 'alias' && krN === hN) warn = '';
+  return { D: D, dispCh: ch, origCh: ch, koCh: ch, kind: kind, note: note, warn: warn, lang: lang, ctx: ctx,
+           counts: { kr: krN, cn: cnN, h: hN }, info: info };
+}
+function strokeKindBadge(res){
+  if (res.kind === 'order') return { cls: 'ord', icon: '🔀', label: '한국·중국 획순이 달라요' };
+  if (res.kind === 'glyph') return { cls: 'gly', icon: '🈶', label: '한국·중국 획순(자형)이 달라요' };
+  if (res.kind === 'alias') return { cls: 'gly', icon: '⚠️', label: '한국·중국 자형이 달라요' };
+  if (res.kind === 'dict') return { cls: 'dict', icon: '📖', label: '사전 획수 안내' };
+  if (res.kind === 'cnonly') return { cls: 'same', icon: '🇨🇳', label: '중국 간체 글자예요' };
+  return { cls: 'same', icon: '✅', label: '한국·중국 획순이 같아요' };
+}
+function strokeTabsHtml(ctx, lang){
+  const order = ctx === 'hsk' ? ['cn', 'kr'] : ['kr', 'cn'];
+  return '<div class="so-tabs" role="tablist" aria-label="획순 기준 고르기">' + order.map(function (l) {
+    return '<button type="button" role="tab" class="so-tab' + (l === lang ? ' on' : '') + '" data-solang="' + l + '" aria-selected="' + (l === lang) + '">' + SO_LANG_LABEL[l] + '</button>';
+  }).join('') + '</div>';
+}
+function strokeLeadHtml(res, showLead){
+  if (!showLead) return '';
+  const c = res.counts || {};
+  let tag = '', text = '';
+  if (res.ctx === 'hsk'){
+    if (res.lang === 'cn'){
+      tag = '🇨🇳 중국 표준 획순';
+      text = '중국 간체 ' + res.origCh + ' ' + (c.cn || (res.D && res.D.s.length)) + '획';
+      if (res.koCh && res.koCh !== res.origCh && c.h) text += ' · 한국 정자 ' + res.koCh + ' ' + c.h + '획';
+    } else {
+      tag = '🇰🇷 한국 획순';
+      if (res.dispCh !== res.origCh) text = '한국 정자 ' + res.dispCh + ' ' + (c.h || '') + '획' + (c.h && c.kr !== c.h ? ' (쓰는 획 ' + c.kr + '획)' : '');
+      else text = '한국 정자 ' + res.dispCh + ' ' + (c.h || (res.D && res.D.s.length)) + '획' + (c.h && c.kr !== c.h ? ' (쓰는 획 ' + c.kr + '획)' : '');
+      if (c.cn) text += ' · 중국 간체 ' + res.origCh + ' ' + c.cn + '획';
+    }
+  } else if (res.lang === 'kr'){
+    tag = '🇰🇷 한국 획순';
+    text = '한국 정자 ' + (c.h || '') + '획' + (c.kr !== c.h ? ' · 애니메이션 ' + c.kr + '획' : '');
+    if (c.cn && c.cn !== c.h) text += ' · 중국 표준 ' + c.cn + '획';
+  } else {
+    tag = '🇨🇳 중국 표준 획순';
+    text = '중국 표준 ' + (c.cn || '') + '획' + (c.h && c.h !== c.cn ? ' · 한국 정자 ' + c.h + '획' : '');
+  }
+  return '<div class="so-lead"><span class="so-tag ' + (res.lang === 'cn' ? 'cn' : 'ko') + '">' + tag + '</span><span class="so-lead-t">' + esc(text) + '</span></div>';
+}
+function strokeDiffHtml(res, withNote){
+  const b = strokeKindBadge(res);
+  let h = '<div class="so-diff ' + b.cls + '"><span class="so-diff-b">' + b.icon + ' ' + esc(b.label) + '</span>';
+  if (withNote){
+    if (res.note) h += '<p class="so-diff-n">' + esc(res.note) + '</p>';
+    if (res.warn) h += '<p class="so-diff-w">' + esc(res.warn) + '</p>';
+  }
+  return h + '</div>';
+}
 let __soSeq = 0;
 function strokeSvgHtml(ch, D){
   const uid = 'so' + (++__soSeq);
+  let defs = '';
+  const clipOf = (i) => {
+    if (!D.c || !D.c[i]) return '';
+    return ' clip-path="url(#' + uid + 'c' + i + ')"';
+  };
+  if (D.c){
+    D.c.forEach(function (r, i) {
+      if (!r) return;
+      defs += '<clipPath id="' + uid + 'c' + i + '" clipPathUnits="userSpaceOnUse"><rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '"/></clipPath>';
+    });
+  }
   let html = '<svg class="so-svg" viewBox="0 0 1024 1024" role="img" aria-label="' + esc(ch) + ' 필순 애니메이션">' +
+    (defs ? '<defs>' + defs + '</defs>' : '') +
     '<g transform="translate(0,900) scale(1,-1)">' +
-      '<g class="so-ghost" aria-hidden="true">' + D.s.map((d) => '<path d="' + d + '"/>').join('') + '</g>';
+      '<g class="so-ghost" aria-hidden="true">' + D.s.map((d, i) => '<path d="' + d + '"' + clipOf(i) + '/>').join('') + '</g>';
   D.s.forEach((d, i) => {
     const med = D.m[i] || [];
     const mp = med.map((pt, j) => (j ? 'L' : 'M') + pt[0] + ' ' + pt[1]).join(' ');
     html += '<mask id="' + uid + 'm' + i + '" maskUnits="userSpaceOnUse" x="-64" y="-120" width="1152" height="1200">' +
         '<path class="so-mp" data-i="' + i + '" d="' + mp + '" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/>' +
       '</mask>' +
-      '<path class="so-stroke" data-i="' + i + '" d="' + d + '" mask="url(#' + uid + 'm' + i + ')"/>';
+      '<path class="so-stroke" data-i="' + i + '" d="' + d + '" mask="url(#' + uid + 'm' + i + ')"' + clipOf(i) + '/>';
   });
   html += '<circle class="so-dot" data-so="dot" r="26" cx="0" cy="0"/></g></svg>';
   return html;
 }
-function strokeAnimHtml(ch, koreanStrokes, mode, opts){
-  const D = strokeDataFor(ch);
-  if (!D) return '';
-  const isCn = mode === 'cn';
+function strokeAnimHtml(ch, ctx, lang, opts){
+  const res = strokeResolve(ch, lang, ctx);
+  const D = res.D;
+  if (!D || !D.s) return '';
   const showLead = !(opts && opts.lead === false);
-  const cmp = strokeCmpHtml(ch, D.s.length, koreanStrokes, mode);
-  const dif = isCn ? false : !!strokeCmpOf(ch);
-  const krN = koreanStrokes || koStrokesOf(ch);
-  const tag = isCn ? '중국 표준 간체 기준'
-    : (dif ? '중국 기준 참고'
-      : (krN && krN !== D.s.length ? '자형 같음 · 획수 다름' : '한국·중국 같은 자형'));
-  const lead = isCn ? '중국 표준 ' + D.s.length + '획' : '한국 정자 ' + (koreanStrokes || koStrokesOf(ch)) + '획';
-  return '<div class="so-anim" data-ch="' + esc(ch) + '" data-mode="' + (isCn ? 'cn' : 'ko') + '">' +
-    (showLead && (isCn || !cmp) ? '<div class="so-lead"><span class="so-tag ' + (isCn || dif ? 'cn' : 'ko') + '">' + esc(tag) + '</span>' +
-      '<span class="so-lead-t">' + esc(lead) + '</span></div>' : '') +
-    cmp +
+  const withNote = !(opts && opts.note === false);
+  const n = D.s.length;
+  return '<div class="so-anim" data-ch="' + esc(res.dispCh) + '" data-orig="' + esc(ch) + '" data-ctx="' + ctx + '" data-lang="' + lang + '">' +
+    strokeTabsHtml(ctx, lang) +
+    strokeLeadHtml(res, showLead) +
+    strokeDiffHtml(res, withNote) +
     '<div class="so-stage" data-so="stage"></div>' +
     '<div class="so-ctrl">' +
       '<button type="button" class="so-btn pri" data-so="replay">↻ 다시 보기</button>' +
       '<button type="button" class="so-btn" data-so="speed" aria-label="필순 애니메이션 속도">속도 1×</button>' +
       '<span class="so-nav">' +
         '<button type="button" class="so-arrow" data-so="prev" aria-label="이전 획까지 보기">‹</button>' +
-        '<b data-so="count">0 / ' + D.s.length + '획</b>' +
+        '<b data-so="count">0 / ' + n + '획</b>' +
         '<button type="button" class="so-arrow" data-so="next" aria-label="다음 획 보기">›</button>' +
       '</span>' +
     '</div>' +
-    (cmp ? '' : '<p class="so-note">' + esc(strokeNoteText(ch, D.s.length, koreanStrokes, mode)) + '</p>') +
   '</div>';
 }
-function strokeAnimMount(root, ch, koreanStrokes, cb){
+/* 패널 하나에 애니메이션을 그리고, 탭(한국/중국) 전환도 붙인다 */
+function strokePlay(root, ch, ctx, lang, opts){
+  if (!root) return null;
+  if (strokeBlocked()) return null;
+  if (root.__sp){ try { root.__sp.destroy(); } catch (e) {} root.__sp = null; }
+  root.innerHTML = strokeAnimHtml(ch, ctx, lang, opts);
+  const player = strokeAnimMount(root, ch, ctx, lang, opts && opts.cb);
+  root.__sp = player; root.__lang = lang;
+  if (opts && opts.onPlayer) opts.onPlayer(player);
+  Array.prototype.forEach.call(root.querySelectorAll('[data-solang]'), function (btn) {
+    btn.addEventListener('click', function () {
+      const nl = btn.getAttribute('data-solang');
+      if (nl === root.__lang || strokeBlocked()) return;
+      strokePlay(root, ch, ctx, nl, opts);
+    });
+  });
+  return player;
+}
+function strokeStop(root){
+  if (root && root.__sp){ try { root.__sp.destroy(); } catch (e) {} root.__sp = null; }
+}
+function strokeAnimMount(root, ch, ctx, lang, cb){
   if (!root || strokeBlocked()) return null;
-  const D = strokeDataFor(ch);
+  const res = strokeResolve(ch, lang, ctx);
+  const D = res.D;
   if (!D) return null;
   const stage = root.querySelector('[data-so="stage"]');
   if (!stage) return null;
-  stage.innerHTML = strokeSvgHtml(ch, D);
+  stage.innerHTML = strokeSvgHtml(res.dispCh, D);
   const n = D.s.length;
   const mps = Array.prototype.slice.call(stage.querySelectorAll('.so-mp'));
   const sts = Array.prototype.slice.call(stage.querySelectorAll('.so-stroke'));
@@ -3825,11 +4066,27 @@ function strokeAnimMount(root, ch, koreanStrokes, cb){
   requestAnimationFrame(() => { if (!P.dead) play(); });
   return { play: play, destroy: destroy, state: () => ({ pos: P.pos, playing: P.playing, n: n, speed: SPEEDS[P.speed].v }) };
 }
-function strokeHintSvg(ch){
-  const D = strokeDataFor(ch);
+function strokeHintSvg(ch, ctx, lang){
+  ctx = ctx === 'hsk' ? 'hsk' : 'hanja';
+  lang = lang === 'cn' ? 'cn' : (ctx === 'hsk' ? (lang || 'cn') : 'kr');
+  const res = strokeResolve(ch, lang, ctx);
+  const D = res.D;
   if (!D) return '';
+  const uid = 'sh' + (++__soSeq);
+  let defs = '';
+  const clipOf = (i) => {
+    if (!D.c || !D.c[i]) return '';
+    return ' clip-path="url(#' + uid + 'c' + i + ')"';
+  };
+  if (D.c){
+    D.c.forEach(function (r, i) {
+      if (!r) return;
+      defs += '<clipPath id="' + uid + 'c' + i + '" clipPathUnits="userSpaceOnUse"><rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '"/></clipPath>';
+    });
+  }
   let s = '<svg class="so-hint-svg" viewBox="0 0 1024 1024" aria-hidden="true">' +
-    '<g class="hfill" transform="translate(0,900) scale(1,-1)">' + D.s.map((d) => '<path d="' + d + '"/>').join('') + '</g>' +
+    (defs ? '<defs>' + defs + '</defs>' : '') +
+    '<g class="hfill" transform="translate(0,900) scale(1,-1)">' + D.s.map((d, i) => '<path d="' + d + '"' + clipOf(i) + '/>').join('') + '</g>' +
     '<g class="hnum">';
   D.m.forEach((med, i) => {
     if (!med || !med.length) return;
@@ -3867,7 +4124,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-18 v26 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-18 v27 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -3890,6 +4147,8 @@ function openHanja(trad){
   St.sheetIdx = list.indexOf(trad);
   const star = isStarred(trad), learned = isLearned(trad);
   const scmp = strokeCmpOf(trad);
+  const soRes0 = strokeResolve(trad, 'kr', 'hanja');
+  const soBadge0 = strokeKindBadge(soRes0);
   const zw = h.zhWords.map((z) =>
     '<li><span class="zw">' + esc(z.w) + '</span><span class="zp">' + esc(z.py) + '</span>' +
     '<span class="zm">' + esc(z.mean) + '</span>' +
@@ -3925,9 +4184,9 @@ function openHanja(trad){
       '<div class="gbox side"><span class="ch">' + esc(h.simp) + '</span><span class="lb">' + (h.trad === h.simp ? '간체 · 같음' : '간체 중국어') + '</span></div>' +
     '</div>' +
     '<div class="so-block" id="soBlock">' +
-      (scmp ? '<p class="so-lead"><span class="so-tag cn">중국 자형 다름</span><span class="so-lead-t">한국 정자 ' + h.strokes + '획 · 중국 표준자 ' + esc(scmp.cn) + ' ' + scmp.n + '획</span></p>'
-        : '<p class="so-lead"><span class="so-tag cn">필순 자료 · 중국 기준</span><span class="so-lead-t">한국 정자 ' + h.strokes + '획 · 애니메이션은 중국 표준 자형</span></p>') +
-      '<button type="button" class="so-open" id="soOpen" aria-expanded="false" aria-controls="soPanel"><span class="so-ico">▶</span> 필순 보기<em>중국 필순 참고</em></button>' +
+      strokeLeadHtml(soRes0, true) +
+      '<div class="so-diff ' + soBadge0.cls + '"><span class="so-diff-b">' + soBadge0.icon + ' ' + esc(soBadge0.label) + '</span></div>' +
+      '<button type="button" class="so-open" id="soOpen" aria-expanded="false" aria-controls="soPanel"><span class="so-ico">▶</span> 필순 보기<em>한국 획순 · 중국 획순</em></button>' +
       '<div class="so-panel" id="soPanel" hidden></div>' +
     '</div>' +
     '<div class="readrow">' +
@@ -3937,7 +4196,7 @@ function openHanja(trad){
     '</div>' +
     '<div class="metagrid">' +
       '<span>부수 <button class="metago" data-radgo="' + esc(h.radical) + '" aria-label="' + esc(h.radical) + '부를 부수 도감에서 보기"><b>' + esc(h.radical) + '</b></button> ' + esc(h.radicalKo) + '</span>' +
-      '<span>총획 <b>' + h.strokes + '획</b>' + (scmp ? ' · 중국 표준 ' + scmp.n + '획' : '') + '</span>' +
+      '<span>총획 <b>' + h.strokes + '획</b>' + (soRes0.counts.cn && soRes0.counts.cn !== h.strokes ? ' · 중국 표준 ' + soRes0.counts.cn + '획' : '') + '</span>' +
       '<span>급수 <b>' + esc(h.grade) + '</b></span>' +
       '<span>병음 <b>' + esc(h.pinyin) + '</b></span>' +
       (YAKJA[h.trad] ? '<span>약자 <b>' + esc(YAKJA[h.trad]) + '</b></span>' : '') +
@@ -3990,20 +4249,20 @@ function openHanja(trad){
   soBtn.addEventListener('click', () => {
     if (!soPanel.hidden){
       sheetStrokeDestroy();
+      strokeStop(soPanel);
       soPanel.hidden = true; soPanel.innerHTML = '';
       soBtn.setAttribute('aria-expanded', 'false'); soIco.textContent = '▶';
       return;
     }
     if (strokeBlocked()) return;
     soBtn.disabled = true;
-    loadStrokeData().then((ok) => {
+    loadStrokeAll().then((ok) => {
       soBtn.disabled = false;
       if (!ok || !strokeDataFor(trad)){ toast('필순 자료를 불러오지 못했어요.'); return; }
       if (St.sheetTrad !== trad || !$('#sheetWrap').classList.contains('on')) return;
-      soPanel.innerHTML = strokeAnimHtml(trad, h.strokes);
       soPanel.hidden = false;
       soBtn.setAttribute('aria-expanded', 'true'); soIco.textContent = '▼';
-      sheetStrokePlayer = strokeAnimMount(soPanel, trad, h.strokes);
+      sheetStrokePlayer = strokePlay(soPanel, trad, 'hanja', 'kr', { onPlayer: function (p) { sheetStrokePlayer = p; } });
       try { soPanel.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     });
   });
@@ -4278,7 +4537,7 @@ function renderHsk(){
         '<span class="py">' + esc(h.py) + '</span></div>' +
       '<p class="tmean"><b>뜻</b>' + esc(h.mean) + (h.pos ? ' <span class="hpos">' + esc(h.pos) + '</span>' : '') + '</p>' +
       (h.ex ? '<p class="tex"><b>예</b> ' + esc(h.ex) + '</p><p class="tzh">' + esc(h.exPy || '') + '</p>' : '') +
-      '<div class="hkso-row"><button class="so-open hk" type="button" data-hkstroke="' + esc(h.w) + '" aria-expanded="false" aria-controls="hkso-' + esc(h.w) + '"><span class="so-ico">✍️</span> 필순 보기<em>중국 간체 기준</em></button></div>' +
+      '<div class="hkso-row"><button class="so-open hk" type="button" data-hkstroke="' + esc(h.w) + '" aria-expanded="false" aria-controls="hkso-' + esc(h.w) + '"><span class="so-ico">✍️</span> 필순 보기<em>중국 획순 · 한국 획순</em></button></div>' +
       '<div class="hkso" id="hkso-' + esc(h.w) + '" hidden></div>' +
     '</article>'
   ).join('');
@@ -4303,10 +4562,10 @@ $('#hkClear').addEventListener('click', () => {
   renderHsk(); $('#hkSearch').focus();
 });
 $('#hkBack').addEventListener('click', () => setTab('hanja'));
-/* ✍️ HSK 단어 필순 — HSK는 중국 표준 간체가 기준.
+/* ✍️ HSK 단어 필순 — HSK는 중국 표준 간체 획순이 기본, 옆 탭으로 한국 정자 획순을 본다.
    간체가 한국 한자 정자와 자형·획수·필순이 다르면 그 차이를 같이 보여 준다. */
 function hkStrokeHtml(chars){
-  return '<div class="so-lead"><span class="so-tag cn">중국 표준 간체 기준</span><span class="so-lead-t">글자를 골라 필순을 봐요</span></div>' +
+  return '<div class="so-lead"><span class="so-tag cn">🇨🇳 중국 획순 기본</span><span class="so-lead-t">글자를 골라 획순을 봐요 · 🇰🇷 한국 획순으로 전환</span></div>' +
     '<div class="hkso-chips">' + chars.map((c, i) =>
       '<button class="hkchip" type="button" data-hkch="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' +
         '<span class="g">' + esc(c) + '</span><span class="n">' + strokeDataFor(c).s.length + '획</span></button>'
@@ -4319,8 +4578,8 @@ function hkStrokePaint(box, ch){
   if (!body || !strokeDataFor(ch)) return;
   box.querySelectorAll('.hkchip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hkch === ch)));
   if (__hkStrokePlayer){ try { __hkStrokePlayer.destroy(); } catch (e) {} __hkStrokePlayer = null; }
-  body.innerHTML = strokeAnimHtml(ch, 0, 'cn', { lead: false });
-  __hkStrokePlayer = strokeAnimMount(body, ch, 0);
+  strokeStop(body);
+  __hkStrokePlayer = strokePlay(body, ch, 'hsk', 'cn', { onPlayer: function (p) { __hkStrokePlayer = p; } });
 }
 function hkStrokeToggle(btn){
   const card = btn.closest('.tcard');
@@ -4328,6 +4587,7 @@ function hkStrokeToggle(btn){
   if (!box) return;
   if (!box.hidden){
     if (__hkStrokePlayer){ try { __hkStrokePlayer.destroy(); } catch (e) {} __hkStrokePlayer = null; }
+    strokeStop(box);
     box.hidden = true; box.innerHTML = '';
     btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on');
     return;
@@ -4336,12 +4596,13 @@ function hkStrokeToggle(btn){
   /* 다른 카드의 필순 패널은 접는다(애니메이션 하나만 재생) */
   document.querySelectorAll('#hkList .hkso:not([hidden])').forEach((other) => {
     if (other === box) return;
+    strokeStop(other);
     other.hidden = true; other.innerHTML = '';
     const ob = other.closest('.tcard') && other.closest('.tcard').querySelector('[data-hkstroke]');
     if (ob){ ob.setAttribute('aria-expanded', 'false'); ob.classList.remove('on'); }
   });
   btn.disabled = true;
-  loadStrokeData().then((ok) => {
+  loadStrokeAll().then((ok) => {
     btn.disabled = false;
     if (!ok){ toast('필순 자료를 불러오지 못했어요.'); return; }
     const chars = Array.from(String(btn.dataset.hkstroke || '')).filter((c) => strokeDataFor(c));
@@ -6536,10 +6797,11 @@ function renderWrite(){
   const h = W.deck[W.i];
   if (!h){ W.i = 0; return renderWrite(); }
   const wcmp = strokeCmpOf(h.trad);
+  const wcnt = strokeCountsOf(h.trad);
   trShell('③ 따라 쓰기', (W.i + 1) + ' / ' + W.deck.length);
   trBody(
     '<div class="wrprompt"><div class="ask">' + esc(hunEum(h)) + '</div>' +
-      '<p class="sub">' + esc(h.grade) + ' · 한국 ' + h.strokes + '획' + (wcmp ? ' · 중국 ' + wcmp.n + '획' : '') +
+      '<p class="sub">' + esc(h.grade) + ' · 한국 ' + h.strokes + '획' + (wcnt.cn && wcnt.cn !== h.strokes ? ' · 중국 ' + wcnt.cn + '획' : '') +
         ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + '</p></div>' +
     '<div class="wrbox" id="wrBox">' +
       '<div class="wrguide" aria-hidden="true">' + esc(h.trad) + '</div>' +
@@ -6554,7 +6816,7 @@ function renderWrite(){
       '<button id="wrReveal" class="reveal">정답 겹쳐 보기</button>' +
     '</div>' +
     '<div class="wrtools wrtools-so">' +
-      '<button type="button" id="wrStroke" aria-pressed="false" aria-expanded="false" aria-controls="wrSo">▶ 필순 보기 <em class="cn">중국 필순 참고</em></button>' +
+      '<button type="button" id="wrStroke" aria-pressed="false" aria-expanded="false" aria-controls="wrSo">▶ 필순 보기 <em class="ko">한국 획순 · 중국 획순</em></button>' +
       '<button type="button" id="wrOrder" aria-pressed="false">① 획순 힌트</button>' +
     '</div>' +
     '<div class="wrgrade" id="wrGrade">' +
@@ -6616,14 +6878,14 @@ function renderWrite(){
     const on = !!(TR.wr && TR.wr.hint);
     wrOrd.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (!on || !window.HJ_STROKES){ box.hidden = true; box.innerHTML = ''; return; }
-    box.innerHTML = strokeHintSvg(h.trad);
+    box.innerHTML = strokeHintSvg(h.trad, 'hanja', 'kr');
     box.hidden = !box.innerHTML;
   };
   wrOrd.addEventListener('click', () => {
     if (strokeBlocked() || !TR.wr || TR.mode !== 'write') return;
-    if (!TR.wr.hint && !window.HJ_STROKES){
+    if (!TR.wr.hint && !window.HJ_STROKES_KR){
       wrOrd.disabled = true;
-      loadStrokeData().then((ok) => {
+      loadStrokeAll().then((ok) => {
         wrOrd.disabled = false;
         if (!ok || !strokeDataFor(h.trad)){ toast('획순 자료를 불러오지 못했어요.'); return; }
         if (!TR.wr || TR.mode !== 'write' || TR.wr.i !== W.i) return;
@@ -6638,19 +6900,19 @@ function renderWrite(){
     if (strokeBlocked()) return;
     if (!wrSo.hidden){
       wrStrokeDestroy();
+      strokeStop(wrSo);
       wrSo.hidden = true; wrSo.innerHTML = '';
       wrBtn.setAttribute('aria-pressed', 'false'); wrBtn.setAttribute('aria-expanded', 'false');
       return;
     }
     wrBtn.disabled = true;
-    loadStrokeData().then((ok) => {
+    loadStrokeAll().then((ok) => {
       wrBtn.disabled = false;
       if (!ok || !strokeDataFor(h.trad)){ toast('필순 자료를 불러오지 못했어요.'); return; }
       if (!TR.open || TR.mode !== 'write' || !TR.wr || TR.wr.i !== W.i) return;
-      wrSo.innerHTML = strokeAnimHtml(h.trad, h.strokes);
       wrSo.hidden = false;
       wrBtn.setAttribute('aria-pressed', 'true'); wrBtn.setAttribute('aria-expanded', 'true');
-      wrStrokePlayer = strokeAnimMount(wrSo, h.trad, h.strokes);
+      wrStrokePlayer = strokePlay(wrSo, h.trad, 'hanja', 'kr', { onPlayer: function (p) { wrStrokePlayer = p; } });
       try { wrSo.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     });
   });
@@ -8456,7 +8718,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-18 v26 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-18 v27 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -8655,6 +8917,10 @@ window.__hanjaApp = {
   appVersion: APP_VERSION,
   strokeDataFor: strokeDataFor, strokeBlocked: strokeBlocked, loadStrokeData: loadStrokeData, strokeHintSvg: strokeHintSvg,
   strokeCmp: strokeCmpOf, koCharOf: koCharOf, strokeNoteText: strokeNoteText, openHkStroke: hkStrokeToggle,
+  /* v27 — 한국·중국 이중 획순 검증용 */
+  loadStrokeKrData: loadStrokeKrData, loadStrokeAll: loadStrokeAll, strokeKrDataFor: strokeKrDataFor, strokeInfoOf: strokeInfoOf,
+  strokeResolve: strokeResolve, strokeCountsOf: strokeCountsOf, strokeKindBadge: strokeKindBadge,
+  strokePlay: strokePlay, strokeStop: strokeStop, strokeAnimHtml: strokeAnimHtml, koInfoOf: koInfoOf,
   race: Rt,
   raceTopics: RACE_TOPICS,
   raceGrades: RACE_GRADES,
