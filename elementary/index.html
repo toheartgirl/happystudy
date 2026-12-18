@@ -1889,7 +1889,7 @@
             <span class="concept-box-cap">👩‍🏫 선생님 한마디</span>
             <p class="concept-tip-body" id="conceptTipBody"></p>
           </div>
-          <!-- v11 초2: 핵심 1줄 + ①②③ 스텝 + 참여형 확인 + 팁 1줄 -->
+          <!-- v11/v12 초2·초3: 핵심 1줄 + ①②③ 스텝 + 참여형 확인 + 팁 1줄 -->
           <div class="c11" id="concept11" hidden>
             <div class="c11-hero">
               <span class="c11-hero-cap">📌 한눈에 핵심</span>
@@ -15878,6 +15878,1891 @@ var G2A = (function () {
 })();
 
 /* =========================================================
+   초등 공부방 v12 — 초3 수학 12단원 개념 애니메이션 빌더
+   · viewBox 0 0 340 190 (390×844 폰 화면의 190px 스테이지)
+   · 모든 장면은 실제로 움직이는 SVG/CSS 애니메이션
+   · 정답을 누르면(.concept-stage.solved) .ok 요소가 이어서 움직입니다.
+   ========================================================= */
+var G3A = (function () {
+  'use strict';
+  var K = { ink: '#3B2A1E', soft: '#8A7B6C', or: '#E8893A', or2: '#F6B26B', te: '#2F9E8F', bl: '#3F7FD9', pu: '#8B63C7', re: '#DD5A4A', re2: '#E05B7A', ye: '#F2B632', gr: '#5BA85A', cream: '#FFF4E2', mint: '#E3F4EF', sky: '#E6F0FC', rose: '#FCE8EC', lilac: '#EFE8FA', line: '#E7D8C4', dim: '#C9B79F', pale: '#F7EFE3' };
+
+  /* ---------- 공통 유틸 ---------- */
+  function sv(inner) {
+    return '<svg class="cv g2v g3v" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + '</svg>';
+  }
+  function escTx(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function styl(o) {
+    var p = [];
+    if (o.d !== undefined) p.push('--d:' + o.d + 's');
+    if (o.dx !== undefined) p.push('--dx:' + o.dx + 'px');
+    if (o.dy !== undefined) p.push('--dy:' + o.dy + 'px');
+    if (o.r !== undefined) p.push('--r:' + o.r + 'deg');
+    if (o.a !== undefined) p.push('--a:' + o.a + 'deg');
+    if (o.a0 !== undefined) p.push('--a0:' + o.a0 + 'deg');
+    if (o.a1 !== undefined) p.push('--a1:' + o.a1 + 'deg');
+    if (o.dur !== undefined) p.push('--dur:' + o.dur + 's');
+    return p.length ? ' style="' + p.join(';') + '"' : '';
+  }
+  function clsOf(o) {
+    var c = [];
+    if (o.cls) c.push(o.cls);
+    if (o.ok) c.push('ok');
+    if (o.anim) c.push(o.ok ? ('ok-' + o.anim) : ('a-' + o.anim));
+    return c.length ? ' class="' + c.join(' ') + '"' : '';
+  }
+  function T(x, y, txt, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 14) + '" fill="' + (o.c || K.ink) + '"' +
+      (o.an ? ' text-anchor="' + o.an + '"' : '') +
+      (o.w !== undefined ? ' font-weight="' + o.w + '"' : '') +
+      clsOf(o) + styl(o) + '>' + escTx(txt) + '</text>';
+  }
+  function R(x, y, w, h, o) {
+    o = o || {};
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx !== undefined ? o.rx : 8) + '"' +
+      ' fill="' + (o.f || 'none') + '"' +
+      (o.st ? ' stroke="' + o.st + '" stroke-width="' + (o.sw || 1.5) + '"' : '') +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') +
+      (o.op !== undefined ? ' fill-opacity="' + o.op + '"' : '') +
+      clsOf(o) + styl(o) + '/>';
+  }
+  function C(cx, cy, r, o) {
+    o = o || {};
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (o.f || 'none') + '"' +
+      (o.st ? ' stroke="' + o.st + '" stroke-width="' + (o.sw || 1.5) + '"' : '') +
+      (o.op !== undefined ? ' fill-opacity="' + o.op + '"' : '') +
+      clsOf(o) + styl(o) + '/>';
+  }
+  function L(x1, y1, x2, y2, o) {
+    o = o || {};
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (o.st || K.ink) + '" stroke-width="' + (o.sw || 2) + '"' +
+      (o.cap ? ' stroke-linecap="' + o.cap + '"' : '') +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') +
+      (o.path ? ' pathLength="1"' : '') +
+      clsOf(o) + styl(o) + '/>';
+  }
+  function P(d, o) {
+    o = o || {};
+    return '<path d="' + d + '" fill="' + (o.f || 'none') + '"' +
+      (o.st ? ' stroke="' + o.st + '" stroke-width="' + (o.sw || 2) + '"' : '') +
+      (o.cap ? ' stroke-linecap="' + o.cap + '"' : '') +
+      (o.join ? ' stroke-linejoin="' + o.join + '"' : '') +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') +
+      (o.path ? ' pathLength="1"' : '') +
+      (o.op !== undefined ? ' fill-opacity="' + o.op + '"' : '') +
+      clsOf(o) + styl(o) + '/>';
+  }
+  function G(inner, o) {
+    o = o || {};
+    return '<g' + clsOf(o) + styl(o) + '>' + inner + '</g>';
+  }
+  function lineGroup(items) {
+    var s = '';
+    for (var i = 0; i < items.length; i++) s += items[i] || '';
+    return s;
+  }
+  function eqText(txt, o) {
+    o = o || {};
+    return T(o.x !== undefined ? o.x : 170, o.y !== undefined ? o.y : 181, txt, {
+      s: o.s || 14, c: o.c || K.te, an: 'middle', w: 700, ok: o.ok !== false, anim: o.okAnim || 'pop', d: o.d !== undefined ? o.d : 0.15
+    });
+  }
+
+  /* =========================================================
+     ① m3-1 덧셈과 뺄셈 — 세 자리 세로셈 · 올림/내림 · 어림 · 검산
+     ========================================================= */
+  function colCenters(n) {
+    var cw = n >= 4 ? 27 : 29;
+    var x0 = 170 - (n * cw) / 2 + cw / 2 + 11;
+    var arr = [];
+    for (var i = 0; i < n; i++) arr.push(x0 + i * cw);
+    return { xs: arr, cw: cw, opX: x0 - cw - 5 };
+  }
+  function colDigits(str, xs, pad, y, color, baseD, big) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      out += T(xs[pad + i], y, ch, { s: big || 27, c: color || (ch === '0' ? '#9B8B77' : K.ink), an: 'middle', w: 700, anim: 'drop', d: (baseD || 0.05) + i * 0.08 });
+    }
+    return out;
+  }
+  function addColumn(a, b, res, carries, note, top) {
+    /* carries: [{col:오른쪽에서 0 기준, v:'1'}] — 올림은 왼쪽 자리 위에 배지로 */
+    var as = String(a), bs = String(b), rs = String(res);
+    var n = Math.max(as.length, bs.length, rs.length, 3);
+    var cc = colCenters(n), xs = cc.xs, out = '', i;
+    out += T(170, 15, top || (a + ' + ' + b + ' = ?'), { s: 13.5, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, a + ' + ' + b + ' = ' + res + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += colDigits(as, xs, n - as.length, 65, null, 0.05);
+    out += T(cc.opX, 102, '+', { s: 25, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.32 });
+    out += colDigits(bs, xs, n - bs.length, 102, null, 0.22);
+    out += L(xs[0] - cc.cw * 0.62, 113, xs[n - 1] + cc.cw * 0.62, 113, { st: K.ink, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 0.45 });
+    out += T(170, 152, '?', { s: 24, c: K.dim, an: 'middle', w: 700, anim: 'pulse', cls: 'g2-hide' });
+    var padR = n - rs.length;
+    for (i = 0; i < rs.length; i++) {
+      out += T(xs[padR + i], 153, rs.charAt(i), { s: 28, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.05 + i * 0.1 });
+    }
+    if (carries) {
+      for (i = 0; i < carries.length; i++) {
+        var cr = carries[i], tx = xs[n - 2 - cr.col];
+        if (tx === undefined) continue;
+        out += G(C(tx, 32, 10.5, { f: K.re, st: '#fff', sw: 2 }) + T(tx, 36.5, String(cr.v || 1), { s: 12.5, c: '#fff', an: 'middle', w: 700 }), { ok: true, anim: 'pop', d: 0.25 + i * 0.18 });
+              }
+    }
+    out += eqText(note || ('일의 자리부터 차례대로!'), { y: 180, d: 0.45 });
+    return sv(out);
+  }
+  function subColumn(a, b, res, borrows, note, top) {
+    var as = String(a), bs = String(b), rs = String(res);
+    var n = Math.max(as.length, bs.length, rs.length, 3);
+    var cc = colCenters(n), xs = cc.xs, out = '', i;
+    out += T(170, 15, top || (a + ' − ' + b + ' = ?'), { s: 13.5, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, a + ' − ' + b + ' = ' + res + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += colDigits(as, xs, n - as.length, 65, null, 0.05);
+    out += T(cc.opX, 102, '−', { s: 25, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.32 });
+    out += colDigits(bs, xs, n - bs.length, 102, null, 0.22);
+    out += L(xs[0] - cc.cw * 0.62, 113, xs[n - 1] + cc.cw * 0.62, 113, { st: K.ink, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 0.45 });
+    out += T(170, 152, '?', { s: 24, c: K.dim, an: 'middle', w: 700, anim: 'pulse', cls: 'g2-hide' });
+    var padR = n - rs.length;
+    for (i = 0; i < rs.length; i++) out += T(xs[padR + i], 153, rs.charAt(i), { s: 28, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.05 + i * 0.1 });
+    if (borrows) {
+      for (i = 0; i < borrows.length; i++) {
+        var br = borrows[i], src = xs[n - 2 - br.col];
+        if (src === undefined) continue;
+        out += G(C(src, 32, 10.5, { f: K.re2, st: '#fff', sw: 2 }) + T(src, 36.5, '↓', { s: 12.5, c: '#fff', an: 'middle', w: 700 }), { ok: true, anim: 'pop', d: 0.25 + i * 0.18 });
+              }
+    }
+    out += eqText(note || ('받아내림은 윗자리에서 1을 빌려 와요'), { y: 180, d: 0.45 });
+    return sv(out);
+  }
+  function zeroBorrow() {
+    /* 500 − 238 = 262 : 0이 두 개 이어질 때 400 + 90 + 10으로 바꿔 생각 */
+    var out = '';
+    out += T(170, 15, '500 − 238 = ?', { s: 14, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, '500 = 400 + 90 + 10으로 바꿔요!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(18, 36, 112, 54, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 13, anim: 'pop', d: 0.05 });
+    out += T(74, 58, '500', { s: 23, an: 'middle', w: 700 });
+    out += T(74, 78, '그냥은 못 빼요', { s: 10.5, c: K.soft, an: 'middle', w: 700 });
+    out += P('M134 63 H150', { st: K.or, sw: 2.6, cap: 'round', path: true, anim: 'draw', d: 0.5 });
+    out += P('M146 57 L153 63 L146 69', { st: K.or, sw: 2.6, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.65 });
+    var boxes = [['400', K.or, 0.25], ['90', K.bl, 0.45], ['10', K.pu, 0.65]];
+    for (var i = 0; i < 3; i++) {
+      var bx = 164 + i * 57;
+      out += R(bx, 40, 51, 44, { f: i === 2 ? '#FCE8EC' : '#fff', st: boxes[i][1], sw: 2, rx: 11, ok: true, anim: 'pop', d: boxes[i][2] });
+      out += T(bx + 25.5, 58, '+', { s: 10.5, c: K.soft, an: 'middle', w: 700 });
+      out += T(bx + 25.5, 76, boxes[i][0], { s: 15.5, c: boxes[i][1], an: 'middle', w: 700, ok: true, anim: 'pop', d: boxes[i][2] + 0.08 });
+    }
+    /* 세로셈 */
+    var xs = [76, 116, 156], out2 = '';
+    out2 += T(xs[0], 110, '4', { s: 27, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.1 });
+    out2 += T(xs[1], 110, '9', { s: 27, c: K.bl, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.22 });
+    out2 += T(xs[2], 110, '10', { s: 21, c: K.pu, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.34 });
+    out2 += T(52, 144, '−', { s: 24, c: K.soft, an: 'middle', w: 700 });
+    out2 += T(xs[0], 144, '2', { s: 25, an: 'middle', w: 700, anim: 'fade', d: 0.4 });
+    out2 += T(xs[1], 144, '3', { s: 25, an: 'middle', w: 700, anim: 'fade', d: 0.48 });
+    out2 += T(xs[2], 144, '8', { s: 25, an: 'middle', w: 700, anim: 'fade', d: 0.56 });
+    out2 += L(40, 153, 186, 153, { st: K.ink, sw: 2.3, cap: 'round', path: true, anim: 'draw', d: 0.6 });
+    out2 += T(xs[0], 180, '2', { s: 26, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.12 });
+    out2 += T(xs[1], 180, '6', { s: 26, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.24 });
+    out2 += T(xs[2], 180, '2', { s: 26, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.36 });
+    out += G(out2);
+    out += T(255, 108, '① 일: 10 − 8 = 2', { s: 12, c: K.soft, an: 'middle', anim: 'fade', d: 0.7 });
+    out += T(255, 130, '② 십: 9 − 3 = 6', { s: 12, c: K.soft, an: 'middle', anim: 'fade', d: 0.85 });
+    out += T(255, 152, '③ 백: 4 − 2 = 2', { s: 12, c: K.soft, an: 'middle', anim: 'fade', d: 1.0 });
+    out += T(255, 180, '답은 262!', { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    return sv(out);
+  }
+  function roundEstimate(a, b, op, ra, rb, est, actual, note) {
+    var out = '';
+    out += T(170, 15, a + ' ' + op + ' ' + b + '를 어림해 볼까요?', { s: 13, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, '어림값 ' + est + ', 실제 답 ' + actual + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(14, 38, 130, 62, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+    out += T(79, 62, a, { s: 21, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.15 });
+    out += P('M72 68 L86 68 M79 62 L86 68 L79 74', { st: K.or, sw: 2.2, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.3 });
+    out += T(79, 88, ra, { s: 23, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(170, 75, op, { s: 23, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.2 });
+    out += R(196, 38, 130, 62, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 14, anim: 'pop', d: 0.1 });
+    out += T(261, 62, b, { s: 21, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.25 });
+    out += P('M254 68 L268 68 M261 62 L268 68 L261 74', { st: K.bl, sw: 2.2, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.4 });
+    out += T(261, 88, rb, { s: 23, c: K.bl, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += R(45, 116, 250, 38, { f: '#fff', st: K.line, sw: 1.6, rx: 12, anim: 'fade', d: 0.45 });
+    out += T(170, 142, ra + ' ' + op + ' ' + rb + ' = ' + est, { s: 20, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.55 });
+    out += T(170, 179, '실제 답: ' + actual + (note ? ' (' + note + ')' : ''), { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    return sv(out);
+  }
+  function verifyEq(lhs, result, check, checkRes, note, title) {
+    var out = '';
+    out += T(170, 15, title || '계산이 맞는지 확인해 볼까요?', { s: 13.5, c: K.soft, an: 'middle' });
+    out += R(35, 36, 270, 44, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 13, anim: 'pop', d: 0.05 });
+    out += T(170, 65, lhs, { s: 21, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+    out += T(170, 104, '검산 →', { s: 12.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.35 });
+    out += R(35, 112, 270, 40, { f: K.mint, st: '#A9D8CF', sw: 2, rx: 13, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 139, check, { s: 19, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 178, checkRes + ' ✓  ' + (note || ''), { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.5 });
+    return sv(out);
+  }
+  function partWhole(total, part, note, title) {
+    var remain = total - part;
+    var out = '';
+    out += T(170, 15, title || (total + '에서 ' + part + '를 빼면?'), { s: 13.5, c: K.soft, an: 'middle' });
+    var x0 = 26, w = 288, pw = Math.round(w * part / total);
+    out += R(x0, 52, w, 46, { f: '#F6EFE3', st: K.line, sw: 1.6, rx: 11, anim: 'fade', d: 0.05 });
+    out += R(x0, 52, pw, 46, { f: K.or, rx: 9, anim: 'growx', d: 0.15 });
+    out += T(x0 + pw / 2, 80, String(part), { s: 20, c: '#fff', an: 'middle', w: 700, anim: 'fade', d: 0.5 });
+    out += R(x0 + pw, 52, w - pw, 46, { st: K.te, sw: 2.6, rx: 9, ok: true, anim: 'fade', d: 0.2 });
+    out += T(x0 + pw + (w - pw) / 2, 80, String(remain), { s: 20, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 132, total + ' − ' + part + ' = ' + remain, { s: 24, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.4 });
+    out += T(170, 169, '검산: ' + remain + ' + ' + part + ' = ' + total + ' ✓', { s: 14, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.6 });
+    out += T(170, 185, note || '', { s: 11.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.75 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ② m3-2 평면도형 — 선분/반직선/직선 · 각/직각 · 도형
+     ========================================================= */
+  function arrowHead(x, y, dir, color) {
+    /* dir: 1 → 오른쪽, -1 ← 왼쪽 */
+    return P('M' + (x - dir * 11) + ' ' + (y - 6) + ' L' + x + ' ' + y + ' L' + (x - dir * 11) + ' ' + (y + 6), { st: color, sw: 3, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.55 });
+  }
+  function lineKinds(kind) {
+    var out = '';
+    var names = { seg: '선분', ray: '반직선', line: '직선' };
+    var prompts = { seg: '두 점을 곧게 이은 선은?', ray: '한쪽 점에서 시작해 한쪽으로 끝없이 가는 선은?', line: '양쪽으로 끝없이 이어지는 선은?' };
+    var keys = { seg: '양쪽에 끝이 있어요 · 길이를 잴 수 있어요', ray: '한쪽만 끝이 없어요 · 시작점은 있어요', line: '양쪽 끝이 없어요 · 길이를 잴 수 없어요' };
+    var col = kind === 'seg' ? K.or : (kind === 'ray' ? K.te : K.pu);
+    out += T(170, 18, prompts[kind], { s: 12.8, c: K.soft, an: 'middle' });
+    out += L(52, 94, 286, 94, { st: col, sw: 4, cap: 'round', path: true, anim: 'draw', d: 0.1 });
+    if (kind === 'seg') {
+      out += C(52, 94, 7, { f: K.or, st: '#fff', sw: 2, anim: 'pop', d: 0.6 });
+      out += C(286, 94, 7, { f: K.or, st: '#fff', sw: 2, anim: 'pop', d: 0.75 });
+      out += T(52, 118, 'ㄱ', { s: 15, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.65 });
+      out += T(286, 118, 'ㄴ', { s: 15, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.8 });
+      out += R(112, 42, 116, 30, { f: K.cream, st: '#F0C98E', sw: 1.6, rx: 10, anim: 'pop', d: 0.85 });
+      out += T(170, 63, '선분 ㄱㄴ', { s: 14, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.9 });
+      out += T(170, 154, '두 끝이 딱 있어요!', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    } else if (kind === 'ray') {
+      out += C(52, 94, 7, { f: K.te, st: '#fff', sw: 2, anim: 'pop', d: 0.6 });
+      out += arrowHead(286, 94, 1, col);
+      out += T(52, 118, 'ㄱ', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.65 });
+      out += T(300, 77, '끝이 없어요', { s: 10.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.9 });
+      out += R(112, 42, 116, 30, { f: K.mint, st: '#A9D8CF', sw: 1.6, rx: 10, anim: 'pop', d: 0.85 });
+      out += T(170, 63, '반직선 ㄱㄴ', { s: 14, c: K.te, an: 'middle', w: 700, anim: 'pop', d: 0.9 });
+      out += T(170, 154, '시작점은 하나, 화살표는 한쪽!', { s: 14.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    } else {
+      out += arrowHead(52, 94, -1, col);
+      out += arrowHead(286, 94, 1, col);
+      out += T(40, 77, '끝이 없어요', { s: 10.5, c: K.pu, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.8 });
+      out += T(300, 77, '끝이 없어요', { s: 10.5, c: K.pu, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.95 });
+      out += R(128, 42, 100, 30, { f: K.lilac, st: '#D2C1EC', sw: 1.6, rx: 10, anim: 'pop', d: 0.85 });
+      out += T(178, 63, '직선', { s: 15, c: K.pu, an: 'middle', w: 700, anim: 'pop', d: 0.9 });
+      out += T(170, 154, '양쪽 모두 끝없이!', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    }
+    out += T(170, 179, keys[kind], { s: 11.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    return sv(out);
+  }
+  function angleScene(kind) {
+    var out = '', isRight = kind === 'right';
+    out += T(170, 17, isRight ? '직각인지 어떻게 확인할까요?' : '한 점에서 두 반직선이 만나면?', { s: 12.8, c: K.soft, an: 'middle' });
+    if (isRight) {
+      /* 삼각자(오른쪽) + 직각(왼쪽) */
+      var vx = 72, vy = 148;
+      out += L(vx, vy, vx + 196, vy, { st: K.ink, sw: 3.4, cap: 'round', path: true, anim: 'draw', d: 0.08 });
+      out += L(vx, vy, vx, vy - 112, { st: K.or, sw: 3.4, cap: 'round', path: true, anim: 'draw', d: 0.3 });
+      out += P('M' + (vx + 15) + ' ' + vy + ' L' + (vx + 15) + ' ' + (vy - 15) + ' L' + vx + ' ' + (vy - 15), { st: K.re, sw: 2.8, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.7 });
+      out += C(vx, vy, 4.5, { f: K.ink, anim: 'pop', d: 0.45 });
+      out += T(vx + 28, vy - 25, '직각 90°', { s: 15, c: K.re, an: 'start', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(vx + 28, vy - 7, '네모 모양 표시!', { s: 10.5, c: K.soft, an: 'start', w: 700, ok: true, anim: 'fade', d: 0.5 });
+      /* 삼각자 */
+      out += P('M216 148 L316 148 L216 48 Z', { f: 'rgba(63,127,217,.10)', st: K.bl, sw: 2.4, join: 'round', path: true, anim: 'draw', d: 0.45 });
+      out += P('M232 148 L286 148 L232 94 Z', { f: 'rgba(255,255,255,.75)', st: K.bl, sw: 1.6, join: 'round', path: true, anim: 'draw', d: 0.75 });
+      out += T(262, 136, '삼각자', { s: 10.5, c: K.bl, an: 'middle', w: 700, anim: 'fade', d: 1.0 });
+      out += T(170, 178, '직각 = 90°, 삼각자의 직각과 견줘요', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    } else {
+      var vx2 = 82, vy2 = 146, ex = 276, ey2 = 146, ax = 200, ay = 52;
+      out += L(vx2, vy2, ex, ey2, { st: K.ink, sw: 3.4, cap: 'round', path: true, anim: 'draw', d: 0.08 });
+      out += L(vx2, vy2, ax, ay, { st: K.or, sw: 3.4, cap: 'round', path: true, anim: 'draw', d: 0.3 });
+      /* 각 호 */
+      out += P('M' + (vx2 + 44) + ' ' + vy2 + ' A 44 44 0 0 0 ' + (vx2 + Math.cos(Math.atan2(vy2 - ay, ax - vx2)) * 44).toFixed(1) + ' ' + (vy2 - Math.sin(Math.atan2(vy2 - ay, ax - vx2)) * 44).toFixed(1), { st: K.re, sw: 3, cap: 'round', path: true, anim: 'draw', d: 0.75 });
+      out += C(vx2, vy2, 4.8, { f: K.ink, anim: 'pop', d: 0.45 });
+      out += T(vx2 + 12, 167, '꼭짓점', { s: 11.5, c: K.re, an: 'start', w: 700, ok: true, anim: 'pop', d: 0.1 });
+      out += T(232, 136, '변', { s: 11.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(166, 86, '변', { s: 11.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.4 });
+      out += T(136, 132, '각', { s: 15, c: K.re, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.5 });
+      out += T(170, 181, '각 = 꼭짓점 하나 + 변 두 개', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    }
+    return sv(out);
+  }
+  function rightTriangleScene() {
+    var out = '';
+    out += T(170, 16, '직각이 있는 삼각형을 찾아요', { s: 13, c: K.soft, an: 'middle' });
+    var A = [78, 150], B = [276, 150], Cc = [78, 50];
+    out += L(A[0], A[1], B[0], B[1], { st: K.bl, sw: 3.6, cap: 'round', path: true, anim: 'draw', d: 0.08 });
+    out += L(B[0], B[1], Cc[0], Cc[1], { st: K.or, sw: 3.6, cap: 'round', path: true, anim: 'draw', d: 0.28 });
+    out += L(Cc[0], Cc[1], A[0], A[1], { st: K.te, sw: 3.6, cap: 'round', path: true, anim: 'draw', d: 0.48 });
+    out += P('M94 150 L94 134 L78 134', { st: K.re, sw: 2.8, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.8 });
+    out += T(104, 138, '직각', { s: 13, c: K.re, an: 'start', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(187, 109, '빗변', { s: 11, c: K.or, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.5 });
+    out += T(63, 102, '세로 변', { s: 10.5, c: K.te, an: 'middle', w: 700, anim: 'fade', d: 0.6 });
+    out += T(170, 171, '직각은 딱 1개! → 직각삼각형', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 185, '직각이 있는 삼각형을 직각삼각형이라고 해요', { s: 10.2, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+  function rectScene(kind) {
+    var isSq = kind === 'square';
+    var out = '';
+    out += T(170, 15, isSq ? '네 각이 직각이고, 네 변이 모두 같은 사각형?' : '네 각이 모두 직각인 사각형은?', { s: 12.6, c: K.soft, an: 'middle' });
+    var pts = isSq ? [[108, 35], [228, 35], [228, 155], [108, 155]] : [[66, 54], [272, 54], [272, 146], [66, 146]];
+    var names = isSq ? '정사각형' : '직사각형';
+    for (var i = 0; i < 4; i++) {
+      var a = pts[i], b = pts[(i + 1) % 4];
+      out += L(a[0], a[1], b[0], b[1], { st: i % 2 ? K.te : K.or, sw: 3.6, cap: 'round', path: true, anim: 'draw', d: 0.1 + i * 0.16 });
+    }
+    /* 직각 표시: 각 꼭짓점 안쪽에 작은 네모 */
+    var m = isSq ? 13 : 12;
+    var marks = [
+      'M' + (pts[0][0] + m) + ' ' + pts[0][1] + ' L' + (pts[0][0] + m) + ' ' + (pts[0][1] + m) + ' L' + pts[0][0] + ' ' + (pts[0][1] + m),
+      'M' + (pts[1][0] - m) + ' ' + pts[1][1] + ' L' + (pts[1][0] - m) + ' ' + (pts[1][1] + m) + ' L' + pts[1][0] + ' ' + (pts[1][1] + m),
+      'M' + (pts[2][0] - m) + ' ' + pts[2][1] + ' L' + (pts[2][0] - m) + ' ' + (pts[2][1] - m) + ' L' + pts[2][0] + ' ' + (pts[2][1] - m),
+      'M' + (pts[3][0] + m) + ' ' + pts[3][1] + ' L' + (pts[3][0] + m) + ' ' + (pts[3][1] - m) + ' L' + pts[3][0] + ' ' + (pts[3][1] - m)
+    ];
+    for (i = 0; i < 4; i++) out += P(marks[i], { st: K.re, sw: 2.2, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.8 + i * 0.12 });
+    /* 변 길이 표시 눈금 */
+    if (isSq) {
+      var tickPos = [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5]];
+      for (i = 0; i < 4; i++) {
+        var p0 = pts[i], p1 = pts[(i + 1) % 4], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+        out += L(mx - 5, my - 5, mx + 5, my + 5, { st: K.pu, sw: 2.6, cap: 'round', path: true, anim: 'draw', d: 1.15 + i * 0.1 });
+      }
+      out += R(132, 78, 84, 34, { f: 'rgba(255,255,255,.86)', st: K.line, sw: 1.4, rx: 11, anim: 'pop', d: 0.9 });
+      out += T(174, 101, '정사각형', { s: 16, c: K.pu, an: 'middle', w: 700, anim: 'pop', d: 0.95 });
+      out += T(170, 170, '네 각 직각 + 네 변 모두 같음!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      out += T(170, 185, '정사각형은 직사각형의 특별한 경우', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.35 });
+    } else {
+      /* 마주 보는 변: 위·아래 1표시, 왼쪽·오른쪽 2표시 */
+      out += L(164, 49, 174, 59, { st: K.pu, sw: 2.5, cap: 'round', path: true, anim: 'draw', d: 0.95 });
+      out += L(164, 141, 174, 151, { st: K.pu, sw: 2.5, cap: 'round', path: true, anim: 'draw', d: 1.05 });
+      out += L(62, 93, 70, 107, { st: K.or, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 1.15 });
+      out += L(66, 91, 74, 105, { st: K.or, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 1.2 });
+      out += L(268, 93, 276, 107, { st: K.or, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 1.25 });
+      out += L(272, 91, 280, 105, { st: K.or, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 1.3 });
+      out += R(116, 77, 106, 34, { f: 'rgba(255,255,255,.86)', st: K.line, sw: 1.4, rx: 11, anim: 'pop', d: 0.9 });
+      out += T(169, 100, '직사각형', { s: 16, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.95 });
+      out += T(170, 170, '네 각 직각 · 마주 보는 변이 같아요', { s: 13.2, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      out += T(170, 185, '위·아래 1표, 왼쪽·오른쪽 2표', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.35 });
+    }
+    return sv(out);
+  }
+  function squareRelation() {
+    var out = '';
+    out += T(170, 15, '정사각형과 직사각형은 어떤 사이일까요?', { s: 12.8, c: K.soft, an: 'middle' });
+    out += R(28, 36, 284, 118, { f: K.cream, st: K.or, sw: 2.4, rx: 18, anim: 'pop', d: 0.05 });
+    out += T(140, 56, '네 각이 모두 직각인 사각형 = 직사각형', { s: 11.5, c: K.or, an: 'middle', w: 700, anim: 'fade', d: 0.3 });
+    out += R(82, 66, 176, 76, { f: K.mint, st: K.te, sw: 2.4, rx: 15, anim: 'pop', d: 0.45 });
+    out += T(170, 94, '정사각형', { s: 19, c: K.te, an: 'middle', w: 700, anim: 'pop', d: 0.6 });
+    out += T(170, 118, '네 변의 길이까지 모두 같음', { s: 11.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.8 });
+    out += T(30, 72, '직사각형', { s: 10.5, c: K.or, an: 'start', w: 700, anim: 'fade', d: 0.55 });
+    out += T(170, 170, '정사각형은 직사각형 안에 들어가요!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(170, 185, '정사각형 ⊂ 직사각형 (반대는 아니에요)', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.35 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ③ m3-3 나눗셈 — 등분제/포함제 · 곱셈과 나눗셈 가족 · 몫
+     ========================================================= */
+  function shareInto(total, groups, q, rem, note, title) {
+    var out = '', i, g;
+    var boxW = Math.min(72, 294 / groups), startX = 170 - (groups * boxW) / 2;
+    out += T(170, 15, title || (total + '개를 ' + groups + '명에게 똑같이 나눠요'), { s: 12.8, c: K.soft, an: 'middle' });
+    for (g = 0; g < groups; g++) {
+      var gx = startX + g * boxW;
+      out += R(gx + 3, 42, boxW - 6, 92, { f: g % 2 ? K.sky : K.mint, st: g % 2 ? '#B9D3F3' : '#A9D8CF', sw: 1.6, rx: 12, anim: 'pop', d: 0.05 + g * 0.08 });
+      out += T(gx + boxW / 2, 59, (g + 1) + '번', { s: 10.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.12 + g * 0.08 });
+    }
+    var placed = total - rem;
+    var perRow = boxW >= 70 ? 2 : 1;
+    for (i = 0; i < placed; i++) {
+      g = i % groups;
+      var rank = Math.floor(i / groups);
+      var col = rank % perRow, row = Math.floor(rank / perRow);
+      var bx = startX + g * boxW + boxW / 2 + (col - (perRow - 1) / 2) * 16;
+      var by = 79 + row * 18;
+      out += C(bx, by, 5.5, { f: [K.or, K.te, K.pu, K.bl][g % 4], anim: 'pop', d: 0.25 + i * 0.075 });
+    }
+    if (rem > 0) {
+      for (i = 0; i < rem; i++) {
+        out += C(158 + i * 20, 151, 5.5, { f: K.re2, anim: 'pop', d: 0.6 + i * 0.1, cls: 'a-pulse' });
+      }
+      out += T(205, 155, '남은 ' + rem + '개', { s: 11.5, c: K.re2, an: 'start', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    }
+    out += R(45, 158, 146, 24, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.5 });
+    out += T(118, 175, total + ' ÷ ' + groups + ' = ' + q + (rem ? ' … ' + rem : ''), { s: 15.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(240, 175, note || ('한 명에 ' + q + '개씩!'), { s: 11.5, c: K.soft, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.35 });
+    return sv(out);
+  }
+  function groupBy(total, per, groups, note, title) {
+    var out = '', i, g;
+    var boxW = Math.min(72, 294 / groups), startX = 170 - (groups * boxW) / 2;
+    out += T(170, 15, title || (total + '개를 ' + per + '개씩 묶으면?'), { s: 12.8, c: K.soft, an: 'middle' });
+    for (g = 0; g < groups; g++) {
+      var gx = startX + g * boxW;
+      out += R(gx + 3, 42, boxW - 6, 96, { f: g % 2 ? K.cream : K.mint, st: g % 2 ? '#F0C98E' : '#A9D8CF', sw: 1.7, rx: 12, anim: 'pop', d: 0.05 + g * 0.1 });
+      out += T(gx + boxW / 2, 58, (g + 1) + '묶음', { s: 10, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.12 + g * 0.1 });
+      for (var k = 0; k < per; k++) {
+        var cols = per > 4 ? 3 : Math.min(3, per);
+        var px = gx + boxW / 2 + ((k % cols) - (cols - 1) / 2) * 14;
+        var py = 79 + Math.floor(k / cols) * 18;
+        out += C(px, py, 5, { f: g % 2 ? K.or : K.te, anim: 'pop', d: 0.25 + g * 0.1 + k * 0.035 });
+      }
+    }
+    out += R(55, 154, 230, 30, { f: '#fff', st: K.line, sw: 1.4, rx: 11, anim: 'fade', d: 0.55 });
+    out += T(170, 170, total + ' ÷ ' + per + ' = ' + groups + '묶음', { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(170, 185, note || (total + ' 안에 ' + per + '이 ' + groups + '번 들어가요'), { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.35 });
+    return sv(out);
+  }
+  function factFamily(a, b, c) {
+    var out = '';
+    out += T(170, 15, '그림 하나로 곱셈과 나눗셈을 모두 알 수 있어요', { s: 12.5, c: K.soft, an: 'middle' });
+    /* a묶음 × b개 = c개 점 */
+    var dots = '', cols = Math.min(b, 4), boxW = Math.min(74, 280 / a), startX = 170 - (a * boxW) / 2;
+    for (var g = 0; g < a; g++) {
+      var gx = startX + g * boxW;
+      dots += R(gx + 4, 32, boxW - 8, 48, { f: g % 2 ? K.sky : K.cream, st: K.line, sw: 1.4, rx: 10, anim: 'pop', d: 0.05 + g * 0.1 });
+      for (var k = 0; k < b; k++) {
+        var px = gx + boxW / 2 + ((k % cols) - (cols - 1) / 2) * 15;
+        var py = 48 + Math.floor(k / cols) * 17;
+        dots += C(px, py, 4.8, { f: g % 2 ? K.te : K.or, anim: 'pop', d: 0.15 + g * 0.1 + k * 0.05 });
+      }
+    }
+    out += dots;
+    var rows = [
+      [a + ' × ' + b + ' = ' + c, K.ink, 0, false],
+      [c + ' ÷ ' + a + ' = ' + b, K.te, 1, true],
+      [c + ' ÷ ' + b + ' = ' + a, K.pu, 2, true]
+    ];
+    for (var r = 0; r < 3; r++) {
+      var yy = 104 + r * 27;
+      out += R(52, yy - 18, 236, 24, { f: r === 0 ? K.cream : (r === 1 ? K.mint : K.lilac), st: r === 0 ? '#F0C98E' : (r === 1 ? '#A9D8CF' : '#D2C1EC'), sw: 1.5, rx: 9, anim: 'pop', d: 0.55 + r * 0.14 });
+      out += T(170, yy, rows[r][0], { s: 16.5, c: rows[r][1], an: 'middle', w: 700, anim: 'pop', d: 0.62 + r * 0.14 });
+    }
+    out += T(170, 185, c + '은 ' + a + '와 ' + b + '의 곱! 나눗셈은 그 짝꿍', { s: 11, c: K.te, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.25 });
+    return sv(out);
+  }
+  function guguFind(dividend, divisor, quotient, note) {
+    var out = '', i;
+    var n = quotient;
+    var step = n > 5 ? 5 : 10, startX = 24, totalW = 292;
+    out += T(170, 15, '곱셈구구로 몫을 찾아요: ' + dividend + ' ÷ ' + divisor + ' = ?', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, dividend + ' ÷ ' + divisor + ' = ' + quotient + '!', { s: 14.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(28, 34, 284, 46, { f: K.cream, st: '#F0C98E', sw: 1.7, rx: 13, anim: 'pop', d: 0.05 });
+    out += T(170, 64, divisor + ' × □ = ' + dividend, { s: 22, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+    /* 건너뛰는 칩: divisor×1 ... divisor×quotient */
+    var chipW = Math.min(38, 292 / n - 4), gap = (292 - chipW * n) / Math.max(1, n - 1);
+    for (i = 0; i < n; i++) {
+      var x = startX + i * (chipW + gap), val = divisor * (i + 1), last = i === n - 1;
+      out += R(x, 96, chipW, 34, { f: last ? K.te : '#fff', st: last ? K.te : K.line, sw: 1.6, rx: 9, anim: 'pop', d: 0.25 + i * 0.1, ok: last, okAnim: 'pop' });
+      out += T(x + chipW / 2, 119, '' + val, { s: 13.5, c: last ? '#fff' : K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.3 + i * 0.1, ok: last, okAnim: 'pop' });
+      if (i > 0) out += T(x - gap / 2, 114, '+', { s: 10.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.3 + i * 0.1 });
+    }
+    out += T(170, 159, '□ 안에 ' + quotient + '을 넣으면 ' + divisor + ' × ' + quotient + ' = ' + dividend, { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 181, note || ('몫은 ' + quotient + '!'), { s: 14, c: K.or, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+  function missingDividend(divisor, quotient, dividend, note) {
+    var out = '';
+    out += T(170, 15, '□ 안에 알맞은 수를 넣어요', { s: 13, c: K.soft, an: 'middle' });
+    out += R(58, 38, 224, 52, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+    out += T(170, 74, '□ ÷ ' + divisor + ' = ' + quotient, { s: 24, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+    out += T(170, 112, '□ = ' + divisor + ' × ' + quotient + ' = ' + dividend, { s: 20, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    /* 뒤집어 확인 */
+    out += R(76, 128, 188, 34, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 12, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 151, dividend + ' ÷ ' + divisor + ' = ' + quotient + ' ✓', { s: 16, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 181, note || '곱해서 확인까지!', { s: 12.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.55 });
+    return sv(out);
+  }
+  function divColumn(dividend, divisor, quotient, rem, note) {
+    var ds = String(dividend), qs = String(quotient);
+    var n = ds.length;
+    var x0 = n >= 3 ? 140 : 158, cw = 29;
+    var xs = [], i;
+    for (i = 0; i < n; i++) xs.push(x0 + i * cw);
+    var bx = x0 - 24, right = xs[n - 1] + 19;
+    var out = '';
+    out += T(170, 15, '몫이 몇인지 세로셈으로 구해요', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, dividend + ' ÷ ' + divisor + ' = ' + quotient + (rem ? ' … ' + rem : ''), { s: 13.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    /* 나누는 수, 세로셈 틀 */
+    out += T(bx - 12, 94, String(divisor), { s: 25, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.05 });
+    out += P('M' + bx + ' 58 H' + right + ' M' + bx + ' 58 V140', { st: K.ink, sw: 2.4, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.2 });
+    for (i = 0; i < n; i++) out += T(xs[i], 94, ds.charAt(i), { s: 28, c: K.ink, an: 'middle', w: 700, anim: 'drop', d: 0.28 + i * 0.09 });
+    var pad = n - qs.length;
+    for (i = 0; i < qs.length; i++) {
+      out += T(xs[pad + i], 49, qs.charAt(i), { s: 25, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.05 + i * 0.12 });
+    }
+    out += T(xs[pad] - 20, 49, '?', { s: 22, c: K.dim, an: 'middle', w: 700, anim: 'pulse', cls: 'g2-hide' });
+    /* 몫 확인 줄 */
+    out += R(62, 128, 216, 27, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.6 });
+    out += T(170, 147, '몫 ' + quotient + (rem ? ' · 나머지 ' + rem : ''), { s: 15.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    if (rem) {
+      out += C(right + 12, 94, 10, { f: K.re2, st: '#fff', sw: 1.5, ok: true, anim: 'pop', d: 0.25 });
+      out += T(right + 12, 98.5, String(rem), { s: 12, c: '#fff', an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    }
+    out += T(170, 174, note || ('검산: ' + divisor + ' × ' + quotient + (rem ? ' + ' + rem : '') + ' = ' + dividend), { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.45 });
+    return sv(out);
+  }
+  function checkFormula(parts, ops, result, note, title) {
+    var out = '';
+    out += T(170, 15, title || '검산식을 만들어요', { s: 13, c: K.soft, an: 'middle' });
+    ops = ops || [];
+    var n = parts.length, gap = 8, has = 0, i;
+    for (i = 0; i < n - 1; i++) if (ops[i]) has++;
+    var w = (300 - gap * (n - 1) - has * 18) / n, totalW = n * w + (n - 1) * gap + has * 18, x0 = 170 - totalW / 2, xx = x0;
+    for (i = 0; i < n; i++) {
+      out += R(xx, 38, w, 58, { f: i % 2 ? K.mint : K.cream, st: i % 2 ? '#A9D8CF' : '#F0C98E', sw: 1.6, rx: 12, anim: 'pop', d: 0.05 + i * 0.12 });
+      out += T(xx + w / 2, 72, parts[i], { s: 16, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.12 + i * 0.12 });
+      if (i < n - 1) {
+        if (ops[i]) out += T(xx + w + 9, 73, ops[i], { s: 16, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.35 + i * 0.15 });
+        xx += w + gap + (ops[i] ? 18 : 0);
+      }
+    }
+    out += T(170, 127, '= ' + result, { s: 25, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(74, 140, 192, 30, { f: K.mint, st: '#A9D8CF', sw: 1.7, rx: 11, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 161, '검산 성공! ✓', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 185, note || '', { s: 11.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.5 });
+    return sv(out);
+  }
+  function remainderScene(total, divisor, quotient, rem, note) {
+    var out = '', i, g;
+    var boxW = Math.min(72, 290 / (quotient + 1)), startX = 20;
+    out += T(170, 15, total + '개를 ' + divisor + '개씩 묶어요', { s: 13, c: K.soft, an: 'middle' });
+    for (g = 0; g < quotient; g++) {
+      var gx = startX + g * (boxW + 6);
+      out += R(gx, 42, boxW, 86, { f: g % 2 ? K.sky : K.mint, st: K.line, sw: 1.6, rx: 12, anim: 'pop', d: 0.05 + g * 0.1 });
+      for (var k = 0; k < divisor; k++) {
+        var cols = divisor > 4 ? 3 : divisor;
+        var px = gx + boxW / 2 + ((k % cols) - (cols - 1) / 2) * 14;
+        var py = 68 + Math.floor(k / cols) * 20;
+        out += C(px, py, 5, { f: g % 2 ? K.te : K.or, anim: 'pop', d: 0.18 + g * 0.1 + k * 0.03 });
+      }
+    }
+    var lx = startX + quotient * (boxW + 6) + 8;
+    out += R(lx, 52, 52, 66, { f: K.rose, st: K.re2, sw: 1.8, dash: '5 4', rx: 12, anim: 'pop', d: 0.55 });
+    out += T(lx + 26, 71, '나머지', { s: 10.5, c: K.re2, an: 'middle', w: 700, anim: 'fade', d: 0.6 });
+    for (i = 0; i < rem; i++) out += C(lx + 17 + i * 18, 99, 5.5, { f: K.re2, anim: 'pop', d: 0.7 + i * 0.1 });
+    out += T(170, 149, total + ' ÷ ' + divisor + ' = ' + quotient + ' … ' + rem, { s: 19, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(170, 170, '나머지 ' + rem + ' < 나누는 수 ' + divisor, { s: 14.5, c: K.re, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    out += T(170, 185, note || ('나머지가 ' + divisor + '보다 크면 한 묶음 더!'), { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.55 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ④ m3-4 · m3-7 곱셈 — 몇십, (두자리)×(한자리), 세로셈, 두 줄
+     ========================================================= */
+  function mulTens(tens, one, res, note) {
+    var out = '';
+    var lead = tens / 10;
+    out += T(170, 15, tens + ' × ' + one + ' = ?', { s: 14, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, tens + ' × ' + one + ' = ' + res + '!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(26, 38, 136, 68, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+    out += T(94, 76, lead + ' × ' + one + ' = ' + (lead * one), { s: 20, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.2 });
+    out += T(94, 96, '0은 잠시 빼고 계산', { s: 10.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.4 });
+    out += '<g class="a-move" style="--d:.6s;--dx:140px;--dy:0px">' + R(28, 116, 46, 38, { f: K.te, rx: 10, anim: 'pop', d: 0.1 }) + T(51, 143, '0', { s: 24, c: '#fff', an: 'middle', w: 700 }) + '</g>';
+    out += R(220, 108, 104, 54, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 13, ok: true, anim: 'fade', d: 0.1 });
+    out += T(272, 144, String(res), { s: 26, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 179, note || (lead * one + ' 뒤에 0을 하나 붙여요'), { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    return sv(out);
+  }
+  function zeroMul(a, b, res, zc, note) {
+    var out = '';
+    var la = a / 10, lb = b / 10;
+    out += T(170, 15, a + ' × ' + b + ' = ?', { s: 14, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, a + ' × ' + b + ' = ' + res + '!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(24, 38, 292, 64, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+    out += T(170, 77, la + ' × ' + lb + ' = ' + (la * lb), { s: 23, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.2 });
+    out += T(170, 100, '0이 ' + zc + '개 더 붙어요', { s: 11.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.4 });
+    for (var i = 0; i < zc; i++) {
+      out += R(88 + i * 48, 112, 38, 34, { f: K.te, rx: 9, ok: true, anim: 'pop', d: 0.2 + i * 0.16 });
+      out += T(107 + i * 48, 137, '0', { s: 22, c: '#fff', an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.24 + i * 0.16 });
+    }
+    out += T(170, 167, String(res), { s: 28, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.4 });
+    out += T(170, 185, note || '', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.55 });
+    return sv(out);
+  }
+  function partialSplit(num, mul, parts, res, note) {
+    /* parts: [{a, p}] e.g. [{a:20,p:60},{a:3,p:9}] — 2개 또는 3개 */
+    var n = parts.length, out = '', i;
+    var totalW = 300, gap = 8, w = (totalW - (n - 1) * gap) / n, x0 = 20;
+    out += T(170, 15, num + ' × ' + mul + ' = ?', { s: 14, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, num + ' × ' + mul + ' = ' + res + '!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += R(86, 30, 168, 27, { f: K.cream, st: '#F0C98E', sw: 1.5, rx: 10, anim: 'pop', d: 0.05 });
+    out += T(170, 49, num + '을 ' + parts.map(function (p) { return p.a; }).join(' + ') + '로 나눠요', { s: 11.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.25 });
+    for (i = 0; i < n; i++) {
+      var x = x0 + i * (w + gap), pt = parts[i];
+      out += R(x, 66, w, 62, { f: i % 2 ? K.mint : K.sky, st: i % 2 ? '#A9D8CF' : '#B9D3F3', sw: 1.6, rx: 12, anim: 'pop', d: 0.3 + i * 0.12 });
+      out += T(x + w / 2, 91, pt.a + ' × ' + mul, { s: 14, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.35 + i * 0.12 });
+      out += T(x + w / 2, 117, '= ' + pt.p, { s: 17, c: i % 2 ? K.te : K.bl, an: 'middle', w: 700, anim: 'pop', d: 0.48 + i * 0.12 });
+    }
+    out += T(170, 154, parts.map(function (p) { return p.p; }).join(' + ') + ' = ' + res, { s: 21, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 180, note || '자리별로 곱한 뒤 마지막에 더해요', { s: 12, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+  function columnMul(a, b, res, carries, note) {
+    /* 세로셈 (두 자리/세 자리) × (한 자리). carries:[{from:오른쪽0, v:'4'}] */
+    var as = String(a), bs = String(b), rs = String(res);
+    var n = Math.max(as.length, bs.length, rs.length, 3);
+    var cc = colCenters(n), xs = cc.xs, out = '', i;
+    out += T(170, 15, a + ' × ' + b + ' = ?', { s: 13.5, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, a + ' × ' + b + ' = ' + res + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += colDigits(as, xs, n - as.length, 67, null, 0.05, 28);
+    out += T(cc.opX, 104, '×', { s: 24, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.3 });
+    out += colDigits(bs, xs, n - bs.length, 104, K.or, 0.22, 28);
+    out += L(xs[0] - cc.cw * 0.62, 115, xs[n - 1] + cc.cw * 0.62, 115, { st: K.ink, sw: 2.4, cap: 'round', path: true, anim: 'draw', d: 0.45 });
+    out += T(170, 152, '?', { s: 24, c: K.dim, an: 'middle', w: 700, anim: 'pulse', cls: 'g2-hide' });
+    var padR = n - rs.length;
+    for (i = 0; i < rs.length; i++) out += T(xs[padR + i], 154, rs.charAt(i), { s: 29, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.05 + i * 0.1 });
+    if (carries) {
+      for (i = 0; i < carries.length; i++) {
+        var cr = carries[i], tx = xs[n - 2 - cr.from];
+        if (tx === undefined) continue;
+        out += G(C(tx, 32, 10.5, { f: K.re, st: '#fff', sw: 2 }) + T(tx, 36.5, String(cr.v || 1), { s: 12.5, c: '#fff', an: 'middle', w: 700 }), { ok: true, anim: 'pop', d: 0.25 + i * 0.18 });
+              }
+    }
+    out += eqText(note || '일의 자리부터 곱해요', { y: 181, d: 0.45 });
+    return sv(out);
+  }
+  function mulTwoRow(a, b, p1, p2, res, note, o) {
+    o = o || {};
+    var as = String(a), bs = String(b), s1 = String(p1), s2 = String(p2), rs = String(res);
+    var n = Math.max(as.length, bs.length, s1.length + 1, s2.length, rs.length, 4);
+    var cw = n >= 4 ? 25 : 27;
+    var x0 = 170 - (n * cw) / 2 + cw / 2 + 8;
+    var xs = []; for (var i = 0; i < n; i++) xs.push(x0 + i * cw);
+    var out = '';
+    out += T(170, 13, a + ' × ' + b + ' = ?', { s: 13, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 13, a + ' × ' + b + ' = ' + res + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    function row(str, pad, y, col, baseD, size, okAnim) {
+      var s = '';
+      for (var j = 0; j < str.length; j++) s += T(xs[pad + j], y, str.charAt(j), { s: size, c: col || (str.charAt(j) === '0' ? '#A99A86' : K.ink), an: 'middle', w: 700, anim: okAnim || 'drop', d: baseD + j * 0.07, ok: !!okAnim, okAnim: okAnim || undefined });
+      return s;
+    }
+    /* a, × b */
+    out += row(as, n - as.length, 38, null, 0.04, 23);
+    out += T(x0 - cw - 6, 65, '×', { s: 20, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.25 });
+    out += row(bs, n - bs.length, 66, K.or, 0.18, 23);
+    out += L(xs[0] - cw * 0.62, 74, xs[n - 1] + cw * 0.62, 74, { st: K.ink, sw: 2.2, cap: 'round', path: true, anim: 'draw', d: 0.35 });
+    /* 한 줄 라벨 */
+    var ones = b % 10, tens = Math.floor(b / 10) * 10;
+    out += T(16, 96, a + '×' + ones, { s: 9.5, c: K.soft, an: 'start', w: 700, anim: 'fade', d: 0.45 });
+    out += T(16, 120, a + '×' + tens, { s: 9.5, c: K.soft, an: 'start', w: 700, anim: 'fade', d: 0.55 });
+    /* 부분곱 1, 2 */
+    out += row(s1, n - s1.length, 97, K.bl, 0.08, 23, 'pop');
+    out += row(s2, n - s2.length, 121, K.pu, 0.25, 23, 'pop');
+    out += L(xs[0] - cw * 0.62, 130, xs[n - 1] + cw * 0.62, 130, { st: K.ink, sw: 2.2, cap: 'round', path: true, anim: 'draw', d: 0.4 });
+    out += T(170, 153, '?', { s: 22, c: K.dim, an: 'middle', w: 700, anim: 'pulse', cls: 'g2-hide' });
+    out += row(rs, n - rs.length, 158, K.te, 0.42, 26, 'pop');
+    out += T(170, 181, note || '두 부분곱을 자리를 맞춰 더해요', { s: 12, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.5 });
+    return sv(out);
+  }
+  function commutative(a, b, res, note) {
+    var out = '';
+    out += T(170, 15, '곱하는 수의 순서를 바꾸면?', { s: 13, c: K.soft, an: 'middle' });
+    out += R(18, 37, 140, 58, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 13, anim: 'pop', d: 0.05 });
+    out += T(88, 74, a + ' × ' + b, { s: 21, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+    out += T(170, 70, '↔', { s: 25, c: K.or, an: 'middle', w: 700, anim: 'pulse', d: 0.3 });
+    out += R(182, 37, 140, 58, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 13, anim: 'pop', d: 0.12 });
+    out += T(252, 74, b + ' × ' + a, { s: 21, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.22 });
+    out += R(74, 108, 192, 46, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 13, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 139, '둘 다 ' + res + '!', { s: 24, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 177, note || '곱하는 순서를 바꿔도 결과는 같아요', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.4 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑤ m3-5 길이와 시간 — 자 눈금 · 단위 변환 · 시간 계산
+     ========================================================= */
+  function rulerMm(cm, mm, note) {
+    var totalMm = cm * 10 + mm;
+    var maxCm = Math.max(4, cm + 1), maxMm = maxCm * 10;
+    var x0 = 26, w = 288, y = 96, h = 32;
+    var pxPerMm = w / maxMm;
+    var out = '';
+    out += T(170, 15, cm + 'cm ' + (mm ? mm + 'mm' : '') + '는 몇 mm일까요?', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, totalMm + 'mm = ' + cm + 'cm' + (mm ? ' ' + mm + 'mm' : '') + '!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    /* 길이 막대 */
+    out += R(x0, 48, Math.max(8, totalMm * pxPerMm), 26, { f: K.or, rx: 7, anim: 'growx', d: 0.15 });
+    out += T(x0 + Math.max(24, totalMm * pxPerMm / 2), 67, totalMm + 'mm', { s: 12.5, c: '#fff', an: 'middle', w: 700, anim: 'fade', d: 0.5 });
+    /* 자 */
+    out += R(x0, y, w, h, { f: '#FFF8E8', st: '#E2CFAE', sw: 1.6, rx: 6, anim: 'fade', d: 0.05 });
+    for (var i = 0; i <= maxMm; i++) {
+      var x = x0 + i * pxPerMm;
+      var major = i % 10 === 0, mid = i % 5 === 0;
+      out += L(x, y, x, y + (major ? 16 : (mid ? 11 : 6)), { st: major ? K.ink : '#B99F7C', sw: major ? 1.8 : 1.1, anim: 'fade', d: 0.05 + i * 0.01 });
+      if (major) out += T(x, y + 29, '' + (i / 10), { s: 10, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.1 + i * 0.01 });
+    }
+    out += T(x0 - 2, y + 45, 'cm', { s: 9.5, c: K.soft, an: 'start', w: 700, anim: 'fade', d: 0.4 });
+    if (cm >= 1) {
+      var endCm = x0 + Math.min(cm, maxCm) * 10 * pxPerMm;
+      out += P('M' + x0 + ' 42 V34 H' + endCm + ' V42', { st: K.te, sw: 2.4, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.65 });
+      out += T((x0 + endCm) / 2, 30, cm + 'cm', { s: 10.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    }
+    if (mm > 0) {
+      var startLast = x0 + cm * 10 * pxPerMm, endLast = x0 + totalMm * pxPerMm;
+      out += P('M' + startLast + ' 42 V36 H' + endLast + ' V42', { st: K.re, sw: 2.4, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.85 });
+      out += T((startLast + endLast) / 2, 30, mm + 'mm', { s: 10.5, c: K.re, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.38 });
+    }
+    /* 1cm=10mm 강조 박스 */
+    out += R(x0, y - 4, 10 * pxPerMm, h + 8, { st: K.te, sw: 2.2, dash: '4 3', rx: 6, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 179, note || '1cm = 10mm, 작은 눈금 하나가 1mm', { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    return sv(out);
+  }
+  function unitConvert(qVal, qUnit, aVal, aUnit, bVal, bUnit, factor, note, title) {
+    var out = '';
+    out += T(170, 15, title || (qVal + qUnit + '는 얼마일까요?'), { s: 13, c: K.soft, an: 'middle' });
+    out += R(18, 44, 116, 62, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+    out += T(76, 74, qVal, { s: 24, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.12 });
+    out += T(76, 96, qUnit, { s: 14, c: K.or, an: 'middle', w: 700, anim: 'fade', d: 0.22 });
+    out += P('M142 75 H196', { st: K.or, sw: 2.8, cap: 'round', path: true, anim: 'draw', d: 0.35 });
+    out += P('M186 67 L197 75 L186 83', { st: K.or, sw: 2.8, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.5 });
+    out += R(164, 34, 72, 25, { f: '#fff', st: K.line, sw: 1.3, rx: 9, anim: 'pop', d: 0.55 });
+    out += T(200, 51, factor, { s: 10.5, c: K.te, an: 'middle', w: 700, anim: 'fade', d: 0.6 });
+    out += R(208, 44, 114, 62, { f: K.mint, st: '#A9D8CF', sw: 2, rx: 14, ok: true, anim: 'fade', d: 0.1 });
+    if (bVal) {
+      out += T(265, 64, aVal + aUnit, { s: 16.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(265, 90, bVal + bUnit, { s: 16.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.34 });
+    } else {
+      out += T(265, 73, aVal, { s: 24, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(265, 96, aUnit, { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.32 });
+    }
+    out += R(38, 126, 264, 30, { f: '#fff', st: K.line, sw: 1.5, rx: 11, anim: 'fade', d: 0.65 });
+    out += T(170, 146, qVal + qUnit + ' = ' + aVal + aUnit + (bVal ? ' ' + bVal + bUnit : ''), { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 178, note || '', { s: 12.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    return sv(out);
+  }
+  function timeCalc(kind, bigU, smallU, aB, aS, op, bB, bS, rB, rS, note) {
+    /* kind: 'add'|'sub'; bigU: 분/시간, smallU: 초/분; base 60 */
+    var totalS, carry = 0, work = '';
+    if (kind === 'add') {
+      totalS = aS + bS;
+      carry = Math.floor(totalS / 60);
+      work = aS + ' + ' + bS + ' = ' + totalS + smallU;
+      if (carry) work += ' = 1' + bigU + ' ' + (totalS - 60) + smallU;
+    } else {
+      if (aS < bS) {
+        totalS = aS + 60;
+        carry = 1;
+        work = aB + bigU + ' ' + aS + smallU + ' → ' + (aB - 1) + bigU + ' ' + totalS + smallU;
+      } else {
+        totalS = aS - bS;
+        work = aS + smallU + ' − ' + bS + smallU + ' = ' + totalS + smallU;
+      }
+    }
+    var out = '';
+    out += T(170, 15, aB + bigU + ' ' + aS + smallU + ' ' + op + ' ' + (bB ? bB + bigU + ' ' : '') + bS + smallU + ' = ?', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+    out += T(170, 15, '답은 ' + rB + bigU + ' ' + rS + smallU + '!', { s: 13.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    /* 두 수 카드 */
+    out += R(18, 36, 138, 52, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 13, anim: 'pop', d: 0.05 });
+    out += T(87, 68, aB + bigU + ' ' + aS + smallU, { s: 18, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.12 });
+    out += T(170, 68, op, { s: 24, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.24 });
+    out += R(184, 36, 138, 52, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 13, anim: 'pop', d: 0.1 });
+    out += T(253, 68, (bB ? bB + bigU + ' ' : '') + bS + smallU, { s: 18, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.2 });
+    /* 계산 과정 */
+    out += R(22, 96, 296, 34, { f: '#fff', st: K.line, sw: 1.4, rx: 11, anim: 'fade', d: 0.4 });
+    out += T(170, 119, work, { s: 12.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.5 });
+    if (carry) {
+      out += T(170, 147, kind === 'add' ? ('60' + smallU + ' = 1' + bigU + '로 올려요!') : ('1' + bigU + ' = 60' + smallU + '로 바꿔요!'), { s: 12, c: K.re, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    }
+    out += R(56, 155, 228, 33, { f: K.mint, st: '#A9D8CF', sw: 2, rx: 12, ok: true, anim: 'fade', d: 0.2 });
+    out += T(170, 178, '= ' + rB + bigU + ' ' + rS + smallU, { s: 19, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑥ m3-6 분수와 소수 — 분수 표기 · 단위분수 · 소수 한 자리
+     ========================================================= */
+  function fracCircle(den, num, label, note) {
+    var out = '', cx = 96, cy = 95, r = 58, i;
+    out += T(170, 15, '전체를 똑같이 ' + den + '조각으로 나눴어요', { s: 12.8, c: K.soft, an: 'middle' });
+    out += C(cx, cy, r, { f: '#FFFDF8', st: '#E9D8BE', sw: 2.4, anim: 'pop', d: 0.05 });
+    for (i = 0; i < den; i++) {
+      var a0 = -Math.PI / 2 + i * 2 * Math.PI / den, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / den;
+      var x0 = cx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r, x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+      if (i < num) {
+        var d = 'M' + cx + ' ' + cy + ' L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z';
+        out += P(d, { f: K.or, st: '#fff', sw: 1.5, op: 0.86, anim: 'pop', d: 0.25 + i * 0.12 });
+      }
+      out += L(cx, cy, x0, y0, { st: '#E2D2BC', sw: 1.6, path: true, anim: 'draw', d: 0.15 + i * 0.05 });
+    }
+    /* 분수 표기 */
+    out += T(238, 74, String(num), { s: 34, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.5 });
+    out += L(206, 86, 270, 86, { st: K.ink, sw: 2.6, cap: 'round', path: true, anim: 'draw', d: 0.45 });
+    out += T(238, 116, String(den), { s: 34, c: K.te, an: 'middle', w: 700, anim: 'pop', d: 0.62 });
+    out += T(282, 74, '분자', { s: 10.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(282, 116, '분모', { s: 10.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 170, label || ((den + '조각 중 ' + num + '조각 → ' + num + '/' + den)), { s: 14.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    out += T(170, 185, note || '', { s: 9.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    return sv(out);
+  }
+  function fracBars(items, caption, note, o) {
+    o = o || {};
+    var n = items.length, out = '', i, b;
+    var bh = 28, gap = n > 2 ? 14 : 24, y0 = n > 2 ? 48 : (o.badge ? 58 : 64);
+    if (o.badge) {
+      out += R(122, 10, 96, 27, { f: K.mint, st: K.te, sw: 1.6, rx: 10, anim: 'fade', d: 0.05 });
+      out += T(170, 29, o.badge, { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    } else {
+      out += T(170, 15, note || '전체를 똑같이 나눈 조각을 비교해요', { s: 12.6, c: K.soft, an: 'middle' });
+    }
+    for (b = 0; b < n; b++) {
+      var it = items[b], den = it.den, num = it.num, y = y0 + b * (bh + gap);
+      var x0 = 64, w = 244, seg = w / den;
+      out += T(14, y + bh / 2 + 5, it.label || (num + '/' + den), { s: 13.5, c: it.color || K.or, an: 'start', w: 700, anim: 'pop', d: 0.08 + b * 0.18 });
+      out += R(x0, y, w, bh, { f: '#F6EFE3', st: K.line, sw: 1.5, rx: 7, anim: 'fade', d: 0.05 + b * 0.15 });
+      for (i = 0; i < den; i++) {
+        var sx = x0 + i * seg;
+        if (i < num) out += R(sx + 1.5, y + 1.5, Math.max(2, seg - 3), bh - 3, { f: it.color || K.or, rx: 4, anim: 'pop', d: 0.22 + b * 0.18 + i * 0.06 });
+        if (i > 0) out += L(sx, y, sx, y + bh, { st: K.line, sw: 1.3, anim: 'fade', d: 0.15 + b * 0.15 });
+      }
+
+    }
+    out += T(170, 181, caption || '', { s: 15.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    return sv(out);
+  }
+  function fracOfWhole(total, den, num, per, result, note) {
+    /* 전체 total개를 den묶음으로 나누어 그중 num묶음 */
+    var out = '', i, g;
+    var boxW = Math.min(82, 294 / den), startX = 170 - (den * boxW) / 2;
+    out += T(170, 15, '전체 ' + total + '개의 ' + num + '/' + den + '는 얼마일까요?', { s: 12.8, c: K.soft, an: 'middle' });
+    for (g = 0; g < den; g++) {
+      var gx = startX + g * boxW;
+      out += R(gx + 3, 38, boxW - 6, 80, { f: K.mint, st: '#A9D8CF', sw: 1.6, rx: 12, anim: 'pop', d: 0.05 + g * 0.08 });
+      for (var k = 0; k < per; k++) {
+        var cols = per > 3 ? 3 : per;
+        var px = gx + boxW / 2 + ((k % cols) - (cols - 1) / 2) * 14;
+        var py = 58 + Math.floor(k / cols) * 17;
+        out += C(px, py, 4.8, { f: g < num ? K.or : K.dim, anim: 'pop', d: 0.18 + g * 0.08 + k * 0.03 });
+      }
+      out += T(gx + boxW / 2, 111, (g + 1) + '묶음', { s: 10, c: g < num ? K.or : K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.35 + g * 0.08 });
+      if (g < num) out += R(gx + 3, 38, boxW - 6, 80, { f: K.or, op: 0.12, rx: 12, ok: true, anim: 'fade', d: 0.1 + g * 0.12 });
+    }
+    out += T(170, 138, total + ' ÷ ' + den + ' = ' + per + '개씩', { s: 14, c: K.soft, an: 'middle', w: 700, anim: 'pop', d: 0.55 });
+    out += T(170, 161, per + ' × ' + num + ' = ' + result + '개', { s: 18.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+    out += T(170, 182, note || ('전체의 ' + num + '/' + den + ' → ' + result + '개'), { s: 11.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.35 });
+    return sv(out);
+  }
+  function decimalStrip(whole, tenths, fracLabel, decLabel, note) {
+    var out = '', i;
+    out += T(170, 15, '1을 10칸으로 나눈 것을 소수로 나타내요', { s: 12.5, c: K.soft, an: 'middle' });
+    var x0 = whole ? 98 : 46, bw = 232, seg = bw / 10, y = 52;
+    if (whole) {
+      out += R(28, 52, 48, 40, { f: K.or, st: '#C96E22', sw: 1.5, rx: 8, anim: 'pop', d: 0.05 });
+      out += T(52, 78, '1', { s: 18, c: '#fff', an: 'middle', w: 700 });
+    }
+    out += R(x0, y, bw, 40, { f: '#F6EFE3', st: K.line, sw: 1.6, rx: 8, anim: 'fade', d: 0.05 });
+    for (i = 0; i < 10; i++) {
+      var sx = x0 + i * seg;
+      if (i < tenths) out += R(sx + 1.5, y + 1.5, seg - 3, 37, { f: K.te, rx: 5, anim: 'pop', d: 0.2 + i * 0.07 });
+      out += L(sx, y, sx, y + 40, { st: K.line, sw: 1.3, anim: 'fade', d: 0.15 });
+    }
+    out += T(x0 + bw / 2, 116, fracLabel, { s: 17, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.75 });
+    out += T(170, 138, '=', { s: 16, c: K.soft, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.1 });
+    out += T(x0 + bw / 2, 165, decLabel, { s: 28, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 185, note || '', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+  function decimalCompare(a, b, expr, note) {
+    var out = '';
+    out += T(170, 15, '어느 소수가 더 클까요?', { s: 13, c: K.soft, an: 'middle' });
+    var rows = [[a, '0.' + a, K.or, 50], [b, '0.' + b, K.bl, 108]];
+    for (var r = 0; r < 2; r++) {
+      var val = rows[r][0], y = rows[r][3], x0 = 78, bw = 190, seg = bw / 10;
+      out += T(36, y + 23, rows[r][1], { s: 19, c: rows[r][2], an: 'middle', w: 700, anim: 'pop', d: 0.05 + r * 0.18 });
+      out += R(x0, y, bw, 32, { f: '#F6EFE3', st: K.line, sw: 1.4, rx: 7, anim: 'fade', d: 0.05 + r * 0.18 });
+      for (var i = 0; i < val; i++) out += R(x0 + i * seg + 1.5, y + 1.5, seg - 3, 29, { f: rows[r][2], rx: 4, anim: 'pop', d: 0.18 + r * 0.18 + i * 0.05 });
+      for (var j = 0; j < 10; j++) out += L(x0 + j * seg, y, x0 + j * seg, y + 32, { st: K.line, sw: 1.1, anim: 'fade', d: 0.1 });
+    }
+    out += T(170, 168, expr, { s: 22, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 185, note || '소수점 아래 첫째 자리 숫자가 클수록 커요', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑦ m3-9 원 — 중심 · 반지름 · 지름 · 컴퍼스 · 성질
+     ========================================================= */
+  function circleBase(cx, cy, r, out) {
+    out += C(cx, cy, r, { f: 'rgba(63,127,217,.07)', st: K.bl, sw: 3.2, anim: 'draw', d: 0.05 });
+    return out;
+  }
+  function circleScene(mode, o) {
+    o = o || {};
+    var cx = 170, cy = 92, r = 62, out = '';
+    var prompts = { center: '원의 한가운데 점을 무엇이라고 할까요?', radius: '중심에서 원 위의 한 점까지 이은 선분은?', diameter: '원 위의 두 점을 지나며 중심을 지나는 선분은?', diamCalc: '반지름이 4cm인 원의 지름은?', radiusCalc: '지름이 10cm인 원의 반지름은?', compass: '컴퍼스로 원을 그려요', equal: '한 원에서 반지름은 모두 같을까요?', fold: '원을 접어서 중심을 찾아요' };
+    out += T(170, 15, prompts[mode] || '원의 성질을 알아봐요', { s: 12.8, c: K.soft, an: 'middle' });
+    out = circleBase(cx, cy, r, out);
+    out += C(cx, cy, 4.8, { f: K.re, st: '#fff', sw: 1.5, anim: 'pop', d: 0.85 });
+    if (mode === 'center') {
+      out += T(cx + 12, cy + 19, '중심', { s: 12, c: K.re, an: 'start', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      for (var i = 0; i < 4; i++) {
+        var a = i * Math.PI / 2 + Math.PI / 4;
+        out += L(cx, cy, cx + Math.cos(a) * r, cy + Math.sin(a) * r, { st: K.te, sw: 2, dash: '4 3', anim: 'fade', d: 1.2 + i * 0.12 });
+      }
+      out += T(170, 171, '중심에서 원까지 거리는 어느 방향이나 같아요', { s: 12.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(170, 185, '중심은 원 위가 아니라 한가운데 점!', { s: 10, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    } else if (mode === 'radius') {
+      out += L(cx, cy, cx + r, cy, { st: K.or, sw: 3.8, cap: 'round', path: true, anim: 'draw', d: 0.55 });
+      out += C(cx + r, cy, 5, { f: K.or, st: '#fff', sw: 1.5, anim: 'pop', d: 1.2 });
+      out += T(cx + 28, cy - 10, '반지름', { s: 13, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 171, '한 원의 반지름은 모두 길이가 같아요', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(170, 185, '중심에서 시작해서 원 위에서 끝!', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    } else if (mode === 'diameter') {
+      out += L(cx - r, cy, cx + r, cy, { st: K.pu, sw: 3.8, cap: 'round', path: true, anim: 'draw', d: 0.45 });
+      out += C(cx - r, cy, 5, { f: K.pu, st: '#fff', sw: 1.5, anim: 'pop', d: 1.1 });
+      out += C(cx + r, cy, 5, { f: K.pu, st: '#fff', sw: 1.5, anim: 'pop', d: 1.15 });
+      out += L(cx, cy, cx + r, cy, { st: K.or, sw: 2.4, dash: '5 3', anim: 'fade', d: 1.35 });
+      out += T(cx + r / 2 + 4, cy - 10, '반지름', { s: 11.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(cx - 32, cy - 10, '반지름', { s: 11.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.38 });
+      out += T(170, 171, '지름 = 반지름 × 2, 중심을 꼭 지나요', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    } else if (mode === 'diamCalc') {
+      out += L(cx - r, cy, cx + r, cy, { st: K.pu, sw: 3.8, cap: 'round', path: true, anim: 'draw', d: 0.35 });
+      out += L(cx, cy, cx + r, cy, { st: K.or, sw: 3, dash: '5 3', anim: 'fade', d: 0.75 });
+      out += T(cx + r / 2 + 2, cy - 10, '4cm', { s: 12, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(cx - 22, cy - 10, '4cm', { s: 12, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+      out += R(68, 158, 204, 25, { f: K.mint, st: '#A9D8CF', sw: 1.6, rx: 10, ok: true, anim: 'fade', d: 0.1 });
+      out += T(170, 175, '지름 = 4 × 2 = 8cm', { s: 16.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    } else if (mode === 'radiusCalc') {
+      out += L(cx - r, cy, cx + r, cy, { st: K.pu, sw: 3.8, cap: 'round', path: true, anim: 'draw', d: 0.35 });
+      out += T(170, 110, '10cm', { s: 12.5, c: K.pu, an: 'middle', w: 700, anim: 'fade', d: 0.75 });
+      out += L(cx, cy, cx + r, cy, { st: K.or, sw: 3.2, dash: '5 3', anim: 'fade', d: 0.95 });
+      out += T(cx + r / 2, cy - 10, '?cm', { s: 12, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += R(68, 158, 204, 25, { f: K.mint, st: '#A9D8CF', sw: 1.6, rx: 10, ok: true, anim: 'fade', d: 0.1 });
+      out += T(170, 175, '반지름 = 10 ÷ 2 = 5cm', { s: 16.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    } else if (mode === 'compass') {
+      /* 컴퍼스: 중심 바늘 + 회전하는 연필 다리 */
+      out += L(cx, cy, cx, cy - 46, { st: K.ink, sw: 4, cap: 'round', anim: 'fade', d: 0.25 });
+      out += C(cx, cy, 3.6, { f: K.re, anim: 'pop', d: 0.4 });
+      out += C(cx, cy - 48, 5, { f: K.soft, anim: 'pop', d: 0.38 });
+      out += '<g class="g2-hand g2-auto" style="--a0:0deg;--a1:360deg;--dur:2.6s;--d:.7s">' +
+        L(cx, cy, cx + r, cy, { st: K.bl, sw: 4, cap: 'round' }) +
+        C(cx + r, cy, 5.5, { f: K.or, st: '#fff', sw: 1.5 }) + '</g>';
+      out += T(cx + 34, cy + 19, '벌린 만큼 = 반지름', { s: 11.5, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(170, 171, '바늘은 중심에 꽂고, 한 바퀴 돌려요', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+      out += T(170, 185, '바늘이 움직이면 원이 흔들려요!', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.5 });
+    } else if (mode === 'equal') {
+      for (var j = 0; j < 5; j++) {
+        var ang = -Math.PI / 2 + j * 2 * Math.PI / 5;
+        out += L(cx, cy, cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, { st: [K.or, K.te, K.pu, K.bl, K.re][j], sw: 2.8, cap: 'round', path: true, anim: 'draw', d: 0.55 + j * 0.12 });
+      }
+      out += T(170, 171, '반지름은 방향이 달라도 길이가 모두 같아요', { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(170, 185, '한 원에서 반지름 5개를 그어도 모두 같아요', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    } else if (mode === 'fold') {
+      out += L(cx - r, cy, cx + r, cy, { st: K.re, sw: 2.6, dash: '6 4', path: true, anim: 'draw', d: 0.45 });
+      out += P('M' + (cx - r - 4) + ' ' + (cy - 28) + ' Q' + cx + ' ' + (cy - 72) + ' ' + (cx + r + 4) + ' ' + (cy - 28), { st: K.or, sw: 2.6, cap: 'round', path: true, anim: 'draw', d: 0.7 });
+      out += T(170, 42, '반으로 접으면?', { s: 12.5, c: K.or, an: 'middle', w: 700, anim: 'fade', d: 0.8 });
+      out += T(170, 171, '접은 선이 만나는 점이 원의 중심!', { s: 12.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(170, 185, '두 번 접으면 중심이 더 정확해요', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    }
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑧ m3-10 들이와 무게 — L/mL · kg/g/t · 계산
+     ========================================================= */
+  function beakerGraphic(cx, cy, pct, color, label) {
+    var w = 68, h = 84, out = '';
+    out += P('M' + (cx - w / 2) + ' ' + (cy - h / 2) + ' H' + (cx + w / 2) + ' V' + (cy + h / 2 - 10) + ' Q' + (cx + w / 2) + ' ' + (cy + h / 2) + ' ' + (cx + w / 2 - 10) + ' ' + (cy + h / 2) + ' H' + (cx - w / 2 + 10) + ' Q' + (cx - w / 2) + ' ' + (cy + h / 2) + ' ' + (cx - w / 2) + ' ' + (cy + h / 2 - 10) + ' Z', { f: 'rgba(255,255,255,.8)', st: K.ink, sw: 2.1, join: 'round', anim: 'fade', d: 0.05 });
+    var ih = Math.max(4, (h - 18) * pct / 100), iy = cy + h / 2 - 10 - ih;
+    out += R(cx - w / 2 + 5, iy, w - 10, ih, { f: color, rx: 5, op: 0.78, anim: 'growy', d: 0.25 });
+    for (var t = 1; t <= 3; t++) out += L(cx + w / 2 - 15, cy + h / 2 - 10 - (h - 18) * t / 4, cx + w / 2 - 3, cy + h / 2 - 10 - (h - 18) * t / 4, { st: K.ink, sw: 1.1, anim: 'fade', d: 0.4 });
+    if (label) out += T(cx, cy + h / 2 + 14, label, { s: 10.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.5 });
+    return out;
+  }
+  function capacityScene(mode, o) {
+    o = o || {};
+    var out = '';
+    if (mode === 'liter') {
+      out += T(170, 15, '들이는 그릇에 담기는 액체의 양이에요', { s: 12.5, c: K.soft, an: 'middle' });
+      out += beakerGraphic(108, 92, 100, K.bl, '1L 우유팩');
+      out += T(170, 86, '=', { s: 26, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.5 });
+      out += R(198, 44, 118, 86, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 14, anim: 'pop', d: 0.25 });
+      out += T(257, 80, '1L', { s: 24, c: K.bl, an: 'middle', w: 700, anim: 'pop', d: 0.35 });
+      out += T(257, 106, '= 1000mL', { s: 16, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 164, '1L는 우유 한 팩 정도의 양이에요', { s: 13, c: K.te, an: 'middle', w: 700, anim: 'fade', d: 0.6 });
+      out += T(170, 184, '1L = 1000mL', { s: 17, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    } else if (mode === 'ml') {
+      out += T(170, 15, '1L를 1000칸으로 나눈 하나가 1mL', { s: 12.8, c: K.soft, an: 'middle' });
+      out += beakerGraphic(91, 94, 100, K.bl, '1L');
+      out += T(168, 96, '=', { s: 22, c: K.or, an: 'middle', w: 700 });
+      out += beakerGraphic(237, 92, 52, K.te, '500mL');
+      out += T(221, 88, '+', { s: 20, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.3 });
+      out += T(170, 168, '500mL 두 개를 모으면 1L!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+      out += T(170, 185, '1L = 1000mL, 500 × 2 = 1000', { s: 11, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    } else if (mode === 'calcAdd' || mode === 'calcSub') {
+      var isAdd = mode === 'calcAdd';
+      var aL = o.aL, aMl = o.aMl, bMl = o.bMl, rL = o.rL, rMl = o.rMl, carry = isAdd ? (aMl + bMl >= 1000) : (aMl < bMl);
+      out += T(170, 15, aL + 'L ' + aMl + 'mL ' + (isAdd ? '+' : '−') + ' ' + bMl + 'mL = ?', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+      out += T(170, 15, '답은 ' + rL + 'L ' + rMl + 'mL!', { s: 13.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      out += beakerGraphic(72, 78, 60, K.bl, aL + 'L ' + aMl + 'mL');
+      out += T(152, 82, isAdd ? '+' : '−', { s: 26, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.3 });
+      out += beakerGraphic(222, 78, 36, K.te, bMl + 'mL');
+      out += R(28, 138, 284, 25, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.45 });
+      var workCap = isAdd ? (aMl + ' + ' + bMl + ' = ' + (aMl + bMl) + 'mL' + (carry ? ' → 1L ' + (aMl + bMl - 1000) + 'mL' : '')) : (aL + 'L ' + aMl + 'mL → ' + (aL - 1) + 'L ' + (aMl + 1000) + 'mL');
+      out += T(170, 155, workCap, { s: 11.8, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.55 });
+      out += T(170, 182, rL + 'L ' + rMl + 'mL', { s: 18.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    } else {
+      out += T(170, 15, '들이를 계산해요', { s: 13, c: K.soft, an: 'middle' });
+    }
+    return sv(out);
+  }
+  function weightScene(mode, o) {
+    o = o || {};
+    var out = '';
+    if (mode === 'kg') {
+      out += T(170, 15, '무게의 단위 kg과 g을 알아봐요', { s: 12.8, c: K.soft, an: 'middle' });
+      /* 접시저울 */
+      out += P('M56 148 H150 M103 148 V92 M70 92 H136', { st: K.ink, sw: 3.4, cap: 'round', join: 'round', path: true, anim: 'draw', d: 0.1 });
+      out += R(82, 58, 42, 32, { f: K.or, rx: 7, anim: 'pop', d: 0.4 });
+      out += T(103, 80, '1kg', { s: 13, c: '#fff', an: 'middle', w: 700, anim: 'fade', d: 0.48 });
+      out += T(170, 102, '=', { s: 24, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.55 });
+      out += R(194, 48, 126, 86, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 14, anim: 'pop', d: 0.3 });
+      out += T(257, 82, '1kg', { s: 23, c: K.te, an: 'middle', w: 700, anim: 'pop', d: 0.4 });
+      out += T(257, 110, '= 1000g', { s: 16.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 166, '500g 두 개를 모으면 1kg!', { s: 13.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(170, 185, '1kg = 1000g', { s: 15, c: K.or, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.45 });
+    } else if (mode === 'ton') {
+      out += T(170, 15, '아주 무거운 것은 t(톤)으로 나타내요', { s: 12.8, c: K.soft, an: 'middle' });
+      out += R(24, 44, 124, 82, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+      out += T(86, 82, '1t', { s: 26, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+      out += T(86, 106, '트럭처럼 무거워요', { s: 10.5, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.35 });
+      out += T(170, 90, '=', { s: 24, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.4 });
+      out += R(190, 44, 126, 82, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 14, anim: 'pop', d: 0.2 });
+      out += T(253, 82, '1000kg', { s: 22, c: K.bl, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(253, 106, '= 1t', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.35 });
+      out += T(170, 161, '1t = 1000kg, 2t = 2000kg', { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+      out += T(170, 184, 'kg과 g도 1000씩, t과 kg도 1000씩!', { s: 11.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    } else {
+      var isAdd = mode === 'calcAdd';
+      var aKg = o.aKg, aG = o.aG, bG = o.bG, rKg = o.rKg, rG = o.rG, carry = isAdd ? (aG + bG >= 1000) : (aG < bG);
+      out += T(170, 15, aKg + 'kg ' + aG + 'g ' + (isAdd ? '+' : '−') + ' ' + bG + 'g = ?', { s: 12.8, c: K.soft, an: 'middle', cls: 'g2-hide' });
+      out += T(170, 15, '답은 ' + rKg + 'kg ' + rG + 'g!', { s: 13.8, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      /* 저울 추 두 개 */
+      out += R(26, 42, 132, 62, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 14, anim: 'pop', d: 0.05 });
+      out += T(92, 70, aKg + 'kg', { s: 21, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.15 });
+      out += T(92, 92, aG + 'g', { s: 16, c: K.ink, an: 'middle', w: 700, anim: 'fade', d: 0.25 });
+      out += T(170, 78, isAdd ? '+' : '−', { s: 24, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.3 });
+      out += R(182, 42, 132, 62, { f: K.sky, st: '#B9D3F3', sw: 1.8, rx: 14, anim: 'pop', d: 0.12 });
+      out += T(248, 78, bG + 'g', { s: 21, c: K.ink, an: 'middle', w: 700, anim: 'pop', d: 0.22 });
+      out += R(46, 116, 248, 26, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.45 });
+      out += T(170, 134, isAdd ? (aG + ' + ' + bG + ' = ' + (aG + bG) + 'g') : (aKg + 'kg ' + aG + 'g → ' + (aKg - 1) + 'kg ' + (aG + 1000) + 'g'), { s: 12, c: K.soft, an: 'middle', w: 700, anim: 'fade', d: 0.55 });
+      if (carry) out += T(170, 158, isAdd ? '1000g = 1kg로 올려요!' : '1kg = 1000g로 바꿔요!', { s: 11.8, c: K.re, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += R(62, 162, 216, 26, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 10, ok: true, anim: 'fade', d: 0.15 });
+      out += T(170, 181, rKg + 'kg ' + rG + 'g', { s: 18.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.3 });
+    }
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑨ m3-11 분수 — 진분수/가분수/대분수 · 변환 · 비교
+     ========================================================= */
+  function mixedScene(mode, whole, den, num, impr, note, header) {
+    /* mode: 'toImproper' | 'toMixed' | 'type' */
+    var out = '', bars = [], i, j;
+    for (i = 0; i < whole; i++) bars.push({ full: true, den: den, num: den, color: K.or });
+    bars.push({ full: false, den: den, num: num, color: K.te });
+    var n = bars.length, bw = Math.min(78, 270 / n - 8), gap = 10, totalW = n * bw + (n - 1) * gap, x0 = 170 - totalW / 2, y = 54, bh = 30;
+    out += T(170, 15, header || (mode === 'toImproper' ? (whole + '와 ' + num + '/' + den + '을 가분수로 바꿔요') : (mode === 'toMixed' ? (impr + '/' + den + '을 대분수로 바꿔요') : '분수를 그림으로 나타내요')), { s: 12.6, c: K.soft, an: 'middle' });
+    for (i = 0; i < n; i++) {
+      var bx = x0 + i * (bw + gap), seg = bw / bars[i].den;
+      out += R(bx, y, bw, bh, { f: '#F6EFE3', st: K.line, sw: 1.4, rx: 6, anim: 'fade', d: 0.05 + i * 0.12 });
+      for (j = 0; j < bars[i].den; j++) {
+        if (j < bars[i].num) out += R(bx + j * seg + 1.5, y + 1.5, seg - 3, bh - 3, { f: bars[i].color, rx: 4, anim: 'pop', d: 0.2 + i * 0.12 + j * 0.05 });
+        if (j > 0) out += L(bx + j * seg, y, bx + j * seg, y + bh, { st: K.line, sw: 1.2 });
+      }
+      out += T(bx + bw / 2, y + bh + 18, bars[i].full ? '1' : (bars[i].num + '/' + bars[i].den), { s: 12, c: K.soft, an: 'middle', w: 700, anim: 'pop', d: 0.5 + i * 0.1 });
+    }
+    if (mode === 'toImproper') {
+      out += R(40, 118, 260, 28, { f: K.mint, st: '#A9D8CF', sw: 1.5, rx: 10, anim: 'fade', d: 0.6 });
+      out += T(170, 138, whole + ' × ' + den + ' + ' + num + ' = ' + impr, { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      out += T(170, 168, whole + '와 ' + num + '/' + den + ' = ' + impr + '/' + den, { s: 22, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+      out += T(170, 185, note || '자연수 × 분모 + 분자 → 가분수의 분자', { s: 9.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.5 });
+    } else if (mode === 'toMixed') {
+      out += R(40, 118, 260, 28, { f: K.mint, st: '#A9D8CF', sw: 1.5, rx: 10, anim: 'fade', d: 0.6 });
+      out += T(170, 138, impr + ' ÷ ' + den + ' = ' + whole + ' … ' + num, { s: 17, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.15 });
+      out += T(170, 168, impr + '/' + den + ' = ' + whole + '와 ' + num + '/' + den, { s: 21, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+      out += T(170, 185, note || '몫은 자연수, 나머지는 분자, 분모는 그대로', { s: 9.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.5 });
+    } else {
+      out += T(170, 175, note || '', { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    }
+    return sv(out);
+  }
+  function fracCompareSame(den, a, b, result, note) {
+    var out = '';
+    out += T(170, 15, '분모가 같은 두 분수를 비교해요', { s: 13, c: K.soft, an: 'middle' });
+    var rows = [[a, K.or, 48], [b, K.te, 108]];
+    for (var r = 0; r < 2; r++) {
+      var y = rows[r][2], x0 = 68, bw = 240, seg = bw / den;
+      out += T(30, y + 24, rows[r][0] + '/' + den, { s: 16, c: rows[r][1], an: 'middle', w: 700, anim: 'pop', d: 0.05 + r * 0.16 });
+      out += R(x0, y, bw, 34, { f: '#F6EFE3', st: K.line, sw: 1.4, rx: 6, anim: 'fade', d: 0.05 + r * 0.16 });
+      for (var i = 0; i < den; i++) {
+        if (i < rows[r][0]) out += R(x0 + i * seg + 1.5, y + 1.5, seg - 3, 31, { f: rows[r][1], rx: 4, anim: 'pop', d: 0.2 + r * 0.16 + i * 0.06 });
+        if (i > 0) out += L(x0 + i * seg, y, x0 + i * seg, y + 34, { st: K.line, sw: 1.3 });
+      }
+    }
+    out += T(170, 168, result, { s: 22, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 185, note || '분모가 같으면 분자가 큰 쪽이 커요', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    return sv(out);
+  }
+  function fracTypeScene(kind) {
+    var out = '';
+    if (kind === 'proper') {
+      out += fracBars([{ den: 4, num: 3, label: '3/4', color: K.te }], '3/4 < 1  (1보다 작아요)', '전체 4조각 중 3조각만 가졌어요', { badge: '진분수' });
+    } else if (kind === 'improper') {
+      out += fracBars([{ den: 4, num: 5, label: '5/4', color: K.or }], '5/4 > 1  (1보다 커요)', '4/4=1이 되고 1/4이 더 있어요', { badge: '가분수' });
+    } else {
+      out += mixedScene('type', 1, 4, 1, 5, '1과 1/4 → 대분수!', '자연수와 진분수로 이루어진 분수는?');
+      out += R(122, 30, 96, 24, { f: K.mint, st: K.pu, sw: 1.5, rx: 9, anim: 'fade', d: 0.1 });
+      out += T(170, 47, '대분수', { s: 14.5, c: K.pu, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    }
+    return sv(out);
+  }
+
+  /* =========================================================
+     ⑩ m3-12 자료의 정리 · 그림그래프
+     ========================================================= */
+  function pictoRow(y, name, value, color, unitBig, unitSmall, o) {
+    o = o || {};
+    var out = '', big = Math.floor(value / 10), small = value % 10, i;
+    out += T(28, y + 5, name, { s: 13, c: K.ink, an: 'start', w: 700, anim: 'fade', d: o.d || 0.1 });
+    var bx = 78;
+    for (i = 0; i < big; i++) {
+      out += C(bx + i * 23, y, 9, { f: color, anim: 'pop', d: (o.d || 0.1) + 0.12 + i * 0.1 });
+      out += T(bx + i * 23, y + 3.5, '10', { s: 8.5, c: '#fff', an: 'middle', w: 700, anim: 'fade', d: (o.d || 0.1) + 0.16 + i * 0.1 });
+    }
+    var sx = bx + big * 23 + (big ? 6 : 0);
+    for (i = 0; i < small; i++) out += C(sx + i * 10, y, 3.6, { f: color, op: 0.75, anim: 'pop', d: (o.d || 0.1) + 0.2 + i * 0.04 });
+    if (!o.noValue) out += T(322, y + 5, value + (o.unit || ''), { s: 13.5, c: color, an: 'end', w: 700, anim: 'pop', d: (o.d || 0.1) + 0.3 });
+    return out;
+  }
+  function pictoRule(bigUnit, smallUnit) {
+    var out = '';
+    out += T(170, 15, '그림그래프는 그림 하나가 나타내는 수를 약속해요', { s: 12.2, c: K.soft, an: 'middle' });
+    out += R(24, 38, 140, 64, { f: K.cream, st: '#F0C98E', sw: 1.8, rx: 13, anim: 'pop', d: 0.05 });
+    out += C(56, 67, 13, { f: K.or, anim: 'pop', d: 0.15 });
+    out += T(56, 72, '10', { s: 11, c: '#fff', an: 'middle', w: 700 });
+    out += T(106, 64, '큰 그림 1개', { s: 12.5, c: K.ink, an: 'middle', w: 700, anim: 'fade', d: 0.25 });
+    out += T(106, 86, '= ' + bigUnit + '개', { s: 16, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.3 });
+    out += R(176, 38, 140, 64, { f: K.mint, st: '#A9D8CF', sw: 1.8, rx: 13, anim: 'pop', d: 0.15 });
+    out += C(207, 67, 6, { f: K.te, anim: 'pop', d: 0.25 });
+    out += T(264, 64, '작은 그림 1개', { s: 12.5, c: K.ink, an: 'middle', w: 700, anim: 'fade', d: 0.35 });
+    out += T(264, 86, '= ' + smallUnit + '개', { s: 16, c: K.te, an: 'middle', w: 700, anim: 'pop', d: 0.4 });
+    out += T(170, 137, '큰 그림 1개 = 10, 작은 그림 1개 = 1', { s: 14.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 168, '그림 수 × 1개가 나타내는 수 = 실제 수', { s: 13, c: K.or, an: 'middle', w: 700, ok: true, anim: 'fade', d: 0.4 });
+    out += T(170, 185, '먼저 큰 그림 1개가 몇인지 확인해요!', { s: 10.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.55 });
+    return sv(out);
+  }
+  function pictoChart(rows, unit, mode) {
+    /* rows: [{name, value, color}] */
+    var out = '', i;
+    var titles = { read: '그림그래프를 읽어요', big: '큰 그림이 나타내는 수를 읽어요', small: '큰 그림과 작은 그림을 함께 읽어요', draw: '수를 그림그래프로 나타내요', most: '가장 많은 것과 적은 것을 찾아요' };
+    out += T(170, 15, titles[mode] || titles.read, { s: 12.8, c: K.soft, an: 'middle' });
+    var y0 = rows.length <= 2 ? 55 : 44, step = rows.length <= 2 ? 50 : 31;
+    for (i = 0; i < rows.length; i++) {
+      out += pictoRow(y0 + i * step, rows[i].name, rows[i].value, rows[i].color || K.or, 10, 1, { d: 0.05 + i * 0.12, unit: unit || '개' });
+    }
+    if (mode === 'big') {
+      out += T(170, 169, '큰 그림 1개 = 10개, 3개면 30개!', { s: 14.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 185, '10씩 뛰어 세요: 10, 20, 30', { s: 10, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    } else if (mode === 'small') {
+      out += T(170, 169, '큰 것 2개=20, 작은 것 4개=4 → 24!', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 185, '작은 그림 1개는 1을 나타내요', { s: 10, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    } else if (mode === 'draw') {
+      out += T(170, 169, '37 = 큰 그림 3개 + 작은 그림 7개', { s: 14, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 185, '10이 3개, 1이 7개!', { s: 10, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    } else if (mode === 'most') {
+      var max = rows[0], min = rows[0];
+      for (i = 1; i < rows.length; i++) { if (rows[i].value > max.value) max = rows[i]; if (rows[i].value < min.value) min = rows[i]; }
+      out += T(170, 168, '가장 많은 것 ' + max.name + ' ' + max.value + ', 가장 적은 것 ' + min.name + ' ' + min.value, { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 185, '가장 긴 줄이 가장 많고, 가장 짧은 줄이 가장 적어요', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    } else {
+      out += T(170, 168, '그림 수 × 10 + 작은 그림 수 = 실제 수', { s: 13, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+      out += T(170, 185, '큰 그림 1개는 10을, 작은 그림 1개는 1을 나타내요', { s: 9.8, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.4 });
+    }
+    return sv(out);
+  }
+  function pictoCompare(a, b, diff, unit, note, nameA, nameB) {
+    var out = '';
+    out += T(170, 15, '두 그림그래프를 비교해요', { s: 13, c: K.soft, an: 'middle' });
+    out += pictoRow(54, nameA || '인구', a, K.or, 10, 1, { d: 0.05, unit: unit });
+    out += pictoRow(88, nameB || '버스', b, K.te, 10, 1, { d: 0.22, unit: unit });
+    out += R(54, 106, 232, 28, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.55 });
+    out += T(170, 125, a + ' − ' + b + ' = ' + diff + unit, { s: 16.5, c: K.or, an: 'middle', w: 700, anim: 'pop', d: 0.65 });
+    out += T(170, 153, '차이는 큰 수에서 작은 수를 빼요', { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.2 });
+    out += T(170, 180, note || ((nameA || '인구') + '가 ' + diff + unit + ' 더 많아요!'), { s: 15, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.35 });
+    return sv(out);
+  }
+  function pictoSum(rows, sum, unit) {
+    var out = '';
+    out += T(170, 15, '그림그래프에 나타난 수를 모두 더해요', { s: 12.8, c: K.soft, an: 'middle' });
+    for (var i = 0; i < rows.length; i++) out += pictoRow(44 + i * 34, rows[i].name, rows[i].value, [K.or, K.te, K.pu][i % 3], 10, 1, { d: 0.05 + i * 0.14, unit: unit });
+    out += R(52, 144, 236, 28, { f: K.mint, st: '#A9D8CF', sw: 1.6, rx: 10, ok: true, anim: 'fade', d: 0.1 });
+    out += T(170, 163, rows.map(function (r) { return r.value; }).join(' + ') + ' = ' + sum + unit, { s: 16, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 185, '모두 ' + sum + unit + '이에요!', { s: 12.5, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.45 });
+    return sv(out);
+  }
+  function pictoProcess() {
+    var out = '';
+    out += T(170, 15, '자료가 그림그래프가 되기까지', { s: 13, c: K.soft, an: 'middle' });
+    var steps = [['1', '조사하기', '🔎', 0.05], ['2', '표로 정리', '▦', 0.35], ['3', '그림그래프', '●', 0.65]];
+    for (var i = 0; i < 3; i++) {
+      var x = 12 + i * 108;
+      out += R(x, 48, 96, 66, { f: i === 2 ? K.mint : K.cream, st: i === 2 ? '#A9D8CF' : '#F0C98E', sw: 1.7, rx: 13, anim: 'pop', d: steps[i][3] });
+      out += T(x + 48, 72, steps[i][2], { s: 20, an: 'middle', anim: 'pop', d: steps[i][3] + 0.08 });
+      out += T(x + 48, 98, steps[i][1], { s: 10.5, c: K.ink, an: 'middle', w: 700, anim: 'fade', d: steps[i][3] + 0.14 });
+      if (i < 2) out += T(x + 102, 86, '→', { s: 16, c: K.or, an: 'middle', w: 700, anim: 'pop', d: steps[i][3] + 0.2 });
+    }
+    out += R(38, 130, 264, 28, { f: '#fff', st: K.line, sw: 1.4, rx: 10, anim: 'fade', d: 0.9 });
+    out += T(170, 149, '조사 → 표 → 그림그래프 순서!', { s: 15, c: K.or, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.25 });
+    out += T(170, 171, '그림 1개가 몇을 나타내는지 꼭 적어요', { s: 12.5, c: K.te, an: 'middle', w: 700, ok: true, anim: 'pop', d: 0.4 });
+    out += T(170, 185, '표를 보면 가장 많은 것과 적은 것이 한눈에!', { s: 9.2, c: K.soft, an: 'middle', ok: true, anim: 'fade', d: 0.55 });
+    return sv(out);
+  }
+
+  return {
+    addColumn: addColumn, subColumn: subColumn, zeroBorrow: zeroBorrow, roundEstimate: roundEstimate, verifyEq: verifyEq, partWhole: partWhole,
+    lineKinds: lineKinds, angleScene: angleScene, rightTriangleScene: rightTriangleScene, rectScene: rectScene, squareRelation: squareRelation,
+    shareInto: shareInto, groupBy: groupBy, factFamily: factFamily, guguFind: guguFind, missingDividend: missingDividend, divColumn: divColumn, checkFormula: checkFormula, remainderScene: remainderScene,
+    mulTens: mulTens, zeroMul: zeroMul, partialSplit: partialSplit, columnMul: columnMul, mulTwoRow: mulTwoRow, commutative: commutative,
+    rulerMm: rulerMm, unitConvert: unitConvert, timeCalc: timeCalc,
+    fracCircle: fracCircle, fracBars: fracBars, fracOfWhole: fracOfWhole, decimalStrip: decimalStrip, decimalCompare: decimalCompare,
+    circleScene: circleScene, capacityScene: capacityScene, weightScene: weightScene,
+    mixedScene: mixedScene, fracCompareSame: fracCompareSame, fracTypeScene: fracTypeScene,
+    pictoRule: pictoRule, pictoChart: pictoChart, pictoCompare: pictoCompare, pictoSum: pictoSum, pictoProcess: pictoProcess
+  };
+})();
+
+/* =========================================================
+   초등 공부방 v12 — 초3 수학 12단원 개념 레슨 (B+C 스타일)
+   단원마다 8~10단계: 소주제를 빠짐없이, 단계마다 전용 애니메이션 + 참여형 확인
+     t    단계 제목
+     hero 핵심 1줄 (굵고 짧게)
+     lines ① ② ③ 짧은 스텝 [본문, 작은 보조줄]
+     ask  참여형 확인 { q, opts:[{t, ok, why}], ok }
+     tip  선생님 팁 1줄
+     v    움직이는 SVG 장면 (G3A)
+   ========================================================= */
+(function () {
+  'use strict';
+  var A = G3A;
+  var U = {};
+
+  function O(t, ok, why) { return ok ? { t: t, ok: true } : { t: t, why: why }; }
+  function LN(x) { return typeof x === 'string' ? [x, ''] : x; }
+  function S(t, hero, l1, l2, l3, q, opts, ok, tip, v) {
+    return { t: t, hero: hero, lines: [LN(l1), LN(l2), LN(l3)], ask: { q: q, opts: opts, ok: ok }, tip: tip, v: v };
+  }
+
+  /* ═════════════ 3학년 1학기 ═════════════ */
+
+  /* ───────── 1. 덧셈과 뺄셈 (9단계) ───────── */
+  U['m3-1'] = { name: '덧셈과 뺄셈', v12: true, steps: [
+    S('받아올림이 1번 있는 덧셈', '245 + 173 = <u>418</u>',
+      ['일: 5 + 3 = 8 → 그대로 8', '받아올림 없음'], ['십: 4 + 7 = 11 → 1 쓰고 올림 1', '십의 자리에서 올림'], ['백: 2 + 1 + 1 = 4 → 418', '올린 1을 꼭 더해요'],
+      '245 + 173의 답은 얼마일까요?', [O('318', false, '십의 자리 4+7=11에서 1을 올려야 해요.'), O('418', true), O('428', false, '백의 자리 2+1에 올린 1을 더하면 4예요.')],
+      '418! 십의 자리에서 올린 1을 백의 자리에 더했어요.', '받아올림은 윗자리에 작게 1이라고 써 두면 안 잊어요.',
+      A.addColumn(245, 173, 418, [{ col: 1, v: 1 }], '십: 4 + 7 = 11 → 1 쓰고 올림 1', '245 + 173 = ?')),
+    S('받아올림이 2번 있는 덧셈', '356 + 287 = <u>643</u>',
+      ['일: 6 + 7 = 13 → 3 쓰고 올림 1', ''], ['십: 5 + 8 + 1 = 14 → 4 쓰고 올림 1', '올린 1을 잊지 않아요'], ['백: 3 + 2 + 1 = 6 → 643', ''],
+      '356 + 287의 답은 얼마일까요?', [O('533', false, '일의 자리 6+7=13에서 올림 1이 생겨요.'), O('643', true), O('653', false, '십의 자리 5+8+1=14에서 다시 1을 올려요.')],
+      '643! 일과 십, 두 자리에서 올려도 차례대로 하면 돼요.', '일 → 십 → 백 순서로 계산하고 올린 수를 더해요.',
+      A.addColumn(356, 287, 643, [{ col: 0, v: 1 }, { col: 1, v: 1 }], '일: 13, 십: 14 → 두 번 올림!', '356 + 287 = ?')),
+    S('받아올림이 3번 있는 덧셈', '678 + 456 = <u>1134</u>',
+      ['일: 8 + 6 = 14 → 4, 올림 1', ''], ['십: 7 + 5 + 1 = 13 → 3, 올림 1', ''], ['백: 6 + 4 + 1 = 11 → 1, 올림 1 → 1134', '천의 자리까지!'],
+      '678 + 456의 답은 얼마일까요?', [O('1034', false, '백의 자리 6+4+1=11에서 천의 자리로 1을 올려요.'), O('1134', true), O('1144', false, '백의 자리는 1, 천의 자리는 1이에요.')],
+      '1134! 세 자리 수끼리 더해 네 자리 수가 될 수 있어요.', '백의 자리 합이 10을 넘으면 천의 자리로 1을 올려요.',
+      A.addColumn(678, 456, 1134, [{ col: 0, v: 1 }, { col: 1, v: 1 }, { col: 2, v: 1 }], '일·십·백 모두 올림! → 1134', '678 + 456 = ?')),
+    S('받아내림이 1번 있는 뺄셈', '452 − 138 = <u>314</u>',
+      ['일: 2−8을 못 해 → 십에서 1 빌려 12−8=4', '십은 5에서 4로'], ['십: 4 − 3 = 1', ''], ['백: 4 − 1 = 3 → 314', ''],
+      '452 − 138의 답은 얼마일까요?', [O('324', false, '일의 자리 2−8을 하려면 십에서 1을 빌려 12−8=4예요.'), O('314', true), O('314개', false, '숫자만 써 주세요.')],
+      '314! 십에서 1을 빌려 와 일의 자리를 12로 만들었어요.', '뺄 수 없을 때는 윗자리에서 1을 빌려 와요.',
+      A.subColumn(452, 138, 314, [{ col: 0, v: 1 }], '일: 12 − 8 = 4, 십은 4로 줄어요', '452 − 138 = ?')),
+    S('받아내림이 2번 있는 뺄셈', '523 − 186 = <u>337</u>',
+      ['일: 3 − 6을 못 해 → 13 − 6 = 7, 십은 1로', ''], ['십: 1 − 8을 못 해 → 11 − 8 = 3, 백은 4로', ''], ['백: 4 − 1 = 3 → 337', ''],
+      '523 − 186의 답은 얼마일까요?', [O('347', false, '십의 자리 1−8을 하려면 백에서도 1을 빌려 와요.'), O('337', true), O('427', false, '백에서 1을 빌렸으니 백의 자리는 4−1=3이에요.')],
+      '337! 일과 십, 두 번 빌려 와도 차례대로 하면 돼요.', '빌려 온 자리 숫자는 1씩 줄어드는 것을 잊지 마세요.',
+      A.subColumn(523, 186, 337, [{ col: 0, v: 1 }, { col: 1, v: 1 }], '일·십 두 번 빌림 → 337', '523 − 186 = ?')),
+    S('0이 있을 때 받아내림', '500 − 238 = <u>262</u>',
+      ['500을 400 + 90 + 10으로 바꿔요', '십의 0은 9가 되고'], ['일: 10 − 8 = 2', '십: 9 − 3 = 6'], ['백: 4 − 2 = 2 → 262', ''],
+      '500 − 238의 답은 얼마일까요?', [O('262', true), O('362', false, '500에서 238을 빼면 200이 조금 넘어요.'), O('272', false, '일의 자리는 10−8=2, 십은 9−3=6이에요.')],
+      '262! 0이 두 개 이어지면 백에서부터 차례로 빌려 와요.', '500을 499+1로 생각해도 편해요. 499−238+1=262!',
+      A.zeroBorrow()),
+    S('어림해서 답 확인하기', '397 + 208 ≈ 400 + 200 = <u>600</u>',
+      ['397 ≈ 400, 208 ≈ 200으로 어림', '가까운 백의 수로'], ['어림값: 400 + 200 = 600', ''], ['실제 답 605도 600에 가까워요', '계산이 맞는지 감으로 확인'],
+      '397 + 208을 어림한 값은 얼마일까요?', [O('500', false, '397은 400, 208은 200에 가까워요.'), O('600', true), O('700', false, '400+200=600이에요.')],
+      '600! 어림한 값으로 실제 답 605가 맞는지 확인했어요.', '어림은 답이 맞는지 확인하는 좋은 습관이에요.',
+      A.roundEstimate(397, 208, '+', 400, 200, 600, 605, '어림값과 가까워요')),
+    S('뺄셈은 덧셈으로 검산', '643 − 287 = 356 → 356 + 287 = <u>643</u>',
+      ['뺄셈의 답 356에 빼준 수 287을 더해요', ''], ['356 + 287 = 643이 나오면', '처음 수와 같아요'], ['검산 성공! 643 − 287 = 356', ''],
+      '643 − 287 = 356의 검산식으로 알맞은 것은?', [O('356 + 287 = 643', true), O('643 + 287 = 930', false, '검산은 뺀 수와 답을 더해 처음 수가 되는지 봐요.'), O('643 − 356 = 287', false, '뺄셈의 답에 빼준 수를 더해 처음 수로 돌아가는지 확인해요.')],
+      '356 + 287 = 643! 처음 수가 나오면 계산이 맞아요.', '검산은 계산의 안전벨트예요. 답이 나오면 한 번 더 확인해요.',
+      A.verifyEq('643 − 287 = 356', '356', '356 + 287 = 643', '처음 수와 같아요', '검산 성공!', '뺄셈의 답에 빼준 수를 더해요')),
+    S('생활 문제로 검산까지', '312쪽 중 158쪽 읽음 → <u>154쪽</u> 남아요',
+      ['전체 312쪽에서 읽은 158쪽을 빼요', ''], ['312 − 158 = 154', '남은 쪽수'], ['검산: 154 + 158 = 312 ✓', ''],
+      '책을 312쪽 중 158쪽 읽었어요. 남은 쪽은?', [O('154쪽', true), O('164쪽', false, '312−158을 해 보세요. 12−8=4, 십은 10−5=5예요.'), O('144쪽', false, '312−158=154예요.')],
+      '154쪽! 읽은 쪽과 남은 쪽을 더하면 312쪽이에요.', '생활 문제도 계산한 뒤 더해서 검산하면 실수가 줄어요.',
+      A.partWhole(312, 158, '남은 쪽은 154쪽, 검산까지!', '312쪽 중 158쪽을 읽었어요'))
+  ] };
+
+  /* ───────── 2. 평면도형 (9단계) ───────── */
+  U['m3-2'] = { name: '평면도형', v12: true, steps: [
+    S('선분을 알아봐요', '선분 = 두 점을 곧게 이은 선',
+      ['두 끝 점 ㄱ, ㄴ이 있어요', '양쪽에 끝이 있어요'], ['곧은 선이에요', ''], ['길이를 잴 수 있어요', ''],
+      '양쪽에 끝이 있는 곧은 선은 무엇일까요?', [O('선분', true), O('직선', false, '직선은 양쪽 끝이 없어요.'), O('반직선', false, '반직선은 한쪽 끝만 없어요.')],
+      '선분! 두 점을 이은 선이라 양쪽에 끝이 있어요.', '두 점을 곧게 이은 선이 선분이에요.',
+      A.lineKinds('seg')),
+    S('반직선을 알아봐요', '반직선 = 한쪽 끝에서 시작해 한쪽으로 끝없이',
+      ['시작점 ㄱ이 하나 있어요', ''], ['ㄴ 쪽으로 끝없이 이어져요', '화살표가 한쪽에만'], ['길이를 잴 수 없어요', ''],
+      '한쪽으로만 끝없이 이어지는 선은?', [O('선분', false, '선분은 양쪽에 끝이 있어요.'), O('반직선', true), O('직선', false, '직선은 양쪽으로 끝없어요.')],
+      '반직선! 시작점은 하나, 화살표는 한쪽에만 있어요.', '그림에서 화살표가 한쪽에만 있으면 반직선이에요.',
+      A.lineKinds('ray')),
+    S('직선을 알아봐요', '직선 = 양쪽으로 끝없이 이어지는 선',
+      ['양쪽으로 끝없이 이어져요', '화살표가 양쪽에'], ['시작점도 끝점도 없어요', ''], ['길이를 잴 수 없어요', ''],
+      '양쪽으로 끝없이 이어지는 선은?', [O('직선', true), O('선분', false, '선분은 양쪽에 끝이 있어요.'), O('반직선', false, '반직선은 한쪽 끝이 없어요.')],
+      '직선! 양쪽 모두 끝이 없어요.', '선분·반직선·직선은 끝이 있는지로 구별해요.',
+      A.lineKinds('line')),
+    S('각과 꼭짓점·변', '각 = 한 점에서 두 반직선이 이루는 도형',
+      ['두 변이 만나는 점이 꼭짓점', '점이 하나'], ['한 점에서 나온 두 반직선이 변', '변 두 개'], ['두 변이 벌어진 정도가 각', ''],
+      '각에서 두 변이 만나는 점을 무엇이라고 할까요?', [O('꼭짓점', true), O('변', false, '변은 각을 이루는 두 반직선이에요.'), O('중심', false, '중심은 원의 한가운데 점이에요.')],
+      '꼭짓점! 각은 꼭짓점 하나와 변 두 개로 되어 있어요.', '각을 셀 때는 꼭짓점과 두 변을 함께 찾아요.',
+      A.angleScene('angle')),
+    S('직각과 삼각자', '직각 = 90°로 반듯하게 선 각',
+      ['종이를 두 번 접으면 생기는 모서리', '네모난 각'], ['직각은 90°예요', ''], ['삼각자의 직각 부분과 견줘 확인해요', ''],
+      '직각은 몇 도일까요?', [O('90°', true), O('45°', false, '45°는 직각의 절반이에요.'), O('180°', false, '180°는 직선처럼 반듯한 각이에요.')],
+      '90°! 직각은 삐뚤지 않은 반듯한 각이에요.', '직각인지 확인할 때는 종이 모서리나 삼각자를 대 보세요.',
+      A.angleScene('right')),
+    S('직각삼각형을 알아봐요', '직각이 1개 있는 삼각형 = 직각삼각형',
+      ['삼각형의 세 각 중 하나가 직각', '직각은 딱 1개'], ['직각인 두 변은 서로 수직', ''], ['직각의 표시는 작은 네모', ''],
+      '직각이 있는 삼각형을 무엇이라고 할까요?', [O('직각삼각형', true), O('정사각형', false, '정사각형은 네 각이 직각인 사각형이에요.'), O('직사각형', false, '직사각형은 네 각이 직각인 사각형이에요.')],
+      '직각삼각형! 직각이 하나 있는 삼각형이에요.', '직각삼각형은 직각이 딱 하나예요.',
+      A.rightTriangleScene()),
+    S('직사각형을 알아봐요', '직사각형 = 네 각이 모두 직각인 사각형',
+      ['네 각이 모두 직각이에요', '작은 네모 표시 4개'], ['마주 보는 변의 길이가 같아요', '위=아래, 왼쪽=오른쪽'], ['마주 보는 변은 평행해요', ''],
+      '네 각이 모두 직각인 사각형은?', [O('직사각형', true), O('직각삼각형', false, '직각삼각형은 각이 세 개예요.'), O('평행사변형', false, '평행사변형은 네 각이 모두 직각은 아니에요.')],
+      '직사각형! 네 각이 직각이고 마주 보는 변이 같아요.', '직사각형은 네 각이 직각인 사각형이에요.',
+      A.rectScene('rect')),
+    S('정사각형을 알아봐요', '정사각형 = 네 각이 직각 + 네 변이 모두 같음',
+      ['네 각이 모두 직각이에요', ''], ['네 변의 길이가 모두 같아요', '네 변에 같은 표시'], ['직사각형 중에서도 특별한 사각형', ''],
+      '네 각이 직각이고 네 변이 모두 같은 사각형은?', [O('정사각형', true), O('직사각형', false, '직사각형은 마주 보는 변만 같을 수 있어요.'), O('삼각형', false, '삼각형은 변이 세 개예요.')],
+      '정사각형! 네 각은 직각, 네 변은 모두 같은 사각형이에요.', '정사각형은 직사각형의 조건을 모두 만족하는 특별한 사각형이에요.',
+      A.rectScene('square')),
+    S('정사각형과 직사각형의 관계', '정사각형은 직사각형의 <u>특별한 경우</u>',
+      ['네 각이 모두 직각이면 직사각형', '정사각형도 네 각이 직각'], ['네 변까지 모두 같으면 정사각형', ''], ['그래서 정사각형은 직사각형 안에 들어요', '반대는 아니에요'],
+      '정사각형은 직사각형일까요?', [O('네, 직사각형이에요', true), O('아니요, 다른 도형이에요', false, '정사각형은 네 각이 직각이라 직사각형이기도 해요.')],
+      '정사각형은 직사각형의 특별한 경우예요!', '정사각형 ⊂ 직사각형! 포함 관계를 기억해요.',
+      A.squareRelation())
+  ] };
+
+  /* ───────── 3. 나눗셈 (9단계) ───────── */
+  U['m3-3'] = { name: '나눗셈', v12: true, steps: [
+    S('똑같이 나누어요 (등분제)', '12개를 3명에게 똑같이 → 한 명에 <u>4개</u>',
+      ['12개를 3명에게 하나씩 돌려요', ''], ['한 명이 4개씩 받아요', '똑같이!'], ['12 ÷ 3 = 4', ''],
+      '사탕 12개를 3명에게 똑같이 나누면 한 명에 몇 개?', [O('3개', false, '12개를 3명에게 나누면 4개씩 받아요.'), O('4개', true), O('6개', false, '12÷3을 생각해 보세요.')],
+      '4개씩! 12 ÷ 3 = 4예요.', '똑같이 나누는 것이 나눗셈의 약속이에요.',
+      A.shareInto(12, 3, 4, 0, '12 ÷ 3 = 4', '사탕 12개를 3명에게 똑같이 나눠요')),
+    S('몇 묶음이 되는지 구해요 (포함제)', '12개를 3개씩 묶으면 <u>4묶음</u>',
+      ['12개를 3개씩 한 상자에 담아요', ''], ['3개씩 4묶음이 돼요', '한 묶음에 3개'], ['12 ÷ 3 = 4', ''],
+      '12개를 3개씩 묶으면 몇 묶음이 될까요?', [O('3묶음', false, '3개씩 4묶음이 만들어져요.'), O('4묶음', true), O('5묶음', false, '12 안에 3이 4번 들어가요.')],
+      '4묶음! 12 안에 3이 4번 들어가요.', '똑같이 나누는 두 가지: 몇 개씩 받는지, 몇 묶음인지!',
+      A.groupBy(12, 3, 4, '12 안에 3이 4번 들어가요', '사탕 12개를 3개씩 묶으면?')),
+    S('나눗셈식의 이름', '12 ÷ 3 = 4에서 4는 <u>몫</u>',
+      ['나누어지는 수: 12', '나누는 기준'], ['나누는 수: 3', ''], ['몫: 4', '한 묶음의 크기'],
+      '12 ÷ 3 = 4에서 4를 무엇이라고 할까요?', [O('나누어지는 수', false, '나누어지는 수는 앞의 12예요.'), O('나누는 수', false, '나누는 수는 3이에요.'), O('몫', true)],
+      '몫! 나눗셈의 답을 몫이라고 해요.', '12를 3으로 나눈 몫은 4라고 문장으로 말해 보세요.',
+      A.divColumn(12, 3, 4, 0, '나누어지는 수 12 · 나누는 수 3 · 몫 4')),
+    S('곱셈과 나눗셈은 한 가족', '3 × 4 = 12 → 12 ÷ 3 = 4, 12 ÷ 4 = 3',
+      ['3개씩 4묶음이면 12개', '3 × 4 = 12'], ['12개를 3묶음으로 나누면 4개씩', '12 ÷ 3 = 4'], ['12개를 4개씩 나누면 3묶음', '12 ÷ 4 = 3'],
+      '12 ÷ 4의 몫은 얼마일까요?', [O('3', true), O('4', false, '12를 4개씩 묶으면 3묶음이에요.'), O('12', false, '12는 나누어지는 수예요.')],
+      '3! 4 × 3 = 12이므로 12 ÷ 4 = 3이에요.', '곱셈과 나눗셈은 같은 사실을 다르게 나타낸 짝꿍이에요.',
+      A.factFamily(3, 4, 12)),
+    S('곱셈구구로 몫 구하기 ①', '3 × <u>6</u> = 18 → 18 ÷ 3 = 6',
+      ['18 ÷ 3을 곱셈으로 바꾸면 3 × □ = 18', ''], ['3단을 외워요: 3, 6, 9, 12, 15, 18', ''], ['3 × 6 = 18이므로 몫은 6', ''],
+      '18 ÷ 3의 몫은 얼마일까요?', [O('5', false, '3 × 5 = 15예요. 18이 되려면 6을 곱해요.'), O('6', true), O('7', false, '3 × 7 = 21이에요.')],
+      '6! 3 × 6 = 18이므로 18 ÷ 3 = 6이에요.', '나눗셈은 곱셈구구에서 □ 안에 들어갈 수를 찾는 거예요.',
+      A.guguFind(18, 3, 6, '3 × 6 = 18 → 몫은 6')),
+    S('곱셈구구로 몫 구하기 ②', '4 × <u>6</u> = 24 → 24 ÷ 4 = 6',
+      ['24 ÷ 4 → 4 × □ = 24', ''], ['4단: 8, 12, 16, 20, 24', '4씩 뛰어 세요'], ['4 × 6 = 24이므로 몫은 6', ''],
+      '24 ÷ 4의 몫은 얼마일까요?', [O('5', false, '4 × 5 = 20이에요.'), O('6', true), O('8', false, '4 × 8 = 32예요.')],
+      '6! 4 × 6 = 24예요.', '몫을 찾은 뒤 곱해서 원래 수가 되는지 확인해요.',
+      A.guguFind(24, 4, 6, '4 × 6 = 24 → 몫은 6')),
+    S('나눗셈을 곱셈으로 검산', '20 ÷ 5 = 4 → 5 × 4 = <u>20</u>',
+      ['나눗셈의 답에 나누는 수를 곱해요', ''], ['5 × 4 = 20이 나와야 해요', '처음 수와 같아요'], ['20 ÷ 5 = 4 검산 성공!', ''],
+      '20 ÷ 5 = 4가 맞는지 확인하는 식은?', [O('5 × 4 = 20', true), O('5 + 4 = 9', false, '검산은 곱셈으로 해요. 5 × 4를 계산해 보세요.'), O('20 × 5 = 100', false, '몫 4에 나누는 수 5를 곱해야 해요.')],
+      '5 × 4 = 20! 곱해서 처음 수가 나오면 맞아요.', '나눗셈은 곱셈으로 되돌려 확인할 수 있어요.',
+      A.verifyEq('20 ÷ 5 = 4', '4', '5 × 4 = 20', '처음 수와 같아요', '검산 성공!', '몫에 나누는 수를 곱해요')),
+    S('생활 문제로 확인', '15개를 5봉지에 똑같이 → 한 봉지에 <u>3개</u>',
+      ['15개를 5봉지에 하나씩 돌려요', ''], ['한 봉지에 3개씩 담겨요', ''], ['15 ÷ 5 = 3, 검산 5 × 3 = 15', ''],
+      '구슬 15개를 5봉지에 똑같이 담으면 한 봉지에 몇 개?', [O('3개', true), O('5개', false, '5봉지에 3개씩이면 15개예요.'), O('10개', false, '15÷5를 계산해 보세요.')],
+      '3개씩! 15 ÷ 5 = 3, 5 × 3 = 15로 검산해요.', '나눈 뒤에는 곱해서 원래 수가 되는지 확인해요.',
+      A.shareInto(15, 5, 3, 0, '5 × 3 = 15', '구슬 15개를 5봉지에 똑같이 담아요')),
+    S('빈칸에 알맞은 수', '□ ÷ 4 = 7 → □ = 4 × 7 = <u>28</u>',
+      ['□ ÷ 4 = 7을 곱셈으로 바꾸면', '□ = 4 × 7'], ['4 × 7 = 28', ''], ['확인: 28 ÷ 4 = 7 ✓', ''],
+      '□ ÷ 4 = 7에서 □ 안에 알맞은 수는?', [O('11', false, '4 + 7 = 11이 아니라 4 × 7을 해야 해요.'), O('28', true), O('24', false, '4 × 7 = 28이에요.')],
+      '28! 4 × 7 = 28, 28 ÷ 4 = 7이에요.', '나눗셈의 빈칸은 곱셈으로 바꿔 생각하면 쉬워요.',
+      A.missingDividend(4, 7, 28, '4 × 7 = 28, 28 ÷ 4 = 7 ✓'))
+  ] };
+
+  /* ───────── 4. 곱셈 (9단계) ───────── */
+  U['m3-4'] = { name: '곱셈', v12: true, steps: [
+    S('(몇십) × (몇)', '40 × 3 = 4 × 3 뒤에 0 하나 → <u>120</u>',
+      ['40은 4 × 10이에요', ''], ['4 × 3 = 12를 먼저 계산', ''], ['12 뒤에 0을 붙이면 120', '40의 0은 하나'],
+      '40 × 3의 답은 얼마일까요?', [O('12', false, '4 × 3 = 12에서 끝내지 말고 0을 하나 붙여요.'), O('120', true), O('1200', false, '40에는 0이 하나뿐이에요.')],
+      '120! 4 × 3 = 12에 0을 하나 붙여요.', '몇십 곱하기는 0을 잠시 빼고 곱한 뒤 0을 붙여요.',
+      A.mulTens(40, 3, 120, '4 × 3 = 12 뒤에 0을 하나 붙여요')),
+    S('(몇십) × (몇) 연습', '60 × 4 = 6 × 4 = 24 → <u>240</u>',
+      ['60은 6 × 10이에요', ''], ['6 × 4 = 24', ''], ['24 뒤에 0을 붙여 240', ''],
+      '60 × 4의 답은 얼마일까요?', [O('24', false, '6 × 4 = 24에서 0을 하나 붙여요.'), O('240', true), O('2400', false, '60에는 0이 하나예요.')],
+      '240! 6 × 4 = 24 뒤에 0을 하나 붙였어요.', '0의 개수를 세어 붙이면 몇십 곱셈도 빠르게 풀려요.',
+      A.mulTens(60, 4, 240, '6 × 4 = 24 뒤에 0을 하나 붙여요')),
+    S('(두 자리 수) × (한 자리 수) 올림 없음', '21 × 3 = 60 + 3 = <u>63</u>',
+      ['21을 20과 1로 나눠요', '20 × 3 = 60'], ['1 × 3 = 3', ''], ['60 + 3 = 63', '올림 없음'],
+      '21 × 3의 답은 얼마일까요?', [O('63', true), O('24', false, '20 × 3 = 60, 1 × 3 = 3을 더해요.'), O('66', false, '1 × 3 = 3이므로 60 + 3 = 63이에요.')],
+      '63! 십과 일로 나눠 곱하고 더했어요.', '두 자리 수를 십과 일로 나누면 쉬워져요.',
+      A.partialSplit(21, 3, [{ a: 20, p: 60 }, { a: 1, p: 3 }], 63, '20×3=60, 1×3=3 → 63')),
+    S('일의 자리에서 올림', '23 × 4 = 12 + 80 → <u>92</u>',
+      ['일: 3 × 4 = 12 → 2 쓰고 올림 1', '십의 자리로'], ['십: 2 × 4 = 8, 올린 1을 더해 9', '8 + 1 = 9'], ['답은 92', ''],
+      '23 × 4의 답은 얼마일까요?', [O('82', false, '일의 자리 3×4=12에서 올린 1을 십의 자리에 더해 9가 돼요.'), O('92', true), O('812', false, '올린 1을 한 자리 위에 더하면 92예요.')],
+      '92! 3 × 4 = 12에서 1을 십의 자리에 올렸어요.', '일의 자리 곱이 10을 넘으면 십의 자리로 올려요.',
+      A.columnMul(23, 4, 92, [{ from: 0, v: 1 }], '일: 3×4=12 → 2 쓰고 1 올림')),
+    S('십의 자리에서 올림', '41 × 5 = 200 + 5 → <u>205</u>',
+      ['일: 1 × 5 = 5 → 그대로 5', ''], ['십: 4 × 5 = 20 → 0 쓰고 백으로 올림 2', '0을 꼭 써요'], ['백: 2 → 205', ''],
+      '41 × 5의 답은 얼마일까요?', [O('205', true), O('25', false, '십의 자리 4×5=20에서 0을 쓰고 2를 백의 자리로 올려요.'), O('2005', false, '4×5=20이므로 205예요.')],
+      '205! 십의 자리 20에서 0을 쓰고 2를 백으로 올렸어요.', '십의 자리 곱이 10을 넘으면 백의 자리로 올라가요.',
+      A.columnMul(41, 5, 205, [{ from: 1, v: 2 }], '십: 4×5=20 → 0 쓰고 백으로 올림 2')),
+    S('두 번 올림하는 곱셈', '48 × 6 = 288',
+      ['일: 8 × 6 = 48 → 8 쓰고 4 올림', ''], ['십: 4×6=24, +4=28 → 8 쓰고 2 올림', ''], ['백: 2 → 288', '두 번 올림!'],
+      '48 × 6의 답은 얼마일까요?', [O('248', false, '일의 자리 8×6=48에서 올린 4를 십의 자리에 더해야 해요.'), O('288', true), O('298', false, '십의 자리 4×6+4=28이라 8 쓰고 2를 올려요.')],
+      '288! 일에서 4, 십에서 2를 올려 두 번 올림했어요.', '올린 수를 잊지 말고 바로 윗자리 계산에 더해요.',
+      A.columnMul(48, 6, 288, [{ from: 0, v: 4 }, { from: 1, v: 2 }], '일: 48 → 4 올림, 십: 28 → 2 올림')),
+    S('생활 문제로 곱셈하기', '한 상자에 24개, 3상자면 <u>72개</u>',
+      ['24를 20과 4로 나눠요', '20 × 3 = 60'], ['4 × 3 = 12', ''], ['60 + 12 = 72개', ''],
+      '한 상자에 24개씩 3상자에 담으면 모두 몇 개?', [O('72개', true), O('62개', false, '20×3=60, 4×3=12를 더해 72개예요.'), O('27개', false, '24+3이 아니라 24×3을 해요.')],
+      '72개! 24 × 3 = 72예요.', '생활 문제는 "몇 개씩 몇 묶음"인지 확인해요.',
+      A.partialSplit(24, 3, [{ a: 20, p: 60 }, { a: 4, p: 12 }], 72, '한 상자 24개씩 3상자 → 72개')),
+    S('어림해서 답 확인', '39 × 4 ≈ 40 × 4 = <u>160</u> → 실제 156',
+      ['39는 40에 가까워요', ''], ['40 × 4 = 160으로 어림', ''], ['실제 답 156은 160보다 조금 작아요', ''],
+      '39 × 4를 어림한 값은 얼마일까요?', [O('120', false, '39는 40에 가까워 40×4=160으로 어림해요.'), O('160', true), O('200', false, '40×5가 아니라 40×4예요.')],
+      '160! 어림값 160으로 실제 답 156이 타당한지 확인해요.', '어림은 계산 결과가 말이 되는지 확인하는 방법이에요.',
+      A.roundEstimate(39, 4, '×', 40, 4, 160, 156, '어림값보다 작아요')),
+    S('곱하는 순서를 바꿔 확인', '24 × 3 = 3 × 24 = <u>72</u>',
+      ['24개씩 3묶음 = 3개씩 24묶음', ''], ['곱하는 순서를 바꿔도 결과는 같아요', ''], ['24 × 3 = 72, 3 × 24 = 72', ''],
+      '3 × 24의 답은 얼마일까요?', [O('27', false, '3+24가 아니라 3×24예요.'), O('72', true), O('62', false, '3×20=60, 3×4=12 → 72예요.')],
+      '72! 곱하는 순서를 바꿔도 결과는 같아요.', '곱셈은 순서를 바꾸어도 답이 같아요.',
+      A.commutative(24, 3, 72, '24×3과 3×24 모두 72로 같아요'))
+  ] };
+
+  /* ───────── 5. 길이와 시간 (9단계) ───────── */
+  U['m3-5'] = { name: '길이와 시간', v12: true, steps: [
+    S('1cm는 10mm', '1cm = <u>10mm</u>',
+      ['1cm를 10칸으로 나눈 한 칸이 1mm', ''], ['작은 눈금 하나가 1mm', ''], ['1cm = 10mm', '10mm가 모여 1cm'],
+      '1cm는 몇 mm일까요?', [O('10mm', true), O('100mm', false, '1cm는 10mm예요. 100mm는 10cm예요.'), O('5mm', false, '1cm를 10칸으로 나눠요.')],
+      '10mm! 1cm는 10mm예요.', 'cm와 mm는 10씩 묶여 있어요.',
+      A.rulerMm(1, 0, '1cm = 10mm, 작은 눈금 하나가 1mm')),
+    S('mm를 cm와 mm로 나타내기', '35mm = <u>3cm 5mm</u>',
+      ['10mm가 모이면 1cm', ''], ['35mm에는 10mm가 3번 있고 5mm가 남아요', ''], ['35mm = 3cm 5mm', ''],
+      '35mm는 몇 cm 몇 mm일까요?', [O('3cm 5mm', true), O('5cm 3mm', false, '30mm가 3cm, 남은 5mm예요.'), O('35cm', false, 'mm를 cm로 바꿀 때는 10으로 나눠요.')],
+      '3cm 5mm! 35mm를 10씩 묶으면 3cm 5mm예요.', 'mm를 cm로 바꿀 때는 10mm가 1cm라는 것을 기억해요.',
+      A.rulerMm(3, 5, '35mm = 3cm 5mm, 10mm가 1cm')),
+    S('1km는 1000m', '1km = <u>1000m</u>',
+      ['긴 거리는 km로 나타내요', ''], ['1km는 1000m예요', '걸어서 약 15분'], ['2km = 2000m', ''],
+      '1km는 몇 m일까요?', [O('100m', false, '1km는 1000m예요.'), O('1000m', true), O('10m', false, 'm와 km는 1000씩 묶여 있어요.')],
+      '1000m! 1km는 1000m예요.', 'm와 km는 1000씩 묶여 있는 단위예요.',
+      A.unitConvert(1, 'km', 1000, 'm', null, null, '×1000', '1km = 1000m, 걸어서 약 15분', '1km는 몇 m일까요?')),
+    S('m를 km와 m로 나타내기', '1500m = <u>1km 500m</u>',
+      ['1000m가 모이면 1km', ''], ['1500m = 1000m + 500m', ''], ['1500m = 1km 500m', ''],
+      '1500m는 몇 km 몇 m일까요?', [O('1km 500m', true), O('15km', false, '1000m가 1km예요.'), O('1km 50m', false, '500m가 남아요.')],
+      '1km 500m! 1000m가 1km, 500m가 남아요.', '1000m를 넘으면 km로 바꿔요.',
+      A.unitConvert(1500, 'm', 1, 'km', 500, 'm', '1000m=1km', '1000m가 1km, 1500m = 1km 500m', '1500m는 얼마일까요?')),
+    S('1분은 60초', '1분 = <u>60초</u>',
+      ['시계의 긴바늘이 한 바퀴 돌면 1분', ''], ['1분은 60초예요', ''], ['2분 = 120초', ''],
+      '1분은 몇 초일까요?', [O('100초', false, '시간은 60씩 묶여 있어요. 1분=60초예요.'), O('60초', true), O('30초', false, '1분은 60초예요.')],
+      '60초! 1분은 60초예요.', '시간은 10이나 100이 아니라 60씩 묶여 있어요.',
+      A.unitConvert(1, '분', 60, '초', null, null, '×60', '1분 = 60초, 시계 긴바늘이 한 바퀴', '1분은 몇 초일까요?')),
+    S('초를 분과 초로 나타내기', '80초 = <u>1분 20초</u>',
+      ['60초가 모이면 1분', ''], ['80초 = 60초 + 20초', ''], ['80초 = 1분 20초', ''],
+      '80초는 몇 분 몇 초일까요?', [O('1분 20초', true), O('8분', false, '60초가 1분, 20초가 남아요.'), O('1분 80초', false, '60초를 1분으로 바꿔야 해요.')],
+      '1분 20초! 80초 = 60초 + 20초예요.', '60초를 넘으면 1분으로 바꾸고 남은 초를 써요.',
+      A.unitConvert(80, '초', 1, '분', 20, '초', '60초=1분', '80초 = 60초 + 20초 = 1분 20초', '80초는 얼마일까요?')),
+    S('분·초의 덧셈 받아올림', '2분 40초 + 50초 = <u>3분 30초</u>',
+      ['초끼리 더해요: 40 + 50 = 90초', ''], ['90초 = 1분 30초', '60초를 1분으로'], ['2분 + 1분 30초 = 3분 30초', ''],
+      '2분 40초 + 50초는 몇 분 몇 초일까요?', [O('2분 90초', false, '90초를 1분 30초로 바꿔야 해요.'), O('3분 30초', true), O('3분 40초', false, '90초 = 1분 30초예요.')],
+      '3분 30초! 90초를 1분 30초로 바꿨어요.', '초의 합이 60을 넘으면 1분을 올리고 남은 초를 써요.',
+      A.timeCalc('add', '분', '초', 2, 40, '+', 0, 50, 3, 30, '90초 = 1분 30초')),
+    S('분·초의 뺄셈 받아내림', '3분 10초 − 40초 = <u>2분 30초</u>',
+      ['10초에서 40초를 뺄 수 없어요', ''], ['1분을 60초로 바꿔 70초로 만들어요', '3분 10초 → 2분 70초'], ['70 − 40 = 30초 → 2분 30초', ''],
+      '3분 10초 − 40초는 몇 분 몇 초일까요?', [O('2분 30초', true), O('3분 30초', false, '1분을 빌려 왔으니 분은 2분이 돼요.'), O('2분 70초', false, '70−40=30초로 계산해요.')],
+      '2분 30초! 1분을 60초로 바꿔 빼요.', '초에서 뺄 수 없으면 1분을 60초로 바꿔요.',
+      A.timeCalc('sub', '분', '초', 3, 10, '−', 0, 40, 2, 30, '3분 10초 = 2분 70초')),
+    S('시·분의 덧셈 받아올림', '1시간 40분 + 50분 = <u>2시간 30분</u>',
+      ['분끼리 더해요: 40 + 50 = 90분', ''], ['90분 = 1시간 30분', '60분을 1시간으로'], ['1시간 + 1시간 30분 = 2시간 30분', ''],
+      '1시간 40분 + 50분은 몇 시간 몇 분일까요?', [O('1시간 90분', false, '90분을 1시간 30분으로 바꿔야 해요.'), O('2시간 30분', true), O('2시간 40분', false, '90분=1시간 30분이에요.')],
+      '2시간 30분! 90분을 1시간 30분으로 바꿨어요.', '분의 합이 60을 넘으면 1시간으로 올려요.',
+      A.timeCalc('add', '시간', '분', 1, 40, '+', 0, 50, 2, 30, '90분 = 1시간 30분'))
+  ] };
+
+  /* ───────── 6. 분수와 소수 (9단계) ───────── */
+  U['m3-6'] = { name: '분수와 소수', v12: true, steps: [
+    S('전체를 똑같이 나눈 한 부분', '4조각 중 1조각 → <u>1/4</u>',
+      ['전체를 똑같이 4조각으로 나눠요', '똑같이!'], ['그중 1조각을 가져요', ''], ['이것을 1/4이라고 써요', ''],
+      '피자를 4조각으로 똑같이 나눈 것 중 1조각은?', [O('1/4', true), O('4/1', false, '나눈 전체(4)가 아래, 가진 부분(1)이 위예요.'), O('1/3', false, '4조각으로 나눴어요.')],
+      '1/4! 전체를 4등분한 것 중 1조각이에요.', '아래(분모)는 나눈 전체, 위(분자)는 가진 부분이에요.',
+      A.fracCircle(4, 1, '4조각 중 1조각 → 1/4', '전체를 똑같이 4조각으로 나눈 것 중 1조각')),
+    S('분수 3/4 읽기', '4조각 중 3조각 → <u>3/4</u>',
+      ['분모 4: 전체를 4조각으로 나눔', ''], ['분자 3: 그중 3조각을 가짐', ''], ['3/4이라고 읽고 써요', ''],
+      '4조각 중 3조각을 분수로 나타내면?', [O('3/4', true), O('4/3', false, '가진 부분 3이 위, 나눈 전체 4가 아래예요.'), O('1/4', false, '3조각을 가졌어요.')],
+      '3/4! 분자 3, 분모 4예요.', '분수에서 가로선 위가 분자, 아래가 분모예요.',
+      A.fracCircle(4, 3, '4조각 중 3조각 → 3/4', '분자 3, 분모 4')),
+    S('단위분수끼리 크기 비교', '<u>1/2 > 1/3 > 1/4</u>',
+      ['분자가 1인 분수를 단위분수라고 해요', ''], ['전체를 많이 나눌수록 한 조각은 작아요', ''], ['그래서 1/2 > 1/3 > 1/4', ''],
+      '단위분수 중 가장 큰 것은?', [O('1/2', true), O('1/3', false, '나눈 조각이 적을수록 한 조각이 커요.'), O('1/4', false, '1/4은 가장 작아요.')],
+      '1/2! 조각 수가 적을수록 한 조각이 커요.', '단위분수는 분모가 작을수록 커요.',
+      A.fracBars([{ den: 2, num: 1, label: '1/2', color: '#E8893A' }, { den: 3, num: 1, label: '1/3', color: '#2F9E8F' }, { den: 4, num: 1, label: '1/4', color: '#8B63C7' }], '1/2 > 1/3 > 1/4', '단위분수: 분자가 1인 분수')),
+    S('1/3과 1/5, 어느 쪽이 클까요?', '조각이 적을수록 커요 → <u>1/3 > 1/5</u>',
+      ['전체 크기는 같아요', ''], ['3조각으로 나누면 한 조각이 커요', '5조각은 더 작아요'], ['그래서 1/3 > 1/5', '분모가 클수록 작아요'],
+      '1/3과 1/5 중 더 큰 분수는?', [O('1/3', true), O('1/5', false, '5조각으로 나누면 한 조각이 더 작아져요.'), O('같아요', false, '나눈 조각 수가 달라서 크기가 달라요.')],
+      '1/3! 분모가 클수록 한 조각은 작아요.', '분모가 크면 작다고 외우지 말고, 조각 수가 많으면 한 조각이 작다고 이해해요.',
+      A.fracBars([{ den: 3, num: 1, label: '1/3', color: '#E8893A' }, { den: 5, num: 1, label: '1/5', color: '#3F7FD9' }], '1/3 > 1/5', '전체를 많이 나눌수록 한 조각은 작아요')),
+    S('1/10은 0.1', '1을 10칸으로 나눈 한 칸 → <u>1/10 = 0.1</u>',
+      ['1을 똑같이 10칸으로 나눠요', ''], ['그중 1칸이 1/10', ''], ['소수로는 0.1이라고 써요', ''],
+      '1/10을 소수로 나타내면?', [O('0.1', true), O('0.01', false, '0.01은 1을 100칸으로 나눈 한 칸이에요.'), O('1.0', false, '1을 10칸으로 나눈 한 칸이에요.')],
+      '0.1! 1/10은 소수로 0.1이에요.', '소수점 아래 첫째 자리는 1/10을 나타내요.',
+      A.decimalStrip(0, 1, '1/10', '0.1', '0.1 = 1/10, 1을 10칸으로 나눈 한 칸')),
+    S('0.1이 3개면 0.3', '3/10 = <u>0.3</u>',
+      ['10칸 중 3칸을 색칠했어요', ''], ['분수로 3/10', '0.1이 3개'], ['소수로 0.3', ''],
+      '3/10을 소수로 나타내면?', [O('0.3', true), O('3.0', false, '0.1이 3개면 0.3이에요.'), O('0.03', false, '소수점 아래 첫째 자리에 3을 써요.')],
+      '0.3! 0.1이 3개 모이면 0.3이에요.', '분모가 10인 분수는 소수점 아래 한 자리로 나타내요.',
+      A.decimalStrip(0, 3, '3/10', '0.3', '0.3 = 3/10, 0.1이 3개')),
+    S('1보다 큰 소수 1.2', '1.2 = 1 + <u>0.2</u>',
+      ['1과 0.2를 합친 수예요', ''], ['1.2에서 소수점 앞 1은 자연수 부분', ''], ['소수점 아래 2는 0.1이 2개', '2/10 = 0.2'],
+      '1.2는 1과 무엇을 합친 수일까요?', [O('0.2', true), O('0.12', false, '소수점 아래 첫째 자리 2는 0.2예요.'), O('2', false, '1.2 = 1 + 0.2예요.')],
+      '0.2! 1.2는 1과 0.2를 합친 수예요.', '소수점 앞은 자연수 부분, 아래 첫째 자리는 0.1이 몇 개인지 보여요.',
+      A.decimalStrip(1, 2, '1 + 2/10', '1.2', '1.2는 1과 0.2, 소수점 아래 첫째 자리')),
+    S('소수의 크기 비교', '0.5 < <u>0.7</u>',
+      ['10칸 중 5칸과 7칸을 비교해요', ''], ['7칸이 더 많아요', ''], ['그래서 0.5 < 0.7', ''],
+      '0.5와 0.7 중 더 큰 소수는?', [O('0.5', false, '5칸보다 7칸이 더 많아요.'), O('0.7', true), O('같아요', false, '0.1이 5개와 7개로 개수가 달라요.')],
+      '0.7! 0.1이 7개인 0.7이 더 커요.', '소수 한 자리 수는 0.1이 몇 개인지 세어 비교해요.',
+      A.decimalCompare(5, 7, '0.5 < 0.7', '0.5와 0.7은 5칸과 7칸, 7칸이 더 커요')),
+    S('소수와 분수는 같은 수', '9/10 = <u>0.9</u>',
+      ['10칸 중 9칸을 색칠했어요', ''], ['분수로 9/10, 소수로 0.9', ''], ['둘은 같은 양을 다르게 쓴 거예요', ''],
+      '0.9를 분수로 나타내면?', [O('9/10', true), O('10/9', false, '0.9는 1을 10칸으로 나눈 9칸이에요.'), O('1/9', false, '9칸을 색칠했어요.')],
+      '9/10! 0.9와 9/10은 같은 수예요.', '분수와 소수는 같은 양을 다르게 표현한 거예요.',
+      A.decimalStrip(0, 9, '9/10', '0.9', '0.9 = 9/10, 1에 가까워요'))
+  ] };
+
+  /* ═════════════ 3학년 2학기 ═════════════ */
+
+  /* ───────── 7. 곱셈 (9단계) ───────── */
+  U['m3-7'] = { name: '곱셈', v12: true, steps: [
+    S('(세 자리 수) × (한 자리 수)', '213 × 3 = 600 + 30 + 9 = <u>639</u>',
+      ['213을 200, 10, 3으로 나눠요', '200 × 3 = 600'], ['10 × 3 = 30, 3 × 3 = 9', ''], ['600 + 30 + 9 = 639', '올림 없음'],
+      '213 × 3의 답은 얼마일까요?', [O('639', true), O('619', false, '10×3=30을 빠뜨리면 안 돼요.'), O('659', false, '3×3=9, 10×3=30이에요.')],
+      '639! 백·십·일로 나눠 곱하고 더했어요.', '세 자리 수 곱셈도 자리별로 나누면 쉬워요.',
+      A.partialSplit(213, 3, [{ a: 200, p: 600 }, { a: 10, p: 30 }, { a: 3, p: 9 }], 639, '200×3=600, 10×3=30, 3×3=9 → 639')),
+    S('(세 자리 수) × (한 자리 수) 올림', '324 × 3 = <u>972</u>',
+      ['일: 4 × 3 = 12 → 2 쓰고 올림 1', ''], ['십: 2 × 3 = 6, 6 + 1 = 7', ''], ['백: 3 × 3 = 9 → 972', ''],
+      '324 × 3의 답은 얼마일까요?', [O('972', true), O('962', false, '일의 자리 4×3=12에서 올린 1을 십의 자리에 더해 7이 돼요.'), O('9720', false, '324×3은 1000보다 작아요.')],
+      '972! 일의 자리에서 올린 1을 십의 자리에 더했어요.', '세 자리 곱셈도 일의 자리부터 차례로 올려요.',
+      A.columnMul(324, 3, 972, [{ from: 0, v: 1 }], '일: 4×3=12 → 2 쓰고 1 올림')),
+    S('두 번 올림하는 (세 자리 수) × (한 자리 수)', '478 × 6 = <u>2868</u>',
+      ['일: 8 × 6 = 48 → 8 쓰고 4 올림', ''], ['십: 7×6=42, +4=46 → 6 쓰고 4 올림', ''], ['백: 4 × 6 = 24, 24 + 4 = 28 → 2868', ''],
+      '478 × 6의 답은 얼마일까요?', [O('2868', true), O('2862', false, '일의 자리 8×6=48에서 4를 올려 십의 자리 42+4=46이에요.'), O('2848', false, '십의 자리 42+4=46에서 다시 4를 올려요.')],
+      '2868! 일에서 4, 십에서 4를 올려 두 번 올림했어요.', '올린 수를 잊지 말고 윗자리 계산에 꼭 더해요.',
+      A.columnMul(478, 6, 2868, [{ from: 0, v: 4 }, { from: 1, v: 4 }], '일: 48 → 4 올림, 십: 46 → 4 올림')),
+    S('(몇십) × (몇십)', '30 × 20 = 3 × 2 = 6 → <u>600</u>',
+      ['30은 3×10, 20은 2×10', '0이 각각 하나씩'], ['3 × 2 = 6', ''], ['0이 모두 2개 붙어 600', ''],
+      '30 × 20의 답은 얼마일까요?', [O('60', false, '0이 하나 더 붙어야 해요. 30과 20에 각각 0이 하나씩 있어요.'), O('600', true), O('6000', false, '0은 모두 2개예요.')],
+      '600! 3×2=6 뒤에 0을 두 개 붙여요.', '몇십 × 몇십은 0을 빼고 곱한 뒤 0을 모두 붙여요.',
+      A.zeroMul(30, 20, 600, 2, '3×2=6 뒤에 0이 2개 붙어요')),
+    S('(몇십) × (몇십) 연습', '40 × 50 = 4 × 5 = 20 → <u>2000</u>',
+      ['40은 4×10, 50은 5×10', ''], ['4 × 5 = 20', ''], ['20 뒤에 0이 2개 → 2000', ''],
+      '40 × 50의 답은 얼마일까요?', [O('200', false, '4×5=20 뒤에 0이 두 개 붙어 2000이에요.'), O('2000', true), O('20000', false, '0은 2개만 붙여요.')],
+      '2000! 4×5=20 뒤에 0을 두 개 붙였어요.', '0의 개수를 세어 붙이면 실수를 줄일 수 있어요.',
+      A.zeroMul(40, 50, 2000, 2, '4×5=20 뒤에 0이 2개 붙어 2000')),
+    S('(두 자리 수) × (두 자리 수) 원리', '23 × 14 = 92 + 230 = <u>322</u>',
+      ['23 × 4 = 92', '일의 자리 4를 곱해요'], ['23 × 10 = 230', '십의 자리 1은 10을 뜻해요'], ['92 + 230 = 322', ''],
+      '23 × 14의 답은 얼마일까요?', [O('322', true), O('292', false, '23×10=230을 더해야 해요.'), O('3220', false, '23×14는 1000보다 작아요.')],
+      '322! 14를 10과 4로 나눠 두 번 곱했어요.', '두 자리 수끼리 곱할 때는 십의 자리를 10으로 생각해요.',
+      A.mulTwoRow(23, 14, 92, 230, 322, '23×4=92, 23×10=230 → 322')),
+    S('세로셈 두 줄로 계산 ①', '24 × 12 = 48 + 240 = <u>288</u>',
+      ['24 × 2 = 48', '일의 자리 곱'], ['24 × 10 = 240', '십의 자리 곱, 자리를 맞춰요'], ['48 + 240 = 288', ''],
+      '24 × 12의 답은 얼마일까요?', [O('288', true), O('268', false, '24×10=240을 더하면 288이에요.'), O('2880', false, '24×12는 1000보다 작아요.')],
+      '288! 두 줄의 부분곱을 자리를 맞춰 더했어요.', '두 번째 줄은 24×10이므로 0이 하나 붙은 자리부터 시작해요.',
+      A.mulTwoRow(24, 12, 48, 240, 288, '24×2=48, 24×10=240 → 288')),
+    S('세로셈 두 줄로 계산 ②', '45 × 23 = 135 + 900 = <u>1035</u>',
+      ['45 × 3 = 135', ''], ['45 × 20 = 900', '십의 자리 2는 20'], ['135 + 900 = 1035', ''],
+      '45 × 23의 답은 얼마일까요?', [O('1035', true), O('1035개', false, '숫자만 써 주세요.'), O('945', false, '45×20=900을 더해야 해요.')],
+      '1035! 45×3=135, 45×20=900을 더했어요.', '두 번째 부분곱이 900처럼 커지면 자리를 맞춰 쓰는 것이 중요해요.',
+      A.mulTwoRow(45, 23, 135, 900, 1035, '45×3=135, 45×20=900 → 1035')),
+    S('곱하는 순서를 바꿔 검산', '24 × 12 = 12 × 24 = <u>288</u>',
+      ['곱하는 순서를 바꿔도 결과는 같아요', ''], ['24 × 12 = 288', ''], ['12 × 24 = 288 → 검산 성공!', ''],
+      '24 × 12의 답을 12 × 24로 검산한 결과는?', [O('288로 같아요', true), O('다르게 나와요', false, '곱하는 순서를 바꿔도 결과는 같아요.'), O('240으로 나와요', false, '12×24=288이에요.')],
+      '288! 곱하는 순서를 바꿔도 같은 답이 나와요.', '큰 수 곱셈은 순서를 바꿔 다시 계산해 검산할 수 있어요.',
+      A.commutative(24, 12, 288, '24×12와 12×24, 순서를 바꿔도 288로 같아요'))
+  ] };
+
+  /* ───────── 8. 나눗셈 (10단계) ───────── */
+  U['m3-8'] = { name: '나눗셈', v12: true, steps: [
+    S('내림이 없는 (두 자리) ÷ (한 자리)', '48 ÷ 4 = <u>12</u>',
+      ['십의 자리: 4 ÷ 4 = 1', ''], ['일의 자리: 8 ÷ 4 = 2', ''], ['몫 12, 검산 4 × 12 = 48', ''],
+      '48 ÷ 4의 몫은 얼마일까요?', [O('12', true), O('11', false, '일의 자리 8÷4=2예요.'), O('22', false, '십의 자리 4÷4=1, 일의 자리 8÷4=2예요.')],
+      '12! 십의 자리부터 차례로 나눴어요.', '십의 자리부터 나누고 내려온 수를 이어서 나눠요.',
+      A.divColumn(48, 4, 12, 0, '4 × 12 = 48로 검산')),
+    S('내림이 있는 (두 자리) ÷ (한 자리)', '52 ÷ 4 = <u>13</u>',
+      ['십의 자리: 5 ÷ 4 = 1 … 1', '나머지 1을 십의 자리에'], ['1과 내려온 2로 12 ÷ 4 = 3', ''], ['몫 13, 검산 4 × 13 = 52', ''],
+      '52 ÷ 4의 몫은 얼마일까요?', [O('13', true), O('12', false, '5÷4=1…1, 12÷4=3이라 몫은 13이에요.'), O('18', false, '1과 2를 12로 만들어 4로 나눠요.')],
+      '13! 십의 자리에서 남은 1을 내려온 2와 합쳐 12 ÷ 4 = 3이에요.', '십의 자리에서 남은 수를 일의 자리와 합쳐 다시 나눠요.',
+      A.divColumn(52, 4, 13, 0, '5÷4=1…1, 12÷4=3 → 13')),
+    S('나머지가 있는 나눗셈', '13 ÷ 4 = <u>3 … 1</u>',
+      ['13개를 4명에게 똑같이 나눠요', ''], ['한 명에 3개씩 받고 1개가 남아요', ''], ['13 ÷ 4 = 3 … 1', ''],
+      '사탕 13개를 4명에게 똑같이 나누면?', [O('3개씩, 1개 남음', true), O('3개씩, 2개 남음', false, '4×3=12, 13−12=1개 남아요.'), O('4개씩, 1개 남음', false, '4×4=16이라 13개로는 4개씩 못 나눠요.')],
+      '3개씩 받고 1개가 남아요! 13 ÷ 4 = 3 … 1이에요.', '남는 수를 나머지라고 하고 … 뒤에 써요.',
+      A.shareInto(13, 4, 3, 1, '13 ÷ 4 = 3 … 1', '사탕 13개를 4명에게 똑같이 나눠요')),
+    S('나머지는 나누는 수보다 작아야 해요', '17 ÷ 5 = 3 … 2에서 <u>2 < 5</u>',
+      ['17개를 5개씩 묶으면 3묶음', ''], ['3 × 5 = 15, 17 − 15 = 2개 남아요', ''], ['나머지 2 < 나누는 수 5', '더 묶을 수 없어요'],
+      '17 ÷ 5의 나머지는 얼마일까요?', [O('1개', false, '5×3=15, 17−15=2개 남아요.'), O('2개', true), O('5개', false, '나머지는 나누는 수 5보다 작아야 해요.')],
+      '2개! 나머지 2는 나누는 수 5보다 작아요.', '나머지가 나누는 수보다 크거나 같으면 한 묶음 더 만들 수 있어요.',
+      A.remainderScene(17, 5, 3, 2, '나머지 2는 나누는 수 5보다 작아요')),
+    S('검산식 세우기', '4 × 3 + 1 = <u>13</u>',
+      ['나누는 수 × 몫 + 나머지', '4 × 3 + 1'], ['4 × 3 = 12, 12 + 1 = 13', ''], ['처음 수 13과 같으면 검산 성공!', ''],
+      '13 ÷ 4 = 3 … 1의 검산식은?', [O('4 × 3 + 1 = 13', true), O('4 × 3 − 1 = 11', false, '나머지는 더해야 해요.'), O('3 × 4 + 13 = 25', false, '나머지 1을 더해 처음 수 13이 나와야 해요.')],
+      '4 × 3 + 1 = 13! 나머지를 빼먹지 말고 더해요.', '나머지가 있는 나눗셈의 검산: 나누는 수 × 몫 + 나머지 = 나누어지는 수.',
+      A.checkFormula(['4 × 3', '+ 1'], [''], 13, '나누는 수 × 몫 + 나머지 = 13', '나머지가 있는 나눗셈의 검산식')),
+    S('(두 자리) ÷ (한 자리) 나머지', '47 ÷ 5 = <u>9 … 2</u>',
+      ['5 × 9 = 45', ''], ['47 − 45 = 2', ''], ['몫 9, 나머지 2, 검산 5 × 9 + 2 = 47', ''],
+      '47 ÷ 5의 몫과 나머지는?', [O('9…2', true), O('8…7', false, '5×9=45, 47−45=2예요. 나머지가 5보다 작아야 해요.'), O('9…1', false, '47−45=2예요.')],
+      '9 … 2! 검산 5×9+2=47도 맞아요.', '몫을 정한 뒤 곱해서 뺀 나머지가 나누는 수보다 작은지 확인해요.',
+      A.divColumn(47, 5, 9, 2, '5×9=45, 45+2=47 → 검산 성공')),
+    S('내림이 없는 (세 자리) ÷ (한 자리)', '369 ÷ 3 = <u>123</u>',
+      ['백의 자리 3 ÷ 3 = 1', ''], ['십의 자리 6 ÷ 3 = 2', ''], ['일의 자리 9 ÷ 3 = 3 → 123', ''],
+      '369 ÷ 3의 몫은 얼마일까요?', [O('123', true), O('122', false, '일의 자리 9÷3=3이에요.'), O('133', false, '십의 자리 6÷3=2예요.')],
+      '123! 세 자리도 앞자리부터 차례로 나눠요.', '세 자리 나눗셈도 높은 자리부터 차례대로 나눠요.',
+      A.divColumn(369, 3, 123, 0, '3 × 123 = 369로 검산')),
+    S('내림이 있는 (세 자리) ÷ (한 자리)', '425 ÷ 5 = <u>85</u>',
+      ['백의 자리 4는 5로 나눌 수 없어요', '앞의 두 자리 42부터'], ['42 ÷ 5 = 8 … 2', ''], ['내려온 5로 25 ÷ 5 = 5 → 몫 85', ''],
+      '425 ÷ 5의 몫은 얼마일까요?', [O('85', true), O('80', false, '25÷5=5까지 해야 해요.'), O('805', false, '42÷5=8, 25÷5=5라 85예요.')],
+      '85! 백의 자리가 작으면 앞 두 자리부터 나눠요.', '나눌 수 없는 높은 자리는 다음 자리와 합쳐서 생각해요.',
+      A.divColumn(425, 5, 85, 0, '42÷5=8…2, 25÷5=5 → 85')),
+    S('(세 자리) ÷ (한 자리) 나머지', '437 ÷ 3 = <u>145 … 2</u>',
+      ['4 ÷ 3 = 1 … 1', ''], ['13 ÷ 3 = 4 … 1', ''], ['17 ÷ 3 = 5 … 2 → 145 … 2', '검산 3 × 145 + 2 = 437'],
+      '437 ÷ 3의 몫과 나머지는?', [O('145…2', true), O('145…1', false, '마지막 17÷3=5…2예요.'), O('144…5', false, '나머지가 나누는 수 3보다 작아야 해요.')],
+      '145 … 2! 3×145+2=437로 검산해요.', '나머지는 반드시 나누는 수보다 작아야 해요.',
+      A.divColumn(437, 3, 145, 2, '4÷3=1…1, 13÷3=4…1, 17÷3=5…2')),
+    S('생활 문제로 마무리', '공책 95장을 4명에게 똑같이 → <u>23장씩, 3장 남음</u>',
+      ['95 ÷ 4를 세로셈으로 계산해요', ''], ['한 명에 23장씩, 3장이 남아요', '23 × 4 = 92'], ['검산: 4 × 23 + 3 = 95 ✓', ''],
+      '공책 95장을 4명에게 똑같이 나누면?', [O('23장씩, 3장 남음', true), O('23장씩, 1장 남음', false, '4×23=92, 95−92=3장 남아요.'), O('24장씩, 1장 남음', false, '4×24=96이라 95장으로는 부족해요.')],
+      '23장씩 받고 3장이 남아요!', '생활 문제의 답도 검산식으로 확인해요.',
+      A.divColumn(95, 4, 23, 3, '4×23+3=95, 23장씩 3장 남아요'))
+  ] };
+
+  /* ───────── 9. 원 (8단계) ───────── */
+  U['m3-9'] = { name: '원', v12: true, steps: [
+    S('원의 중심', '원의 한가운데 점 = <u>중심</u>',
+      ['원의 한가운데 점이 중심이에요', ''], ['중심에서 원 위까지 거리는 어느 방향이나 같아요', ''], ['그래서 동그랗게 굴러가요', ''],
+      '원의 한가운데 점을 무엇이라고 할까요?', [O('중심', true), O('반지름', false, '반지름은 중심에서 원 위까지 이은 선분이에요.'), O('지름', false, '지름은 중심을 지나는 선분이에요.')],
+      '중심! 원의 한가운데 있는 점이에요.', '중심은 원 위의 점이 아니라 원 안의 한가운데 점이에요.',
+      A.circleScene('center')),
+    S('반지름 알아보기', '중심에서 원 위까지 이은 선분 = <u>반지름</u>',
+      ['중심에서 시작해 원 위에서 끝나요', ''], ['한 원의 반지름은 모두 길이가 같아요', ''], ['반지름을 알면 원의 크기를 알 수 있어요', ''],
+      '중심에서 원 위의 한 점까지 이은 선분은?', [O('반지름', true), O('지름', false, '지름은 원 위의 두 점을 지나며 중심을 통과해요.'), O('중심', false, '중심은 점이에요.')],
+      '반지름! 중심에서 원 위까지 이은 선분이에요.', '반지름은 반드시 중심에서 시작해야 해요.',
+      A.circleScene('radius')),
+    S('지름 알아보기', '원 위 두 점을 지나며 중심을 통과하는 선분 = <u>지름</u>',
+      ['원 위의 두 점을 이어요', ''], ['반드시 중심을 지나야 해요', ''], ['지름은 반지름 두 개와 같아요', ''],
+      '원 위의 두 점을 지나며 중심을 지나는 선분은?', [O('지름', true), O('반지름', false, '반지름은 중심에서 원 위의 한 점까지예요.'), O('중심', false, '중심은 점이에요.')],
+      '지름! 중심을 꼭 지나야 지름이에요.', '중심을 지나지 않으면 그냥 긴 선분이지 지름이 아니에요.',
+      A.circleScene('diameter')),
+    S('지름 = 반지름 × 2', '반지름 4cm → 지름 = 4 × 2 = <u>8cm</u>',
+      ['지름은 반지름 두 개가 이어진 거예요', ''], ['반지름 4cm이면 4 + 4 = 8cm', ''], ['지름 = 반지름 × 2', ''],
+      '반지름이 4cm인 원의 지름은?', [O('4cm', false, '지름은 반지름의 2배예요.'), O('8cm', true), O('2cm', false, '4 ÷ 2가 아니라 4 × 2예요.')],
+      '8cm! 지름은 반지름의 2배예요.', '지름 = 반지름 × 2, 반지름 = 지름 ÷ 2를 기억해요.',
+      A.circleScene('diamCalc')),
+    S('반지름 = 지름 ÷ 2', '지름 10cm → 반지름 = 10 ÷ 2 = <u>5cm</u>',
+      ['지름의 절반이 반지름이에요', ''], ['10cm를 2로 나눠요', ''], ['10 ÷ 2 = 5cm', ''],
+      '지름이 10cm인 원의 반지름은?', [O('5cm', true), O('20cm', false, '지름은 반지름의 2배이므로 반지름은 지름의 절반이에요.'), O('10cm', false, '반지름은 지름의 절반이에요.')],
+      '5cm! 10 ÷ 2 = 5cm예요.', '지름을 알면 2로 나눠 반지름을 구해요.',
+      A.circleScene('radiusCalc')),
+    S('컴퍼스로 원 그리기', '바늘은 중심에, 벌린 만큼은 <u>반지름</u>',
+      ['컴퍼스의 바늘을 중심에 꽂아요', ''], ['원의 크기만큼 벌려요', '벌린 만큼 = 반지름'], ['한 바퀴 돌리면 원이 그려져요', ''],
+      '컴퍼스를 벌린 만큼은 원의 무엇과 같을까요?', [O('반지름', true), O('지름', false, '컴퍼스는 중심에서 원 위까지 벌려요. 그게 반지름이에요.'), O('중심', false, '중심은 바늘이 꽂히는 점이에요.')],
+      '반지름! 컴퍼스를 벌린 만큼이 반지름이에요.', '컴퍼스를 돌릴 때 바늘이 움직이면 원이 흔들려요.',
+      A.circleScene('compass')),
+    S('원의 성질: 반지름은 모두 같아요', '한 원에서 반지름은 방향이 달라도 <u>모두 같아요</u>',
+      ['중심에서 원 위의 어디로 재도 같은 거리', ''], ['똑같은 반지름을 여러 개 그을 수 있어요', ''], ['그래서 어느 방향으로 돌려도 똑같아요', ''],
+      '한 원에서 반지름의 길이는 모두 같을까요?', [O('모두 같아요', true), O('방향마다 달라요', false, '중심에서 원 위까지 거리는 어느 방향이나 같아요.'), O('반만 같아요', false, '어느 방향으로 그어도 모두 같아요.')],
+      '모두 같아요! 그래서 원은 어디서나 똑같이 둥글어요.', '원은 중심에서 같은 거리에 있는 점들을 모은 도형이에요.',
+      A.circleScene('equal')),
+    S('동그라미를 접어 중심 찾기', '반으로 접으면 접은 선이 <u>중심</u>을 지나요',
+      ['동그라미를 반으로 접어요', ''], ['접은 선이 중심을 지나요', ''], ['두 번 접으면 중심을 더 정확히 찾아요', ''],
+      '동그라미를 반으로 접은 선은 원의 어느 점을 지날까요?', [O('중심', true), O('꼭짓점', false, '원에는 꼭짓점이 없어요.'), O('변', false, '원에는 곧은 변이 없어요.')],
+      '중심! 접은 선은 원의 지름이고 중심을 지나요.', '원의 중심은 두 번 접은 선이 만나는 점이에요.',
+      A.circleScene('fold'))
+  ] };
+
+  /* ───────── 10. 들이와 무게 (10단계) ───────── */
+  U['m3-10'] = { name: '들이와 무게', v12: true, steps: [
+    S('들이와 1L', '들이 = 그릇에 담기는 양, <u>1L = 1000mL</u>',
+      ['들이는 액체가 담기는 양이에요', ''], ['1L는 우유 한 팩 정도의 양', ''], ['1L = 1000mL', ''],
+      '1L는 몇 mL일까요?', [O('100mL', false, '1L는 1000mL예요.'), O('1000mL', true), O('500mL', false, '500mL 두 개가 1L예요.')],
+      '1000mL! 1L = 1000mL예요.', '들이의 큰 단위 L와 작은 단위 mL는 1000씩 묶여 있어요.',
+      A.capacityScene('liter')),
+    S('500mL 두 개가 1L', '500mL + 500mL = <u>1L</u>',
+      ['1L를 1000칸으로 나눈 하나가 1mL', ''], ['500mL는 1L의 절반', ''], ['500mL 두 개를 모으면 1000mL = 1L', ''],
+      '500mL를 두 개 모으면 얼마일까요?', [O('1L', true), O('500mL', false, '500 + 500 = 1000mL예요.'), O('2L', false, '500 + 500 = 1000mL = 1L예요.')],
+      '1L! 500 + 500 = 1000mL = 1L예요.', '500mL 컵 두 개로 1L를 채울 수 있어요.',
+      A.capacityScene('ml')),
+    S('L를 mL로 바꾸기', '2L = <u>2000mL</u>',
+      ['1L = 1000mL', ''], ['2L는 1000mL가 2개', ''], ['2 × 1000 = 2000mL', ''],
+      '2L는 몇 mL일까요?', [O('200mL', false, '1L=1000mL이므로 2L=2000mL예요.'), O('2000mL', true), O('1000mL', false, '2L는 1L의 2배예요.')],
+      '2000mL! 2 × 1000 = 2000mL예요.', 'L를 mL로 바꿀 때는 1000을 곱해요.',
+      A.unitConvert(2, 'L', 2000, 'mL', null, null, '×1000', '1L=1000mL → 2L=2000mL', '2L는 몇 mL일까요?')),
+    S('mL를 L와 mL로 나타내기', '1500mL = <u>1L 500mL</u>',
+      ['1000mL가 모이면 1L', ''], ['1500mL = 1000mL + 500mL', ''], ['1500mL = 1L 500mL', ''],
+      '1500mL는 몇 L 몇 mL일까요?', [O('1L 500mL', true), O('15L', false, '1000mL가 1L예요.'), O('1L 50mL', false, '500mL가 남아요.')],
+      '1L 500mL! 1000mL가 1L, 500mL가 남아요.', 'mL가 1000을 넘으면 L로 바꿔요.',
+      A.unitConvert(1500, 'mL', 1, 'L', 500, 'mL', '1000mL=1L', '1000mL가 1L, 1500mL = 1L 500mL', '1500mL는 얼마일까요?')),
+    S('들이의 덧셈 받아올림', '2L 300mL + 800mL = <u>3L 100mL</u>',
+      ['mL끼리 더해요: 300 + 800 = 1100mL', ''], ['1000mL = 1L → 1L 100mL', ''], ['2L + 1L 100mL = 3L 100mL', ''],
+      '2L 300mL + 800mL는 몇 L 몇 mL일까요?', [O('3L 100mL', true), O('2L 1100mL', false, '1000mL를 1L로 바꿔야 해요.'), O('3L 10mL', false, '1100mL = 1L 100mL예요.')],
+      '3L 100mL! 1100mL를 1L 100mL로 바꿨어요.', 'mL의 합이 1000을 넘으면 1L를 올려요.',
+      A.capacityScene('calcAdd', { aL: 2, aMl: 300, bMl: 800, rL: 3, rMl: 100 })),
+    S('들이의 뺄셈 받아내림', '3L 200mL − 600mL = <u>2L 600mL</u>',
+      ['200mL에서 600mL를 뺄 수 없어요', ''], ['1L를 1000mL로 바꿔 2L 1200mL로', ''], ['1200 − 600 = 600mL → 2L 600mL', ''],
+      '3L 200mL − 600mL는 몇 L 몇 mL일까요?', [O('2L 600mL', true), O('3L 400mL', false, '200−600을 못 해 1L를 1000mL로 바꿔요.'), O('2L 400mL', false, '1200−600=600mL예요.')],
+      '2L 600mL! 1L를 1000mL로 바꿔 뺐어요.', 'mL에서 뺄 수 없으면 1L를 1000mL로 바꿔요.',
+      A.capacityScene('calcSub', { aL: 3, aMl: 200, bMl: 600, rL: 2, rMl: 600 })),
+    S('무게의 단위와 1kg', '1kg = <u>1000g</u>',
+      ['무게는 저울로 재요', ''], ['1kg = 1000g', '500g 두 개가 1kg'], ['아주 무거우면 t(톤)을 써요', ''],
+      '1kg는 몇 g일까요?', [O('100g', false, '1kg=1000g이에요.'), O('1000g', true), O('500g', false, '500g 두 개가 1kg이에요.')],
+      '1000g! 1kg = 1000g이에요.', 'kg과 g은 1000씩 묶여 있어요.',
+      A.weightScene('kg')),
+    S('톤(t) 알아보기', '1t = <u>1000kg</u>',
+      ['아주 무거운 것은 t으로 나타내요', ''], ['1t = 1000kg', ''], ['2t = 2000kg', ''],
+      '1t은 몇 kg일까요?', [O('100kg', false, '1t=1000kg이에요.'), O('1000kg', true), O('10000kg', false, '0이 3개예요.')],
+      '1000kg! 1t = 1000kg이에요.', 't과 kg도 1000씩 묶여 있어요.',
+      A.weightScene('ton')),
+    S('무게의 덧셈 받아올림', '2kg 400g + 900g = <u>3kg 300g</u>',
+      ['g끼리 더해요: 400 + 900 = 1300g', ''], ['1000g = 1kg → 1kg 300g', ''], ['2kg + 1kg 300g = 3kg 300g', ''],
+      '2kg 400g + 900g은 몇 kg 몇 g일까요?', [O('3kg 300g', true), O('2kg 1300g', false, '1000g를 1kg로 바꿔야 해요.'), O('3kg 30g', false, '1300g = 1kg 300g이에요.')],
+      '3kg 300g! 1300g를 1kg 300g으로 바꿨어요.', 'g의 합이 1000을 넘으면 1kg를 올려요.',
+      A.weightScene('calcAdd', { aKg: 2, aG: 400, bG: 900, rKg: 3, rG: 300 })),
+    S('무게의 뺄셈 받아내림', '3kg 200g − 700g = <u>2kg 500g</u>',
+      ['200g에서 700g을 뺄 수 없어요', ''], ['1kg를 1000g로 바꿔 2kg 1200g로', ''], ['1200 − 700 = 500g → 2kg 500g', ''],
+      '3kg 200g − 700g은 몇 kg 몇 g일까요?', [O('2kg 500g', true), O('3kg 500g', false, '200−700을 못 해 1kg를 빌려 와요.'), O('2kg 300g', false, '1200−700=500g이에요.')],
+      '2kg 500g! 1kg를 1000g로 바꿔 뺐어요.', 'g에서 뺄 수 없으면 1kg를 1000g로 바꿔요.',
+      A.weightScene('calcSub', { aKg: 3, aG: 200, bG: 700, rKg: 2, rG: 500 }))
+  ] };
+
+  /* ───────── 11. 분수 (10단계) ───────── */
+  U['m3-11'] = { name: '분수', v12: true, steps: [
+    S('전체의 분수만큼 구하기', '12개의 2/3 → 12 ÷ 3 = 4, 4 × 2 = <u>8개</u>',
+      ['전체 12개를 3등분해요', '한 묶음에 4개'], ['그중 2묶음을 가져요', '4 × 2 = 8개'], ['12개의 2/3는 8개', ''],
+      '구슬 12개의 2/3는 몇 개일까요?', [O('8개', true), O('4개', false, '1/3이 4개, 2/3는 그 두 배예요.'), O('6개', false, '12÷3=4, 4×2=8개예요.')],
+      '8개! 먼저 전체를 3등분하고, 그중 2묶음을 셉니다.', '전체의 분수만큼: 전체 ÷ 분모 → 한 묶음, × 분자 → 원하는 양.',
+      A.fracOfWhole(12, 3, 2, 4, 8, '12÷3=4, 4×2=8개')),
+    S('분수만큼 구하기 ②', '15개의 3/5 → 15 ÷ 5 = 3, 3 × 3 = <u>9개</u>',
+      ['전체 15개를 5등분하면 한 묶음 3개', ''], ['그중 3묶음이에요', '3 × 3 = 9개'], ['15개의 3/5는 9개', ''],
+      '사탕 15개의 3/5는 몇 개일까요?', [O('9개', true), O('3개', false, '1/5이 3개, 3/5는 9개예요.'), O('5개', false, '15÷5=3, 3×3=9개예요.')],
+      '9개! 15÷5=3개씩 3묶음이니까 9개예요.', '먼저 한 묶음의 크기를 구하고 묶음 수만큼 곱해요.',
+      A.fracOfWhole(15, 5, 3, 3, 9, '15÷5=3, 3×3=9개')),
+    S('진분수 구별하기', '분자 < 분모 → 1보다 작은 분수 = <u>진분수</u>',
+      ['3/4: 분자 3이 분모 4보다 작아요', ''], ['전체 4조각 중 3조각이라 1보다 작아요', ''], ['이런 분수를 진분수라고 해요', ''],
+      '분자가 분모보다 작은 분수는?', [O('진분수', true), O('가분수', false, '가분수는 분자가 분모와 같거나 커요.'), O('대분수', false, '대분수는 자연수와 진분수로 이루어져요.')],
+      '진분수! 3/4처럼 1보다 작은 분수예요.', '진분수는 분자가 분모보다 작아서 1보다 작아요.',
+      A.fracTypeScene('proper')),
+    S('가분수 구별하기', '분자 ≥ 분모 → 1보다 크거나 같은 분수 = <u>가분수</u>',
+      ['5/4: 분자 5가 분모 4보다 커요', ''], ['4/4=1이고 1/4이 더 있어 1보다 커요', ''], ['분자가 분모와 같아도 가분수', '4/4도 가분수'],
+      '분자가 분모와 같거나 큰 분수는?', [O('가분수', true), O('진분수', false, '진분수는 분자가 분모보다 작아요.'), O('단위분수', false, '단위분수는 분자가 1인 분수예요.')],
+      '가분수! 5/4처럼 1보다 크거나 같은 분수예요.', '분자가 분모와 같거나 크면 가분수예요.',
+      A.fracTypeScene('improper')),
+    S('대분수 구별하기', '자연수 + 진분수 = <u>대분수</u>',
+      ['1과 1/4은 자연수 1과 진분수 1/4', ''], ['이렇게 쓴 분수를 대분수라고 해요', ''], ['1과 1/4은 1 + 1/4', ''],
+      '자연수와 진분수로 이루어진 분수는?', [O('대분수', true), O('진분수', false, '진분수는 1보다 작은 분수예요.'), O('가분수', false, '가분수는 분자가 분모보다 크거나 같아요.')],
+      '대분수! 자연수와 진분수가 함께 있는 분수예요.', '대분수는 자연수 부분과 분수 부분을 함께 쓴 것이에요.',
+      A.fracTypeScene('mixed')),
+    S('대분수를 가분수로 바꾸기', '2와 1/3 → 2 × 3 + 1 = <u>7/3</u>',
+      ['2는 3/3이 두 번, 즉 6/3', ''], ['6/3 + 1/3 = 7/3', ''], ['자연수 × 분모 + 분자를 분자에 써요', '분모는 그대로 3'],
+      '2와 1/3을 가분수로 바꾸면?', [O('7/3', true), O('5/3', false, '2×3+1=7이에요.'), O('6/3', false, '1/3을 더해야 해요.')],
+      '7/3! 2 × 3 + 1 = 7을 분자에 쓰고 분모는 3 그대로예요.', '대분수 → 가분수: 자연수 × 분모 + 분자를 분자에 써요.',
+      A.mixedScene('toImproper', 2, 3, 1, 7, '2와 1/3 = 7/3')),
+    S('가분수를 대분수로 바꾸기', '7/3 → 7 ÷ 3 = 2 … 1 → <u>2와 1/3</u>',
+      ['분자를 분모로 나눠요: 7 ÷ 3', ''], ['몫 2는 자연수, 나머지 1은 분자', '분모는 3 그대로'], ['그래서 7/3 = 2와 1/3', ''],
+      '7/3을 대분수로 바꾸면?', [O('2와 1/3', true), O('2와 2/3', false, '7÷3=2…1이라 나머지가 1이에요.'), O('3과 1/3', false, '7÷3의 몫은 2예요.')],
+      '2와 1/3! 몫은 자연수, 나머지는 분자로 써요.', '가분수 → 대분수: 분자를 분모로 나눠 몫과 나머지를 이용해요.',
+      A.mixedScene('toMixed', 2, 3, 1, 7, '7/3 = 2와 1/3')),
+    S('분모가 같은 분수의 크기 비교', '3/5 < <u>4/5</u>',
+      ['분모가 같으면 조각의 크기가 같아요', ''], ['분자가 큰 쪽이 조각을 더 많이 가져요', ''], ['3/5 < 4/5', ''],
+      '3/5와 4/5 중 더 큰 분수는?', [O('3/5', false, '분모가 같으면 분자가 큰 쪽이 커요.'), O('4/5', true), O('같아요', false, '분자가 3과 4로 달라요.')],
+      '4/5! 분모가 같으면 분자가 큰 쪽이 커요.', '분모가 같을 때는 분자만 비교해요.',
+      A.fracCompareSame(5, 3, 4, '3/5 < 4/5', '분모가 같으면 분자가 큰 4/5가 커요')),
+    S('가분수와 자연수 크기 비교', '8/4 = <u>2</u>, 7/4 < 2',
+      ['8/4는 4/4가 두 개 → 8 ÷ 4 = 2', ''], ['7/4 = 1과 3/4', '2보다 작아요'], ['그래서 7/4 < 8/4 = 2', ''],
+      '8/4는 얼마일까요?', [O('2', true), O('4', false, '8÷4=2예요.'), O('1', false, '8÷4=2예요.')],
+      '2! 8/4 = 8 ÷ 4 = 2예요.', '분자를 분모로 나누면 가분수가 몇인지 알 수 있어요.',
+      A.fracCompareSame(4, 7, 8, '7/4 < 8/4 = 2', '7/4는 1과 3/4, 8/4는 2예요')),
+    S('생활 문제: 피자 조각 세기', '1/4조각 7개 = 7/4 = <u>1판 3/4</u>',
+      ['1/4조각이 7개면 7/4', ''], ['7 ÷ 4 = 1 … 3', '1판이 되고 3조각 남아요'], ['그래서 1판 3/4', ''],
+      '1/4조각 피자 7개는 몇 판일까요?', [O('1판 3/4', true), O('1판 1/4', false, '7÷4=1…3이라 3조각이 남아요.'), O('2판 1/4', false, '7÷4의 몫은 1이에요.')],
+      '1판 3/4! 7/4 = 1과 3/4이에요.', '가분수를 대분수로 바꾸면 몇 판인지 한눈에 보여요.',
+      A.mixedScene('toMixed', 1, 4, 3, 7, '7/4 = 1과 3/4'))
+  ] };
+
+  /* ───────── 12. 자료의 정리 · 그림그래프 (8단계) ───────── */
+  U['m3-12'] = { name: '자료의 정리 · 그림그래프', v12: true, steps: [
+    S('그림그래프의 약속', '큰 그림 1개 = <u>10개</u>, 작은 그림 1개 = <u>1개</u>',
+      ['그림 하나가 몇을 나타내는지 약속해요', ''], ['큰 그림은 10, 작은 그림은 1', ''], ['그림 수 × 1개가 나타내는 수 = 실제 수', ''],
+      '그림그래프에서 큰 그림 1개가 나타내는 수는?', [O('10개', true), O('1개', false, '작은 그림 1개가 1개예요.'), O('100개', false, '큰 그림 1개는 10개예요.')],
+      '10개! 큰 그림 1개는 10을 나타내요.', '그림그래프는 그림 하나의 값을 먼저 확인하는 것이 시작이에요.',
+      A.pictoRule(10, 1)),
+    S('큰 그림 읽기', '큰 그림 3개 = 10 × 3 = <u>30권</u>',
+      ['큰 그림 1개 = 10권', ''], ['3개면 10씩 세 번 뛰어요', '10, 20, 30'], ['그래서 30권', ''],
+      '큰 그림 3개가 나타내는 수는?', [O('30권', true), O('3권', false, '큰 그림 1개가 10권이에요.'), O('13권', false, '10 + 3이 아니라 10 × 3이에요.')],
+      '30권! 큰 그림 수 × 10을 해요.', '큰 그림은 10씩 뛰어 세면 편해요.',
+      A.pictoChart([{ name: '도서', value: 30, color: '#E8893A' }], '권', 'big')),
+    S('작은 그림까지 함께 읽기', '큰 2개=20, 작은 4개=4 → <u>24권</u>',
+      ['큰 그림 2개 → 20권', ''], ['작은 그림 4개 → 4권', ''], ['20 + 4 = 24권', ''],
+      '큰 그림 2개, 작은 그림 4개가 나타내는 수는?', [O('24권', true), O('14권', false, '큰 그림 2개는 20권, 작은 4개는 4권이에요.'), O('42권', false, '큰 그림부터 10씩 세요.')],
+      '24권! 큰 그림 20에 작은 그림 4를 더해요.', '큰 그림과 작은 그림을 나눠 세고 더해요.',
+      A.pictoChart([{ name: '도서', value: 24, color: '#E8893A' }], '권', 'small')),
+    S('그림그래프로 나타내기', '37권 = 큰 그림 3개 + 작은 그림 7개',
+      ['37은 10이 3개, 1이 7개', ''], ['큰 그림 3개를 그려요', '30권'], ['작은 그림 7개를 더 그려요', '7권 → 모두 37권'],
+      '37권을 그림그래프로 나타내려면?', [O('큰 3개, 작은 7개', true), O('큰 7개, 작은 3개', false, '10이 3개, 1이 7개예요.'), O('큰 3개, 작은 4개', false, '30 + 4 = 34라 3개가 부족해요.')],
+      '큰 그림 3개, 작은 그림 7개! 37 = 30 + 7이에요.', '수를 십의 자리와 일의 자리로 나눠 그림그래프로 그려요.',
+      A.pictoChart([{ name: '도서', value: 37, color: '#E8893A' }], '권', 'draw')),
+    S('두 그림그래프 비교하기', '42명과 28명의 차이 → 42 − 28 = <u>14명</u>',
+      ['4반 42명, 3반 28명', ''], ['큰 수에서 작은 수를 빼요', '42 − 28'], ['차이는 14명', ''],
+      '4반 42명과 3반 28명의 차이는?', [O('14명', true), O('70명', false, '차이는 빼기로 구해요.'), O('16명', false, '42−28=14예요.')],
+      '14명! 42 − 28 = 14명이에요.', '차이는 큰 수에서 작은 수를 빼서 구해요.',
+      A.pictoCompare(42, 28, 14, '명', '4반이 3반보다 14명 더 많아요', '4반', '3반')),
+    S('그림그래프의 합계', '24 + 31 + 18 = <u>73명</u>',
+      ['1반 24명, 2반 31명, 3반 18명', ''], ['24 + 31 = 55', ''], ['55 + 18 = 73명', ''],
+      '세 반 학생 수를 모두 합하면?', [O('73명', true), O('63명', false, '24+31=55, 55+18=73이에요.'), O('83명', false, '다시 차례로 더해 보세요.')],
+      '73명! 24 + 31 + 18 = 73명이에요.', '여러 수는 앞에서부터 차례로 더해요.',
+      A.pictoSum([{ name: '1반', value: 24 }, { name: '2반', value: 31 }, { name: '3반', value: 18 }], 73, '명')),
+    S('가장 많은 것과 적은 것', '가장 많은 사과 42개, 가장 적은 감 19개',
+      ['줄이 길수록 수가 많아요', ''], ['사과 줄이 가장 길어요 → 42개', ''], ['감 줄이 가장 짧아요 → 19개', ''],
+      '그림그래프에서 가장 많은 과일은?', [O('사과', true), O('배', false, '배는 28개로 사과보다 적어요.'), O('감', false, '감은 19개로 가장 적어요.')],
+      '사과! 줄이 가장 길면 수가 가장 많아요.', '그림그래프에서는 줄의 길이를 비교해 가장 많은 것과 적은 것을 찾아요.',
+      A.pictoChart([{ name: '사과', value: 42, color: '#E8893A' }, { name: '배', value: 28, color: '#2F9E8F' }, { name: '감', value: 19, color: '#8B63C7' }], '개', 'most')),
+    S('자료 정리 순서', '조사 → 표 → <u>그림그래프</u>',
+      ['무엇을 조사할지 정하고 조사해요', ''], ['조사한 결과를 표로 정리해요', ''], ['표를 그림그래프로 나타내면 한눈에 보여요', ''],
+      '자료를 그림그래프로 정리하는 올바른 순서는?', [O('조사 → 표 → 그림그래프', true), O('표 → 조사 → 그림그래프', false, '먼저 조사한 뒤 표로 정리해요.'), O('그림그래프 → 표 → 조사', false, '조사가 가장 먼저예요.')],
+      '조사 → 표 → 그림그래프! 순서대로 정리해요.', '그림그래프에는 그림 1개가 몇을 나타내는지 꼭 적어요.',
+      A.pictoProcess())
+  ] };
+
+  for (var k in U) {
+    if (Object.prototype.hasOwnProperty.call(U, k)) MATH_CONCEPTS[k] = U[k];
+  }
+})();
+
+/* =========================================================
    개념 한눈에 보기 — 그림 카드 빌더 (전 과목 공용, 320×210)
    모든 카드는 SVG 도해 · 비교 도식 · 표 · 흐름 · 순환으로 직접 그립니다.
    ========================================================= */
@@ -19242,7 +21127,7 @@ function runConceptCounters() {
   }
 }
 
-/* v11 (초2): 핵심 1줄 + ①②③ 스텝 + 참여형 확인 + 팁 1줄 */
+/* v11/v12 (초2·초3): 핵심 1줄 + ①②③ 스텝 + 참여형 확인 + 팁 1줄 — st.hero가 있으면 자동 적용 */
 function renderConcept11(st) {
   concept.askState = { done: false };
   $('c11Hero').innerHTML = st.hero || '';
