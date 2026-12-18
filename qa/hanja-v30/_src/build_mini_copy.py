@@ -57,6 +57,13 @@ def main():
     # v30: 간체·중국어 글자 서브셋 글꼴
     (MINI / 'fonts').mkdir(exist_ok=True)
     shutil.copy2(PWA / 'fonts' / 'hanja-zh.woff2', MINI / 'fonts' / 'hanja-zh.woff2')
+    shutil.copy2(PWA / 'fonts' / 'hanja-zh.woff', MINI / 'fonts' / 'hanja-zh.woff')
+    # 피클 미니앱은 .woff2 파일을 올리지 않는다 → 미니앱 사본은 .woff만 가리키게 바꾼다
+    old_ff = "src:url('fonts/hanja-zh.woff2') format('woff2'),url('fonts/hanja-zh.woff') format('woff')"
+    assert new.count(old_ff) == 1, 'HanjaZh @font-face'
+    mm = (MINI / 'index.html').read_text(encoding='utf-8')
+    assert mm.count(old_ff) == 1
+    (MINI / 'index.html').write_text(mm.replace(old_ff, "src:url('fonts/hanja-zh.woff') format('woff')"), encoding='utf-8')
     print('mini copy rebuilt:', MINI / 'index.html', len(new), 'bytes')
 
 

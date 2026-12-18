@@ -22,7 +22,7 @@ def chk(name, ok, detail=None):
 
 
 HASH_FILES = ['index.html', 'sw.js', 'data-audio-zh.js', 'data-hanja.js', 'data-strokes-kr.js', 'data-stroke-info.js',
-              'fonts/hanja-zh.woff2', 'assets/zh-chunk-01.mp3', 'assets/zh-chunk-12.mp3', 'assets/zh-chunk-24.mp3']
+              'fonts/hanja-zh.woff2', 'fonts/hanja-zh.woff', 'assets/zh-chunk-01.mp3', 'assets/zh-chunk-12.mp3', 'assets/zh-chunk-24.mp3']
 
 
 def fetch_live(name):

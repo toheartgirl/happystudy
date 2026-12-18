@@ -27,7 +27,7 @@ kind: qa-evidence
 
 ### ③ 간체 글꼴 ☒ 깨짐 + 65자 중국어 활용 (긴급 2)
 - **글꼴**: `--hanja`·`--sans`·`--serif` fallback에 `'Noto Serif CJK SC'`, `'Noto Sans CJK SC'`, 내장 `'HanjaZh'` 추가. 간체·중국어 표시 요소에 `lang="zh-CN"` + `--zhcn`(Noto Serif CJK SC → Noto Sans CJK SC → PingFang SC → Microsoft YaHei → HanjaZh → sans-serif) 적용.
-  - **내장 서브셋 `fonts/hanja-zh.woff2`(597KB, Noto Serif CJK KR · OFL)**: 앱 데이터 전체 한자 **3,234자** 포함 → 시스템 글꼴에 없어도 간체자(鉴 등) 절대 ☒ 안 됨.
+  - **내장 서브셋 `fonts/hanja-zh.woff2`(597KB, Noto Serif CJK KR · OFL)**: 앱 데이터 전체 한자 **3,234자** 포함 → 시스템 글꼴에 없어도 간체자(鉴 등) 절대 ☒ 안 됨. 피클 미니앱은 `.woff2` 확장자를 올리지 않아(플랫폼 파일 형식 제한: css·js·mp3·woff 등) 같은 서브셋의 **`fonts/hanja-zh.woff`(816KB)** 도 두고, PWA `@font-face`는 woff2→woff 순, 미니앱 사본은 woff만 가리킨다(미니앱 45파일 업로드 확인).
   - 간체 표시 위치(상세 시트 간체 칸·중국어 활용·HSK 목록·교과서 어휘·사자성어 간체·당시 간체·퀴즈 보기 등)에 `lang="zh-CN"` 부여.
 - **zhWords 64자 신규 + 간체 교정 45건**:
   - `data-hanja.js` 1,800자 중 비어 있던 65자 → 64자에 현대 중국어 활용 단어 2개씩 추가 (예: `鑑` 鉴别 jiàn bié·借鉴 jiè jiàn · `槪` 概念·大概 · `擧` 举行·选举 · `飮` 饮料·饮食 …). 한국 국자 **`畓`만 비워 두고** 상세 시트에 "한국에서 만든 국자(국내 한자)라 중국어 활용 단어가 없어요." 안내(🔊 0개).
