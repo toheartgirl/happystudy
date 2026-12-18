@@ -22,6 +22,7 @@ kind: qa-evidence
 | [`verify_v26.py`](verify_v26.py) | **74/74 PASS · 콘솔 오류 0** ([`results-v26.json`](results-v26.json)) | 日 필순 출처 일치(열기 전·후) · 320px 버튼 넘침 0 · 39자 설명 전수(飮·隣·隷) · 氷·飮·鬪·慙 대조 상자 · HSK 学习·冰·饮料·一点 · 오프라인 · 모의고사 중 비노출 · 미니앱 사본 |
 | [`verify_sw_v26.py`](verify_sw_v26.py) | **26/26 PASS** ([`results-sw-v26.json`](results-sw-v26.json)) | V1 신규 설치·오프라인 / **V2 새 버전 파일이 올라와도 v26 캐시 20건 SHA-256 전부 불변** / **V3 업데이트 실패(프리캐시 503) → 반쪽 캐시 0·v26 해시 불변·오프라인 v26 화면+데이터 일치** / V4 열린 탭 알림·새로고침 · V5 v27 활성화·v26 정리·학습기록 보존 |
 | [`regress_smoke.py`](regress_smoke.py) | **12/12 PASS · 콘솔 0** ([`results-regress-v26.json`](results-regress-v26.json)) | 홈·한자 그리드·HSK 플래시카드/4지선다·사자성어·교과서·HSK 모의고사·오답노트 |
+| [`live_check.py`](live_check.py) | 라이브 v26 확인 ([`results-live-v26.json`](results-live-v26.json)) | `toheartgirl.github.io` 공개 주소 — v26 · SW 캐시 `hanja-chinese-v26` 20건 · 리모컨 0건 · 日 열기 전/후 출처 · 飮·饮料 설명 · 오프라인 1,800자 · 콘솔 오류 0 |
 
 ### 오프라인 무결성 테스트가 실제로 확인한 것
 
@@ -39,6 +40,9 @@ kind: qa-evidence
 | `shots/06-hsk-drink.png` | HSK 饮料 — 같은 설명이 그대로 |
 | `shots/V3-offline-v26.png` | 업데이트 실패 뒤 오프라인 = v26 화면·1800자 |
 | `shots/V4-open-tab-bar.png` | 열린 탭의 '새 버전이 준비됐어요' 띠 |
+| `shots/39-cmp-1~3.png` | 39자 대조 시트 — 한국 정자 ↔ 중국 표준 자형 + 차이 설명(전수 점검용) |
+| `shots/39-pair-隷飮.png` · `shots/39-pair-奬値.png` | 300px 확대 대조(隷 士/木 · 飮/飮 欠 확인) |
+| `shots/live-01~04-*.png` | 라이브 v26 화면(日·飮·HSK 饮料·오프라인) |
 
 ## 4. 남은 것 / 미검증
 
