@@ -42,9 +42,13 @@ def main():
         src = PWA / name
         if src.exists():
             shutil.copy2(src, MINI / name)
-    # v29: 중국어 발음 스프라이트 MP3도 미니앱 폴더에 넣는다
+    # v29: 중국어 발음 스프라이트 MP3 2개(각 3.8MB · 미니앱 파일당 5MB 제한)를 미니앱 폴더에 넣는다
     (MINI / 'assets').mkdir(exist_ok=True)
-    shutil.copy2(PWA / 'assets' / 'zh-sprite.mp3', MINI / 'assets' / 'zh-sprite.mp3')
+    old_mp3 = MINI / 'assets' / 'zh-sprite.mp3'
+    if old_mp3.exists():
+        old_mp3.unlink()
+    for nm in ['zh-sprite-1.mp3', 'zh-sprite-2.mp3']:
+        shutil.copy2(PWA / 'assets' / nm, MINI / 'assets' / nm)
     print('mini copy rebuilt:', MINI / 'index.html', len(new), 'bytes')
 
 

@@ -18,7 +18,7 @@ def chk(name, ok, detail=None):
 
 # 1) 정적 파일 해시 일치 (라이브 ↔ 로컬)
 hashes = {}
-for name in ['index.html', 'sw.js', 'data-audio-zh.js', 'assets/zh-sprite.mp3', 'data-strokes-kr.js', 'data-stroke-info.js', 'data-hanja.js']:
+for name in ['index.html', 'sw.js', 'data-audio-zh.js', 'assets/zh-sprite-1.mp3', 'assets/zh-sprite-2.mp3', 'data-strokes-kr.js', 'data-stroke-info.js', 'data-hanja.js']:
     try:
         with urllib.request.urlopen(LIVE + name + '?v=29', timeout=60) as r:
             live_b = r.read()
@@ -62,23 +62,23 @@ with sync_playwright() as p:
               const idx = await c.match('/happystudy/hanja-chinese/index.html');
               const html = idx ? await idx.text() : '';
               return { active: !!(r && r.active), n: ks.length, ver: (html.match(/APP_VERSION\\s*=\\s*'([^']+)'/) || [])[1] || null,
-                       audio: ks.some(u => u.endsWith('data-audio-zh.js')), mp3: ks.some(u => u.endsWith('zh-sprite.mp3')),
+                       audio: ks.some(u => u.endsWith('data-audio-zh.js')), mp3: ks.some(u => u.endsWith('zh-sprite-1.mp3')) && ks.some(u => u.endsWith('zh-sprite-2.mp3')),
                        kr: ks.some(u => u.endsWith('data-strokes-kr.js')), info: ks.some(u => u.endsWith('data-stroke-info.js')) };
             } catch (e) { return { err: String(e) }; } }""")
-        if out['sw'] and out['sw'].get('n') == 24:
+        if out['sw'] and out['sw'].get('n') == 25:
             break
         time.sleep(1.5)
-    chk('sw 캐시 v29 · 24건 · data-audio-zh.js / zh-sprite.mp3 포함',
-        out['sw'] and out['sw'].get('n') == 24 and out['sw'].get('ver') == 'v29' and out['sw'].get('audio') and out['sw'].get('mp3'), out['sw'])
+    chk('sw 캐시 v29 · 25건 · data-audio-zh.js / zh-sprite-1·2.mp3 포함',
+        out['sw'] and out['sw'].get('n') == 25 and out['sw'].get('ver') == 'v29' and out['sw'].get('audio') and out['sw'].get('mp3'), out['sw'])
 
     # 오디오 준비
     try:
-        pg.wait_for_function("() => { const a = window.__hanjaApp && window.__hanjaApp.tts && window.__hanjaApp.tts.audio; return !!(a && a.readyState >= 1 && a.duration > 3000); }", timeout=30000)
+        pg.wait_for_function("() => { const A = window.__hanjaApp; const a = A && A.tts && A.tts.audio; const b = A && A.tts && A.tts.els[1] && A.tts.els[1].a; return !!(a && a.readyState >= 1 && a.duration > 1000 && b && b.readyState >= 1 && b.duration > 1000); }", timeout=40000)
     except Exception as e:
         out['audio_ready_err'] = str(e)[:200]
-    ar = pg.evaluate("() => { const a = window.__hanjaApp.tts.audio; return a ? { ready: a.readyState, dur: Math.round(a.duration), blob: /^blob:/.test(a.src) } : null; }")
+    ar = pg.evaluate("() => { const A = window.__hanjaApp; const a = A.tts.audio; const b = A.tts.els[1] && A.tts.els[1].a; return a ? { ready: a.readyState, dur: Math.round(a.duration), blob: /^blob:/.test(a.src), b: b ? { ready: b.readyState, dur: Math.round(b.duration), blob: /^blob:/.test(b.src) } : null } : null; }")
     out['audio_ready'] = ar
-    chk('라이브: 발음 스프라이트 blob 로드 (3,824초)', bool(ar) and ar['ready'] >= 1 and ar['dur'] > 3000 and ar['blob'], ar)
+    chk('라이브: 발음 스프라이트 2개 blob 로드 (각 1,912초)', bool(ar) and ar['ready'] >= 1 and ar['dur'] > 1000 and ar['blob'], ar)
 
     pg.evaluate("() => { const b = document.getElementById('tsEnter'); if (b) b.click(); }")
     pg.wait_for_timeout(500)
@@ -127,7 +127,7 @@ with sync_playwright() as p:
     chk('오프라인 재접속: 화면 v29 · 한자 1,800자 · 발음 인덱스 5,769', out['offline']['ver'] == 'v29' and out['offline']['hanja'] == 1800 and out['offline']['idx'] == 5769, out['offline'])
     pg.evaluate("() => { const b = document.getElementById('tsEnter'); if (b) b.click(); }"); pg.wait_for_timeout(500)
     try:
-        pg.wait_for_function("() => { const a = window.__hanjaApp.tts.audio; return !!(a && a.readyState >= 1 && a.duration > 3000); }", timeout=20000)
+        pg.wait_for_function("() => { const A = window.__hanjaApp; const a = A.tts.audio; const b = A.tts.els[1] && A.tts.els[1].a; return !!(a && a.readyState >= 1 && a.duration > 1000 && b && b.readyState >= 1 && b.duration > 1000); }", timeout=25000)
     except Exception:
         pass
     pg.evaluate("() => window.__hanjaApp.setTab('hsk')"); pg.wait_for_timeout(400)

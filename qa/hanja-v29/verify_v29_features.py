@@ -68,7 +68,13 @@ def audit_play(pg, sel, expect_text=None, settle_ms=140):
     if expect_text is not None and info['text'] != expect_text:
         return {'ok': False, 'why': 'unexpected tts', 'text': info['text'], 'expect': expect_text}
     pg.mouse.click(info['x'], info['y'])
-    pg.wait_for_timeout(settle_ms)
+    pg.wait_for_timeout(60)
+    pg.evaluate("""() => { const a = window.__hanjaApp.tts.audio; if (!a) return;
+        if (window.__DBG_WEAK.has(a)) { window.__DBG_AN = window.__DBG_WEAK.get(a); return; }
+        try { const C = window.AudioContext || window.webkitAudioContext; const c = window.__DBG_CTX || (window.__DBG_CTX = new C());
+          const src = c.createMediaElementSource(a); const an = c.createAnalyser(); an.fftSize = 2048; src.connect(an); an.connect(c.destination);
+          window.__DBG_WEAK.set(a, an); window.__DBG_AN = an; } catch (e) { window.__DBG_AN = null; } }""")
+    pg.wait_for_timeout(settle_ms - 60)
     st = pg.evaluate("""() => { const a = window.__hanjaApp.tts.audio; const an = window.__DBG_AN; const t = window.__DBG_TOAST();
         let peak = 0; if (an) { const buf = new Float32Array(an.fftSize); an.getFloatTimeDomainData(buf);
           for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i])); }
@@ -117,17 +123,25 @@ def main():
         js = (APP / 'data-audio-zh.js').read_text(encoding='utf-8')
         idx = json.loads(js.split('window.HJ_AUDIO_ZH=', 1)[1].strip().rstrip(';'))
         meta = json.loads(js.split('window.HJ_AUDIO_ZH_META=', 1)[1].split(';\n')[0])
-        mp3 = APP / 'assets' / 'zh-sprite.mp3'
-        chk('스프라이트 인덱스 5,769개 · 파일① assets/zh-sprite.mp3 · 16kbps 22050Hz 모노',
-            len(idx) == 5769 and meta.get('files') == ['assets/zh-sprite.mp3'] and mp3.exists() and meta.get('sr') == 22050,
-            {'n': len(idx), 'meta': meta, 'mp3Bytes': mp3.stat().st_size if mp3.exists() else None})
-        chk('스프라이트 용량 7.65MB(SW 쿼터 안전) · 16kbps 비트레이트', 7.0e6 < mp3.stat().st_size < 8.2e6, mp3.stat().st_size)
+        files = meta.get('files') or []
+        mp3s = [APP / f for f in files]
+        chk('스프라이트 인덱스 5,769개 · 파일 2개(zh-sprite-1·2.mp3) · 16kbps 22050Hz 모노',
+            len(idx) == 5769 and files == ['assets/zh-sprite-1.mp3', 'assets/zh-sprite-2.mp3'] and all(x.exists() for x in mp3s) and meta.get('sr') == 22050,
+            {'n': len(idx), 'meta': meta, 'sizes': [x.stat().st_size if x.exists() else None for x in mp3s]})
+        sizes = [x.stat().st_size for x in mp3s]
+        chk('각 파일 5MB 미만(피클 미니앱 파일당 5MB 제한 통과: 3.83MB×2) · 합 7.65MB(SW 쿼터 안전)',
+            len(sizes) == 2 and all(3.5e6 < z < 5 * 1024 * 1024 for z in sizes) and 7.4e6 < sum(sizes) < 7.9e6, sizes)
         entries = [(k, v) for k, v in idx.items()]
-        bad_e = [k for k, v in entries if not (isinstance(v, list) and len(v) == 3 and v[0] == 0 and v[1] >= 0 and v[2] > 0 and v[1] + v[2] <= meta['totalMs'] + 60)]
-        chk('인덱스 형식 [파일번호, 시작ms, 길이ms] 전건 유효 · 범위 안', bad_e == [], bad_e[:10])
-        srt = sorted(entries, key=lambda x: x[1][1])
-        overlap = [k for i, (k, v) in enumerate(srt) if i and v[1] < srt[i - 1][1][1] + srt[i - 1][1][2] - 1]
-        chk('구간 겹침 0건 (ms 반올림 1ms 이내만 · 앞뒤 무음 패딩 포함)', overlap == [], overlap[:10])
+        bad_e = [k for k, v in entries if not (isinstance(v, list) and len(v) == 3 and v[0] in (0, 1) and v[1] >= 0 and v[2] > 0 and v[1] + v[2] <= meta['totalMs'] + 60)]
+        chk('인덱스 형식 [파일번호, 시작ms, 길이ms] 전건 유효 · 파일번호 0/1 · 범위 안', bad_e == [], bad_e[:10])
+        chk('두 파일 모두 항목이 고루 나뉨 (0번·1번 파일 사용 항목 ≥ 1000개씩)',
+            sum(1 for k, v in entries if v[0] == 0) >= 1000 and sum(1 for k, v in entries if v[0] == 1) >= 1000,
+            [sum(1 for k, v in entries if v[0] == f) for f in (0, 1)])
+        overlap = []
+        for f in (0, 1):
+            srt = sorted([(k, v) for k, v in entries if v[0] == f], key=lambda x: x[1][1])
+            overlap += [k for i, (k, v) in enumerate(srt) if i and v[1] < srt[i - 1][1][1] + srt[i - 1][1][2] - 1]
+        chk('파일별 구간 겹침 0건 (ms 반올림 1ms 이내만 · 앞뒤 무음 패딩 포함)', overlap == [], overlap[:10])
         rep = json.loads((HERE / 'audio-build-report.json').read_text(encoding='utf-8'))
         chk('빌드 보고: 누락 0 · 무음 0 · 최소 RMS 1529',
             rep['indexed'] == 5769 and rep['missing'] == [] and rep['silentCount'] == 0 and rep['rmsMin'] > 1000, rep.get('silentCount'))
@@ -153,9 +167,7 @@ def main():
         pg.goto(BASE, wait_until='load')
         pg.wait_for_timeout(500)
         pg.evaluate("""() => { window.__DBG_TOAST = () => { const el = document.getElementById('toast'); return { on: el.classList.contains('on'), text: el.textContent || '' }; };
-            const A = window.__hanjaApp; const a = A.tts.audio;
-            if (a) { try { const C = window.AudioContext || window.webkitAudioContext; const c = new C(); const src = c.createMediaElementSource(a);
-              const an = c.createAnalyser(); an.fftSize = 2048; src.connect(an); an.connect(c.destination); window.__DBG_AN = an; } catch (e) { window.__DBG_AN = null; } }
+            window.__DBG_WEAK = new WeakMap(); window.__DBG_AN = null; window.__DBG_CTX = null;
           }""")
         has_ss = pg.evaluate("() => ('speechSynthesis' in window) && !!window.speechSynthesis")
         chk('WebView 시뮬레이션: window.speechSynthesis 없음', has_ss is False, has_ss)
@@ -164,14 +176,10 @@ def main():
             and pg.evaluate("() => Object.keys(window.__hanjaApp.audioIdx).length") == 5769 and errs == [], errs[:3])
 
         # 스프라이트(blob) 준비를 기다린다
-        ready = wait_for(lambda: pg.evaluate("() => { const a = window.__hanjaApp.tts.audio; return !!(a && a.readyState >= 1 && a.duration > 3000 && /^blob:/.test(a.src)); }"), timeout=20)
-        st0 = pg.evaluate("() => { const a = window.__hanjaApp.tts.audio; return { ready: a.readyState, dur: Math.round(a.duration), src: a.src.slice(0, 5), sql: a.seekable.length ? Math.round(a.seekable.end(0)) : 0 }; }")
-        chk('오프라인 스프라이트 blob 로드 · 구간 이동 가능(seekable ≈ 3824s)', bool(ready) and st0['sql'] > 3000, st0)
-        # 분석기 연결 (한 번만 가능)
-        pg.evaluate("""() => { if (!window.__DBG_AN) { try { const A = window.__hanjaApp; const a = A.tts.audio; const C = window.AudioContext || window.webkitAudioContext;
-            const c = new C(); const src = c.createMediaElementSource(a); const an = c.createAnalyser(); an.fftSize = 2048; src.connect(an); an.connect(c.destination); window.__DBG_AN = an;
-            } catch (e) {} } }""")
-        chk('오디오 분석기 연결됨', pg.evaluate("() => !!window.__DBG_AN") is True)
+        ready = wait_for(lambda: pg.evaluate("() => { const A = window.__hanjaApp; const a = A.tts.audio; const b = A.tts.els[1] && A.tts.els[1].a; return !!(a && a.readyState >= 1 && a.duration > 1000 && /^blob:/.test(a.src) && b && b.readyState >= 1 && b.duration > 1000 && /^blob:/.test(b.src)); }"), timeout=30)
+        st0 = pg.evaluate("() => { const A = window.__hanjaApp; const f = (a) => a ? { ready: a.readyState, dur: Math.round(a.duration), src: a.src.slice(0, 5), sql: a.seekable.length ? Math.round(a.seekable.end(0)) : 0 } : null; return { f0: f(A.tts.els[0] && A.tts.els[0].a), f1: f(A.tts.els[1] && A.tts.els[1].a) }; }")
+        chk('오프라인 스프라이트 2개 모두 blob 로드 · 각각 구간 이동 가능(seekable ≈ 1912s)',
+            bool(ready) and st0['f0']['sql'] > 1000 and st0['f1']['sql'] > 1000, st0)
 
         # ── ① 데이터 커버리지: 모든 data-tts 텍스트가 스프라이트 인덱스에 있는가 ──
         cov = pg.evaluate("""() => {

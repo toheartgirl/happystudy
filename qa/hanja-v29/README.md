@@ -43,7 +43,7 @@ kind: qa-evidence
 - **제외(한계)**: HSK 예문 999문장은 `data-tts` 버튼이 없고 모의고사 듣기(문장형, 회차당 소수)에서만 `TTS.speak`로 불린다. 스프라이트에 넣으면 +9,000자가 되어 용량이 두 배가 되므로 이번 범위에서 뺐다(기기 음성이 있으면 그대로 읽고, 없으면 기존처럼 문제를 글로 보여 줌). 한국어 `🔊 한국어` 버튼(data-ktts)도 기기 음성 사용 그대로다.
 
 ### ③ 서비스워커 `sw.js`
-- `CACHE = 'hanja-chinese-v29'`, PRECACHE **24건** (`data-audio-zh.js`, `assets/zh-sprite.mp3` 추가).
+- `CACHE = 'hanja-chinese-v29'`, PRECACHE **25건** (`data-audio-zh.js`, `assets/zh-sprite-1.mp3`, `assets/zh-sprite-2.mp3` 추가).
 - 미디어의 `Range` 요청은 캐시에 든 같은 파일을 잘라 **206 Partial Content**로 응답(구간 이동 보장). 캐시 쓰기·덮어쓰기 원칙은 v26과 동일.
 - `APP_VERSION = 'v29'`, 하단 표기 `v29 · 2026-12-18 v29 검수`.
 
@@ -53,9 +53,9 @@ kind: qa-evidence
 |---|---|---|
 | [`verify_v29_features.py`](verify_v29_features.py) | **55/55 PASS · 콘솔 오류 0** ([`results-v29-features.json`](results-v29-features.json)) | speechSynthesis 제거(WebView) 상태에서 HSK 목록·HSK 플래시 앞/뒷면·교과서 앞/뒷면·뒤집기 앞/뒷면·기초한자 상세(단일 한자·중국어 단어)·당시 줄/전체 낭송이 실제 구간 재생+무음 아님(Web Audio 분석기 파형 진폭)+오류 토스트 0 · 풀스크린 치수/글자 크기/버튼 52px · 320px 넘침 0 · 스프라이트 인덱스 전수 |
 | [`verify_v29.py`](verify_v29.py) | **67/67 PASS · 콘솔 오류 0** ([`results-v29.json`](results-v29.json)) | v28의 1,800자·어문회 21자·한국/중국 이중 획순·HSK·320px·모의고사 차단 전건 회귀 + **오프라인 재접속 🔊 饮料 스프라이트 재생** + 미니앱 사본(🧪 리모컨 보존) |
-| [`verify_sw_v29.py`](verify_sw_v29.py) | **26/26 PASS** ([`results-sw-v29.json`](results-sw-v29.json)) | v29 프리캐시 24건 · 새 버전 파일이 올라와도 캐시 해시 불변 · 503 실패 시 반쪽 캐시 0 · 열린 탭 알림 · 정상 업데이트 시 학습기록 보존·중복 다운로드 0 |
+| [`verify_sw_v29.py`](verify_sw_v29.py) | **26/26 PASS** ([`results-sw-v29.json`](results-sw-v29.json)) | v29 프리캐시 25건 · 새 버전 파일이 올라와도 캐시 해시 불변 · 503 실패 시 반쪽 캐시 0 · 열린 탭 알림 · 정상 업데이트 시 학습기록 보존·중복 다운로드 0 |
 | [`regress_smoke.py`](regress_smoke.py) | **12/12 PASS** ([`results-regress-v29.json`](results-regress-v29.json)) | 홈·한자 그리드·HSK 플래시/4지선다·교과서·사자성어·모의고사·오답노트 |
-| [`live_check.py`](live_check.py) | 라이브 확인 ([`results-live-v29.json`](results-live-v29.json)) | `toheartgirl.github.io` v29 · SW 캐시 24건 · 파일 7개 해시 로컬=라이브 · 라이브에서 플래시카드 풀스크린 + 발음 재생 + 오프라인 재생 |
+| [`live_check.py`](live_check.py) | 라이브 확인 ([`results-live-v29.json`](results-live-v29.json)) | `toheartgirl.github.io` v29 · SW 캐시 25건 · 파일 8개 해시 로컬=라이브 · 라이브에서 플래시카드 풀스크린 + 발음 재생 + 오프라인 재생 |
 
 - 발음 분석: `verify_v29_features.py`는 페이지의 `<audio>`를 Web Audio `AnalyserNode`에 연결해 재생 중 파형 최대 진폭이 0이 아님을 확인한다(실제 디코딩·출력 신호가 있다는 증거).
 - 회귀 스크립트 `verify_v29.py`·`verify_v29_features.py` 모두 `window.speechSynthesis`를 지운 저장소(안드로이드 피클 WebView)와 같은 조건에서 돌았다.

@@ -2918,13 +2918,13 @@ const wrongList = () => {
 /* ================= 중국어 발음 (TTS) =================
    v29: 안드로이드 피클 미니앱 WebView에는 speechSynthesis가 아예 없다.
    그래서 모든 data-tts 중국어 텍스트를 미리 합성해 묶은 오프라인 스프라이트
-   (data-audio-zh.js 인덱스 + assets/zh-sprite.mp3)에서 구간을 잘라 재생한다.
+   (data-audio-zh.js 인덱스 + assets/zh-sprite-1·2.mp3)에서 구간을 잘라 재생한다.
    스프라이트에 없는 문장만 기기 음성(speechSynthesis)으로 넘긴다. */
 const ZH_IDX = window.HJ_AUDIO_ZH || {};
-const ZH_META = window.HJ_AUDIO_ZH_META || { files: ['assets/zh-sprite.mp3'] };
+const ZH_META = window.HJ_AUDIO_ZH_META || { files: ['assets/zh-sprite-1.mp3'] };
 const TTS = {
   zh: null, warned: false,
-  audio: null, spritePromise: null, token: 0, timer: null, curBtn: null, pending: null,
+  audio: null, els: {}, token: 0, timer: null, curBtn: null, pending: null,
   pick(){
     if (!('speechSynthesis' in window)) return;
     let v = [];
@@ -2934,38 +2934,52 @@ const TTS = {
   /* 오프라인 스프라이트에 이 텍스트의 구간이 있는가 */
   has(text){ const e = ZH_IDX[text]; return !!(e && e.length >= 3 && e[2] > 0); },
   canZh(text){ return this.has(text) || ('speechSynthesis' in window); },
-  /* 스프라이트를 미리 받아 blob 주소로 붙인다.
+  _url(fi){
+    const fs = ZH_META.files || [];
+    return fs[fi] || fs[0] || 'assets/zh-sprite-1.mp3';
+  },
+  /* 스프라이트 파일(fi)을 미리 받아 blob 주소로 붙인다.
+     파일이 둘인 이유: 피클 미니앱은 파일 하나에 5MB 제한이라 7.6MB를 3.8MB×2로 나눴다.
      blob은 서버 Range 지원 여부와 상관없이 모든 WebView에서 구간 이동(seek)이 확실하다. */
-  load(){
-    if (this.spritePromise) return this.audio;
-    const a = this.audio = new Audio();
+  load(fi){
+    fi = fi | 0;
+    if (this.els[fi]) return this.els[fi].a;
+    const a = new Audio();
     a.preload = 'auto';
     try { a.setAttribute('playsinline', ''); } catch (e) {}
+    const rec = this.els[fi] = { a: a, promise: null };
+    if (!this.audio) this.audio = a;
     a.addEventListener('loadedmetadata', () => this._kick());
     a.addEventListener('canplay', () => this._kick());
-    const url = (ZH_META.files && ZH_META.files[0]) || 'assets/zh-sprite.mp3';
+    const url = this._url(fi);
     const setSrc = (src) => { try { a.src = src; a.load(); } catch (e) {} };
-    this.spritePromise = fetch(url, { cache: 'force-cache' })
+    rec.promise = fetch(url, { cache: 'force-cache' })
       .then((r) => { if (!r || !r.ok) throw new Error('http ' + (r && r.status)); return r.blob(); })
-      .then((b) => { try { setSrc(URL.createObjectURL(b)); } catch (e) { setSrc(url); } })
+      .then((bm) => { try { setSrc(URL.createObjectURL(bm)); } catch (e) { setSrc(url); } })
       .catch(() => { setSrc(url); });
     return a;
   },
   _kick(){
-    if (!this.pending || !this.audio) return;
+    if (!this.pending) return;
+    if (this.pending.tok !== this.token) { this.pending = null; return; }
     const p = this.pending; this.pending = null;
-    if (p.tok === this.token) p.begin();
+    p.begin();
   },
-  warm(){ try { this.load(); } catch (e) {} },
+  warm(){
+    try {
+      const n = Math.max(1, (ZH_META.files || []).length);
+      for (let i = 0; i < n; i++) this.load(i);
+    } catch (e) {}
+  },
   stop(){
     this.token++;
     if (this.timer){ clearTimeout(this.timer); this.timer = null; }
     this.pending = null;
-    if (this.audio){ try { this.audio.pause(); } catch (e) {} }
+    Object.keys(this.els).forEach((k) => { try { this.els[k].a.pause(); } catch (e) {} });
     if (this.curBtn){ try { this.curBtn.classList.remove('speaking'); } catch (e) {} }
     this.curBtn = null;
   },
-  /* [파일번호, 시작ms, 길이ms] 구간들 — 여러 개면 이어서 재생(시 낭송) */
+  /* [파일번호, 시작ms, 길이ms] 구간들 — 여러 개면 이어서 재생(시 낭송). 파일이 다르면 그 파일로 바꿔 튼다 */
   playClip(entries, btn){
     const list = (entries || []).filter((e) => e && e.length >= 3 && e[2] > 0);
     if (!list.length) return;
@@ -2975,7 +2989,6 @@ const TTS = {
     if (this.curBtn && this.curBtn !== btn){ try { this.curBtn.classList.remove('speaking'); } catch (e) {} }
     this.curBtn = btn || null;
     if (btn){ try { btn.classList.add('speaking'); } catch (e) {} }
-    const el = this.load();
     const finish = () => {
       if (my !== this.token) return;
       if (this.timer){ clearTimeout(this.timer); this.timer = null; }
@@ -2985,9 +2998,13 @@ const TTS = {
     const playFrom = (i) => {
       if (my !== this.token) return;
       if (i >= list.length){ finish(); return; }
+      const fi = list[i][0] | 0;
       const s = (list[i][1] || 0) / 1000;
       const d = Math.max(0.05, (list[i][2] || 0) / 1000);
       const end = s + d;
+      const el = this.load(fi);
+      this.audio = el;
+      Object.keys(this.els).forEach((k) => { const o = this.els[k].a; if (o !== el){ try { o.pause(); } catch (e) {} } });
       try { el.currentTime = s; } catch (e) {}
       let pr = null;
       try { pr = el.play(); } catch (e) {}
@@ -3007,10 +3024,12 @@ const TTS = {
       };
       this.timer = setTimeout(poll, 15);
     };
-    if (el.readyState >= 1){ playFrom(0); }
+    const el0 = this.load(list[0][0] | 0);
+    this.audio = el0;
+    if (el0.readyState >= 1){ playFrom(0); }
     else {
       /* 아직 불러오는 중: 시작 위치를 기본 재생 위치로 잡아 두고 준비되면 바로 재생 */
-      try { el.currentTime = (list[0][1] || 0) / 1000; } catch (e) {}
+      try { el0.currentTime = (list[0][1] || 0) / 1000; } catch (e) {}
       this.pending = { tok: my, begin: () => playFrom(0) };
     }
   },

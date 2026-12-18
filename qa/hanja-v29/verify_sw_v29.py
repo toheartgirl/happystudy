@@ -8,15 +8,15 @@ QA(2026-12-18 05:05 KST) 지적:
    덮어써지는지, 열린 탭 혼합은 어떤지 별도 테스트가 필요하다."
 
 검사 항목
-  V1 신규 설치 — v29 프리캐시 24건 완료·active·오프라인 재접속에서 학습 가능
+  V1 신규 설치 — v29 프리캐시 25건 완료·active·오프라인 재접속에서 학습 가능
   V2 버전 불변 — 온라인에 새 버전 파일(v30 표식 index.html)이 올라와도,
      v29 워커가 활동하는 동안 v29 캐시의 파일 해시가 하나도 바뀌지 않는다
      (navigation 응답을 캐시에 쓰지 않음, 정적 파일 덮어쓰기 없음)
-  V3 업데이트 실패(프리캐시 1건 503) — v29 캐시 24건 해시 그대로·반쪽 v30 캐시 없음·
+  V3 업데이트 실패(프리캐시 1건 503) — v29 캐시 25건 해시 그대로·반쪽 v30 캐시 없음·
      오프라인은 여전히 v29 화면/데이터로 열린다(화면·데이터 버전 불일치 0)
   V4 열린 탭 — v30 활성화 때 열려 있던 v29 화면에 '새 버전 준비됨' 띠가 뜨고,
      자동 새로고침은 하지 않는다. 띠의 [새로고침]을 누르면 v30이 된다
-  V5 정상 업데이트 — v30 캐시 24건·v29 캐시 정리·학습기록 보존·파일별 중복 다운로드 0
+  V5 정상 업데이트 — v30 캐시 25건·v29 캐시 정리·학습기록 보존·파일별 중복 다운로드 0
 
 실행:
   LD_LIBRARY_PATH=/workspace/.libs/lib:/workspace/.libs/root/usr/lib/x86_64-linux-gnu \
@@ -252,8 +252,8 @@ def main():
         print('\n=== V1 신규 설치 · 오프라인 ===', flush=True)
         clear_req()
         pg.goto(BASE, wait_until='load', timeout=90000)
-        info = wait_for(lambda: (lambda v: v if v.get('n') == 24 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V26)), timeout=90)
-        chk('V1 v29 프리캐시 24건 완료', bool(info) and info['n'] == 24, info)
+        info = wait_for(lambda: (lambda v: v if v.get('n') == 25 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V26)), timeout=90)
+        chk('V1 v29 프리캐시 25건 완료', bool(info) and info['n'] == 25, info)
         reg = wait_for(lambda: (lambda v: v if v.get('active') == 'activated' and not v.get('installing') and not v.get('waiting') else None)(pg.evaluate(JS_REG)), timeout=60)
         chk('V1 서비스워커 active', bool(reg) and reg.get('active') == 'activated', reg)
         chk('V1 캐시 안 index.html = v29', bool(info) and info.get('ver') == 'v29', info)
@@ -261,7 +261,7 @@ def main():
         seed_store(pg)
         before_store = pg.evaluate(JS_STORE)
         v29_hash = pg.evaluate(JS_HASH, CACHE_V26)
-        chk('V1 v29 캐시 24건 해시 기록', len(v29_hash) == 24 and '__err' not in v29_hash, list(v29_hash)[:3])
+        chk('V1 v29 캐시 25건 해시 기록', len(v29_hash) == 25 and '__err' not in v29_hash, list(v29_hash)[:3])
         ctx.set_offline(True)
         pg.reload(wait_until='load', timeout=60000)
         pg.wait_for_timeout(800)
@@ -283,7 +283,7 @@ def main():
         pg.wait_for_timeout(700)
         mid = pg.evaluate(JS_HASH, CACHE_V26)
         changed = sorted([k for k in v29_hash if mid.get(k) != v29_hash.get(k)] + [k for k in mid if k not in v29_hash])
-        chk('V2 온라인 방문 뒤에도 v29 캐시 24건 해시 그대로(새 응답이 덮어쓰지 않음)', changed == [] and len(mid) == 24, {'changed': changed, 'n': len(mid)})
+        chk('V2 온라인 방문 뒤에도 v29 캐시 25건 해시 그대로(새 응답이 덮어쓰지 않음)', changed == [] and len(mid) == 25, {'changed': changed, 'n': len(mid)})
         chk('V2 v29 캐시 안 index.html은 여전히 v29(새 HTML 저장 안 함)', pg.evaluate(JS_CACHE_INFO, CACHE_V26)['ver'] == 'v29', pg.evaluate(JS_CACHE_INFO, CACHE_V26))
         chk('V2 정적 파일은 캐시 사본을 그대로 준다(데이터 버전 유지)', pg.evaluate("() => (window.HJ_HANJA || []).length") == 1800)
 
@@ -304,7 +304,7 @@ def main():
         pg.wait_for_timeout(700)
         after_fail = pg.evaluate(JS_HASH, CACHE_V26)
         changed2 = sorted([k for k in v29_hash if after_fail.get(k) != v29_hash.get(k)] + [k for k in after_fail if k not in v29_hash])
-        chk('V3 업데이트 실패 + 온라인 방문 뒤에도 v29 캐시 해시 그대로', changed2 == [] and len(after_fail) == 24, {'changed': changed2})
+        chk('V3 업데이트 실패 + 온라인 방문 뒤에도 v29 캐시 해시 그대로', changed2 == [] and len(after_fail) == 25, {'changed': changed2})
         ctx.set_offline(True)
         pg.reload(wait_until='load', timeout=60000)
         pg.wait_for_timeout(900)
@@ -320,9 +320,9 @@ def main():
         pg.evaluate("""async () => { try { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.unregister(); } catch (e) {}
             const ks = await caches.keys(); for (const k of ks) { try { await caches.delete(k); } catch (e) {} } }""")
         pg.reload(wait_until='load', timeout=60000)
-        info26 = wait_for(lambda: (lambda v: v if v.get('n') == 24 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V26)), timeout=90)
+        info26 = wait_for(lambda: (lambda v: v if v.get('n') == 25 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V26)), timeout=90)
         reg26 = wait_for(lambda: (lambda v: v if v.get('active') == 'activated' and not v.get('installing') and not v.get('waiting') else None)(pg.evaluate(JS_REG)), timeout=60)
-        chk('V3 사본 복구 뒤 v29 워커·v29 캐시 24건으로 재설치', bool(info26) and info26.get('ver') == 'v29' and bool(reg26), {'cache': info26, 'reg': reg26})
+        chk('V3 사본 복구 뒤 v29 워커·v29 캐시 25건으로 재설치', bool(info26) and info26.get('ver') == 'v29' and bool(reg26), {'cache': info26, 'reg': reg26})
 
         # ================= V4 열린 탭 알림 =================
         print('\n=== V4 열린 탭: 새 버전 알림 ===', flush=True)
@@ -338,8 +338,8 @@ def main():
         chk('V4 v30 활성화 → 열린 v29 화면에 "새 버전 준비됨" 띠 표시', bool(bar) and '새 버전이 준비됐어요' in bar['barText'], bar)
         chk('V4 자동 새로고침 없음(화면은 여전히 v29)', pg.evaluate(JS_USABLE)['ver'] == 'v29', pg.evaluate(JS_USABLE))
         pg.screenshot(path=str(SHOTS / 'V4-open-tab-bar.png'))
-        info27 = wait_for(lambda: (lambda v: v if v.get('n') == 24 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V27)), timeout=60)
-        chk('V4 v30 프리캐시 24건 · index.html v30', bool(info27) and info27.get('ver') == 'v30', info27)
+        info27 = wait_for(lambda: (lambda v: v if v.get('n') == 25 else None)(pg.evaluate(JS_CACHE_INFO, CACHE_V27)), timeout=60)
+        chk('V4 v30 프리캐시 25건 · index.html v30', bool(info27) and info27.get('ver') == 'v30', info27)
         keys2 = pg.evaluate(JS_KEYS)
         chk('V4 v29 캐시 정리(활성화 성공 시에만)', CACHE_V26 not in keys2, keys2)
         # 띠의 새로고침을 사용자가 누른다

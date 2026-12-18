@@ -2,8 +2,8 @@
    범위: /happystudy/hanja-chinese/
 
    2026-12-18 v29 (중국어 발음 오프라인 스프라이트 + 풀스크린 플래시카드)
-   · data-audio-zh.js(발음 인덱스) · assets/zh-sprite.mp3(중국어 음성 스프라이트)를 PRECACHE에 넣어
-     오프라인에서도 모든 🔊 발음이 선다(프리캐시 24건).
+   · data-audio-zh.js(발음 인덱스) · assets/zh-sprite-1.mp3 · zh-sprite-2.mp3(중국어 음성 스프라이트,
+     미니앱 파일당 5MB 제한 때문에 3.8MB씩 둘로 나눔)를 PRECACHE에 넣어 오프라인에서도 모든 🔊 발음이 선다(프리캐시 25건).
    · <audio>의 Range 요청은 캐시에 저장된 같은 파일을 잘라 206으로 답한다(구간 이동이 확실하게).
    · 캐시 이름만 hanja-chinese-v29로 올렸다(그 밖의 동작 원칙은 v26과 같다).
 
@@ -65,9 +65,10 @@ const PRECACHE = [
   BASE + 'data-stroke-info.js',
   BASE + 'ARPHICPL.TXT',
   BASE + 'ARPHICPL.js',
-  // 2026-12-18(v29): 중국어 발음 오프라인 스프라이트 — 인덱스 + MP3(약 7.6MB)
+  // 2026-12-18(v29): 중국어 발음 오프라인 스프라이트 — 인덱스 + MP3 2개(각 3.8MB, 합 7.6MB)
   BASE + 'data-audio-zh.js',
-  BASE + 'assets/zh-sprite.mp3',
+  BASE + 'assets/zh-sprite-1.mp3',
+  BASE + 'assets/zh-sprite-2.mp3',
 ];
 
 const shortName = (url) => String(url).replace(BASE, '');

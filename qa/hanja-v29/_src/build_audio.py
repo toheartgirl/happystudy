@@ -198,6 +198,7 @@ def main():
     # ---- 조립 ----
     chunks = []
     index = {}
+    spans = {}
     cursor = 0
     total_items = 0
     failed_items = []
@@ -231,6 +232,7 @@ def main():
                     # 같은 텍스트가 두 번 나오면 처음 것을 유지
                     if it not in index:
                         index[it] = [0, start_ms, dur_ms]
+                    spans[it] = (cursor, len(clip))
                     chunks.append(clip)
                     cursor += len(clip)
                     total_items += 1
@@ -246,110 +248,127 @@ def main():
         collect(b)
     print('assembled items', total_items, 'index', len(index), 'failed', len(failed_items), 'sec %.1f' % (cursor / SR), flush=True)
 
-    # 원래 순서대로 인덱스 정렬
+    # 원래 순서대로 — 항목별 (텍스트, 시작샘플, 길이샘플)
     ordered_index = {t: index[t] for t in texts if t in index}
     pcm_all = np.concatenate(chunks) if chunks else np.zeros(0, dtype=np.int16)
-    # 끝에 30ms 무음
-    tail = np.zeros(int(0.03 * SR), dtype=np.int16)
-    src = np.concatenate([pcm_all, tail])
+    tail_sil = np.zeros(int(0.03 * SR), dtype=np.int16)
+    src = np.concatenate([pcm_all, tail_sil])
     src_sec = len(src) / SR
-
-    # ---- 인코딩 ----
-    raw = HERE / '_sprite.raw'
-    src.tofile(raw)
-    OUT_MP3.parent.mkdir(exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', str(raw),
-                    '-codec:a', 'libmp3lame', '-b:a', '16k', '-ar', str(SR), '-ac', '1', str(OUT_MP3)], check=True)
-    raw.unlink()
-    mp3_size = OUT_MP3.stat().st_size
-    print('encoded mp3', mp3_size, 'bytes, src %.1fs' % src_sec, flush=True)
-
-    # ---- 왕복(인코딩→디코딩) 오프셋 보정 + 검증 ----
-    dec = decode_pcm(OUT_MP3.read_bytes())
-    dec_sec = len(dec) / SR
+    spans_list = [(t, spans[t][0], spans[t][1]) for t in texts if t in spans]
+    total_samples = sum(x[2] for x in spans_list)
+    # 두 파일로 나눈다 — 피클 미니앱은 파일 하나에 5MB 제한(7.65MB → 3.8MB × 2). 항목 경계에서 절반쯤
+    half = total_samples / 2.0
+    acc = 0
+    k = len(spans_list) - 1
+    for i, (t, st, ln) in enumerate(spans_list):
+        if acc + ln >= half:
+            k = i + 1 if i + 1 < len(spans_list) else i
+            break
+        acc += ln
+    split_sample = spans_list[k][1] if k < len(spans_list) else total_samples
+    parts = [(0, 0, split_sample), (1, split_sample, len(src))]
+    files = ['assets/zh-sprite-1.mp3', 'assets/zh-sprite-2.mp3']
 
     def first_onset(x, thr=250):
         i = np.argmax(np.abs(x.astype(np.int32)) > thr)
         return int(i)
 
-    # 첫 3초 안에서 온셋 비교 (첫 항목은 0.01s 앞 무음 뒤에 시작)
-    a_src = first_onset(src[:SR * 3]); a_dec = first_onset(dec[:SR * 3])
-    shift = a_dec - a_src
-    # 상호상관으로 미세 보정 (첫 3초)
-    seg_len = min(SR * 3, len(dec) - max(0, shift) - 10, len(src) - 10)
-    x = src[a_src:a_src + seg_len].astype(np.float32)
-    y = dec[a_src + shift:a_src + shift + seg_len].astype(np.float32)
-    if seg_len > 2000 and len(x) == len(y):
-        cc = np.correlate(y[:seg_len // 2], x[:seg_len // 2], mode='full')
-        lag = int(np.argmax(cc)) - (seg_len // 2 - 1)
-        if abs(lag) <= 2500:
-            shift += lag
-    shift_ms = int(round(shift / SR * 1000))
-    print('roundtrip shift samples', shift, 'ms', shift_ms, 'dec %.1fs (src %.1fs)' % (dec_sec, src_sec), flush=True)
-    if shift_ms != 0:
-        ordered_index = {k: [v[0], v[1] + shift_ms, v[2]] for k, v in ordered_index.items()}
+    def roundtrip_shift(src_part, dec_part):
+        a_src = first_onset(src_part[:SR * 3]); a_dec = first_onset(dec_part[:SR * 3])
+        shift = a_dec - a_src
+        seg_len = min(SR * 3, len(dec_part) - max(0, shift) - 10, len(src_part) - 10)
+        if seg_len > 2000:
+            x = src_part[a_src:a_src + seg_len].astype(np.float32)
+            y = dec_part[a_src + shift:a_src + shift + seg_len].astype(np.float32)
+            if len(x) == len(y):
+                cc = np.correlate(y[:seg_len // 2], x[:seg_len // 2], mode='full')
+                lag = int(np.argmax(cc)) - (seg_len // 2 - 1)
+                if abs(lag) <= 2500:
+                    shift += lag
+        return shift
 
-    # 검증: 모든 항목 구간에 소리가 있는지 (RMS · voiced 비율)
-    silent = []
-    short_pad_bad = []
-    rms_list = []
-    dec_i = dec.astype(np.float32)
+    decs = {}
+    file_info = []
+    shifts = []
+    OUT_MP3.parent.mkdir(exist_ok=True)
+    for fi, a0, b0 in parts:
+        part_src = src[a0:b0]
+        raw = HERE / ('_sprite_%d.raw' % fi)
+        part_src.tofile(raw)
+        out_mp3 = APP / files[fi]
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', str(raw),
+                        '-codec:a', 'libmp3lame', '-b:a', '16k', '-ar', str(SR), '-ac', '1', str(out_mp3)], check=True)
+        raw.unlink()
+        dec = decode_pcm(out_mp3.read_bytes())
+        sh = roundtrip_shift(part_src, dec)
+        decs[fi] = dec
+        shifts.append(int(round(sh / SR * 1000)))
+        file_info.append({'file': files[fi], 'bytes': out_mp3.stat().st_size, 'sec': round(len(dec) / SR, 2), 'shiftMs': shifts[-1],
+                          'startMs': int(round(a0 / SR * 1000))})
+        print('encoded', files[fi], out_mp3.stat().st_size, 'bytes', '%.1fs' % (len(dec) / SR), 'shiftMs', shifts[-1], flush=True)
+
+    # 인덱스: [파일번호, 파일 안 시작ms, 길이ms]
+    final_index = {}
+    for t, st_s, ln_s in spans_list:
+        fi = 0 if st_s < split_sample else 1
+        base = parts[fi][1]
+        s = int(round((st_s - base) / SR * 1000)) + shifts[fi]
+        d = int(round(ln_s / SR * 1000))
+        final_index[t] = [fi, s, d]
+    ordered_index = {t: final_index[t] for t in texts if t in final_index}
+
+    # 검증: 모든 항목 구간에 소리가 있는지 (RMS · 앞뒤 무음)
+    silent = []; rms_list = []; lead_ms = []; trail_ms = []
     for t, (fi, s, d) in ordered_index.items():
+        dec_i = decs[fi].astype(np.float32)
         a = int(round(s / 1000 * SR)); b = int(round((s + d) / 1000 * SR))
         if a < 0 or b > len(dec_i):
-            silent.append({'text': t, 'why': 'out of range', 's': s, 'd': d})
-            continue
+            silent.append({'text': t, 'why': 'out of range', 's': s, 'd': d, 'fi': fi}); continue
         seg = dec_i[a:b]
         rms = float(np.sqrt(np.mean(seg * seg))) if len(seg) else 0.0
         rms_list.append((rms, t))
         if rms < 150:
-            silent.append({'text': t, 'rms': round(rms, 1)})
-    rms_list.sort()
+            silent.append({'text': t, 'rms': round(rms, 1), 'fi': fi})
+        nz = np.where(np.abs(seg) > 300)[0]
+        if len(nz):
+            lead_ms.append(nz[0] / SR * 1000)
+            trail_ms.append((len(seg) - 1 - nz[-1]) / SR * 1000)
+    rms_list.sort(); lead_ms.sort(); trail_ms.sort()
+    total_ms = max(v[1] + v[2] for v in ordered_index.values())
     print('silent %d / %d · min RMS %.1f (%s)' % (len(silent), len(ordered_index), rms_list[0][0] if rms_list else 0,
                                                    rms_list[0][1] if rms_list else ''), flush=True)
 
     # ---- data-audio-zh.js ----
     meta = {
-        'voice': VOICE, 'files': ['assets/zh-sprite.mp3'], 'sr': SR, 'bitrate': '16k',
-        'count': len(ordered_index), 'totalMs': int(round(dec_sec * 1000)),
-        'shiftMs': shift_ms, 'version': 'v29',
+        'voice': VOICE, 'files': files, 'sr': SR, 'bitrate': '16k',
+        'count': len(ordered_index), 'totalMs': total_ms,
+        'shiftMs': shifts, 'version': 'v29',
     }
     body = json.dumps(ordered_index, ensure_ascii=False, separators=(',', ':'))
     js = ('/* 한자 아지트 v29 — 중국어 발음 오프라인 스프라이트 인덱스\n'
           '   생성: qa/hanja-v29/_src/build_audio.py · 음성: Microsoft Edge TTS ' + VOICE + '\n'
-          '   형식: { "텍스트": [파일번호, 시작ms, 길이ms], ... } — assets/zh-sprite.mp3 구간 재생 */\n'
+          '   형식: { "텍스트": [파일번호, 시작ms, 길이ms], ... } — assets/zh-sprite-1.mp3 · zh-sprite-2.mp3 구간 재생 */\n'
           'window.HJ_AUDIO_ZH_META=' + json.dumps(meta, ensure_ascii=False, separators=(',', ':')) + ';\n'
           'window.HJ_AUDIO_ZH=' + body + ';\n')
     OUT_JS.write_text(js, encoding='utf-8')
     print('wrote', OUT_JS, OUT_JS.stat().st_size, 'bytes', flush=True)
 
-    # 항목별 패딩 통계 (앞 무음 / 뒤 무음)
-    lead_ms = []
-    trail_ms = []
-    for t, (fi, s, d) in ordered_index.items():
-        a = int(round(s / 1000 * SR)); b = int(round((s + d) / 1000 * SR))
-        seg = np.abs(dec_i[a:b])
-        nz = np.where(seg > 300)[0]
-        if len(nz):
-            lead_ms.append(nz[0] / SR * 1000)
-            trail_ms.append((len(seg) - 1 - nz[-1]) / SR * 1000)
-    lead_ms.sort(); trail_ms.sort()
     stats = {
         'uniqueTexts': len(texts), 'chars': sum(len(t) for t in texts), 'groupCounts': group_counts,
         'indexed': len(ordered_index), 'missing': [t for t in texts if t not in ordered_index][:50],
         'failedItems': failed_items[:50], 'splitLog': log[:50],
-        'mp3Bytes': mp3_size, 'mp3Sec': round(dec_sec, 2), 'jsBytes': OUT_JS.stat().st_size,
-        'shiftMs': shift_ms, 'silent': silent[:50], 'silentCount': len(silent),
+        'files': file_info, 'mp3Bytes': sum(f['bytes'] for f in file_info),
+        'jsBytes': OUT_JS.stat().st_size, 'shiftMs': shifts,
+        'silent': silent[:50], 'silentCount': len(silent),
         'rmsMin': round(rms_list[0][0], 1) if rms_list else 0,
         'leadMs': {'min': round(min(lead_ms), 1), 'p10': round(lead_ms[len(lead_ms) // 10], 1), 'median': round(lead_ms[len(lead_ms) // 2], 1)},
         'trailMs': {'min': round(min(trail_ms), 1), 'p10': round(trail_ms[len(trail_ms) // 10], 1), 'median': round(trail_ms[len(trail_ms) // 2], 1)},
         'indexSample': {k: ordered_index[k] for k in list(ordered_index)[:5]},
     }
     REPORT.write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(json.dumps({k: stats[k] for k in ['indexed', 'missing', 'mp3Bytes', 'mp3Sec', 'jsBytes', 'shiftMs', 'silentCount', 'rmsMin', 'leadMs', 'trailMs']}, ensure_ascii=False), flush=True)
+    print(json.dumps({k: stats[k] for k in ['indexed', 'missing', 'mp3Bytes', 'jsBytes', 'shiftMs', 'silentCount', 'rmsMin', 'leadMs', 'trailMs']}, ensure_ascii=False), flush=True)
     if stats['missing'] or silent or failed_items:
         sys.exit(1)
-
 
 if __name__ == '__main__':
     main()

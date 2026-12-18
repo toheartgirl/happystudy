@@ -455,8 +455,8 @@ def run_public(browser):
     # ---------- ⑧ 오프라인 (v29 캐시) ----------
     pg.wait_for_timeout(900)
     swinfo = pg.evaluate("""async () => { try { const r = await navigator.serviceWorker.ready; const c = await caches.open('hanja-chinese-v29');
-        const ks = (await c.keys()).map(x => x.url); return { active: !!(r && r.active), n: ks.length, kr: ks.some(u => u.endsWith('data-strokes-kr.js')), info: ks.some(u => u.endsWith('data-stroke-info.js')), audio: ks.some(u => u.endsWith('data-audio-zh.js')), mp3: ks.some(u => u.endsWith('zh-sprite.mp3')) }; } catch (e) { return { err: String(e) }; } }""")
-    chk('⑧ 서비스워커 v29 등록 · 캐시 24건 · data-strokes-kr.js/data-stroke-info.js/data-audio-zh.js/zh-sprite.mp3 포함', swinfo.get('active') and swinfo.get('n') == 24 and swinfo.get('kr') and swinfo.get('info') and swinfo.get('audio') and swinfo.get('mp3'), swinfo)
+        const ks = (await c.keys()).map(x => x.url); return { active: !!(r && r.active), n: ks.length, kr: ks.some(u => u.endsWith('data-strokes-kr.js')), info: ks.some(u => u.endsWith('data-stroke-info.js')), audio: ks.some(u => u.endsWith('data-audio-zh.js')), mp3: ks.some(u => u.endsWith('zh-sprite-1.mp3')) && ks.some(u => u.endsWith('zh-sprite-2.mp3')) }; } catch (e) { return { err: String(e) }; } }""")
+    chk('⑧ 서비스워커 v29 등록 · 캐시 25건 · data-strokes-kr.js/data-stroke-info.js/data-audio-zh.js/zh-sprite-1·2.mp3 포함', swinfo.get('active') and swinfo.get('n') == 25 and swinfo.get('kr') and swinfo.get('info') and swinfo.get('audio') and swinfo.get('mp3'), swinfo)
     ctx.set_offline(True)
     pg.reload(wait_until='load')
     pg.wait_for_timeout(700)
@@ -479,7 +479,7 @@ def run_public(browser):
     off_hk = panel_state(pg, '#hkList .hkso-body')
     chk('⑧ 오프라인 HSK 饮 → 한국 飮 13획 전환', off_hk['ch'] == '飮' and off_hk['n'] == 13, (off_hk['ch'], off_hk['n']))
     # v29: 오프라인에서도 중국어 발음 스프라이트가 재생된다 (speechSynthesis 없는 WebView)
-    pg.wait_for_function("() => { const a = window.__hanjaApp.tts.audio; return !!(a && a.readyState >= 1 && a.duration > 3000); }", timeout=20000)
+    pg.wait_for_function("() => { const A = window.__hanjaApp; const a = A.tts.audio; const b = A.tts.els[1] && A.tts.els[1].a; return !!(a && a.readyState >= 1 && a.duration > 1000 && b && b.readyState >= 1 && b.duration > 1000); }", timeout=25000)
     pg.evaluate("() => { const b = document.querySelector('#hkList .tcard [data-tts]'); if (b) b.scrollIntoView({ block: 'center' }); }"); pg.wait_for_timeout(250)
     ob = pg.evaluate("""() => { const b = document.querySelector('#hkList .tcard [data-tts]'); const r = b.getBoundingClientRect(); const e = window.__hanjaApp.audioIdx[b.dataset.tts];
         return { x: r.x + r.width / 2, y: r.y + r.height / 2, text: b.dataset.tts, e: e }; }""")
