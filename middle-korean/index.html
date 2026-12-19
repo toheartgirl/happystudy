@@ -1033,6 +1033,8 @@
   .exam-notice p{margin:3px 0 0;font-family:var(--mono);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
   .exam-notice .ghost{flex:0 0 auto;padding:10px 12px;font-size:12.5px;white-space:nowrap}
   @media (prefers-color-scheme: dark){ .exam-notice{border-color:#5E4326;background:#2A2118;color:#F0B27A} }
+  .ex-banner{margin:0 0 10px}
+  .ex-banner[hidden]{display:none}
   .confirm-acts{display:grid;gap:8px;margin-top:6px}
   .confirm-acts .ghost,.confirm-acts .danger{width:100%;margin:0;padding:13px 10px;font-size:14px}
   .danger{
@@ -1401,6 +1403,10 @@
       <div class="etimer" id="exTimer">80:00</div>
     </div>
     <div class="track"><i id="exFill"></i></div>
+    <div class="exam-notice ex-banner" id="exBanner" role="status" hidden>
+      <div><b id="exBannerTitle"></b><p id="exBannerText"></p></div>
+      <button class="ghost" id="exBannerBtn" type="button">홈으로</button>
+    </div>
 
     <div class="split" id="exSplit">
       <article class="passage" id="exPassage">
@@ -12369,7 +12375,10 @@ const STUDY = [
     stats:'mid_kor_stats',
     sound:'mid_kor_sound',
     streak:'mid_kor_streak',
-    last:'mid_kor_last_date'
+    last:'mid_kor_last_date',
+    attempts:'mid_kor_total_attempts',   /* 누적 시도 수 — 정답률의 분모 (MK-07) */
+    seen:'mid_kor_seen_ids',             /* 실제로 풀어 본 고유 문항 ID — 진도는 이 수로 센다 */
+    seenBase:'mid_kor_seen_base'         /* v26 이전 풀이량을 고유 ID 없이 이어받는 기준값 */
   };
   var LETTERS = ['①','②','③','④','⑤'];
   /* 기존 83문항 중 난이도가 높은 문항 — 나머지는 기본 */
@@ -12406,8 +12415,10 @@ const STUDY = [
   function json(k,d){ try { var v = JSON.parse(lsGet(k)); return (v && typeof v === 'object') ? v : d; } catch(e){ return d; } }
 
   var state = {
-    solved:num(LS.solved),
+    solved:0,            /* 진도 — 서로 다른 문항을 푼 수 (TOTAL_Q 상한) */
+    attempts:0,          /* 누적 시도 수 */
     correct:num(LS.correct),
+    seen:{}, seenBase:0,
     wrong:json(LS.wrong,[]),
     stats:json(LS.stats,{}),
     streak:num(LS.streak),
@@ -12452,6 +12463,39 @@ const STUDY = [
     LIST_BY_AREA[area.id] = list;
   });
   var TOTAL_Q = Object.keys(Q_BY_ID).length;
+
+  /* 진도는 고유 문항 ID 기준, 1,000을 넘지 않는다 (MK-07) */
+  function progressCount(){
+    return Math.min(TOTAL_Q, Math.max(0, (state.seenBase || 0) + Object.keys(state.seen || {}).length));
+  }
+  (function initProgress(){
+    var legacy = num(LS.solved);
+    var seenRaw = json(LS.seen, null);
+    if(seenRaw && typeof seenRaw === 'object' && !Array.isArray(seenRaw)){
+      state.seen = seenRaw;
+      state.seenBase = Math.max(0, Math.min(TOTAL_Q, num(LS.seenBase) || 0));
+    } else {
+      /* v26까지의 풀이량은 고유 ID를 알 수 없으므로 상한 안에서 기준값으로만 이어받는다 */
+      state.seen = {};
+      state.seenBase = Math.min(Math.max(legacy, 0), TOTAL_Q);
+      lsSet(LS.seenBase, String(state.seenBase));
+    }
+    state.attempts = (lsGet(LS.attempts) !== null) ? num(LS.attempts) : legacy;
+    state.solved = progressCount();
+  })();
+  /* 한 문항을 실제로 시도했을 때만 누적 시도·정답·진도를 올린다 */
+  function noteSolved(q, ok){
+    state.attempts += 1;
+    if(ok) state.correct += 1;
+    if(q && q.id && !state.seen[q.id]){
+      state.seen[q.id] = 1;
+      lsSet(LS.seen, JSON.stringify(state.seen));
+    }
+    state.solved = progressCount();
+    lsSet(LS.attempts, String(state.attempts));
+    lsSet(LS.solved, String(state.solved));
+    lsSet(LS.correct, String(state.correct));
+  }
 
   function wrongItems(){
     return state.wrong.map(function(id){ return Q_BY_ID[id]; }).filter(Boolean);
@@ -13104,8 +13148,8 @@ const STUDY = [
   }
 
   function renderHome(){
-    statSolved.innerHTML = state.solved + '<i>/' + TOTAL_Q + '</i>';
-    var r = rateOf(state.solved, state.correct);
+    statSolved.innerHTML = Math.max(0, Math.min(TOTAL_Q, state.solved)) + '<i>/' + TOTAL_Q + '</i>';
+    var r = rateOf(state.attempts, state.correct);
     statRate.innerHTML = (r === null ? '0' : r) + '<i>%</i>';
     statStreak.innerHTML = state.streak + '<i>일</i>';
     statToday.textContent = (state.last === todayStr()) ? '오늘 포함' : (state.streak ? '오늘 이어가기' : '오늘 시작 전');
@@ -13264,12 +13308,28 @@ const STUDY = [
   function navHome(left){
     if(left === 'exam' && exam && exam.mode === 'exam' && !exam.submitted){
       stopExamTimer();
-      saveExamState();
+      var active = exam, key = examFingerprint(active), wasStale = active.stale;
+      if(examIsGraded(active)){
+        /* 다른 탭에서 이미 제출·채점됨 — 이 탭에서 다시 저장·집계하지 않는다 (R26-02) */
+        var stored0 = readSavedExamRaw();
+        if(stored0 && examSameAs(stored0, active)) clearSavedExam();
+        else if(stored0 && isExamExpired(stored0)) handleExpiredSaved(stored0);
+        var rec = json(EXAM_LAST_KEY, null);
+        if(rec && rec.key === key && !rec.auto) setExamNotice(rec);
+        exam = null;
+        savedExam = loadSavedExam();
+        showView('home');
+        renderHome();
+        toast('다른 탭에서 먼저 제출한 모의고사예요. 결과를 홈에서 다시 볼 수 있어요.');
+        return;
+      }
+      var savedOk = !wasStale && saveExamState();
       savedExam = loadSavedExam();
       exam = null;
       showView('home');
       renderHome();
-      toast('모의고사를 잠시 내려놓았습니다. 이어서 풀 수 있어요.');
+      if(savedOk) toast('모의고사를 잠시 내려놓았습니다. 이어서 풀 수 있어요.');
+      else toast('다른 탭에서 모의고사가 바뀌어 이전 답안은 저장하지 않았어요. 홈에서 최신 모의고사를 이어 풀 수 있어요.');
       return;
     }
     stopTimer();
@@ -13467,10 +13527,7 @@ const STUDY = [
   }
 
   function saveAnswer(q, ok){
-    state.solved += 1;
-    if(ok) state.correct += 1;
-    lsSet(LS.solved, String(state.solved));
-    lsSet(LS.correct, String(state.correct));
+    noteSolved(q, ok);
 
     if(!state.stats[q.area]) state.stats[q.area] = {s:0,c:0};
     state.stats[q.area].s += 1;
@@ -13824,15 +13881,48 @@ const STUDY = [
     var s = Math.ceil(ms / 1000);
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
-  function examFingerprint(ex){
+  /* 시험 한 번마다 고유 examId를 발급한다 (R26-02·03). v26 이전 저장본은 예전 지문으로 대신한다 */
+  function newExamId(){
+    return 'ex' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function oldExamKey(ex){
     if(!ex || !ex.list || !ex.list.length) return '';
     return String(ex.startedAt) + ':' + ex.list[0].id + ':' + ex.list[ex.list.length - 1].id;
   }
+  function examFingerprint(ex){
+    if(!ex) return '';
+    if(typeof ex.examId === 'string' && ex.examId) return ex.examId;
+    return oldExamKey(ex);
+  }
   function examSameAs(raw, ex){
-    if(!raw || !ex || raw.startedAt !== ex.startedAt) return false;
+    if(!raw || !ex) return false;
+    if(typeof raw.examId === 'string' && raw.examId && typeof ex.examId === 'string' && ex.examId) return raw.examId === ex.examId;
+    if(raw.startedAt !== ex.startedAt) return false;
     if(!raw.list || !ex.list || raw.list.length !== ex.list.length) return false;
     for(var i = 0; i < raw.list.length; i++){ if(raw.list[i].id !== ex.list[i].id) return false; }
     return true;
+  }
+  /* 채점 완료 장부 — 한 시험(examId)은 한 번만 집계한다 */
+  function examLedger(){
+    var g = json(EXAM_GRADED_KEY, {});
+    if(!g || typeof g !== 'object' || Array.isArray(g)) g = {};
+    return g;
+  }
+  function examIsGradedKey(key){ return !!(key && examLedger()[key]); }
+  function examIsGraded(ex){ return examIsGradedKey(examFingerprint(ex)); }
+  /* 탭 사이 채점·제출 잠금 — 같은 이름의 잠금을 중첩해서 잡지 않도록 바깥 진입점에서만 쓴다 */
+  function withExamGradeLock(fn){
+    try {
+      if(window.navigator && navigator.locks && navigator.locks.request){
+        var ran = false;
+        navigator.locks.request('mk_exam_grade', function(){
+          ran = true;
+          try { fn(); } catch(e){}
+        }).catch(function(){ if(!ran){ try { fn(); } catch(e){} } });
+        return;
+      }
+    } catch(e){}
+    try { fn(); } catch(e){}
   }
   /* 저장소에 있는 같은 시험의 더 최신 답안을 현재 시험으로 받아들인다. 지금 문항이 바뀌면 true */
   function examAdoptStored(raw, ex){
@@ -13856,20 +13946,34 @@ const STUDY = [
       b.classList.toggle('picked', i === pick);
     });
   }
-  function saveExamState(){
+  function persistExamState(){
     if(!exam || exam.mode !== 'exam' || exam.submitted) return;
     try {
-      /* 두 탭에서 같은 시험을 풀어도 서로 다른 문항의 답안이 유실되지 않게 최신 답안을 합친다 */
-      var stored = readSavedExamRaw();
-      if(stored && examSameAs(stored, exam)) examAdoptStored(stored, exam);
       lsSet(EXAM_KEY, JSON.stringify({
         v: EXAM_OPT_V,
+        examId: exam.examId,
         ids: exam.list.map(function(q){ return q.id; }),
         answers: exam.answers,
         ts: exam.ts || [],
         gi: exam.gi, round: exam.round, startedAt: exam.startedAt
       }));
     } catch(e){}
+  }
+  /* 저장 직전에 공유 저장본을 다시 확인한다 (R26-02·03)
+     · 이 시험이 이미 채점됐으면 → 다시 집계하지 않고 확정 결과를 보여 준다
+     · 저장본이 다른 시험이거나 사라졌으면 → 이전 탭의 쓰기를 거절하고 안내한다 */
+  function saveExamState(){
+    if(!exam || exam.mode !== 'exam' || exam.submitted) return false;
+    try {
+      if(examIsGraded(exam)){ examBlocked('graded'); return false; }
+      var stored = readSavedExamRaw();
+      if(!stored){ examBlocked('removed'); return false; }
+      if(!examSameAs(stored, exam)){ examBlocked('replaced'); return false; }
+      /* 두 탭에서 같은 시험을 풀어도 서로 다른 문항의 답안이 유실되지 않게 최신 답안을 합친다 */
+      examAdoptStored(stored, exam);
+      persistExamState();
+      return true;
+    } catch(e){ return false; }
   }
   function clearSavedExam(){ try { window.localStorage.removeItem(EXAM_KEY); } catch(e){} }
   /* 저장소의 시험을 만료 여부와 상관없이 그대로 읽는다. v25(optv 없음) 답안은 새 보기 순서로 옮긴다 */
@@ -13898,12 +14002,14 @@ const STUDY = [
     var gi = (typeof d.gi === 'number' && EXAM_GRADES[d.gi]) ? d.gi : 2;
     var round = d.round || '6월';
     if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
-    return { list:list, answers:answers, ts:ts, gi:gi, round:round, startedAt:d.startedAt, label:examLabel(gi, round), legacy:legacy };
+    var exId = (typeof d.examId === 'string' && d.examId) ? d.examId : (d.startedAt + ':' + list[0].id + ':' + list[list.length - 1].id);
+    return { examId:exId, list:list, answers:answers, ts:ts, gi:gi, round:round, startedAt:d.startedAt, label:examLabel(gi, round), legacy:legacy };
   }
   function isExamExpired(saved){ return !!saved && (Date.now() - saved.startedAt >= EXAM_MS); }
   function loadSavedExam(){
     var d = readSavedExamRaw();
     if(!d || Date.now() - d.startedAt >= EXAM_MS) return null;
+    if(examIsGraded(d)) return null;
     return d;
   }
 
@@ -13977,11 +14083,12 @@ const STUDY = [
         b.disabled = true;
       } else {
         if(idx === pick) b.classList.add('picked');
-        b.addEventListener('click', function(){ pickExamChoice(idx); });
+        if(exam.stale) b.disabled = true;
+        else b.addEventListener('click', function(){ pickExamChoice(idx); });
       }
       exChoices.appendChild(b);
     });
-    exChoices.classList.toggle('locked', review);
+    exChoices.classList.toggle('locked', review || !!exam.stale);
 
     if(review){
       var good = (pick !== null && pick === q.a);
@@ -14003,12 +14110,20 @@ const STUDY = [
     updateExamNav();
   }
   function pickExamChoice(idx){
-    if(!exam || exam.mode !== 'exam' || exam.submitted) return;
-    exam.answers[exam.i] = idx;
+    if(!exam || exam.mode !== 'exam' || exam.submitted || exam.submitting || exam.stale) return;
+    var pi = exam.i, prevA = exam.answers[pi], prevT = (exam.ts || [])[pi] || 0;
+    exam.answers[pi] = idx;
     if(!exam.ts) exam.ts = [];
-    var prev = exam.ts[exam.i] || 0;
-    exam.ts[exam.i] = Math.max(Date.now(), prev + 1);
-    saveExamState();
+    exam.ts[pi] = Math.max(Date.now(), prevT + 1);
+    /* 저장 직전에 공유 저장본을 다시 확인한다 — 거절되면 답안을 되돌린다 (R26-02·03) */
+    var savedOk = saveExamState();
+    if(!savedOk){
+      if(exam && exam.mode === 'exam' && !exam.submitted && !exam.stale && exam.answers[pi] === idx){
+        exam.answers[pi] = prevA;
+        exam.ts[pi] = prevT;
+      }
+      return;
+    }
     Array.prototype.forEach.call(exChoices.querySelectorAll('.choice'), function(b, i){
       b.classList.toggle('picked', i === idx);
     });
@@ -14029,7 +14144,7 @@ const STUDY = [
     var s = Math.ceil(ms / 1000);
     exTimerEl.className = 'etimer' + (ms <= 5 * 60000 ? ' danger' : (ms <= 10 * 60000 ? ' warn' : ''));
     exTimerEl.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    if(ms <= 0 && !exam.submitted) submitExam(true);
+    if(ms <= 0 && !exam.submitted && !exam.submitting && !exam.stale) submitExam(true);
   }
   function startExamTimer(){
     stopExamTimer();
@@ -14064,33 +14179,80 @@ const STUDY = [
   if(examConfirmCancel) examConfirmCancel.addEventListener('click', function(){ NAV.dismiss(closeExamConfirm); });
   if(examConfirmX) examConfirmX.addEventListener('click', function(){ NAV.dismiss(closeExamConfirm); });
 
-  /* ---------- 시작 · 이어 풀기 ---------- */
-  function startExam(gi, round, confirmed){
-    if(typeof gi !== 'number') gi = examSetup.grade;
-    if(!EXAM_GRADES[gi]) gi = 2;
-    if(typeof round !== 'string') round = examSetup.round;
-    if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
-    if(!confirmed){
-      var pending = loadSavedExam();
-      if(pending){
-        savedExam = pending;
-        openExamConfirm(pending, false, function(){
-          clearSavedExam();
-          savedExam = null;
-          startExam(gi, round, true);
-        });
-        return;
-      }
+  /* ---------- 시험 화면 안내 배너 (만료 안내 · 다른 탭과 충돌 안내) ---------- */
+  var exBanner = $('exBanner'), exBannerTitle = $('exBannerTitle'), exBannerText = $('exBannerText'), exBannerBtn = $('exBannerBtn');
+  var exBannerAct = null;
+  function showExamBanner(title, text, btnLabel, act){
+    if(!exBanner) return;
+    exBannerTitle.textContent = title;
+    exBannerText.textContent = text;
+    exBannerBtn.textContent = btnLabel || '홈으로';
+    exBannerAct = act || null;
+    exBanner.hidden = false;
+  }
+  function hideExamBanner(){ if(exBanner){ exBanner.hidden = true; exBannerAct = null; } }
+  if(exBannerBtn) exBannerBtn.addEventListener('click', function(){
+    unlockAudio();
+    var fn = exBannerAct;
+    hideExamBanner();
+    if(fn) fn();
+  });
+
+  /* 저장이 거절된 이유별 처리 — 이미 채점된 시험이면 확정 결과를, 아니면 이전 시험을 잠근다 */
+  function examBlocked(reason){
+    if(!exam) return;
+    if(reason === 'graded'){ examLockGraded(); return; }
+    examMarkStale(reason);
+  }
+  function examMarkStale(reason){
+    if(!exam || exam.mode !== 'exam') return;
+    exam.stale = true;
+    exam.submitting = false;
+    stopExamTimer();
+    if(!examView.hidden) renderExamQuestion();
+    if(omrSubmit) omrSubmit.hidden = true;
+    if(reason === 'removed'){
+      showExamBanner('다른 탭에서 이 모의고사를 정리했어요', '이전 시험의 답안은 더 이상 저장되지 않아요. 홈에서 새 모의고사를 시작할 수 있어요.', '홈으로', function(){ goHome(); });
+    } else {
+      showExamBanner('다른 탭에서 모의고사가 바뀌었어요', '이전 시험의 답안은 저장되지 않아요. 새로 시작한 모의고사는 홈에서 이어 풀 수 있어요.', '홈으로', function(){ goHome(); });
     }
+    if(!homeView.hidden) renderHome();
+  }
+  /* 다른 탭에서 이미 제출·채점된 시험 — 이 탭은 읽기 전용으로 확정 결과를 보여 준다 (R26-02) */
+  function examLockGraded(){
+    var cur = exam;
+    if(!cur) return;
+    var key = examFingerprint(cur);
+    stopExamTimer();
+    closeOmr();
+    var stored = readSavedExamRaw();
+    if(stored && examSameAs(stored, cur)){ clearSavedExam(); stored = null; }
+    savedExam = (stored && !isExamExpired(stored)) ? stored : null;
+    var rec = json(EXAM_LAST_KEY, null);
+    if(rec && rec.key === key && Array.isArray(rec.ids)){
+      if(!homeView.hidden) renderHome();
+      openExamResultRecord(rec, '다른 탭에서 먼저 제출했어요. ');
+      return;
+    }
+    cur.stale = true;
+    cur.submitting = false;
+    if(!examView.hidden) renderExamQuestion();
+    if(omrSubmit) omrSubmit.hidden = true;
+    showExamBanner('이미 채점이 끝난 모의고사예요', '확정된 결과는 바뀌지 않아요. 홈에서 새 모의고사를 시작할 수 있어요.', '홈으로', function(){ goHome(); });
+    if(!homeView.hidden) renderHome();
+  }
+
+  /* ---------- 시작 · 이어 풀기 ---------- */
+  function beginNewExam(gi, round, opts){
+    opts = opts || {};
     var list = buildExamList(gi, round);
     if(list.length !== EXAM_COUNT){ toast('문항을 준비하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
     examSetup.grade = gi;
     examSetup.round = round;
     clearSavedExam();
-    clearExamNotice();
     savedExam = null;
     exam = {
-      mode:'exam', list:list, i:0, answers:nullArray(list.length), ts:nullArray(list.length),
+      mode:'exam', examId:newExamId(), list:list, i:0, answers:nullArray(list.length), ts:nullArray(list.length),
       gi:gi, round:round, label:examLabel(gi, round),
       startedAt:Date.now(), submitted:false, correct:0, missed:[], byArea:{}
     };
@@ -14098,22 +14260,101 @@ const STUDY = [
     closeOmr();
     showView('exam');
     NAV.enter('exam');
+    hideExamBanner();
     renderExamQuestion();
     startExamTimer();
-    saveExamState();
+    persistExamState();
+    if(opts.afterExpired){
+      /* 만료된 이전 시험은 먼저 채점·저장을 끝냈고, 그 결과는 덮어쓰지 않은 채 안내만 남긴다 (R26-01) */
+      var nt = json(EXAM_NOTICE_KEY, null);
+      showExamBanner(
+        '시간이 끝난 이전 모의고사는 자동으로 채점했어요',
+        nt ? ((nt.label || '모의고사') + ' · ' + nt.correct + '/' + nt.total + ' · 저장된 답안으로 채점') : '결과는 홈에서 다시 볼 수 있어요.',
+        '결과 보기',
+        function(){
+          unlockAudio();
+          if(!openLastExamResult()){ clearExamNotice(); renderHome(); }
+        }
+      );
+    }
+  }
+  function startExam(gi, round, confirmed){
+    if(typeof gi !== 'number') gi = examSetup.grade;
+    if(!EXAM_GRADES[gi]) gi = 2;
+    if(typeof round !== 'string') round = examSetup.round;
+    if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
+    var rawNow = readSavedExamRaw();
+    if(rawNow && isExamExpired(rawNow)){
+      /* 시험 선택창을 열어 둔 채 만료된 경우 — 자동 채점·장부 기록을 먼저 확정한 뒤에 새 시험을 시작한다 (R26-01) */
+      var wantRound = round;
+      withExamGradeLock(function(){
+        var cur = readSavedExamRaw();
+        if(cur && isExamExpired(cur)) gradeExpiredInLock(cur);
+        var still = readSavedExamRaw();
+        if(still && isExamExpired(still)) return;   /* 채점을 끝내지 못하면 교체하지 않는다 */
+        if(still){
+          if(!confirmed){
+            savedExam = still;
+            openExamConfirm(still, false, function(){
+              var c2 = readSavedExamRaw();
+              if(c2 && isExamExpired(c2)){ startExam(gi, wantRound); return; }
+              clearSavedExam();
+              savedExam = null;
+              startExam(gi, wantRound, true);
+            });
+            return;
+          }
+          clearSavedExam();
+        }
+        beginNewExam(gi, wantRound, { afterExpired: true });
+      });
+      return;
+    }
+    if(!confirmed && rawNow){
+      savedExam = rawNow;
+      openExamConfirm(rawNow, false, function(){
+        var c2 = readSavedExamRaw();
+        if(c2 && isExamExpired(c2)){ startExam(gi, round); return; }
+        clearSavedExam();
+        savedExam = null;
+        startExam(gi, round, true);
+      });
+      return;
+    }
+    beginNewExam(gi, round, {});
   }
   function resumeExam(){
-    if(!savedExam){ startExam(); return; }
+    var raw = readSavedExamRaw();
+    if(raw && isExamExpired(raw)){
+      savedExam = null;
+      handleExpiredSaved(raw);   /* 만료된 시험은 이어 풀기 대신 시간 안의 답안으로 자동 채점해 보존한다 */
+      return;
+    }
+    if(!raw){
+      savedExam = null;
+      if(examSheet && !examSheet.hidden) renderExamSheet();
+      return;
+    }
+    if(examIsGraded(raw)){
+      clearSavedExam();
+      savedExam = null;
+      var rec = json(EXAM_LAST_KEY, null);
+      if(rec && rec.key === examFingerprint(raw) && Array.isArray(rec.ids)){ openExamResultRecord(rec, '이미 채점이 끝난 모의고사예요. '); return; }
+      if(examSheet && !examSheet.hidden) renderExamSheet();
+      return;
+    }
+    savedExam = raw;
     exam = {
-      mode:'exam', list:savedExam.list, i:0, answers:savedExam.answers, ts:(savedExam.ts || []).slice(),
-      gi:savedExam.gi, round:savedExam.round, label:savedExam.label,
-      startedAt:savedExam.startedAt, submitted:false, correct:0, missed:[], byArea:{}
+      mode:'exam', examId:raw.examId, list:raw.list, i:0, answers:raw.answers.slice(), ts:(raw.ts || []).slice(),
+      gi:raw.gi, round:raw.round, label:raw.label,
+      startedAt:raw.startedAt, submitted:false, correct:0, missed:[], byArea:{}
     };
     var first = exam.answers.indexOf(null);
     exam.i = (first > -1) ? first : 0;
     closeExamSheet();
     showView('exam');
     NAV.enter('exam');
+    hideExamBanner();
     renderExamQuestion();
     startExamTimer();
     saveExamState();   /* v25 저장본을 새 형식으로 올리고 다른 탭의 최신 답안도 합친다 */
@@ -14131,37 +14372,44 @@ const STUDY = [
     });
     return { correct:got, missed:missed, byArea:byArea };
   }
+  /* 시험 채점 결과를 학습 통계에 반영한다 (MK-06).
+     · 실제로 답한 문항만 풀이량·정답률·오답 노트·학습일에 넣는다
+     · 미응답은 점수(0/45)에는 들어가지만 학습량이나 오답 노트를 늘리지 않는다 */
   function examApply(ex, got, byArea){
-    var total = ex.list.length, i, q, a, ok, at;
-    state.solved += total;
-    state.correct += got;
-    lsSet(LS.solved, String(state.solved));
-    lsSet(LS.correct, String(state.correct));
-    Object.keys(byArea).forEach(function(k){
-      if(!state.stats[k]) state.stats[k] = {s:0, c:0};
-      state.stats[k].s += byArea[k].s;
-      state.stats[k].c += byArea[k].c;
-    });
-    if(!state.stats.exam) state.stats.exam = {s:0, c:0};
-    state.stats.exam.s += total;
-    state.stats.exam.c += got;
-    lsSet(LS.stats, JSON.stringify(state.stats));
-    for(i = 0; i < ex.list.length; i++){
+    var total = ex.list.length, i, q, a, ok, at, n = 0, areaS = {};
+    for(i = 0; i < total; i++){
       q = ex.list[i];
       a = ex.answers[i];
-      ok = (a !== null && a === q.a);
+      if(a === null || a === undefined) continue;
+      n++;
+      ok = (a === q.a);
+      noteSolved(q, ok);
+      if(!areaS[q.area]) areaS[q.area] = {s:0, c:0};
+      areaS[q.area].s++;
+      if(ok) areaS[q.area].c++;
       at = state.wrong.indexOf(q.id);
       if(ok){ if(at > -1) state.wrong.splice(at, 1); }
       else if(at < 0){ state.wrong.push(q.id); }
     }
-    lsSet(LS.wrong, JSON.stringify(state.wrong));
-    var today = todayStr();
-    if(state.last !== today){
-      var y = yesterdayStr();
-      state.streak = (state.last === y) ? (state.streak + 1) : 1;
-      state.last = today;
-      lsSet(LS.streak, String(state.streak));
-      lsSet(LS.last, today);
+    if(n > 0){
+      Object.keys(areaS).forEach(function(k){
+        if(!state.stats[k]) state.stats[k] = {s:0, c:0};
+        state.stats[k].s += areaS[k].s;
+        state.stats[k].c += areaS[k].c;
+      });
+      if(!state.stats.exam) state.stats.exam = {s:0, c:0};
+      state.stats.exam.s += n;
+      state.stats.exam.c += got;
+      lsSet(LS.stats, JSON.stringify(state.stats));
+      lsSet(LS.wrong, JSON.stringify(state.wrong));
+      var today = todayStr();
+      if(state.last !== today){
+        var y = yesterdayStr();
+        state.streak = (state.last === y) ? (state.streak + 1) : 1;
+        state.last = today;
+        lsSet(LS.streak, String(state.streak));
+        lsSet(LS.last, today);
+      }
     }
   }
   /* 한 시험은 한 번만 집계한다 — 재접속·다중 탭에서도 중복 집계를 막는 장부 */
@@ -14196,16 +14444,36 @@ const STUDY = [
     }));
   }
   function clearExamNotice(){ try { window.localStorage.removeItem(EXAM_NOTICE_KEY); } catch(e){} }
+  /* 제출 — 잠금 안에서 공유 저장소의 상태를 다시 확인한 뒤 한 번만 집계한다 (R26-02·03) */
   function submitExam(auto){
-    if(!exam || exam.mode !== 'exam' || exam.submitted) return;
-    exam.submitted = true;
+    if(!exam || exam.mode !== 'exam' || exam.submitted || exam.submitting || exam.stale) return;
+    exam.submitting = true;
     stopExamTimer();
     closeOmr();
+    withExamGradeLock(function(){ doSubmitExam(auto); });
+  }
+  function doSubmitExam(auto){
+    if(!exam || exam.mode !== 'exam' || exam.submitted){ return; }
+    exam.submitting = false;
+    if(exam.stale) return;
+    var key = examFingerprint(exam);
+    if(examIsGradedKey(key)){ examLockGraded(); return; }
+    var stored = readSavedExamRaw();
+    if(stored && examSameAs(stored, exam)){
+      examAdoptStored(stored, exam);
+    } else if(stored){
+      examMarkStale('replaced');   /* 다른 탭에서 새 시험을 시작함 — 이 시험으로 덮어쓰지 않는다 */
+      return;
+    } else {
+      examMarkStale('removed');    /* 다른 탭에서 시험을 정리함 — 거기서 재제출·재집계하지 않는다 */
+      return;
+    }
     var tally = examTally(exam.list, exam.answers);
     exam.correct = tally.correct;
     exam.missed = tally.missed;
     exam.byArea = tally.byArea;
-    markExamGraded(examFingerprint(exam));
+    if(!markExamGraded(key)){ examLockGraded(); return; }
+    exam.submitted = true;
     examApply(exam, exam.correct, exam.byArea);
     recordExamResult(exam, auto);
     clearExamNotice();
@@ -14217,15 +14485,27 @@ const STUDY = [
   /* ---------- 만료된 시험 — 시간 안에 입력된 답안으로 1회 자동 채점 ---------- */
   function examFromSaved(raw){
     return {
-      mode:'exam', list:raw.list, i:0, answers:raw.answers.slice(), ts:(raw.ts || []).slice(),
+      mode:'exam', examId:raw.examId, list:raw.list, i:0, answers:raw.answers.slice(), ts:(raw.ts || []).slice(),
       gi:raw.gi, round:raw.round, label:raw.label, startedAt:raw.startedAt,
       submitted:false, correct:0, missed:[], byArea:{}
     };
   }
-  function gradeExpiredExamObject(raw){
-    if(!raw || !isExamExpired(raw)) return;
+  /* 잠금 안에서만 부른다 — 만료된 시험을 1회만 채점해 결과·장부·안내를 확정한다 */
+  function gradeExpiredInLock(raw){
+    if(!raw || !isExamExpired(raw)) return false;
     var key = examFingerprint(raw);
-    if(!markExamGraded(key)){ clearSavedExam(); savedExam = null; return; }
+    var cur = readSavedExamRaw();
+    if(examIsGradedKey(key)){
+      /* 이미 채점한 시험 — 다시 집계하지 않고 저장본만 정리한다 */
+      var rec0 = json(EXAM_LAST_KEY, null);
+      if(rec0 && rec0.key === key && rec0.auto) setExamNotice(rec0);
+      if(cur && examSameAs(cur, raw)) clearSavedExam();
+      if(savedExam && examSameAs(savedExam, raw)) savedExam = null;
+      if(examSheet && !examSheet.hidden) renderExamSheet();
+      if(!homeView.hidden) renderHome();
+      return true;
+    }
+    if(!markExamGraded(key)) return true;
     var ex = examFromSaved(raw);
     ex.submitted = true;
     var tally = examTally(ex.list, ex.answers);
@@ -14235,42 +14515,37 @@ const STUDY = [
     examApply(ex, ex.correct, ex.byArea);
     var rec = recordExamResult(ex, true);
     setExamNotice(rec);
-    clearSavedExam();
-    savedExam = null;
-    if(document.body && !document.body.classList.contains('ts-on')) toast('시간이 끝나 저장된 답안으로 자동 채점했습니다.');
-    renderHome();
+    if(cur && examSameAs(cur, raw)) clearSavedExam();
+    if(savedExam && examSameAs(savedExam, raw)) savedExam = null;
+    if(document.body && !document.body.classList.contains('ts-on') && !homeView.hidden) toast('시간이 끝나 저장된 답안으로 자동 채점했습니다.');
+    if(!homeView.hidden) renderHome();
     if(examSheet && !examSheet.hidden) renderExamSheet();
+    return true;
   }
   function handleExpiredSaved(raw){
     if(!raw || !isExamExpired(raw)) return;
     var key = examFingerprint(raw);
-    var led = json(EXAM_GRADED_KEY, {});
-    if(led && led[key]){
-      /* 이미 채점한 시험 — 다시 집계하지 않고 저장본만 정리한다 */
-      clearSavedExam();
-      savedExam = null;
-      var rec0 = json(EXAM_LAST_KEY, null);
-      if(rec0 && rec0.key === key && rec0.auto) setExamNotice(rec0);
-      if(document.body && !document.body.classList.contains('ts-on')) renderHome();
-      if(examSheet && !examSheet.hidden) renderExamSheet();
-      return;
-    }
-    function run(){
+    withExamGradeLock(function(){
       var raw2 = readSavedExamRaw();
-      if(!raw2 || !isExamExpired(raw2)) return;
-      var k2 = examFingerprint(raw2);
-      var led2 = json(EXAM_GRADED_KEY, {});
-      if(led2 && led2[k2]){ clearSavedExam(); savedExam = null; return; }
-      gradeExpiredExamObject(raw2);
-    }
-    try {
-      if(window.navigator && navigator.locks && navigator.locks.request){
-        /* 두 탭이 동시에 만료를 감지해도 한 번만 채점되도록 탭 사이 잠금 */
-        navigator.locks.request('mk_exam_grade', run).catch(function(){ run(); });
-      } else run();
-    } catch(e){ run(); }
+      if(raw2 && isExamExpired(raw2)){
+        gradeExpiredInLock(raw2);
+        return;
+      }
+      if(!raw2 && examIsGradedKey(key)){
+        /* 다른 탭이 먼저 처리했다 — 다시 집계하지 않고 안내만 맞춘다 */
+        var rec0 = json(EXAM_LAST_KEY, null);
+        if(rec0 && rec0.key === key && rec0.auto) setExamNotice(rec0);
+        savedExam = null;
+        if(examSheet && !examSheet.hidden) renderExamSheet();
+        if(!homeView.hidden) renderHome();
+        return;
+      }
+      savedExam = (raw2 && !isExamExpired(raw2) && !examIsGraded(raw2)) ? raw2 : null;
+      if(examSheet && !examSheet.hidden) renderExamSheet();
+      if(!homeView.hidden) renderHome();
+    });
   }
-  function openExamResultRecord(rec){
+  function openExamResultRecord(rec, note){
     if(!rec || !Array.isArray(rec.ids)) return;
     var list = [], i, q;
     for(i = 0; i < rec.ids.length; i++){ q = Q_BY_ID[rec.ids[i]]; if(!q) return; list.push(q); }
@@ -14279,10 +14554,13 @@ const STUDY = [
       return (typeof a === 'number' && a >= 0 && a < q.choices.length) ? a : null;
     });
     exam = {
-      mode:'review', list:list, i:0, answers:answers, ts:[],
+      mode:'review', examId:rec.key, list:list, i:0, answers:answers, ts:[],
       gi:rec.gi, round:rec.round, label:rec.label, startedAt:rec.startedAt,
-      submitted:true, correct:rec.correct, missed:(rec.missed || []).slice(), byArea:rec.byArea || {}
+      submitted:true, correct:rec.correct, missed:(rec.missed || []).slice(), byArea:rec.byArea || {},
+      resultNote:note || ''
     };
+    stopExamTimer();
+    hideExamBanner();
     clearExamNotice();
     showExamResult(!!rec.auto);
   }
@@ -14294,13 +14572,13 @@ const STUDY = [
   }
   function checkExpiredExamNow(){
     if(exam && exam.mode === 'exam' && !exam.submitted){
-      if(Date.now() >= exam.startedAt + EXAM_MS) submitExam(true);
+      if(!exam.stale && !exam.submitting && Date.now() >= exam.startedAt + EXAM_MS) submitExam(true);
       return;
     }
     if(examConfirm && !examConfirm.hidden) return;
     var raw = readSavedExamRaw();
     if(raw && isExamExpired(raw)) handleExpiredSaved(raw);
-    else if(raw && !savedExam){ savedExam = raw; renderHome(); }
+    else if(raw && !savedExam && !examIsGraded(raw)){ savedExam = raw; renderHome(); }
   }
   function showExamResult(auto){
     var total = exam.list.length, got = exam.correct;
@@ -14315,7 +14593,7 @@ const STUDY = [
     else if(acc >= 70) msg = '기본기가 잡혀 있습니다. 틀린 문항이 나온 영역을 한 번 더 풀어 보세요.';
     else if(acc >= 50) msg = '절반을 넘겼습니다. 오답 노트로 정답 근거를 다시 확인해 보세요.';
     else msg = '지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어 보세요.';
-    scoreMsg.textContent = (auto ? '시간이 끝나 자동으로 채점했습니다. ' : '') +
+    scoreMsg.textContent = (exam.resultNote || '') + (auto ? '시간이 끝나 자동으로 채점했습니다. ' : '') +
       exam.label + ' · 정답률 ' + acc + '% · ' + msg;
     var keys = Object.keys(exam.byArea);
     breakdown.innerHTML = keys.map(function(k){
@@ -14384,7 +14662,7 @@ const STUDY = [
     }).join('');
     omrWarn.hidden = true;
     omrWarn.textContent = '';
-    omrSubmit.hidden = review;
+    omrSubmit.hidden = review || !!exam.stale;
     omrSubmit.textContent = '채점하기';
     omrConfirming = false;
   }
@@ -14402,7 +14680,7 @@ const STUDY = [
     omrConfirming = true;
     omrWarn.hidden = false;
     omrWarn.textContent = left
-      ? ('아직 ' + left + '문항이 비어 있습니다. 비운 채로 채점하면 그 문항은 오답으로 담깁니다. 한 번 더 누르면 채점합니다.')
+      ? ('아직 ' + left + '문항이 비어 있습니다. 비운 채로 채점하면 그 문항은 틀린 문항으로 채점됩니다. 한 번 더 누르면 채점합니다.')
       : '모두 답했습니다. 한 번 더 누르면 채점하고 해설이 열립니다.';
     omrSubmit.textContent = left ? '비운 채로 채점하기' : '채점하기';
   }
@@ -14434,6 +14712,7 @@ const STUDY = [
     exBarB.style.width = (100 - pct) + '%';
     exSumRatio.textContent = '기본 ' + (100 - pct) + '% · 심화 ' + pct + '% · 45문항 · 80분';
     var rawNow = readSavedExamRaw();
+    if(rawNow && examIsGraded(rawNow)){ clearSavedExam(); rawNow = null; }
     if(rawNow && isExamExpired(rawNow)){
       savedExam = null;
       handleExpiredSaved(rawNow);
@@ -14467,10 +14746,16 @@ const STUDY = [
   exResumeGo.addEventListener('click', function(){ unlockAudio(); resumeExam(); });
   exResumeDrop.addEventListener('click', function(){
     unlockAudio();
-    var pending = loadSavedExam();
-    if(!pending){ savedExam = null; renderExamSheet(); return; }
-    savedExam = pending;
-    openExamConfirm(pending, true, function(){
+    var rawNow = readSavedExamRaw();
+    if(!rawNow){ savedExam = null; renderExamSheet(); return; }
+    if(isExamExpired(rawNow)){
+      /* 만료된 시험은 지우지 않고 먼저 채점해 보존한다 (R26-01) */
+      savedExam = null;
+      handleExpiredSaved(rawNow);
+      return;
+    }
+    savedExam = rawNow;
+    openExamConfirm(rawNow, true, function(){
       clearSavedExam();
       savedExam = null;
       renderExamSheet();
@@ -14482,12 +14767,15 @@ const STUDY = [
     unlockAudio();
     if(!openLastExamResult()){ clearExamNotice(); renderHome(); }
   });
-  /* 다른 탭에서 같은 시험을 저장하면 최신 답안을 합친다 (MK-04) */
+  /* 다른 탭에서 같은 시험을 저장하면 최신 답안을 합친다 (MK-04).
+     다른 시험으로 교체·제출·삭제됐으면 이 탭의 쓰기를 멈추고 안내한다 (R26-02·03) */
   function handleExamStorageChange(){
     var raw = readSavedExamRaw();
     if(exam && exam.mode === 'exam' && !exam.submitted){
-      if(!raw) return;   /* 다른 탭이 제출·삭제 — 이 탭의 답안은 그대로 두고 다음 저장 때 다시 기록한다 */
-      if(!examSameAs(raw, exam)) return;
+      if(exam.stale) return;
+      if(examIsGraded(exam)){ examLockGraded(); return; }
+      if(!raw){ examMarkStale('removed'); return; }
+      if(!examSameAs(raw, exam)){ examMarkStale('replaced'); return; }
       if(examAdoptStored(raw, exam)) syncExamChoiceUI();
       updateExamNav();
       if(omrSheet && !omrSheet.hidden) renderOmr();
@@ -14504,8 +14792,8 @@ const STUDY = [
     renderHome();
   }
   window.addEventListener('storage', function(e){
-    if(!e || (e.key !== EXAM_KEY && e.key !== EXAM_LAST_KEY && e.key !== EXAM_NOTICE_KEY && e.key !== null)) return;
-    if(e.key === EXAM_KEY) handleExamStorageChange();
+    if(!e || (e.key !== EXAM_KEY && e.key !== EXAM_LAST_KEY && e.key !== EXAM_NOTICE_KEY && e.key !== EXAM_GRADED_KEY && e.key !== null)) return;
+    if(e.key === EXAM_KEY || e.key === EXAM_GRADED_KEY) handleExamStorageChange();
     else if(!exam || exam.mode !== 'exam' || exam.submitted) renderHome();
   });
   document.addEventListener('visibilitychange', function(){
@@ -14534,7 +14822,8 @@ const STUDY = [
     var b = e.target.closest('[data-oi]');
     if(!b || !exam) return;
     exam.i = parseInt(b.getAttribute('data-oi'), 10);
-    closeOmr();
+    /* 답안지 닫기와 같은 방식으로 탐색 기록을 정리한다 — 번호 선택 뒤 나가기·뒤로가기 한 번으로 홈에 도착 (MK-09) */
+    NAV.dismiss(closeOmr);
     renderExamQuestion();
     window.scrollTo(0, 0);
   });
@@ -14618,6 +14907,13 @@ const STUDY = [
   (function(){
     var rawBoot = readSavedExamRaw();
     if(!rawBoot){ clearSavedExam(); return; }
+    if(examIsGraded(rawBoot)){
+      var recB = json(EXAM_LAST_KEY, null);
+      if(recB && recB.key === examFingerprint(rawBoot) && recB.auto) setExamNotice(recB);
+      clearSavedExam();
+      savedExam = null;
+      return;
+    }
     if(isExamExpired(rawBoot)){
       savedExam = null;
       handleExpiredSaved(rawBoot);   /* 만료된 시험은 시간 안의 답안으로 1회 자동 채점해 보존한다 */
