@@ -5,6 +5,11 @@
 - 환경: Playwright(headless Chromium), `LD_LIBRARY_PATH=/workspace/work/qa-browser-libs/root/usr/lib/x86_64-linux-gnu` 필요
 - 라이브 검증: `MK_URL=https://toheartgirl.github.io/happystudy/middle-korean/ MK_TAG=live python3 test_v27.py`
 
+## 결과 (라이브)
+
+- `https://toheartgirl.github.io/happystudy/middle-korean/` 대상 동일 스위트 **219/219 PASS** → `results-live-v27.json`
+- 라이브 해시: `index.html` `4eb50fb9b61f266b35441240067e89f3bbe552f44ed434c5ebf5c8a559510416`(1,280,151 B), `sw.js` `dd74faafef2d4cd28767f63cfb5c9a41153719e614e5825005cf707186a56a40` (`middle-korean-v27`)
+
 ## 결과 (로컬)
 
 - 전체 **219/219 PASS** → `results-local-v27.json`
