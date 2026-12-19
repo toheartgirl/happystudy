@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""고양이 체스 v42 라이브 확인 — github.io 배포본 해시 일치 + v42 수정(R41-01·CC-07·R41-02) 반영.
+
+실행:
+  LD_LIBRARY_PATH=/workspace/.libs/lib:/workspace/.libs/root/usr/lib/x86_64-linux-gnu \
+    python3 work/happystudy/qa/chess-v42-20261219/verify_live_v42.py
+"""
+import json, time, urllib.request, hashlib, pathlib
+
+BASE = 'https://toheartgirl.github.io/happystudy/cat-chess/'
+LOCAL = pathlib.Path('/workspace/work/happystudy/cat-chess')
+SHOTS = pathlib.Path('/workspace/work/cat-chess-v42/shots')
+QA = pathlib.Path('/workspace/work/happystudy/qa/chess-v42-20261219')
+RES = []
+
+
+def chk(n, c, e=''):
+    RES.append({'name': n, 'ok': bool(c), 'extra': str(e)[:400]})
+    print(('PASS ' if c else 'FAIL ') + n + ('   ' + str(e)[:220] if e != '' else ''))
+
+
+def getb(url):
+    req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Accept-Encoding': 'identity'})
+    return urllib.request.urlopen(req, timeout=30).read()
+
+
+# 배포 반영 대기 (최대 6분)
+html_b = b''
+for i in range(36):
+    try:
+        html_b = getb(BASE + 'index.html?cb=%d' % int(time.time()))
+        if b'function netSnapApply' in html_b and b'flipPref' in html_b:
+            break
+    except Exception as e:
+        print('wait', e)
+    time.sleep(10)
+html = html_b.decode('utf-8', 'replace')
+chk('L1 라이브 index.html v42(R41-01·CC-07·R41-02)',
+    all(k in html for k in ['function netSnapApply', 'function netSnapAfterMove', 'flipPref', 'room.clk', 'netSnapAfterMove(mover', 'R41-02']))
+chk('L1b 라이브 v41 R39-01 해설 보존(옛 Bf8 문구 0)', 'Bf8' not in html and 'Raxb8#' in html and 'Qxb8#' in html, html.count('Bf8'))
+chk('L2 라이브 공개본 🧪 0', '🧪' not in html, html.count('🧪'))
+chk('L3 라이브 v39·v40·v41 기능 보존(스승님·공유·초대·가로)',
+    '킹냥이 스승님' in html and 'catchess_coach_v1' in html and 'id="netShare"' in html and 'NET_INVITE' in html and 'function netHasApiBackend' in html)
+sw_b = getb(BASE + 'sw.js?cb=%d' % int(time.time()))
+chk('L4 라이브 서비스워커 cat-chess-v42', b"cat-chess-v42" in sw_b and b"cat-chess-v41" not in sw_b, sw_b.decode('utf-8', 'replace').split('\n')[3])
+
+loc_html = (LOCAL / 'index.html').read_bytes()
+loc_sw = (LOCAL / 'sw.js').read_bytes()
+h_live = hashlib.sha256(html_b).hexdigest(); h_loc = hashlib.sha256(loc_html).hexdigest()
+chk('L5 라이브 index.html SHA-256 = 로컬', h_live == h_loc, h_live[:16] + ' / ' + h_loc[:16])
+h_sw_l = hashlib.sha256(sw_b).hexdigest(); h_sw_o = hashlib.sha256(loc_sw).hexdigest()
+chk('L6 라이브 sw.js SHA-256 = 로컬', h_sw_l == h_sw_o, h_sw_l[:16] + ' / ' + h_sw_o[:16])
+RES.append({'name': 'HASH index.html', 'ok': h_live == h_loc, 'extra': '%s bytes sha256=%s' % (len(html_b), h_live)})
+RES.append({'name': 'HASH sw.js', 'ok': h_sw_l == h_sw_o, 'extra': '%s bytes sha256=%s' % (len(sw_b), h_sw_l)})
+
+from playwright.sync_api import sync_playwright
+
+INIT = r"""
+try{ navigator.serviceWorker.register = function(){ return Promise.reject(new Error('off')); }; }catch(e){}
+window.__shareCalls = [];
+try{
+  Object.defineProperty(navigator, 'share', { configurable:true, writable:true, value:function(data){
+    window.__shareCalls.push(JSON.parse(JSON.stringify(data))); return Promise.resolve();
+  }});
+}catch(e){}
+(function(){
+  window.__peerSent = [];
+  function mkConn(){
+    return { open:false, _h:{},
+      on:function(ev,cb){ (this._h[ev]=this._h[ev]||[]).push(cb); return this; },
+      emit:function(ev,a){ var l=this._h[ev]||[]; for(var i=0;i<l.length;i++){ try{ l[i](a); }catch(e){} } },
+      send:function(m){ window.__peerSent.push(JSON.parse(JSON.stringify(m))); },
+      close:function(){ this.open=false; } };
+  }
+  function StubPeer(id){ this.id=id; this._h={}; var self=this;
+    this.on=function(ev,cb){ (this._h[ev]=this._h[ev]||[]).push(cb); return this; };
+    this.emit=function(ev,a){ var l=this._h[ev]||[]; for(var i=0;i<l.length;i++){ try{ l[i](a); }catch(e){} } };
+    this.destroy=function(){};
+    this.connect=function(pid){ window.__peerConnectTo=pid;
+      var conn = mkConn(); window.__lastConn = conn;
+      setTimeout(function(){ conn.open=true; conn.emit('open'); }, 30);
+      return conn; };
+    setTimeout(function(){ self.emit('open', self.id || 'guest'); }, 30);
+  }
+  window.Peer = StubPeer;
+  window.__sendWelcome=function(code, timer, t0){ var c=window.__lastConn; var m={t:'welcome', code:code, breeds:{w:'dust',b:'calico'}, hostSide:'w'};
+    if (timer) { m.timer=timer; m.t0=t0||Date.now(); }
+    (c._h.data||[]).forEach(function(cb){ try{ cb(m); }catch(e){} }); };
+})();
+"""
+
+with sync_playwright() as pw:
+    br = pw.chromium.launch(args=['--no-zygote', '--disable-gpu', '--renderer-process-limit=1', '--disable-dev-shm-usage'])
+    ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2)
+    pg = ctx.new_page()
+    pg.add_init_script(INIT)
+    pg.set_default_timeout(20000)
+    errs = []; reqs = []; bads = []
+    pg.on('pageerror', lambda e: errs.append(('pageerror', str(e))))
+    pg.on('console', lambda m: errs.append((m.type, m.text)) if m.type == 'error' else None)
+    pg.on('request', lambda r: reqs.append(r.url))
+    pg.on('response', lambda r: bads.append((r.status, r.url)) if r.status >= 400 else None)
+    pg.goto(BASE + '?cb=%d' % int(time.time()), wait_until='domcontentloaded'); pg.wait_for_timeout(1500)
+    pg.click('#langBtnTitle'); pg.wait_for_timeout(400)
+    pg.click('#titlePlay'); pg.wait_for_timeout(500)
+    pg.click('#homeNet'); pg.wait_for_timeout(600)
+    pg.wait_for_function("() => NET.checked === true && NET.available === true", timeout=15000)
+    pg.wait_for_function("() => document.getElementById('netStart').hidden === false", timeout=5000)
+    api_reqs = [u for u in reqs if '/api/' in u]
+    chk('L6b 라이브 정적 배포: api/ping 요청 0건 · apiSkipped', len(api_reqs) == 0 and pg.evaluate("() => NET.apiSkipped === true && NET.transport === 'peer'"), api_reqs[:3])
+    pg.click('#netCreate')
+    pg.wait_for_function("() => NET.code !== null && NET.code !== undefined", timeout=8000)
+    pg.wait_for_timeout(300)
+    st = pg.evaluate("() => ({screen:screen, mode:mode, code:NET.code, transport:NET.transport, status:NET.room&&NET.room.status, share:document.getElementById('netShare').textContent.trim(), hidden:document.getElementById('netRoom').hidden})")
+    chk('L7 라이브 방 만들기 → 방 코드 상자 + 📤 공유 버튼', st['screen'] == 'setup' and st['mode'] == 'friend' and st['transport'] == 'peer' and st['status'] == 'waiting' and st['share'] == '📤 공유' and st['hidden'] is False and len(st['code']) == 4, st)
+    code = st['code']
+    pg.evaluate("() => document.getElementById('netRoom').scrollIntoView({block:'center'})"); pg.wait_for_timeout(250)
+    pg.screenshot(path=str(SHOTS / 'live-01-room-share.png'), full_page=False)
+    pg.click('#netShare'); pg.wait_for_timeout(400)
+    calls = pg.evaluate("() => window.__shareCalls")
+    c = calls[-1] if calls else {}
+    want = 'https://toheartgirl.github.io/happystudy/cat-chess/?room=' + code
+    chk('L8 라이브 📤 공유 → navigator.share(title,text,url)', len(calls) == 1 and c.get('title') == '고양이 체스 — 친구 대전' and c.get('url') == want and ('방 코드: ' + code) in c.get('text', '') and want in c.get('text', ''), c)
+    chk('L9 라이브 공유 성공 안내', pg.inner_text('#netMsg') == '초대 문구를 공유했어요! 친구에게 보내 보세요.', pg.inner_text('#netMsg'))
+    real = [e for e in errs if 'favicon' not in e[1]]
+    chk('L10 라이브 로비 콘솔·404 오류 0 (api/ping 404 없음)', not real and not bads, (real[:2], bads[:2]))
+    pg.screenshot(path=str(SHOTS / 'live-02-share-success.png'), full_page=False)
+    ctx.close()
+
+    # 라이브 초대 링크 ?room=4821 + welcome 에 timer·t0 → 손님 시계도 같게 + 스냅샷 착수 수신
+    ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2)
+    pg = ctx.new_page()
+    pg.add_init_script(INIT)
+    pg.set_default_timeout(20000)
+    errs2 = []; reqs2 = []
+    pg.on('pageerror', lambda e: errs2.append(('pageerror', str(e))))
+    pg.on('console', lambda m: errs2.append((m.type, m.text)) if m.type == 'error' else None)
+    pg.on('request', lambda r: reqs2.append(r.url))
+    pg.goto(BASE + '?room=4821', wait_until='domcontentloaded')
+    pg.wait_for_function("() => window.__peerConnectTo === 'catchess-v1-4821'", timeout=15000)
+    pre = pg.evaluate("() => ({mode:mode, val:document.getElementById('netCode').value, screen:screen})")
+    chk('L11 라이브 ?room=4821: 참가 칸 자동 채움 + catchess-v1-4821 연결', pre['val'] == '4821' and pre['mode'] == 'friend', pre)
+    pg.evaluate("() => window.__sendWelcome('4821', '3', Date.now())")
+    pg.wait_for_function("() => screen === 'game' && NET.code === '4821'", timeout=8000)
+    pg.wait_for_timeout(400)
+    g = pg.evaluate("() => ({screen:screen, seat:NET.seat, search:location.search, mode:mode, timer:timerPick, cw:+clock.w.toFixed(1), netTimer:NET.clock&&NET.clock.tm, clkHidden:document.getElementById('clkMe').hidden, clk:document.getElementById('clkMe').textContent, snap:__diag().netSnap})")
+    chk('L12 라이브 ?room=4821: welcome → 대국 화면(후공 b) · 주소 room 제거', g['screen'] == 'game' and g['seat'] == 'b' and g['search'] == '', g)
+    chk('L12b 라이브: welcome 의 timer·t0 로 손님(후공)도 방장 3분 시계 동기화(스냅샷 생성)', g['netTimer'] == '3' and g['timer'] == '3' and not g['clkHidden'] and 170 <= g['cw'] <= 180 and g['snap'] and g['snap']['tm'] == '3' and g['snap']['w'] == 180, g)
+    chk('L12c 라이브 정적 배포 초대 링크도 api 요청 0', not [u for u in reqs2 if '/api/' in u], [u for u in reqs2 if '/api/' in u][:2])
+    # 라이브 v42 스냅샷 착수 수신: 방장(흰) e2–e4 메시지(스냅샷 포함) → 손님 화면이 그 스냅샷을 따른다
+    t0m = pg.evaluate("() => Date.now() - 1200")
+    pg.evaluate("""(t0) => { peerOnData({t:'move', from:52, to:36, promo:null, ply:0, snap:{tm:'3', ply:1, w:178.8, b:180, t0:t0}}); }""", t0m)
+    pg.wait_for_timeout(400)
+    mv = pg.evaluate("() => ({turn:st.turn, moves:NET.movesApplied, snap:__diag().netSnap, cw:+clock.w.toFixed(2), cb:+clock.b.toFixed(2)})")
+    chk('L12d 라이브 v42: 스냅샷 실린 착수 메시지 → 검은 차례 · 양쪽 잔여 시간 기준값 적용(백 178.8 기준)',
+        mv['turn'] == 'b' and mv['moves'] == 1 and mv['snap'] and mv['snap']['ply'] == 1 and abs(mv['snap']['w'] - 178.8) < 0.01 and mv['snap']['b'] == 180 and mv['cb'] < 180 and mv['cw'] == 178.8,
+        mv)
+    pg.screenshot(path=str(SHOTS / 'live-03-invite-joined.png'), full_page=False)
+    real2 = [e for e in errs2 if 'favicon' not in e[1]]
+    chk('L13 라이브 초대 링크 콘솔 오류 0 (api/ping 404 없음)', not real2, real2[:3])
+    ctx.close()
+
+    # 라이브 가로 740×360: 판이 기권 버튼을 덮지 않음 · 모서리·기권 터치 대상
+    ctx = br.new_context(viewport={'width': 740, 'height': 360}, device_scale_factor=2, has_touch=True, is_mobile=True)
+    pg = ctx.new_page()
+    pg.add_init_script(INIT)
+    pg.set_default_timeout(20000)
+    pg.goto(BASE + '?cb=%d' % int(time.time()), wait_until='domcontentloaded'); pg.wait_for_timeout(900)
+    pg.click('#langBtnTitle'); pg.wait_for_timeout(300)
+    pg.evaluate("() => quickStart('2p')"); pg.wait_for_timeout(500)
+    m = pg.evaluate("""() => {
+      const r=(s)=>{const b=document.querySelector(s).getBoundingClientRect(); return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom};};
+      const rs=r('#resignBtn'), bb=r('.boardbox'), gb=r('.gbtns'), bd=r('#board');
+      const el=document.elementFromPoint(rs.x+rs.w/2, rs.y+rs.h/2); let rc=el; while(rc&&rc!==document.body&&rc.id!=='resignBtn') rc=rc.parentNode;
+      const cellOf=(e)=>{let c=e; while(c&&c.getAttribute&&c.getAttribute('data-i')===null)c=c.parentNode; return c&&c.getAttribute?c.getAttribute('data-i'):null;};
+      const sqs=[...document.querySelectorAll('#board .sq')];
+      const corners=[0,7,56,63].map(i=>{const e=sqs.find(s=>s.getAttribute('data-i')===String(i)); const b=e.getBoundingClientRect(); return cellOf(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));});
+      return {boardW:bd.w, boardH:bd.h, hitResign: rc && rc.id==='resignBtn', corners, overlap: !(bb.right<=gb.x+0.5||gb.right<=bb.x+0.5||bb.bottom<=gb.y+0.5||gb.bottom<=bb.y+0.5)};
+    }""")
+    chk('L14 라이브 가로 740×360: 판 280px · 기권·네 모서리 터치 대상 정상 · 버튼과 겹침 없음', m['boardW'] >= 270 and m['hitResign'] and m['corners'] == ['0', '7', '56', '63'] and not m['overlap'], m)
+    pg.screenshot(path=str(SHOTS / 'live-04-landscape.png'), full_page=False)
+    ctx.close()
+
+    # 라이브 CC-07: 새 프로필 → 2인 → 상대 선공 → 판 뒤집기 명시적으로 끄기(두 번) → 시작 → 방향 유지
+    ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
+    pg = ctx.new_page()
+    pg.add_init_script(INIT)
+    pg.set_default_timeout(20000)
+    errs3 = []
+    pg.on('pageerror', lambda e: errs3.append(str(e)))
+    pg.goto(BASE + '?cb=%d' % int(time.time()), wait_until='domcontentloaded'); pg.wait_for_timeout(900)
+    pg.evaluate("() => { localStorage.clear(); location.reload(); }"); pg.wait_for_timeout(1200)
+    pg.click('#langBtnTitle'); pg.wait_for_timeout(300)
+    pg.click('#titlePlay'); pg.wait_for_timeout(350)
+    pg.click('#homePick'); pg.wait_for_timeout(350)
+    pg.tap('.segbtn[data-mode="2p"]'); pg.wait_for_timeout(250)
+    pg.tap('#firsts .pill[data-first="opp"]'); pg.wait_for_timeout(200)
+    pg.tap('#flipBtn'); pg.wait_for_timeout(200)
+    pg.tap('#flipBtn'); pg.wait_for_timeout(200)
+    pre = pg.evaluate("() => ({flip:flip, pref:__diag().flipPref, v:document.getElementById('flipV').textContent})")
+    pg.tap('#startBtn'); pg.wait_for_timeout(550)
+    g3 = pg.evaluate("""() => { const a1=document.querySelector('#board [data-i="56"]').getBoundingClientRect(); const h1=document.querySelector('#board [data-i="63"]').getBoundingClientRect();
+      return {screen:screen, flip:flip, pref:__diag().flipPref, myColor:__diag().myColor, a1x:+a1.x.toFixed(1), h1x:+h1.x.toFixed(1), setTxt:document.getElementById('setFlip').textContent,
+              fl:(JSON.parse(localStorage.getItem('catchess_state')||'null')||{}).fl }; }""")
+    chk('L15 라이브 CC-07: 상대 선공 + 판 뒤집기 명시적 꺼짐 → 시작해도 꺼짐(뒤집힘 기본값 무시) · a1 왼쪽 · 설정 꺼짐 · 저장 fl 0',
+        pre['flip'] is False and pre['pref'] == 0 and g3['screen'] == 'game' and g3['myColor'] == 'b' and g3['flip'] is False and g3['a1x'] < g3['h1x'] and g3['setTxt'] == '판 뒤집기 · 꺼짐' and g3['fl'] == 0, g3)
+    pg.screenshot(path=str(SHOTS / 'live-05-cc07-flip.png'), full_page=False)
+    chk('L16 라이브 CC-07 페이지 오류 0', not errs3, errs3[:2])
+    ctx.close()
+    br.close()
+
+ok = sum(1 for r in RES if r['ok'])
+print('\n==== %d/%d PASS ====' % (ok, len(RES)))
+json.dump(RES, open(QA / 'results-live-v42.json', 'w'), ensure_ascii=False, indent=1)
