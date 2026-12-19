@@ -1,0 +1,128 @@
+/workspace/work/happystudy/qa/hanja-v31/verify_v31.py:411: SyntaxWarning: invalid escape sequence '\s'
+  if (lang === 'kr' && !/자료 없음/.test(lt) && /정자\s+\S*\s+획/.test(lt)) out.leadBad.push([h.w, ch, lt]);
+
+=== A. R30-01 병음 성조 ===
+PASS 앱 버전 v31
+PASS A yǐjīng / yi3jing1 → 已经 후보(2)
+PASS A 잘못된 성조 yi1jing1·yi2jing1·yi3jing4 → 已经 제외(0)
+PASS A 성조 없이 yijing·접두어 yij → 후보(2·1)
+PASS A jīdàn / ji1dan4 → 鸡蛋 후보(2)
+PASS A 잘못된 성조 ji4dan4·ji4·ji1dan1 → 鸡蛋 제외(0)
+PASS A 접두어 ji1 → 후보(1)
+PASS A xuéshēng / xue2sheng1 → 学生 후보(2)
+PASS A 다른 성조 xue2sheng4·xue2sheng5 → 学生 제외(0)
+PASS A xuéxí / xue2xi2 → 学习 후보(2)
+PASS A 경성: bàba → 爸爸(2) · bàbà/ba4ba4 → 제외(0) · bàba5(경성 명시) → 포함(2)
+PASS A ü: nǚ ← nv·nü·nv3 포함(2) · nv4 제외(0) · lǜ ← lv4 포함 · lu4 제외
+PASS A 谁 'shéi/shuí' 원문·shei·shui·shei2·shui2 포함 · shei4 제외
+PASS A 儿化 nǎr: nar(2)·na(1)·nar3(2) · nar4(0)
+PASS A 띄어 쓴 병음 bú kèqi: bukeqi·bú kèqi 포함 · bù kèqì·bu4ke4qi 제외
+PASS A 3급 시험 어휘 995행: 앱 원문 병음 그대로 입력 995/995
+PASS A 3급 시험 어휘 995행: 성조 제거 입력 995/995
+PASS A 'ji' 후보에 季·记·旧 포함 · 'shi'에 市·试·室 · 'wan'에 碗
+PASS A 'ji4' 후보에 季·记 포함 · 几·鸡·极·急 제외
+PASS A 'ji1' 후보에 鸡·几乎 포함 · 极·急·季 제외
+PASS A 'ji2' 후보에 极·急 포함 · 鸡·季 제외
+PASS A HSK 3급 IBT 실전에 병음→한자 문항 존재(61~65)
+PASS A IBT 문항: 문제의 병음(běnzi) 입력 → 정답 本子 후보에 표시
+PASS A IBT 문항: 후보 클릭 → label=정답 단어 저장
+PASS A IBT 문항: 다음→이전 이동 뒤 선택·입력 유지
+PASS A IBT 문항: exGradeQuestion 정답 판정
+PASS A 콘솔 오류 0 (A)
+
+=== B. R30-02 시험 자동 저장·복구 ===
+PASS B HSK 3급 IBT 실전 시작(70문항)
+PASS B 61번은 병음→한자 문항
+PASS B 병음 입력 직후 pagehide 이벤트 → 입력값까지 저장
+PASS B 일반 새로고침 직후 자동 저장본 존재(문항 순서·답·모드·남은 시간)
+PASS B 새로고침 뒤 모의고사 설정 화면에 이어 풀기 카드(3 · IBT · 실전 · 3/70문항)
+PASS B 이어 풀기: 61번 문항·답 3개·IBT·실전·남은 시간 복구
+PASS B 이어 풀기 뒤 1번 고른 답 표시 유지(②)
+PASS B 이어 풀기 뒤 다시 새로고침해도 저장본 유지(61번·답)
+PASS B 제출하면 이어 풀기 저장본 삭제 · 기록 1건 추가
+PASS B 제출 뒤 재접속: 이어 풀기 카드 없음 · 기록 중복 채점 0
+PASS B 시작 직후에도 저장본이 있다(새로고침 대비)
+PASS B examSaveBeforeReload(): 시험 중 저장 성공 → true
+PASS B examSaveBeforeReload(): 저장 실패(용량) → false(새로고침 보류)
+PASS B 나가기 확인창 표시
+PASS B 명시적 나가기 → 답안 담아 둠(hanja 8급)
+PASS B 나가기 저장 뒤 새로고침 → 한자 8급 이어 풀기 카드
+PASS B 콘솔 오류 0 (B)
+
+=== C~G. 획순 데이터·안내 전수 ===
+PASS D 1,821자 전수: 길이 0(좌표 1개) 중심선 획 0개
+PASS D 1,821자 전수: 한국 획순 애니메이션 획수 = 한자 사전 획수
+PASS D 警 3번째 획 중심선 복구(길이>0 · 끝점 [526,741])
+PASS D 觀 3번째 획 중심선 복구(길이>0 · 끝점 [555,725])
+PASS D 荷 3번째 획 중심선 복구(길이>0 · 끝점 [841,701])
+PASS D 署 5번째 획 중심선 복구(길이>0 · 끝점 [678,667])
+PASS E 1,821자 전수: '다름' 주장(glyph/order/alias)인데 두 탭 그림이 같다 → 0건
+PASS E 1,821자 전수: '같음/자료없음(same/nokr)'인데 두 탭 그림이 다르다 → 0건
+PASS E 1,821자 전수: 안내문에 깨진 '획' 0건
+PASS C HSK 1,000단어 전 글자 자리: 획순 자료·정자 모두 존재(누락 0)
+PASS E HSK 1,000단어 전 자리: '다름' 주장인데 같은 그림 0건
+PASS C 문맥별 한국 정자 8자(了·面·游·表·周·才·发·干) 전 단어 일치
+PASS F HSK 한국 리드 전수: 빈 획수 없음(정자 X 획 공란 0)
+PASS G 자동 안내문 획수 비교 전수 일치(같은 수 → 같아요 · 다른 수 → 달라요)
+PASS D 512×512 렌더 警: 모든 20개 획 픽셀 > 0 (최소 765)
+PASS D 512×512 렌더 觀: 모든 25개 획 픽셀 > 0 (최소 516)
+PASS D 512×512 렌더 荷: 모든 11개 획 픽셀 > 0 (최소 1400)
+PASS D 512×512 렌더 署: 모든 14개 획 픽셀 > 0 (최소 1046)
+PASS D 512×512 렌더 草: 모든 10개 획 픽셀 > 0 (최소 1718)
+PASS D 512×512 렌더: 警 3번째 획 > 0
+PASS D 512×512 렌더: 觀 3번째 획 > 0
+PASS D 512×512 렌더: 荷 3번째 획 > 0
+PASS D 512×512 렌더: 署 5번째 획 > 0
+PASS E 급수 晩 (한국 탭): 두 탭 같은 자료(11획) · 배지 정직 · "같은 자료" 안내
+PASS E 급수 晩 (중국 탭): 두 탭 같은 자료(11획) · 배지 정직 · "같은 자료" 안내
+PASS E 급수 玆 (한국 탭): 두 탭 같은 자료(10획) · 배지 정직 · "같은 자료" 안내
+PASS E 급수 玆 (중국 탭): 두 탭 같은 자료(10획) · 배지 정직 · "같은 자료" 안내
+PASS E 급수 晩: 자형 차이 설명(오른쪽 免) 보존 · 다름 배지 아님
+PASS E 급수 玆: 자형 차이 설명(艹) 보존 · 중국 표준 茲 표기
+PASS E HSK 晚(한국 탭): kind nokr · 배지 정직 · 같은 자료(11획) 안내
+PASS E HSK 晚(중국 탭): kind nokr · 배지 정직 · 같은 자료(11획) 안내
+PASS E HSK 面包의 面: 한국 정자 麪 획순 자료 없음 정직 안내(kind nokr)
+PASS F HSK 한국 획수 공란 29종: 모두 숫자 표시(사전 획수 없으면 애니메이션 획수 구분 표기)
+PASS F 鸡 → 한국 정자 雞 18획(애니메이션 획수 · 사전 획수 정보 없음) · 중국 간체 鸡 7획
+PASS G 没/沒(7·7획): "자형은 다르고 획수는 같아요" · "획수가 달라요" 없음
+PASS G 没/沒 중국 탭도 수치 분기(7·7획 같아요)
+PASS G 丢/丟(6·6획): "자형은 다르고 획수는 같아요" · "획수가 달라요" 없음
+PASS G 丢/丟 중국 탭도 수치 분기(6·6획 같아요)
+PASS C UI 头发→发: 중국 탭은 发(5획) · 한국 획순 탭은 髮(15획)
+PASS C UI 头发→发 한국 리드: 한국 정자 髮 15획 · 중국 간체 发 5획
+PASS C UI 出发→发: 한국 획순 發(12획) 유지
+PASS C UI 表演→表: 한국 획순 表(8획) (錶 아님)
+PASS C UI 手表→表: 한국 획순 錶(16획) · 리드에 애니메이션 획수 표기
+PASS C UI 干(단어 干): 한국 획순 幹(13획)
+PASS C UI 干净→干: 한국 획순 乾(11획)
+PASS C UI 了解→了: 한국 획순 瞭(17획)
+PASS C UI 游泳→游: 한국 획순 游(12획) (遊 아님)
+PASS C UI 旅游→游: 한국 획순 遊(13획)
+PASS C UI 周末→周: 한국 획순 週(12획)
+PASS C UI 刚才→才: 한국 획순 纔(23획)
+PASS E UI HSK 晚 한국 획순: 배지 "한국 자형 획순 자료 아직 없음" · 같은 자료(11획) 안내 · ⚠️ 아님
+PASS F UI 鸡蛋→鸡 한국 획순: 한국 정자 雞 18획(애니메이션 획수 · 사전 획수 정보 없음) · 중국 간체 鸡 7획
+PASS G UI 没有→没 한국 획순: "자형은 다르고 획수는 같아요" 문구
+PASS G UI 丢 한국 획순: "자형은 다르고 획수는 같아요" 문구(6·6획)
+PASS D UI 警 상세 필순 보기: 3 / 20획 · 3번째 획 중심선 길이>0 · 3번째 획까지 그려짐(dashoffset 0)
+PASS E UI 급수 晩: 한국/중국 탭 모두 배지 정직 + 같은 자료(11획) 안내
+PASS E UI 급수 玆: 배지 정직 · 같은 자료(10획) 안내 · 중국 표준 茲 표기
+PASS E 콘솔 오류 0 (C~G)
+
+=== H. R30-03 따라 쓰기 가이드 상태 ===
+PASS H 淚 따라 쓰기 시작: 가이드 ON · aria-pressed=true · 보임
+PASS H 다시 연습할래요: 가이드 숨김 + 버튼 가이드 OFF + aria-pressed=false
+PASS H 다시 연습 안내문 유지
+PASS H 첫 터치 한 번에 가이드 ON · aria-pressed=true · 보임(두 번 누를 필요 없음)
+PASS H 정확하게 썼어요로 다음 글자 넘어가면: 가이드 ON · aria-pressed=true로 시작
+PASS H 다음 글자 획순 힌트 켜짐
+PASS H 힌트 켠 경로 다시 연습: 가이드 OFF 상태(클래스·문구·aria 일치)
+PASS H 힌트 켠 경로 첫 터치 → 가이드 ON 일치
+PASS H 처음부터 OFF였던 경우 다시 연습도 OFF 유지
+PASS H 콘솔 오류 0 (H)
+
+=== I. 회귀 ===
+PASS I 회귀: 홈·한자·사자성어·교과서·변환·HSK 렌더
+PASS I 콘솔 오류 0 (전체)
+
+=== 114/114 PASS · console errors 0 ===
