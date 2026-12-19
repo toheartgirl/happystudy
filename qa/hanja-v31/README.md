@@ -3,6 +3,9 @@ title: "한자 아지트 v31 — 이슈 #3 Codex v30 재검수 P1·P2 7건 + R30
 kind: qa-evidence
 ---
 
+- 작업 후 커밋: `toheartgirl/happystudy` main `3daf47ba1f1f41d1c5d125b0fe9186f6c8fdb3c2` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
+- 피클 미니앱 `69b0cc16-4e65-46ec-b4f9-a42289a7b915` 동기화 완료(페이지 + 45파일, 🧪 테스트 리모컨 core/adapter 보존·공개 PWA 🧪 0)
+
 > 대상: `hanja-chinese` **v31** (서비스워커 `hanja-chinese-v31`, 캐시 48건) · 커밋 `toheartgirl/happystudy` main
 > 근거: `toheartgirl/happystudy-dev` 이슈 #3 Codex 댓글 `7858798319`·`7858876591`·`7858936941`(2026-12-19 11:04 KST) 및 `7863773585`(17:19 KST)
 > 작업 전 백업: `work/backup/20261219-hanja-v31/`
@@ -67,7 +70,7 @@ kind: qa-evidence
 | [`regress_smoke.py`](regress_smoke.py) | **12/12 PASS** ([`logs/regress_smoke.log`](logs/regress_smoke.log)) | 홈·한자 그리드·HSK 플래시/4지선다·필순 연 상태 필터·사자성어·변환·교과서·모의고사·오답노트 |
 | `qa/hanja-v30/verify_v30.py` | **66/70** (실패 4건은 모두 v30 문자열 기대: 버전 v30·표기·v30 캐시) | v30 기능 회귀 전부 통과 · 콘솔 오류 0 |
 | `qa/hanja-v30/verify_v30_r29.py` | **29/29 PASS** | R29-01~07 회귀 |
-| [`live_check.py`](live_check.py) | 라이브 확인 ([`results-live-v31.json`](results-live-v31.json)) | v31 · SW 48건 · 파일 10개 해시 로컬=라이브 · 공개본 🧪 0 · R30-01/02 · 17:19 ①~⑤ 라이브 |
+| [`live_check.py`](live_check.py) | **25/25 PASS** ([`results-live-v31.json`](results-live-v31.json)) | v31 · 공개본 🧪 0 · SW `hanja-chinese-v31` 48건 · 파일 10개 해시 로컬=라이브(index `4252b4d42874a5db` · sw `0f3f7719f0c6bfe1` · data-strokes-kr `3c629dcb5d954f2a` · data-stroke-info `532bdf405127903e`) · R30-01/02 · 17:19 ①~⑤ · 오프라인 재접속 |
 
 - 데이터 보정 재현: `python3 work/happystudy/qa/hanja-v31/_src/patch_kr_v31.py`
 - 미니앱 사본 재현: `python3 work/happystudy/qa/hanja-v31/_src/build_mini_copy.py` (🧪 테스트 리모컨 core/adapter 보존 · 한자 공개본 🧪 0)

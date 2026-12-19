@@ -128,7 +128,7 @@ with sync_playwright() as p:
         hskWan: info('晚', 'kr', 'hsk', { word: '晚饭', wi: 0 }),
         ji: info('鸡', 'kr', 'hsk', { word: '鸡蛋', wi: 0 }), mei: info('没', 'kr', 'hsk', { word: '没有', wi: 0 }), diu: info('丢', 'kr', 'hsk', { word: '丢', wi: 0 }),
         toufa: info('发', 'kr', 'hsk', { word: '头发', wi: 1 }), chufa: info('发', 'kr', 'hsk', { word: '出发', wi: 1 }),
-        biaoyan: info('表', 'kr', 'hsk', { word: '表演', wi: 1 }), shoubiao: info('表', 'kr', 'hsk', { word: '手表', wi: 1 }) }; }""")
+        biaoyan: info('表', 'kr', 'hsk', { word: '表演', wi: 0 }), shoubiao: info('表', 'kr', 'hsk', { word: '手表', wi: 1 }) }; }""")
     chk('라이브 17:19 ③ 晩·玆·HSK 晚: 같은 자료(11/10/11획) 정직 안내 · 같은 자료 배지', all('한국 자형 획순 자료 아직 없음' in e[k]['badge'] and '같은 자료' in e[k]['note'] and e[k]['kind'] == 'nokr' for k in ('wan', 'wanCn', 'ja', 'hskWan')), e)
     chk('라이브 17:19 ④ 雞 18획(애니메이션 획수 · 사전 획수 정보 없음) · 공란 없음', '한국 정자 雞 18획(애니메이션 획수 · 사전 획수 정보 없음)' in e['ji']['lead'] and '중국 간체 鸡 7획' in e['ji']['lead'], e['ji']['lead'])
     chk('라이브 17:19 ⑤ 没/沒 7·7 · 丢/丟 6·6: "자형은 다르고 획수는 같아요"', '획수는 같아요' in e['mei']['note'] and '획수가 달라요' not in e['mei']['note'] and '획수는 같아요' in e['diu']['note'] and '획수가 달라요' not in e['diu']['note'], (e['mei'], e['diu']))
