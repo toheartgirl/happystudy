@@ -4087,6 +4087,9 @@ var skin = 'holo';
 var playerBreed = 'dust';
 var opponent = 'calico';
 var flip = false;
+/* 🐱 v42 (CC-07): 판 뒤집기 '명시적 선택' — null = 자동(선공/후공 기본 방향), 0/1 = 사용자가 직접 고른 방향.
+   새 판(newGame)에서도 사용자가 직접 고른 방향을 자동 기본값보다 우선한다. */
+var flipPref = null;
 var thinking = false;
 var over = false;
 var countedGame = false;          /* P1-3: 이 판의 전적을 이미 기록했는지(중복 증가 방지) */
@@ -4150,6 +4153,7 @@ var NET = {
   /* 🐱 v41 (R39-02): 친구 대전 공유 시계 — 방장이 정한 제한시간(tm)과 기준 시각(t0, epoch ms) */
   clock: null,
   clockOffset: 0,         /* 손님 기기 시계 → 방장 기기 시계 보정(ms) */
+  snap: null,             /* 🐱 v42 (R41-01): 친구 대전 공유 시계 스냅샷 {tm, ply, w, b, t0} — 매 수 양쪽이 이 값을 따른다 */
   apiSkipped: false       /* CC-10: 정적 배포라 api/ping 을 부르지 않았음 */
 };
 
@@ -4231,6 +4235,17 @@ function tickClock(){
   clockLast = now;
   if (clockHold) return;
   if (timerPick === 'none' || !inGame || over || pendingPromo) return;
+  /* 🐱 v42 (R41-01): 친구 대전은 합의된 스냅샷 + 방장 기준 시각으로 매 틱 다시 계산한다(지연 누적 없음) */
+  if (mode === 'friend' && netSnapValid(NET.snap) && NET.snap.tm === timerPick){
+    var el = (netHostNowMs() - NET.snap.t0) / 1000;
+    if (!(el > 0)) el = 0;
+    var cur = (st.turn === 'b') ? 'b' : 'w';
+    clock.w = Math.max(0, NET.snap.w); clock.b = Math.max(0, NET.snap.b);
+    clock[cur] = Math.max(0, (cur === 'w' ? NET.snap.w : NET.snap.b) - el);
+    renderClocks();
+    if (clock[cur] <= 0) endGame('timeout', true);
+    return;
+  }
   if (dt <= 0) return;
   if (dt > 1.5) dt = 1.5;           /* 탭이 백그라운드였을 때 한꺼번에 깎이지 않게 */
   clock[st.turn] -= dt;
@@ -4249,6 +4264,15 @@ function settleClock(){
   var now = nowMs();
   var dt = (now - clockLast) / 1000;
   clockLast = now;
+  /* 🐱 v42 (R41-01): 친구 대전 스냅샷 모드 — 차례인 쪽 시계만 기준 시각부터 흐른 만큼 깎는다 */
+  if (mode === 'friend' && netSnapValid(NET.snap) && NET.snap.tm === timerPick){
+    var el = (netHostNowMs() - NET.snap.t0) / 1000;
+    if (!(el > 0)) el = 0;
+    var cur = (st.turn === 'b') ? 'b' : 'w';
+    clock.w = Math.max(0, NET.snap.w); clock.b = Math.max(0, NET.snap.b);
+    clock[cur] = Math.max(0, (cur === 'w' ? NET.snap.w : NET.snap.b) - el);
+    return;
+  }
   if (dt <= 0) return;
   if (dt > 1.5) dt = 1.5;
   clock[st.turn] -= dt;
@@ -4851,6 +4875,11 @@ function syncSoundBtns(){
   document.getElementById('setSound').textContent = T('효과음 · ', 'Sound FX · ') + (soundOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   document.getElementById('setSkin').textContent = T('판 색 · ', 'Board theme · ') + themeName(themeById(skin) || THEMES[0]);
   document.getElementById('setFlip').textContent = T('판 뒤집기 · ', 'Flip board · ') + (flip ? T('켜짐', 'On') : T('꺼짐', 'Off'));
+  /* 🐱 v42 (CC-07): 새 판·이어두기에서 바뀐 방향을 설정 화면 표시에도 바로 반영한다 */
+  var fvEl = document.getElementById('flipV');
+  if (fvEl) fvEl.textContent = flip ? T('켜짐', 'On') : T('꺼짐', 'Off');
+  var fbEl = document.getElementById('flipBtn');
+  if (fbEl) fbEl.className = 'opt' + (flip ? ' on' : '');
   var sb = document.getElementById('setBubble');
   if (sb) sb.textContent = T('냥이 말풍선 · ', 'Cat bubbles · ') + (bubbleOn ? T('켜짐', 'On') : T('꺼짐', 'Off'));
   syncBgmBtns();
@@ -6093,7 +6122,9 @@ function newGame(){
   if (mode === 'ai' || mode === '2p'){
     /* 🏆 13단계 도전은 늘 내가 흰색(선공)으로 둔다 — 단계별 공정한 비교 */
     myColor = (campaign > 0) ? 'w' : resolveMyColor();
-    flip = (myColor === 'b');
+    /* 🐱 v42 (CC-07): 사용자가 시작 전에 직접 고른 판 방향(flipPref)이 있으면 자동 기본 방향보다 우선한다.
+       13단계 도전은 늘 아래쪽(흰색) 시점 그대로 둔다. */
+    flip = (campaign > 0) ? false : (flipPref !== null ? !!flipPref : (myColor === 'b'));
   }
   st = freshState();
   hist = [];
@@ -6110,6 +6141,7 @@ function newGame(){
   fxStop();
   hideCheckBadge();
   hideMateFlash();
+  syncSoundBtns();
   resetClocks();
   sfx(moveSfxStyle === 'cat' ? 'tap' : 'move');
   renderGame();
@@ -6208,6 +6240,7 @@ function resumeGame(){
   else if (mode !== 'friend') flip = (myColor === 'b');
   if (timerPick !== 'none' && clock.w <= 0 && clock.b <= 0) resetClocks();
   clockLast = nowMs();
+  syncSoundBtns();
   showScreen('game');
   renderGame();
   if (inCheck(st)) flashCheck();
@@ -6265,25 +6298,62 @@ function netHasApiBackend(){
   } catch (e) {}
   return false;
 }
-/* 🐱 v41 (R39-02): 방장의 제한시간과 기준 시각으로 양쪽 시계를 똑같이 맞춘다 */
+/* 🐱 v41 (R39-02): 방장의 제한시간과 기준 시각으로 양쪽 시계를 똑같이 맞춘다
+   🐱 v42 (R41-01): 친구 대전 시계는 스냅샷 하나({tm, ply, w, b, t0})로 맞춘다.
+   · w·b = 기준 시각 t0(방장 기기 epoch ms) 때의 양쪽 잔여 초. 지금 차례인 쪽 시계만 t0 이후 흐른 만큼 줄어든다.
+   · 매 수 착수한 쪽이 새 스냅샷을 만들어 착수 메시지에 수순 번호·양쪽 잔여 시간·차례 시작 기준 시각으로 실어 보내고,
+     양쪽이 그 스냅샷을 따른다. 양쪽 모두 '방장 기준 시각 - t0' 로만 흐른 시간을 재므로 전송 지연이 쌓여도 시계가 벌어지지 않는다. */
 function netValidTimer(v){ return (v === 'none' || v === '3' || v === '5' || v === '10') ? v : ''; }
 function netHostNowMs(){ return Date.now() + (NET.clockOffset || 0); }
+function netSnapValid(s){
+  return !!(s && netValidTimer(s.tm) && typeof s.w === 'number' && isFinite(s.w) &&
+            typeof s.b === 'number' && isFinite(s.b) && typeof s.t0 === 'number' && isFinite(s.t0) && s.t0 > 0);
+}
+function netSnapApply(s){
+  if (!netSnapValid(s)) return false;
+  NET.snap = { tm: s.tm, ply: (typeof s.ply === 'number' && isFinite(s.ply)) ? (s.ply | 0) : 0,
+               w: Math.max(0, s.w), b: Math.max(0, s.b), t0: s.t0 };
+  timerPick = s.tm;
+  if (s.tm === 'none'){ clock.w = 0; clock.b = 0; }
+  else {
+    var el = (netHostNowMs() - s.t0) / 1000;
+    if (!(el > 0)) el = 0;
+    var cur = (st && st.turn === 'b') ? 'b' : 'w';
+    clock.w = Math.max(0, s.w); clock.b = Math.max(0, s.b);
+    clock[cur] = Math.max(0, (cur === 'w' ? s.w : s.b) - el);
+  }
+  clockLast = nowMs();
+  renderClocks();
+  return true;
+}
+/* 착수 직후의 새 스냅샷 — 방금 둔 쪽(mover)의 시계만 지금(방장 기준 시각)까지 흐른 만큼 깎는다 */
+function netSnapAfterMove(mover, plyAfter){
+  var s = NET.snap;
+  if (timerPick === 'none' || !netSnapValid(s) || s.tm !== timerPick) return null;
+  var hostNow = netHostNowMs();
+  var el = (hostNow - s.t0) / 1000;
+  if (!(el > 0)) el = 0;
+  var w = Math.max(0, s.w), b = Math.max(0, s.b);
+  if (mover === 'w') w = Math.max(0, w - el); else b = Math.max(0, b - el);
+  return { tm: timerPick, ply: plyAfter, w: w, b: b, t0: hostNow };
+}
 function netApplyClock(tm, t0){
   var v = netValidTimer(tm);
   if (!v) return false;
   timerPick = v;
   var sec = timerSecs();
   var t0n = (typeof t0 === 'number' && isFinite(t0) && t0 > 0) ? t0 : 0;
-  var el = 0;
-  if (v !== 'none' && t0n){
-    el = (netHostNowMs() - t0n) / 1000;
-    if (!(el > 0)) el = 0;
-    if (el > sec) el = sec;
+  if (v === 'none'){
+    NET.snap = null;
+    NET.clock = { tm: 'none', t0: t0n };
+    clock.w = 0; clock.b = 0;
+    clockLast = nowMs();
+    renderClocks();
+    return true;
   }
-  clock.w = Math.max(0, sec - el);   /* 선공(백) 차례이므로 기준 시각부터 흐른 만큼만 백 시계에서 빠진다 */
-  clock.b = sec;
-  clockLast = nowMs();
-  renderClocks();
+  var s = { tm: v, ply: 0, w: sec, b: sec, t0: t0n || netHostNowMs() };
+  NET.clock = { tm: v, t0: s.t0 };
+  netSnapApply(s);
   return true;
 }
 function netClockFromRoom(room){
@@ -6590,7 +6660,9 @@ function peerOnData(msg){
       var rtt = Date.now() - msg.tc;
       if (rtt >= 0 && rtt < 8000){
         NET.clockOffset = msg.th - (msg.tc + rtt / 2);
-        if (NET.clock && NET.clock.tm && inGame && mode === 'friend') netApplyClock(NET.clock.tm, NET.clock.t0);
+        /* 🐱 v42 (R41-01): 보정한 기기 시계로 지금 스냅샷을 다시 계산한다 — 이미 둔 수의 기준값(w·b·t0)은 그대로 둔다 */
+        if (NET.snap && inGame && mode === 'friend') netSnapApply(NET.snap);
+        else if (NET.clock && NET.clock.tm && inGame && mode === 'friend') netApplyClock(NET.clock.tm, NET.clock.t0);
       }
     }
     return;
@@ -6605,6 +6677,8 @@ function peerOnData(msg){
     if (msg.promo) mv.promo = msg.promo;
     commitMove(mv, true);
     NET.movesApplied++;
+    /* 🐱 v42 (R41-01): 착수와 함께 온 스냅샷(수순·양쪽 잔여 시간·기준 시각)으로 양쪽 시계를 다시 맞춘다 */
+    if (msg.snap && netSnapValid(msg.snap) && (!NET.snap || !(msg.snap.ply < NET.snap.ply))) netSnapApply(msg.snap);
     return;
   }
   if (msg.t === 'finish'){
@@ -6938,6 +7012,7 @@ function netLeave(silent){
   stopNetPoll();
   NET.clock = null;
   NET.clockOffset = 0;
+  NET.snap = null;
   if (NET.transport === 'peer'){
     peerSend({t: 'bye'});
     peerDestroy();
@@ -7047,7 +7122,7 @@ function enterNetGame(){
   if (NET.room) applyRoomNicks(NET.room);
   /* 🐱 v41 (R39-02): 방장이 정한 공유 시계가 있으면 그 시간·기준 시각으로 양쪽 똑같이 맞춘다 */
   if (NET.clock && netValidTimer(NET.clock.tm)) netApplyClock(NET.clock.tm, NET.clock.t0);
-  else resetClocks();
+  else { NET.snap = null; resetClocks(); }
   document.getElementById('promoOvl').hidden = true;
   document.getElementById('endOvl').hidden = true;
   showScreen('game');
@@ -7068,12 +7143,19 @@ function netSendMove(mv){
   if (!NET.code) return;
   var ply = NET.movesApplied;
   NET.movesApplied = ply + 1;
+  /* 🐱 v42 (R41-01): 착수 메시지에 수순 번호·양쪽 잔여 시간·차례 시작 기준 시각(스냅샷)을 함께 싣는다 */
+  var snap = null;
+  if (mode === 'friend' && timerPick !== 'none' && netSnapValid(NET.snap) && NET.snap.tm === timerPick){
+    var mover = (st.turn === 'b') ? 'w' : 'b';   /* 방금 둔 쪽 — st.turn 은 이미 상대로 넘어갔다 */
+    snap = netSnapAfterMove(mover, ply + 1);
+    if (snap) netSnapApply(snap);                /* 내 화면도 새 스냅샷 기준으로 */
+  }
   if (NET.transport === 'peer'){
-    peerSend({t: 'move', from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply});
+    peerSend({t: 'move', from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap});
     return;
   }
   NET.busy = true;
-  var p = netPost('api/room/move', {code: NET.code, from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply})
+  var p = netPost('api/room/move', {code: NET.code, from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap})
     .then(function(j){
       if (j && j.room) applyRoom(j.room);
       else if (!j || !j.ok) resyncRoom();
@@ -7167,6 +7249,12 @@ function applyRoom(room){
     if (m.p) mv.promo = m.p;
     commitMove(mv, true);
     NET.movesApplied++;
+  }
+  /* 🐱 v42 (R41-01): 서버가 매 수 확정한 스냅샷(clk)이 있으면 양쪽 같은 값으로 맞춘다 */
+  if (room.clk && netSnapValid(room.clk) && room.clk.tm === timerPick &&
+      (typeof room.clk.ply !== 'number' || room.clk.ply === NET.movesApplied) &&
+      (!NET.snap || room.clk.ply >= (NET.snap.ply || 0))){
+    netSnapApply(room.clk);
   }
   if (room.status === 'over' && !over){
     var r = room.result || {kind: 'draw', winner: null};
@@ -7364,6 +7452,7 @@ document.getElementById('themeClose').addEventListener('click', function(){
 
 function toggleFlip(){
   flip = !flip;
+  flipPref = flip ? 1 : 0;      /* 🐱 v42 (CC-07): 사용자가 직접 고른 방향 — 새 판에서도 이 선택을 우선한다 */
   lsSet('catchess_flip', flip ? '1' : '0');
   sfx('tap');
   refreshSetup();
@@ -8383,6 +8472,8 @@ function restore(){
   if (themeById(th)) skin = th;
   var fl = lsGet('catchess_flip', null);
   if (fl === '1') flip = true;
+  /* 🐱 v42 (CC-07): 저장된 catchess_flip 은 사용자가 직접 판 뒤집기를 눌러 고른 방향이다 */
+  flipPref = (fl === '1') ? 1 : ((fl === '0') ? 0 : null);
   var pb = lsGet('catchess_playerbreed', null);
   if (pb && BREED_IDS[pb]) playerBreed = pb;
   var op = lsGet('catchess_opponent', null);
@@ -10014,7 +10105,9 @@ var COACH = (function () {
       if (!o || typeof o !== 'object') return blank();
       var r = blank();
       r.games = o.games | 0; r.wins = o.wins | 0; r.losses = o.losses | 0;
-      r.draws = o.draws | 0; r.lastAt = o.lastAt | 0;
+      r.draws = o.draws | 0;
+      /* 🐱 v42 (R41-02): 시각(epoch ms)은 32비트 정수로 자르지 않는다 — 13자리 값이 음수로 뒤집혔다 */
+      r.lastAt = (typeof o.lastAt === 'number' && isFinite(o.lastAt)) ? o.lastAt : 0;
       if (o.tags && typeof o.tags === 'object') {
         for (var k in o.tags) {
           if (Object.prototype.hasOwnProperty.call(o.tags, k) && Object.prototype.hasOwnProperty.call(TAG, k)) {
@@ -10027,7 +10120,8 @@ var COACH = (function () {
         for (var g in o.seen) {
           if (Object.prototype.hasOwnProperty.call(o.seen, g)) {
             var sv = o.seen[g];
-            r.seen[g] = { t: (sv && sv.t) | 0, r: (sv && sv.r) || '' };
+            /* 🐱 v42 (R41-02): seen 시각도 밀리초 숫자 그대로 보존한다(|0 금지) */
+            r.seen[g] = { t: (sv && typeof sv.t === 'number' && isFinite(sv.t)) ? sv.t : 0, r: (sv && sv.r) || '' };
           }
         }
       }
@@ -10335,7 +10429,9 @@ var COACH = (function () {
     var gid = (meta && typeof meta.gid === 'string') ? meta.gid : '';
     /* v41 (R39-03): 같은 대국 ID 는 이미 반영됐다 — 결과만 갱신하고 판수·패수·태그는 다시 더하지 않는다 */
     if (gid && o.seen[gid]) {
-      o.seen[gid] = { t: Date.now(), r: meta.result || '' };
+      /* 🐱 v42 (R41-02): 이전 종료 시각은 숫자 그대로 유지한다 */
+      var prevT = (o.seen[gid] && typeof o.seen[gid].t === 'number' && isFinite(o.seen[gid].t)) ? o.seen[gid].t : Date.now();
+      o.seen[gid] = { t: prevT, r: meta.result || '' };
       o.lastAt = Date.now();
       save(o);
       return;
@@ -10353,7 +10449,10 @@ var COACH = (function () {
       /* 목록은 최근 200판만 남긴다 */
       var sk = []; for (var g in o.seen) if (Object.prototype.hasOwnProperty.call(o.seen, g)) sk.push(g);
       if (sk.length > 200) {
-        sk.sort(function (a, b) { return (o.seen[a].t | 0) - (o.seen[b].t | 0); });
+        sk.sort(function (a, b) {
+          /* 🐱 v42 (R41-02): 밀리초 시각끼리 그대로 비교한다(|0 변환 제거) */
+          return (Number(o.seen[a].t) || 0) - (Number(o.seen[b].t) || 0);
+        });
         for (var z = 0; z < sk.length - 200; z++) delete o.seen[sk[z]];
       }
     }
@@ -10755,7 +10854,10 @@ window.__diag = function(){
     clockB: clock.b,
     countedGame: countedGame,
     apiSkipped: NET.apiSkipped,
-    netTimer: NET.clock ? NET.clock.tm : null
+    netTimer: NET.clock ? NET.clock.tm : null,
+    /* v42 진단값 */
+    flipPref: flipPref,
+    netSnap: NET.snap ? { tm: NET.snap.tm, ply: NET.snap.ply, w: NET.snap.w, b: NET.snap.b, t0: NET.snap.t0 } : null
   };
 };
 
