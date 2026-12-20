@@ -1,0 +1,102 @@
+[
+ {
+  "name": "A1 참가: clk {tm 3, w 180, b 180, ply 0, t0} · public.now(서버 ms) 포함",
+  "ok": true,
+  "extra": "({'b': 180, 'ply': 0, 't0': 1797801454447, 'tm': '3', 'w': 180}, 1797801454447)"
+ },
+ {
+  "name": "A2 만료 전(백 잔여 1.3초) 착수 e2e4: 수락 · moves 1 · clk.ply 1 · w 1.0~1.3 · b 180",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1797801454448, 'tm': '3', 'w': 1.299}"
+ },
+ {
+  "name": "A3 착수 뒤 검 차례: 인포 turn b",
+  "ok": true,
+  "extra": "b"
+ },
+ {
+  "name": "B1 늦은 백 e4(서버 수신 시각에 이미 만료): 거절 + 서버가 시간패 확정",
+  "ok": true,
+  "extra": "(True, True, 'over', {'kind': 'timeout', 'winner': 'b'})"
+ },
+ {
+  "name": "B2 확정 판: 반수 0 · moves 빈 목록 · clk {w 0, b 180, ply 0} 고정",
+  "ok": true,
+  "extra": "([], {'b': 180.0, 'ply': 0, 't0': 1797801454452, 'tm': '3', 'w': 0.0})"
+ },
+ {
+  "name": "B3 폴링(방장·손님) 같은 확정 판: over · timeout b · moves [] · clk 동일",
+  "ok": true,
+  "extra": "({'kind': 'timeout', 'winner': 'b'}, {'kind': 'timeout', 'winner': 'b'}, {'b': 180.0, 'ply': 0, 't0': 1797801454452, 'tm': '3', 'w': 0.0})"
+ },
+ {
+  "name": "B4 확정 뒤 같은 늦은 수 재전송: not_playing 409 (확정 판 유지)",
+  "ok": true,
+  "extra": "(409, {'error': 'not_playing', 'ok': False})"
+ },
+ {
+  "name": "C1 백 e4 정상 수락(1반수)",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1797801454457, 'tm': '3', 'w': 179.999}"
+ },
+ {
+  "name": "C2 늦은 흑 e5: 거절 + 시간패 확정 승자 백 · 확정 수순은 [e2e4] 1반수 · clk {w 178, b 0, ply 1}",
+  "ok": true,
+  "extra": "({'kind': 'timeout', 'winner': 'w'}, [{'f': 52, 'p': None, 't': 36}], {'b': 0.0, 'ply': 1, 't0': 1797801454459, 'tm': '3', 'w': 178.0})"
+ },
+ {
+  "name": "C3 양쪽 폴링이 같은 최종 판(1반수·흑 0초·승자 백)",
+  "ok": true,
+  "extra": "({'b': 0.0, 'ply': 1, 't0': 1797801454459, 'tm': '3', 'w': 178.0}, {'b': 0.0, 'ply': 1, 't0': 1797801454459, 'tm': '3', 'w': 178.0})"
+ },
+ {
+  "name": "D1 만료 전 timeout 신고(손님→백 시간패 주장): 서버가 무시 — playing 유지 · result 없음 · clk 그대로",
+  "ok": true,
+  "extra": "('playing', None, {'b': 180.0, 'ply': 0, 't0': 1797801453963, 'tm': '3', 'w': 60.0})"
+ },
+ {
+  "name": "D2 만료 뒤 timeout 신고: 서버가 서버 시계로 확정 — 승자는 신고 승자가 아니라 서버 판정(백 만료 → 흑 승) · w 0 · b 180",
+  "ok": true,
+  "extra": "({'kind': 'timeout', 'winner': 'b'}, {'b': 180.0, 'ply': 0, 't0': 1797801454465, 'tm': '3', 'w': 0.0})"
+ },
+ {
+  "name": "D3 이미 over 인 방의 다른 종료 신고: 상태·결과를 바꾸지 않는다",
+  "ok": true,
+  "extra": "{'kind': 'timeout', 'winner': 'b'}"
+ },
+ {
+  "name": "E1 GET 이 시간패 확정: over · timeout 승자 백 · moves [e2e4] · clk {w 176.5, b 0, ply 1}",
+  "ok": true,
+  "extra": "({'kind': 'timeout', 'winner': 'w'}, {'b': 0.0, 'ply': 1, 't0': 1797801454471, 'tm': '3', 'w': 176.5})"
+ },
+ {
+  "name": "E2 방장·손님 응답의 확정 판이 같음",
+  "ok": true,
+  "extra": "({'b': 0.0, 'ply': 1, 't0': 1797801454471, 'tm': '3', 'w': 176.5}, {'b': 0.0, 'ply': 1, 't0': 1797801454471, 'tm': '3', 'w': 176.5})"
+ },
+ {
+  "name": "F1 시간 없음 방: 착수 수락 · clk tm none",
+  "ok": true,
+  "extra": "{'b': 0, 'ply': 0, 't0': 1797801454473, 'tm': 'none', 'w': 0}"
+ },
+ {
+  "name": "F2 시간 없음 방의 timeout 신고는 무시(playing 유지)",
+  "ok": true,
+  "extra": "('playing', None)"
+ },
+ {
+  "name": "G1 시간패 뒤 재대국: playing · moves [] · result None · clk {w 180, b 180, ply 0} · 선후공 교체",
+  "ok": true,
+  "extra": "({'b': 180, 'ply': 0, 't0': 1797801454476, 'tm': '3', 'w': 180}, 'b')"
+ },
+ {
+  "name": "G2 재대국 판: 착수 가능(방장 흑 → 409 not_turn 은 아니고, 손님 백 차례라 방장 요청은 거절)",
+  "ok": true,
+  "extra": "(409, 'not_turn')"
+ },
+ {
+  "name": "G3 재대국 판 손님(백) e4 수락: moves 1 · playing",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1797801454478, 'tm': '3', 'w': 179.998}"
+ }
+]
