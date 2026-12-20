@@ -1122,6 +1122,28 @@
   }
   .pick-u.on-grade .gbadge{background:var(--navy);color:#fff}
 
+  /* ---------- 가로 화면이 낮을 때(예: 568×320) — 상단 여백을 줄여 지문 첫 줄이 바로 보이게 ---------- */
+  @media (orientation: landscape) and (max-height: 430px){
+    .app{padding-top:6px}
+    .etop,.qtop{margin-bottom:4px;gap:8px}
+    .etop .qback,.qtop .qback{width:30px;height:30px}
+    .emeta b,.qmeta b{font-size:12.5px}
+    .etimer{min-width:56px;font-size:13px;padding:3px 7px}
+    .timer{font-size:11.5px;padding:2px 7px}
+    .track{margin-bottom:6px}
+    .split{gap:10px}
+    .passage-head{padding:5px 12px}
+    .passage-inner{padding:7px 12px 10px}
+    .passage h3{font-size:14.5px;margin:0 0 2px}
+    .psource{margin:0 0 5px;padding-bottom:3px;font-size:9.5px;line-height:1.35}
+    .pbody{font-size:14.5px;line-height:1.7}
+    .pbody.verse{font-size:14.5px;line-height:1.8}
+    .efoot{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+    .ebtn{padding:8px 12px;font-size:13px}
+    .qhead{margin-bottom:5px}
+    .qtext{font-size:15px;margin-bottom:9px}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important}
   }
@@ -4942,7 +4964,7 @@ const AREAS = [
         {id:'g09', tag:'문장 성분', q:'다음 문장에서 관형어를 찾으시오. — 빨간 사과가 나무 위에 매달려 있다.',
          choices:['사과가','빨간','나무 위에','매달려'],
          a:1,
-         why:'<span class="ul">빨간</span>은 체언 \'사과\'를 꾸미는 관형어다. 관형어는 뒤에 오는 체언의 성질이나 상태를 나타낸다.',
+         why:'이 문장에서 "<span class="ul">빨간</span>"은 체언 \'사과\'를 꾸미는 관형어다. 관형어는 뒤에 오는 체언의 성질이나 상태를 나타낸다.',
          note:'\'사과가\'는 주어, \'나무 위에\'는 부사어, \'매달려 있다\'는 서술어다. 관형어는 서술어가 아니라 체언을 꾸민다.'},
         {id:'g10', tag:'문장의 짜임', q:'다음 중 겹문장인 것은?',
          choices:['나는 학교에 갔다','나는 밥을 먹고 동생은 물을 마셨다','꽃이 예쁘다','동생이 웃는다'],
@@ -5099,7 +5121,7 @@ const AREAS = [
         {id:'g30', tag:'문장 성분', level:'기본', q:'다음 문장에서 주어를 찾으시오. — 오늘은 날씨가 매우 좋다.',
          choices:['날씨가','오늘은','매우','좋다'],
          a:0,
-         why:'서술어 좋다의 주체는 <span class="ul">날씨가</span>이므로 주어다. 오늘은 서술어가 언제인지를 알려 주는 부사어다.',
+         why:'이 문장에서 "좋다"의 주어는 "<span class="ul">날씨가</span>"입니다. 오늘은 서술어가 언제인지를 알려 주는 부사어다.',
          note:'은이 붙은 말이 모두 주어는 아니다. 무엇이 좋은지를 물었을 때 답이 되는 말을 찾으면 주어가 보인다.'},
         {id:'g31', tag:'문장의 짜임', level:'심화', q:'다음 문장의 짜임에 대한 설명으로 가장 적절한 것은? — 철수가 얼굴이 밝다.',
          choices:[
@@ -6047,11 +6069,11 @@ const AREAS = [
          a:1,
          why:'\'몇 날\'이라는 뜻의 \'며칠\'은 \'몇일\'로 적지 않는다. 소리 나는 대로 \'며칠\'이 유일한 표기다.',
          note:'\'몇 일\'로 쓰는 경우는 \'몇\'과 \'일\'이 각각의 뜻으로 쓰일 때뿐이고, 날짜를 뜻할 때는 언제나 \'며칠\'이다.'},
-        {id:'v15', tag:'맞춤법', q:'밑줄 친 말의 표기가 바른 것은?',
+        {id:'v15', tag:'맞춤법', q:'아픈 몸이 회복되어 다시 건강해졌다는 뜻으로 쓸 때, 밑줄 친 말의 표기가 바른 것은?',
          choices:['병이 <span class="ul">낫았다</span>','병이 <span class="ul">낳았다</span>','병이 <span class="ul">났다</span>','병이 <span class="ul">나았다</span>'],
          a:3,
-         why:'병이 회복되는 것은 \'낫다\'의 활용형 \'나았다\'로 쓴다. \'낳다\'는 아이를 낳거나 결과를 만들어 낼 때 쓰는 말이다.',
-         note:'\'났다\'는 \'나다\'의 과거형이므로 병이 회복된 뜻이 될 수 없다. \'낫다-나았다\'의 활용을 기억하면 된다.'}
+         why:'\'났다\'는 \'나다(병이 생기다)\'의 과거형이고, \'나았다\'는 \'낫다(병이 고쳐지다)\'의 과거형이다. 병이 회복된 뜻을 나타낼 때는 \'낫다\'의 활용형 \'나았다\'로 쓴다. \'낳다\'는 아이를 낳거나 결과를 만들어 낼 때 쓰는 말이다.',
+         note:'\'났다\'는 병이 생겼다는 뜻이므로 회복을 나타낼 때 쓸 수 없다. \'낫다-나았다\'의 활용을 기억하면 된다.'}
       ]
     },
     {
@@ -12411,6 +12433,40 @@ const STUDY = [
   /* ---------- 저장소 ---------- */
   function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+  /* 결과·진도처럼 반드시 남아야 하는 저장은 성공 여부를 돌려받는다 (R28-05·R28-06) */
+  function lsSetOk(k,v){ try { window.localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+  function lsDelOk(k){ try { window.localStorage.removeItem(k); return true; } catch(e){ return false; } }
+  /* 배치 저장 전에 필요한 여유 공간을 확인한다 — 모자라면 아무것도 쓰지 않는다 */
+  function storageBatchFits(writes, removals){
+    try {
+      var freeGain = 0, need = 0, i, k, v, cur, curLen, newLen;
+      if(removals){
+        for(i = 0; i < removals.length; i++){
+          v = lsGet(removals[i]);
+          if(v !== null) freeGain += removals[i].length + v.length;
+        }
+      }
+      for(i = 0; i < writes.length; i++){
+        k = writes[i][0]; v = writes[i][1];
+        cur = lsGet(k);
+        curLen = (cur === null) ? 0 : (k.length + cur.length);
+        newLen = k.length + v.length;
+        if(newLen > curLen) need += newLen - curLen;
+      }
+      if(need <= freeGain) return true;
+      var probeKey = 'mid_kor__probe';
+      try { window.localStorage.removeItem(probeKey); } catch(e){}
+      var probe = new Array(need - freeGain + 1).join('x');
+      try {
+        window.localStorage.setItem(probeKey, probe);
+        window.localStorage.removeItem(probeKey);
+        return true;
+      } catch(e2){
+        try { window.localStorage.removeItem(probeKey); } catch(e3){}
+        return false;
+      }
+    } catch(e){ return false; }
+  }
   function num(k){ var v = parseInt(lsGet(k),10); return isNaN(v) ? 0 : v; }
   function json(k,d){ try { var v = JSON.parse(lsGet(k)); return (v && typeof v === 'object') ? v : d; } catch(e){ return d; } }
 
@@ -13382,7 +13438,7 @@ const STUDY = [
         /* 다른 탭에서 이미 제출·채점됨 — 이 탭에서 다시 저장·집계하지 않는다 (R26-02) */
         var stored0 = readSavedExamRaw();
         if(stored0 && examSameAs(stored0, active)) clearSavedExam();
-        else if(stored0 && isExamExpired(stored0)) handleExpiredSaved(stored0);
+        else if(stored0 && (stored0.pendingSubmit || isExamExpired(stored0))) handleUnfinishedSaved(stored0);
         var rec = json(EXAM_LAST_KEY, null);
         if(rec && rec.key === key && !rec.auto) setExamNotice(rec);
         else if(!rec || rec.key !== key){
@@ -13638,7 +13694,13 @@ const STUDY = [
     var msg;
     if(total > 0 && got === total){
       /* 만점 전용 안내 (MK-10) */
-      if(session.kind === 'wrong') msg = '만점입니다! 틀렸던 문항을 모두 다시 맞혔어요. 오답 노트를 완전히 비웠습니다.';
+      if(session.kind === 'wrong'){
+        /* 오답 노트 전체가 비었을 때만 '완전히 비웠다'고 안내한다 (R28-02) */
+        var remainWrong = wrongItems().length;
+        msg = (remainWrong === 0)
+          ? '만점입니다! 틀렸던 문항을 모두 다시 맞혔어요. 오답 노트를 완전히 비웠습니다.'
+          : '만점입니다! 이번에 푼 문항은 모두 맞혔어요. 오답 노트에 ' + remainWrong + '문항이 남아 있어요.';
+      }
       else if(session.kind === 'mock') msg = '만점입니다! 오늘의 10문제를 모두 맞혔어요. 이 기세 그대로 다음 문제에도 도전해 보세요.';
       else if(session.kind === 'area' || session.kind === 'unit') msg = '만점입니다! 이 단원 문제를 모두 맞혔어요. 다음 단원에도 도전해 보세요.';
       else msg = '만점입니다! ' + total + '문항을 모두 맞혔어요. 이 감각 그대로 다음 문제에도 도전해 보세요.';
@@ -13759,7 +13821,7 @@ const STUDY = [
     {id:'고1', grade:'h1', rounds:['3월','6월','9월','11월'], deep:{'3월':0.38,'6월':0.48,'9월':0.60,'11월':0.70}}
   ];
   var examSetup = { grade:0, round:'6월' };   /* 학년 칩(내 학년)에 맞춰 시작한다 */
-  var exam = null, examTick = null, savedExam = null, omrConfirming = false;
+  var exam = null, examTick = null, savedExam = null, omrConfirming = false, examRecovering = false;
 
   function examGrade(gi){ return EXAM_GRADES[gi] || EXAM_GRADES[EXAM_GRADES.length - 1]; }
   function examPlanDeep(gi, round){
@@ -14084,12 +14146,15 @@ const STUDY = [
     var round = d.round || '6월';
     if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
     var exId = (typeof d.examId === 'string' && d.examId) ? d.examId : (d.startedAt + ':' + list[0].id + ':' + list[list.length - 1].id);
-    return { examId:exId, list:list, answers:answers, ts:ts, gi:gi, round:round, startedAt:d.startedAt, label:examLabel(gi, round), legacy:legacy };
+    return { examId:exId, list:list, answers:answers, ts:ts, gi:gi, round:round, startedAt:d.startedAt, label:examLabel(gi, round), legacy:legacy,
+      pendingSubmit: !!d.pendingSubmit, pendingAuto: !!d.auto,
+      journal: (d.journal && typeof d.journal === 'object' && d.journal.prev) ? d.journal : null };
   }
   function isExamExpired(saved){ return !!saved && (Date.now() - saved.startedAt >= EXAM_MS); }
   function loadSavedExam(){
     var d = readSavedExamRaw();
-    if(!d || Date.now() - d.startedAt >= EXAM_MS) return null;
+    if(!d || d.pendingSubmit) return null;   /* 저장 대기 중인 결과는 이어 풀기로 보여 주지 않는다 */
+    if(Date.now() - d.startedAt >= EXAM_MS) return null;
     if(examIsGraded(d)) return null;
     return d;
   }
@@ -14460,7 +14525,7 @@ const STUDY = [
       /* 만료된 이전 시험은 먼저 채점·저장을 끝냈고, 그 결과는 덮어쓰지 않은 채 안내만 남긴다 (R26-01) */
       var nt = json(EXAM_NOTICE_KEY, null);
       showExamBanner(
-        '시간이 끝난 이전 모의고사는 자동으로 채점했어요',
+        (nt && !nt.auto) ? '저장하지 못했던 모의고사 결과를 저장했어요' : '시간이 끝난 이전 모의고사는 자동으로 채점했어요',
         nt ? ((nt.label || '모의고사') + ' · ' + nt.correct + '/' + nt.total + ' · 저장된 답안으로 채점') : '결과는 홈에서 다시 볼 수 있어요.',
         '결과 보기',
         function(){
@@ -14476,13 +14541,13 @@ const STUDY = [
     if(typeof round !== 'string') round = examSetup.round;
     if(examGrade(gi).rounds.indexOf(round) < 0) round = (examGrade(gi).rounds.indexOf('6월') > -1) ? '6월' : examGrade(gi).rounds[0];
     var rawNow = readSavedExamRaw();
-    if(rawNow && isExamExpired(rawNow)){
-      /* 시험 선택창을 열어 둔 채 만료된 경우 — 자동 채점·장부 기록을 먼저 확정한 뒤에 새 시험을 시작한다 (R26-01) */
+    if(rawNow && (rawNow.pendingSubmit || isExamExpired(rawNow))){
+      /* 시험 선택창을 열어 둔 채 만료됐거나 저장 대기 중인 경우 — 자동 채점·장부 기록을 먼저 확정한 뒤에 새 시험을 시작한다 (R26-01·R28-05) */
       withExamGradeLock(function(){
         var cur = readSavedExamRaw();
-        if(cur && isExamExpired(cur)) gradeExpiredInLock(cur);
+        if(cur && (cur.pendingSubmit || isExamExpired(cur))) gradeUnfinishedInLock(cur);
         var still = readSavedExamRaw();
-        if(still && isExamExpired(still)) return;   /* 채점을 끝내지 못하면 교체하지 않는다 */
+        if(still && (still.pendingSubmit || isExamExpired(still))) return;   /* 채점을 끝내지 못하면 교체하지 않는다 */
         if(still && examIsGraded(still)){ clearSavedExam(); still = null; }
         if(still){
           savedExam = still;
@@ -14506,9 +14571,9 @@ const STUDY = [
   }
   function resumeExam(){
     var raw = readSavedExamRaw();
-    if(raw && isExamExpired(raw)){
+    if(raw && (raw.pendingSubmit || isExamExpired(raw))){
       savedExam = null;
-      handleExpiredSaved(raw);   /* 만료된 시험은 이어 풀기 대신 시간 안의 답안으로 자동 채점해 보존한다 */
+      handleUnfinishedSaved(raw);   /* 만료·제출 대기 시험은 이어 풀기 대신 저장된 답안으로 자동 채점해 보존한다 */
       return;
     }
     if(!raw){
@@ -14553,66 +14618,183 @@ const STUDY = [
     });
     return { correct:got, missed:missed, byArea:byArea };
   }
-  /* 시험 채점 결과를 학습 통계에 반영한다 (MK-06).
+  /* 시험 채점 결과를 학습 통계에 반영할 목표 상태를 만든다 (MK-06).
      · 실제로 답한 문항만 풀이량·정답률·오답 노트·학습일에 넣는다
-     · 미응답은 점수(0/45)에는 들어가지만 학습량이나 오답 노트를 늘리지 않는다 */
-  function examApply(ex, got, byArea){
-    /* 잠금 안에서 최신 저장본에 이번 시험의 변화분만 더한다 (R27-03) */
-    withExamGradeLock(function(){
-      var p = readProgressFromStorage();
-      var total = ex.list.length, i, q, a, ok, n = 0, areaS = {};
-      for(i = 0; i < total; i++){
-        q = ex.list[i];
-        a = ex.answers[i];
-        if(a === null || a === undefined) continue;
-        n++;
-        ok = (a === q.a);
-        progressAttemptDelta(p, q, ok);
-        if(!areaS[q.area]) areaS[q.area] = {s:0, c:0};
-        areaS[q.area].s++;
-        if(ok) areaS[q.area].c++;
-        progressWrongDelta(p, q, ok);
-      }
-      if(n > 0){
-        Object.keys(areaS).forEach(function(k){
-          progressAreaDelta(p, k, areaS[k].s, areaS[k].c);
-        });
-        progressAreaDelta(p, 'exam', n, got);
-        progressStreakDelta(p);
-      }
-      commitProgressToStorage(p);
-    });
+     · 미응답은 점수(0/45)에는 들어가지만 학습량이나 오답 노트를 늘리지 않는다
+     · prev(잠금 안에서 읽은 기준 상태)에서 출발해 절대값으로 다시 계산하므로 재시도해도 중복 집계가 없다 (R28-06) */
+  function normalizeProgressSnapshot(src){
+    var seenRaw = src && src.seen, statsRaw = src && src.stats;
+    return {
+      seen: (seenRaw && typeof seenRaw === 'object' && !Array.isArray(seenRaw)) ? JSON.parse(JSON.stringify(seenRaw)) : {},
+      seenBase: Math.max(0, Math.min(TOTAL_Q, (src && typeof src.seenBase === 'number') ? src.seenBase : 0)),
+      attempts: Math.max(0, (src && typeof src.attempts === 'number') ? src.attempts : 0),
+      correct: Math.max(0, (src && typeof src.correct === 'number') ? src.correct : 0),
+      wrong: (src && Array.isArray(src.wrong)) ? src.wrong.slice() : [],
+      stats: (statsRaw && typeof statsRaw === 'object' && !Array.isArray(statsRaw)) ? JSON.parse(JSON.stringify(statsRaw)) : {},
+      streak: Math.max(0, (src && typeof src.streak === 'number') ? src.streak : 0),
+      last: (src && typeof src.last === 'string') ? src.last : ''
+    };
   }
-  /* 한 시험은 한 번만 집계한다 — 재접속·다중 탭에서도 중복 집계를 막는 장부 */
-  function markExamGraded(key){
-    if(!key) return true;
-    var g = json(EXAM_GRADED_KEY, {});
-    if(!g || typeof g !== 'object' || Array.isArray(g)) g = {};
-    if(g[key]) return false;
+  function examProgressTarget(prevRaw, ex, got){
+    var p = normalizeProgressSnapshot(prevRaw);
+    var total = ex.list.length, i, q, a, ok, n = 0, areaS = {};
+    for(i = 0; i < total; i++){
+      q = ex.list[i];
+      a = ex.answers[i];
+      if(a === null || a === undefined) continue;
+      n++;
+      ok = (a === q.a);
+      progressAttemptDelta(p, q, ok);
+      if(!areaS[q.area]) areaS[q.area] = {s:0, c:0};
+      areaS[q.area].s++;
+      if(ok) areaS[q.area].c++;
+      progressWrongDelta(p, q, ok);
+    }
+    if(n > 0){
+      Object.keys(areaS).forEach(function(k){
+        progressAreaDelta(p, k, areaS[k].s, areaS[k].c);
+      });
+      progressAreaDelta(p, 'exam', n, got);
+      progressStreakDelta(p);
+    }
+    p.solved = Math.min(TOTAL_Q, Math.max(0, (p.seenBase || 0) + Object.keys(p.seen || {}).length));
+    return p;
+  }
+  function progressStorageWrites(p){
+    return [
+      [LS.seen, JSON.stringify(p.seen)],
+      [LS.seenBase, String(p.seenBase || 0)],
+      [LS.solved, String(p.solved)],
+      [LS.attempts, String(p.attempts)],
+      [LS.correct, String(p.correct)],
+      [LS.stats, JSON.stringify(p.stats)],
+      [LS.wrong, JSON.stringify(p.wrong)],
+      [LS.streak, String(p.streak)],
+      [LS.last, p.last]
+    ];
+  }
+  function ledgerWithKey(ledger, key){
+    var g = {};
+    Object.keys(ledger || {}).forEach(function(k){ g[k] = ledger[k]; });
     g[key] = Date.now();
     var keys = Object.keys(g);
     if(keys.length > 40){
       keys.sort(function(a, b){ return g[a] - g[b]; });
       while(keys.length > 30) delete g[keys.shift()];
+      if(!g[key]) g[key] = Date.now();
     }
-    lsSet(EXAM_GRADED_KEY, JSON.stringify(g));
-    return true;
+    return g;
   }
-  function recordExamResult(ex, auto){
-    var rec = {
-      key: examFingerprint(ex), ids: ex.list.map(function(q){ return q.id; }),
-      answers: ex.answers.slice(), gi: ex.gi, round: ex.round, label: ex.label,
-      startedAt: ex.startedAt, gradedAt: Date.now(), auto: !!auto,
-      correct: ex.correct, total: ex.list.length, missed: ex.missed.slice(), byArea: ex.byArea
+  function buildExamRecord(raw, auto, tally){
+    return {
+      key: examFingerprint(raw), ids: raw.list.map(function(q){ return q.id; }),
+      answers: raw.answers.slice(), gi: raw.gi, round: raw.round, label: raw.label,
+      startedAt: raw.startedAt, gradedAt: Date.now(), auto: !!auto,
+      correct: tally.correct, total: raw.list.length, missed: tally.missed.slice(), byArea: tally.byArea
     };
-    lsSet(EXAM_LAST_KEY, JSON.stringify(rec));
-    return rec;
+  }
+  function buildExamNotice(rec){
+    return { key: rec.key, label: rec.label, correct: rec.correct, total: rec.total, auto: !!rec.auto, gradedAt: rec.gradedAt };
   }
   function setExamNotice(rec){
-    if(!rec) return;
-    lsSet(EXAM_NOTICE_KEY, JSON.stringify({
-      key: rec.key, label: rec.label, correct: rec.correct, total: rec.total, auto: !!rec.auto, gradedAt: rec.gradedAt
-    }));
+    if(!rec) return false;
+    return lsSetOk(EXAM_NOTICE_KEY, JSON.stringify(buildExamNotice(rec)));
+  }
+  /* 채점 결과를 저장소에 확정한다. 한 시험(examId)은 장부로 한 번만 집계한다.
+     · 공간이 모자라면 아무것도 쓰지 않고 실패를 돌려준다 (진행본 유지)
+     · 쓰기 도중 실패해도 EXAM_KEY에 남긴 journal.prev로 같은 목표값을 다시 써서 중복 집계를 막는다 (R28-05·R28-06) */
+  function commitExamResult(raw, auto, opts){
+    opts = opts || {};
+    if(!raw || !raw.list || !raw.answers) return { ok:false, reason:'bad' };
+    var key = examFingerprint(raw);
+    var tally = examTally(raw.list, raw.answers);
+    var ledger = examLedger();
+    var already = !!ledger[key];
+    var journal = raw.journal || null;
+    var recNow = json(EXAM_LAST_KEY, null);
+    var recOkNow = !!(recNow && recNow.key === key && Array.isArray(recNow.ids));
+
+    /* 이미 다른 탭/이전 시도가 끝냈고 journal이 없으면 진도를 다시 더하지 않는다 */
+    if(already && !journal){
+      var recA = recOkNow ? recNow : buildExamRecord(raw, !!auto, tally);
+      if(auto) recA.auto = true;
+      var noticeA = buildExamNotice(recA);
+      var writesA = [], remA = [];
+      if(!recOkNow) writesA.push([EXAM_LAST_KEY, JSON.stringify(recA)]);
+      if(auto) writesA.push([EXAM_NOTICE_KEY, JSON.stringify(noticeA)]);
+      else remA.push(EXAM_NOTICE_KEY);
+      if(!storageBatchFits(writesA, remA)) return { ok:false, reason:'quota', already:true, journaled:false, tally:tally };
+      var iA, okA = true;
+      for(iA = 0; iA < writesA.length; iA++){ if(!lsSetOk(writesA[iA][0], writesA[iA][1])){ okA = false; break; } }
+      if(!okA) return { ok:false, reason:'quota', already:true, journaled:false, tally:tally };
+      for(iA = 0; iA < remA.length; iA++) lsDelOk(remA[iA]);
+      var checkLastA = json(EXAM_LAST_KEY, null);
+      if(!checkLastA || checkLastA.key !== key) return { ok:false, reason:'verify', already:true, journaled:false, tally:tally };
+      if(auto){
+        var checkNtA = json(EXAM_NOTICE_KEY, null);
+        if(!checkNtA || checkNtA.key !== key) return { ok:false, reason:'verify', already:true, journaled:false, tally:tally };
+      }
+      clearSavedExam();
+      return { ok:true, rec:recA, already:true, auto:!!recA.auto };
+    }
+
+    var prevBase = (journal && journal.prev) ? journal.prev : readProgressFromStorage();
+    var target = examProgressTarget(prevBase, raw, tally.correct);
+    var rec = buildExamRecord(raw, auto, tally);
+    var notice = buildExamNotice(rec);
+    var wantNotice = !!auto || !!opts.recovered;
+    var ledgerNext = ledgerWithKey(ledger, key);
+
+    var journalVal = JSON.stringify({
+      v: EXAM_OPT_V, examId: raw.examId, ids: raw.list.map(function(q){ return q.id; }),
+      answers: raw.answers.slice(), gi: raw.gi, round: raw.round, startedAt: raw.startedAt,
+      pendingSubmit: true, auto: !!auto,
+      journal: { auto: !!auto, prev: normalizeProgressSnapshot(prevBase), at: (journal && journal.at) || Date.now() }
+    });
+
+    var writes = [[EXAM_KEY, journalVal]].concat(progressStorageWrites(target));
+    writes.push([EXAM_GRADED_KEY, JSON.stringify(ledgerNext)]);
+    writes.push([EXAM_LAST_KEY, JSON.stringify(rec)]);
+    var removals = [];
+    if(wantNotice) writes.push([EXAM_NOTICE_KEY, JSON.stringify(notice)]);
+    else removals.push(EXAM_NOTICE_KEY);
+
+    if(!storageBatchFits(writes, removals)){
+      return { ok:false, reason:'quota', journaled:false, tally:tally };
+    }
+    /* journal을 먼저 남긴 뒤 진행 상태를 절대값으로 덮어쓴다 — 도중에 실패해도 다음 시도가 같은 목표로 복구한다 */
+    if(!lsSetOk(EXAM_KEY, journalVal)) return { ok:false, reason:'quota', journaled:false, tally:tally };
+    var failed = false, i, w;
+    for(i = 1; i < writes.length; i++){
+      w = writes[i];
+      if(!lsSetOk(w[0], w[1])){ failed = true; break; }
+    }
+    if(!failed){
+      for(i = 0; i < removals.length; i++) lsDelOk(removals[i]);
+    }
+    if(failed) return { ok:false, reason:'quota', journaled:true, tally:tally };
+
+    /* 확정 저장 검증 — 결과·진도·오답·장부가 모두 보일 때만 진행본을 지운다 */
+    var lastChk = json(EXAM_LAST_KEY, null);
+    var ledgerChk = examLedger();
+    var allOk = !!(lastChk && lastChk.key === key && lastChk.correct === tally.correct && lastChk.total === raw.list.length)
+      && !!ledgerChk[key]
+      && lsGet(LS.seen) === JSON.stringify(target.seen)
+      && lsGet(LS.attempts) === String(target.attempts)
+      && lsGet(LS.correct) === String(target.correct)
+      && lsGet(LS.wrong) === JSON.stringify(target.wrong)
+      && lsGet(LS.stats) === JSON.stringify(target.stats);
+    if(allOk && wantNotice){
+      var ntChk = json(EXAM_NOTICE_KEY, null);
+      allOk = !!(ntChk && ntChk.key === key);
+    }
+    if(!allOk) return { ok:false, reason:'verify', journaled:true, tally:tally };
+    var curRaw = readSavedExamRaw();
+    if(curRaw && !examSameAs(curRaw, raw)) return { ok:false, reason:'verify', journaled:true, tally:tally };
+    clearSavedExam();
+    if(lsGet(EXAM_KEY) !== null) return { ok:false, reason:'verify', journaled:true, tally:tally };
+    mirrorProgress(target);
+    return { ok:true, rec:rec, target:target, auto:!!auto };
   }
   function clearExamNotice(){ try { window.localStorage.removeItem(EXAM_NOTICE_KEY); } catch(e){} }
   /* 제출 — 잠금 안에서 공유 저장소의 상태를 다시 확인한 뒤 한 번만 집계한다 (R26-02·03) */
@@ -14622,6 +14804,19 @@ const STUDY = [
     stopExamTimer();
     closeOmr();
     withExamGradeLock(function(){ doSubmitExam(auto); });
+  }
+  /* 저장 실패 시 진행본을 더 큰 값으로 덮지 않고 '제출 대기' 표시만 남긴다 (ts 배열을 빼서 원본보다 짧게 유지) */
+  function markExamPending(ex, auto){
+    if(!ex) return false;
+    var cur = lsGet(EXAM_KEY);
+    if(cur === null) return false;
+    var val = JSON.stringify({
+      v: EXAM_OPT_V, examId: ex.examId, ids: ex.list.map(function(q){ return q.id; }),
+      answers: ex.answers.slice(), gi: ex.gi, round: ex.round, startedAt: ex.startedAt,
+      pendingSubmit: true, auto: !!auto
+    });
+    if(val.length > cur.length) return false;   /* 공간이 없을 때는 더 짧은 값만 덮어쓸 수 있다 */
+    return lsSetOk(EXAM_KEY, val);
   }
   function doSubmitExam(auto){
     if(!exam || exam.mode !== 'exam' || exam.submitted){ return; }
@@ -14639,20 +14834,32 @@ const STUDY = [
       examMarkStale('removed');    /* 다른 탭에서 시험을 정리함 — 거기서 재제출·재집계하지 않는다 */
       return;
     }
-    var tally = examTally(exam.list, exam.answers);
+    var rawForCommit = {
+      examId:exam.examId, list:exam.list, answers:exam.answers.slice(), ts:(exam.ts || []).slice(),
+      gi:exam.gi, round:exam.round, label:exam.label, startedAt:exam.startedAt,
+      pendingSubmit:false, pendingAuto:!!auto,
+      journal:(stored && stored.journal) ? stored.journal : null
+    };
+    var res = commitExamResult(rawForCommit, auto, { recovered:false });
+    if(res.ok){
+      exam.submitted = true;
+      exam.correct = res.rec.correct;
+      exam.missed = res.rec.missed;
+      exam.byArea = res.rec.byArea;
+      savedExam = null;
+      showExamResult(auto);
+      return;
+    }
+    /* 저장 실패 — 채점 결과는 보여 주되 진행본(답안)을 지우지 않고 '제출 대기' 표시를 남긴다 */
+    if(!res.journaled) markExamPending(exam, auto);
+    var tally = res.tally || examTally(exam.list, exam.answers);
+    exam.submitted = true;
     exam.correct = tally.correct;
     exam.missed = tally.missed;
     exam.byArea = tally.byArea;
-    if(!markExamGraded(key)){ examLockGraded(); return; }
-    exam.submitted = true;
-    examApply(exam, exam.correct, exam.byArea);
-    recordExamResult(exam, auto);
-    clearExamNotice();
-    clearSavedExam();
     savedExam = null;
-    showExamResult(auto);
+    showExamResult(auto, 'savefail');
   }
-
   /* ---------- 만료된 시험 — 시간 안에 입력된 답안으로 1회 자동 채점 ---------- */
   function examFromSaved(raw){
     return {
@@ -14661,88 +14868,65 @@ const STUDY = [
       submitted:false, correct:0, missed:[], byArea:{}
     };
   }
-  /* 잠금 안에서만 부른다 — 만료된 시험을 1회만 채점해 결과·장부·안내를 확정한다.
-     채점·장부·결과·안내가 모두 저장된 것을 확인한 뒤에만 진행본을 정리한다 (R27-02) */
-  function gradeExpiredInLock(raw){
-    if(!raw || !isExamExpired(raw)) return false;
-    var key = examFingerprint(raw);
-    var cur = readSavedExamRaw();
-    if(examIsGradedKey(key)){
-      /* 이미 채점한 시험 — 다시 집계하지 않는다. 결과 저장이 빠졌으면 저장본으로 복구해 둔다 */
-      var rec0 = json(EXAM_LAST_KEY, null);
-      if(!rec0 || rec0.key !== key || !Array.isArray(rec0.ids)){
-        var ex0 = examFromSaved(raw);
-        ex0.submitted = true;
-        var t0 = examTally(ex0.list, ex0.answers);
-        ex0.correct = t0.correct; ex0.missed = t0.missed; ex0.byArea = t0.byArea;
-        rec0 = recordExamResult(ex0, true);
-      }
-      if(rec0 && rec0.auto) setExamNotice(rec0);
-      var last0 = json(EXAM_LAST_KEY, null), notice0 = json(EXAM_NOTICE_KEY, null);
-      if(!last0 || last0.key !== key || !notice0 || notice0.key !== key) return false;
-      if(cur && examSameAs(cur, raw)) clearSavedExam();
-      if(savedExam && examSameAs(savedExam, raw)) savedExam = null;
-      if(examSheet && !examSheet.hidden) renderExamSheet();
-      if(!homeView.hidden) renderHome();
-      return true;
-    }
-    var ex = examFromSaved(raw);
-    ex.submitted = true;
-    var tally = examTally(ex.list, ex.answers);
-    ex.correct = tally.correct;
-    ex.missed = tally.missed;
-    ex.byArea = tally.byArea;
-    if(!markExamGraded(key)){
-      var rec1 = json(EXAM_LAST_KEY, null);
-      if(rec1 && rec1.key === key && Array.isArray(rec1.ids)){
-        if(rec1.auto) setExamNotice(rec1);
-        if(cur && examSameAs(cur, raw)) clearSavedExam();
-        if(savedExam && examSameAs(savedExam, raw)) savedExam = null;
-        if(examSheet && !examSheet.hidden) renderExamSheet();
-        if(!homeView.hidden) renderHome();
-        return true;
+  /* 잠금 안에서만 부른다 — 만료되었거나 제출 저장에 실패해 남은 시험을 1회만 채점해 결과·장부·안내를 확정한다.
+     결과·진도·오답·장부가 모두 저장된 것을 확인한 뒤에만 진행본을 정리한다 (R27-02·R28-05·R28-06) */
+  function gradeUnfinishedInLock(raw){
+    if(!raw) return false;
+    var expired = isExamExpired(raw);
+    if(!expired && !raw.pendingSubmit) return false;
+    var auto = expired ? true : !!raw.pendingAuto;
+    var res = commitExamResult(raw, auto, { recovered: !expired });
+    if(!res.ok){
+      if(!homeView.hidden && document.body && !document.body.classList.contains('ts-on')){
+        toast('저장 공간이 부족해 모의고사 결과를 아직 저장하지 못했어요. 공간을 확보하면 다시 저장합니다.');
       }
       return false;
     }
-    examApply(ex, ex.correct, ex.byArea);
-    var rec = recordExamResult(ex, true);
-    setExamNotice(rec);
-    var ledNow = examLedger();
-    var lastNow = json(EXAM_LAST_KEY, null);
-    var noticeNow = json(EXAM_NOTICE_KEY, null);
-    if(!ledNow[key] || !lastNow || lastNow.key !== key || !noticeNow || noticeNow.key !== key){
-      return false;   /* 저장이 확인되지 않으면 진행본을 지우지 않는다 */
-    }
-    if(cur && examSameAs(cur, raw)) clearSavedExam();
     if(savedExam && examSameAs(savedExam, raw)) savedExam = null;
-    if(document.body && !document.body.classList.contains('ts-on') && !homeView.hidden) toast('시간이 끝나 저장된 답안으로 자동 채점했습니다.');
     if(!homeView.hidden) renderHome();
     if(examSheet && !examSheet.hidden) renderExamSheet();
+    if(expired && document.body && !document.body.classList.contains('ts-on') && !homeView.hidden){
+      toast('시간이 끝나 저장된 답안으로 자동 채점했습니다.');
+    }
     return true;
   }
-  function handleExpiredSaved(raw){
-    if(!raw || !isExamExpired(raw)) return;
+  function gradeExpiredInLock(raw){ return gradeUnfinishedInLock(raw); }
+  function handleUnfinishedSaved(raw){
+    if(!raw || !(raw.pendingSubmit || isExamExpired(raw))) return;
+    if(examRecovering) return;
+    examRecovering = true;
     var key = examFingerprint(raw);
     withExamGradeLock(function(){
-      var raw2 = readSavedExamRaw();
-      if(raw2 && isExamExpired(raw2)){
-        gradeExpiredInLock(raw2);
-        return;
-      }
-      if(!raw2 && examIsGradedKey(key)){
-        /* 다른 탭이 먼저 처리했다 — 다시 집계하지 않고 안내만 맞춘다 */
-        var rec0 = json(EXAM_LAST_KEY, null);
-        if(rec0 && rec0.key === key && rec0.auto) setExamNotice(rec0);
-        savedExam = null;
+      try {
+        var raw2 = readSavedExamRaw();
+        if(raw2 && examSameAs(raw2, raw) && (raw2.pendingSubmit || isExamExpired(raw2))){
+          gradeUnfinishedInLock(raw2);
+          return;
+        }
+        if(!raw2 && examIsGradedKey(key)){
+          /* 다른 탭이 먼저 처리했다 — 다시 집계하지 않고 안내만 맞춘다 */
+          var rec0 = json(EXAM_LAST_KEY, null);
+          if(rec0 && rec0.key === key && rec0.auto) setExamNotice(rec0);
+          savedExam = null;
+          if(examSheet && !examSheet.hidden) renderExamSheet();
+          if(!homeView.hidden) renderHome();
+          return;
+        }
+        if(raw2 && !raw2.pendingSubmit && !raw2.journal && examIsGraded(raw2) && examSameAs(raw2, raw)){
+          var rec1 = json(EXAM_LAST_KEY, null);
+          if(rec1 && rec1.key === key){
+            if(rec1.auto) setExamNotice(rec1);
+            clearSavedExam();
+            raw2 = null;
+          }
+        }
+        savedExam = (raw2 && !raw2.pendingSubmit && !raw2.journal && !isExamExpired(raw2) && !examIsGraded(raw2)) ? raw2 : null;
         if(examSheet && !examSheet.hidden) renderExamSheet();
         if(!homeView.hidden) renderHome();
-        return;
-      }
-      savedExam = (raw2 && !isExamExpired(raw2) && !examIsGraded(raw2)) ? raw2 : null;
-      if(examSheet && !examSheet.hidden) renderExamSheet();
-      if(!homeView.hidden) renderHome();
+      } finally { examRecovering = false; }
     });
   }
+  function handleExpiredSaved(raw){ if(raw && isExamExpired(raw)) handleUnfinishedSaved(raw); }
   function openExamResultRecord(rec, note){
     if(!rec || !Array.isArray(rec.ids)) return;
     cancelExamResultWait();
@@ -14776,10 +14960,10 @@ const STUDY = [
     }
     if(examConfirm && !examConfirm.hidden) return;
     var raw = readSavedExamRaw();
-    if(raw && isExamExpired(raw)) handleExpiredSaved(raw);
+    if(raw && (raw.pendingSubmit || isExamExpired(raw))) handleUnfinishedSaved(raw);
     else if(raw && !savedExam && !examIsGraded(raw)){ savedExam = raw; renderHome(); }
   }
-  function showExamResult(auto){
+  function showExamResult(auto, warn){
     var total = exam.list.length, got = exam.correct;
     var acc = total ? Math.round(got / total * 100) : 0;
     var used = Math.min(EXAM_MS, Date.now() - exam.startedAt);
@@ -14795,6 +14979,9 @@ const STUDY = [
     else msg = '지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어 보세요.';
     scoreMsg.textContent = (exam.resultNote || '') + (auto ? '시간이 끝나 자동으로 채점했습니다. ' : '') +
       exam.label + ' · 정답률 ' + acc + '% · ' + msg;
+    if(warn === 'savefail'){
+      scoreMsg.textContent += ' 저장 공간이 부족해 결과를 아직 저장하지 못했어요. 답안은 보관 중이며, 공간을 확보한 뒤 앱을 다시 열면 자동으로 저장됩니다.';
+    }
     var keys = Object.keys(exam.byArea);
     breakdown.innerHTML = keys.map(function(k){
       var area = AREA_BY_ID[k], a = exam.byArea[k];
@@ -14912,10 +15099,10 @@ const STUDY = [
     exBarB.style.width = (100 - pct) + '%';
     exSumRatio.textContent = '기본 ' + (100 - pct) + '% · 심화 ' + pct + '% · 45문항 · 80분';
     var rawNow = readSavedExamRaw();
-    if(rawNow && examIsGraded(rawNow)){ clearSavedExam(); rawNow = null; }
-    if(rawNow && isExamExpired(rawNow)){
+    if(rawNow && examIsGraded(rawNow) && !rawNow.pendingSubmit && !rawNow.journal){ clearSavedExam(); rawNow = null; }
+    if(rawNow && (rawNow.pendingSubmit || isExamExpired(rawNow))){
       savedExam = null;
-      handleExpiredSaved(rawNow);
+      handleUnfinishedSaved(rawNow);
     } else {
       savedExam = rawNow;
     }
@@ -14948,10 +15135,10 @@ const STUDY = [
     unlockAudio();
     var rawNow = readSavedExamRaw();
     if(!rawNow){ savedExam = null; renderExamSheet(); return; }
-    if(isExamExpired(rawNow)){
-      /* 만료된 시험은 지우지 않고 먼저 채점해 보존한다 (R26-01) */
+    if(rawNow.pendingSubmit || isExamExpired(rawNow)){
+      /* 만료·제출 대기 시험은 지우지 않고 먼저 채점해 보존한다 (R26-01·R28-05) */
       savedExam = null;
-      handleExpiredSaved(rawNow);
+      handleUnfinishedSaved(rawNow);
       return;
     }
     savedExam = rawNow;
@@ -14969,6 +15156,7 @@ const STUDY = [
     var raw = readSavedExamRaw();
     if(exam && exam.mode === 'exam' && !exam.submitted){
       if(examIsGraded(exam)){ examLockGraded(); return; }
+      if(raw && examSameAs(raw, exam) && (raw.pendingSubmit || raw.journal)){ examLockGraded(); return; }
       if(exam.stale) return;
       if(!raw){ examMarkStale('removed'); return; }
       if(!examSameAs(raw, exam)){ examMarkStale('replaced'); return; }
@@ -14983,8 +15171,8 @@ const STUDY = [
       return;
     }
     reloadStateFromStorage();
-    if(raw && isExamExpired(raw)) handleExpiredSaved(raw);
-    else savedExam = (raw && !examIsGraded(raw)) ? raw : null;
+    if(raw && (raw.pendingSubmit || isExamExpired(raw))) handleUnfinishedSaved(raw);
+    else savedExam = (raw && !examIsGraded(raw) && !raw.pendingSubmit) ? raw : null;
     if(examSheet && !examSheet.hidden) renderExamSheet();
     renderHome();
   }
@@ -15126,16 +15314,30 @@ const STUDY = [
   (function(){
     var rawBoot = readSavedExamRaw();
     if(!rawBoot){ clearSavedExam(); return; }
-    if(examIsGraded(rawBoot)){
-      var recB = json(EXAM_LAST_KEY, null);
-      if(recB && recB.key === examFingerprint(rawBoot) && recB.auto) setExamNotice(recB);
-      clearSavedExam();
+    if(rawBoot.pendingSubmit || isExamExpired(rawBoot)){
       savedExam = null;
+      handleUnfinishedSaved(rawBoot);   /* 만료·제출 대기 시험은 저장된 답안으로 1회 자동 채점해 보존한다 */
       return;
     }
-    if(isExamExpired(rawBoot)){
+    if(examIsGraded(rawBoot)){
+      var recB = json(EXAM_LAST_KEY, null);
+      if(recB && recB.key === examFingerprint(rawBoot) && Array.isArray(recB.ids)){
+        if(recB.auto) setExamNotice(recB);
+        clearSavedExam();
+        savedExam = null;
+        return;
+      }
+      /* 장부만 있고 결과가 없는 경우 — 진행본으로 결과만 복구하고 진도는 다시 더하지 않는다 */
       savedExam = null;
-      handleExpiredSaved(rawBoot);   /* 만료된 시험은 시간 안의 답안으로 1회 자동 채점해 보존한다 */
+      withExamGradeLock(function(){
+        var cur = readSavedExamRaw();
+        if(!cur || !examIsGraded(cur)) return;
+        var res = commitExamResult(cur, true, { recovered:true });
+        if(res.ok){
+          savedExam = null;
+          if(!homeView.hidden) renderHome();
+        }
+      });
     }
   })();
   if(reviewBtn) reviewBtn.hidden = true;
