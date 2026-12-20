@@ -991,7 +991,7 @@ def main():
                     time.sleep(2)
             if not ok_done:
                 chk(gname + ' completed', False, 'browser crashed repeatedly')
-    out = ROOT / os.environ.get('MK_OUT', 'results-%s-v30.json' % os.environ.get('MK_TAG', 'local'))
+    out = ROOT / os.environ.get('MK_OUT', 'results-%s-v30regress.json' % os.environ.get('MK_TAG', 'local'))
     out.write_text(json.dumps(RESULTS, ensure_ascii=False, indent=1), encoding='utf-8')
     passed = sum(1 for r in RESULTS if r['ok'])
     print('\nTOTAL %d/%d passed' % (passed, len(RESULTS)), flush=True)

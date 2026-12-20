@@ -42,9 +42,10 @@
 ## 결과
 
 - 로컬 **600/600 PASS**
-  - 회귀 `results-local-v30.json` 219/219 · R27·MK `results-local-v30-r27.json` 174/174 · R28 `results-local-v30new.json` 138/138 · v30 콘텐츠 `results-local-v30content.json` 69/69
+  - 회귀 `results-local-v30regress.json` 219/219 · R27·MK `results-local-v30r27.json` 174/174 · R28 `results-local-v30new.json` 138/138 · v30 콘텐츠 `results-local-v30content.json` 69/69
   - v30 콘텐츠 세부: data 36/36 · hub 16/16 · flow 9/9 · landscape 3/3 · offline 5/5
-- 라이브 **__LIVE_TOTAL__ PASS** (아래 '라이브' 절)
+- 라이브 **600/600 PASS** — 회귀 219/219(`results-live-v30regress.json`) · R27·MK 174/174(`results-live-v30r27.json`) · R28 138/138(`results-live-v30new.json`) · v30 콘텐츠 69/69(`results-live-v30content.json`, data 36·hub 16·flow 9·landscape 3·offline 5)
+- 라이브 index `7e03883e87a282ef8a847fa0f8fcb1c1cf4ad2a2798b7543845bd21c60ebbd3d`(1,666,631 B) · sw `4ce5557e…` — 로컬 해시와 일치(배포 전환 중 v29 해시가 4회 관측된 뒤 5회차에 v30 확인)
 - 콘솔 오류·페이지 예외 0건
 
 | 그룹 | 검사 수 | 내용 |
@@ -61,11 +62,11 @@
 ## 증거
 
 - `test_v30_content.py`, `test_v30.py`, `test_v30_new.py`, `test_v30_regress.py`, `browser_helper.py`, `overlay/`(new_vocab.py·new_study.py·further.py·why_extra.py), `build_v30.py`, `out/*.txt`, `validate_batch.py`, `full_v29.json`
-- `results-local-v30*.json`, `results-live-v30*.json`
+- `results-local-v30*.json`, `results-live-v30*.json` (그룹별 중간 파일 `results-live-v30content-*.json`, `results-local-v30new-*.json` 포함)
 - `shots/v30-home-390.png`, `shots/v30-hub-vocab-390.png`, `shots/v30-hub-vocab-390-table.png`, `shots/v30-hub-vocab-844x390.png`, `shots/landscape-568x320-v30.png` + 레거시 스위트 스크린샷
 
 ## 미검증 범위
 
 - 실물 모바일 기기(iOS/Safari 포함) 관용 표현 카드 렌더·스크롤은 미검증(헤드리스 Chromium 390×844·844×390·568×320만).
-- 라이브 수치는 아래 절에 기록.
+- 라이브 600/600은 로컬과 같은 스위트를 공개 URL로 실행한 것. R28-04(503 업데이트 실험)만 격리 로컬 서버 8896에서 v29 백업→v30 로컬 파일로 수행.
 - 문학 60단원·독해 60편의 `further` 문장은 자체 창작 서술이며 별도 원문 대조는 하지 않음(교육과정 수준 개념·지문 내용에 근거).
