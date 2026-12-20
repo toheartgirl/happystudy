@@ -3,7 +3,7 @@ title: "한자 아지트 v33 — 자원(어원) 스토리·연상 팁·실생활
 kind: qa-evidence
 ---
 
-- 작업 후 커밋: `toheartgirl/happystudy` main `c0900ab08f3abf9925d0e76e993c5dec962b90fd` (코드+로컬 QA) · `(라이브 QA 커밋)` (라이브 QA 증거) (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
+- 작업 후 커밋: `toheartgirl/happystudy` main `c0900ab08f3abf9925d0e76e993c5dec962b90fd` (코드+로컬 QA) · `aeab5dd` (라이브 QA 증거) (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
 - 피클 미니앱 `69b0cc16-4e65-46ec-b4f9-a42289a7b915` v33 동기화 완료(페이지 + 46파일 — `data-deep.js` 추가, 🧪 테스트 리모컨 core/adapter 보존 · 공개 PWA 🧪 0 · pull 바이트 SHA-256 일치)
 - 대상: `hanja-chinese` **v33** (서비스워커 `hanja-chinese-v33`, 캐시 49건) · APP_VERSION `v33`
 - 근거: 사용자 지시 — "한문 위주로 고퀄리티 개발해. 지금은 빈약해" (2026-12-21 04:52 KST)
