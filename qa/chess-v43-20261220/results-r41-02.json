@@ -1,0 +1,102 @@
+[
+ {
+  "name": "S0 첫 AI 판 시작(백 선공)",
+  "ok": true,
+  "extra": "gmxv7k1co-8q4cpt"
+ },
+ {
+  "name": "S1 첫 기권: seen 시각이 양수 밀리초(>=1.6e12, 13자리) — 음수 아님",
+  "ok": true,
+  "extra": "(1797732572659, 'int')"
+ },
+ {
+  "name": "S1b lastAt 도 양수 밀리초",
+  "ok": true,
+  "extra": "1797732572659"
+ },
+ {
+  "name": "S1c 첫 기권: 1판 1패",
+  "ok": true,
+  "extra": "(1, 1, ['gmxv7k1co-8q4cpt'])"
+ },
+ {
+  "name": "S2 같은 판 재기권: seen 시각 유지(숫자 그대로, 음수 아님)",
+  "ok": true,
+  "extra": "(1797732572659, 1797732572659)"
+ },
+ {
+  "name": "S2b 같은 판 재기권: 판수·태그 중복 없음(1판 1패·태그 그대로)",
+  "ok": true,
+  "extra": "(1, 1, {'early_queen': 1})"
+ },
+ {
+  "name": "S3 새 판: 다른 대국 ID",
+  "ok": true,
+  "extra": "('gmxv7k1co-8q4cpt', 'gmxv7k6fv-bghxtu')"
+ },
+ {
+  "name": "S4 다른 판 기권 뒤에도 첫 판 seen.t 그대로(양수, -1928284188 아님)",
+  "ok": true,
+  "extra": "(1797732572659, 1797732572659)"
+ },
+ {
+  "name": "S5 새 판 seen.t 도 양수 밀리초 · 2판 2패 · seen 2개",
+  "ok": true,
+  "extra": "(1797732579198, 2, 2)"
+ },
+ {
+  "name": "S5b lastAt 양수 밀리초",
+  "ok": true,
+  "extra": "1797732579198"
+ },
+ {
+  "name": "S6 새로고침 뒤 리포트 2판 유지",
+  "ok": true,
+  "extra": "{'games': 2, 'losses': 2}"
+ },
+ {
+  "name": "S7 세 번째 판 뒤에도 기존 두 판 시각 그대로(load→save 무손실)",
+  "ok": true,
+  "extra": "(1797732572659, 1797732579198, 1797732582737)"
+ },
+ {
+  "name": "S7b 3판 3패 · seen 3개",
+  "ok": true,
+  "extra": "(3, 3)"
+ },
+ {
+  "name": "S8 206개 → 최신 200개만 유지(오래된 6개 삭제: seed0~seed5)",
+  "ok": true,
+  "extra": "(200, ['seed0', 'seed1', 'seed2', 'seed3', 'seed4', 'seed5'])"
+ },
+ {
+  "name": "S9 남은 200개 시각 전부 양수 원래 값 그대로(음수·뒤집힘 0)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "name": "S10 시드 시각 값 변질 0(seed6~seed204 원래 값)",
+  "ok": true,
+  "extra": "{'t': 1700518400000, 'r': 'loss'}"
+ },
+ {
+  "name": "S11 새 판은 남아 있고 시각 양수(최신)",
+  "ok": true,
+  "extra": "{'t': 1797732587839, 'r': 'loss'}"
+ },
+ {
+  "name": "S12 206판 집계·lastAt 양수",
+  "ok": true,
+  "extra": "(206, 1797732587839)"
+ },
+ {
+  "name": "S13 무르기 후 재기권: 206판 유지 · seen 200개 · gidN 시각 그대로",
+  "ok": true,
+  "extra": "(206, 200, {'t': 1797732587839, 'r': 'loss'})"
+ },
+ {
+  "name": "S14 페이지 오류 0",
+  "ok": true,
+  "extra": "[]"
+ }
+]
