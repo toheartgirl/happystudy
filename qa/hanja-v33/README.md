@@ -3,7 +3,7 @@ title: "한자 아지트 v33 — 자원(어원) 스토리·연상 팁·실생활
 kind: qa-evidence
 ---
 
-- 작업 후 커밋: `toheartgirl/happystudy` main `(커밋 해시)` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
+- 작업 후 커밋: `toheartgirl/happystudy` main `c0900ab08f3abf9925d0e76e993c5dec962b90fd` (코드+로컬 QA) · `(라이브 QA 커밋)` (라이브 QA 증거) (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
 - 피클 미니앱 `69b0cc16-4e65-46ec-b4f9-a42289a7b915` v33 동기화 완료(페이지 + 46파일 — `data-deep.js` 추가, 🧪 테스트 리모컨 core/adapter 보존 · 공개 PWA 🧪 0 · pull 바이트 SHA-256 일치)
 - 대상: `hanja-chinese` **v33** (서비스워커 `hanja-chinese-v33`, 캐시 49건) · APP_VERSION `v33`
 - 근거: 사용자 지시 — "한문 위주로 고퀄리티 개발해. 지금은 빈약해" (2026-12-21 04:52 KST)
@@ -49,10 +49,10 @@ kind: qa-evidence
 | [`verify_v33.py`](verify_v33.py) | **173/173 PASS · 콘솔 오류 0** ([`results-v33.json`](results-v33.json)) | A~I **v32 회귀 141건** 그대로 통과 + **M** 한자 자원/팁/활용 어휘 900개 데이터·상세 시트 UI·검색 10건 + **N** 사자성어 100 데이터·카드 UI·검색 9건 + **O** 쌍둥이 54 데이터·UI 5건 + **P** 390×844 / 844×390 가로 넘침 0 · 오프라인(SW 49건) 8건 |
 | [`verify_sw_v33.py`](verify_sw_v33.py) | **34/34 PASS** ([`results-sw-v33.json`](results-sw-v33.json)) | v33 프리캐시 49건 · 버전 불변(온라인 새 HTML·새 파일이 캐시를 덮지 않음) · 업데이트 실패 503 롤백(반쪽 v34 캐시 0) · 열린 탭 띠(시험 중 답안 저장 후 새로고침·이어 풀기 복구) · 정상 업데이트 49건·구 캐시 정리 |
 | [`regress_smoke.py`](regress_smoke.py) | **12/12 PASS** ([`logs/regress_smoke.log`](logs/regress_smoke.log)) | 홈·한자 그리드·HSK 플래시/4지선다·필순 연 상태 필터·사자성어·변환·교과서·모의고사·오답노트 |
-| [`live_check.py`](live_check.py) | **(라이브 결과)** ([`results-live-v33.json`](results-live-v33.json)) | v33 · 공개본 🧪 0 · SW `hanja-chinese-v33` 49건(`data-deep.js` 포함) · 파일 11개 해시 로컬=라이브 · v32 회귀(병음·획순·为) · **v33 깊은 콘텐츠 라이브 3건** · 오프라인 재접속 |
+| [`live_check.py`](live_check.py) | **32/32 PASS** ([`results-live-v33.json`](results-live-v33.json) · [`logs/live-v33.log`](logs/live-v33.log)) | v33 · 공개본 🧪 0 · SW `hanja-chinese-v33` 49건(`data-deep.js` 포함) · **파일 11개 해시 로컬=라이브**(`index` `30962c1993fce371` · `sw` `535dc810f63262f5` · `data-deep` `1e2a8a381001ee8a`) · v32 회귀(병음·획순·为) · **v33 깊은 콘텐츠 라이브 3건** · 오프라인 재접속 |
 
 - 미니앱 사본 재현: `python3 work/happystudy/qa/hanja-v33/_src/build_mini_copy.py` (🧪 테스트 리모컨 core/adapter 보존 · 한자 공개본 🧪 0 · `data-deep.js` 포함 46파일) · `mini-app pull` 바이트 SHA-256 앞 24자리 `48b302914cb7ba3aa37b1bae` 로컬 미니 사본과 일치, `APP_VERSION v33`, `hj-test-remote-core` 1.
-- 파일 해시(로컬): `index.html` `30962c1993fce371`(583,275B) · `sw.js` `535dc810f63262f5`(18,200B) · `data-deep.js` `1e2a8a381001ee8a`(535,487B).
+- 파일 해시(로컬=라이브): `index.html` `30962c1993fce371`(583,275B) · `sw.js` `535dc810f63262f5`(18,200B) · `data-deep.js` `1e2a8a381001ee8a`(535,487B).
 
 ## 4. 스크린샷 (`shots/`)
 - `v33-M-jia-sheet.png` — 家 상세 시트: 글자 구성·자원 이야기·연상 팁·활용 어휘 카드 3개
