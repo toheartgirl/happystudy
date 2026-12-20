@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>역사 아지트</title>
-<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 44 · 인물·유물·용어 51 · 사료 퀴즈 105문항.">
+<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 120 · 인물·유물·용어·사료 카드 178 · 사료 퀴즈 396문항.">
 <meta name="theme-color" content="#233550" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0D09" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -599,6 +599,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
 .flowstage svg text{letter-spacing:-.01em}
 .qmode > span{display:block}
 .near .nr:last-child{margin-bottom:0}
+
+/* v1.3 시대 한눈에 요약 · 사료 카드 */
+.band-sum{display:grid;gap:5px;margin:0 0 9px;padding:0 1px}
+.band-sum .es{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+.band-sum .es .tag{flex:none;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;color:#fff;margin-top:1px}
+.band-sum .es.kr .tag{background:var(--terra)}
+.band-sum .es.wd .tag{background:var(--navy)}
+.band-sum .es span:last-child{min-width:0}
 </style>
 </head>
 <body>
@@ -627,7 +635,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <span>아지트 문 열기</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="ts-meta" id="tsMeta">사건 44 · 인물·유물·용어 51 · 사료 퀴즈 105문항</p>
+      <p class="ts-meta" id="tsMeta">사건 120 · 인물·유물·용어·사료 178 · 사료 퀴즈 396문항</p>
     </div>
   </div>
 </div>
@@ -643,7 +651,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <div class="htxt">
           <span class="hkick">🏛️ HISTORY ATTIC</span>
           <h1>오늘은 어느 시대로<br>떠나 볼까요?</h1>
-          <p>한국사 23 · 세계사 21 사건, 사료와 함께</p>
+          <p id="heroSub">한국사 64 · 세계사 56 사건, 사료와 함께</p>
         </div>
       </div>
 
@@ -672,11 +680,11 @@ button,input{font-family:inherit;letter-spacing:inherit}
           <span class="tx"><b>한국사 · 세계사 나란히 연표</b><small>같은 시간축에 놓고 동시대 흐름을 비교해요</small></span>
           <span class="badge">핵심</span>
         </button>
-        <button type="button" class="tile" data-go="explore"><span class="e">🧭</span><span class="badge">2편</span><b>시대 탐험</b><small>시대별 사건 + 흐름 애니메이션</small></button>
+        <button type="button" class="tile" data-go="explore"><span class="e">🧭</span><span class="badge" id="flowBadge">4편</span><b>시대 탐험</b><small>시대별 사건 + 흐름 애니메이션</small></button>
         <button type="button" class="tile terra" data-go="quiz"><span class="e">🎯</span><b>퀴즈</b><small>4지선다 · 사료 · 오답노트</small></button>
         <button type="button" class="tile" data-go="speed"><span class="e">⚡</span><span class="badge">NEW</span><b>스피드 연대기</b><small>먼저 일어난 사건을 골라라</small></button>
         <button type="button" class="tile" data-go="reason"><span class="e">📜</span><span class="badge">NEW</span><b>사료 추리</b><small>단서로 시대·사건 맞히기</small></button>
-        <button type="button" class="tile gold" data-go="dict"><span class="e">📚</span><b>인물·유물 도감</b><small>인물 · 유물 · 용어 44종</small></button>
+        <button type="button" class="tile gold" data-go="dict"><span class="e">📚</span><b>인물·유물 도감</b><small id="dictTileSub">인물·유물·용어·사료 178종</small></button>
         <button type="button" class="tile" data-go="order"><span class="e">🔀</span><span class="badge">NEW</span><b>순서 맞추기</b><small>사건을 시간 순으로 탭</small></button>
         <button type="button" class="tile" data-go="wrong"><span class="e">🗒️</span><span class="badge" id="wrongTileN">0</span><b>오답노트</b><small>틀린 문제 다시 보기</small></button>
       </div>
@@ -800,7 +808,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     mid: { label: '중학 기초', emoji: '📘', desc: '<b>중학 기초</b> — 교과서 흐름과 핵심 용어. 사료 원문과 해석을 함께 읽어요.' },
     csat: { label: '수능·한능검', emoji: '🎓', desc: '<b>수능·한능검</b> — 사료의 성격과 출제 포인트까지. 시험에 나오는 각도로 정리해요.' }
   };
-  var KINDS = { person: '인물', relic: '유물', term: '용어' };
+  var KINDS = { person: '인물', relic: '유물', term: '용어', source: '사료' };
 
   var S = {
     v: 1, level: 'elem', solved: {}, streakBest: 0,
@@ -890,6 +898,12 @@ button,input{font-family:inherit;letter-spacing:inherit}
     paintStats();
   }
   function solvedCount() { return Object.keys(S.solved).length; }
+  function quizTotal() {
+    var n = 0;
+    ALL.forEach(function (e) { n += (e.quiz || []).length; });
+    if (H.quizSets) n += (H.quizSets.reason || []).length + (H.quizSets.order || []).length;
+    return n;
+  }
   function quizCountFor(level) {
     var n = 0;
     ALL.forEach(function (e) {
@@ -944,6 +958,15 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (note) note.textContent = levelInfo().label + ' 문제를 모았어요';
     var sm = $('#slotMeta');
     if (sm) sm.textContent = '사건 ' + ALL.length + ' · 도감 ' + DICT.length;
+    var ts = $('#tsMeta');
+    if (ts) ts.textContent = '사건 ' + ALL.length + ' · 인물·유물·용어·사료 ' + DICT.length + ' · 사료 퀴즈 ' + quizTotal() + '문항';
+    var hs = $('#heroSub');
+    if (hs) hs.textContent = '한국사 ' + ALL.filter(function (e) { return e.track === 'kr'; }).length +
+      ' · 세계사 ' + ALL.filter(function (e) { return e.track === 'world'; }).length + ' 사건, 사료와 함께';
+    var fb = $('#flowBadge');
+    if (fb) fb.textContent = FLOWS.length + '편';
+    var dts = $('#dictTileSub');
+    if (dts) dts.textContent = '인물·유물·용어·사료 ' + DICT.length + '종';
   }
   function setLevel(lv) {
     if (!LV[lv] || lv === S.level) return;
@@ -1037,6 +1060,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   function renderTimeline() {
     var body = $('#tlBody');
     if (!body) return;
+    var SUM = H.eraSummaries || {};
     var shown = ALL.filter(function (e) { return tlTrack === 'all' || e.track === tlTrack; });
     var cnt = $('#tlCount');
     if (cnt) cnt.textContent = shown.length + '사건';
@@ -1046,9 +1070,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
       if (!evs.length) return;
       var kr = evs.filter(function (e) { return e.track === 'kr'; });
       var wd = evs.filter(function (e) { return e.track === 'world'; });
+      var sum = SUM[era.key] || {};
+      var rows = '';
+      if (tlTrack !== 'world' && sum.kr) rows += '<div class="es kr"><span class="tag">한국사</span><span>' + esc(sum.kr) + '</span></div>';
+      if (tlTrack !== 'kr' && sum.world) rows += '<div class="es wd"><span class="tag">세계사</span><span>' + esc(sum.world) + '</span></div>';
       html += '<section class="band" data-era="' + era.key + '">' +
         '<div class="band-head"><span class="yr">' + esc(rangeLabel(era)) + '</span>' +
         '<h3>' + esc(era.label) + '</h3><span class="rule"></span></div>' +
+        (rows ? '<div class="band-sum">' + rows + '</div>' : '') +
         '<div class="band-grid' + (tlTrack === 'all' ? '' : ' single') + '">' +
         '<div class="tlcol kr">' + kr.map(tlCardHTML).join('') + '</div>' +
         '<div class="tlcol wd">' + wd.map(tlCardHTML).join('') + '</div>' +
@@ -1108,7 +1137,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       flows.innerHTML = '<div class="head" style="margin:2px 2px 8px"><div><h2 style="font-size:16px">흐름 애니메이션</h2><p>움직이는 그림으로 한 번에 이해</p></div></div>' +
         FLOWS.map(function (f) {
           return '<button type="button" class="flowcard" data-flow="' + esc(f.id) + '">' +
-            '<span class="ico" aria-hidden="true">' + (f.kind === 'industry' ? '🏭' : '⚔️') + '</span>' +
+            '<span class="ico" aria-hidden="true">' + (f.emoji || (f.kind === 'industry' ? '🏭' : '⚔️')) + '</span>' +
             '<span class="tx"><em>' + (f.track === 'kr' ? '한국사' : '세계사') + ' 흐름</em>' +
             '<b>' + esc(f.title) + '</b><small>' + esc(f.subtitle) + '</small></span>' +
             '<span class="play" aria-hidden="true">▶</span></button>';
@@ -1226,7 +1255,11 @@ button,input{font-family:inherit;letter-spacing:inherit}
             LV[k].emoji + ' ' + LV[k].label + '</button>';
         }).join('') + '</div>' +
       '<div class="sh-sec"><div class="h">📖 ' + LV[S.level].label + ' 설명</div><p>' + esc(desc) + '</p></div>' +
-      '<div class="sh-sec"><div class="h">🔗 관련 사건</div>' +
+      (d.quote ? '<div class="sh-sec"><div class="h">📜 사료</div><div class="srcbox">' +
+        '<p class="q">“' + esc(d.quote) + '”</p>' +
+        '<span class="f">— ' + esc(d.from || '') + '</span>' +
+        (d.read ? '<div class="r">' + esc(d.read) + '</div>' : '') + '</div></div>' : '') +
+      '<div class="sh-sec near"><div class="h">🔗 관련 사건</div>' +
         ALL.filter(function (e) { return e.track === d.track && (d.tags || []).some(function (t) { return (e.keywords || []).indexOf(t) >= 0 || e.title.indexOf(t) >= 0; }); })
           .slice(0, 3).map(function (e) {
             return '<button type="button" class="nr" data-ev="' + esc(e.id) + '">' +
@@ -1243,7 +1276,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   function renderDict() {
     var chips = $('#dictChips');
     if (chips) {
-      var kinds = [{ k: 'all', l: '전체' }, { k: 'person', l: '👤 인물' }, { k: 'relic', l: '🏺 유물' }, { k: 'term', l: '💬 용어' }];
+      var kinds = [{ k: 'all', l: '전체' }, { k: 'person', l: '👤 인물' }, { k: 'relic', l: '🏺 유물' }, { k: 'term', l: '💬 용어' }, { k: 'source', l: '📜 사료' }];
       chips.innerHTML = kinds.map(function (o) {
         var n = o.k === 'all' ? DICT.length : DICT.filter(function (d) { return d.kind === o.k; }).length;
         return '<button type="button" class="chip" data-kind="' + o.k + '" aria-pressed="' +
@@ -1267,7 +1300,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       if (dictKind !== 'all' && d.kind !== dictKind) return false;
       if (dictEra !== 'all' && d.eraKey !== dictEra) return false;
       if (!q) return true;
-      var hay = [d.name, d.sub, (d.tags || []).join(' '), d.desc.elem, d.desc.mid, d.desc.csat].join(' ').toLowerCase();
+      var hay = [d.name, d.sub, (d.tags || []).join(' '), d.quote || '', d.from || '', d.desc.elem, d.desc.mid, d.desc.csat].join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
     });
     var cnt = $('#dictCount');
@@ -1327,10 +1360,17 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var st = $('#stage'); if (st) st.scrollTop = 0;
   }
   function leavePlay() {
+    stopSpeedTimer();
     var lobby = quizLobby(), play = quizPlay();
     if (play) { play.hidden = true; play.innerHTML = ''; }
     if (lobby) lobby.hidden = false;
     renderQuizLobby();
+  }
+
+  /* 스피드 연대기 타이머 정리 — 탭을 옮기거나 다른 모드로 가도 타이머가 화면을 덮지 않게 */
+  function stopSpeedTimer() {
+    if (SP.timer) { clearInterval(SP.timer); SP.timer = 0; }
+    SP.gen = (SP.gen || 0) + 1;
   }
 
   function mcPool(level, eventId) {
@@ -1455,6 +1495,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
   function startSpeed() {
     SP.list = speedQuestions(8);
+    SP.gen = (SP.gen || 0) + 1;
     SP.i = 0; SP.score = 0; SP.streak = 0; SP.bestStreak = 0;
     go('quiz', { keepQuiz: true });
     renderSpeed();
@@ -1537,7 +1578,9 @@ button,input{font-family:inherit;letter-spacing:inherit}
       });
     }
     paintStats();
+    var gen = SP.gen;
     setTimeout(function () {
+      if (gen !== SP.gen) return;
       SP.i++;
       if (SP.i >= SP.list.length) renderSpeedResult();
       else renderSpeed();
@@ -1576,6 +1619,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   function renderReason() {
     var q = RZ.list[RZ.i];
     if (!q) { renderReasonResult(); return; }
+    RZ.answered = false;
     var html = '<div class="qcard">' +
       '<div class="qtop"><span class="lvl">📜 사료 추리</span><span class="cnt">' + (RZ.i + 1) + ' / ' + RZ.list.length + '</span></div>' +
       '<div class="qbar"><i style="width:' + Math.round(RZ.i / RZ.list.length * 100) + '%"></i></div>' +
@@ -1779,6 +1823,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
   /* ── 퀴즈 로비 ───────────────────────────────────────────── */
   function renderQuizLobby() {
+    stopSpeedTimer();
     var lobby = quizLobby(), play = quizPlay();
     if (play) { play.hidden = true; play.innerHTML = ''; }
     if (lobby) lobby.hidden = false;
@@ -1830,7 +1875,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       s += '<text x="' + (x + bw / 2) + '" y="' + (base + 18) + '" text-anchor="middle" fill="#B9C7DA" font-size="11" font-weight="700" font-family="Pretendard,sans-serif">' + esc(c.name) + '</text>';
     });
     s += '<text id="fstep" x="18" y="24" fill="#E9C87F" font-size="12" font-weight="800" font-family="Pretendard,sans-serif"></text>';
-    s += '<text id="fnote" x="302" y="24" text-anchor="end" fill="#8FA3BD" font-size="10" font-family="Pretendard,sans-serif">삼국의 힘 비교</text>';
+    s += '<text id="fnote" x="302" y="24" text-anchor="end" fill="#8FA3BD" font-size="10" font-family="Pretendard,sans-serif">' + esc(f.note || '세력 힘 비교') + '</text>';
     s += '</svg>';
     return s;
   }
@@ -2267,7 +2312,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   try {
     if (/[?&]qa=1/.test(location.search)) {
       window.HAGIT = {
-        S: S, ALL: ALL, DICT: DICT, ERAS: ERAS, FLOWS: FLOWS,
+        S: S, ALL: ALL, DICT: DICT, ERAS: ERAS, FLOWS: FLOWS, ERA_SUM: H.eraSummaries || {},
         go: go, openEvent: openEventById, setLevel: setLevel,
         startMC: startMC, startSpeed: startSpeed, startReason: startReason, startOrder: startOrder,
         flowSheet: flowSheet, eventSheet: eventSheet, quizPool: mcPool,
