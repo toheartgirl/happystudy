@@ -559,6 +559,8 @@ body.cam-cockpit #gateTip{ bottom:calc(100% + var(--dashH,92px) + 6px) }
 #gateTip.why .gtArrow{display:none}
 #gateTip.why .gtTxt{font-size:12px;line-height:1.5;color:#e9fbff}
 #gateTip.why .gtTxt b{color:#8dffd0}
+/* v46: 오개념 저격 1:1 진단 줄 — 해설(.gtTxt)과 분리해 v45 텍스트 계약을 유지한다 */
+#gateTip .gtMis{display:none;margin-top:3px;font-size:11.5px;font-weight:800;line-height:1.42;letter-spacing:-.2px;color:#ffd166;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 @keyframes tipBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
 @keyframes tipIn{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
 
@@ -815,6 +817,18 @@ h1 em{
 .rvi .rvans .c{color:#6dffbf}
 /* v45: 오답 복습 한 줄 해설 */
 .rvi .rvwhy{grid-column:2 / 4;font-size:10.5px;font-weight:700;line-height:1.42;color:#bfe9ff;white-space:normal;letter-spacing:-.1px;margin-top:1px;text-align:left}
+/* v46: 오개념 저격 1:1 진단 줄 · 구몬식 A4 학습지 PDF 버튼 */
+.rvi .rvmis{grid-column:2 / 4;font-size:10.5px;font-weight:800;line-height:1.42;color:#ffd166;white-space:normal;letter-spacing:-.1px;margin-top:1px;text-align:left}
+.rPdfRow{display:flex;gap:8px;margin-top:8px}
+.revPdfBar{display:flex;gap:8px;margin:0 0 7px}
+.revPdfNote{margin:0 0 8px;font-size:10.5px;font-weight:700;line-height:1.45;color:#9a92b8;text-align:left}
+.pdfBtn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:11px;
+  font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;letter-spacing:-.2px;color:#eaf7ff;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(56,189,248,.22),rgba(14,116,144,.30));border:1px solid rgba(125,211,252,.52);
+  box-shadow:0 4px 12px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.pdfBtn .ic{font-size:13px;line-height:1}
+.pdfBtn:active{transform:scale(.98)}
+.pdfBtn:disabled{opacity:.42;filter:grayscale(.45)}
 .rvt{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#ffd166;
   background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.4);border-radius:6px;padding:0 4px;margin-left:5px;flex:none}
 .rvEmpty{padding:11px 8px 3px;text-align:center;font-size:12.5px;font-weight:800;color:#8dffd0}
@@ -1425,6 +1439,7 @@ body.friendRace #pauseBtn{display:none}
 <div id="ansPanel">
   <div id="gateTip" aria-hidden="true">
     <div class="gtTxt">🏁 Finish faster! <b>Tap the answer</b> before the gate (wrong = <b>+1s</b>)</div>
+    <div class="gtMis" id="gtMis"></div>
     <div class="gtArrow" aria-hidden="true">👇</div>
   </div>
   <div id="qState">Tap the answer before the gate!</div>
@@ -1632,6 +1647,11 @@ body.friendRace #pauseBtn{display:none}
       <button type="button" class="shX" id="reviewClose" aria-label="닫기">✕</button>
     </div>
     <div class="shBody">
+      <div class="revPdfBar">
+        <button type="button" class="pdfBtn" id="hPdfDrillBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="hPdfDrillLbl">1장 드릴 PDF</span></button>
+        <button type="button" class="pdfBtn" id="hPdfWrongBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="hPdfWrongLbl">오답 복습지 PDF</span></button>
+      </div>
+      <p class="revPdfNote" id="revPdfNote"></p>
       <div id="reviewHead"></div>
       <div class="revList show" id="homeRevList"></div>
     </div>
@@ -1719,6 +1739,10 @@ body.friendRace #pauseBtn{display:none}
         <span id="revTitle">틀린 문제</span><span class="rvN" id="revN">0개</span><i>▾</i>
       </button>
       <div class="revList" id="revList"></div>
+    </div>
+    <div class="rPdfRow" id="rPdfRow">
+      <button type="button" class="pdfBtn" id="pdfDrillBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="pdfDrillLbl">1장 드릴 PDF</span></button>
+      <button type="button" class="pdfBtn" id="pdfWrongBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="pdfWrongLbl">오답 복습지 PDF</span></button>
     </div>
     <a class="rStudy" id="rStudy" href="#" hidden>📚 부족한 단원 개념 보러 가기</a>
     <div class="rbtns">
@@ -2046,7 +2070,16 @@ var DICT={
   fr_quit:['Leave','나가기'],
   fr_again_wait:['Waiting for the host to start again…','방장이 다시 START를 누르면 출발해요…'],
   fr_started:['Starting together…','같이 출발 준비 중…'],
-  fr_stale:['Your friend may have lost the connection…','친구와의 연결이 약한 것 같아요…']
+  fr_stale:['Your friend may have lost the connection…','친구와의 연결이 약한 것 같아요…'],
+  /* ---------- v46: 오개념 저격 · 구몬식 A4 학습지 PDF ---------- */
+  pdf_drill:['1-Sheet Drill PDF','1장 드릴 PDF'],
+  pdf_wrong:['Wrong-Answer Sheet PDF','오답 복습지 PDF'],
+  pdf_drill_aria:['Save today\'s daily math drill worksheet as an A4 PDF','오늘의 1일 1장 수학 드릴 학습지를 A4 PDF로 저장'],
+  pdf_wrong_aria:['Save a wrong-answer review worksheet as an A4 PDF','오답 집중 복습지 학습지를 A4 PDF로 저장'],
+  pdf_done:['PDF ready — open it from Downloads or the share sheet','PDF를 만들었어요 — 다운로드함이나 공유 시트에서 열어 보세요'],
+  pdf_none_wrong:['No wrong answers to review yet','복습할 오답이 아직 없어요'],
+  pdf_err:['Could not make the PDF. Try again.','PDF를 만들지 못했어요. 다시 시도해 주세요'],
+  rev_pdf_note:['Drill: {1} · 20 problems  |  Wrong sheet: {2} wrong + similar practice','1장 드릴: {1} · 20문제  |  오답 복습지: 지난 오답 {2}개 + 닮은 문제']
 };
 function T(k){
   var v=DICT[k];
@@ -2128,6 +2161,10 @@ var STATIC_TXT=[
   ['#retryBtn','play_again'],
   ['#rBoardBtn','ranking'],
   ['#rHomeBtn','home'],
+  ['#pdfDrillLbl','pdf_drill'],
+  ['#pdfWrongLbl','pdf_wrong'],
+  ['#hPdfDrillLbl','pdf_drill'],
+  ['#hPdfWrongLbl','pdf_wrong'],
   /* v35: 🌐 친구 대전 */
   ['#frBtnLb','fr_btn'],
   ['#frBtnSub','fr_btn_sub'],
@@ -2174,7 +2211,11 @@ var STATIC_ARIA=[
   ['#friendBtn','fr_btn'],
   ['#friendSheet','fr_btn'],
   ['#friendClose','close'],
-  ['#frCodeIn','fr_code_aria']
+  ['#frCodeIn','fr_code_aria'],
+  ['#pdfDrillBtn','pdf_drill_aria'],
+  ['#pdfWrongBtn','pdf_wrong_aria'],
+  ['#hPdfDrillBtn','pdf_drill_aria'],
+  ['#hPdfWrongBtn','pdf_wrong_aria']
 ];
 function applyStaticLang(){
   document.documentElement.lang=LANG;
@@ -2227,6 +2268,7 @@ function setLang(l){
   carHint(''); colorHint('');
   var gt=$('#gateTip .gtTxt');
   if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  setGtMis('');
   if(document.body.getAttribute('data-screen')==='race'){ showProblem(); updateHud(true); }
   if(document.body.getAttribute('data-screen')==='result'){ showResult(true); }
   var scr=document.body.getAttribute('data-screen');
@@ -3409,7 +3451,7 @@ var PG=(function(){
      - 분수: 분자 ±1/±2, 분모 ±1 등 가까운 값만
      - wrongs(생성기가 준 대표 실수): 자리 올림 누락·공식 혼동·할인액 같은
        '왜 틀렸는지'에 해당하는 값을 후보에 먼저 섞는다 */
-  function makeChoices(ans,isFrac,nums,kind,wrongs){
+  function makeChoices(ans,isFrac,nums,kind,wrongs,prior){
     var out=[ans], pool=[], i;
     var A=ans.d?ans.n/ans.d:ans.n;
     var mag=Math.abs(A);
@@ -3468,6 +3510,22 @@ var PG=(function(){
         }
       }
     }
+    /* v46: 오개념 저격 보기 — 흔한 실수에서 나온 오답을 먼저 두 자리 채운다 */
+    if(prior){
+      for(i=0;i<prior.length && out.length<3;i++){
+        var pc=prior[i];
+        if(!pc || !(pc.d>0) || !isFinite(pc.n) || !isFinite(pc.d)) continue;
+        var pr=rat(pc.n,pc.d), Ap=ans.n/ans.d, vp=pr.n/pr.d;
+        if(eq(pr,ans)) continue;
+        if(ans.n>0 && pr.n<=0) continue;
+        if(Math.abs(vp) > Math.abs(Ap)*20+1000) continue;
+        if(isFrac && Math.abs(vp-Ap) > Math.max(2, Math.abs(Ap)*1.6)) continue;
+        if(pr.d>180) continue;
+        var dupP=false;
+        for(var m2=0;m2<out.length;m2++) if(eq(out[m2],pr)){ dupP=true; break; }
+        if(!dupP) out.push(pr);
+      }
+    }
     for(i=pool.length-1;i>0;i--){ var j=ri(0,i); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
     for(var k=0;k<pool.length && out.length<3;k++){
       var c=pool[k], dup=false;
@@ -3496,7 +3554,7 @@ var PG=(function(){
   }
 
   /* 소수 정답 전용 보기 만들기 — 소수점 자리를 맞춘 값·한 자리 밀린 값·±0.1/±1 */
-  function makeDecChoices(ans, wrongs){
+  function makeDecChoices(ans, wrongs, prior){
     var D=ans.d, A=ans.n/D, out=[ans], pool=[], i;
     function same(v,r){ return Math.abs(v - r.n/r.d) < 1e-9; }
     function okV(v){
@@ -3521,6 +3579,20 @@ var PG=(function(){
     pushV(A+0.1); pushV(A-0.1); pushV(A+0.2); pushV(A-0.2); pushV(A+1); pushV(A-1); pushV(A+2); pushV(A-2); pushV(A+0.5); pushV(A-0.5);
     if(A*10<100) pushV(A*10); pushV(A/10);
     if(D===100){ pushV(A+0.01); pushV(A-0.01); pushV(A+0.05); pushV(A-0.05); }
+    /* v46: 오개념 저격 소수 보기(×10·÷10·±0.1 …)를 먼저 자리 잡게 */
+    if(prior){
+      for(i=0;i<prior.length && out.length<3;i++){
+        var pc=prior[i]; if(!pc) continue;
+        var pv=(pc.v!==undefined)?pc.v:(pc.n/pc.d);
+        if(!isFinite(pv) || !okV(pv)) continue;
+        var pn=Math.round(pv*D);
+        if(A>0 && pn<=0) continue;
+        if(Math.abs(pn/D - A)<1e-9) continue;
+        var dupP=false;
+        for(var m2=0;m2<out.length;m2++) if(same(pn/D, out[m2])){ dupP=true; break; }
+        if(!dupP) out.push({n:pn, d:D, dec:true});
+      }
+    }
     for(i=pool.length-1;i>0;i--){ var j=ri(0,i); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
     for(var k=0;k<pool.length && out.length<3;k++){
       var c=pool[k], dup=false;
@@ -3544,6 +3616,423 @@ var PG=(function(){
     return out;
   }
 
+  /* ================================================================
+     v46 · 오개념 저격 — 흔한 실수로 나오는 오답 보기를 먼저 만들고,
+     사용자가 고른 오답에 그 실수의 이름을 1:1로 붙인다.
+     ================================================================ */
+  function mis(ko,en){ return { ko:ko, en:en }; }
+  function closeEnough(a,b,eps){ return Math.abs(a-b) <= (eps==null?1e-6:eps); }
+  function flipDigits(n){
+    var neg=n<0, s=String(Math.abs(Math.round(n)));
+    if(s.length<2) return null;
+    var r=s.split('').reverse().join('');
+    if(r.charAt(0)==='0') return null;
+    return (neg?-1:1)*parseInt(r,10);
+  }
+  function parseArith(tokens){
+    var nums=[], ops=[], i, t;
+    for(i=0;i<tokens.length;i++){
+      t=tokens[i];
+      if(t.k==='n') nums.push(parseFloat(t.v));
+      else if(t.k==='f') nums.push(t.n/t.d);
+      else if(t.k==='s' && '+-−×÷'.indexOf(t.v)>=0) ops.push(t.v==='-'?'−':t.v);
+    }
+    return { nums:nums, ops:ops };
+  }
+  function frToks(tokens){
+    var fs=[], op='', i, t;
+    for(i=0;i<tokens.length;i++){
+      t=tokens[i];
+      if(t.k==='f') fs.push({ n:t.n, d:t.d });
+      else if(t.k==='s' && '+-−×÷'.indexOf(t.v)>=0) op=(t.v==='-'?'−':t.v);
+    }
+    return { fs:fs, op:op };
+  }
+  function candList(p){
+    var A=p.ans.n/p.ans.d, out=[], isDec=!!p.ans.dec, D=p.ans.d;
+    function addNum(v,_d,ko,en){
+      if(!isFinite(v)) return;
+      if(isDec){
+        if(D<=0) return;
+        var n=Math.round(v*D);
+        if(p.ans.n>0 && n<=0) return;
+        if(Math.abs(n/D - A)<1e-9) return;
+        if(Math.abs(n/D) > Math.abs(A)*20+1000) return;
+        out.push({ n:n, d:D, v:n/D, dec:true, ko:ko, en:en });
+      } else {
+        if(p.frac) return;                      /* 분수는 addFrac 사용 */
+        var r=rat(Math.round(v*1000), 1000), val=r.n/r.d;
+        if(p.ans.n>0 && val<=0) return;
+        if(Math.abs(val-A)<1e-9) return;
+        if(Math.abs(val) > Math.abs(A)*20+1000) return;
+        out.push({ n:r.n, d:r.d, v:val, ko:ko, en:en });
+      }
+    }
+    function addFrac(n,d,ko,en){
+      if(!isFinite(n)||!isFinite(d)||d<=0) return;
+      if(d>180) return;
+      var r=rat(Math.round(n), Math.round(d)), val=r.n/r.d;
+      if(!isFinite(val)) return;
+      if(Math.abs(val-A)<1e-9) return;
+      if(p.ans.n>0 && val<=0) return;
+      if(Math.abs(val) > Math.max(10, Math.abs(A)*6)) return;
+      out.push({ n:r.n, d:r.d, v:val, ko:ko, en:en });
+    }
+    return { A:A, out:out, add:addNum, afd:addFrac };
+  }
+
+  function misCands(kind, p){
+    var C=candList(p), add=C.add, afd=C.afd, A=C.A, toks=p.tokens||[], ns=p.nums||[], i;
+    if(kind==='mdiv'){
+      var pm=parseArith(toks);
+      kind=(pm.ops[0]==='×') ? 'mul' : 'div';
+    }
+    /* ---------- 덧셈 ---------- */
+    if(kind==='add'){
+      var ar=parseArith(toks), a=ar.nums;
+      if(a.length>=2){
+        var uSum=0, tSum=0;
+        for(i=0;i<a.length;i++){ uSum+=a[i]%10; tSum+=Math.floor(a[i]/10)%10; }
+        var c10=Math.floor(uSum/10), c100=Math.floor((tSum+c10)/10);
+        if(c10>0) add(A-10*c10,1,'받아올림한 10을 더하지 않았어요 (받아올림 누락)','Forgot to add the carry of 10');
+        if(c10>0) add(A+10,1,'받아올림한 10을 두 번 더했어요','Added the carry of 10 twice');
+        if(c100>0) add(A-100*c100,1,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry');
+      }
+      add(A+10,1,'십의 자리를 하나 더 세었어요','Counted the tens one too many');
+      add(A-1,1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place');
+      add(flipDigits(A),1,'답의 숫자 순서를 바꿔 썼어요','Wrote the digits in the wrong order');
+    }
+    /* ---------- 뺄셈 ---------- */
+    if(kind==='sub'){
+      var ar=parseArith(toks), a=ar.nums;
+      if(a.length>=2){
+        var need10=(a[0]%10)<(a[1]%10);
+        add(A+10,1, need10?'받아내림(10을 빌려오기)을 하지 않았어요':'십의 자리를 하나 덜 뺐어요',
+                    need10?'Did not borrow 10 from the tens place':'Subtracted one ten too few');
+        add(A-10,1,'받아내림을 두 번 했어요','Borrowed 10 twice');
+        if(Math.floor(a[0]/10)%10 < Math.floor(a[1]/10)%10) add(A+100,1,'백의 자리에서 받아내림하지 않았어요','Did not borrow from the hundreds place');
+      }
+      add(A-1,1,'일의 자리에서 1만큼 덜 뺐어요','Subtracted one less in the ones place');
+      add(flipDigits(A),1,'답의 숫자 순서를 바꿔 썼어요','Wrote the digits in the wrong order');
+    }
+    /* ---------- 덧뺄셈 랜덤 ---------- */
+    if(kind==='mix'){
+      var ar=parseArith(toks), a=ar.nums, o=ar.ops;
+      if(a.length>=3){
+        var step1=(o[0]==='+')?a[0]+a[1]:a[0]-a[1];
+        add(step1,1,'마지막 '+(o[1]==='+'?'덧셈':'뺄셈')+'을 하지 않고 멈췄어요','Stopped before the last step');
+        var allPlus=true, allMinus=true, hasMinus=false;
+        for(i=0;i<o.length;i++){ if(o[i]!=='+') allPlus=false; if(o[i]!=='−') allMinus=false; if(o[i]==='−') hasMinus=true; }
+        if(!allPlus) add(a[0]+a[1]+a[2],1,'뺄셈 부호를 더하기로 착각했어요 (부호 착각)','Treated a subtraction as addition');
+        if(!allMinus && hasMinus) add(a[0]-a[1]-a[2],1,'덧셈 부호를 빼기로 착각했어요 (부호 착각)','Treated an addition as subtraction');
+      }
+      add(A+10,1,'받아내림을 하지 않았어요','Missed a borrow');
+      add(A-10,1,'받아올림한 10을 더하지 않았어요','Missed a carry');
+      add(A-1,1,'한 단계에서 1만큼 실수했어요','Off by 1 in one step');
+    }
+    /* ---------- 곱셈 ---------- */
+    if(kind==='mul'){
+      var ar=parseArith(toks), a=ar.nums;
+      if(a.length>=2){
+        var x=a[0], y=a[1];
+        if(y>1) add(x*(y-1),1,'곱하는 수를 하나 덜 곱했어요 ('+y+' 대신 '+(y-1)+')','Multiplied by one too few ('+(y-1)+' instead of '+y+')');
+        add(x*(y+1),1,'곱하는 수를 하나 더 곱했어요 ('+y+' 대신 '+(y+1)+')','Multiplied by one too many ('+(y+1)+' instead of '+y+')');
+        if((x%10)*y>=10 || (y%10)*x>=10) add(A-10,1,'받아올림한 수를 더하지 않았어요 (받아올림 누락)','Forgot to add the carry');
+        add(A-1,1,'곱셈구구를 한 칸 옆으로 봤어요','Off by one in the times table');
+        add(flipDigits(A),1,'답의 숫자 순서를 바꿔 썼어요','Wrote the digits in the wrong order');
+      }
+    }
+    /* ---------- 나눗셈 ---------- */
+    if(kind==='div'){
+      var ar=parseArith(toks), a=ar.nums;
+      if(a.length>=2){
+        var dvd=a[0], dvs=a[1], q=A;
+        add(q+1,1,'곱셈구구를 한 칸 옆으로 봤어요 ('+dvs+'×'+(q+1)+'='+(dvs*(q+1))+')','Off by one in the times table');
+        if(q>1) add(q-1,1,'곱셈구구를 한 칸 옆으로 봤어요 ('+dvs+'×'+(q-1)+'='+(dvs*(q-1))+')','Off by one in the times table');
+        if(dvd-dvs!==q && dvd-dvs>0) add(dvd-dvs,1,'나누지 않고 뺐어요 ('+dvd+'−'+dvs+')','Subtracted instead of dividing');
+        if(dvs!==q) add(dvs,1,'나누는 수를 답으로 썼어요','Wrote the divisor as the answer');
+        if(q>=11){
+          add(q+10,1,'몫의 십의 자리를 하나 더 잡았어요','Tens digit of the quotient too high');
+          add(q-10,1,'몫의 십의 자리를 하나 덜 잡았어요','Tens digit of the quotient too low');
+        }
+        add(q*2,1,'몫을 두 배로 잡았어요','Doubled the quotient');
+      }
+    }
+    /* ---------- 분수 ---------- */
+    if(kind==='frac'){
+      var ft=frToks(toks), fs=ft.fs, op=ft.op;
+      if(fs.length===2){
+        var n1=fs[0].n, d1=fs[0].d, n2=fs[1].n, d2=fs[1].d;
+        if(op==='+'||op==='−'){
+          var N=(op==='+')?(n1+n2):(n1-n2), D=(op==='+')?(d1+d2):(d1-d2);
+          if(D>0 && N>0) afd(N,D, op==='+'?'분모끼리 그대로 더했어요 — 분모가 다르면 먼저 통분해야 해요!':'분모끼리 그대로 뺐어요 — 분모가 다르면 먼저 통분해야 해요!',
+                              op==='+'?'Added the denominators straight — use a common denominator first!':'Subtracted the denominators straight — use a common denominator first!');
+          if(N>0 && d1!==d2){
+            afd(N,d1,'분자만 계산하고 분모는 한쪽 것을 그대로 썼어요','Used only one denominator');
+            afd(N,d2,'분자만 계산하고 분모는 한쪽 것을 그대로 썼어요','Used only one denominator');
+          }
+          var l=lcm(d1,d2);
+          if(d1!==d2 && N>0) afd(N,l,'분모만 통분하고 분자에 같은 수를 곱하지 않았어요','Changed the denominator but did not scale the numerators');
+          if(d1!==d2){
+            var x1=n1*(l/d1), x2=n2*(l/d2);
+            afd((op==='+')?(x1+n2):(x1-n2), l, '두 번째 분수의 분자에 곱할 수를 빠뜨렸어요','Forgot to scale the second numerator');
+            afd((op==='+')?(n1+x2):(n1-x2), l, '첫 번째 분수의 분자에 곱할 수를 빠뜨렸어요','Forgot to scale the first numerator');
+          }
+          afd(p.ans.n+1,p.ans.d,'분자를 하나 잘못 셌어요','Mis-counted the numerator by 1');
+          afd(p.ans.n-1,p.ans.d,'분자를 하나 잘못 셌어요','Mis-counted the numerator by 1');
+        }
+        if(op==='×'){
+          afd(n1+n2,d1+d2,'곱해야 하는데 분자끼리·분모끼리 그대로 더했어요','Added across instead of multiplying');
+          afd(n1*n2,d1+d2,'분자는 곱했는데 분모는 더했어요','Multiplied the numerators but added the denominators');
+          afd(n1+n2,d1*d2,'분자는 더했는데 분모는 곱했어요','Added the numerators but multiplied the denominators');
+          afd(n1*d2,d1*n2,'곱해야 할 것을 뒤집어서 나눗셈처럼 계산했어요','Flipped it and divided instead of multiplying');
+        }
+        if(op==='÷'){
+          afd(n1*n2,d1*d2,'뒤 분수를 뒤집지 않고 그냥 곱했어요','Multiplied without flipping the second fraction');
+          afd(d1*d2,n1*n2,'앞 분수까지 뒤집어 버렸어요','Flipped both fractions');
+          afd(d1*n2,n1*d2,'분자와 분모를 거꾸로 썼어요','Flipped numerator and denominator');
+        }
+      }
+      afd(p.ans.n+1,p.ans.d,'분자를 하나 잘못 셌어요','Mis-counted the numerator by 1');
+      afd(p.ans.d,p.ans.n,'분자와 분모를 거꾸로 썼어요','Flipped numerator and denominator');
+      afd(p.ans.n,p.ans.d+1,'분모를 하나 잘못 셌어요','Mis-counted the denominator by 1');
+    }
+    /* ---------- 소수 ---------- */
+    if(kind==='dec'){
+      var ar=parseArith(toks);
+      if(ar.ops[0]==='×' && (ar.nums[1]===10||ar.nums[1]===100)) add(ar.nums[0],1,'소수점을 오른쪽으로 옮기지 않았어요 (그대로 뒀어요)','Left the decimal point where it was');
+      add(A*10,1,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place too far right (×10)');
+      add(A/10,1,'소수점을 왼쪽으로 한 자리 옮겼어요 (÷10)','Moved the decimal point one place left (÷10)');
+      if(p.ans.d>=100){
+        add(A*100,1,'소수점을 오른쪽으로 두 자리 더 옮겼어요 (×100)','Moved the decimal point two places too far right (×100)');
+        add(A/100,1,'소수점을 왼쪽으로 두 자리 옮겼어요 (÷100)','Moved the decimal point two places left (÷100)');
+      }
+      add(A+0.1,1,'소수 첫째 자리끼리 맞추지 않고 하나 더했어요','Miscounted the tenths place by 1');
+      add(A-0.1,1,'소수 첫째 자리끼리 맞추지 않고 하나 덜 더했어요','Miscounted the tenths place by 1');
+      add(A+1,1,'소수점 자리를 맞추지 않고 일의 자리를 하나 더했어요','Miscounted the ones place by 1');
+      add(A-1,1,'소수점 자리를 맞추지 않고 일의 자리를 하나 덜 더했어요','Miscounted the ones place by 1');
+    }
+    /* ---------- 수 규칙 ---------- */
+    if(kind==='pat'){
+      var ar=parseArith(toks), a=ar.nums;
+      if(a.length>=2){
+        var last=a[a.length-1], prev=a[a.length-2], step=last-prev;
+        if(step!==0) add(last-step,1,'규칙의 부호를 반대로 적용했어요 ('+(step>0?'더해야 할 차이를 뺐어요':'빼야 할 차이를 더했어요')+')','Applied the rule in the wrong direction');
+        add(last,1,'마지막 수를 그대로 썼어요 — 규칙을 한 번 더 적용해야 해요','Repeated the last number instead of applying the rule');
+        if(step>0){
+          add(A+step,1,'차이를 한 번 더 더했어요','Added the step one extra time');
+          if(A-step>0) add(A-step,1,'차이를 덜 더했어요','Added one step too few');
+        }
+        if(a.length>=3 && prev!==0 && a[0]!==0){
+          var r1=a[1]/a[0], r2=last/prev;
+          if(Math.abs(r1-r2)<1e-9 && r1>1){
+            add(A*r1,1,'규칙을 한 번 더 곱했어요','Multiplied one extra time');
+            add(last+r1,1,'곱해야 할 규칙을 더하기로 착각했어요','Added instead of multiplying');
+          }
+        }
+        add(A+1,1,'차이를 1로 잘못 봤어요','Misread the step as 1');
+      }
+    }
+    /* ---------- 도형·측정 ---------- */
+    if(kind==='shape'){
+      var a=ns||[];
+      if(a.length===1){
+        var s=a[0];
+        if(closeEnough(A,s*s)){ add(4*s,1,'넓이를 구해야 하는데 둘레 공식(한 변×4)을 썼어요','Used the perimeter formula instead of area'); add(s*2,1,'한 변×4 대신 한 변×2로 계산했어요','Used side×2 instead of side×4'); }
+        if(closeEnough(A,4*s)){ add(s*s,1,'둘레를 구해야 하는데 넓이 공식(한 변×한 변)을 썼어요','Used the area formula instead of perimeter'); add(s*2,1,'한 변×4 대신 한 변×2로 계산했어요','Used side×2 instead of side×4'); }
+        if(closeEnough(A,6*s*s)){ add(s*s*s,1,'겉넓이를 구해야 하는데 부피 공식(한 모서리³)을 썼어요','Used the volume formula instead of surface area'); add(s*s*4,1,'6면 중 4면만 더했어요','Added only 4 of the 6 faces'); }
+        if(closeEnough(A,s*s*s)){ add(6*s*s,1,'부피를 구해야 하는데 겉넓이 공식(한 면×6)을 썼어요','Used the surface-area formula instead of volume'); }
+        if(closeEnough(A,180*(s-2))){ add(180*s,1,'180×n 공식을 썼어요 ((n−2)×180이 맞아요)','Used 180×n instead of (n−2)×180'); add(180*(s-3),1,'(n−2) 대신 (n−3)으로 계산했어요','Subtracted 3 instead of 2'); }
+      }
+      if(a.length===2){
+        var x=a[0], y=a[1];
+        if(closeEnough(A,2*(x+y))) add(x*y,1,'둘레를 구해야 하는데 넓이 공식(가로×세로)을 썼어요','Used the area formula instead of perimeter');
+        if(closeEnough(A,x*y) && !closeEnough(x*y,2*(x+y))) add(2*(x+y),1,'넓이를 구해야 하는데 둘레 공식((가로+세로)×2)을 썼어요','Used the perimeter formula instead of area');
+        if(closeEnough(A,x*y/2)) add(x*y,1,'삼각형 넓이에서 ÷2를 빠뜨렸어요','Forgot the ÷2 in the triangle area formula');
+        if(closeEnough(A,x*y) && x*y!==x*y/2) add(x*y/2,1,'÷2를 한 번 더 했어요 (평행사변형은 ÷2가 없어요)','Divided by 2 an extra time (a parallelogram has no ÷2)');
+        if(closeEnough(A,180-x-y) && x<180 && y<180) add(x+y,1,'180°에서 빼지 않고 두 각을 더했어요','Added the two angles instead of subtracting from 180°');
+        if(x>=2&&x<=9&&y>=10&&closeEnough(A,x*100+y)) add(x*10+y,1,'1m=100cm인데 ×10으로 계산했어요','Used ×10 instead of ×100 for m→cm');
+      }
+      if(a.length===3){
+        var q1=a[0], q2=a[1], q3=a[2];
+        if(closeEnough(A,2*(q1*q2+q2*q3+q3*q1))){
+          add(q1*q2*q3,1,'겉넓이를 구해야 하는데 부피 공식을 썼어요','Used the volume formula instead of surface area');
+          add(A/2,1,'2를 곱하지 않았어요 (같은 면이 한 쌍씩 있어요)','Forgot to double the faces');
+        }
+        if(closeEnough(A,q1*q2*q3)) add(2*(q1*q2+q2*q3+q3*q1),1,'부피를 구해야 하는데 겉넓이 공식을 썼어요','Used the surface-area formula instead of volume');
+      }
+      add(A*2,1,'×2를 한 번 더 했거나 ÷2를 빠뜨렸어요','Doubled once more or missed a ÷2 in the formula');
+      add(A/2,1,'÷2를 한 번 더 했거나 ×2를 빠뜨렸어요','Halved once more or missed a ×2 in the formula');
+      add(A+10,1,'계산에서 십의 자리를 하나 더했어요','Added one ten by mistake');
+      add(A-10,1,'계산에서 십의 자리를 하나 덜 했어요','Missed one ten by mistake');
+      add(A+100,1,'단위를 바꾸거나 자리값(100)을 하나 더했어요','Added one hundred by mistake');
+      add(A-100,1,'단위를 바꾸거나 자리값(100)을 하나 덜 했어요','Missed one hundred by mistake');
+      add(A-1,1,'계산을 조금 잘못했어요 — 공식에 다시 넣어 보세요','Small slip — plug the numbers back in');
+    }
+    /* ---------- 비와 비율 ---------- */
+    if(kind==='ratio'){
+      var a=ns||[];
+      if(A>0 && A<100) add(100-A,1,'100%에서 빼서 반대쪽(나머지)을 구했어요','Found the complement (100% − answer) instead of the part asked for');
+      if(a.length>=2){
+        var x=a[0], y=a[1];
+        if(Math.abs(A - x*(100-y)/100) < 1e-6){
+          add(x*y/100,1,'할인 후 가격이 아니라 할인액(빼야 할 돈)을 그대로 썼어요','Wrote the discount amount instead of the sale price');
+          add(x,1,'할인하기 전 원래 가격을 그대로 썼어요','Used the original price before the discount');
+        }
+        if(Math.abs(A - x*(100+y)/100) < 1e-6) add(x*y/100,1,'판매가가 아니라 이익금만 구했어요','Wrote only the profit instead of the selling price');
+        if(x!==y) add(x+y,1,'비의 두 항을 그냥 더했어요','Added the two terms of the ratio');
+      }
+      add(A*10,1,'백분율로 바꿀 때 ×100을 빠뜨려 10배가 작아요','Missed a ×100 when converting to a percent');
+      add(A/10,1,'백분율로 바꿀 때 소수점을 한 자리 더 옮겼어요','Moved the decimal point one place too far in the percent');
+      add(A-1,1,'마지막 계산에서 1만큼 실수했어요','Off by 1 at the last step');
+    }
+    /* ---------- 방정식 기초 ---------- */
+    if(kind==='eq'){
+      var N=[], seq=[];
+      for(i=0;i<toks.length;i++){
+        var t=toks[i];
+        if(t.k==='s' && t.v==='□') seq.push('B');
+        else if(t.k==='n'){ N.push(parseFloat(t.v)); seq.push('#'); }
+        else if(t.k==='s') seq.push(t.v==='-'?'−':t.v);
+      }
+      var sig=seq.join(' ');
+      if(sig==='B + # = #' || sig==='# + B = #')
+        add(N[0]+N[1],1,'빼야 할 것을 더했어요 (덧셈의 반대는 뺄셈)','Added instead of subtracting (the inverse of + is −)');
+      if(sig==='# − B = #')
+        add(N[0]+N[1],1,'□를 빼는 대신 더했어요 (큰 수에서 작은 수를 빼야 해요)','Added instead of subtracting the smaller number');
+      if(sig==='B − # = #'){
+        add(Math.abs(N[1]-N[0]),1,'더해야 할 것을 뺐어요 (뺄셈의 반대는 덧셈)','Subtracted instead of adding (the inverse of − is +)');
+      }
+      if(sig==='B × # = #' || sig==='# × B = #'){
+        add(N[0]*N[1],1,'나눠야 할 것을 곱했어요 (곱셈의 반대는 나눗셈)','Multiplied instead of dividing (the inverse of × is ÷)');
+        add(N[0]+N[1],1,'나눠야 할 것을 더했어요 (곱셈의 반대는 나눗셈)','Added instead of dividing');
+        add(Math.abs(N[1]-N[0]),1,'나눠야 할 것을 뺐어요 (곱셈의 반대는 나눗셈)','Subtracted instead of dividing');
+      }
+      if(sig==='# ÷ B = #'){
+        add(N[0]*N[1],1,'나눠야 할 것을 곱했어요 (나눗셈의 반대는 곱셈)','Multiplied instead of dividing');
+        add(N[0]+N[1],1,'나눠야 할 것을 더했어요 (나눗셈의 반대는 곱셈)','Added instead of dividing');
+        add(Math.abs(N[0]-N[1]),1,'나눠야 할 것을 뺐어요 (나눗셈의 반대는 곱셈)','Subtracted instead of dividing');
+      }
+      if(sig==='B ÷ # = #'){
+        add(N[1]+N[0],1,'곱해야 할 것을 더했어요 (나눗셈의 반대는 곱셈)','Added instead of multiplying');
+        add(Math.abs(N[1]-N[0]),1,'곱해야 할 것을 뺐어요 (나눗셈의 반대는 곱셈)','Subtracted instead of multiplying');
+      }
+      if(sig==='# × B + # = #' || sig==='# × B − # = #'){
+        var qa=N[0], qc=N[1], qd=N[2];
+        if(sig.indexOf('+')>=0) add(qd-qa*qc,1,'+'+qc+' 되돌리기 전에 '+qd+'에서 '+qa+'×'+qc+'의 값('+(qa*qc)+')부터 뺐어요','Subtracted '+qa+'×'+qc+' before undoing +'+qc);
+        else add(qd+qa*qc,1,'−'+qc+' 되돌리기 전에 '+qd+'에 '+qa+'×'+qc+'의 값('+(qa*qc)+')부터 더했어요','Added '+qa+'×'+qc+' before undoing −'+qc);
+      }
+      if(sig==='( B + # ) × # = #' || sig==='( B − # ) × # = #'){
+        var qa2=N[0], qb2=N[1], qd2=N[2];
+        add(qd2/(qa2+qb2),1,'괄호를 한 덩어리로 보지 않고 '+qd2+'÷('+qa2+'+'+qb2+')로 나눴어요','Divided by the sum of the bracket numbers instead of the multiplier');
+      }
+      if(sig==='B ÷ # − # = #'){
+        add(N[2]+N[1],1,'□÷'+N[0]+' 의 값에서 멈췄어요 (×'+N[0]+' 곱하기를 빠뜨렸어요)','Stopped after □÷'+N[0]+' (forgot the ×'+N[0]+')');
+      }
+      add(A+1,1,'□의 값을 하나 잘못 셌어요 — 거꾸로 계산해 확인해요','Off by 1 — check by working backwards');
+      add(A-1,1,'□의 값을 하나 잘못 셌어요 — 거꾸로 계산해 확인해요','Off by 1 — check by working backwards');
+    }
+    /* ---------- 생활 응용(문장제) ---------- */
+    if(kind==='app'){
+      var a=ns||[];
+      if(a.length>=2 && Math.abs(A - a[0]*(100-a[1])/100) < 1e-6){
+        add(a[0]*a[1]/100,1,'할인 후 가격이 아니라 할인액만 구했어요','Wrote the discount amount instead of the sale price');
+        add(a[0],1,'할인하기 전 가격을 그대로 썼어요','Used the price before the discount');
+      }
+      add(A*2,1,'×2를 한 번 더 했거나 ÷2를 빠뜨렸어요','Doubled once more or missed a ÷2');
+      add(A/2,1,'÷2를 한 번 더 했거나 ×2를 빠뜨렸어요','Halved once more or missed a ×2');
+      add(A-10,1,'단위를 바꾸거나 계산할 때 십의 자리를 잘못했어요','Slipped by one ten in the unit change or calculation');
+      add(A+10,1,'단위를 바꾸거나 계산할 때 십의 자리를 잘못했어요','Slipped by one ten in the unit change or calculation');
+      add(A-100,1,'단위를 바꾸거나 계산할 때 백의 자리를 잘못했어요','Slipped by one hundred in the unit change or calculation');
+      add(A+100,1,'단위를 바꾸거나 계산할 때 백의 자리를 잘못했어요','Slipped by one hundred in the unit change or calculation');
+      for(i=0;i<a.length;i++) if(a[i]!==A) add(a[i],1,'문제에 주어진 수를 그대로 답으로 썼어요 — 구하는 것을 다시 확인해요','Used a given number instead of the quantity asked for');
+      add(A-1,1,'마지막 계산에서 1만큼 실수했어요 — 문제의 수를 다시 확인해요','Off by 1 at the last step — recheck the numbers');
+    }
+    /* ---------- 괄호 계산(전체 랜덤) ---------- */
+    if(kind==='paren'){
+      var inB=false, seenB=false, inN=[], outN=[], inOp='', outOp='';
+      for(i=0;i<toks.length;i++){
+        var t=toks[i];
+        if(t.k==='s' && t.v==='('){ inB=true; seenB=true; continue; }
+        if(t.k==='s' && t.v===')'){ inB=false; continue; }
+        if(t.k==='s' && '+-−×÷'.indexOf(t.v)>=0){ if(inB) inOp=(t.v==='-'?'−':t.v); else outOp=(t.v==='-'?'−':t.v); }
+        if(t.k==='n'){ if(inB) inN.push(parseFloat(t.v)); else outN.push(parseFloat(t.v)); }
+      }
+      if(inN.length===2 && outN.length===1){
+        var a1=inN[0], b1=inN[1], c1=outN[0];
+        var pre=(outOp==='×')?'괄호를 무시하고 곱셈을 먼저 했어요':'괄호를 무시하고 나눗셈을 먼저 했어요';
+        var preEn=(outOp==='×')?'Ignored the brackets and multiplied first':'Ignored the brackets and divided first';
+        if(outOp==='×'){
+          if(inOp==='+'){ add(a1+b1*c1,1,pre,preEn); add(c1*a1+b1,1,pre,preEn); add(c1*b1+a1,1,pre,preEn); }
+          else { add(c1*a1-b1,1,pre,preEn); add(c1*b1-a1,1,pre,preEn); }
+        } else {
+          if(inOp==='+'){ add(a1+b1/c1,1,pre,preEn); add(a1/c1+b1,1,pre,preEn); }
+          else { add(a1-b1/c1,1,pre,preEn); add(a1/c1-b1,1,pre,preEn); }
+        }
+      }
+      add(A-1,1,'괄호 안을 계산한 뒤 한 번 더 계산하다 1만큼 실수했어요','Off by 1 after the bracket step');
+    }
+    /* ---------- 공통 예비 후보 ---------- */
+    add(A+1,1,'계산을 하나 잘못했어요 (정답과 1 차이)','Off by 1 — check your calculation');
+    add(A-1,1,'계산을 하나 잘못했어요 (정답과 1 차이)','Off by 1 — check your calculation');
+    add(A+10,1,'받아올림·받아내림을 빠뜨렸거나 자리값을 잘못 맞췄어요','Missed a carry/borrow or misaligned a place value');
+    add(A-10,1,'받아올림·받아내림을 빠뜨렸거나 자리값을 잘못 맞췄어요','Missed a carry/borrow or misaligned a place value');
+    if(!p.frac) add(A*10,1,'소수점(10배)을 잘못 옮겼어요','Moved the decimal point by a factor of 10');
+    return C.out;
+  }
+
+  function diagnosePick(kind, p, pick, cands){
+    var P=pick.n/pick.d, A=p.ans.n/p.ans.d, i, isDec=!!p.ans.dec;
+    if(cands){
+      for(i=0;i<cands.length;i++){
+        var c=cands[i];
+        if(isDec ? (Math.abs(c.v-P)<1e-9) : (Math.abs(c.v-P)<1e-7)) return { ko:c.ko, en:c.en };
+      }
+    }
+    var toks=p.tokens||[];
+    if(p.frac){
+      if(pick.n===p.ans.d && pick.d===p.ans.n) return mis('분자와 분모를 거꾸로 썼어요','Flipped numerator and denominator');
+      if(pick.d===p.ans.d && Math.abs(pick.n-p.ans.n)<=2) return mis('분자를 하나 잘못 셌어요','Mis-counted the numerator by 1');
+      if(pick.n===p.ans.n && Math.abs(pick.d-p.ans.d)<=2) return mis('분모를 하나 잘못 셌어요','Mis-counted the denominator by 1');
+      var ft=frToks(toks);
+      if(ft.fs.length===2){
+        var n1=ft.fs[0].n,d1=ft.fs[0].d,n2=ft.fs[1].n,d2=ft.fs[1].d;
+        if(ft.op==='×' && closeEnough(P,(n1+n2)/(d1+d2))) return mis('곱해야 하는데 분자끼리·분모끼리 그대로 더했어요','Added across instead of multiplying');
+        if(ft.op==='÷' && closeEnough(P,(n1*n2)/(d1*d2))) return mis('뒤 분수를 뒤집지 않고 그냥 곱했어요','Multiplied without flipping the second fraction');
+      }
+      return mis('통분·약분 과정에서 실수했어요 — 다시 계산해 보세요','Slip in finding the common denominator or simplifying');
+    }
+    if(isDec){
+      if(closeEnough(P,A*10,1e-9)) return mis('소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place too far right (×10)');
+      if(closeEnough(P,A/10,1e-9)) return mis('소수점을 왼쪽으로 한 자리 옮겼어요 (÷10)','Moved the decimal point one place left (÷10)');
+      if(closeEnough(P,A*100,1e-9)) return mis('소수점을 오른쪽으로 두 자리 더 옮겼어요 (×100)','Moved the decimal point two places too far right (×100)');
+      if(closeEnough(P,A/100,1e-9)) return mis('소수점을 왼쪽으로 두 자리 옮겼어요 (÷100)','Moved the decimal point two places left (÷100)');
+      if(closeEnough(P,A+0.1,1e-9) || closeEnough(P,A-0.1,1e-9)) return mis('소수 첫째 자리끼리 맞추지 않고 하나 잘못했어요','Miscounted the tenths place by 1');
+      if(closeEnough(P,A+1,1e-9) || closeEnough(P,A-1,1e-9)) return mis('소수점 자리를 맞추지 않고 일의 자리를 하나 잘못했어요','Miscounted the ones place by 1');
+      return mis('소수점 위치나 받아올림을 잘못했어요 — 자리값을 맞춰 다시 계산해 보세요','Misplaced the decimal point or missed a carry');
+    }
+    if(kind==='add' || kind==='sub' || kind==='mix'){
+      if(closeEnough(P,A+10)) return mis(kind==='add'?'십의 자리를 하나 더 세었어요':'받아내림(10을 빌려오기)을 하지 않았어요','Missed a borrow of 10');
+      if(closeEnough(P,A-10)) return mis('받아올림한 10을 더하지 않았어요 (받아올림 누락)','Forgot to add the carry of 10');
+      if(closeEnough(P,A+100)) return mis('백의 자리에서 받아내림하지 않았어요','Missed a borrow of 100');
+      if(closeEnough(P,A-100)) return mis('백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry');
+    }
+    if(kind==='mul' || kind==='div' || kind==='mdiv'){
+      if(closeEnough(P,A+1) || closeEnough(P,A-1)) return mis('곱셈구구를 한 칸 옆으로 봤어요','Off by one in the times table');
+    }
+    if(closeEnough(P,A+10) || closeEnough(P,A-10)) return mis('받아올림·받아내림을 빠뜨렸거나 자리값을 잘못 맞췄어요','Missed a carry or borrow');
+    if(closeEnough(P,A*2) || closeEnough(P,A/2)) return mis('×2·÷2를 빠뜨렸거나 한 번 더 했어요','Missed a ×2 or ÷2 (or did it twice)');
+    if(closeEnough(P,A*10) || closeEnough(P,A/10)) return mis('소수점(10배)을 잘못 옮겼어요','Moved the decimal point by a factor of 10');
+    if(flipDigits(A)===Math.round(P)) return mis('답의 숫자 순서를 바꿔 썼어요','Wrote the digits in the wrong order');
+    if(Math.abs(P-A)===1) return mis('계산을 하나 잘못했어요 (정답과 1 차이)','Off by 1 — check your calculation');
+    if(kind==='eq') return mis('□를 구할 때 반대 연산(덧↔뺄, 곱↔나눗)을 하거나 거꾸로 계산하는 순서를 잊었어요','Used the wrong inverse operation or order for □');
+    if(kind==='paren') return mis('괄호 안을 먼저 계산하지 않고 바깥 연산부터 했어요','Did the operation outside the brackets first');
+    if(kind==='shape') return mis('공식(둘레·넓이·부피)을 바꿔 썼거나 단위를 잘못 바꿨어요','Used the wrong formula or unit conversion');
+    if(kind==='ratio') return mis('비의 양쪽에 같은 수를 곱해야 하는데(또는 백분율로 바꿀 때) 한쪽만 바꿨어요','Scaled only one side of the ratio');
+    if(kind==='app') return mis('문제의 조건에서 어떤 수를 더하거나 뺄지 잘못 골랐어요 — 구하는 것을 다시 확인해요','Picked the wrong quantity from the word problem');
+    return mis('정답과 헷갈리는 값을 골랐어요 — 다시 계산해 보세요','Picked a value close to the answer — recalculate');
+  }
+
   function make(kind,level){
     if(level==='master') level='high';      /* 없어진 마스터 난이도의 옛 기록·설정은 '고'로 */
     if(!LVI[level]) level='mid';
@@ -3557,12 +4046,16 @@ var PG=(function(){
     }
     var tokens = p.tokens.slice();
     if(!p.noEq){ if(k==='eq') tokens.push(O('?')); else tokens.push(O('='), O('?')); }
-    var choices = p.ans.dec ? makeDecChoices(p.ans, p.wrongs) : makeChoices(p.ans, !!p.frac, p.nums, k, p.wrongs);
+    /* v46: 오개념 저격 — 흔한 실수 보기를 먼저 만들고, 고른 오답마다 원인 문구를 1:1로 붙인다 */
+    var cands = misCands(k, p);
+    var choices = p.ans.dec ? makeDecChoices(p.ans, p.wrongs, cands) : makeChoices(p.ans, !!p.frac, p.nums, k, p.wrongs, cands);
     var why=p.why||{ ko:'', en:'' };
-    return { kind:k, level:level, levelNo:lv, tokens:tokens, ans:p.ans, choices:choices,
+    var mic=[], ci;
+    for(ci=0;ci<choices.length;ci++) mic.push(eq(choices[ci], p.ans) ? null : diagnosePick(k, p, choices[ci], cands));
+    return { kind:k, level:level, levelNo:lv, tokens:tokens, raw:p.tokens.slice(), ans:p.ans, choices:choices,
              frac:!!p.frac, dec:!!(p.ans&&p.ans.dec), nums:(p.nums||[]).slice(),
              parens:(p.tokens.length && p.tokens[0].k==='s' && p.tokens[0].v==='('),
-             why:why.ko||'', whyEn:why.en||'', noEq:!!p.noEq };
+             why:why.ko||'', whyEn:why.en||'', noEq:!!p.noEq, mis:mic };
   }
 
   function toHTML(tokens){
@@ -3608,7 +4101,12 @@ var PG=(function(){
     return false;
   }
 
-  return { make:make, toHTML:toHTML, ratHTML:ratHTML, kindLabel:kindLabel, kindName:kindName, levelLabel:levelLabel,
+  function ratText(r){
+    if(!r) return '';
+    if(r.dec) return fmtDec(r.n,r.d);
+    return r.d===1 ? String(r.n) : (r.n+'/'+r.d);
+  }
+  return { make:make, toHTML:toHTML, ratHTML:ratHTML, ratText:ratText, kindLabel:kindLabel, kindName:kindName, levelLabel:levelLabel,
            hasWord:hasWord, decText:fmtDec,
            KINDS:KINDS, LEVELS:LEVELS, rat:rat, eq:eq,
            _gen:{ add:gAdd,sub:gSub,mix:gMix,mul:gMul,div:gDiv,mdiv:gMDiv,frac:gFrac,dec:gDec,pat:gPat,shape:gShape,ratio:gRatio,eq:gEq,app:gApp } };
@@ -8807,6 +9305,7 @@ function startRace(){
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   var gtt=$('#gateTip .gtTxt');
   if(gtt) gtt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  setGtMis('');
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
   S.carSnap=[];
@@ -8983,7 +9482,7 @@ function answerTap(idx){
     }
     logWrong(g,idx);
     wordMiss();
-    showWhyTip(whyOf(g.problem));
+    showWhyTip(whyOf(g.problem), (g.problem.mis&&g.problem.mis[idx])||null, PG.ratText(ch));
     setState(T('qstate_wrong'));
     /* 오답 임팩트: 크롤 속도로 뚝 떨어지고 2.2초에 걸쳐 천천히 회복 */
     P.speed=cruiseNow()*0.18;
@@ -9008,12 +9507,20 @@ function answerTap(idx){
 /* 틀린 문제 기록: 게이트 하나당 한 줄, 같은 문제를 여러 번 틀리면 횟수만 늘린다 */
 function logWrong(g,idx){
   var picked=g.problem.choices[idx], i;
+  var mm=(g.problem.mis&&g.problem.mis[idx])||null;
   for(i=0;i<S.wrongLog.length;i++){
-    if(S.wrongLog[i].g===g.g){ S.wrongLog[i].tries++; S.wrongLog[i].last=PG.ratHTML(picked); return; }
+    if(S.wrongLog[i].g===g.g){
+      S.wrongLog[i].tries++; S.wrongLog[i].last=PG.ratHTML(picked);
+      S.wrongLog[i].pickText=PG.ratText(picked);
+      S.wrongLog[i].mis=mm?{ko:mm.ko,en:mm.en}:null;
+      return;
+    }
   }
-  S.wrongLog.push({ g:g.g, expr:PG.toHTML(g.problem.tokens), pick:PG.ratHTML(picked),
-                    ans:PG.ratHTML(g.problem.ans), tries:1, kind:g.problem.kind,
-                    why:g.problem.why||'', whyEn:g.problem.whyEn||'', dec:!!g.problem.dec });
+  S.wrongLog.push({ g:g.g, expr:PG.toHTML(g.problem.tokens), pick:PG.ratHTML(picked), pickText:PG.ratText(picked),
+                    ans:PG.ratHTML(g.problem.ans), ansText:PG.ratText(g.problem.ans), tries:1, kind:g.problem.kind,
+                    why:g.problem.why||'', whyEn:g.problem.whyEn||'', dec:!!g.problem.dec,
+                    raw:g.problem.raw||null, noEq:!!g.problem.noEq, frac:!!g.problem.frac,
+                    mis:mm?{ko:mm.ko,en:mm.en}:null });
 }
 
 function checkCombo(){
@@ -9106,11 +9613,29 @@ function fitExpr(){
    · 다음 문제가 나오면 해설을 거두고 튜토리얼 원래 문구로 되돌린다.
    · 복습 목록에도 같은 문장이 붙는다. */
 function whyOf(p){ if(!p) return ''; return isKR() ? (p.why||p.whyEn||'') : (p.whyEn||p.why||''); }
-function showWhyTip(txt){
+/* v46: 고른 오답에 1:1로 붙는 오개념 진단 한 줄 */
+function koJosaEul(txt){
+  var s=String(txt||'').trim(), ch=s.charAt(s.length-1);
+  if(ch>='0'&&ch<='9') return ('013678'.indexOf(ch)>=0)?'을':'를';
+  return '을';
+}
+function misLineOf(m, pickTxt){
+  if(!m) return '';
+  var pt=String(pickTxt||'');
+  if(isKR()) return pt+koJosaEul(pt)+' 고른 이유: '+(m.ko||m.en||'');
+  return 'You picked '+pt+' — '+(m.en||m.ko||'');
+}
+function setGtMis(html){
+  var gm=$('#gtMis'); if(!gm) return;
+  if(html){ gm.innerHTML=html; gm.style.display='block'; }
+  else { gm.innerHTML=''; gm.style.display='none'; }
+}
+function showWhyTip(txt, misObj, pickTxt){
   var el=$('#gateTip'); if(!el) return;
   if(!txt) return;
   var gt=el.querySelector('.gtTxt');
   if(gt) gt.innerHTML='💡 '+esc(txt);
+  setGtMis(misObj ? ('🎯 '+esc(misLineOf(misObj, pickTxt))) : '');
   if(S.tipT){ clearTimeout(S.tipT); S.tipT=null; }
   el.classList.remove('out'); el.classList.add('why','on');
   el.setAttribute('aria-hidden','false');
@@ -9122,6 +9647,7 @@ function clearWhyTip(){
   if(!el.classList.contains('why')) return;
   if(S.tipT){ clearTimeout(S.tipT); S.tipT=null; }
   el.classList.remove('why','on','out');
+  setGtMis('');
   var gt=el.querySelector('.gtTxt');
   if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
 }
@@ -9310,7 +9836,9 @@ function onGateStop(g){
   tag.classList.add('stopped');
   tag.textContent=tf('qtag_stop',g.g,PG.kindLabel(g.problem.kind));
   setState(T('qstate_stop'));
-  showWhyTip(whyOf(g.problem));
+  var mpStop=(g.lastPick!=null&&g.problem.mis)?g.problem.mis[g.lastPick]:null;
+  var mpTxt=(g.lastPick!=null)?PG.ratText(g.problem.choices[g.lastPick]):'';
+  showWhyTip(whyOf(g.problem), mpStop, mpTxt);
   Snd.wrong();
   updateHud(true);
 }
@@ -10025,6 +10553,9 @@ function resetResultCard(){
   var fch=$('#rChal'); if(fch) fch.style.display='';
   var frb2=$('#retryBtn'); if(frb2) frb2.textContent=T('play_again');
   var rs=$('#rStudy'); if(rs){ rs.hidden=true; rs.setAttribute('href','#'); }
+  var pdb=$('#pdfDrillBtn'), pwb=$('#pdfWrongBtn');
+  if(pdb) pdb.disabled=false;
+  if(pwb) pwb.disabled=false;
 }
 
 function showResult(repaint){
@@ -10179,11 +10710,36 @@ function whyRow(r){
   var w = r ? (isKR() ? (r.why||r.whyEn||'') : (r.whyEn||r.why||'')) : '';
   return w ? ('<span class="rvwhy">💡 '+esc(w)+'</span>') : '';
 }
+function htmlPickText(h){
+  if(!h) return '';
+  var s=String(h);
+  s=s.replace(/<span class="fr"><b>([^<]*)<\/b><i><\/i><b>([^<]*)<\/b><\/span>/g,'$1/$2');
+  s=s.replace(/<[^>]+>/g,' ');
+  return s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+}
+/* v46: 고른 오답에 1:1 진단 한 줄 */
+function misRow(r){
+  if(!r||!r.mis) return '';
+  var mm=isKR()?(r.mis.ko||r.mis.en||''):(r.mis.en||r.mis.ko||'');
+  if(!mm) return '';
+  var pt=r.pickText||htmlPickText(r.pick);
+  return '<span class="rvmis">🎯 '+esc(misLineOf(r.mis, pt))+'</span>';
+}
+function rvRowHtml(r, i){
+  return '<div class="rvi">'
+    + '<b>'+(i+1)+'</b>'
+    + '<span class="rvex">'+r.expr+(r.tries>1?('<em class="rvt">×'+r.tries+'</em>'):'')+'</span>'
+    + '<span class="rvans"><span class="w">'+esc(T('my_answer'))+' '+r.pick+'</span><span class="c">'+esc(T('correct_answer'))+' '+r.ans+'</span></span>'
+    + whyRow(r)
+    + misRow(r)
+    + '</div>';
+}
 function renderReview(){
   var wrap=$('#rev'), list=$('#revList'), title=$('#revTitle'), nEl=$('#revN'), tg=$('#revToggle');
   if(!wrap||!list) return;
   var log=(S.wrongLog||[]).slice();
   log.sort(function(a,b){ return a.g-b.g; });
+  var pwb0=$('#pdfWrongBtn'); if(pwb0) pwb0.disabled=!log.length;
   /* v44: 기본은 접힘 — 오답이 많아도 아래 버튼이 화면 밖으로 밀리지 않는다 */
   wrap.classList.remove('open');
   if(tg) tg.setAttribute('aria-expanded','false');
@@ -10196,16 +10752,9 @@ function renderReview(){
   if(nEl){ nEl.textContent=tf('rev_n',log.length); nEl.classList.remove('zero'); }
   if(title) title.textContent=T('rev_title');
   var html='';
-  for(var i=0;i<log.length;i++){
-    var r=log[i];
-    html+='<div class="rvi">'
-      + '<b>'+(i+1)+'</b>'
-      + '<span class="rvex">'+r.expr+(r.tries>1?('<em class="rvt">×'+r.tries+'</em>'):'')+'</span>'
-      + '<span class="rvans"><span class="w">'+esc(T('my_answer'))+' '+r.pick+'</span><span class="c">'+esc(T('correct_answer'))+' '+r.ans+'</span></span>'
-      + whyRow(r)
-      + '</div>';
-  }
+  for(var i=0;i<log.length;i++) html+=rvRowHtml(log[i], i);
   list.innerHTML=html;
+  var pwb1=$('#pdfWrongBtn'); if(pwb1) pwb1.disabled=false;
 }
 
 /* ---------- 시트 열기/닫기 ---------- */
@@ -10275,7 +10824,9 @@ function saveLastReview(){
     localStorage.setItem(LASTREV, JSON.stringify({
       date:Date.now(), kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course,
       items:(S.wrongLog||[]).map(function(r){
-        return { g:r.g, expr:r.expr, pick:r.pick, ans:r.ans, tries:r.tries, kind:r.kind||'', why:r.why||'', whyEn:r.whyEn||'' };
+        return { g:r.g, expr:r.expr, pick:r.pick, pickText:r.pickText||'', ans:r.ans, ansText:r.ansText||'',
+                 tries:r.tries, kind:r.kind||'', why:r.why||'', whyEn:r.whyEn||'',
+                 raw:r.raw||null, noEq:!!r.noEq, mis:r.mis||null };
       })
     }));
   }catch(e){}
@@ -10301,17 +10852,13 @@ function openReview(){
     box.innerHTML='<div class="rvEmpty">'+esc(T('rev_empty_saved'))+'</div>';
   } else {
     var html='', i, r;
-    for(i=0;i<items.length;i++){
-      r=items[i];
-      html+='<div class="rvi">'
-        + '<b>'+(i+1)+'</b>'
-        + '<span class="rvex">'+r.expr+(r.tries>1?('<em class="rvt">×'+r.tries+'</em>'):'')+'</span>'
-        + '<span class="rvans"><span class="w">'+esc(T('my_answer'))+' '+r.pick+'</span><span class="c">'+esc(T('correct_answer'))+' '+r.ans+'</span></span>'
-        + whyRow(r)
-        + '</div>';
-    }
+    for(i=0;i<items.length;i++) html+=rvRowHtml(items[i], i);
     box.innerHTML=html;
   }
+  var pdw=$('#hPdfWrongBtn'), pdd=$('#hPdfDrillBtn'), noteEl=$('#revPdfNote');
+  if(pdw) pdw.disabled=!items.length;
+  if(pdd) pdd.disabled=false;
+  if(noteEl) noteEl.textContent=tf('rev_pdf_note', PG.kindName(CFG.kind)+' · '+levelName(CFG.level), items.length);
   openSheet('reviewSheet');
   var body=$('#reviewSheet .shBody'); if(body) body.scrollTop=0;
 }
@@ -13619,6 +14166,7 @@ function showGateTip(){
   if(!el) return;
   if(S.tipT){ clearTimeout(S.tipT); S.tipT=null; }
   el.classList.remove('out','why');
+  setGtMis('');
   var gt=el.querySelector('.gtTxt');
   if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
   el.classList.add('on');
@@ -13680,6 +14228,7 @@ function selfTest(per){
   for(a=0;a<PG.LEVELS.length;a++) levels.push(PG.LEVELS[a].id);
   per=per||50;
   var fails=[], total=0, whyMissing=0, decCount=0, wordCount=0;
+  var misCount=0, misSamples=[];
   var checksDone=0;
   for(a=0;a<kinds.length;a++){
     for(b=0;b<levels.length;b++){
@@ -13765,12 +14314,27 @@ function selfTest(per){
           if(!hasW) err='no-word-token';
           if(p.ans.n/Math.abs(p.ans.d)>1000000) err='answer-huge';
         }
+        /* v46: 오개념 저격 — 정답을 제외한 모든 보기에 한/영 진단이 있어야 한다 */
+        if(!err && (!p.mis || p.mis.length!==p.choices.length)) err='mis-len';
+        if(!err){
+          for(i=0;i<p.choices.length;i++){
+            if(PG.eq(p.choices[i],p.ans)){ if(p.mis[i]!==null) err='mis-on-answer'; }
+            else {
+              var mm=p.mis[i];
+              if(!mm || !mm.ko || !mm.en){ err='mis-missing'; break; }
+              if(!/[가-힣]/.test(mm.ko)){ err='mis-ko-no-hangul'; break; }
+              if(/[가-힣]/.test(mm.en)){ err='mis-en-has-ko'; break; }
+              misCount++;
+              if(misSamples.length<5) misSamples.push(kinds[a]+'/'+lv+': '+PG.ratText(p.choices[i])+' → '+mm.ko);
+            }
+          }
+        }
         if(err) fails.push({ kind:kinds[a], level:lv, err:err, expr:html });
         checksDone++;
       }
     }
   }
-  return { total:total, fails:fails.length, sample:fails.slice(0,12), whys:whyMissing, decs:decCount, words:wordCount };
+  return { total:total, fails:fails.length, sample:fails.slice(0,12), whys:whyMissing, decs:decCount, words:wordCount, mis:misCount, misSamples:misSamples };
 }
 
 /* ================================================================
@@ -15205,6 +15769,581 @@ function frBind(){
 }
 
 /* ---------- 초기화 ---------- */
+/* ================================================================
+   v46 · 오프라인 A4 학습지 PDF (구몬식 1일 1장 드릴 · 오답 집중 복습지)
+   · 외부 CDN·서버 전송 0 — 캔버스에 200dpi A4(1654×2339)를 그려
+     JPEG(DCTDecode)로 심은 2장짜리 PDF를 순수 JS로 조립한다.
+   · 한글·분수·세로셈·소수점이 모두 캔버스(로컬 Pretendard 폰트)로
+     그려지므로 Android/PC 어떤 PDF 뷰어에서도 깨지지 않는다.
+   ================================================================ */
+var WSP=(function(){
+  var PW=1654, PH=2339, PDF_W=595.28, PDF_H=841.89, N_PROB=20;
+  var INK='#181830', INK2='#3f3e5c', MUTED='#7c7a98', ACCENT='#4f46e5', ACCENT_D='#3730a3',
+      ACCENT_SOFT='#edefff', WARM='#b45309', WARM_D='#7a3b06', RED='#c81e1e', RED_SOFT='#fdecec',
+      TEAL='#0f766e', LINE='#dcd9f0', CELL='#fbfaff', WHITE='#ffffff', UNDER='#c9c7e4';
+  var F_BODY='"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var F_TITLE='"Black Han Sans","Pretendard","Malgun Gothic",sans-serif';
+  var last=null;
+
+  /* ---------- 캔버스 도우미 ---------- */
+  function newPage(){
+    var cv=document.createElement('canvas'); cv.width=PW; cv.height=PH;
+    var g=cv.getContext('2d');
+    g.fillStyle=WHITE; g.fillRect(0,0,PW,PH);
+    g.textBaseline='alphabetic'; g.textAlign='left';
+    return { cv:cv, g:g };
+  }
+  function rr(g,x,y,w,h,r){
+    r=Math.max(0,Math.min(r,w/2,h/2));
+    g.beginPath();
+    g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+    g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+  }
+  function fillRR(g,x,y,w,h,r,fill,stroke,lw){
+    rr(g,x,y,w,h,r);
+    if(fill){ g.fillStyle=fill; g.fill(); }
+    if(stroke){ g.strokeStyle=stroke; g.lineWidth=lw||2; g.stroke(); }
+  }
+  function setFont(g,weight,px,fam){ g.font=weight+' '+px+'px '+(fam||F_BODY); }
+  function wrapText(g,text,maxW){
+    var lines=[], cur='';
+    var raw=String(text).match(/[A-Za-z0-9.,%°²³+\-−×÷/=:()\[\]~]+|\s+|[\s\S]/g)||[];
+    var units=[];
+    for(var ri=0;ri<raw.length;ri++){
+      var ru=raw[ri];
+      if(/^[.,!?%)]+$/.test(ru) && units.length) units[units.length-1]+=ru;
+      else units.push(ru);
+    }
+    for(var i=0;i<units.length;i++){
+      var u=units[i], test=cur+u;
+      if(g.measureText(test).width>maxW && cur.replace(/\s+$/,'')!==''){
+        lines.push(cur.replace(/\s+$/,'')); cur=(u===' '?'':u);
+      } else cur=test;
+    }
+    if(cur.replace(/\s+$/,'')!=='') lines.push(cur.replace(/\s+$/,''));
+    return lines.length?lines:[''];
+  }
+  function htmlToTxt(h){
+    if(!h) return '';
+    var s=String(h);
+    s=s.replace(/<span class="fr"><b>([^<]*)<\/b><i><\/i><b>([^<]*)<\/b><\/span>/g,'$1/$2');
+    s=s.replace(/<[^>]+>/g,' ');
+    s=s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    return s.replace(/\s+/g,' ').trim();
+  }
+  function drawBadge(g,x,y,size,num,fill,color){
+    fillRR(g,x,y,size,size,size*0.28,fill||ACCENT,null,0);
+    g.fillStyle=color||'#ffffff';
+    setFont(g,800,Math.round(size*0.52),F_BODY);
+    g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(String(num), x+size/2, y+size/2+size*0.045);
+    g.textAlign='left'; g.textBaseline='alphabetic';
+  }
+  function drawBlankBox(g,x,yMid,size){
+    var s=size*0.86;
+    fillRR(g, x+size*0.06, yMid-s*0.52, s, s, size*0.12, '#ffffff', ACCENT, Math.max(3,size*0.075));
+    return s+size*0.24;
+  }
+
+  /* ---------- 식 토큰 그리기 (분수·빈칸·소수·기호) ---------- */
+  function measureTok(g,t,size){
+    if(t.k==='f'){
+      setFont(g,700,Math.round(size*0.66),F_BODY);
+      var wn=g.measureText(String(t.n)).width, wd=g.measureText(String(t.d)).width;
+      return Math.max(wn,wd,size*0.92)+size*0.26;
+    }
+    if(t.k==='w'){
+      setFont(g,600,Math.round(size*0.78),F_BODY);
+      return g.measureText(isKR()?t.ko:t.en).width+size*0.02;
+    }
+    if(t.v==='□'||t.v==='?') return size*0.86+size*0.24;
+    setFont(g,700,size,F_BODY);
+    return g.measureText(String(t.v)).width+(t.k==='s'?size*0.32:size*0.12);
+  }
+  function measureAll(g,toks,size){
+    var w=0,i; for(i=0;i<toks.length;i++) w+=measureTok(g,toks[i],size); return w;
+  }
+  function drawToks(g,toks,x,yMid,size,color){
+    var cur=x,i,t;
+    g.fillStyle=color||INK; g.textAlign='left'; g.textBaseline='middle';
+    for(i=0;i<toks.length;i++){
+      t=toks[i];
+      if(t.k==='f'){
+        var adv=measureTok(g,t,size), fw=adv-size*0.26, fcx=cur+size*0.13+fw/2;
+        var fs=Math.round(size*0.66), lineY=yMid+size*0.05;
+        setFont(g,700,fs,F_BODY); g.textAlign='center'; g.textBaseline='alphabetic';
+        g.fillText(String(t.n), fcx, lineY-size*0.17);
+        g.fillRect(fcx-fw/2, lineY-size*0.07, fw, Math.max(3,size*0.075));
+        g.fillText(String(t.d), fcx, lineY+size*0.76);
+        g.textAlign='left'; g.textBaseline='middle'; g.fillStyle=color||INK;
+        cur+=adv;
+      } else if(t.k==='w'){
+        var wt=isKR()?t.ko:t.en;
+        setFont(g,600,Math.round(size*0.78),F_BODY);
+        g.fillText(wt, cur, yMid+size*0.02);
+        cur+=g.measureText(wt).width+size*0.02;
+      } else if(t.v==='□'||t.v==='?'){
+        cur+=drawBlankBox(g,cur,yMid,size);
+        g.fillStyle=color||INK;
+      } else {
+        var s=String(t.v);
+        setFont(g,700,size,F_BODY);
+        g.fillText(s, cur+(t.k==='s'?size*0.16:0), yMid+size*0.02);
+        cur+=(t.k==='s'?size*0.32:size*0.12)+g.measureText(s).width;
+      }
+    }
+    return cur;
+  }
+
+  /* ---------- 세로셈 ---------- */
+  function canVertical(prob){
+    var t=prob.raw;
+    if(!t || t.length!==3) return false;
+    if(t[0].k!=='n'||t[2].k!=='n'||t[1].k!=='s') return false;
+    var op=t[1].v; if(op!=='-'&&op!=='−'&&op!=='+'&&op!=='×') return false;
+    if(!/^\d+(\.\d+)?$/.test(String(t[0].v))||!/^\d+(\.\d+)?$/.test(String(t[2].v))) return false;
+    return true;
+  }
+  function padDec(s,dp){
+    var i=s.indexOf('.'), cur=(i<0)?0:(s.length-i-1);
+    if(cur>=dp) return s;
+    if(i<0) return s+(dp?'.'+'0'.repeat(dp):'');
+    return s+'0'.repeat(dp-cur);
+  }
+  function drawVertical(g,prob,x0,y0,w,h){
+    var t=prob.raw, s1=String(t[0].v), s2=String(t[2].v), op=(t[1].v==='-')?'−':t[1].v;
+    var d1=s1.indexOf('.'), d2=s2.indexOf('.');
+    var dec=(d1>=0||d2>=0);
+    if(dec && op!=='×'){
+      var p1=(d1<0)?0:(s1.length-d1-1), p2=(d2<0)?0:(s2.length-d2-1), dp=Math.max(p1,p2);
+      s1=padDec(s1,dp); s2=padDec(s2,dp);
+    }
+    var cols=Math.max(s1.length,s2.length);
+    var size=46, cellW=Math.round(size*0.62);
+    while((cols+2)*cellW > w-6 && size>26){ size-=2; cellW=Math.round(size*0.62); }
+    var rowGap=Math.round(size*1.24);
+    var totalH=rowGap*2+Math.round(size*0.6);
+    var top=y0+Math.max(4,(h-totalH)/2);
+    var y1=top+rowGap*0.5, y2=y1+rowGap, lineY=y2+rowGap*0.5;
+    var tableW=(cols+1.8)*cellW;
+    var xR=x0+Math.max(8,Math.round((w-tableW)/2))+(cols+1.45)*cellW;
+    setFont(g,700,size,F_BODY); g.fillStyle=INK; g.textAlign='center'; g.textBaseline='middle';
+    function rowNum(s,y){
+      for(var i=0;i<s.length;i++){
+        var ch=s.charAt(i);
+        g.fillText(ch==='-'?'−':ch, xR-(s.length-i-0.5)*cellW, y);
+      }
+    }
+    rowNum(s1,y1); rowNum(s2,y2);
+    g.fillText(op, xR-(cols+0.95)*cellW, y2);
+    g.strokeStyle=INK; g.lineWidth=Math.max(4,Math.round(size*0.085)); g.lineCap='round';
+    g.beginPath(); g.moveTo(xR-(cols+1.45)*cellW, lineY); g.lineTo(xR+cellW*0.35, lineY); g.stroke();
+    g.textAlign='left'; g.textBaseline='alphabetic';
+  }
+
+  /* ---------- 문제 한 칸 ---------- */
+  function renderProblem(g,prob,x,y,w,h,num){
+    var ko=isKR(), i, t, toks=prob.raw;
+    var hasWord=false;
+    if(toks){ for(i=0;i<toks.length;i++) if(toks[i].k==='w') hasWord=true; }
+    var bx=x+16, bs=46, cx=x+16+bs+28;
+    /* 1) 문장제(또는 옛 오답 기록처럼 토큰이 없는 경우) */
+    if(!toks || hasWord){
+      drawBadge(g,bx,y+14,bs,num);
+      var txt='';
+      if(toks){ for(i=0;i<toks.length;i++) if(toks[i].k==='w') txt+=(ko?toks[i].ko:toks[i].en); }
+      else txt=prob.plain||'';
+      var cw=x+w-20-cx, fs=34;
+      setFont(g,600,fs,F_BODY);
+      var lines=wrapText(g,txt,cw-8);
+      while(lines.length>3 && fs>23){ fs-=2; setFont(g,600,fs,F_BODY); lines=wrapText(g,txt,cw-8); }
+      var lh=Math.round(fs*1.28), blockH=lines.length*lh+52;
+      var ty=y+Math.max(16,(h-blockH)/2)+fs;
+      g.fillStyle=INK; g.textAlign='left'; g.textBaseline='alphabetic';
+      for(i=0;i<lines.length;i++) g.fillText(lines[i], cx, ty+i*lh);
+      var ay=ty+(lines.length-1)*lh+46;
+      var lab=ko?'답':'Answer';
+      setFont(g,800,29,F_BODY); g.fillStyle=MUTED;
+      g.fillText(lab, cx, ay);
+      drawBlankBox(g, cx+g.measureText(lab).width+14, ay-10, 36);
+      return;
+    }
+    /* 2) 세로셈 */
+    if(canVertical(prob)){
+      drawBadge(g,bx,y+Math.round((h-bs)/2),bs,num);
+      drawVertical(g,prob,cx-6,y+2,x+w-16-(cx-6),h-4);
+      return;
+    }
+    /* 3) 가로셈 */
+    drawBadge(g,bx,y+Math.round((h-bs)/2),bs,num);
+    var suffix=[];
+    if(prob.kind==='pat' && !prob.noEq){ suffix.push({k:'s',v:'→'}); suffix.push({k:'s',v:'□'}); }
+    else if(!prob.noEq && prob.kind!=='eq'){ suffix.push({k:'s',v:'='}); suffix.push({k:'s',v:'□'}); }
+    var all=toks.concat(suffix);
+    var cw2=x+w-18-cx, size=46, tw=measureAll(g,all,size);
+    while(tw>cw2 && size>24){ size-=2; tw=measureAll(g,all,size); }
+    g.fillStyle=INK;
+    drawToks(g,all,cx+Math.max(0,Math.round((cw2-tw)*0.35)),y+Math.round(h/2)+2,size);
+  }
+
+  /* ---------- 머리말 · 꼬리말 ---------- */
+  function drawKicker(g,ko){
+    setFont(g,800,25,F_BODY); g.fillStyle=ACCENT; g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillText(ko?'매쓰 드릴 레이싱 100 · 학습지':'MATH DRILL RACING 100 · WORKSHEET', 64, 90);
+    g.textAlign='right'; g.fillStyle=MUTED; setFont(g,700,24,F_BODY);
+    g.fillText('Math Drill Racing 100', PW-64, 90);
+    g.textAlign='left';
+  }
+  function drawTitle(g,title,pill){
+    setFont(g,400,76,F_TITLE); g.fillStyle=INK; g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillText(title, 64, 184);
+    if(pill){
+      setFont(g,800,28,F_BODY);
+      var pw2=g.measureText(pill).width+54;
+      fillRR(g, PW-64-pw2, 134, pw2, 58, 29, ACCENT_SOFT, null, 0);
+      g.fillStyle=ACCENT_D; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText(pill, PW-64-pw2/2, 164);
+      g.textAlign='left'; g.textBaseline='alphabetic';
+    }
+  }
+  function drawInfoRow(g,y,ko){
+    var labs=ko?['이름','날짜','목표 시간','걸린 시간','점수']:['Name','Date','Goal time','Time taken','Score'];
+    var M=64, gap=18, bw=((PW-2*M)-4*gap)/5, bh=78, i;
+    for(i=0;i<5;i++){
+      var bx=M+i*(bw+gap);
+      fillRR(g,bx,y,bw,bh,16,CELL,LINE,2);
+      setFont(g,800,22,F_BODY); g.fillStyle=MUTED; g.textAlign='left'; g.textBaseline='alphabetic';
+      g.fillText(labs[i], bx+18, y+30);
+      if(i===4){
+        setFont(g,800,32,F_BODY); g.fillStyle=INK; g.textAlign='right';
+        g.fillText('/ 20', bx+bw-18, y+64);
+        g.strokeStyle=UNDER; g.lineWidth=2; g.beginPath(); g.moveTo(bx+18,y+66); g.lineTo(bx+bw-74,y+66); g.stroke();
+        g.textAlign='left';
+      } else if(i===1){
+        setFont(g,700,22,F_BODY); g.fillStyle='#b3b1cf';
+        g.fillText(ko?'월      일':'M      D', bx+18, y+64);
+        g.strokeStyle=UNDER; g.lineWidth=2; g.beginPath(); g.moveTo(bx+18,y+69); g.lineTo(bx+bw-18,y+69); g.stroke();
+      } else {
+        var unit=(i===0)?'':(ko?'분':'min');
+        var uw=0;
+        if(unit){
+          setFont(g,800,23,F_BODY); g.fillStyle=MUTED; g.textAlign='right';
+          g.fillText(unit, bx+bw-16, y+64);
+          uw=g.measureText(unit).width;
+          g.textAlign='left';
+        }
+        g.strokeStyle=UNDER; g.lineWidth=2;
+        g.beginPath(); g.moveTo(bx+18,y+66); g.lineTo(bx+bw-(unit?26+uw:18),y+66); g.stroke();
+      }
+    }
+  }
+  function drawFooter(g,page,npages,ko){
+    setFont(g,600,22,F_BODY); g.fillStyle=MUTED; g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillText(ko?'매쓰 드릴 레이싱 100 · 오프라인 학습지':'Math Drill Racing 100 · printable worksheet', 64, PH-42);
+    g.textAlign='right';
+    g.fillText(ko?((page)+' / '+npages+' 쪽'):('Page '+page+' / '+npages), PW-64, PH-42);
+    g.textAlign='left';
+  }
+
+  /* ---------- 1쪽: 문제 ---------- */
+  function drawProblemGrid(g,probs,ko){
+    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=332, rowH=193;
+    for(var i=0;i<N_PROB;i++){
+      var col=i%2, row=Math.floor(i/2);
+      var x=M+col*(colW+gap), y=y0+row*rowH;
+      fillRR(g,x+4,y+4,colW-8,rowH-8,18,CELL,LINE,2);
+      renderProblem(g,probs[i]||{},x+4,y+4,colW-8,rowH-8,i+1);
+    }
+  }
+
+  /* ---------- 2쪽: 정답·해설 (1:1) ---------- */
+  function drawLabeledBlock(g,x,yTop,maxW,yBottom,label,labelColor,textColor,text,baseSize,weight){
+    text=String(text||'');
+    var size=baseSize||25, availH=yBottom-yTop;
+    function layout(){
+      setFont(g,800,size,F_BODY);
+      var lw=label?g.measureText(label+' ').width:0;
+      setFont(g,weight||600,size,F_BODY);
+      var lines=wrapText(g,text,maxW-lw);
+      var lh=Math.round(size*1.26);
+      var maxL=Math.max(1,Math.floor(availH/lh));
+      return { lw:lw, lines:lines, lh:lh, maxL:maxL };
+    }
+    var L=layout();
+    while(L.lines.length>L.maxL && size>17){ size-=1; L=layout(); }
+    if(L.lines.length>L.maxL) L.lines=L.lines.slice(0,L.maxL);
+    var cy=yTop+size;
+    g.textAlign='left'; g.textBaseline='alphabetic';
+    if(label){ setFont(g,800,size,F_BODY); g.fillStyle=labelColor; g.fillText(label, x, cy); }
+    setFont(g,weight||600,size,F_BODY); g.fillStyle=textColor;
+    g.fillText(L.lines[0]||'', x+L.lw, cy);
+    for(var i=1;i<L.lines.length;i++){ cy+=L.lh; g.fillText(L.lines[i], x, cy); }
+    return cy+L.lh;
+  }
+  function drawKeyCell(g,item,x,y,w,h,num,ko){
+    var bs=44, bx=x+16, by=y+12;
+    drawBadge(g,bx,by,bs,num,item.wrong?RED:ACCENT,'#ffffff');
+    var tx=bx+bs+16, ty=by+33, maxW=x+w-18-tx;
+    if(item.wrong) fillRR(g,x+3,y+3,w-6,h-6,16,'#fff8f6',null,0);
+    setFont(g,800,23,F_BODY); g.fillStyle=MUTED; g.textAlign='left'; g.textBaseline='alphabetic';
+    var lab=(ko?'정답':'Answer')+' ';
+    g.fillText(lab, tx, ty);
+    var lw=g.measureText(lab).width;
+    setFont(g,800,38,F_BODY); g.fillStyle=item.wrong?INK:ACCENT_D;
+    g.fillText(String(item.ansTxt), tx+lw, ty+3);
+    if(item.wrong){
+      var my=(ko?'내 답 ':'My answer ')+(item.pickText||'?');
+      setFont(g,800,24,F_BODY); g.fillStyle=RED; g.textAlign='right';
+      g.fillText(my, x+w-16, ty);
+      g.textAlign='left';
+    }
+    var top=ty+18, bottom=y+h-10;
+    if(item.wrong && item.misText){
+      var blockH=bottom-top;
+      var misH=Math.max(44,Math.min(100,Math.round(blockH*0.46)));
+      var after=drawLabeledBlock(g,tx,top,maxW,bottom-misH-6,ko?'해설':'Tip',ACCENT,INK2,item.why||'',22,600);
+      drawLabeledBlock(g,tx,Math.max(after+4,bottom-misH+2),maxW,bottom,ko?'오답 원인':'Why',WARM,WARM_D,item.misText,22,700);
+    } else {
+      drawLabeledBlock(g,tx,top,maxW,bottom,ko?'해설':'Tip',ACCENT,INK2,item.why||'',24,600);
+    }
+  }
+  function drawKeyGrid(g,items,ko){
+    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=214, rowH=204;
+    for(var i=0;i<N_PROB;i++){
+      var col=i%2, row=Math.floor(i/2);
+      var x=M+col*(colW+gap), y=y0+row*rowH;
+      fillRR(g,x+4,y+4,colW-8,rowH-8,16,CELL,LINE,2);
+      drawKeyCell(g,items[i]||{},x+4,y+4,colW-8,rowH-8,i+1,ko);
+    }
+  }
+
+  /* ---------- PDF 바이트 조립 (순수 JS · 외부 전송 0) ---------- */
+  function dataUrlToBytes(dataUrl){
+    var i=dataUrl.indexOf(',')+1, bin=atob(dataUrl.slice(i)), n=bin.length, u=new Uint8Array(n);
+    for(var k=0;k<n;k++) u[k]=bin.charCodeAt(k);
+    return u;
+  }
+  function pdfFromJpegs(jpegs){
+    var n=jpegs.length, parts=[], offsets=[], len=0, i;
+    function addStr(s){ var u=new Uint8Array(s.length); for(var j=0;j<s.length;j++) u[j]=s.charCodeAt(j)&255; parts.push(u); len+=u.length; }
+    function addBytes(u){ parts.push(u); len+=u.length; }
+    function objStr(id,body){ offsets[id]=len; addStr(id+' 0 obj\n'+body+'\nendobj\n'); }
+    addStr('%PDF-1.4\n');
+    objStr(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    var pageIds=[], imgIds=[], cntIds=[];
+    for(i=0;i<n;i++){ pageIds.push(3+i); imgIds.push(3+n+i); cntIds.push(3+2*n+i); }
+    objStr(2,'<< /Type /Pages /Kids ['+pageIds.map(function(id){ return id+' 0 R'; }).join(' ')+'] /Count '+n+' >>');
+    for(i=0;i<n;i++){
+      objStr(pageIds[i],'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PDF_W+' '+PDF_H+'] /Resources << /XObject << /Im0 '+imgIds[i]+' 0 R >> >> /Contents '+cntIds[i]+' 0 R >>');
+    }
+    for(i=0;i<n;i++){
+      var jp=jpegs[i];
+      offsets[imgIds[i]]=len;
+      addStr(imgIds[i]+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+PW+' /Height '+PH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jp.length+' >>\nstream\n');
+      addBytes(jp);
+      addStr('\nendstream\nendobj\n');
+    }
+    for(i=0;i<n;i++){
+      var cs='q '+PDF_W+' 0 0 '+PDF_H+' 0 0 cm /Im0 Do Q\n';
+      objStr(cntIds[i],'<< /Length '+cs.length+' >>\nstream\n'+cs+'endstream');
+    }
+    var maxId=3+3*n-1, xref=len;
+    addStr('xref\n0 '+(maxId+1)+'\n0000000000 65535 f \n');
+    for(i=1;i<=maxId;i++) addStr(('0000000000'+offsets[i]).slice(-10)+' 00000 n \n');
+    addStr('trailer\n<< /Size '+(maxId+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+    var out=new Uint8Array(len), p=0;
+    for(i=0;i<parts.length;i++){ out.set(parts[i],p); p+=parts[i].length; }
+    return out;
+  }
+  function canvasesToPdf(cvs){
+    var jps=[], i;
+    for(i=0;i<cvs.length;i++) jps.push(dataUrlToBytes(cvs[i].toDataURL('image/jpeg',0.92)));
+    return pdfFromJpegs(jps);
+  }
+  function b64(bytes){
+    var s='', CH=0x8000;
+    for(var i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+    return btoa(s);
+  }
+
+  /* ---------- 데이터 구성 ---------- */
+  function sanitizeKind(k){
+    if(!k) return 'add';
+    for(var i=0;i<PG.KINDS.length;i++) if(PG.KINDS[i].id===k) return k;
+    return 'add';
+  }
+  function sanitizeLevel(l){
+    if(!l||l==='master') return 'mid';
+    for(var i=0;i<PG.LEVELS.length;i++) if(PG.LEVELS[i].id===l) return l;
+    return 'mid';
+  }
+  function pillDrill(kind,level,ko){
+    return PG.kindName(kind)+' · '+levelName(level)+' · '+N_PROB+(ko?'문제':' problems');
+  }
+  function stamp(){
+    var d=new Date();
+    function z(n){ return (n<10?'0':'')+n; }
+    return ''+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate());
+  }
+  function fileName(mode,kind,level){
+    var st=stamp();
+    if(isKR()){
+      if(mode==='drill') return '매쓰드릴_1일1장_'+String(PG.kindName(kind)).replace(/[\\/:*?"<>|\s]/g,'')+'_'+String(levelName(level)).replace(/[\\/:*?"<>|\s]/g,'')+'_'+st+'.pdf';
+      return '매쓰드릴_오답집중복습지_'+st+'.pdf';
+    }
+    if(mode==='drill') return 'math-drill_1day_'+kind+'_'+level+'_'+st+'.pdf';
+    return 'math-drill_wrong-review_'+st+'.pdf';
+  }
+  function probRow(p){
+    return { wrong:false, raw:p.raw||null, kind:p.kind, noEq:!!p.noEq,
+             ansTxt:PG.ratText(p.ans), why:p.why||'', whyEn:p.whyEn||'' };
+  }
+  function buildDrill(kind,level){
+    kind=sanitizeKind(kind); level=sanitizeLevel(level);
+    var ko=isKR(), probs=[], seen={}, guard=0, p, i, key;
+    while(probs.length<N_PROB && guard<N_PROB*10){
+      guard++; p=PG.make(kind,level);
+      key=PG.toHTML(p.tokens)+'|'+PG.ratText(p.ans);
+      if(seen[key] && guard<N_PROB*4) continue;
+      seen[key]=1; probs.push(p);
+    }
+    var items=[]; for(i=0;i<probs.length;i++) items.push(probRow(probs[i]));
+    var pill=pillDrill(kind,level,ko);
+    var p1=newPage();
+    drawKicker(p1.g,ko);
+    drawTitle(p1.g, ko?'1일 1장 수학 드릴':'Daily Math Drill', pill);
+    drawInfoRow(p1.g,222,ko);
+    drawProblemGrid(p1.g,items,ko);
+    drawFooter(p1.g,1,2,ko);
+    var p2=newPage();
+    drawKicker(p2.g,ko);
+    drawTitle(p2.g, ko?'정답 및 해설':'Answer Key', pill);
+    var kitems=[];
+    for(i=0;i<items.length;i++){
+      kitems.push({ wrong:false, ansTxt:items[i].ansTxt, why:ko?items[i].why:items[i].whyEn, misText:null });
+    }
+    drawKeyGrid(p2.g,kitems,ko);
+    drawFooter(p2.g,2,2,ko);
+    var cvs=[p1.cv,p2.cv], bytes=canvasesToPdf(cvs);
+    last={ bytes:bytes, canvases:cvs, filename:fileName('drill',kind,level), pages:2,
+           meta:{ mode:'drill', kind:kind, level:level, count:N_PROB } };
+    return last;
+  }
+  function buildWrong(items,kind,level){
+    kind=sanitizeKind(kind); level=sanitizeLevel(level);
+    var ko=isKR(), rows=[], i, src=items||[];
+    for(i=0;i<src.length && rows.length<N_PROB;i++){
+      var it=src[i];
+      rows.push({ wrong:true, raw:it.raw||null, plain:it.raw?null:htmlToTxt(it.expr||''), kind:it.kind||kind,
+                  noEq:!!it.noEq, ansTxt:it.ansText||htmlToTxt(it.ans||''), pickText:it.pickText||htmlToTxt(it.pick||''),
+                  why:it.why||it.whyEn||'', whyEn:it.whyEn||it.why||'',
+                  mis:it.mis||null,
+                  misText:it.mis?(ko?(it.mis.ko||it.mis.en||''):(it.mis.en||it.mis.ko||'')):'' });
+    }
+    var wN=rows.length, guard=0, seen={}, p, key;
+    while(rows.length<N_PROB && guard<200){
+      guard++; p=PG.make(kind,level);
+      key=PG.toHTML(p.tokens)+'|'+PG.ratText(p.ans);
+      if(seen[key] && guard<120) continue;
+      seen[key]=1;
+      var r=probRow(p); r.wrong=false; r.misText=''; rows.push(r);
+    }
+    var likeN=rows.length-wN;
+    var pill=ko?('오답 '+wN+'개 + 닮은 문제 '+likeN+'개'):('Wrong '+wN+' + Similar '+likeN);
+    var p1=newPage();
+    drawKicker(p1.g,ko);
+    drawTitle(p1.g, ko?'오답 집중 복습지':'Wrong-Answer Review', pill);
+    drawInfoRow(p1.g,222,ko);
+    drawProblemGrid(p1.g,rows,ko);
+    drawFooter(p1.g,1,2,ko);
+    var p2=newPage();
+    drawKicker(p2.g,ko);
+    drawTitle(p2.g, ko?'정답 및 해설':'Answer Key', pill);
+    var kitems=[];
+    for(i=0;i<rows.length;i++){
+      var rmis='';
+      if(rows[i].mis) rmis=ko?(rows[i].mis.ko||rows[i].mis.en||''):(rows[i].mis.en||rows[i].mis.ko||'');
+      kitems.push({ wrong:!!rows[i].wrong, ansTxt:rows[i].ansTxt,
+                    pickText:rows[i].pickText||'', why:ko?(rows[i].why||rows[i].whyEn||''):(rows[i].whyEn||rows[i].why||''),
+                    misText:rmis });
+    }
+    drawKeyGrid(p2.g,kitems,ko);
+    drawFooter(p2.g,2,2,ko);
+    var cvs=[p1.cv,p2.cv], bytes=canvasesToPdf(cvs);
+    last={ bytes:bytes, canvases:cvs, filename:fileName('wrong',kind,level), pages:2,
+           meta:{ mode:'wrong', kind:kind, level:level, wrong:wN, similar:likeN } };
+    return last;
+  }
+
+  /* ---------- 저장/공유 ---------- */
+  function deliver(bytes,filename){
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    try{
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      if('download' in a){
+        a.href=url; a.download=filename; a.rel='noopener'; a.style.display='none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} try{ URL.revokeObjectURL(url); }catch(e){} },15000);
+        return { ok:true, mode:'download' };
+      }
+      URL.revokeObjectURL(url);
+    }catch(e){}
+    try{
+      if(navigator.share){
+        var file=null;
+        try{ file=new File([blob],filename,{type:'application/pdf'}); }catch(e2){ file=null; }
+        if(file && navigator.canShare && navigator.canShare({files:[file]})){
+          navigator.share({files:[file], title:filename}).catch(function(){});
+          return { ok:true, mode:'share' };
+        }
+        navigator.share({title:filename, text:filename}).catch(function(){});
+        return { ok:true, mode:'share-text' };
+      }
+    }catch(e){}
+    return { ok:false, mode:'none' };
+  }
+  function action(mode,opts){
+    opts=opts||{};
+    try{
+      var r;
+      if(mode==='drill'){
+        r=buildDrill(opts.kind||CFG.kind, opts.level||CFG.level);
+      } else {
+        var v=loadLastReview(), items, k, lv;
+        if(mode==='wrongLog'){ items=(S.wrongLog||[]).slice(); k=opts.kind||CFG.kind; lv=opts.level||CFG.level; }
+        else { items=(v&&v.items)||[]; k=opts.kind||(v&&v.kind)||CFG.kind; lv=opts.level||(v&&v.level)||CFG.level; }
+        if(!items.length){ try{ flt(T('pdf_none_wrong'),'small',0); }catch(e){} return { ok:false, reason:'empty' }; }
+        r=buildWrong(items,k,lv);
+      }
+      var dv=deliver(r.bytes,r.filename);
+      try{ flt(T('pdf_done'),'mint',0); }catch(e){}
+      return { ok:true, len:r.bytes.length, pages:r.pages, filename:r.filename, deliver:dv };
+    }catch(e){
+      try{ flt(T('pdf_err'),'red',0); }catch(e2){}
+      return { ok:false, reason:String((e&&e.message)||e) };
+    }
+  }
+  function warm(){
+    if(document.fonts && document.fonts.load){
+      try{
+        document.fonts.load('700 44px Pretendard','가나다 0123456789');
+        document.fonts.load('900 44px Pretendard','가나다');
+        document.fonts.load('400 40px "Black Han Sans"','가나다');
+      }catch(e){}
+    }
+  }
+  return {
+    buildDrill:buildDrill, buildWrong:buildWrong, action:action, deliver:deliver, warm:warm,
+    lastB64:function(){ return last?b64(last.bytes):''; },
+    lastPage:function(i){ return (last&&last.canvases&&last.canvases[i])?last.canvases[i].toDataURL('image/jpeg',0.86):''; },
+    deliverLast:function(){ return last?deliver(last.bytes,last.filename):{ok:false}; },
+    meta:function(){ return last?{ len:last.bytes.length, pages:last.pages, filename:last.filename, meta:last.meta }:null; },
+    PW:PW, PH:PH, N_PROB:N_PROB
+  };
+})();
+
+
 function init(){
   loadCfg();
   loadCarColors();
@@ -15325,6 +16464,12 @@ function init(){
   $('#soundClose').addEventListener('click',function(){ closeSheet('soundSheet'); },false);
   $('#boardBtn').addEventListener('click',function(){ Snd.ensure(); showBoard(); },false);
   $('#reviewBtn').addEventListener('click',function(){ Snd.ensure(); openReview(); },false);
+  /* v46: 구몬식 A4 학습지 PDF — 결과·홈 오답 복습에서 바로 저장(다운로드/공유 폴백) */
+  if($('#pdfDrillBtn')) $('#pdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:CFG.kind, level:CFG.level}); },false);
+  if($('#pdfWrongBtn')) $('#pdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('wrongLog',{kind:CFG.kind, level:CFG.level}); },false);
+  if($('#hPdfDrillBtn')) $('#hPdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:CFG.kind, level:CFG.level}); },false);
+  if($('#hPdfWrongBtn')) $('#hPdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('lastReview',{}); },false);
+  try{ WSP.warm(); }catch(e){}
   $('#garageClose').addEventListener('click',function(){ closeSheet('garageSheet'); },false);
   $('#setupClose').addEventListener('click',function(){ closeSheet('setupSheet'); },false);
   $('#reviewClose').addEventListener('click',function(){ closeSheet('reviewSheet'); },false);
@@ -15426,7 +16571,7 @@ function init(){
     biomeAt:function(seg){ return PRESETS[SCENES[sceneIdxAt(seg)].pi].fam; },
     bioBounds:function(){ return BIOME_A.slice(); },
     gatePos:function(){ return S.gates.map(function(g2){ var pr=PRESETS[SCENES[sceneIdxAt(g2.seg)].pi]; return { g:g2.g, seg:g2.seg, biome:pr.fam, preset:pr.i+1 }; }); },
-    cur:function(){ var g=currentGate(); if(!g) return null; return { g:g.g, expr:PG.toHTML(g.problem.tokens), ans:g.problem.ans, choices:g.problem.choices, nums:g.problem.nums, level:g.problem.level, kind:g.problem.kind, solved:g.solved, seg:g.seg, z:g.z, why:g.problem.why, whyEn:g.problem.whyEn, dec:!!g.problem.dec, frac:!!g.problem.frac }; },
+    cur:function(){ var g=currentGate(); if(!g) return null; return { g:g.g, expr:PG.toHTML(g.problem.tokens), ans:g.problem.ans, choices:g.problem.choices, nums:g.problem.nums, level:g.problem.level, kind:g.problem.kind, solved:g.solved, seg:g.seg, z:g.z, why:g.problem.why, whyEn:g.problem.whyEn, dec:!!g.problem.dec, frac:!!g.problem.frac, noEq:!!g.problem.noEq, mis:(g.problem.mis||[]).map(function(m){ return m?{ko:m.ko,en:m.en}:null; }), ansText:PG.ratText(g.problem.ans), choicesText:(g.problem.choices||[]).map(function(c){ return PG.ratText(c); }) }; },
     answer:function(i){ answerTap(i); },
     answerCorrect:function(){
       var g=currentGate(); if(!g) return false;
@@ -15582,21 +16727,26 @@ function init(){
     fw:function(){ return FW.length; },
     review:function(){
       return { n:(S.wrongLog||[]).length,
-               items:(S.wrongLog||[]).map(function(r){ return { g:r.g, expr:r.expr, pick:r.pick, ans:r.ans, tries:r.tries, kind:r.kind||'', why:r.why||'', whyEn:r.whyEn||'' }; }),
+               items:(S.wrongLog||[]).map(function(r){ return { g:r.g, expr:r.expr, pick:r.pick, pickText:r.pickText||'', ans:r.ans, ansText:r.ansText||'', tries:r.tries, kind:r.kind||'', why:r.why||'', whyEn:r.whyEn||'', mis:r.mis||null, hasRaw:!!r.raw }; }),
                open:$('#rev')?$('#rev').classList.contains('open'):null,
                title:$('#revTitle')?$('#revTitle').textContent:'',
                rows:$('#revList')?$('#revList').children.length:0,
-               whyRows:$('#revList')?$('#revList').querySelectorAll('.rvwhy').length:0 };
+               whyRows:$('#revList')?$('#revList').querySelectorAll('.rvwhy').length:0,
+               misRows:$('#revList')?$('#revList').querySelectorAll('.rvmis').length:0,
+               firstMis:$('#revList')&&$('#revList').querySelector('.rvmis')?$('#revList').querySelector('.rvmis').textContent:'' };
     },
-    /* v45 검수용: 지금 뜬 오답 해설 카드 상태 */
+    /* v45 검수용: 지금 뜬 오답 해설 카드 상태 (+ v46 오개념 진단 줄) */
     whyTip:function(){
-      var el=$('#gateTip'), gt=el?el.querySelector('.gtTxt'):null;
-      return { on:!!(el&&el.classList.contains('on')), why:!!(el&&el.classList.contains('why')), text:gt?gt.textContent:'' };
+      var el=$('#gateTip'), gt=el?el.querySelector('.gtTxt'):null, gm=$('#gtMis');
+      return { on:!!(el&&el.classList.contains('on')), why:!!(el&&el.classList.contains('why')), text:gt?gt.textContent:'',
+               mis:gm?gm.textContent:'', misOn:!!(gm&&gm.style.display!=='none'&&gm.textContent) };
     },
     homeReview:function(){
       var box=$('#homeRevList');
       return { n:box?box.querySelectorAll('.rvi').length:0, whyRows:box?box.querySelectorAll('.rvwhy').length:0,
-               firstWhy:box&&box.querySelector('.rvwhy')?box.querySelector('.rvwhy').textContent:'' };
+               misRows:box?box.querySelectorAll('.rvmis').length:0,
+               firstWhy:box&&box.querySelector('.rvwhy')?box.querySelector('.rvwhy').textContent:'',
+               firstMis:box&&box.querySelector('.rvmis')?box.querySelector('.rvmis').textContent:'' };
     },
     sfx:function(){
       return { mid:!!Snd.cheerBuf.mid, big:!!Snd.cheerBuf.big, req:JSON.parse(JSON.stringify(Snd.cheerReq)),
@@ -15633,6 +16783,32 @@ function init(){
     },
     hap:function(){ return { patterns:HAP_PATTERNS, labels:HAP_INFO }; },
     test:selfTest,
+    /* ── v46 검수용: 오개념 저격 · 학습지 PDF ── */
+    misSample:function(kind,level,n){
+      var o=[], i, j, p;
+      for(i=0;i<(n||3);i++){
+        p=PG.make(kind||'add', level||'mid');
+        var row={ kind:p.kind, expr:PG.toHTML(p.tokens), ans:PG.ratText(p.ans), choices:[], mis:[] };
+        for(j=0;j<p.choices.length;j++){
+          row.choices.push(PG.ratText(p.choices[j]));
+          row.mis.push(p.mis[j]?{ko:p.mis[j].ko,en:p.mis[j].en,ok:false}:{ok:true});
+        }
+        o.push(row);
+      }
+      return o;
+    },
+    pdfBuild:function(mode, kind, level){
+      var r, v;
+      if(mode==='drill') r=WSP.buildDrill(kind||CFG.kind, level||CFG.level);
+      else if(mode==='wrongLog') r=WSP.buildWrong(S.wrongLog||[], kind||CFG.kind, level||CFG.level);
+      else { v=loadLastReview(); r=WSP.buildWrong((v&&v.items)||[], kind||(v&&v.kind)||CFG.kind, level||(v&&v.level)||CFG.level); }
+      return { len:r.bytes.length, pages:r.pages, filename:r.filename, meta:r.meta };
+    },
+    pdfB64:function(){ return WSP.lastB64(); },
+    pdfPage:function(i){ return WSP.lastPage(i||0); },
+    pdfMeta:function(){ return WSP.meta(); },
+    pdfDeliver:function(){ return WSP.deliverLast(); },
+    pdfAction:function(mode,opts){ return WSP.action(mode,opts||{}); },
     setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60') return false; CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
     setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
