@@ -2986,7 +2986,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -4157,7 +4157,54 @@ function koTradInfoOf(cn, trad){
   const rev = (typeof STROKE_CMP_CN !== 'undefined') ? STROKE_CMP_CN[trad] : null;   /* 중국 번체(飲) → 한국 정자(飮) */
   if (rev && rev.kr) return { t: rev.kr, differs: rev.kr !== cn, note: rev.note || '', warn: rev.warn || '' };
   const d = STROKE_CMP[trad];
-  return { t: trad, differs: true, note: d ? (d.note || '') : '', warn: d ? (d.warn || '') : '' };
+  if (d){
+    /* R31-03 — STROKE_CMP[trad].note 는 '한국 정자 trad ↔ 중국 번체(d.cn)'의 차이 설명이다.
+       화면이 비교하는 대상이 중국 간체(cn)이고 d.cn 과 다르면(爲↔為 / 간체 为) 그 문구를 그대로 쓰면
+       '한국 정자 爲 12획 · 중국 간체 为 4획' 아래에 '(획수는 같아요)'가 붙는다.
+       이때는 획수 비교를 cn 기준으로 새로 만들고, d.cn(중국 번체) 비교는 참고로만 덧붙인다. */
+    const cnTrad = d.cn || trad;
+    if (cnTrad !== cn){
+      return { t: trad, differs: true, note: '', warn: d.warn || '', auxNote: d.note || '', cnTrad: cnTrad, tradN: d.n || 0 };
+    }
+    return { t: trad, differs: true, note: d.note || '', warn: d.warn || '' };
+  }
+  return { t: trad, differs: true, note: '', warn: '' };
+}
+/* R31-03 — HSK 화면이 실제로 비교하는 두 획수(한국 정자 ko.t ↔ 중국 간체 cn)로 안내문을 만든다.
+   한국 정자와 중국 번체(ko.cnTrad)의 차이 설명이 따로 있으면 '참고'로 대상을 밝혀 붙인다. */
+function koAutoNoteFor(ko, cn, cnN, cnt){
+  if (!ko || !ko.differs) return '';
+  cnt = cnt || strokeCountsOf(ko.t);
+  const hShow = cnt.h || cnt.kr || 0;
+  const sameN = !!(hShow && cnN && hShow === cnN);
+  let note = '한국 한자 정자 ' + ko.t + (hShow ? ' ' + hShow + '획' : '') + ' · 중국 간체 ' + cn + (cnN ? ' ' + cnN + '획' : '') +
+    (sameN ? ' — 자형은 다르고 획수는 같아요.' : ' — 자형·획수가 달라요.');
+  if (ko.cnTrad && ko.cnTrad !== cn){
+    const ac = strokeCountsOf(ko.cnTrad);
+    const an = ac.cn || ac.h || ac.kr || ko.tradN || 0;
+    let base = String(ko.auxNote || '').replace(/\s*\(획수는 같아요\)\s*\.?/g, '.').trim();
+    let aux = '한국 정자 ' + ko.t + '와 중국 번체 ' + ko.cnTrad + (an ? '(' + an + '획)' : '') + '는 ' + (base || '자형이 달라요.');
+    if (an && hShow && an === hShow) aux += ' 둘 다 ' + an + '획이에요.';
+    note += ' ' + aux;
+  }
+  return note;
+}
+/* R31-03 — 안내문에 적힌 획수가 지금 화면의 수치(한국 정자 hShow · 중국 간체 cnN)와 어긋나는지 */
+function koNoteMismatch(note, hShow, cnN){
+  if (!note) return true;
+  if (hShow && cnN && hShow !== cnN && /(획수는 같아요|획수가 같아요|같은 획수)/.test(note)) return true;
+  if (hShow && cnN && hShow === cnN && /^한국 한자 정자 /.test(note) && /획수가 달라요/.test(note)) return true;
+  const m = note.match(/한국 정자\s+(\d+)획\s*·\s*중국 (?:표준|번체)\s*(\d+)획/);
+  if (m && !/중국 간체/.test(note)){
+    if (String(hShow) !== m[1] || String(cnN) !== m[2]) return true;
+  }
+  if (m && /중국 간체\s+(\d+)획/.test(note)){
+    const mi = note.match(/중국 간체\s+(\d+)획/);
+    if (String(hShow) !== m[1] || String(cnN) !== mi[1]) return true;
+  }
+  const m2 = note.match(/한국 (?:한자 )?정자\s+(\d+)획\s*·\s*중국 간체\s+(\d+)획/);
+  if (m2 && (String(hShow) !== m2[1] || String(cnN) !== m2[2])) return true;
+  return false;
 }
 function koInfoOf(cn, word, wi){
   if (!cn) return { t: '', differs: false, note: '', warn: '' };
@@ -4178,7 +4225,7 @@ function koInfoOf(cn, word, wi){
       const e = STROKE_CMP_CN[t];
       return { t: e.kr, differs: true, note: e.note || '', warn: e.warn || '' };
     }
-    return { t: t, differs: true, note: '', warn: '' };
+    return koTradInfoOf(cn, t);
   }
   return { t: cn, differs: false, note: '', warn: '' };
 }
@@ -4254,12 +4301,8 @@ function strokeResolve(ch, lang, ctx, opt){
       } else {
         kind = 'glyph';
         note = ko.note || '';
-        if (!note){
-          const showH = koCnt && (koCnt.h || koCnt.kr);
-          const sameN = !!(showH && cnN && showH === cnN);
-          note = '한국 한자 정자 ' + ko.t + (showH ? ' ' + showH + '획' : '') + ' · 중국 간체 ' + ch + (cnN ? ' ' + cnN + '획' : '') +
-            (sameN ? ' — 자형은 다르고 획수는 같아요.' : ' — 자형·획 순서가 달라요.');
-        }
+        const showH = koCnt && (koCnt.h || koCnt.kr) || 0;
+        if (!note || koNoteMismatch(note, showH, cnN)) note = koAutoNoteFor(ko, ch, cnN, koCnt) || note;
         warn = ko.warn || '';
       }
     } else if (info){
@@ -4293,14 +4336,14 @@ function strokeResolve(ch, lang, ctx, opt){
                note: (ko.note ? ko.note + ' ' : '') + '이 앱에는 한국 자형 ' + t + '의 획순 자료가 아직 없어 한국·중국 두 탭 모두 같은 자료(' + tKr.s.length + '획)로 보여 줘요.',
                warn: '', lang: lang, ctx: ctx, counts: { kr: tCnt.kr, cn: cnN, h: tCnt.h }, info: tInfo, sameData: true };
     }
-    let note = ko.note || '';
-    if (tInfo && tInfo.note && note.indexOf(tInfo.note) === -1) note = note ? note + ' ' + tInfo.note : tInfo.note;
-    if (!note){
-      const hShow = tCnt.h || tCnt.kr;
-      const sameN = !!(hShow && cnN && hShow === cnN);
-      note = '한국 한자 정자 ' + t + (hShow ? ' ' + hShow + '획' : '') + ' · 중국 간체 ' + ch + (cnN ? ' ' + cnN + '획' : '') +
-        (sameN ? ' — 자형은 다르고 획수는 같아요.' : ' — 자형·획수가 달라요.');
-    }
+    const hShow = tCnt.h || tCnt.kr || 0;
+    const autoNote = koAutoNoteFor(ko, ch, cnN, tCnt);
+    let custom = ko.note || '';
+    if (tInfo && tInfo.note && custom.indexOf(tInfo.note) === -1) custom = custom ? custom + ' ' + tInfo.note : tInfo.note;
+    /* R31-03 — 간체와 다른 자형(ch≠t)인데 '같은 자형인데 획 순서만 다르다'는 옛 안내는 화면의 간체와 어긋난다 */
+    if (ch !== t && /같은 자형/.test(custom)) custom = '';
+    /* R31-03 — 안내문의 획수가 화면의 한국 정자·중국 간체 수치와 어긋나면(예: 爲 12 ↔ 为 4 인데 '획수는 같아요') 실제 수치로 다시 만든다 */
+    let note = (!custom || koNoteMismatch(custom, hShow, cnN)) ? (autoNote || custom) : custom;
     let warn = ko.warn || '';
     if (tInfo && tInfo.warn && tCnt.kr !== tCnt.h) warn = warn || tInfo.warn;
     return { D: tKr, dispCh: t, origCh: ch, koCh: t, kind: 'glyph', note: note, warn: warn, lang: lang, ctx: ctx,
@@ -4641,7 +4684,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-20 v31 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-20 v32 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -8493,12 +8536,55 @@ function examBadge(k) { return store.get('hj.exam2.badge.' + k, ''); }
    이어 풀 수 있게 한다. 최근 1건만 담고(다른 시험을 나가면 덮어쓴다),
    날짜로 자동 삭제하지 않으며 제출하거나 '새로 시작'을 고를 때만 지운다. */
 const EXAM_PEND_KEY = 'hj.exam2.pending';
+/* R31-01 — 같은 시험을 여러 탭에서 열어도 이전 탭 저장이 최신 저장본을 덮어쓰지 않게 한다.
+   · attemptId: 시험 시도마다 하나 (이어 풀기는 같은 ID를 잇는다)
+   · rev: 저장할 때마다 1씩 커지는 차수 — 저장 전에 저장소의 rev와 대조해 더 오래된 탭의 저장을 막는다
+   · submitted: 제출 완료 표시(같은 attemptId는 1회만 기록) — done 레지스트리에도 남긴다 */
+const EXAM_DONE_KEY = 'hj.exam2.done';
+const EXAM_LOCK_KEY = 'hj.exam2.lock';
+const EXAM_TAB_ID = 'tab-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+function examNewId(){ return 'att-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+function examRawPend(){ return store.get(EXAM_PEND_KEY, null); }
+function examRawDone(){ const d = store.get(EXAM_DONE_KEY, {}); return (d && typeof d === 'object') ? d : {}; }
+function examIsDone(id){
+  if (!id) return false;
+  if (examRawDone()[id]) return true;
+  const p = examRawPend();
+  return !!(p && p.attemptId === id && p.submitted);
+}
+/* 저장소 읽기-비교-쓰기 사이에 다른 탭이 끼어들지 않게 짧은 잠금을 잡는다(같은 토큰을 되읽어 확인) */
+function examLockAcquire(){
+  try {
+    const cur = store.get(EXAM_LOCK_KEY, null);
+    if (cur && cur.t && cur.exp > Date.now() && String(cur.t).indexOf(EXAM_TAB_ID + ':') !== 0) return null;
+    const tok = EXAM_TAB_ID + ':' + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem(EXAM_LOCK_KEY, JSON.stringify({ t: tok, exp: Date.now() + 1500 }));
+    const back = store.get(EXAM_LOCK_KEY, null);
+    return (back && back.t === tok) ? tok : null;
+  } catch (e) { return null; }
+}
+function examLockRelease(tok){
+  if (!tok) return;
+  try { const cur = store.get(EXAM_LOCK_KEY, null); if (cur && cur.t === tok) localStorage.removeItem(EXAM_LOCK_KEY); } catch (e) {}
+}
+function examMarkStale(st, reason){
+  if (!st || st.submitted) return;
+  if (st.stale && st.staleReason === reason) return;
+  st.stale = true; st.staleReason = reason;
+  try {
+    toast((reason === 'submitted' || reason === 'done')
+      ? '다른 탭에서 이미 제출한 시험이에요. 이 탭은 더 이상 저장하지 않아요.'
+      : (reason === 'replaced' ? '다른 탭에서 새 시험을 시작했어요. 이 탭은 더 이상 저장하지 않아요.'
+        : '다른 탭에서 이 시험의 최신 답안을 저장했어요. 이 탭은 더 이상 저장하지 않아요.'));
+  } catch (e) {}
+}
 function examPendClear(){
   try { localStorage.removeItem(EXAM_PEND_KEY); } catch (e) {}
 }
 function examPendAny(){
   const v = store.get(EXAM_PEND_KEY, null);
-  if (!v || !v.savedAt || !v.qs || !v.qs.length || !v.ans) return null;
+  if (!v || v.submitted || !v.savedAt || !v.qs || !v.qs.length || !v.ans) return null;
+  if (v.attemptId && examIsDone(v.attemptId)) return null;   /* R31-01 — 이미 제출한 시도는 이어 풀기로 보여 주지 않는다 */
   return v;
 }
 function examPendGet(kind, level){
@@ -8507,22 +8593,46 @@ function examPendGet(kind, level){
   /* 담아 둔 시험이 지금 고른 시험과 같을 때만 이어 풀기로 보여 준다 */
   return (v.kind === kind && String(v.level) === String(level)) ? v : null;
 }
-function examPendSet(){
+function examPendSet(opts){
   const st = HJE.st;
   if (!st || st.submitted) return false;
-  /* 손글씨 그림은 용량이 커서 예산(약 400KB) 안에서만 담는다 */
-  let budget = 400000;
-  const draw = {};
-  Object.keys(st.draw || {}).forEach((k) => {
-    const v = st.draw[k];
-    if (typeof v === 'string' && v.length < budget) { draw[k] = v; budget -= v.length; }
-  });
-  const rec = {
-    v: 1, kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice,
-    qs: st.qs, ans: st.ans, i: st.i, leftMs: exLeft(), savedAt: Date.now(),
-    plays: st.plays || {}, autoSeen: st.autoSeen || {}, typed: st.typed || {}, draw: draw
-  };
-  try { localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec)); return true; } catch (e) { return false; }
+  if (st.stale) return false;
+  if (!st.attemptId) st.attemptId = examNewId();
+  if (typeof st.rev !== 'number') st.rev = 0;
+  const fresh = !!(opts && opts.fresh);
+  const tok = examLockAcquire();
+  if (!tok) return false;
+  try {
+    const cur = examRawPend();
+    if (!fresh){
+      if (examRawDone()[st.attemptId]) { examMarkStale(st, 'done'); return false; }
+      if (cur && cur.submitted) { examMarkStale(st, 'submitted'); return false; }
+      if (!cur || cur.attemptId !== st.attemptId) { examMarkStale(st, 'replaced'); return false; }
+      if ((cur.rev || 0) > (st.rev || 0)) { examMarkStale(st, 'newer'); return false; }
+    }
+    /* 손글씨 그림은 용량이 커서 예산(약 400KB) 안에서만 담는다 */
+    let budget = 400000;
+    const draw = {};
+    Object.keys(st.draw || {}).forEach((k) => {
+      const v = st.draw[k];
+      if (typeof v === 'string' && v.length < budget) { draw[k] = v; budget -= v.length; }
+    });
+    const baseRev = Math.max(st.rev || 0, (cur && cur.attemptId === st.attemptId) ? (cur.rev || 0) : 0);
+    const rec = {
+      v: 2, attemptId: st.attemptId, rev: baseRev + 1, tab: EXAM_TAB_ID, submitted: false,
+      kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice,
+      qs: st.qs, ans: st.ans, i: st.i, leftMs: exLeft(), savedAt: Date.now(),
+      plays: st.plays || {}, autoSeen: st.autoSeen || {}, typed: st.typed || {}, draft: st.draft || {}, draw: draw
+    };
+    localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec));
+    const back = examRawPend();
+    if (!back || back.attemptId !== st.attemptId || back.rev !== rec.rev || back.submitted){
+      examMarkStale(st, 'newer'); return false;
+    }
+    st.rev = rec.rev;
+    return true;
+  } catch (e) { return false; }
+  finally { examLockRelease(tok); }
 }
 /* R30-02 — 답·입력·필기가 잦게 바뀌어도 저장은 잠시 뒤 한 번으로 묶는다 */
 let __exPendT = 0;
@@ -8535,7 +8645,8 @@ function examPendVerify(){
   const st = HJE.st;
   if (!st || st.submitted) return true;
   const v = store.get(EXAM_PEND_KEY, null);
-  return !!(v && v.savedAt && v.qs && v.qs.length === st.qs.length && v.ans && v.ans.length === st.ans.length && v.i === st.i);
+  return !!(v && !v.submitted && v.attemptId === st.attemptId && v.rev === st.rev && v.savedAt && v.qs &&
+    v.qs.length === st.qs.length && v.ans && v.ans.length === st.ans.length && v.i === st.i);
 }
 function examActive(){ return !!(HJE.st && !HJE.st.submitted); }
 /* R30-02 — 새 버전 안내의 '새로고침'처럼 화면을 갱신하기 전에 부른다.
@@ -8544,6 +8655,11 @@ function examSaveBeforeReload(){
   const st = HJE.st;
   if (!st || st.submitted) return true;
   if (__exPendT){ try { clearTimeout(__exPendT); } catch (e) {} __exPendT = 0; }
+  if (st.stale){
+    /* R31-01 — 이 탭은 더 이상 쓰지 않지만, 저장소에 최신 저장본(또는 제출 기록)이 있으면 새로고침해도 안전하다 */
+    if (examPendAny() || examIsDone(st.attemptId)) return true;
+    return false;
+  }
   const ok = examPendSet();
   return !!(ok && examPendVerify());
 }
@@ -8551,20 +8667,44 @@ function examSaveBeforeReload(){
 window.addEventListener('pagehide', () => { if (examActive()) examPendSet(); });
 window.addEventListener('beforeunload', () => { if (examActive()) examPendSet(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && examActive()) examPendSet(); });
+/* R31-01 — 다른 탭의 저장·제출을 실시간으로 보고 이전 탭의 저장·제출을 막는다 */
+window.addEventListener('storage', (e) => {
+  const st = HJE.st;
+  if (!st || st.submitted) return;
+  try {
+    if (e.key === EXAM_PEND_KEY || e.key === null){
+      const v = examRawPend();
+      if (!v){ examMarkStale(st, examIsDone(st.attemptId) ? 'submitted' : 'replaced'); return; }
+      if (v.attemptId !== st.attemptId){ examMarkStale(st, 'replaced'); return; }
+      if (v.submitted){ examMarkStale(st, 'submitted'); return; }
+      if ((v.rev || 0) > (st.rev || 0)){ examMarkStale(st, 'newer'); return; }
+    } else if (e.key === EXAM_DONE_KEY){
+      if (examRawDone()[st.attemptId]) examMarkStale(st, 'submitted');
+    }
+  } catch (err) {}
+});
 function examResume(rec){
   if (!rec) return;
+  /* R31-01 — 누르는 순간 저장소를 다시 확인한다: 이미 제출됐거나 다른 시도로 바뀌었으면 재개하지 않는다 */
+  if (rec.submitted || (rec.attemptId && examIsDone(rec.attemptId))){ toast('이미 제출한 시험이에요.'); examSetup(); return; }
+  const cur = examRawPend();
+  if (rec.attemptId && (!cur || cur.attemptId !== rec.attemptId)){ toast('다른 탭에서 시험이 바뀌었어요. 다시 확인해 주세요.'); examSetup(); return; }
+  if (cur && cur.attemptId === rec.attemptId && (cur.rev || 0) > (rec.rev || 0)) rec = cur;
   const info = rec.kind === 'hanja' ? HJ_LEVELS[rec.level] : HSK_LEVELS[parseInt(rec.level, 10)];
   if (!info) return;
   HJE.tab = rec.kind === 'hanja' ? 'hanja' : 'hsk';
   HJE.lv = rec.level;
   HJE.mode = rec.mode || 'pbt';
   HJE.practice = !!rec.practice;
+  const legacy = !rec.attemptId;   /* v31 이전 저장본 — 새 시도 ID를 붙여 한 번만 옮긴다 */
   HJE.st = {
+    attemptId: rec.attemptId || examNewId(), rev: rec.rev || 0, stale: false,
     kind: rec.kind, level: rec.level, info: info, qs: rec.qs, ans: rec.ans,
     i: Math.max(0, Math.min(rec.i || 0, rec.qs.length - 1)),
     endAt: Date.now() + Math.max(5000, rec.leftMs || 0),
     submitted: false, mode: rec.mode || 'pbt', practice: !!rec.practice,
-    plays: rec.plays || {}, autoSeen: rec.autoSeen || {}, typed: rec.typed || {}, draw: rec.draw || {}
+    plays: rec.plays || {}, autoSeen: rec.autoSeen || {}, typed: Object.assign({}, rec.typed || {}),
+    draft: rec.draft ? Object.assign({}, rec.draft) : null, draw: rec.draw || {}
   };
   if (HJE.timer) clearInterval(HJE.timer);
   HJE.timer = setInterval(exTick, 1000);
@@ -8575,7 +8715,8 @@ function examResume(rec){
   document.body.classList.add('train-open');
   exRender();
   __navSync();
-  if (typeof examPendSet === 'function') examPendSet();   /* 이어 풀기 기준 시각·남은 시간을 새로 저장 */
+  /* R30-02 — 이어 풀기 기준 시각·남은 시간을 새로 저장. R31-01 — 옛 저장본은 새 attemptId로 옮긴다 */
+  if (typeof examPendSet === 'function') examPendSet({ fresh: legacy });
   toast('이어 풀기 — 남은 시간부터 이어서 풀어요.');
 }
 /* HS-05: 시험 중 이탈은 확인을 거친다 */
@@ -8592,11 +8733,12 @@ function trRequestClose(){
       try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
       $('#exStay').addEventListener('click', () => { box.innerHTML = ''; box.dataset.confirm = ''; });
       $('#exLeave').addEventListener('click', () => {
-        examPendSet();
+        const saved = examPendSet();
         box.innerHTML = ''; box.dataset.confirm = '';
         HJE.st = null;
         trClose();
-        toast('답안을 담아 뒀어요 — 같은 시험으로 들어오면 이어서 풀 수 있어요.');
+        toast(saved ? '답안을 담아 뒀어요 — 같은 시험으로 들어오면 이어서 풀 수 있어요.'
+          : '다른 탭에서 시험이 바뀌어 이 탭의 답안은 저장하지 않았어요.');
       });
       return;
     }
@@ -8721,17 +8863,18 @@ function examStart() {
   const qs = isH ? buildHanjaExam(lv) : buildHskExam(parseInt(lv, 10));
   examPendClear();   /* 새로 시작하면 담아 둔 답안은 버린다 */
   HJE.st = {
+    attemptId: examNewId(), rev: 0, stale: false,
     kind: isH ? 'hanja' : 'hsk', level: lv, info: info, qs: qs, ans: qs.map(() => null),
     i: 0, endAt: Date.now() + info.min * 60000, submitted: false, mode: HJE.mode,
     practice: !!HJE.practice,
-    /* 문항별 상태 — 듣기 재생 횟수·자동 재생 여부·쓴 글씨·입력한 병음 (이동해도 유지) */
-    plays: {}, autoSeen: {}, draw: {}, typed: {}
+    /* 문항별 상태 — 듣기 재생 횟수·자동 재생 여부·쓴 글씨·입력한 병음·병음 초안 (이동해도 유지) */
+    plays: {}, autoSeen: {}, draw: {}, typed: {}, draft: {}
   };
   if (HJE.timer) clearInterval(HJE.timer);
   HJE.timer = setInterval(exTick, 1000);
   touchStreak();
   exRender();
-  examPendSet();   /* R30-02 — 시작 직후 새로고침해도 이어 풀 수 있게 바로 한 번 담아 둔다 */
+  examPendSet({ fresh: true });   /* R30-02 — 시작 직후 새로고침해도 이어 풀 수 있게 바로 한 번 담아 둔다(R31-01 새 시도 ID) */
 }
 function exLeft() {
   const st = HJE.st;
@@ -8973,6 +9116,7 @@ function exBindPyWrite(q) {
   const cur = st.ans[st.i] || null;
   const pool = hskPool(parseInt(st.level, 10));
   st.typed = st.typed || {};
+  st.draft = st.draft || {};   /* R31-02 — 확정 답과 별도로 입력 중인 병음 초안 */
   const HINT_TYPING = '같은 병음의 한자 중에서 골라요. 성조 숫자(예: ji4)를 넣으면 성조까지 맞춰요.';
   const HINT_BASE = '알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요(ji4처럼 쓰면 성조까지 맞춰요).';
   let drawnFor = null, shown = 12;
@@ -9013,6 +9157,7 @@ function exBindPyWrite(q) {
     box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
       const picked = btn.dataset.word;
       const idx = q.options.findIndex((o) => o.label === picked);
+      st.draft[st.i] = inp.value;
       st.typed[st.i] = inp.value;
       /* R29-02: 문항 보기 4개 밖의 후보도 고른 그대로 저장한다(채점·해설은 label 글자 기준) */
       exAnswered(q, idx >= 0 ? idx : null, { label: picked, typed: inp.value });
@@ -9023,6 +9168,7 @@ function exBindPyWrite(q) {
   /* HS-06: 'change'가 blur 순간 후보 DOM을 갈아 끼워 첫 탭이 사라졌다 —
      값이 실제로 바뀔 때만 다시 그리고 change 리스너는 두지 않는다. */
   const onType = () => {
+    st.draft[st.i] = inp.value;   /* R31-02 — 빈 문자열까지 최신 초안으로 보존 */
     st.typed[st.i] = inp.value;
     examPendSoon();   /* R30-02 — 입력한 병음도 새로고침 뒤에 남는다 */
     hint.textContent = HINT_TYPING;
@@ -9038,9 +9184,16 @@ function exBindPyWrite(q) {
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
   const show = $('#exPyShow');
   if (show) show.addEventListener('click', () => { shown = 12; draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
-  /* 이동해 돌아와도 입력·선택이 그대로 남는다 */
-  const keep = (cur && cur.typed) || st.typed[st.i] || '';
-  if (keep) { inp.value = keep; onType(); }
+  /* 이동해 돌아와도 입력·선택이 그대로 남는다. R31-02 — 확정 답과 별도로 입력 중인 병음 초안(draft)을
+     빈 문자열까지 포함해 그대로 보존한다(확정 뒤 다시 고쳐 입력한 초안이 확정 때의 병음으로 돌아가지 않게). */
+  const hasOwn = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+  let keep;
+  if (hasOwn(st.draft, st.i)) keep = st.draft[st.i];
+  else if (hasOwn(st.typed, st.i)) keep = st.typed[st.i];
+  else keep = (cur && cur.typed) || '';
+  inp.value = keep || '';
+  if (inp.value) onType();
+  else if (hint) hint.textContent = HINT_BASE;
 }
 function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
@@ -9175,14 +9328,69 @@ function exScore() {
   });
   return res;
 }
+/* R31-01 — 같은 시도 ID(attemptId)는 한 번만 제출·기록한다. 잠금 안에서 done 레지스트리와 저장본을 대조하고
+   pending 레코드를 submitted 표시로 남겨 다른 탭·새로고침이 '이미 제출'임을 알 수 있게 한다. */
+function examClaimSubmit(st){
+  if (!st || !st.attemptId) return { ok: false, why: 'noid' };
+  const tok = examLockAcquire();
+  if (!tok) return { ok: false, why: 'busy' };
+  try {
+    const done = examRawDone();
+    const cur = examRawPend();
+    if (done[st.attemptId] || (cur && cur.attemptId === st.attemptId && cur.submitted)) return { ok: false, why: 'done' };
+    if (st.stale) return { ok: false, why: st.staleReason || 'stale' };
+    if (cur && cur.attemptId !== st.attemptId) return { ok: false, why: 'replaced' };
+    if (cur && (cur.rev || 0) > (st.rev || 0)) return { ok: false, why: 'newer' };
+    done[st.attemptId] = { at: Date.now(), kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice };
+    const ids = Object.keys(done);
+    if (ids.length > 30){
+      ids.sort((a, b) => (done[b].at || 0) - (done[a].at || 0));
+      const keep = {}; ids.slice(0, 30).forEach((k) => { keep[k] = done[k]; });
+      Object.keys(done).forEach((k) => { if (!keep[k]) delete done[k]; });
+    }
+    localStorage.setItem(EXAM_DONE_KEY, JSON.stringify(done));
+    /* 저장본은 지우지 않고 submitted 표시로 남긴다 — 다른 탭·새로고침이 '이미 제출된 시도'임을 알 수 있게 */
+    const tomb = (cur && cur.attemptId === st.attemptId) ? cur : {
+      v: 2, attemptId: st.attemptId, kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice
+    };
+    const rec = {};
+    Object.keys(tomb).forEach((k) => { rec[k] = tomb[k]; });
+    rec.submitted = true; rec.submittedAt = Date.now(); rec.savedAt = Date.now(); rec.tab = EXAM_TAB_ID;
+    rec.rev = Math.max((cur && cur.attemptId === st.attemptId) ? (cur.rev || 0) : 0, st.rev || 0) + 1;
+    localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec));
+    st.rev = rec.rev;
+    return { ok: true };
+  } catch (e) { return { ok: false, why: 'error' }; }
+  finally { examLockRelease(tok); }
+}
+function examBlockedSubmitNotice(st, why){
+  const already = (why === 'done' || why === 'submitted');
+  const msg = already ? '이미 다른 탭에서 제출한 시험이에요. 새 기록은 남기지 않았어요.'
+    : (why === 'replaced' ? '다른 탭에서 새 시험을 시작해 이 시험은 제출할 수 없어요.'
+      : (why === 'busy' ? '저장소가 잠시 바빠요. 잠깐 뒤 다시 제출해 주세요.'
+        : '다른 탭에서 이 시험의 답안을 고쳐 이 탭에서는 제출할 수 없어요. 새로고침해 최신 답안을 이어서 풀어 주세요.'));
+  try { toast(msg); } catch (e) {}
+  try {
+    if (why === 'busy') return;
+    if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
+    const box = $('#exSheet');
+    if (box){
+      box.innerHTML = '<div class="exsheetbox"><b>' + (already ? '이미 제출한 시험이에요' : '다른 탭에서 바뀐 시험이에요') + '</b>' +
+        '<p>' + esc(msg) + '</p><div class="btns"><button id="exStaleBack">모의고사로 돌아가기</button></div></div>';
+      const b = $('#exStaleBack');
+      if (b) b.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
+    }
+  } catch (e) {}
+}
 function exSubmit(auto) {
   const st = HJE.st;
   if (!st || st.submitted) return;
+  const claim = examClaimSubmit(st);
+  if (!claim.ok){ examBlockedSubmitNotice(st, claim.why); return; }
   st.submitted = true;
   st.usedMs = Math.max(0, Date.now() - (st.endAt - st.info.min * 60000));
   if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
   if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
-  examPendClear();   /* 제출했으면 담아 둔 답안은 지운다 */
   const res = exScore();
   const n = st.qs.length;
   const isH = st.kind === 'hanja';
@@ -9499,7 +9707,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-20 v31 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-20 v32 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -9690,6 +9898,7 @@ window.__hanjaApp = {
   examPyHtml: exPyWriteHtml, examWriteHtml: exWriteHtml, pyPlain: pyPlain, hunEum: hunEum,
   pyCandidateScore: pyCandidateScore, pyWordSyls: pyWordSyls, pyWordVariants: pyWordVariants, pyGroupSyllables: pyGroupSyllables,
   examPendSet: examPendSet, examPendSoon: examPendSoon, examPendVerify: examPendVerify, examActive: examActive, examSaveBeforeReload: examSaveBeforeReload,
+  examIsDone: examIsDone, examClaimSubmit: examClaimSubmit, examRawPend: examRawPend, examRawDone: examRawDone,
   hk: HK, closeHkPractice: closeHkPractice,
   /* 검증용 — 간체 획수 표와 임시 저장(이어 풀기) */
   simpStrokes: simpStrokes, wordStrokes: wordStrokes, examPendGet: examPendGet, examResume: examResume,
@@ -9704,6 +9913,7 @@ window.__hanjaApp = {
   loadStrokeKrData: loadStrokeKrData, loadStrokeAll: loadStrokeAll, strokeKrDataFor: strokeKrDataFor, strokeInfoOf: strokeInfoOf,
   strokeResolve: strokeResolve, strokeCountsOf: strokeCountsOf, strokeKindBadge: strokeKindBadge,
   strokePlay: strokePlay, strokeStop: strokeStop, strokeAnimHtml: strokeAnimHtml, koInfoOf: koInfoOf, hskWordOf: hskWordOf, koCharOfCtx: koCharOfCtx,
+  koTradInfoOf: koTradInfoOf, koAutoNoteFor: koAutoNoteFor, koNoteMismatch: koNoteMismatch,
   strokeLeadHtml: strokeLeadHtml, strokeDiffHtml: strokeDiffHtml,
   strokeGlyphSvg: strokeGlyphSvg, startWriteFor: startWriteFor,
   race: Rt,
