@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cat Hangul">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Learn Korean Hangul with Kitty the cat — build syllables, trace letters, compare polite and casual phrases, and take a quick quiz.">
+<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 170+ words in 8 topics, graded sentences, dictation, stories and a four-stage quiz.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -659,6 +659,139 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important;transition-duration:.001s !important}
   }
+
+  [hidden]{display:none !important}
+
+  /* ---------------- blocks: course sets ---------------- */
+  .bset{margin-bottom:8px}
+  .bset button{font-size:10.5px;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .setguide{
+    margin:0 0 11px;padding:9px 11px;border-radius:13px;
+    background:var(--mint-soft);border:1px solid var(--mint-line);
+    font-size:10.5px;line-height:1.5;color:var(--ink-2);
+  }
+  .setguide b{display:block;font-size:11px;color:var(--ink);margin-bottom:2px}
+  .word .wexline{margin:5px 0 0;font-size:10.5px;line-height:1.42;color:var(--ink-2)}
+  .word .wexline i{display:block;font-style:normal;color:var(--ink-3);font-size:9.5px;margin-top:1px}
+
+  /* ---------------- learn tab (words / sentences / stories / phrases) ---------------- */
+  .lseg{margin-bottom:12px}
+  .lseg button{font-size:10.5px;padding:8px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wtools{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+  .wtools .wcount{flex:1;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+  .wtools button{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font-family:inherit;font-size:10px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;
+  }
+  .wtools button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+  .wcard{padding:11px 12px 11px;margin-bottom:8px}
+  .wtop{display:flex;align-items:center;gap:9px;min-width:0}
+  .wemoji{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--paper-2);border:1px solid var(--line-2)}
+  .wtx{flex:1;min-width:0}
+  .wtx .wword{display:inline-block;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+  .wtx .wrr{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10.5px;color:var(--persimmon);letter-spacing:.02em;vertical-align:2px}
+  .wtx .wtag{display:inline-block;margin-left:6px;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:5px;padding:1px 5px;vertical-align:2px}
+  .wtx .wmean{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.35;margin-top:2px}
+  .wcard .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:13px;cursor:pointer;color:var(--ink-2)}
+  .wcard .wex{margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .wcard .wex .exspk{float:right;margin-left:6px;width:24px;height:24px;font-size:11px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--persimmon)}
+  .wcard .wexen{margin:2px 0 0;font-size:10.5px;line-height:1.42;color:var(--ink-2)}
+  .wlist.hide .wmean, .wlist.hide .wexen{opacity:0}
+  .wlist.hide .wmean{user-select:none}
+
+  /* sentence cards */
+  .dictcard{padding:12px 13px;margin-bottom:10px}
+  .dictcard b{display:block;font-family:var(--display);font-weight:400;font-size:16px}
+  .dictcard p{margin:4px 0 9px;font-size:11px;line-height:1.45;color:var(--ink-2)}
+  .dictcard .btn{width:100%}
+  .scard{padding:11px 12px;margin-bottom:8px}
+  .shead{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .lvlbadge{font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--persimmon);background:var(--persimmon-soft);border:1px solid var(--persimmon-soft);padding:2px 6px;border-radius:6px}
+  .shead .spk{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
+  .scard .sko{margin:0;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .scard .srr{margin:2px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.4;color:var(--persimmon);letter-spacing:-.01em}
+  .scard .sen{margin:3px 0 0;font-size:11px;line-height:1.42;color:var(--ink-2)}
+
+  /* dictation */
+  .dictcard.game{padding:13px 13px 12px}
+  .dhead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .dhead .dcount{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .dhead .dtitle{flex:1;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .dhead .dclose{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer}
+  .dplay{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;
+    appearance:none;border:1px solid var(--persimmon);background:var(--persimmon-soft);color:var(--persimmon-deep);
+    font-family:inherit;font-size:13px;font-weight:800;border-radius:14px;cursor:pointer;
+  }
+  .dplay:active{transform:scale(.98)}
+  .dhint{margin:8px 0 0;font-size:10.5px;line-height:1.45;color:var(--ink-2);text-align:center}
+  .dslots{display:flex;flex-wrap:wrap;gap:5px;min-height:44px;margin-top:10px;padding:7px;border-radius:12px;border:1.5px dashed var(--line);background:var(--paper-2)}
+  .dslots .ph{font-size:10.5px;color:var(--ink-3);padding:6px 3px}
+  .dword{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:13px;font-weight:700;padding:7px 10px;border-radius:10px;cursor:pointer;line-height:1.2;
+  }
+  .dword:active{transform:scale(.96)}
+  .dbank{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .dbank .dword.used{opacity:.28;pointer-events:none}
+  .dinput{
+    width:100%;margin-top:9px;box-sizing:border-box;appearance:none;
+    border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:14px;font-weight:700;padding:11px 12px;line-height:1.3;
+  }
+  .dinput:focus{outline:2px solid var(--persimmon);outline-offset:1px}
+  .dinput[disabled]{opacity:.7}
+  .dacts{display:flex;gap:6px;margin-top:10px}
+  .dacts .btn{flex:1;padding:11px 8px;font-size:11.5px}
+  .dfb{margin-top:10px;padding:9px 11px;border-radius:12px;font-size:11.5px;font-weight:700;line-height:1.45}
+  .dfb.ok{background:var(--good-bg);border:1px solid var(--good-line);color:var(--good)}
+  .dfb.no{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
+  .dfb .dans{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--ink)}
+  .dfb .dens{display:block;margin-top:1px;font-size:10.5px;color:var(--ink-2)}
+  .dend{text-align:center;padding:16px 12px 12px}
+  .dend b.dbig{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink)}
+  .dend p{margin:6px 0 12px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
+
+  /* stories */
+  .storycard{padding:12px 12px 6px;margin-bottom:10px}
+  .sthead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .sthead .stt{flex:1;min-width:0}
+  .sthead .stt b{display:block;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.15}
+  .sthead .stt span{display:block;font-size:10px;font-weight:700;color:var(--ink-3);margin-top:1px}
+  .sthead .readall{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:10px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .stline{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+  .stline .stx{flex:1;min-width:0}
+  .stline .stx b{display:block;font-size:13.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .stline .stx i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--persimmon);margin-top:1px;letter-spacing:-.01em}
+  .stline .stx span{display:block;font-size:10.5px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+  .stline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
+
+  /* quiz stages */
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 4px;text-align:left}
+  .stagecard{
+    appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:14px;padding:9px 10px;cursor:pointer;font-family:inherit;text-align:left;min-width:0;
+  }
+  .stagecard.on{border-color:var(--persimmon);background:var(--persimmon-soft);box-shadow:0 8px 16px -12px rgba(217,91,63,.9)}
+  .stagecard .sc-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .stagecard .sc-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:12px;background:var(--paper-2);color:var(--ink-2)}
+  .stagecard.on .sc-n{background:var(--persimmon);color:#FFF7EF}
+  .stagecard b{display:block;font-size:12px;font-weight:800;line-height:1.2;min-width:0}
+  .stagecard em{display:block;font-style:normal;font-size:9px;line-height:1.35;color:var(--ink-3);margin-top:3px}
+  .stagecard .sc-best{display:block;font-size:8.5px;font-weight:800;color:var(--persimmon);margin-top:4px;letter-spacing:.02em}
+  .qtip{display:flex;gap:6px;margin-top:7px;padding:8px 10px;border-radius:11px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:10.5px;line-height:1.45;color:var(--ink-2)}
+  .qtip .ti{flex:none}
+  .qprompt .qword.wordbig{font-size:28px;line-height:1.15;font-weight:800}
+  .qprompt .qword.eqline{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:.02em;color:var(--persimmon)}
+  .qprompt .qword.sent{font-size:16px;line-height:1.45}
+  .qprompt .qemoji{flex:1;text-align:center;font-size:64px;line-height:1.15}
+
+  .stat.leaf b .syl{margin-right:2px}
+
+  /* new bento card colors */
+  .rose{background:linear-gradient(150deg,#FF9BB0 0%,#F25C7E 54%,#C9365A 100%)}
+  .ocean{background:linear-gradient(150deg,#5BC6F5 0%,#2B93D8 56%,#1866A8 100%)}
 </style>
 </head>
 <body>
@@ -716,12 +849,12 @@
     </div>
     <div class="sp-gap"></div>
     <div class="sp-bot">
-      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 24 letters, five minutes a day.</p>
+      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, words and sentences, five minutes a day.</p>
       <button type="button" class="sp-cta" id="spStart">
         <span data-i18n="splashStart">Start Learning</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="sp-note" data-i18n="splashNote">Blocks · Tracing · K-Life · Quiz</p>
+      <p class="sp-note" data-i18n="splashNote">Blocks · Words · Sentences · Quiz</p>
     </div>
   </div>
 </div>
@@ -775,8 +908,8 @@
             <span class="s-lb" data-i18n="progStreak">Streak</span>
           </div>
           <div class="stat leaf">
-            <b><span class="syl">가</span><span id="hpChars">0</span><i>/24</i></b>
-            <span class="s-lb" data-i18n="progChars">Letters</span>
+            <b><span class="syl">가</span><span id="hpChars">0</span><i>/40</i></b>
+            <span class="s-lb" data-i18n="progChars">Jamo</span>
           </div>
         </div>
 
@@ -784,27 +917,41 @@
           <button type="button" class="bcard wide coral" data-mode="blocks">
             <span class="wm" aria-hidden="true">가</span>
             <span class="seal" aria-hidden="true">가</span>
-            <span class="bt"><b data-i18n="mBlocks">Hangul Block Lab</b><i data-i18n="mBlocksSub">Build every syllable</i></span>
+            <span class="bt"><b data-i18n="mBlocks">Hangul Block Lab</b><i data-i18n="mBlocksSub">Basic → double · compound → batchim</i></span>
             <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <div class="brow">
             <button type="button" class="bcard jade" data-mode="write">
               <span class="wm" aria-hidden="true">나</span>
               <span class="seal" aria-hidden="true">나</span>
-              <span class="bt"><b data-i18n="mWrite">Finger Tracing</b><i data-i18n="mWriteSub">Trace all 24 letters</i></span>
+              <span class="bt"><b data-i18n="mWrite">Finger Tracing</b><i data-i18n="mWriteSub">Trace all 40 jamo</i></span>
               <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </button>
-            <button type="button" class="bcard gold" data-mode="phrases">
+            <button type="button" class="bcard gold" data-mode="learn" data-sub="words">
+              <span class="wm" aria-hidden="true">단</span>
+              <span class="seal" aria-hidden="true">단</span>
+              <span class="bt"><b data-i18n="mWords">Word Garden</b><i data-i18n="mWordsSub">Words by 8 topics</i></span>
+              <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </div>
+          <div class="brow">
+            <button type="button" class="bcard rose" data-mode="learn" data-sub="sents">
+              <span class="wm" aria-hidden="true">문</span>
+              <span class="seal" aria-hidden="true">문</span>
+              <span class="bt"><b data-i18n="mSents">Sentence &amp; Story</b><i data-i18n="mSentsSub">Sentences · dictation</i></span>
+              <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <button type="button" class="bcard ocean" data-mode="learn" data-sub="phrases">
               <span class="wm" aria-hidden="true">다</span>
               <span class="seal" aria-hidden="true">다</span>
-              <span class="bt"><b data-i18n="mPhrases">K-Life Phrases</b><i data-i18n="mPhrasesSub">Polite &amp; casual, 30 pairs</i></span>
+              <span class="bt"><b data-i18n="mPhrases">K-Life Phrases</b><i data-i18n="mPhrasesSub">Polite &amp; casual, 40 pairs</i></span>
               <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </button>
           </div>
           <button type="button" class="bcard wide ink2" data-mode="quiz">
             <span class="wm" aria-hidden="true">라</span>
             <span class="seal" aria-hidden="true">라</span>
-            <span class="bt"><b data-i18n="mQuiz">Sound &amp; Word Quiz</b><i data-i18n="mQuizSub">Ten quick questions</i></span>
+            <span class="bt"><b data-i18n="mQuiz">Stage Quiz</b><i data-i18n="mQuizSub">4 stages · 10 questions each</i></span>
             <span class="speed" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
@@ -814,13 +961,19 @@
           <span class="orb"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2l8 4.8-8 4.8z"/></svg></span>
           <span data-i18n="ctaStart">Start today's Hangul</span>
           <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="hint" id="ctaHint">0 / 24</span>
+          <span class="hint" id="ctaHint">0 / 40</span>
         </button>
       </div>
     </section>
 
     <!-- ================= BLOCKS ================= -->
     <section class="view" id="view-blocks" aria-label="Syllable blocks" hidden>
+      <div class="segmented bset" id="bSet">
+        <button type="button" data-set="1" class="on" data-i18n="bSet1">1 · Basic</button>
+        <button type="button" data-set="2" data-i18n="bSet2">2 · Double &amp; compound</button>
+        <button type="button" data-set="3" data-i18n="bSet3">3 · Batchim + clusters</button>
+      </div>
+      <div class="setguide" id="bGuide"></div>
       <div class="stage card">
         <div class="sylbox notranslate" translate="no">
           <div class="syl" id="sylBig">가</div>
@@ -842,6 +995,7 @@
           <div class="wtx">
             <b id="wordText">가다</b>
             <em><span id="wordRom">gada</span> · <span id="wordMean">to go</span></em>
+            <p class="wexline" id="wordEx" hidden></p>
           </div>
           <button class="spk" type="button" id="wordSpeak" aria-label="Hear the example word">🔊</button>
         </div>
@@ -893,18 +1047,51 @@
       </div>
     </section>
 
-    <!-- ================= PHRASES ================= -->
-    <section class="view" id="view-phrases" aria-label="Korean phrases" hidden>
-      <div class="filters" id="phraseFilters"></div>
-      <div id="phraseList"></div>
+    <!-- ================= LEARN (words · sentences · stories · K-Life) ================= -->
+    <section class="view" id="view-learn" aria-label="Learn words and sentences" hidden>
+      <div class="segmented lseg" id="learnSeg">
+        <button type="button" data-sub="words" class="on" data-i18n="lWords">Words</button>
+        <button type="button" data-sub="sents" data-i18n="lSents">Sentences</button>
+        <button type="button" data-sub="stories" data-i18n="lStories">Stories</button>
+        <button type="button" data-sub="phrases" data-i18n="lPhrases">K-Life</button>
+      </div>
+
+      <div id="learn-words">
+        <div class="wtools"><span class="wcount" id="wCount"></span><button type="button" id="wHideBtn">Hide meanings</button></div>
+        <div class="filters" id="wordFilters"></div>
+        <div class="wlist" id="wordList"></div>
+      </div>
+
+      <div id="learn-sents" hidden>
+        <div id="sentBrowse">
+          <div class="dictcard card">
+            <b data-i18n="dictTitle">Dictation</b>
+            <p data-i18n="dictIntro">Listen to a sentence and write it down — or tap the words in order. Ten sentences per round.</p>
+            <button class="btn primary grow" type="button" id="dictStartBtn" data-i18n="dictStart">Start dictation (10)</button>
+          </div>
+          <div class="filters" id="sentFilters"></div>
+          <div id="sentList"></div>
+        </div>
+        <div class="dictcard card game" id="dictation" hidden></div>
+      </div>
+
+      <div id="learn-stories" hidden>
+        <div id="storyList"></div>
+      </div>
+
+      <div id="learn-phrases" hidden>
+        <div class="filters" id="phraseFilters"></div>
+        <div id="phraseList"></div>
+      </div>
     </section>
 
     <!-- ================= QUIZ ================= -->
     <section class="view" id="view-quiz" aria-label="Quiz" hidden>
       <div class="qstart card" id="qStart">
         <svg class="bigcat" aria-hidden="true"><use href="#munji"/></svg>
-        <h2 data-i18n="quizTitle">Ten quick questions</h2>
-        <p data-i18n="quizIntro">Match sounds to Hangul blocks and phrases to their meaning. Kitty keeps score.</p>
+        <h2 data-i18n="quizTitle">Stage Quiz</h2>
+        <p data-i18n="quizIntro">Pick a stage — ten questions each, with a friendly tip after every answer. Kitty keeps score.</p>
+        <div class="stages" id="qStages"></div>
         <div class="qmeta">
           <span><b>10</b> <span data-i18n="questions">questions</span></span>
           <span><span data-i18n="best">best</span> <b id="qBestMeta">–</b></span>
@@ -923,11 +1110,13 @@
           <div class="qtype" id="qType">SOUND → HANGUL</div>
           <div class="qprompt">
             <div class="qword" id="qWord">gam</div>
+            <div class="qemoji" id="qEmoji" hidden>🐱</div>
             <button class="speakbtn" type="button" id="qSpeak" hidden><span class="sp">🔊</span></button>
           </div>
           <p class="qsub" id="qSub"></p>
           <div class="opts" id="qOpts"></div>
           <div class="fb" id="qFb" hidden></div>
+          <div class="qtip" id="qTip" hidden><span class="ti" aria-hidden="true">💡</span><span id="qTipText"></span></div>
           <div class="qnext">
             <button class="btn primary grow" type="button" id="qNextBtn" hidden data-i18n="next">Next</button>
           </div>
@@ -943,6 +1132,7 @@
           <div id="qReviewList"></div>
         </div>
         <div class="qnext">
+          <button class="btn ghost" type="button" id="qNextStageBtn" hidden data-i18n="nextStage">Next stage →</button>
           <button class="btn primary grow" type="button" id="qAgainBtn" data-i18n="playAgain">Play again</button>
         </div>
       </div>
@@ -955,7 +1145,7 @@
     <button type="button" data-tab="home" class="on" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" fill="currentColor"/><path d="M4 10.4L12 3.7l8 6.7V19a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.7 20.9v-5.3h4.6v5.3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tx" data-i18n="tabHome">Home</span></button>
     <button type="button" data-tab="blocks"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect class="f" x="3.4" y="12.8" width="7.8" height="7.8" rx="1.9" fill="currentColor"/><rect x="3.4" y="12.8" width="7.8" height="7.8" rx="1.9" stroke="currentColor" stroke-width="1.7"/><rect class="f" x="12.8" y="3.4" width="7.8" height="7.8" rx="1.9" fill="currentColor"/><rect x="12.8" y="3.4" width="7.8" height="7.8" rx="1.9" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 16.9h7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".6"/></svg></span><span class="tx" data-i18n="tabBlocks">Blocks</span></button>
     <button type="button" data-tab="write"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" fill="currentColor"/><path d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.9 6.5l2.6 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tx" data-i18n="tabWrite">Write</span></button>
-    <button type="button" data-tab="phrases"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M5.8 4.4h12.4a2.8 2.8 0 0 1 2.8 2.8v7.2a2.8 2.8 0 0 1-2.8 2.8h-6.3L7.1 20.6v-3.4H5.8A2.8 2.8 0 0 1 3 14.4V7.2a2.8 2.8 0 0 1 2.8-2.8z" fill="currentColor"/><path d="M5.8 4.4h12.4a2.8 2.8 0 0 1 2.8 2.8v7.2a2.8 2.8 0 0 1-2.8 2.8h-6.3L7.1 20.6v-3.4H5.8A2.8 2.8 0 0 1 3 14.4V7.2a2.8 2.8 0 0 1 2.8-2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 10.4h.01M12 10.4h.01M15.5 10.4h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="tx" data-i18n="tabPhrases">K-Life</span></button>
+    <button type="button" data-tab="learn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="f" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z" fill="currentColor"/><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 8h2.5M7 12h2.5M14.5 8H17M14.5 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></svg></span><span class="tx" data-i18n="tabLearn">Learn</span></button>
     <button type="button" data-tab="quiz"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle class="f" cx="12" cy="12" r="8.5" fill="currentColor"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><span class="tx" data-i18n="tabQuiz">Quiz</span></button>
   </div>
 </nav>
@@ -981,6 +1171,9 @@
     for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
     return b;
   };
+  var esc = function (s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
 
   /* =========================================================
      Language
@@ -988,94 +1181,150 @@
   var I18N = {
     en: {
       tagline: 'Hangul with a cat',
-      tabHome: 'Home', tabBlocks: 'Blocks', tabWrite: 'Write', tabPhrases: 'K-Life', tabQuiz: 'Quiz',
+      tabHome: 'Home', tabBlocks: 'Blocks', tabWrite: 'Write', tabLearn: 'Learn', tabQuiz: 'Quiz',
       homeKicker: 'Your Hangul den',
       homeTitle1: 'Learn Hangul', homeTitle2: 'with Kitty',
       homeSub: 'Small steps, warm paws — pick a room to begin.',
       homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Kitty pads along with you.',
       splashKick: '가 · 나 · 다 · First steps in Hangul',
-      splashSub: 'Learn Hangul with Kitty the cat — 24 letters, five minutes a day.',
+      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, words and sentences, five minutes a day.',
       splashStart: 'Start Learning',
-      splashNote: 'Blocks · Tracing · K-Life · Quiz',
+      splashNote: 'Blocks · Words · Sentences · Quiz',
       ctaStart: "Start today's Hangul",
-      progScore: 'Best score', progStreak: 'Streak', progChars: 'Letters', charUnit: 'letters',
-      mBlocks: 'Hangul Block Lab', mBlocksSub: 'Build every syllable',
-      mWrite: 'Finger Tracing', mWriteSub: 'Trace all 24 letters',
-      mPhrases: 'K-Life Phrases', mPhrasesSub: 'Polite & casual, 30 pairs',
-      mQuiz: 'Sound & Word Quiz', mQuizSub: 'Ten quick questions',
+      progScore: 'Best score', progStreak: 'Streak', progChars: 'Jamo', charUnit: 'jamo',
+      mBlocks: 'Hangul Block Lab', mBlocksSub: 'Basic → double · compound → batchim',
+      mWrite: 'Finger Tracing', mWriteSub: 'Trace all 40 jamo',
+      mWords: 'Word Garden', mWordsSub: 'Words by 8 topics',
+      mSents: 'Sentence & Story', mSentsSub: 'Sentences · dictation',
+      mPhrases: 'K-Life Phrases', mPhrasesSub: 'Polite & casual, 40 pairs',
+      mQuiz: 'Stage Quiz', mQuizSub: '4 stages · 10 questions each',
       hear: 'Hear', hearIt: 'Hear it', clear: 'Clear', done: 'Done!',
-      soundLabel: 'S O U N D', consonantOne: 'consonant', vowelOne: 'vowel',
+      soundLabel: 'S O U N D', consonantOne: 'consonant', vowelOne: 'vowel', doubleOne: 'double consonant', compoundOne: 'compound vowel',
       first: 'first', vowel: 'vowel', final: 'final',
       consonants: 'Consonants', vowels: 'Vowels', finalSound: 'Final consonant',
       optional: 'optional', pickOne: 'tap to build',
       traceCue: 'Trace over the dotted guide',
-      quizTitle: 'Ten quick questions',
-      quizIntro: 'Match sounds to Hangul blocks and phrases to their meaning. Kitty keeps score.',
+      bSet1: '1 · Basic', bSet2: '2 · Double & compound', bSet3: '3 · Batchim + clusters',
+      bGuide1: '<b>Step 1 — Basic jamo</b>Every syllable fits in a square: first sound (초성) + vowel (중성) + an optional final (받침). Tap the chips and watch the block change.',
+      bGuide2: '<b>Step 2 — Double consonants & compound vowels</b>Double consonants (ㄲ ㄸ ㅃ ㅆ ㅉ) are said tight and sharp. Compound vowels are two vowels gliding together: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ.',
+      bGuide3: '<b>Step 3 — Batchim & double batchim</b>A final consonant (받침) rests at the bottom. Many simplify to one of seven sounds — k, n, t, l, m, p, ng. In a double batchim only one sound stays: 닭 sounds dak, 값 sounds gap. Tap any final to see its tip.',
+      quizTitle: 'Stage Quiz',
+      quizIntro: 'Pick a stage — ten questions each, with a friendly tip after every answer. Kitty keeps score.',
       questions: 'questions', best: 'best', streakLabel: 'streak',
       startQuiz: 'Start the quiz', next: 'Next', score: 'score',
-      reviewTitle: 'Review your misses', playAgain: 'Play again', seeResult: 'See result',
+      reviewTitle: 'Review your misses', playAgain: 'Play again', seeResult: 'See result', nextStage: 'Next stage →',
       noSpeech: 'Speech is not available in this browser.',
-      noWord: 'No dictionary word for this block yet — add a final sound or pick another vowel.',
+      noWord: 'No example word for this block yet — add a final sound or try another vowel, meow.',
       polite: 'Polite · 존댓말', casual: 'Casual · 반말',
       fAll: 'All', fGreet: 'Greetings', fFood: 'Food & Café', fShop: 'Shopping', fDrama: 'K-Drama',
       strokes: function (n) { return n + (n === 1 ? ' stroke' : ' strokes') + ' · follow the numbers'; },
       qSound: 'SOUND → HANGUL', qPhrase: 'MEANING → PHRASE', qBack: 'KOREAN → MEANING',
+      qBuild: 'JAMO → SYLLABLE', qVForm: 'VOWEL BUILDING', qFinal: 'BATCHIM SOUND', qPic: 'PICTURE → WORD',
+      qW2M: 'KOREAN → MEANING', qM2W: 'MEANING → KOREAN', qBlank: 'FILL THE BLANK',
       qSubSound: 'Which block sounds like this?',
       qSubPhrase: 'Which polite Korean phrase means this?',
       qSubBack: 'What does this phrase mean?',
+      qSubBuild: 'Which syllable do these jamo make?',
+      qSubVForm: 'Which vowel do these make together?',
+      qSubFinal: 'What sound does this batchim make at the end?',
+      qSubPic: 'Which Korean word is this?',
+      qSubW2M: 'What does this Korean word mean?',
+      qSubM2W: 'Which Korean word means this?',
+      qSubBlank: 'Which word fits in the blank?',
       correct: 'Correct — nice ear, meow!',
       wrongIs: function (ans) { return 'Not quite. The answer is '; },
       drawFirst: 'Draw something first, meow — follow the numbers!',
       niceTrace: function (ch) { return 'Beautiful ' + ch + '! Your paw-writing is getting neat.'; },
       quizQ: 'Question', of: 'of',
-      endHigh: ['Kitty is impressed. You read Hangul like a local!', 'Purr-fect. Kitty rolls over for you.'],      endMid: ['Good work! A few more rounds and it will stick.', 'Kitty nods slowly. Solid run!'],
+      endHigh: ['Kitty is impressed. You read Hangul like a local!', 'Purr-fect. Kitty rolls over for you.'],
+      endMid: ['Good work! A few more rounds and it will stick.', 'Kitty nods slowly. Solid run!'],
       endTitleHigh: 'Purr-fect!', endTitleMid: 'Well done!', endTitleLow: 'Good start!',
       endLow: ['Every try teaches your ear something. Kitty believes in you!', 'Start with the Blocks tab, then come back — you have got this.'],
       munjiHome: ['Welcome home, meow!', 'Pick a room — every one teaches something.'],
       munjiBlocks: ["Let's build Korean syllables, meow!", 'Tap a first sound, a vowel, and maybe a final.', 'Try ㄱ + ㅏ + ㅁ — that makes 감, a persimmon!'],
       munjiWrite: ['Trace the dotted letter with your finger.', 'Follow the numbers — order matters!', 'Slow and round beats fast and scribbly.'],
-      munjiPhrases: ['Same meaning, two moods: polite and casual.', 'Tap 🔊 to hear how it really sounds.', 'Use polite with strangers, casual with close friends.'],
-      munjiQuiz: ['Ten questions. Kitty is watching quietly.', 'No timer — take your time, meow.', 'Wrong answers come back in the review.']
+      munjiLearn: ['Words, sentences and stories — one paw at a time.', 'Tap 🔊 to hear every word and sentence.', 'K-Life compares polite and casual phrases.'],
+      munjiQuiz: ['Four stages, ten questions each. Kitty is watching quietly.', 'No timer — take your time, meow.', 'A friendly tip follows every answer.'],
+      st1: 'First Steps', st1s: 'Basic jamo & first words',
+      st2: 'Jamo Power', st2s: 'Double consonants, compound vowels & batchim',
+      st3: 'Word Garden', st3s: 'Words from all 8 topics',
+      st4: 'Sentences & K-Life', st4s: 'Sentence blanks & polite–casual phrases',
+      lWords: 'Words', lSents: 'Sentences', lStories: 'Stories', lPhrases: 'K-Life',
+      wAll: 'All',
+      wcAnimal: 'Animals', wcFood: 'Food', wcNature: 'Nature', wcSchool: 'School',
+      wcFeel: 'Feelings', wcAction: 'Actions', wcPeople: 'People', wcLife: 'Everyday',
+      wHide: 'Hide meanings', wShow: 'Show meanings',
+      wCount: function (n) { return n + ' words'; },
+      dictTitle: 'Dictation', dictIntro: 'Listen to a sentence and write it down — or tap the words in order. Ten sentences per round.',
+      dictStart: 'Start dictation (10)',
+      dictPlay: '🔊 Play again', dictHint: 'Listen, then type the sentence — or tap its words in order below.',
+      dictInput: 'Type what you hear (optional)',
+      dictBank: 'or tap the words in order',
+      dictCheck: 'Check', dictShow: 'Show answer', dictNext: 'Next', dictClose: 'Close',
+      dictCorrect: 'Perfect! Every word is right.',
+      dictWrong: 'Not quite. Listen once more, then check the answer.',
+      dictAnswer: 'Answer',
+      dictDone: 'Dictation complete!',
+      dictDoneLine: function (c, t) { return 'You got ' + c + ' of ' + t + ' sentences right.'; },
+      dictAgain: 'Try again',
+      storyReadAll: '🔊 Read all',
+      sentCount: function (n) { return n + ' sentences'; },
+      sl1: 'L1 · Short', sl2: 'L2 · Everyday', sl3: 'L3 · Longer'
     },
     ko: {
       tagline: '고양이와 한글',
-      tabHome: '홈', tabBlocks: '블록', tabWrite: '쓰기', tabPhrases: 'K생활', tabQuiz: '퀴즈',
+      tabHome: '홈', tabBlocks: '블록', tabWrite: '쓰기', tabLearn: '배움', tabQuiz: '퀴즈',
       homeKicker: '나의 한글방',
       homeTitle1: '야옹이와 함께', homeTitle2: '한글 배우기',
       homeSub: '한 칸씩 천천히 — 들어갈 방을 골라요.',
       homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 야옹이가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 야옹이도 따라와요.',
       splashKick: '가 · 나 · 다 · 한글 첫걸음',
-      splashSub: '고양이 야옹이와 함께 — 하루 5분이면 24자 충분해요.',
+      splashSub: '고양이 야옹이와 함께 — 40자, 단어와 문장을 하루 5분이면 충분해요.',
       splashStart: '학습 시작하기',
-      splashNote: '블록 · 따라쓰기 · K생활 · 퀴즈',
+      splashNote: '블록 · 단어 · 문장 · 퀴즈',
       ctaStart: '오늘의 한글 시작',
-      progScore: '최고 점수', progStreak: '연속', progChars: '익힌 글자', charUnit: '자',
-      mBlocks: '한글 블록 연구소', mBlocksSub: '자음 · 모음 · 받침',
-      mWrite: '손가락 따라쓰기', mWriteSub: '24자, 획 순서대로',
-      mPhrases: 'K생활 문장', mPhrasesSub: '존댓말·반말 30쌍',
-      mQuiz: '소리·단어 퀴즈', mQuizSub: '10문제 도전',
+      progScore: '최고 점수', progStreak: '연속', progChars: '익힌 자모', charUnit: '자',
+      mBlocks: '한글 블록 연구소', mBlocksSub: '기본 → 쌍자음·복모음 → 받침',
+      mWrite: '손가락 따라쓰기', mWriteSub: '40자, 획 순서대로',
+      mWords: '단어 정원', mWordsSub: '8가지 주제별 단어',
+      mSents: '문장·이야기', mSentsSub: '문장 48 · 받아쓰기',
+      mPhrases: 'K생활 문장', mPhrasesSub: '존댓말·반말 40쌍',
+      mQuiz: '단계별 퀴즈', mQuizSub: '4단계 · 단계마다 10문제',
       hear: '듣기', hearIt: '발음 듣기', clear: '지우기', done: '다 썼어요!',
-      soundLabel: '소리', consonantOne: '자음', vowelOne: '모음',
+      soundLabel: '소리', consonantOne: '자음', vowelOne: '모음', doubleOne: '쌍자음', compoundOne: '복모음',
       first: '첫소리', vowel: '모음', final: '받침',
       consonants: '자음', vowels: '모음', finalSound: '받침',
       optional: '선택', pickOne: '눌러서 조합',
       traceCue: '점선 위를 따라 써 보세요',
-      quizTitle: '10문제 퀵 퀴즈',
-      quizIntro: '소리와 한글 블록, 문장과 뜻을 짝지어 보세요. 야옹이가 점수를 세요.',
+      bSet1: '1 · 기본 자모', bSet2: '2 · 쌍자음·복모음', bSet3: '3 · 받침·겹받침',
+      bGuide1: '<b>1단계 — 기본 자모</b>한 음절은 네모 칸 안에 첫소리(초성) + 모음(중성) + 받침(선택)이 모여 만들어져요. 칩을 눌러 블록이 바뀌는 걸 보세요.',
+      bGuide2: '<b>2단계 — 쌍자음과 복모음</b>쌍자음(ㄲ ㄸ ㅃ ㅆ ㅉ)은 더 단단하고 날카롭게 소리 내요. 복모음은 두 모음이 미끄러지듯 이어져요: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ.',
+      bGuide3: '<b>3단계 — 받침과 겹받침</b>받침은 아래에 놓이는 자음이에요. 대부분 일곱 대표 소리(k, n, t, l, m, p, ng) 중 하나로 단순해지고, 겹받침은 둘 중 하나만 남아요. 닭은 닥, 값은 갑처럼 들려요. 받침 칩을 눌러 팁을 확인해 보세요.',
+      quizTitle: '단계별 퀴즈',
+      quizIntro: '단계를 고르고 10문제씩 풀어 보세요. 답을 고르면 친절한 팁이 함께 나와요. 야옹이가 점수를 세요.',
       questions: '문제', best: '최고', streakLabel: '연속',
       startQuiz: '퀴즈 시작', next: '다음', score: '점수',
-      reviewTitle: '틀린 문제 다시 보기', playAgain: '다시 하기', seeResult: '결과 보기',
+      reviewTitle: '틀린 문제 다시 보기', playAgain: '다시 하기', seeResult: '결과 보기', nextStage: '다음 단계 →',
       noSpeech: '이 브라우저에서는 음성 재생을 쓸 수 없어요.',
-      noWord: '이 블록에 맞는 단어가 아직 없어요. 받침을 붙이거나 다른 모음을 골라 보세요.',
+      noWord: '이 블록에 맞는 예시 단어가 아직 없어요. 받침을 붙이거나 다른 모음을 골라 보세요.',
       polite: '존댓말', casual: '반말',
       fAll: '전체', fGreet: '인사', fFood: '음식·카페', fShop: '쇼핑', fDrama: 'K-드라마',
       strokes: function (n) { return n + '획 · 번호 순서대로'; },
       qSound: '소리 → 한글', qPhrase: '뜻 → 문장', qBack: '한글 → 뜻',
+      qBuild: '자모 → 음절', qVForm: '모음 만들기', qFinal: '받침 소리', qPic: '그림 → 단어',
+      qW2M: '단어 → 뜻', qM2W: '뜻 → 단어', qBlank: '빈칸 채우기',
       qSubSound: '이 소리와 같은 블록은?',
       qSubPhrase: '이 뜻의 존댓말 문장은?',
       qSubBack: '이 문장의 뜻은?',
+      qSubBuild: '이 자모가 합쳐지면 어떤 음절이 될까요?',
+      qSubVForm: '두 모음이 합쳐지면 어떤 모음이 될까요?',
+      qSubFinal: '이 받침은 끝에서 어떤 소리가 날까요?',
+      qSubPic: '이 그림에 맞는 한글 단어는?',
+      qSubW2M: '이 한글 단어의 뜻은?',
+      qSubM2W: '이 뜻에 맞는 한글 단어는?',
+      qSubBlank: '빈칸에 들어갈 단어는?',
       correct: '정답! 야옹이가 기뻐해요 🐾',
       wrongIs: function (ans) { return '아쉬워요. 정답은 '; },
       drawFirst: '먼저 따라 써 보세요, 야옹 — 번호 순서대로!',
@@ -1088,8 +1337,33 @@
       munjiHome: ['어서 와요, 야옹!', '오늘은 어느 방부터 갈까요?', '야옹이가 문 앞에서 기다리고 있어요.'],
       munjiBlocks: ['한글 음절을 만들어 봐요, 야옹!', '첫소리, 모음, 받침을 하나씩 골라 보세요.', 'ㄱ + ㅏ + ㅁ을 누르면 감이 돼요!'],
       munjiWrite: ['점선 글자를 손가락으로 따라 써요.', '번호 순서를 지켜 보세요!', '빠르게보다 천천히 동글동글하게.'],
-      munjiPhrases: ['같은 뜻도 존댓말과 반말이 달라요.', '🔊를 눌러 실제 발음을 들어 보세요.', '낯선 사람에겐 존댓말, 친한 친구에겐 반말.'],
-      munjiQuiz: ['10문제예요. 야옹이가 조용히 지켜봐요.', '시간 제한은 없어요, 천천히!', '틀린 문제는 마지막에 다시 모아 보여줘요.']
+      munjiLearn: ['단어, 문장, 이야기를 한 발짝씩 배워요.', '🔊를 눌러 단어와 문장을 들어 보세요.', 'K생활에서는 존댓말과 반말을 비교해요.'],
+      munjiQuiz: ['4단계, 단계마다 10문제예요. 야옹이가 조용히 지켜봐요.', '시간 제한은 없어요, 천천히!', '답을 고르면 친절한 팁이 이어져요.'],
+      st1: '첫걸음', st1s: '기본 자모와 첫 단어',
+      st2: '자모의 힘', st2s: '쌍자음·복모음·받침',
+      st3: '단어 정원', st3s: '8가지 주제의 단어',
+      st4: '문장·K생활', st4s: '문장 빈칸과 존댓말·반말',
+      lWords: '단어', lSents: '문장', lStories: '이야기', lPhrases: 'K생활',
+      wAll: '전체',
+      wcAnimal: '동물', wcFood: '음식', wcNature: '자연', wcSchool: '학교',
+      wcFeel: '감정', wcAction: '동작', wcPeople: '가족·사람', wcLife: '생활',
+      wHide: '뜻 가리기', wShow: '뜻 보기',
+      wCount: function (n) { return n + '개 단어'; },
+      dictTitle: '받아쓰기', dictIntro: '문장을 듣고 써 보세요. 단어를 순서대로 눌러도 돼요. 한 판에 10문장이에요.',
+      dictStart: '받아쓰기 시작 (10문장)',
+      dictPlay: '🔊 다시 듣기', dictHint: '잘 듣고 직접 입력하거나, 아래 단어를 순서대로 눌러 보세요.',
+      dictInput: '들은 문장을 입력해 보세요 (선택)',
+      dictBank: '또는 단어를 순서대로 누르기',
+      dictCheck: '확인', dictShow: '정답 보기', dictNext: '다음', dictClose: '닫기',
+      dictCorrect: '완벽해요! 모든 단어가 맞았어요.',
+      dictWrong: '아쉬워요. 한 번 더 듣고 정답을 확인해 보세요.',
+      dictAnswer: '정답',
+      dictDone: '받아쓰기 완료!',
+      dictDoneLine: function (c, t) { return t + '문장 중 ' + c + '문장을 맞혔어요.'; },
+      dictAgain: '다시 하기',
+      storyReadAll: '🔊 전체 듣기',
+      sentCount: function (n) { return n + '개 문장'; },
+      sl1: '1단계 · 짧게', sl2: '2단계 · 생활', sl3: '3단계 · 길게'
     }
   };
 
@@ -1102,49 +1376,88 @@
   }
 
   /* =========================================================
-     Hangul data
+     Hangul data — 19 consonants, 21 vowels, 28 finals
      ========================================================= */
   var CONS = [
-    { ch: 'ㄱ', rr: 'g',  s: 'g (soft)',  tip: 'g — soft, between English g and k' },
-    { ch: 'ㄴ', rr: 'n',  s: 'n',         tip: 'n — like n in no' },
-    { ch: 'ㄷ', rr: 'd',  s: 'd (soft)',  tip: 'd — soft, like d in day' },
-    { ch: 'ㄹ', rr: 'r',  s: 'r / l',     tip: 'r/l — tap the roof of your mouth, like a Spanish r' },
-    { ch: 'ㅁ', rr: 'm',  s: 'm',         tip: 'm — lips together, like mom' },
-    { ch: 'ㅂ', rr: 'b',  s: 'b (soft)',  tip: 'b — soft, like b in boy' },
-    { ch: 'ㅅ', rr: 's',  s: 's',         tip: 's — lighter than English s, like see' },
-    { ch: 'ㅇ', rr: '',   s: 'silent',    tip: 'silent at the start — it just holds the vowel' },
-    { ch: 'ㅈ', rr: 'j',  s: 'j',         tip: 'j — like j in jam' },
-    { ch: 'ㅊ', rr: 'ch', s: 'ch',        tip: 'ch — like ch in cheese, with a puff of air' },
-    { ch: 'ㅋ', rr: 'k',  s: 'k',         tip: 'k — like k in key, with a puff of air' },
-    { ch: 'ㅌ', rr: 't',  s: 't',         tip: 't — like t in top, with a puff of air' },
-    { ch: 'ㅍ', rr: 'p',  s: 'p',         tip: 'p — like p in pin, with a puff of air' },
-    { ch: 'ㅎ', rr: 'h',  s: 'h',         tip: 'h — like h in hi, breathy' }
+    { ch: 'ㄱ', rr: 'g',  s: 'g (soft)',  io: 0,  grp: 'basic',  tip: 'g — soft, between English g and k' },
+    { ch: 'ㄲ', rr: 'kk', s: 'tensed g',  io: 1,  grp: 'double', tip: 'kk — a tight, sharp g from the throat, no puff of air, as in 까치 (magpie)' },
+    { ch: 'ㄴ', rr: 'n',  s: 'n',         io: 2,  grp: 'basic',  tip: 'n — like n in no' },
+    { ch: 'ㄷ', rr: 'd',  s: 'd (soft)',  io: 3,  grp: 'basic',  tip: 'd — soft, like d in day' },
+    { ch: 'ㄸ', rr: 'tt', s: 'tensed d',  io: 4,  grp: 'double', tip: 'tt — a tight, sharp d, as in 딸기 (strawberry)' },
+    { ch: 'ㄹ', rr: 'r',  s: 'r / l',     io: 5,  grp: 'basic',  tip: 'r/l — tap the roof of your mouth, like a Spanish r' },
+    { ch: 'ㅁ', rr: 'm',  s: 'm',         io: 6,  grp: 'basic',  tip: 'm — lips together, like mom' },
+    { ch: 'ㅂ', rr: 'b',  s: 'b (soft)',  io: 7,  grp: 'basic',  tip: 'b — soft, like b in boy' },
+    { ch: 'ㅃ', rr: 'pp', s: 'tensed b',  io: 8,  grp: 'double', tip: 'pp — a tight, sharp b with pressed lips, as in 빵 (bread)' },
+    { ch: 'ㅅ', rr: 's',  s: 's',         io: 9,  grp: 'basic',  tip: 's — lighter than English s, like see' },
+    { ch: 'ㅆ', rr: 'ss', s: 'tensed s',  io: 10, grp: 'double', tip: 'ss — a strong, hissing s, as in 씨 (seed)' },
+    { ch: 'ㅇ', rr: '',   s: 'silent',    io: 11, grp: 'basic',  tip: 'silent at the start — it just holds the vowel (and sounds ng at the bottom)' },
+    { ch: 'ㅈ', rr: 'j',  s: 'j',         io: 12, grp: 'basic',  tip: 'j — like j in jam' },
+    { ch: 'ㅉ', rr: 'jj', s: 'tensed j',  io: 13, grp: 'double', tip: 'jj — a tight, sharp j, as in 짜다 (salty)' },
+    { ch: 'ㅊ', rr: 'ch', s: 'ch',        io: 14, grp: 'basic',  tip: 'ch — like ch in cheese, with a puff of air' },
+    { ch: 'ㅋ', rr: 'k',  s: 'k',         io: 15, grp: 'basic',  tip: 'k — like k in key, with a puff of air' },
+    { ch: 'ㅌ', rr: 't',  s: 't',         io: 16, grp: 'basic',  tip: 't — like t in top, with a puff of air' },
+    { ch: 'ㅍ', rr: 'p',  s: 'p',         io: 17, grp: 'basic',  tip: 'p — like p in pin, with a puff of air' },
+    { ch: 'ㅎ', rr: 'h',  s: 'h',         io: 18, grp: 'basic',  tip: 'h — like h in hi, breathy' }
   ];
+
   var VOWELS = [
-    { ch: 'ㅏ', rr: 'a',  s: "'a' as in father", io: 0 },
-    { ch: 'ㅑ', rr: 'ya', s: "'ya' — like yah", io: 2 },
-    { ch: 'ㅓ', rr: 'eo', s: "'eo' — like uh in uh-oh", io: 4 },
-    { ch: 'ㅕ', rr: 'yeo', s: "'yeo' — like yuh", io: 6 },
-    { ch: 'ㅗ', rr: 'o',  s: "'o' — like oh, lips rounded", io: 8 },
-    { ch: 'ㅛ', rr: 'yo', s: "'yo' — like yoh", io: 12 },
-    { ch: 'ㅜ', rr: 'u',  s: "'u' — like oo in food", io: 13 },
-    { ch: 'ㅠ', rr: 'yu', s: "'yu' — like you", io: 17 },
-    { ch: 'ㅡ', rr: 'eu', s: "'eu' — say ee with relaxed lips", io: 18 },
-    { ch: 'ㅣ', rr: 'i',  s: "'i' — like ee in see", io: 20 }
+    { ch: 'ㅏ', rr: 'a',   s: "'a' as in father",                 io: 0,  grp: 'basic',    tip: "'a' as in father" },
+    { ch: 'ㅐ', rr: 'ae',  s: "'ae' as in bed",                   io: 1,  grp: 'compound', form: ['ㅏ', 'ㅣ'], tip: "'ae' — like e in bed. ㅏ + ㅣ glide together (today it sounds almost the same as ㅔ)" },
+    { ch: 'ㅑ', rr: 'ya',  s: "'ya' — like yah",                  io: 2,  grp: 'basic',    tip: "'ya' — like yah" },
+    { ch: 'ㅒ', rr: 'yae', s: "'yae' — like ye in yes",           io: 3,  grp: 'compound', form: ['ㅑ', 'ㅣ'], tip: "'yae' — like ye in yes. ㅑ + ㅣ glide together" },
+    { ch: 'ㅓ', rr: 'eo',  s: "'eo' — like uh in uh-oh",          io: 4,  grp: 'basic',    tip: "'eo' — like uh in uh-oh" },
+    { ch: 'ㅔ', rr: 'e',   s: "'e' — like e in bed",              io: 5,  grp: 'compound', form: ['ㅓ', 'ㅣ'], tip: "'e' — like e in bed, a little shorter than ㅐ. ㅓ + ㅣ glide together" },
+    { ch: 'ㅕ', rr: 'yeo', s: "'yeo' — like yuh",                 io: 6,  grp: 'basic',    tip: "'yeo' — like yuh" },
+    { ch: 'ㅖ', rr: 'ye',  s: "'ye' — like ye in yes",            io: 7,  grp: 'compound', form: ['ㅕ', 'ㅣ'], tip: "'ye' — like ye in yes. ㅕ + ㅣ glide together" },
+    { ch: 'ㅗ', rr: 'o',   s: "'o' — like oh, lips rounded",      io: 8,  grp: 'basic',    tip: "'o' — like oh, lips rounded" },
+    { ch: 'ㅘ', rr: 'wa',  s: "'wa' — like wa in water",          io: 9,  grp: 'compound', form: ['ㅗ', 'ㅏ'], tip: "'wa' — like wa in water. ㅗ + ㅏ glide together" },
+    { ch: 'ㅙ', rr: 'wae', s: "'wae' — like we in wet",           io: 10, grp: 'compound', form: ['ㅗ', 'ㅐ'], tip: "'wae' — like we in wet. ㅗ + ㅐ glide together" },
+    { ch: 'ㅚ', rr: 'oe',  s: "'oe' — like we in wet",            io: 11, grp: 'compound', form: ['ㅗ', 'ㅣ'], tip: "'oe' — like we in wet (close to ㅙ today). ㅗ + ㅣ glide together" },
+    { ch: 'ㅛ', rr: 'yo',  s: "'yo' — like yoh",                  io: 12, grp: 'basic',    tip: "'yo' — like yoh" },
+    { ch: 'ㅜ', rr: 'u',   s: "'u' — like oo in food",            io: 13, grp: 'basic',    tip: "'u' — like oo in food" },
+    { ch: 'ㅝ', rr: 'wo',  s: "'wo' — like wo in woman",          io: 14, grp: 'compound', form: ['ㅜ', 'ㅓ'], tip: "'wo' — like wo in woman. ㅜ + ㅓ glide together" },
+    { ch: 'ㅞ', rr: 'we',  s: "'we' — like we in wet",            io: 15, grp: 'compound', form: ['ㅜ', 'ㅔ'], tip: "'we' — like we in wet. ㅜ + ㅔ glide together" },
+    { ch: 'ㅟ', rr: 'wi',  s: "'wi' — like wee",                  io: 16, grp: 'compound', form: ['ㅜ', 'ㅣ'], tip: "'wi' — like wee. ㅜ + ㅣ glide together" },
+    { ch: 'ㅠ', rr: 'yu',  s: "'yu' — like you",                  io: 17, grp: 'basic',    tip: "'yu' — like you" },
+    { ch: 'ㅡ', rr: 'eu',  s: "'eu' — say ee with relaxed lips",  io: 18, grp: 'basic',    tip: "'eu' — say ee with relaxed lips" },
+    { ch: 'ㅢ', rr: 'ui',  s: "'ui' — eu sliding into i",         io: 19, grp: 'compound', form: ['ㅡ', 'ㅣ'], tip: "'ui' — say eu then slide to i. ㅡ + ㅣ glide together" },
+    { ch: 'ㅣ', rr: 'i',   s: "'i' — like ee in see",             io: 20, grp: 'basic',    tip: "'i' — like ee in see" }
   ];
+
   var FINALS = [
-    { ch: '',  rr: '',   s: 'none', io: 0,  tip: 'no final sound' },
-    { ch: 'ㄱ', rr: 'k',  s: 'k stop', io: 1,  tip: 'final k — stop the sound at the back' },
-    { ch: 'ㄴ', rr: 'n',  s: 'n', io: 4,  tip: 'final n — end on n' },
-    { ch: 'ㄹ', rr: 'l',  s: 'l', io: 8,  tip: 'final l — end on l' },
-    { ch: 'ㅁ', rr: 'm',  s: 'm', io: 16, tip: 'final m — close your lips' },
-    { ch: 'ㅂ', rr: 'p',  s: 'p stop', io: 17, tip: 'final p — close your lips and stop' },
-    { ch: 'ㅇ', rr: 'ng', s: 'ng', io: 21, tip: 'final ng — hum at the back of your mouth' }
+    { ch: '',   rr: '',   s: 'none',  io: 0,  grp: 'none',    tip: 'no final sound' },
+    { ch: 'ㄱ', rr: 'k',  s: 'k stop', io: 1,  grp: 'basic',   tip: 'final k — stop the sound at the back, like the end of book', ex: { w: '국', r: 'guk', m: 'soup' } },
+    { ch: 'ㄲ', rr: 'k',  s: 'k stop', io: 2,  grp: 'simple',  tip: 'final ㄲ sounds like a plain k, as in 밖 (bak, outside)', ex: { w: '밖', r: 'bak', m: 'outside' } },
+    { ch: 'ㄳ', rr: 'k',  s: 'k stop', io: 3,  grp: 'cluster', tip: 'double batchim ㄳ — only the first sound stays: k, as in 넋 (neok, soul)', ex: { w: '넋', r: 'neok', m: 'soul' } },
+    { ch: 'ㄴ', rr: 'n',  s: 'n',      io: 4,  grp: 'basic',   tip: 'final n — end on n, like the end of sun', ex: { w: '눈', r: 'nun', m: 'eye / snow' } },
+    { ch: 'ㄵ', rr: 'n',  s: 'n',      io: 5,  grp: 'cluster', tip: 'double batchim ㄵ — sounds like n, as in 앉다 (an-da, to sit); the ㅈ jumps to the next syllable', ex: { w: '앉다', r: 'an-da', m: 'to sit' } },
+    { ch: 'ㄶ', rr: 'n',  s: 'n',      io: 6,  grp: 'cluster', tip: 'double batchim ㄶ — sounds like n, as in 많다 (man-ta, many); the ㅎ makes the next sound breathy', ex: { w: '많다', r: 'man-ta', m: 'many / much' } },
+    { ch: 'ㄷ', rr: 't',  s: 't stop', io: 7,  grp: 'simple',  tip: 'final ㄷ sounds like t, as in 곧 (got, soon)', ex: { w: '곧', r: 'got', m: 'soon' } },
+    { ch: 'ㄹ', rr: 'l',  s: 'l',      io: 8,  grp: 'basic',   tip: 'final l — end on l, like the end of ball', ex: { w: '달', r: 'dal', m: 'moon' } },
+    { ch: 'ㄺ', rr: 'k',  s: 'k stop', io: 9,  grp: 'cluster', tip: 'double batchim ㄺ — usually sounds like k, as in 닭 (dak, chicken); before ㄱ it reads l: 닭과 (dal-gwa)', ex: { w: '닭', r: 'dak', m: 'chicken' } },
+    { ch: 'ㄻ', rr: 'm',  s: 'm',      io: 10, grp: 'cluster', tip: 'double batchim ㄻ — sounds like m, as in 삶 (sam, life)', ex: { w: '삶', r: 'sam', m: 'life' } },
+    { ch: 'ㄼ', rr: 'l',  s: 'l',      io: 11, grp: 'cluster', tip: 'double batchim ㄼ — sounds like l, as in 여덟 (yeodeol, eight)', ex: { w: '여덟', r: 'yeodeol', m: 'eight' } },
+    { ch: 'ㄽ', rr: 'l',  s: 'l',      io: 12, grp: 'cluster', tip: 'double batchim ㄽ — sounds like l, as in 외곽 (oegwak, outskirts)', ex: { w: '외곽', r: 'oegwak', m: 'outskirts' } },
+    { ch: 'ㄾ', rr: 'l',  s: 'l',      io: 13, grp: 'cluster', tip: 'double batchim ㄾ — sounds like l, as in 핥다 (hal-da, to lick)', ex: { w: '핥다', r: 'hal-da', m: 'to lick' } },
+    { ch: 'ㄿ', rr: 'p',  s: 'p stop', io: 14, grp: 'cluster', tip: 'double batchim ㄿ — sounds like p, as in 읊다 (eup-da, to recite)', ex: { w: '읊다', r: 'eup-da', m: 'to recite' } },
+    { ch: 'ㅀ', rr: 'l',  s: 'l',      io: 15, grp: 'cluster', tip: 'double batchim ㅀ — sounds like l, as in 싫다 (sil-da, to dislike); the ㅎ makes the next sound breathy', ex: { w: '싫다', r: 'sil-da', m: 'to dislike' } },
+    { ch: 'ㅁ', rr: 'm',  s: 'm',      io: 16, grp: 'basic',   tip: 'final m — close your lips, like the end of mom', ex: { w: '밤', r: 'bam', m: 'night' } },
+    { ch: 'ㅂ', rr: 'p',  s: 'p stop', io: 17, grp: 'basic',   tip: 'final p — close your lips and stop, like the end of cup', ex: { w: '밥', r: 'bap', m: 'rice / meal' } },
+    { ch: 'ㅄ', rr: 'p',  s: 'p stop', io: 18, grp: 'cluster', tip: 'double batchim ㅄ — sounds like p, as in 값 (gap, price)', ex: { w: '값', r: 'gap', m: 'price' } },
+    { ch: 'ㅅ', rr: 't',  s: 't stop', io: 19, grp: 'simple',  tip: 'final ㅅ sounds like t, as in 옷 (ot, clothes)', ex: { w: '옷', r: 'ot', m: 'clothes' } },
+    { ch: 'ㅆ', rr: 't',  s: 't stop', io: 20, grp: 'simple',  tip: 'final ㅆ sounds like t, as in 있다 (it-da, to have)', ex: { w: '있다', r: 'it-da', m: 'to have / to exist' } },
+    { ch: 'ㅇ', rr: 'ng', s: 'ng',     io: 21, grp: 'basic',   tip: 'final ng — hum at the back of your mouth, like the end of song', ex: { w: '강', r: 'gang', m: 'river' } },
+    { ch: 'ㅈ', rr: 't',  s: 't stop', io: 22, grp: 'simple',  tip: 'final ㅈ sounds like t, as in 낮 (nat, daytime)', ex: { w: '낮', r: 'nat', m: 'daytime' } },
+    { ch: 'ㅊ', rr: 't',  s: 't stop', io: 23, grp: 'simple',  tip: 'final ㅊ sounds like t, as in 꽃 (kkot, flower)', ex: { w: '꽃', r: 'kkot', m: 'flower' } },
+    { ch: 'ㅋ', rr: 'k',  s: 'k stop', io: 24, grp: 'simple',  tip: 'final ㅋ sounds like k, as in 부엌 (bueok, kitchen)', ex: { w: '부엌', r: 'bueok', m: 'kitchen' } },
+    { ch: 'ㅌ', rr: 't',  s: 't stop', io: 25, grp: 'simple',  tip: 'final ㅌ sounds like t, as in 밭 (bat, field)', ex: { w: '밭', r: 'bat', m: 'field' } },
+    { ch: 'ㅍ', rr: 'p',  s: 'p stop', io: 26, grp: 'simple',  tip: 'final ㅍ sounds like p, as in 잎 (ip, leaf)', ex: { w: '잎', r: 'ip', m: 'leaf' } },
+    { ch: 'ㅎ', rr: 't',  s: 't stop', io: 27, grp: 'simple',  tip: 'final ㅎ sounds like t, as in 좋다 (jo-ta, good); before a vowel it fades away: 좋아요 (jo-a-yo)', ex: { w: '좋다', r: 'jo-ta', m: 'to be good' } }
   ];
 
   var INI_RR = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
   var MED_RR = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
-  var FIN_RR = ['','k','k','k','n','n','n','t','l','l','l','l','l','l','l','l','m','p','p','t','t','ng','t','t','k','t','t','t','t'];
+  var FIN_RR = ['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
 
   function codeOf(syl) { return syl.charCodeAt(0) - 0xAC00; }
   function romanOf(syl) {
@@ -1153,102 +1466,273 @@
     return INI_RR[Math.floor(c / 588)] + MED_RR[Math.floor((c % 588) / 28)] + FIN_RR[c % 28];
   }
 
+  var CONS_BY_IO = {}, VOWEL_BY_IO = {}, FIN_BY_IO = {};
+  CONS.forEach(function (c) { CONS_BY_IO[c.io] = c; });
+  VOWELS.forEach(function (v) { VOWEL_BY_IO[v.io] = v; });
+  FINALS.forEach(function (f) { FIN_BY_IO[f.io] = f; });
+
+  var CONS_BASIC = CONS.filter(function (c) { return c.grp === 'basic'; });
+  var VOW_BASIC = VOWELS.filter(function (v) { return v.grp === 'basic'; });
+  var FIN_BASIC = FINALS.filter(function (f) { return f.grp === 'basic' || f.grp === 'none'; });
+  var VOW_COMPOUND = VOWELS.filter(function (v) { return v.grp === 'compound'; });
+
   /* stroke guides, 0..100 box: array of strokes; ['arc', cx, cy, r] or [[x,y],...] */
   var STROKES = {
     'ㄱ': [[[24,22],[74,22],[74,78]]],
+    'ㄲ': [[[17,22],[44,22],[44,78]], [[56,22],[83,22],[83,78]]],
     'ㄴ': [[[24,20],[24,80],[76,80]]],
     'ㄷ': [[[76,22],[24,22],[24,78],[76,78]]],
+    'ㄸ': [[[41,22],[15,22],[15,78],[41,78]], [[85,22],[59,22],[59,78],[85,78]]],
     'ㄹ': [[[24,20],[72,20],[72,48]], [[72,48],[28,48],[28,76]], [[28,76],[76,76]]],
     'ㅁ': [[[26,22],[26,78]], [[26,22],[74,22],[74,78]], [[26,78],[74,78]]],
     'ㅂ': [[[28,18],[28,82]], [[72,18],[72,82]], [[28,50],[72,50]], [[28,82],[72,82]]],
+    'ㅃ': [[[15,20],[15,82]], [[41,20],[41,82]], [[15,50],[41,50]], [[15,82],[41,82]], [[59,20],[59,82]], [[85,20],[85,82]], [[59,50],[85,50]], [[59,82],[85,82]]],
     'ㅅ': [[[50,16],[24,84]], [[50,16],[76,84]]],
+    'ㅆ': [[[29,18],[11,82]], [[29,18],[45,82]], [[71,18],[55,82]], [[71,18],[89,82]]],
     'ㅇ': [['arc',50,50,29]],
     'ㅈ': [[[20,22],[80,22]], [[50,22],[24,84]], [[50,22],[76,84]]],
+    'ㅉ': [[[10,20],[42,20]], [[26,20],[10,80]], [[26,20],[42,80]], [[58,20],[90,20]], [[74,20],[58,80]], [[74,20],[90,80]]],
     'ㅊ': [[[50,6],[50,17]], [[22,24],[78,24]], [[50,24],[24,84]], [[50,24],[76,84]]],
     'ㅋ': [[[24,20],[74,20],[74,78]], [[32,50],[60,50]]],
     'ㅌ': [[[76,22],[24,22],[24,78],[76,78]], [[24,50],[68,50]]],
     'ㅍ': [[[22,22],[78,22]], [[34,22],[34,80]], [[66,22],[66,80]], [[22,80],[78,80]]],
     'ㅎ': [[[50,12],[50,24]], [[28,32],[72,32]], ['arc',50,62,26]],
     'ㅏ': [[[46,12],[46,88]], [[46,44],[74,44]]],
+    'ㅐ': [[[34,12],[34,88]], [[34,44],[56,44]], [[74,12],[74,88]]],
     'ㅑ': [[[46,12],[46,88]], [[46,32],[72,32]], [[46,56],[72,56]]],
+    'ㅒ': [[[32,12],[32,88]], [[32,32],[54,32]], [[32,56],[54,56]], [[74,12],[74,88]]],
     'ㅓ': [[[26,44],[52,44]], [[52,12],[52,88]]],
+    'ㅔ': [[[24,44],[46,44]], [[46,12],[46,88]], [[76,12],[76,88]]],
     'ㅕ': [[[24,32],[50,32]], [[24,56],[50,56]], [[50,12],[50,88]]],
+    'ㅖ': [[[24,32],[46,32]], [[24,56],[46,56]], [[46,12],[46,88]], [[76,12],[76,88]]],
     'ㅗ': [[[50,44],[50,78]], [[16,78],[84,78]]],
+    'ㅘ': [[[38,52],[38,76]], [[14,76],[62,76]], [[80,12],[80,88]], [[80,44],[96,44]]],
+    'ㅙ': [[[24,50],[24,74]], [[10,74],[42,74]], [[54,14],[54,86]], [[54,44],[68,44]], [[80,12],[80,88]]],
+    'ㅚ': [[[36,50],[36,76]], [[14,76],[58,76]], [[78,12],[78,88]]],
     'ㅛ': [[[36,40],[36,78]], [[64,40],[64,78]], [[16,78],[84,78]]],
     'ㅜ': [[[16,24],[84,24]], [[50,24],[50,70]]],
+    'ㅝ': [[[34,34],[34,60]], [[12,34],[56,34]], [[64,44],[86,44]], [[86,12],[86,88]]],
+    'ㅞ': [[[24,32],[24,58]], [[10,32],[44,32]], [[54,44],[68,44]], [[68,12],[68,88]], [[84,12],[84,88]]],
+    'ㅟ': [[[36,34],[36,62]], [[12,34],[58,34]], [[78,12],[78,88]]],
     'ㅠ': [[[16,24],[84,24]], [[38,24],[38,74]], [[62,24],[62,74]]],
     'ㅡ': [[[16,50],[84,50]]],
+    'ㅢ': [[[12,72],[60,72]], [[76,12],[76,88]]],
     'ㅣ': [[[50,12],[50,88]]]
   };
 
-  var WORDS = [
-    { w: '감', r: 'gam', m: 'persimmon' },
-    { w: '물', r: 'mul', m: 'water' },
-    { w: '밥', r: 'bap', m: 'rice / a meal' },
-    { w: '별', r: 'byeol', m: 'star' },
-    { w: '고양이', r: 'goyangi', m: 'cat' },
-    { w: '가다', r: 'gada', m: 'to go' },
-    { w: '나무', r: 'namu', m: 'tree' },
-    { w: '너', r: 'neo', m: 'you (casual)' },
-    { w: '다리', r: 'dari', m: 'leg / bridge' },
-    { w: '라면', r: 'ramyeon', m: 'instant noodles' },
-    { w: '마음', r: 'maeum', m: 'heart / mind' },
-    { w: '바다', r: 'bada', m: 'sea' },
-    { w: '사과', r: 'sagwa', m: 'apple' },
-    { w: '아기', r: 'agi', m: 'baby' },
-    { w: '자다', r: 'jada', m: 'to sleep' },
-    { w: '차', r: 'cha', m: 'tea' },
-    { w: '카드', r: 'kadeu', m: 'card' },
-    { w: '타다', r: 'tada', m: 'to ride' },
-    { w: '파', r: 'pa', m: 'green onion' },
-    { w: '하다', r: 'hada', m: 'to do' },
-    { w: '하늘', r: 'haneul', m: 'sky' },
-    { w: '한글', r: 'hangeul', m: 'Hangul' },
-    { w: '강', r: 'gang', m: 'river' },
-    { w: '산', r: 'san', m: 'mountain' },
-    { w: '국', r: 'guk', m: 'soup' },
-    { w: '눈', r: 'nun', m: 'eye / snow' },
-    { w: '손', r: 'son', m: 'hand' },
-    { w: '집', r: 'jip', m: 'house' },
-    { w: '밤', r: 'bam', m: 'night' },
-    { w: '달', r: 'dal', m: 'moon' },
-    { w: '해', r: 'hae', m: 'sun' },
-    { w: '책', r: 'chaek', m: 'book' },
-    { w: '개', r: 'gae', m: 'dog' },
-    { w: '새', r: 'sae', m: 'bird' },
-    { w: '배', r: 'bae', m: 'pear / boat' },
-    { w: '모자', r: 'moja', m: 'hat' },
-    { w: '도시', r: 'dosi', m: 'city' },
-    { w: '무', r: 'mu', m: 'radish' },
-    { w: '우유', r: 'uyu', m: 'milk' },
-    { w: '주스', r: 'juseu', m: 'juice' },
-    { w: '이름', r: 'ireum', m: 'name' },
-    { w: '미소', r: 'miso', m: 'smile' },
-    { w: '비', r: 'bi', m: 'rain' },
-    { w: '시간', r: 'sigan', m: 'time' },
-    { w: '지갑', r: 'jigap', m: 'wallet' },
-    { w: '키', r: 'ki', m: 'height / key' },
-    { w: '피', r: 'pi', m: 'blood' },
-    { w: '여기', r: 'yeogi', m: 'here' },
-    { w: '요리', r: 'yori', m: 'cooking' },
-    { w: '유리', r: 'yuri', m: 'glass' },
-    { w: '야구', r: 'yagu', m: 'baseball' },
-    { w: '어머니', r: 'eomeoni', m: 'mother' },
-    { w: '오이', r: 'oi', m: 'cucumber' },
-    { w: '로봇', r: 'robot', m: 'robot' },
-    { w: '크다', r: 'keuda', m: 'to be big' },
-    { w: '드라마', r: 'deurama', m: 'drama' },
-    { w: '기차', r: 'gicha', m: 'train' },
-    { w: '고기', r: 'gogi', m: 'meat' },
-    { w: '나라', r: 'nara', m: 'country' },
-    { w: '머리', r: 'meori', m: 'head / hair' },
-    { w: '사람', r: 'saram', m: 'person' },
-    { w: '학교', r: 'hakgyo', m: 'school' },
-    { w: '친구', r: 'chingu', m: 'friend' },
-    { w: '커피', r: 'keopi', m: 'coffee' },
-    { w: '김치', r: 'gimchi', m: 'kimchi' }
+  /* =========================================================
+     Vocabulary — 8 topics, basic (1) & expanded (2)
+     ========================================================= */
+  var CATS_W = [
+    { key: 'all', label: 'wAll' },
+    { key: 'animal', label: 'wcAnimal' },
+    { key: 'food', label: 'wcFood' },
+    { key: 'nature', label: 'wcNature' },
+    { key: 'school', label: 'wcSchool' },
+    { key: 'feel', label: 'wcFeel' },
+    { key: 'action', label: 'wcAction' },
+    { key: 'people', label: 'wcPeople' },
+    { key: 'life', label: 'wcLife' }
   ];
 
+  var VOCAB = [
+    /* ── 동물 Animals ── */
+    { w: '고양이', r: 'goyangi', m: 'cat', cat: 'animal', lvl: 1, emoji: '🐱', ex: '고양이가 창가에 앉아 있어요.', exEn: 'The cat is sitting by the window.' },
+    { w: '강아지', r: 'gangaji', m: 'puppy', cat: 'animal', lvl: 1, emoji: '🐶', ex: '강아지가 공을 좋아해요.', exEn: 'The puppy likes balls.' },
+    { w: '새', r: 'sae', m: 'bird', cat: 'animal', lvl: 1, emoji: '🐦', ex: '새가 나무 위에서 노래해요.', exEn: 'The bird sings on the tree.' },
+    { w: '물고기', r: 'mulgogi', m: 'fish', cat: 'animal', lvl: 1, emoji: '🐟', ex: '물고기가 물속에서 헤엄쳐요.', exEn: 'The fish swims in the water.' },
+    { w: '토끼', r: 'tokki', m: 'rabbit', cat: 'animal', lvl: 1, emoji: '🐰', ex: '토끼가 당근을 먹어요.', exEn: 'The rabbit eats a carrot.' },
+    { w: '곰', r: 'gom', m: 'bear', cat: 'animal', lvl: 1, emoji: '🐻', ex: '곰은 겨울에 잠을 자요.', exEn: 'The bear sleeps in winter.' },
+    { w: '호랑이', r: 'horangi', m: 'tiger', cat: 'animal', lvl: 1, emoji: '🐯', ex: '호랑이가 산에 살아요.', exEn: 'The tiger lives in the mountains.' },
+    { w: '코끼리', r: 'kokkiri', m: 'elephant', cat: 'animal', lvl: 1, emoji: '🐘', ex: '코끼리는 코가 길어요.', exEn: 'The elephant has a long trunk.' },
+    { w: '원숭이', r: 'wonsungi', m: 'monkey', cat: 'animal', lvl: 1, emoji: '🐵', ex: '원숭이가 바나나를 먹어요.', exEn: 'The monkey eats a banana.' },
+    { w: '말', r: 'mal', m: 'horse', cat: 'animal', lvl: 1, emoji: '🐴', ex: '말이 빠르게 달려요.', exEn: 'The horse runs fast.' },
+    { w: '돼지', r: 'dwaeji', m: 'pig', cat: 'animal', lvl: 2, emoji: '🐷', ex: '돼지가 진흙에서 놀아요.', exEn: 'The pig plays in the mud.' },
+    { w: '소', r: 'so', m: 'cow', cat: 'animal', lvl: 2, emoji: '🐮', ex: '소가 풀을 먹어요.', exEn: 'The cow eats grass.' },
+    { w: '양', r: 'yang', m: 'sheep', cat: 'animal', lvl: 2, emoji: '🐑', ex: '양이 산에서 풀을 뜯어요.', exEn: 'The sheep grazes on the mountain.' },
+    { w: '오리', r: 'ori', m: 'duck', cat: 'animal', lvl: 2, emoji: '🦆', ex: '오리가 물에 들어가요.', exEn: 'The duck goes into the water.' },
+    { w: '닭', r: 'dak', m: 'chicken', cat: 'animal', lvl: 2, emoji: '🐔', ex: '닭이 아침에 울어요.', exEn: 'The chicken crows in the morning.' },
+    { w: '다람쥐', r: 'daramjwi', m: 'squirrel', cat: 'animal', lvl: 2, emoji: '🐿️', ex: '다람쥐가 도토리를 모아요.', exEn: 'The squirrel gathers acorns.' },
+    { w: '사자', r: 'saja', m: 'lion', cat: 'animal', lvl: 2, emoji: '🦁', ex: '사자는 용감해요.', exEn: 'The lion is brave.' },
+    { w: '기린', r: 'girin', m: 'giraffe', cat: 'animal', lvl: 2, emoji: '🦒', ex: '기린의 목은 아주 길어요.', exEn: "The giraffe's neck is very long." },
+    { w: '거북이', r: 'geobugi', m: 'turtle', cat: 'animal', lvl: 2, emoji: '🐢', ex: '거북이는 천천히 걸어요.', exEn: 'The turtle walks slowly.' },
+    { w: '나비', r: 'nabi', m: 'butterfly', cat: 'animal', lvl: 2, emoji: '🦋', ex: '나비가 꽃 위에 앉아요.', exEn: 'The butterfly sits on the flower.' },
+
+    /* ── 음식 Food ── */
+    { w: '밥', r: 'bap', m: 'rice / meal', cat: 'food', lvl: 1, emoji: '🍚', ex: '저는 아침에 밥을 먹어요.', exEn: 'I eat rice for breakfast.' },
+    { w: '물', r: 'mul', m: 'water', cat: 'food', lvl: 1, emoji: '💧', ex: '물 한 잔 주세요.', exEn: 'A glass of water, please.' },
+    { w: '우유', r: 'uyu', m: 'milk', cat: 'food', lvl: 1, emoji: '🥛', ex: '고양이가 우유를 좋아해요.', exEn: 'The cat likes milk.' },
+    { w: '사과', r: 'sagwa', m: 'apple', cat: 'food', lvl: 1, emoji: '🍎', ex: '사과가 빨갛고 달아요.', exEn: 'The apple is red and sweet.' },
+    { w: '빵', r: 'ppang', m: 'bread', cat: 'food', lvl: 1, emoji: '🍞', ex: '아침에 빵을 먹어요.', exEn: 'I eat bread for breakfast.' },
+    { w: '달걀', r: 'dalgyal', m: 'egg', cat: 'food', lvl: 1, emoji: '🥚', ex: '달걀 두 개를 사요.', exEn: 'I buy two eggs.' },
+    { w: '고기', r: 'gogi', m: 'meat', cat: 'food', lvl: 1, emoji: '🍖', ex: '고기가 아주 부드러워요.', exEn: 'The meat is very tender.' },
+    { w: '김치', r: 'gimchi', m: 'kimchi', cat: 'food', lvl: 1, emoji: '🥬', ex: '김치는 조금 매워요.', exEn: 'Kimchi is a little spicy.' },
+    { w: '라면', r: 'ramyeon', m: 'ramen', cat: 'food', lvl: 1, emoji: '🍜', ex: '라면에 달걀을 넣어요.', exEn: 'I put an egg in the ramen.' },
+    { w: '사탕', r: 'satang', m: 'candy', cat: 'food', lvl: 1, emoji: '🍬', ex: '아기가 사탕을 좋아해요.', exEn: 'The baby likes candy.' },
+    { w: '주스', r: 'juseu', m: 'juice', cat: 'food', lvl: 2, emoji: '🧃', ex: '오렌지 주스를 마셔요.', exEn: 'I drink orange juice.' },
+    { w: '커피', r: 'keopi', m: 'coffee', cat: 'food', lvl: 2, emoji: '☕', ex: '아침마다 커피를 마셔요.', exEn: 'I drink coffee every morning.' },
+    { w: '차', r: 'cha', m: 'tea', cat: 'food', lvl: 2, emoji: '🍵', ex: '녹차를 한 잔 마실래요?', exEn: 'Would you like a cup of green tea?' },
+    { w: '포도', r: 'podo', m: 'grapes', cat: 'food', lvl: 2, emoji: '🍇', ex: '포도가 아주 달아요.', exEn: 'The grapes are very sweet.' },
+    { w: '수박', r: 'subak', m: 'watermelon', cat: 'food', lvl: 2, emoji: '🍉', ex: '여름에는 시원한 수박이 좋아요.', exEn: 'In summer, cool watermelon is nice.' },
+    { w: '딸기', r: 'ttalgi', m: 'strawberry', cat: 'food', lvl: 2, emoji: '🍓', ex: '딸기로 케이크를 만들었어요.', exEn: 'I made a cake with strawberries.' },
+    { w: '케이크', r: 'keikeu', m: 'cake', cat: 'food', lvl: 2, emoji: '🎂', ex: '생일에 케이크를 먹어요.', exEn: 'We eat cake on birthdays.' },
+    { w: '피자', r: 'pija', m: 'pizza', cat: 'food', lvl: 2, emoji: '🍕', ex: '친구와 피자를 나눠 먹었어요.', exEn: 'I shared a pizza with a friend.' },
+    { w: '국', r: 'guk', m: 'soup', cat: 'food', lvl: 2, emoji: '🍲', ex: '국이 뜨거우니 천천히 드세요.', exEn: 'The soup is hot, so eat slowly.' },
+    { w: '초콜릿', r: 'chokollit', m: 'chocolate', cat: 'food', lvl: 2, emoji: '🍫', ex: '초콜릿을 반만 먹었어요.', exEn: 'I ate half the chocolate.' },
+    { w: '오이', r: 'oi', m: 'cucumber', cat: 'food', lvl: 2, emoji: '🥒', ex: '오이를 반으로 잘라요.', exEn: 'I cut the cucumber in half.' },
+    { w: '감', r: 'gam', m: 'persimmon', cat: 'food', lvl: 1, ex: '감이 아주 달고 맛있어요.', exEn: 'The persimmon is very sweet and tasty.' },
+
+    /* ── 자연 Nature ── */
+    { w: '해', r: 'hae', m: 'sun', cat: 'nature', lvl: 1, emoji: '🌞', ex: '해가 동쪽에서 떠요.', exEn: 'The sun rises in the east.' },
+    { w: '달', r: 'dal', m: 'moon', cat: 'nature', lvl: 1, emoji: '🌙', ex: '밤에 달이 밝게 빛나요.', exEn: 'The moon shines brightly at night.' },
+    { w: '별', r: 'byeol', m: 'star', cat: 'nature', lvl: 1, emoji: '⭐', ex: '밤하늘에 별이 많아요.', exEn: 'There are many stars in the night sky.' },
+    { w: '하늘', r: 'haneul', m: 'sky', cat: 'nature', lvl: 1, emoji: '🌤️', ex: '하늘이 맑고 파래요.', exEn: 'The sky is clear and blue.' },
+    { w: '바다', r: 'bada', m: 'sea', cat: 'nature', lvl: 1, emoji: '🌊', ex: '여름에 바다에 가고 싶어요.', exEn: 'I want to go to the sea in summer.' },
+    { w: '산', r: 'san', m: 'mountain', cat: 'nature', lvl: 1, emoji: '⛰️', ex: '주말에 산에 올라가요.', exEn: 'I climb the mountain on weekends.' },
+    { w: '나무', r: 'namu', m: 'tree', cat: 'nature', lvl: 1, emoji: '🌳', ex: '나무 아래에서 쉬어요.', exEn: 'I rest under the tree.' },
+    { w: '꽃', r: 'kkot', m: 'flower', cat: 'nature', lvl: 1, emoji: '🌸', ex: '봄에 꽃이 예쁘게 피어요.', exEn: 'Flowers bloom beautifully in spring.' },
+    { w: '비', r: 'bi', m: 'rain', cat: 'nature', lvl: 1, emoji: '🌧️', ex: '비가 와서 우산을 썼어요.', exEn: 'It rained, so I used an umbrella.' },
+    { w: '눈', r: 'nun', m: 'snow', cat: 'nature', lvl: 1, emoji: '❄️', ex: '밤새 눈이 많이 내렸어요.', exEn: 'A lot of snow fell all night.' },
+    { w: '구름', r: 'gureum', m: 'cloud', cat: 'nature', lvl: 2, emoji: '☁️', ex: '하늘에 구름이 떠 있어요.', exEn: 'Clouds are floating in the sky.' },
+    { w: '바람', r: 'baram', m: 'wind', cat: 'nature', lvl: 2, emoji: '🌬️', ex: '바람이 시원하게 불어요.', exEn: 'The wind blows coolly.' },
+    { w: '강', r: 'gang', m: 'river', cat: 'nature', lvl: 2, emoji: '🏞️', ex: '강 옆에서 자전거를 타요.', exEn: 'I ride a bike by the river.' },
+    { w: '풀', r: 'pul', m: 'grass', cat: 'nature', lvl: 2, emoji: '🌿', ex: '봄이 되면 풀이 파래져요.', exEn: 'In spring, the grass turns green.' },
+    { w: '잎', r: 'ip', m: 'leaf', cat: 'nature', lvl: 2, emoji: '🍃', ex: '가을에는 잎이 떨어져요.', exEn: 'In autumn, leaves fall.' },
+    { w: '흙', r: 'heuk', m: 'soil', cat: 'nature', lvl: 2, emoji: '🟫', ex: '화분에 흙을 담아요.', exEn: 'I put soil in the flowerpot.' },
+    { w: '돌', r: 'dol', m: 'stone', cat: 'nature', lvl: 2, emoji: '🪨', ex: '바다에 예쁜 돌이 있어요.', exEn: 'There are pretty stones at the sea.' },
+    { w: '불', r: 'bul', m: 'fire', cat: 'nature', lvl: 2, emoji: '🔥', ex: '불이 따뜻해요.', exEn: 'The fire is warm.' },
+    { w: '무지개', r: 'mujigae', m: 'rainbow', cat: 'nature', lvl: 2, emoji: '🌈', ex: '비가 그친 뒤 무지개가 떴어요.', exEn: 'After the rain stopped, a rainbow appeared.' },
+    { w: '계절', r: 'gyejeol', m: 'season', cat: 'nature', lvl: 2, emoji: '🍂', ex: '봄은 제가 제일 좋아하는 계절이에요.', exEn: 'Spring is my favorite season.' },
+
+    /* ── 학교 School ── */
+    { w: '책', r: 'chaek', m: 'book', cat: 'school', lvl: 1, emoji: '📚', ex: '책을 좋아해서 매일 읽어요.', exEn: 'I like books, so I read every day.' },
+    { w: '공책', r: 'gongchaek', m: 'notebook', cat: 'school', lvl: 1, emoji: '📓', ex: '공책에 글씨를 예쁘게 써요.', exEn: 'I write neatly in my notebook.' },
+    { w: '연필', r: 'yeonpil', m: 'pencil', cat: 'school', lvl: 1, emoji: '✏️', ex: '연필로 이름을 적어요.', exEn: 'I write my name with a pencil.' },
+    { w: '가방', r: 'gabang', m: 'bag', cat: 'school', lvl: 1, emoji: '🎒', ex: '가방에 책을 넣었어요.', exEn: 'I put the book in the bag.' },
+    { w: '학교', r: 'hakgyo', m: 'school', cat: 'school', lvl: 1, emoji: '🏫', ex: '저는 아침 여덟 시에 학교에 가요.', exEn: 'I go to school at eight in the morning.' },
+    { w: '친구', r: 'chingu', m: 'friend', cat: 'school', lvl: 1, emoji: '🧑‍🤝‍🧑', ex: '친구와 함께 점심을 먹어요.', exEn: 'I eat lunch with my friend.' },
+    { w: '선생님', r: 'seonsaengnim', m: 'teacher', cat: 'school', lvl: 1, emoji: '👩‍🏫', ex: '선생님이 친절하게 알려 주세요.', exEn: 'The teacher explains kindly.' },
+    { w: '교실', r: 'gyosil', m: 'classroom', cat: 'school', lvl: 1, ex: '교실이 밝고 넓어요.', exEn: 'The classroom is bright and wide.' },
+    { w: '숙제', r: 'sukjae', m: 'homework', cat: 'school', lvl: 1, emoji: '📝', ex: '오늘 숙제는 수학 문제예요.', exEn: "Today's homework is math problems." },
+    { w: '칠판', r: 'chilpan', m: 'blackboard', cat: 'school', lvl: 1, ex: '칠판에 글씨를 크게 써요.', exEn: 'I write big letters on the blackboard.' },
+    { w: '지우개', r: 'jiugae', m: 'eraser', cat: 'school', lvl: 2, ex: '지우개로 잘못 쓴 글자를 지워요.', exEn: 'I erase the wrong letter with an eraser.' },
+    { w: '자', r: 'ja', m: 'ruler', cat: 'school', lvl: 2, emoji: '📏', ex: '자로 선을 그어요.', exEn: 'I draw a line with a ruler.' },
+    { w: '책상', r: 'chaeksang', m: 'desk', cat: 'school', lvl: 2, ex: '책상 위에 공책이 있어요.', exEn: 'There is a notebook on the desk.' },
+    { w: '의자', r: 'uija', m: 'chair', cat: 'school', lvl: 2, emoji: '🪑', ex: '의자에 앉아 주세요.', exEn: 'Please sit on the chair.' },
+    { w: '시험', r: 'siheom', m: 'exam', cat: 'school', lvl: 2, emoji: '📄', ex: '내일 수학 시험이 있어요.', exEn: 'There is a math exam tomorrow.' },
+    { w: '수업', r: 'sueop', m: 'class / lesson', cat: 'school', lvl: 2, ex: '수업은 아홉 시에 시작해요.', exEn: 'Class starts at nine.' },
+    { w: '도서관', r: 'doseogwan', m: 'library', cat: 'school', lvl: 2, emoji: '📖', ex: '도서관에서 조용히 공부해요.', exEn: 'I study quietly in the library.' },
+    { w: '운동장', r: 'undongjang', m: 'sports field', cat: 'school', lvl: 2, emoji: '⚽', ex: '운동장에서 축구를 해요.', exEn: 'We play soccer on the sports field.' },
+    { w: '급식', r: 'geupsik', m: 'school lunch', cat: 'school', lvl: 2, emoji: '🍱', ex: '급식에 제일 좋아하는 반찬이 나왔어요.', exEn: 'My favorite side dish was served at school lunch.' },
+    { w: '방학', r: 'banghak', m: 'school vacation', cat: 'school', lvl: 2, emoji: '🏖️', ex: '여름 방학에는 할머니 댁에 가요.', exEn: 'I go to my grandmother’s house during summer vacation.' },
+
+    /* ── 감정 Feelings ── */
+    { w: '기쁘다', r: 'gippeuda', m: 'to be glad', cat: 'feel', lvl: 1, emoji: '😊', ex: '오늘 기분이 아주 기뻐요.', exEn: 'I feel very happy today.' },
+    { w: '행복하다', r: 'haengbokhada', m: 'to be happy', cat: 'feel', lvl: 1, emoji: '😄', ex: '가족과 함께라서 행복해요.', exEn: 'I am happy because I am with my family.' },
+    { w: '슬프다', r: 'seulpeuda', m: 'to be sad', cat: 'feel', lvl: 1, emoji: '😢', ex: '영화가 슬퍼서 울었어요.', exEn: 'The movie was sad, so I cried.' },
+    { w: '화나다', r: 'hwanada', m: 'to be angry', cat: 'feel', lvl: 1, emoji: '😠', ex: '친구가 늦어서 조금 화났어요.', exEn: 'I was a little upset because my friend was late.' },
+    { w: '무섭다', r: 'museopda', m: 'to be scary / scared', cat: 'feel', lvl: 1, emoji: '😨', ex: '어두운 밤길은 무서워요.', exEn: 'Dark night roads are scary.' },
+    { w: '피곤하다', r: 'pigonhada', m: 'to be tired', cat: 'feel', lvl: 1, emoji: '😩', ex: '일이 많아서 아주 피곤해요.', exEn: 'I am very tired because I had a lot of work.' },
+    { w: '배고프다', r: 'baegopeuda', m: 'to be hungry', cat: 'feel', lvl: 1, emoji: '🍽️', ex: '아침을 안 먹어서 배고파요.', exEn: 'I am hungry because I skipped breakfast.' },
+    { w: '졸리다', r: 'jollida', m: 'to be sleepy', cat: 'feel', lvl: 1, emoji: '😪', ex: '어제 늦게 자서 졸려요.', exEn: 'I am sleepy because I slept late yesterday.' },
+    { w: '재미있다', r: 'jaemiitda', m: 'to be fun', cat: 'feel', lvl: 1, emoji: '😆', ex: '이 게임은 정말 재미있어요.', exEn: 'This game is really fun.' },
+    { w: '심심하다', r: 'simsimhada', m: 'to be bored', cat: 'feel', lvl: 1, emoji: '😐', ex: '혼자 있어서 심심해요.', exEn: 'I am bored because I am alone.' },
+    { w: '사랑하다', r: 'saranghada', m: 'to love', cat: 'feel', lvl: 2, emoji: '❤️', ex: '저는 고양이를 정말 사랑해요.', exEn: 'I really love cats.' },
+    { w: '고맙다', r: 'gomapda', m: 'to be thankful', cat: 'feel', lvl: 2, emoji: '🙏', ex: '도와줘서 정말 고마워요.', exEn: 'Thank you so much for helping me.' },
+    { w: '미안하다', r: 'mianhada', m: 'to be sorry', cat: 'feel', lvl: 2, emoji: '🙇', ex: '늦어서 정말 미안해요.', exEn: 'I am really sorry for being late.' },
+    { w: '걱정하다', r: 'geokjeonghada', m: 'to worry', cat: 'feel', lvl: 2, emoji: '😟', ex: '시험 때문에 걱정해요.', exEn: 'I am worried about the exam.' },
+    { w: '놀라다', r: 'nollada', m: 'to be surprised', cat: 'feel', lvl: 2, emoji: '😲', ex: '큰 소리에 깜짝 놀랐어요.', exEn: 'I was startled by the loud noise.' },
+    { w: '편안하다', r: 'pyeonanhada', m: 'to be comfortable', cat: 'feel', lvl: 2, emoji: '😌', ex: '집이 제일 편안해요.', exEn: 'Home is the most comfortable.' },
+    { w: '기대하다', r: 'gidaehada', m: 'to look forward to', cat: 'feel', lvl: 2, emoji: '🤩', ex: '내일 여행이 기대돼요.', exEn: 'I am looking forward to tomorrow’s trip.' },
+    { w: '부끄럽다', r: 'bukkeureopda', m: 'to be shy', cat: 'feel', lvl: 2, emoji: '😳', ex: '칭찬을 들으니 부끄러워요.', exEn: 'I feel shy when I hear praise.' },
+    { w: '속상하다', r: 'soksanghada', m: 'to feel upset', cat: 'feel', lvl: 2, emoji: '😞', ex: '친구가 약속을 잊어서 속상해요.', exEn: 'I am upset because my friend forgot our promise.' },
+    { w: '외롭다', r: 'oeropda', m: 'to be lonely', cat: 'feel', lvl: 2, emoji: '🥺', ex: '혼자 살면 가끔 외로워요.', exEn: 'Living alone is sometimes lonely.' },
+
+    /* ── 동작 Actions ── */
+    { w: '가다', r: 'gada', m: 'to go', cat: 'action', lvl: 1, emoji: '🚶', ex: '저는 학교에 걸어서 가요.', exEn: 'I walk to school.' },
+    { w: '오다', r: 'oda', m: 'to come', cat: 'action', lvl: 1, ex: '친구가 우리 집에 왔어요.', exEn: 'My friend came to my house.' },
+    { w: '먹다', r: 'meokda', m: 'to eat', cat: 'action', lvl: 1, emoji: '🍴', ex: '아침을 천천히 먹어요.', exEn: 'I eat breakfast slowly.' },
+    { w: '마시다', r: 'masida', m: 'to drink', cat: 'action', lvl: 1, emoji: '🥤', ex: '물을 자주 마시세요.', exEn: 'Drink water often.' },
+    { w: '자다', r: 'jada', m: 'to sleep', cat: 'action', lvl: 1, emoji: '😴', ex: '밤에 여덟 시간쯤 자요.', exEn: 'I sleep about eight hours at night.' },
+    { w: '일어나다', r: 'ireonada', m: 'to get up', cat: 'action', lvl: 1, emoji: '🌅', ex: '매일 아침 일곱 시에 일어나요.', exEn: 'I get up at seven every morning.' },
+    { w: '보다', r: 'boda', m: 'to see / look', cat: 'action', lvl: 1, emoji: '👀', ex: '저녁에 텔레비전을 봐요.', exEn: 'I watch TV in the evening.' },
+    { w: '듣다', r: 'deutda', m: 'to listen', cat: 'action', lvl: 1, emoji: '🎧', ex: '음악을 들으면서 공부해요.', exEn: 'I study while listening to music.' },
+    { w: '말하다', r: 'malhada', m: 'to speak', cat: 'action', lvl: 1, emoji: '💬', ex: '친구와 한국어로 말해요.', exEn: 'I speak with my friend in Korean.' },
+    { w: '걷다', r: 'geotda', m: 'to walk', cat: 'action', lvl: 1, emoji: '👣', ex: '공원을 천천히 걸어요.', exEn: 'I walk slowly in the park.' },
+    { w: '뛰다', r: 'ttwida', m: 'to run', cat: 'action', lvl: 2, emoji: '🏃', ex: '강아지가 운동장을 뛰어요.', exEn: 'The puppy runs in the field.' },
+    { w: '읽다', r: 'ikda', m: 'to read', cat: 'action', lvl: 2, emoji: '📕', ex: '도서관에서 책을 읽어요.', exEn: 'I read a book at the library.' },
+    { w: '쓰다', r: 'sseuda', m: 'to write', cat: 'action', lvl: 2, emoji: '✍️', ex: '일기에 오늘 일을 써요.', exEn: 'I write about today in my diary.' },
+    { w: '사다', r: 'sada', m: 'to buy', cat: 'action', lvl: 2, emoji: '🛒', ex: '시장에서 과일을 사요.', exEn: 'I buy fruit at the market.' },
+    { w: '팔다', r: 'palda', m: 'to sell', cat: 'action', lvl: 2, emoji: '🏷️', ex: '가게에서 빵을 팔아요.', exEn: 'The shop sells bread.' },
+    { w: '타다', r: 'tada', m: 'to ride', cat: 'action', lvl: 2, ex: '버스를 타고 회사에 가요.', exEn: 'I take the bus to work.' },
+    { w: '열다', r: 'yeolda', m: 'to open', cat: 'action', lvl: 2, emoji: '🔓', ex: '더워서 창문을 열었어요.', exEn: 'It was hot, so I opened the window.' },
+    { w: '닫다', r: 'datda', m: 'to close', cat: 'action', lvl: 2, emoji: '🔒', ex: '나갈 때 문을 꼭 닫으세요.', exEn: 'Please be sure to close the door when you leave.' },
+    { w: '씻다', r: 'ssitda', m: 'to wash', cat: 'action', lvl: 2, emoji: '🧼', ex: '밥을 먹기 전에 손을 씻어요.', exEn: 'I wash my hands before eating.' },
+    { w: '만나다', r: 'mannada', m: 'to meet', cat: 'action', lvl: 2, emoji: '🤝', ex: '주말에 친구를 만나요.', exEn: 'I meet my friend on the weekend.' },
+
+    /* ── 가족·사람 People ── */
+    { w: '엄마', r: 'eomma', m: 'mom', cat: 'people', lvl: 1, emoji: '👩', ex: '엄마는 요리를 잘하세요.', exEn: 'My mom cooks well.' },
+    { w: '아빠', r: 'appa', m: 'dad', cat: 'people', lvl: 1, emoji: '👨', ex: '아빠와 함께 산책해요.', exEn: 'I take a walk with my dad.' },
+    { w: '할머니', r: 'halmeoni', m: 'grandmother', cat: 'people', lvl: 1, emoji: '👵', ex: '할머니 댁에 자주 놀러 가요.', exEn: 'I often visit my grandmother’s house.' },
+    { w: '할아버지', r: 'harabeoji', m: 'grandfather', cat: 'people', lvl: 1, emoji: '👴', ex: '할아버지는 신문을 읽으세요.', exEn: 'My grandfather reads the newspaper.' },
+    { w: '언니', r: 'eonni', m: 'older sister (for a girl)', cat: 'people', lvl: 1, emoji: '👧', ex: '언니가 예쁜 가방을 빌려줬어요.', exEn: 'My older sister lent me a pretty bag.' },
+    { w: '오빠', r: 'oppa', m: 'older brother (for a girl)', cat: 'people', lvl: 1, emoji: '👦', ex: '오빠가 방학이라 집에 있어요.', exEn: 'My older brother is home for vacation.' },
+    { w: '동생', r: 'dongsaeng', m: 'younger sibling', cat: 'people', lvl: 1, emoji: '🧒', ex: '동생이랑 같이 놀이터에 가요.', exEn: 'I go to the playground with my younger sibling.' },
+    { w: '아기', r: 'agi', m: 'baby', cat: 'people', lvl: 1, emoji: '👶', ex: '아기가 웃는 모습이 귀여워요.', exEn: 'The baby’s smile is cute.' },
+    { w: '사람', r: 'saram', m: 'person', cat: 'people', lvl: 1, emoji: '🧑', ex: '저 사람은 누구예요?', exEn: 'Who is that person?' },
+    { w: '우리', r: 'uri', m: 'we / our', cat: 'people', lvl: 1, emoji: '👨‍👩‍👧', ex: '우리 집에 고양이가 있어요.', exEn: 'There is a cat at our home.' },
+    { w: '누나', r: 'nuna', m: 'older sister (for a boy)', cat: 'people', lvl: 2, emoji: '👩‍🦱', ex: '누나가 노래를 정말 잘해요.', exEn: 'My older sister sings really well.' },
+    { w: '형', r: 'hyeong', m: 'older brother (for a boy)', cat: 'people', lvl: 2, emoji: '👨‍🦱', ex: '형이 자전거를 가르쳐 줬어요.', exEn: 'My older brother taught me how to ride a bike.' },
+    { w: '가족', r: 'gajok', m: 'family', cat: 'people', lvl: 2, emoji: '👨‍👩‍👧‍👦', ex: '가족과 함께 저녁을 먹어요.', exEn: 'I eat dinner with my family.' },
+    { w: '부모님', r: 'bumonim', m: 'parents', cat: 'people', lvl: 2, emoji: '👪', ex: '부모님께 전화를 드렸어요.', exEn: 'I called my parents.' },
+    { w: '삼촌', r: 'samchon', m: 'uncle', cat: 'people', lvl: 2, emoji: '🧔', ex: '삼촌은 부산에 사세요.', exEn: 'My uncle lives in Busan.' },
+    { w: '이모', r: 'imo', m: 'aunt (mom’s sister)', cat: 'people', lvl: 2, emoji: '👩‍🦳', ex: '이모가 맛있는 케이크를 사 주셨어요.', exEn: 'My aunt bought me a delicious cake.' },
+    { w: '사촌', r: 'sachon', m: 'cousin', cat: 'people', lvl: 2, ex: '사촌과 여름 방학을 같이 보냈어요.', exEn: 'I spent summer vacation with my cousin.' },
+    { w: '남자', r: 'namja', m: 'man', cat: 'people', lvl: 2, emoji: '🧑‍🦱', ex: '그 남자는 키가 커요.', exEn: 'That man is tall.' },
+    { w: '여자', r: 'yeoja', m: 'woman', cat: 'people', lvl: 2, emoji: '🧑‍🦰', ex: '그 여자는 선생님이에요.', exEn: 'That woman is a teacher.' },
+    { w: '어른', r: 'eoreun', m: 'adult', cat: 'people', lvl: 2, emoji: '🧓', ex: '어른이 되면 무엇이 되고 싶어요?', exEn: 'What do you want to be when you grow up?' },
+    { w: '어머니', r: 'eomeoni', m: 'mother (polite)', cat: 'people', lvl: 2, ex: '어머니께 편지를 썼어요.', exEn: 'I wrote a letter to my mother.' },
+    { w: '이름', r: 'ireum', m: 'name', cat: 'people', lvl: 2, emoji: '🪪', ex: '제 이름은 민수예요.', exEn: 'My name is Minsu.' },
+
+    /* ── 생활 Everyday ── */
+    { w: '집', r: 'jip', m: 'house / home', cat: 'life', lvl: 1, emoji: '🏠', ex: '우리 집은 학교에서 가까워요.', exEn: 'Our house is close to school.' },
+    { w: '방', r: 'bang', m: 'room', cat: 'life', lvl: 1, emoji: '🛏️', ex: '제 방은 작고 아늑해요.', exEn: 'My room is small and cozy.' },
+    { w: '문', r: 'mun', m: 'door', cat: 'life', lvl: 1, emoji: '🚪', ex: '문을 열고 들어오세요.', exEn: 'Please open the door and come in.' },
+    { w: '창문', r: 'changmun', m: 'window', cat: 'life', lvl: 1, emoji: '🪟', ex: '창문으로 바람이 들어와요.', exEn: 'The wind comes in through the window.' },
+    { w: '옷', r: 'ot', m: 'clothes', cat: 'life', lvl: 1, emoji: '👕', ex: '새 옷이 아주 마음에 들어요.', exEn: 'I really like the new clothes.' },
+    { w: '신발', r: 'sinbal', m: 'shoes', cat: 'life', lvl: 1, emoji: '👟', ex: '신발을 현관에 놓으세요.', exEn: 'Please put your shoes in the entryway.' },
+    { w: '모자', r: 'moja', m: 'hat', cat: 'life', lvl: 1, emoji: '🧢', ex: '햇볕이 강해서 모자를 썼어요.', exEn: 'The sun was strong, so I wore a hat.' },
+    { w: '시계', r: 'sigye', m: 'clock / watch', cat: 'life', lvl: 1, emoji: '⏰', ex: '시계가 여섯 시를 가리켜요.', exEn: 'The clock shows six.' },
+    { w: '전화기', r: 'jeonhwagi', m: 'phone', cat: 'life', lvl: 1, emoji: '📱', ex: '전화기가 울리고 있어요.', exEn: 'The phone is ringing.' },
+    { w: '컴퓨터', r: 'keompyuteo', m: 'computer', cat: 'life', lvl: 1, emoji: '💻', ex: '컴퓨터로 숙제를 해요.', exEn: 'I do homework on the computer.' },
+    { w: '자동차', r: 'jadongcha', m: 'car', cat: 'life', lvl: 1, emoji: '🚗', ex: '자동차가 지나갈 때까지 기다려요.', exEn: 'I wait until the car passes.' },
+    { w: '버스', r: 'beoseu', m: 'bus', cat: 'life', lvl: 1, emoji: '🚌', ex: '버스 정류장은 어디예요?', exEn: 'Where is the bus stop?' },
+    { w: '지하철', r: 'jihacheol', m: 'subway', cat: 'life', lvl: 2, emoji: '🚇', ex: '지하철을 타고 도서관에 가요.', exEn: 'I take the subway to the library.' },
+    { w: '돈', r: 'don', m: 'money', cat: 'life', lvl: 2, emoji: '💰', ex: '가게에서 돈을 냈어요.', exEn: 'I paid at the shop.' },
+    { w: '열쇠', r: 'yeolsoe', m: 'key', cat: 'life', lvl: 2, emoji: '🔑', ex: '가방에서 열쇠를 찾았어요.', exEn: 'I found the key in my bag.' },
+    { w: '주말', r: 'jumal', m: 'weekend', cat: 'life', lvl: 2, emoji: '📅', ex: '주말에는 늦잠을 자요.', exEn: 'I sleep in on weekends.' },
+    { w: '생일', r: 'saengil', m: 'birthday', cat: 'life', lvl: 2, emoji: '🎉', ex: '생일 축하해요!', exEn: 'Happy birthday!' },
+    { w: '시간', r: 'sigan', m: 'time', cat: 'life', lvl: 2, emoji: '⏳', ex: '오늘은 시간이 없어요.', exEn: 'I do not have time today.' },
+    { w: '오늘', r: 'oneul', m: 'today', cat: 'life', lvl: 2, emoji: '🗓️', ex: '오늘은 날씨가 좋아요.', exEn: 'The weather is nice today.' },
+    { w: '내일', r: 'naeil', m: 'tomorrow', cat: 'life', lvl: 2, emoji: '➡️', ex: '내일 친구를 만나요.', exEn: 'I am meeting a friend tomorrow.' },
+    { w: '기차', r: 'gicha', m: 'train', cat: 'life', lvl: 2, emoji: '🚆', ex: '기차를 타고 부산에 갔어요.', exEn: 'I went to Busan by train.' },
+    { w: '지갑', r: 'jigap', m: 'wallet', cat: 'life', lvl: 2, emoji: '👛', ex: '지갑 안에 돈이 조금 있어요.', exEn: 'There is a little money in the wallet.' },
+    { w: '드라마', r: 'deurama', m: 'TV drama', cat: 'life', lvl: 2, emoji: '📺', ex: '주말에 드라마를 두 시간이나 봤어요.', exEn: 'I watched drama for two whole hours on the weekend.' },
+    { w: '유리', r: 'yuri', m: 'glass', cat: 'life', lvl: 2, ex: '창문이 유리로 되어 있어요.', exEn: 'The window is made of glass.' },
+    { w: '로봇', r: 'robot', m: 'robot', cat: 'life', lvl: 2, emoji: '🤖', ex: '로봇이 청소를 대신해요.', exEn: 'The robot cleans instead of me.' },
+    { w: '야구', r: 'yagu', m: 'baseball', cat: 'life', lvl: 2, emoji: '⚾', ex: '친구와 야구를 보러 갔어요.', exEn: 'I went to watch baseball with my friend.' },
+    { w: '나라', r: 'nara', m: 'country', cat: 'life', lvl: 2, ex: '우리 나라는 사계절이 있어요.', exEn: 'Our country has four seasons.' },
+    { w: '머리', r: 'meori', m: 'head / hair', cat: 'life', lvl: 2, emoji: '💇', ex: '머리를 짧게 잘랐어요.', exEn: 'I cut my hair short.' },
+    { w: '다리', r: 'dari', m: 'leg / bridge', cat: 'life', lvl: 2, emoji: '🦵', ex: '다리가 조금 아파요.', exEn: 'My leg hurts a little.' },
+    { w: '마음', r: 'maeum', m: 'heart / mind', cat: 'life', lvl: 2, emoji: '💜', ex: '마음이 아주 따뜻한 사람이에요.', exEn: 'They are a very warm-hearted person.' },
+    { w: '여기', r: 'yeogi', m: 'here', cat: 'life', lvl: 2, emoji: '📍', ex: '여기에 앉아도 돼요?', exEn: 'May I sit here?' }
+  ];
+
+  var WORDS = VOCAB;
+
+  /* =========================================================
+     K-Life phrases — 40 polite / casual pairs
+     ========================================================= */
   var PHRASES = [
     { cat: 'greet', en: 'Hello', pol: '안녕하세요', rop: 'annyeonghaseyo', cas: '안녕', roc: 'annyeong', note: 'Safe with anyone, any time of day.' },
     { cat: 'greet', en: 'Thank you', pol: '감사합니다', rop: 'gamsahamnida', cas: '고마워', roc: 'gomawo', note: '고마워 is only for friends your own age.' },
@@ -1258,6 +1742,9 @@
     { cat: 'greet', en: 'Yes', pol: '네', rop: 'ne', cas: '응', roc: 'eung', note: '네 is also how you answer when called — like "coming!"' },
     { cat: 'greet', en: 'No', pol: '아니요', rop: 'aniyo', cas: '아니', roc: 'ani', note: 'A soft 아니요 lands better than a flat no.' },
     { cat: 'greet', en: "It's okay", pol: '괜찮아요', rop: 'gwaenchanayo', cas: '괜찮아', roc: 'gwaenchana', note: 'Also the polite way to refuse an offer.' },
+    { cat: 'greet', en: 'See you tomorrow', pol: '내일 만나요', rop: 'naeil mannayo', cas: '내일 보자', roc: 'naeil boja', note: '보자 is for close friends; 내일 뵙겠습니다 is very formal.' },
+    { cat: 'greet', en: 'Excuse me (to get attention)', pol: '실례합니다', rop: 'sillyehamnida', cas: '저기요', roc: 'jeogiyo', note: '실례합니다 politely stops a stranger; 저기요 is the everyday "hey, excuse me".' },
+    { cat: 'greet', en: 'Happy birthday!', pol: '생일 축하해요', rop: 'saengil chukhahaeyo', cas: '생일 축하해', roc: 'saengil chukhahae', note: 'Add a name before it: 지민아, 생일 축하해!' },
     { cat: 'food', en: 'This one, please', pol: '이거 주세요', rop: 'igeo juseyo', cas: '이거 줘', roc: 'igeo jwo', note: '주세요 is your everyday "please, give me".' },
     { cat: 'food', en: "It's delicious", pol: '맛있어요', rop: 'masisseoyo', cas: '맛있어', roc: 'masisseo', note: 'The first phrase most visitors learn.' },
     { cat: 'food', en: 'One iced americano, please', pol: '아이스 아메리카노 한 잔 주세요', rop: 'aiseu amerikano han jan juseyo', cas: '아이스 아메리카노 한 잔 줘', roc: 'aiseu amerikano han jan jwo', note: 'Iced coffee is a year-round order in Korea.' },
@@ -1266,6 +1753,9 @@
     { cat: 'food', en: 'Water, please', pol: '물 주세요', rop: 'mul juseyo', cas: '물 줘', roc: 'mul jwo', note: 'Water is usually free and self-serve.' },
     { cat: 'food', en: "Where's the bathroom?", pol: '화장실이 어디예요?', rop: 'hwajangsiri eodiyeyo?', cas: '화장실 어디야?', roc: 'hwajangsil eodiya?', note: '화장실 is the word on every café sign.' },
     { cat: 'food', en: 'Check, please', pol: '계산서 주세요', rop: 'gyesanseo juseyo', cas: '계산해 줘', roc: 'gyesanhae jwo', note: '계산 (gyesan) means paying the bill.' },
+    { cat: 'food', en: "I'm hungry", pol: '배고파요', rop: 'baegopayo', cas: '배고파', roc: 'baegopa', note: '배고파요 is also a gentle hint that it is time to eat.' },
+    { cat: 'food', en: "Let's eat", pol: '같이 먹어요', rop: 'gachi meogeoyo', cas: '같이 먹자', roc: 'gachi meokja', note: '같이 means "together" — said right before digging in.' },
+    { cat: 'food', en: 'To go, please', pol: '포장해 주세요', rop: 'pojanghae juseyo', cas: '포장해 줘', roc: 'pojanghae jwo', note: '포장 (pojang) means packing food to take away.' },
     { cat: 'shop', en: 'How much is this?', pol: '이거 얼마예요?', rop: 'igeo eolmayeyo?', cas: '이거 얼마야?', roc: 'igeo eolmaye?', note: 'Point and say 이거 — "this one".' },
     { cat: 'shop', en: 'Too expensive', pol: '너무 비싸요', rop: 'neomu bissayo', cas: '너무 비싸', roc: 'neomu bissa', note: 'Friendly haggling starts with a smile.' },
     { cat: 'shop', en: "I'll take it", pol: '이거 살게요', rop: 'igeo salgeyo', cas: '이거 살게', roc: 'igeo salge', note: '살게요 — "I will buy it", decided on the spot.' },
@@ -1273,13 +1763,17 @@
     { cat: 'shop', en: 'Can I try it on?', pol: '입어 봐도 돼요?', rop: 'ibeo bwado dwaeyo?', cas: '입어 봐도 돼?', roc: 'ibeo bwado dwae?', note: '돼요? is the all-purpose "is it okay?".' },
     { cat: 'shop', en: 'Do you have a bigger size?', pol: '더 큰 사이즈 있어요?', rop: 'deo keun saijeu isseoyo?', cas: '더 큰 사이즈 있어?', roc: 'deo keun saijeu isseo?', note: '사이즈 is simply the English word in Korean.' },
     { cat: 'shop', en: "I'll pay by card", pol: '카드로 할게요', rop: 'kadeuro halgeyo', cas: '카드로 할게', roc: 'kadeuro halge', note: '로 marks the method: card, cash, transfer.' },
+    { cat: 'shop', en: 'Where is the subway station?', pol: '지하철역이 어디예요?', rop: 'jihacheollyeogi eodiyeyo?', cas: '지하철역 어디야?', roc: 'jihacheollyeok eodiya?', note: '지하철역 = subway station; 역 means station.' },
+    { cat: 'shop', en: 'Two, please', pol: '두 개 주세요', rop: 'du gae juseyo', cas: '두 개 줘', roc: 'du gae jwo', note: 'Counters change by item: 개 for things, 잔 for cups, 명 for people.' },
     { cat: 'drama', en: 'I love you', pol: '사랑해요', rop: 'saranghaeyo', cas: '사랑해', roc: 'saranghae', note: 'In K-dramas this always comes with a long pause.' },
     { cat: 'drama', en: 'What did you say?', pol: '뭐라고요?', rop: 'mworagoyo?', cas: '뭐라고?', roc: 'mworago?', note: 'A rising tone turns it into pure disbelief.' },
     { cat: 'drama', en: "You're kidding, right?", pol: '장난이죠?', rop: 'jangnanijyo?', cas: '장난이지?', roc: 'jangnaniji?', note: '장난 means a joke or prank.' },
     { cat: 'drama', en: "I'm serious", pol: '진심이에요', rop: 'jinsimieyo', cas: '진심이야', roc: 'jinsimiya', note: '진심 = true heart, no joke.' },
     { cat: 'drama', en: "Let's go", pol: '가요', rop: 'gayo', cas: '가자', roc: 'gaja', note: '가자 is the one friends shout.' },
     { cat: 'drama', en: 'Just a moment', pol: '잠시만요', rop: 'jamsimanyo', cas: '잠깐만', roc: 'jamkkanman', note: '잠깐만 also works as "wait!" in a hurry.' },
-    { cat: 'drama', en: 'I missed you', pol: '보고 싶었어요', rop: 'bogo sipeosseoyo', cas: '보고 싶었어', roc: 'bogo sipeosseo', note: 'Literally "I wanted to see you".' }
+    { cat: 'drama', en: 'I missed you', pol: '보고 싶었어요', rop: 'bogo sipeosseoyo', cas: '보고 싶었어', roc: 'bogo sipeosseo', note: 'Literally "I wanted to see you".' },
+    { cat: 'drama', en: "I don't know", pol: '몰라요', rop: 'mollayo', cas: '몰라', roc: 'molla', note: 'A long, rising 몰라요? is the classic K-drama "how should I know?"' },
+    { cat: 'drama', en: "Don't worry", pol: '걱정하지 마세요', rop: 'geokjeonghaji maseyo', cas: '걱정하지 마', roc: 'geokjeonghaji ma', note: '걱정 = worry; 마세요 = "don\'t".' }
   ];
   var CATS = [
     { key: 'all', label: 'fAll' },
@@ -1289,6 +1783,128 @@
     { key: 'drama', label: 'fDrama' }
   ];
 
+  /* =========================================================
+     Sentences — 48 graded lines (16 × 3 levels)
+     ========================================================= */
+  var SENTENCES = [
+    /* Level 1 — short & friendly */
+    { lvl: 1, ko: '저는 학생이에요.', rr: 'jeoneun haksaengieyo.', en: 'I am a student.' },
+    { lvl: 1, ko: '이거는 책이에요.', rr: 'igeoneun chaegieyo.', en: 'This is a book.' },
+    { lvl: 1, ko: '오늘 날씨가 좋아요.', rr: 'oneul nalssiga joayo.', en: 'The weather is nice today.' },
+    { lvl: 1, ko: '고양이가 우유를 마셔요.', rr: 'goyangiga uyureul masyeoyo.', en: 'The cat drinks milk.' },
+    { lvl: 1, ko: '아빠가 커피를 마셔요.', rr: 'appaga keopireul masyeoyo.', en: 'Dad drinks coffee.' },
+    { lvl: 1, ko: '저는 매일 학교에 가요.', rr: 'jeoneun maeil hakgyoe gayo.', en: 'I go to school every day.' },
+    { lvl: 1, ko: '친구와 밥을 먹어요.', rr: 'chinguwa babeul meogeoyo.', en: 'I eat a meal with my friend.' },
+    { lvl: 1, ko: '물 한 잔 주세요.', rr: 'mul han jan juseyo.', en: 'Please give me a glass of water.' },
+    { lvl: 1, ko: '이 사과는 정말 달아요.', rr: 'i sagwaneun jeongmal darayo.', en: 'This apple is really sweet.' },
+    { lvl: 1, ko: '방에 책상이 있어요.', rr: 'bange chaeksangi isseoyo.', en: 'There is a desk in the room.' },
+    { lvl: 1, ko: '오늘은 집에서 쉬어요.', rr: 'oneureun jibeseo swieoyo.', en: 'Today I rest at home.' },
+    { lvl: 1, ko: '고양이가 창문을 봐요.', rr: 'goyangiga changmuneul bwayo.', en: 'The cat looks at the window.' },
+    { lvl: 1, ko: '저는 야구를 좋아해요.', rr: 'jeoneun yagureul joahaeyo.', en: 'I like baseball.' },
+    { lvl: 1, ko: '여기는 도서관이에요.', rr: 'yeogineun doseogwanieyo.', en: 'This is the library.' },
+    { lvl: 1, ko: '가방에 연필이 있어요.', rr: 'gabange yeonpiri isseoyo.', en: 'There is a pencil in the bag.' },
+    { lvl: 1, ko: '수업을 시작해요.', rr: 'sueobeul sijakaeyo.', en: 'Class begins.' },
+
+    /* Level 2 — everyday sentences */
+    { lvl: 2, ko: '어제 친구와 도서관에 갔어요.', rr: 'eoje chinguwa doseogwane gasseoyo.', en: 'Yesterday I went to the library with my friend.' },
+    { lvl: 2, ko: '아침에 빵과 우유를 먹었어요.', rr: 'achime ppanggwa uyureul meogeosseoyo.', en: 'I ate bread and milk for breakfast.' },
+    { lvl: 2, ko: '주말에는 가족과 공원에 가요.', rr: 'jumareneun gajokgwa gongwone gayo.', en: 'On weekends I go to the park with my family.' },
+    { lvl: 2, ko: '밖에 눈이 많이 내리고 있어요.', rr: 'bakke nuni mani naerigo isseoyo.', en: 'It is snowing a lot outside.' },
+    { lvl: 2, ko: '선생님이 칠판에 글씨를 써요.', rr: 'seonsaengnimi chilpane geulssireul sseoyo.', en: 'The teacher writes on the blackboard.' },
+    { lvl: 2, ko: '저는 아침마다 음악을 들어요.', rr: 'jeoneun achimmada eumageul deureoyo.', en: 'I listen to music every morning.' },
+    { lvl: 2, ko: '이 식당은 김치찌개가 맛있어요.', rr: 'i sikdangeun gimchijjiga masisseoyo.', en: "This restaurant's kimchi stew is delicious." },
+    { lvl: 2, ko: '화장실이 어디에 있는지 아세요?', rr: 'hwajangsiri eodie inneunji aseyo?', en: 'Do you know where the bathroom is?' },
+    { lvl: 2, ko: '동생은 방에서 숙제를 하고 있어요.', rr: 'dongsaengeun bangleseo sukjereul hago isseoyo.', en: 'My younger sibling is doing homework in their room.' },
+    { lvl: 2, ko: '비가 와서 우산을 가져갔어요.', rr: 'biga waseo usaneul gajyeogasseoyo.', en: 'It rained, so I took an umbrella.' },
+    { lvl: 2, ko: '우리 집은 학교에서 걸어서 십 분 걸려요.', rr: 'uri jibeun hakgyoeseo georeoseo sip bun geollyeoyo.', en: 'Our home is a ten-minute walk from school.' },
+    { lvl: 2, ko: '고양이가 창가에서 낮잠을 자고 있어요.', rr: 'goyangiga changgaeseo natjameul jago isseoyo.', en: 'The cat is taking a nap by the window.' },
+    { lvl: 2, ko: '친구에게 생일 선물을 주고 싶어요.', rr: 'chinguege saengil seonmureul jugo sipeoyo.', en: 'I want to give my friend a birthday present.' },
+    { lvl: 2, ko: '도서관에서는 조용히 해야 해요.', rr: 'doseogwaneseoneun joyonghi haeya haeyo.', en: 'You must be quiet in the library.' },
+    { lvl: 2, ko: '지하철을 타고 회사에 갑니다.', rr: 'jihacheoreul tago hoesae gamnida.', en: 'I go to work by subway.' },
+    { lvl: 2, ko: '매운 음식을 잘 못 먹어요.', rr: 'maeun eumsigeul jal mot meogeoyo.', en: "I can't eat spicy food well." },
+
+    /* Level 3 — longer, story-like */
+    { lvl: 3, ko: '주말에 가족과 함께 바다에 가고 싶어요.', rr: 'jumare gajokgwa hamkke badae gago sipeoyo.', en: 'On the weekend I want to go to the sea with my family.' },
+    { lvl: 3, ko: '봄이 되면 공원에 예쁜 꽃이 많이 피어요.', rr: 'bomi doemyeon gongwone yeppeun kkochi mani pieoyo.', en: 'When spring comes, many pretty flowers bloom in the park.' },
+    { lvl: 3, ko: '어제는 친구와 영화를 보고 밤늦게 집에 왔어요.', rr: 'eojeneun chinguwa yeonghwareul bogo bamneutge jibe wasseoyo.', en: 'Yesterday I watched a movie with a friend and came home late at night.' },
+    { lvl: 3, ko: '저는 한국어를 배우고 있어서 매일 단어를 외워요.', rr: 'jeoneun hangugeoreul baeugo isseoseo maeil daneoreul oewoyo.', en: "I'm learning Korean, so I memorize words every day." },
+    { lvl: 3, ko: '비가 그치면 공원을 산책하고 차를 마실 거예요.', rr: 'biga geuchimyeon gongwoneul sanchaekago chareul masil geoyeyo.', en: 'When the rain stops, I will take a walk in the park and drink tea.' },
+    { lvl: 3, ko: '동생이 태어난 날이라서 온 가족이 모였어요.', rr: 'dongsaengi taeeonan nariraseo on gajogi moyeosseoyo.', en: 'It was the day my younger sibling was born, so the whole family gathered.' },
+    { lvl: 3, ko: '이번 여름 방학에는 할머니 댁에서 지내고 싶어요.', rr: 'ibeon yeoreum banghageneun halmeoni daegeseo jinaego sipeoyo.', en: "This summer vacation I want to stay at my grandmother's house." },
+    { lvl: 3, ko: '시장에서 신선한 과일을 샀습니다.', rr: 'sijangeseo sinseonhan gwagwareul sasseumnida.', en: 'I bought fresh fruit at the market.' },
+    { lvl: 3, ko: '매일 아침 일찍 일어나서 운동하면 기분이 좋아요.', rr: 'maeil achim iljjik ireonaseo undonghamyeon gibuni joayo.', en: 'If you get up early every morning and exercise, you feel good.' },
+    { lvl: 3, ko: '친구가 추천해 준 식당이 생각보다 아주 맛있었어요.', rr: 'chinguga chucheonhae jun sikdangi saenggakboda aju masisseosseoyo.', en: 'The restaurant my friend recommended was much more delicious than I expected.' },
+    { lvl: 3, ko: '고양이가 소파 위에서 잠을 자서 옆에 앉기가 어려워요.', rr: 'goyangiga sopa wieseo jameul jaseo yeope an-giga eoryeowoyo.', en: "Because the cat is sleeping on the sofa, it's hard to sit next to it." },
+    { lvl: 3, ko: '다음 주에 친구들과 함께 등산을 가기로 했어요.', rr: 'daeum jue chingudeulgwa hamkke deungsaneul gagiro haesseoyo.', en: 'Next week I decided to go hiking with my friends.' },
+    { lvl: 3, ko: '한국에서는 어른께 두 손으로 물건을 드리는 예절이 있어요.', rr: 'hangugeseoneun eoreunkke du soneuro mulgeoneul deurineun yejeori isseoyo.', en: 'In Korea, there is a custom of giving things to elders with two hands.' },
+    { lvl: 3, ko: '어릴 때의 꿈은 선생님이었지만 지금은 달라졌어요.', rr: 'eoril ttaeui kkumeun seonsaengnimieotjiman jigeumeun dallajyeosseoyo.', en: 'My childhood dream was to be a teacher, but now it has changed.' },
+    { lvl: 3, ko: '날씨가 추워지니까 따뜻한 국물이 생각나요.', rr: 'nalssiga chuwojinikka ttatteuthan gukmuri saenggangnayo.', en: 'Now that the weather is getting cold, I feel like having warm soup.' },
+    { lvl: 3, ko: '내년에는 한국어 시험에 꼭 합격하고 싶습니다.', rr: 'naenyeoneneun hangugeo siheome kkok hapgyeokhago sipeumnida.', en: 'Next year I definitely want to pass the Korean language exam.' }
+  ];
+
+  /* =========================================================
+     Stories — 5 short stories with read-along lines
+     ========================================================= */
+  var STORIES = [
+    {
+      title: "Kitty's Morning", titleKo: '야옹이의 아침', lvl: 1, glyph: '🐱',
+      lines: [
+        { ko: '안녕하세요, 저는 야옹이예요.', rr: 'annyeonghaseyo, jeoneun yayong-ieyo.', en: "Hello, I'm Kitty." },
+        { ko: '아침에 창가에서 일어나요.', rr: 'achime changgaeseo ireonayo.', en: 'I wake up by the window in the morning.' },
+        { ko: '따뜻한 우유를 마셔요.', rr: 'ttatteuthan uyureul masyeoyo.', en: 'I drink warm milk.' },
+        { ko: '그리고 마당에서 산책을 해요.', rr: 'geurigo madangeseo sanchaekeul haeyo.', en: 'Then I take a walk in the yard.' },
+        { ko: '해가 높이 뜨면 낮잠을 자요.', rr: 'haega nopi tteumyeon natjameul jayo.', en: 'When the sun is high, I take a nap.' }
+      ]
+    },
+    {
+      title: 'At the Café', titleKo: '카페에서', lvl: 1, glyph: '☕',
+      lines: [
+        { ko: '저는 친구와 카페에 갔어요.', rr: 'jeoneun chinguwa kapee gasseoyo.', en: 'I went to a café with my friend.' },
+        { ko: '가게 안이 따뜻하고 음악이 좋았어요.', rr: 'gage ani ttatteuthago eumagi joasseoyo.', en: 'It was warm inside and the music was nice.' },
+        { ko: '저는 따뜻한 라테를 주문했어요.', rr: 'jeoneun ttatteuthan rateoreul jumunhaesseoyo.', en: 'I ordered a warm latte.' },
+        { ko: '친구는 아이스 아메리카노를 마셨어요.', rr: 'chinguneun aiseu amerikano reul masyeosseoyo.', en: 'My friend drank an iced americano.' },
+        { ko: '우리는 케이크를 나눠 먹으며 이야기를 나눴어요.', rr: 'urineun keikeureul nanwo meogeumyeo iyagireul nanwosseoyo.', en: 'We shared a cake and talked together.' },
+        { ko: '계산할 때 친구가 카드로 냈어요.', rr: 'gyesanhal ttae chinguga kadeuro naesseoyo.', en: 'When paying, my friend paid by card.' }
+      ]
+    },
+    {
+      title: 'A Rainy Day', titleKo: '비 오는 날', lvl: 2, glyph: '🌧️',
+      lines: [
+        { ko: '아침부터 비가 부슬부슬 내렸어요.', rr: 'achimbuteo biga buseulbuseul naeryeosseoyo.', en: 'It drizzled from the morning.' },
+        { ko: '저는 우산을 챙겨서 학교에 갔어요.', rr: 'jeoneun usaneul chaenggyeoseo hakgyoe gasseoyo.', en: 'I took an umbrella and went to school.' },
+        { ko: '길이 미끄러워서 천천히 걸었어요.', rr: 'giri mikkeureowoseo cheoncheonhi georeosseoyo.', en: 'The road was slippery, so I walked slowly.' },
+        { ko: '점심때쯤 비가 그치고 하늘이 맑아졌어요.', rr: 'jeomsimttaejjeum biga geuchigo haneuri malgajyeosseoyo.', en: 'Around lunchtime the rain stopped and the sky cleared.' },
+        { ko: '오후에는 공기가 아주 시원했어요.', rr: 'ohueneun gonggiga aju siwonhaesseoyo.', en: 'In the afternoon, the air was very cool.' },
+        { ko: '집에 오는 길에 무지개를 봤어요.', rr: 'jibe oneun gire mujigaereul bwasseoyo.', en: 'On my way home, I saw a rainbow.' }
+      ]
+    },
+    {
+      title: 'The Weekend Picnic', titleKo: '주말 소풍', lvl: 2, glyph: '🧺',
+      lines: [
+        { ko: '토요일 아침에 가족과 공원에 갔어요.', rr: 'toyoil achime gajokgwa gongwone gasseoyo.', en: 'On Saturday morning I went to the park with my family.' },
+        { ko: '엄마가 만든 김밥과 과일을 가져갔어요.', rr: 'eommaga mandeun gimbapgwa gwagwareul gajyeogasseoyo.', en: 'We brought gimbap and fruit made by Mom.' },
+        { ko: '풀밭에 돗자리를 펴고 앉았어요.', rr: 'pulbate dotjarireul pyeogo anjasseoyo.', en: 'We spread a mat on the grass and sat down.' },
+        { ko: '강아지가 공을 물고 신나게 뛰어다녔어요.', rr: 'gangajiga gongeul mulgo sinnage ttwieodanyeosseoyo.', en: 'The puppy ran around excitedly with a ball in its mouth.' },
+        { ko: '오후에는 아이들이 놀이터에서 놀았어요.', rr: 'ohueneun aideuri noriteoeseo norasseoyo.', en: 'In the afternoon the kids played at the playground.' },
+        { ko: '해가 질 때까지 가족과 즐거운 시간을 보냈어요.', rr: 'haega jil ttaekkaji gajokgwa jeulgeoun siganeul bonaesseoyo.', en: 'We had a good time with family until the sun went down.' }
+      ]
+    },
+    {
+      title: 'Seoul Trip', titleKo: '서울 여행', lvl: 3, glyph: '🏯',
+      lines: [
+        { ko: '지난주에 처음으로 서울에 가 봤어요.', rr: 'jinan jue cheoeumeuro seoure ga bwasseoyo.', en: 'Last week I visited Seoul for the first time.' },
+        { ko: '아침 일찍 지하철을 타고 경복궁에 갔어요.', rr: 'achim iljjik jihacheoreul tago gyeongbokgunge gasseoyo.', en: 'Early in the morning I took the subway to Gyeongbokgung Palace.' },
+        { ko: '궁 앞에서 한복을 빌려 입고 사진을 찍었어요.', rr: 'gung apeseo hanbogeul billyeo ipgo sajineul jjigeosseoyo.', en: 'In front of the palace, I rented a hanbok and took photos.' },
+        { ko: '점심에는 근처 식당에서 비빔밥을 먹었어요.', rr: 'jeomsimeneun geuncheo sikdangeseo bibimbapeul meogeosseoyo.', en: 'For lunch I ate bibimbap at a nearby restaurant.' },
+        { ko: '오후에는 한강 공원을 걸으면서 강바람을 맞았어요.', rr: 'ohueneun hangang gongwoneul georeumyeonseo gangbarameul majasseoyo.', en: 'In the afternoon I walked along Hangang Park and felt the river breeze.' },
+        { ko: '다음에는 가족과 함께 서울에 오고 싶어요.', rr: 'daeumeneun gajokgwa hamkke seoure ogo sipeoyo.', en: 'Next time I want to come to Seoul with my family.' }
+      ]
+    }
+  ];
+
+  /* =========================================================
+     Quiz pools
+     ========================================================= */
   var SYL_POOL = ('가 나 다 라 마 바 사 아 자 차 카 타 파 하 ' +
     '고 노 도 로 모 보 소 오 조 초 코 토 포 호 ' +
     '구 누 두 루 무 부 수 우 주 추 쿠 투 푸 후 ' +
@@ -1301,6 +1917,35 @@
     '곰 놈 돔 롬 몸 봄 솜 옴 좀 촘 콤 톰 폼 홈 ' +
     '굼 눔 둠 룸 뭄 붐 숨 움 줌 춤 쿰 툼 품 훔 ' +
     '김 님 딤 림 밈 빔 심 임 짐 침 킴 팀 핌 힘').split(' ').filter(Boolean);
+
+  function mkSyl(c, v, f) {
+    return String.fromCharCode(0xAC00 + (c.io * 21 + v.io) * 28 + f.io);
+  }
+  function genPool(cs, vs, fs) {
+    var out = [];
+    for (var i = 0; i < cs.length; i++) {
+      for (var j = 0; j < vs.length; j++) {
+        for (var k = 0; k < fs.length; k++) out.push(mkSyl(cs[i], vs[j], fs[k]));
+      }
+    }
+    return out;
+  }
+  var POOL_BASIC = SYL_POOL;
+  var POOL_JAMO = genPool(CONS, VOWELS, [FINALS[0]]);
+  var POOL_BATCHIM = genPool(CONS_BASIC, VOW_BASIC, FINALS.filter(function (f) { return f.grp === 'simple' || f.grp === 'cluster'; }));
+
+  var STAGES = [
+    { id: 1, n: 1, glyph: '가', nameKey: 'st1', subKey: 'st1s' },
+    { id: 2, n: 2, glyph: '까', nameKey: 'st2', subKey: 'st2s' },
+    { id: 3, n: 3, glyph: '단', nameKey: 'st3', subKey: 'st3s' },
+    { id: 4, n: 4, glyph: '문', nameKey: 'st4', subKey: 'st4s' }
+  ];
+
+  var BSETS = {
+    1: { cons: CONS_BASIC, vowels: VOW_BASIC, finals: FIN_BASIC },
+    2: { cons: CONS, vowels: VOWELS, finals: FIN_BASIC },
+    3: { cons: CONS, vowels: VOWELS, finals: FINALS }
+  };
 
   /* =========================================================
      Small helpers
@@ -1343,6 +1988,23 @@
       if (label) toast(label);
     } catch (e) { toast(t('noSpeech')); }
   }
+  function speakList(texts) {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      toast(t('noSpeech'));
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      texts.forEach(function (txt) {
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'ko-KR';
+        u.rate = 0.86;
+        u.pitch = 1.04;
+        if (voice) u.voice = voice;
+        window.speechSynthesis.speak(u);
+      });
+    } catch (e) { toast(t('noSpeech')); }
+  }
 
   var munjiEl = $('#munjiLine');
   var munjiText = $('#munjiText');
@@ -1358,16 +2020,22 @@
   /* =========================================================
      Tabs
      ========================================================= */
-  var TABS = ['home', 'blocks', 'write', 'phrases', 'quiz'];
+  var TABS = ['home', 'blocks', 'write', 'learn', 'quiz'];
   var state = {
     tab: 'home',
-    ini: 0, med: 0, fin: 0,
+    ini: 0, med: 0, fin: 0, bset: 1,
     wk: 'c', wi: 0,
     cat: 'all',
-    quiz: null
+    wcat: 'all', whide: false,
+    slvl: 0,
+    lsub: 'words',
+    stage: 1,
+    quiz: null,
+    dict: null
   };
 
   function setTab(name, opts) {
+    if (opts && opts.sub) state.lsub = opts.sub;
     if (TABS.indexOf(name) < 0) name = 'home';
     state.tab = name;
     TABS.forEach(function (n) {
@@ -1388,8 +2056,8 @@
     updateMini();
     if (name === 'blocks' && !(opts && opts.quiet)) sayFrom(t('munjiBlocks'));
     if (name === 'write' && !(opts && opts.quiet)) sayFrom(t('munjiWrite'));
-    if (name === 'phrases' && !(opts && opts.quiet)) sayFrom(t('munjiPhrases'));
-    if (name === 'quiz' && !(opts && opts.quiet)) sayFrom(t('munjiQuiz'));
+    if (name === 'learn') { renderLearn(); if (!(opts && opts.quiet)) sayFrom(t('munjiLearn')); }
+    if (name === 'quiz') { renderStages(); if (!(opts && opts.quiet)) sayFrom(t('munjiQuiz')); }
     window.scrollTo({ top: 0, behavior: 'auto' });
     __navSync();
   }
@@ -1397,7 +2065,7 @@
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
   });
   $$('[data-mode]').forEach(function (b) {
-    b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-mode'), { sub: b.getAttribute('data-sub') || undefined }); });
   });
   var heroCta = $('#heroCta');
   if (heroCta) heroCta.addEventListener('click', function () { setTab('blocks'); });
@@ -1418,13 +2086,13 @@
   if (spStart) spStart.addEventListener('click', startFromTitle);
 
   /* =========================================================
-     Tab 1 — Blocks (syllable builder)
+     Tab 1 — Blocks (syllable builder + jamo course sets)
      ========================================================= */
-  var CONS_IO = [0, 2, 3, 5, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18];
+  function curSet() { return BSETS[state.bset] || BSETS[1]; }
 
   function syllable() {
-    var code = 0xAC00 + (CONS_IO[state.ini] * 21 + VOWELS[state.med].io) * 28 + FINALS[state.fin].io;
-    return String.fromCharCode(code);
+    var s = curSet();
+    return mkSyl(s.cons[state.ini], s.vowels[state.med], s.finals[state.fin]);
   }
 
   function findWord(syl) {
@@ -1444,43 +2112,66 @@
     return out;
   }
 
-  function buildChips() {
+  function renderBlockChips() {
+    var s = curSet();
     var box = $('#chipsIni');
-    CONS.forEach(function (c, i) {
-      var b = el('button', 'chip');
+    box.innerHTML = '';
+    s.cons.forEach(function (c, i) {
+      var b = el('button', 'chip' + (i === state.ini ? ' on' : ''));
       b.type = 'button';
       b.innerHTML = '<b>' + c.ch + '</b><i>' + (c.rr || 'silent') + '</i>';
       b.setAttribute('aria-label', c.ch + ' — ' + c.tip);
       b.addEventListener('click', function () { state.ini = i; paintBlocks(true); });
       box.appendChild(b);
     });
-
     box = $('#chipsMed');
-    VOWELS.forEach(function (v, i) {
-      var b = el('button', 'chip');
+    box.innerHTML = '';
+    s.vowels.forEach(function (v, i) {
+      var b = el('button', 'chip' + (i === state.med ? ' on' : ''));
       b.type = 'button';
       b.innerHTML = '<b>' + v.ch + '</b><i>' + v.rr + '</i>';
       b.setAttribute('aria-label', v.ch + ' — ' + v.s);
       b.addEventListener('click', function () { state.med = i; paintBlocks(true); });
       box.appendChild(b);
     });
-
     box = $('#chipsFin');
-    FINALS.forEach(function (f, i) {
-      var b = el('button', 'chip' + (i === 0 ? ' none' : ''));
+    box.innerHTML = '';
+    s.finals.forEach(function (f, i) {
+      var b = el('button', 'chip' + (i === state.fin ? ' on' : '') + (f.ch ? '' : ' none'));
       b.type = 'button';
-      b.innerHTML = '<b>' + (f.ch || '—') + '</b><i>' + (i === 0 ? 'none' : f.rr) + '</i>';
+      b.innerHTML = '<b>' + (f.ch || '—') + '</b><i>' + (f.ch ? f.rr : 'none') + '</i>';
       b.setAttribute('aria-label', (f.ch || 'no final') + ' — ' + f.tip);
       b.addEventListener('click', function () { state.fin = i; paintBlocks(true); });
       box.appendChild(b);
     });
+    var g = $('#bGuide');
+    if (g) g.innerHTML = t('bGuide' + state.bset);
+    $$('#bSet button').forEach(function (b) {
+      var on = Number(b.getAttribute('data-set')) === state.bset;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
+
+  function setBlocksSet(n) {
+    state.bset = (n === 2 || n === 3) ? n : 1;
+    var s = curSet();
+    if (state.ini >= s.cons.length) state.ini = 0;
+    if (state.med >= s.vowels.length) state.med = 0;
+    if (state.fin >= s.finals.length) state.fin = 0;
+    renderBlockChips();
+    paintBlocks(false);
+  }
+  $$('#bSet button').forEach(function (b) {
+    b.addEventListener('click', function () { setBlocksSet(Number(b.getAttribute('data-set'))); });
+  });
 
   var noWordEl = null;
   function paintBlocks(animate) {
+    var s = curSet();
     var syl = syllable();
     var roman = romanOf(syl);
-    var ini = CONS[state.ini], med = VOWELS[state.med], fin = FINALS[state.fin];
+    var ini = s.cons[state.ini], med = s.vowels[state.med], fin = s.finals[state.fin];
 
     var sylEl = $('#sylBig');
     if (sylEl.textContent !== syl) {
@@ -1502,7 +2193,7 @@
     if (fin.rr) parts.push(fin.rr);
     $('#soundText').textContent = parts.join(' + ') + ' → ' + roman;
 
-    var tip = ini.tip + ' · ' + med.s;
+    var tip = ini.tip + ' · ' + med.tip;
     if (fin.ch) tip += ' · ' + fin.tip;
     var tipEl = $('#tipText');
     if (tipEl) tipEl.textContent = tip;
@@ -1515,6 +2206,14 @@
       $('#wordRom').textContent = hit.word.r;
       $('#wordMean').textContent = hit.word.m;
       wc.dataset.word = hit.word.w;
+      var ex = $('#wordEx');
+      if (ex) {
+        if (hit.word.ex) {
+          ex.hidden = false;
+          ex.textContent = hit.word.ex;
+          if (hit.word.exEn) { var exi = el('i'); exi.textContent = hit.word.exEn; ex.appendChild(exi); }
+        } else { ex.hidden = true; }
+      }
       if (noWordEl) noWordEl.hidden = true;
     } else {
       wc.hidden = true;
@@ -1555,7 +2254,7 @@
   });
 
   /* =========================================================
-     Tab 2 — Write (finger tracing)
+     Tab 2 — Write (finger tracing, all 40 jamo)
      ========================================================= */
   var padEl = $('#pad');
   var guideC = $('#guideC');
@@ -1575,6 +2274,10 @@
     if (state.wi >= list.length) state.wi = 0;
     return list[state.wi];
   }
+  function jamoTypeKey(j) {
+    if (state.wk === 'c') return j.grp === 'double' ? 'doubleOne' : 'consonantOne';
+    return j.grp === 'compound' ? 'compoundOne' : 'vowelOne';
+  }
 
   function buildWriteChips() {
     var box = $('#wChips');
@@ -1592,9 +2295,9 @@
   function renderWrite(clear) {
     var j = curJamo();
     $('#wGlyph').textContent = j.ch;
-    $('#wRom').textContent = (j.rr || 'silent') + ' · ' + t(state.wk === 'c' ? 'consonantOne' : 'vowelOne');
+    $('#wRom').textContent = (j.rr || 'silent') + ' · ' + t(jamoTypeKey(j));
     var n = (STROKES[j.ch] || []).length;
-    $('#wHint').textContent = t('strokes')(n);
+    $('#wHint').textContent = t('strokes')(n) + (j.form ? ' · ' + j.form.join(' + ') : '');
     buildWriteChips();
     var chip = $('#wChips .chip.on');
     if (chip && chip.scrollIntoView) {
@@ -1781,10 +2484,364 @@
       markPracticed(j.ch);
     }
   });
+  $$('#wSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.wk = b.getAttribute('data-kind');
+      state.wi = 0;
+      $$('#wSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderWrite(true);
+    });
+  });
 
   /* =========================================================
-     Tab 3 — K-Life phrases
+     Tab 3 — Learn (Words / Sentences+Dictation / Stories / K-Life)
      ========================================================= */
+  $$('#learnSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.lsub = b.getAttribute('data-sub') || 'words';
+      renderLearn();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  });
+  $('#wHideBtn').addEventListener('click', function () {
+    state.whide = !state.whide;
+    renderWords();
+  });
+  $('#dictStartBtn').addEventListener('click', function () { startDictation(); });
+
+  function renderLearn() {
+    $$('#learnSeg button').forEach(function (b) {
+      var on = b.getAttribute('data-sub') === state.lsub;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    ['words', 'sents', 'stories', 'phrases'].forEach(function (k) {
+      var v = $('#learn-' + k);
+      if (v) v.hidden = (k !== state.lsub);
+    });
+    if (state.lsub === 'words') renderWords();
+    else if (state.lsub === 'sents') renderSents();
+    else if (state.lsub === 'stories') renderStories();
+    else renderPhrases();
+  }
+
+  /* ---------- Words ---------- */
+  function renderWords() {
+    var fbox = $('#wordFilters');
+    fbox.innerHTML = '';
+    CATS_W.forEach(function (c) {
+      var b = el('button', state.wcat === c.key ? 'on' : '');
+      b.type = 'button';
+      b.textContent = t(c.label);
+      b.setAttribute('aria-pressed', state.wcat === c.key ? 'true' : 'false');
+      b.addEventListener('click', function () { state.wcat = c.key; renderWords(); });
+      fbox.appendChild(b);
+    });
+    var shown = VOCAB.filter(function (v) { return state.wcat === 'all' || v.cat === state.wcat; });
+    $('#wCount').textContent = t('wCount')(shown.length);
+    var hideBtn = $('#wHideBtn');
+    hideBtn.textContent = t(state.whide ? 'wShow' : 'wHide');
+    hideBtn.classList.toggle('on', state.whide);
+    hideBtn.setAttribute('aria-pressed', state.whide ? 'true' : 'false');
+
+    var list = $('#wordList');
+    list.className = 'wlist' + (state.whide ? ' hide' : '');
+    list.innerHTML = '';
+    shown.forEach(function (v) {
+      var card = el('div', 'wcard card');
+      var catLabel = t('wc' + v.cat.charAt(0).toUpperCase() + v.cat.slice(1));
+      card.innerHTML =
+        '<div class="wtop">' +
+          (v.emoji ? '<span class="wemoji" aria-hidden="true">' + v.emoji + '</span>' : '') +
+          '<div class="wtx">' +
+            '<b class="wword"></b><span class="wrr"></span>' +
+            '<span class="wtag"></span>' +
+            '<span class="wmean"></span>' +
+          '</div>' +
+          '<button class="spk" type="button" aria-label="hear the word">🔊</button>' +
+        '</div>' +
+        '<p class="wex"><button class="spk exspk" type="button" aria-label="hear the example">🔊</button><span class="extx"></span></p>' +
+        '<p class="wexen"></p>';
+      $('.wword', card).textContent = v.w;
+      $('.wrr', card).textContent = v.r;
+      $('.wtag', card).textContent = catLabel + ' · ' + (v.lvl === 1 ? 'Basic' : 'More');
+      $('.wmean', card).textContent = v.m;
+      $('.extx', card).textContent = v.ex;
+      $('.wexen', card).textContent = v.exEn;
+      $('.wtop .spk', card).addEventListener('click', function () { speak(v.w); });
+      $('.exspk', card).addEventListener('click', function () { speak(v.ex); });
+      list.appendChild(card);
+    });
+    var end = el('p', 'listend');
+    end.textContent = '🐾 ' + shown.length + ' / ' + VOCAB.length;
+    list.appendChild(end);
+  }
+
+  /* ---------- Sentences & Dictation ---------- */
+  var LEVEL_FILTERS = [
+    { v: 0, k: 'fAll' },
+    { v: 1, k: 'sl1' },
+    { v: 2, k: 'sl2' },
+    { v: 3, k: 'sl3' }
+  ];
+  function sentPool() {
+    return SENTENCES.filter(function (s) { return state.slvl === 0 || s.lvl === state.slvl; });
+  }
+  function cleanSentence(str) {
+    return String(str || '').replace(/[.?!]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function renderSents() {
+    var dictOn = !!(state.dict);
+    $('#sentBrowse').hidden = dictOn;
+    $('#dictation').hidden = !dictOn;
+    if (dictOn) { renderDict(); return; }
+
+    var fbox = $('#sentFilters');
+    fbox.innerHTML = '';
+    LEVEL_FILTERS.forEach(function (o) {
+      var b = el('button', state.slvl === o.v ? 'on' : '');
+      b.type = 'button';
+      b.textContent = t(o.k);
+      b.setAttribute('aria-pressed', state.slvl === o.v ? 'true' : 'false');
+      b.addEventListener('click', function () { state.slvl = o.v; renderSents(); });
+      fbox.appendChild(b);
+    });
+
+    var shown = sentPool();
+    var list = $('#sentList');
+    list.innerHTML = '';
+    var cnt = el('p', 'listend');
+    cnt.style.margin = '0 2px 8px';
+    cnt.style.textAlign = 'left';
+    cnt.style.fontWeight = '800';
+    cnt.textContent = '🐾 ' + t('sentCount')(shown.length);
+    list.appendChild(cnt);
+
+    shown.forEach(function (s) {
+      var card = el('div', 'scard card');
+      card.innerHTML =
+        '<div class="shead"><span class="lvlbadge">L' + s.lvl + '</span><button class="spk" type="button" aria-label="hear the sentence">🔊</button></div>' +
+        '<p class="sko"></p><p class="srr"></p><p class="sen"></p>';
+      $('.sko', card).textContent = s.ko;
+      $('.srr', card).textContent = s.rr;
+      $('.sen', card).textContent = s.en;
+      $('.spk', card).addEventListener('click', function () { speak(s.ko); });
+      list.appendChild(card);
+    });
+  }
+
+  function startDictation() {
+    var pool = sentPool();
+    var list = shuffle(pool).slice(0, Math.min(10, pool.length));
+    state.dict = { list: list, i: 0, correct: 0, checked: false, ok: false, revealed: false, done: false, picked: [], bank: [], words: [], input: '' };
+    setupDictQuestion();
+    if (state.tab === 'learn') renderSents();
+    if (list.length) speak(list[0].ko);
+  }
+  function setupDictQuestion() {
+    var d = state.dict;
+    var s = d.list[d.i];
+    var words = cleanSentence(s.ko).split(' ');
+    d.words = words;
+    d.picked = [];
+    d.bank = shuffle(words.map(function (w, idx) { return { id: idx, w: w }; }));
+    d.checked = false;
+    d.ok = false;
+    d.revealed = false;
+    d.input = '';
+  }
+  function closeDictation() {
+    state.dict = null;
+    renderSents();
+  }
+  function dictFeedback(d) {
+    var fb = $('#dFb');
+    if (!fb) return;
+    var s = d.list[d.i];
+    fb.hidden = false;
+    fb.className = 'dfb ' + (d.ok ? 'ok' : 'no');
+    fb.innerHTML = '<span class="dtxt"></span><span class="dans"></span><span class="dens"></span>';
+    $('.dtxt', fb).textContent = d.ok ? t('dictCorrect') : t('dictWrong');
+    $('.dans', fb).textContent = t('dictAnswer') + ': ' + s.ko;
+    $('.dens', fb).textContent = s.en;
+  }
+  function paintDictParts() {
+    var d = state.dict;
+    var box = $('#dictation');
+    if (!d || !box) return;
+    var slots = $('#dSlots', box);
+    if (!slots) return;
+    slots.innerHTML = '';
+    if (!d.picked.length) {
+      var ph = el('span', 'ph', '…');
+      slots.appendChild(ph);
+    }
+    d.picked.forEach(function (item, idx) {
+      var b = el('button', 'dword');
+      b.type = 'button';
+      b.textContent = item.w;
+      if (!d.checked) b.addEventListener('click', function () { d.picked.splice(idx, 1); paintDictParts(); });
+      slots.appendChild(b);
+    });
+    var bank = $('#dBank', box);
+    bank.innerHTML = '';
+    d.bank.forEach(function (item) {
+      var used = d.picked.some(function (p) { return p.id === item.id; });
+      var b = el('button', 'dword' + (used ? ' used' : ''));
+      b.type = 'button';
+      b.textContent = item.w;
+      if (!d.checked) b.addEventListener('click', function () {
+        var stillUsed = d.picked.some(function (p) { return p.id === item.id; });
+        if (stillUsed) return;
+        d.picked.push(item);
+        paintDictParts();
+      });
+      bank.appendChild(b);
+    });
+  }
+  function checkDict() {
+    var d = state.dict;
+    if (!d || d.checked || d.done) return;
+    var inp = $('#dInput');
+    if (inp) d.input = inp.value;
+    var typed = cleanSentence(d.input || '');
+    var picked = cleanSentence(d.picked.map(function (p) { return p.w; }).join(' '));
+    var answer = cleanSentence(d.list[d.i].ko);
+    var guess = typed || picked;
+    if (!guess) { toast(t('dictHint')); return; }
+    d.checked = true;
+    d.ok = (guess === answer);
+    if (d.ok) d.correct++;
+    if (inp) inp.disabled = true;
+    var cb = $('#dCheckBtn'), sb = $('#dShowBtn'), nb = $('#dNextBtn');
+    if (cb) { cb.disabled = true; cb.classList.remove('primary'); cb.classList.add('ghost'); }
+    if (sb) sb.disabled = true;
+    if (nb) { nb.hidden = false; nb.textContent = (d.i + 1 >= d.list.length) ? t('seeResult') : t('dictNext'); }
+    paintDictParts();
+    dictFeedback(d);
+    if (d.ok) speak(d.list[d.i].ko);
+  }
+  function revealDict() {
+    var d = state.dict;
+    if (!d || d.checked || d.done) return;
+    d.checked = true;
+    d.ok = false;
+    d.revealed = true;
+    var inp = $('#dInput');
+    if (inp) inp.disabled = true;
+    var cb = $('#dCheckBtn'), sb = $('#dShowBtn'), nb = $('#dNextBtn');
+    if (cb) { cb.disabled = true; cb.classList.remove('primary'); cb.classList.add('ghost'); }
+    if (sb) sb.disabled = true;
+    if (nb) { nb.hidden = false; nb.textContent = (d.i + 1 >= d.list.length) ? t('seeResult') : t('dictNext'); }
+    paintDictParts();
+    dictFeedback(d);
+    speak(d.list[d.i].ko);
+  }
+  function nextDict() {
+    var d = state.dict;
+    if (!d) return;
+    if (d.i + 1 >= d.list.length) { d.done = true; renderDict(); return; }
+    d.i++;
+    setupDictQuestion();
+    renderDict();
+    speak(d.list[d.i].ko);
+  }
+  function renderDict() {
+    var d = state.dict;
+    if (!d) return;
+    var box = $('#dictation');
+    if (d.done) {
+      box.innerHTML =
+        '<div class="dend"><b class="dbig"></b><p></p>' +
+          '<div class="dacts"><button class="btn ghost" type="button" id="dCloseBtn2"></button>' +
+          '<button class="btn primary" type="button" id="dAgainBtn"></button></div></div>';
+      $('.dbig', box).textContent = t('dictDone');
+      $('p', box).textContent = t('dictDoneLine')(d.correct, d.list.length);
+      $('#dCloseBtn2', box).textContent = t('dictClose');
+      $('#dAgainBtn', box).textContent = t('dictAgain');
+      $('#dCloseBtn2', box).addEventListener('click', closeDictation);
+      $('#dAgainBtn', box).addEventListener('click', function () { startDictation(); });
+      return;
+    }
+    var s = d.list[d.i];
+    box.innerHTML =
+      '<div class="dhead"><span class="dcount"></span><span class="dtitle"></span>' +
+        '<button type="button" class="dclose" id="dCloseBtn"></button></div>' +
+      '<button type="button" class="dplay" id="dPlayBtn"></button>' +
+      '<p class="dhint" id="dHint"></p>' +
+      '<div class="dslots" id="dSlots"></div>' +
+      '<input class="dinput" id="dInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no">' +
+      '<p class="dhint" id="dBankLabel" style="margin-top:6px"></p>' +
+      '<div class="dbank" id="dBank"></div>' +
+      '<div class="dfb" id="dFb" hidden></div>' +
+      '<div class="dacts">' +
+        '<button class="btn primary" type="button" id="dCheckBtn"></button>' +
+        '<button class="btn ghost" type="button" id="dShowBtn"></button>' +
+        '<button class="btn ghost" type="button" id="dNextBtn" hidden></button>' +
+      '</div>';
+    $('.dcount', box).textContent = (d.i + 1) + ' / ' + d.list.length;
+    $('.dtitle', box).textContent = t('dictTitle');
+    $('#dCloseBtn', box).textContent = t('dictClose');
+    $('#dPlayBtn', box).textContent = t('dictPlay');
+    $('#dHint', box).textContent = t('dictHint');
+    $('#dBankLabel', box).textContent = t('dictBank');
+    var inp = $('#dInput', box);
+    inp.placeholder = t('dictInput');
+    inp.value = d.input || '';
+    inp.disabled = d.checked;
+    $('#dCheckBtn', box).textContent = t('dictCheck');
+    $('#dShowBtn', box).textContent = t('dictShow');
+    $('#dNextBtn', box).textContent = (d.i + 1 >= d.list.length) ? t('seeResult') : t('dictNext');
+
+    $('#dPlayBtn', box).addEventListener('click', function () { speak(s.ko); });
+    $('#dCloseBtn', box).addEventListener('click', closeDictation);
+    inp.addEventListener('input', function () { d.input = inp.value; });
+    $('#dCheckBtn', box).addEventListener('click', checkDict);
+    $('#dShowBtn', box).addEventListener('click', revealDict);
+    $('#dNextBtn', box).addEventListener('click', nextDict);
+    paintDictParts();
+    if (d.checked) {
+      $('#dCheckBtn').disabled = true;
+      $('#dShowBtn').disabled = true;
+      $('#dNextBtn').hidden = false;
+      $('#dNextBtn').textContent = (d.i + 1 >= d.list.length) ? t('seeResult') : t('dictNext');
+      dictFeedback(d);
+    }
+  }
+
+  /* ---------- Stories ---------- */
+  function renderStories() {
+    var list = $('#storyList');
+    list.innerHTML = '';
+    STORIES.forEach(function (st) {
+      var card = el('article', 'storycard card');
+      card.innerHTML =
+        '<div class="sthead"><span class="lvlbadge">L' + st.lvl + '</span>' +
+          '<div class="stt"><b></b><span></span></div>' +
+          '<button class="readall" type="button"></button></div>' +
+        '<div class="stlines"></div>';
+      $('.stt b', card).textContent = st.glyph + ' ' + st.title;
+      $('.stt span', card).textContent = st.titleKo;
+      $('.readall', card).textContent = t('storyReadAll');
+      $('.readall', card).addEventListener('click', function () {
+        speakList(st.lines.map(function (l) { return l.ko; }));
+      });
+      var box = $('.stlines', card);
+      st.lines.forEach(function (l) {
+        var row = el('div', 'stline');
+        row.innerHTML = '<div class="stx"><b></b><i></i><span></span></div><button class="spk" type="button" aria-label="hear the line">🔊</button>';
+        $('b', row).textContent = l.ko;
+        $('i', row).textContent = l.rr;
+        $('span', row).textContent = l.en;
+        $('.spk', row).addEventListener('click', function () { speak(l.ko); });
+        box.appendChild(row);
+      });
+      list.appendChild(card);
+    });
+  }
+
+  /* ---------- Phrases (K-Life) ---------- */
   function catKey(cat) {
     if (cat === 'greet') return 'fGreet';
     if (cat === 'food') return 'fFood';
@@ -1842,24 +2899,42 @@
   }
 
   /* =========================================================
-     Tab 4 — Quiz
+     Tab 4 — Stage Quiz
      ========================================================= */
+  function stageBests() {
+    try {
+      var raw = localStorage.getItem('ch_stage_best');
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveStageBest(stage, score) {
+    var o = stageBests();
+    if (!o[stage] || score > o[stage]) o[stage] = score;
+    try { localStorage.setItem('ch_stage_best', JSON.stringify(o)); } catch (e) {}
+  }
   function bestScore() {
-    try { return parseInt(localStorage.getItem('ch_quiz_best') || '0', 10) || 0; } catch (e) { return 0; }
+    var o = stageBests(), m = 0;
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k) && o[k] > m) m = o[k];
+    try {
+      var old = parseInt(localStorage.getItem('ch_quiz_best') || '0', 10) || 0;
+      if (old > m) m = old;
+    } catch (e) {}
+    return m;
   }
   function bestStreak() {
     try { return parseInt(localStorage.getItem('ch_best_streak') || '0', 10) || 0; } catch (e) { return 0; }
   }
-  function saveBest(score, streak) {
+  function saveBest(score, streak, stage) {
     try {
       if (score > bestScore()) localStorage.setItem('ch_quiz_best', String(score));
       if (streak > bestStreak()) localStorage.setItem('ch_best_streak', String(streak));
     } catch (e) {}
+    saveStageBest(stage || state.stage || 1, score);
   }
 
-  /* =========================================================
-     Home — progress + practiced characters
-     ========================================================= */
+  /* ---------- practiced jamo ---------- */
+  var JAMO_ALL = CONS.concat(VOWELS).map(function (j) { return j.ch; });
   function practicedList() {
     try {
       var raw = localStorage.getItem('ch_practiced');
@@ -1880,10 +2955,24 @@
     $('#hpScore').textContent = sc ? String(sc) : '–';
     var st = bestStreak();
     $('#hpStreak').textContent = st ? String(st) : '–';
-    var pc = practicedList().length;
+    var p = practicedList();
+    var pc = 0;
+    for (var i = 0; i < JAMO_ALL.length; i++) if (p.indexOf(JAMO_ALL[i]) >= 0) pc++;
     $('#hpChars').textContent = String(pc);
     var hint = $('#ctaHint');
-    if (hint) hint.textContent = pc + ' / 24';
+    if (hint) hint.textContent = pc + ' / ' + JAMO_ALL.length;
+  }
+
+  var VOWEL_BY_CH = {};
+  VOWELS.forEach(function (v) { VOWEL_BY_CH[v.ch] = v; });
+  var FINAL_SOUND_CH = { k: 'ㄱ', n: 'ㄴ', t: 'ㄷ', l: 'ㄹ', m: 'ㅁ', p: 'ㅂ', ng: 'ㅇ' };
+
+  var PIC_POOL_ALL = [], PIC_POOL_BASIC = [];
+  function computePicPools() {
+    var counts = {};
+    VOCAB.forEach(function (v) { if (v.emoji) counts[v.emoji] = (counts[v.emoji] || 0) + 1; });
+    PIC_POOL_ALL = VOCAB.filter(function (v) { return v.emoji && counts[v.emoji] === 1; });
+    PIC_POOL_BASIC = PIC_POOL_ALL.filter(function (v) { return v.lvl === 1; });
   }
 
   function iniIdx(s) { return Math.floor(codeOf(s) / 588); }
@@ -1895,57 +2984,282 @@
     return true;
   }
 
-  function buildSoundQuestion() {
-    var target = pick(SYL_POOL);
+  function buildSoundQuestion(pool) {
+    pool = pool || POOL_BASIC;
+    var target = pick(pool);
     var opts = [target];
-    var pool = SYL_POOL.filter(function (s) { return s !== target && romanIsNew(opts, s); });
-    var sameIni = shuffle(pool.filter(function (s) { return iniIdx(s) === iniIdx(target); }));
-    var sameMed = shuffle(pool.filter(function (s) { return medIdx(s) === medIdx(target); }));
+    var sameIni = shuffle(pool.filter(function (s) { return s !== target && iniIdx(s) === iniIdx(target); }));
+    var sameMed = shuffle(pool.filter(function (s) { return s !== target && medIdx(s) === medIdx(target); }));
     var rest = shuffle(pool);
     var queue = sameIni.concat(sameMed).concat(rest);
     for (var i = 0; i < queue.length && opts.length < 4; i++) {
+      if (opts.indexOf(queue[i]) >= 0) continue;
       if (romanIsNew(opts, queue[i])) opts.push(queue[i]);
     }
     opts = shuffle(opts);
-    return { kind: 'sound', target: target, roman: romanOf(target), opts: opts, ans: opts.indexOf(target) };
+    var c = codeOf(target);
+    var ini = CONS_BY_IO[Math.floor(c / 588)];
+    var med = VOWEL_BY_IO[Math.floor((c % 588) / 28)];
+    var fin = FIN_BY_IO[c % 28];
+    var roman = romanOf(target);
+    var parts = [target + ' = ' + roman];
+    if (ini) parts.push(ini.ch + ': ' + ini.tip);
+    if (med) parts.push(med.ch + ': ' + med.tip);
+    if (fin && fin.ch) parts.push(fin.ch + ': ' + fin.tip);
+    return { kind: 'sound', target: target, roman: roman, opts: opts, ans: opts.indexOf(target), tip: parts.join(' · ') };
+  }
+
+  function buildBuildQuestion(cs, vs, fs) {
+    cs = cs || CONS_BASIC; vs = vs || VOW_BASIC; fs = fs || FIN_BASIC;
+    var c = pick(cs), v = pick(vs), f = pick(fs);
+    var target = mkSyl(c, v, f);
+    var opts = [target];
+    var guard = 0;
+    while (opts.length < 4 && guard < 400) {
+      guard++;
+      var which = Math.floor(Math.random() * 3);
+      var alt;
+      if (which === 0) alt = mkSyl(pick(cs), v, f);
+      else if (which === 1) alt = mkSyl(c, pick(vs), f);
+      else alt = mkSyl(c, v, pick(fs));
+      if (opts.indexOf(alt) >= 0) continue;
+      if (!romanIsNew(opts, alt)) continue;
+      opts.push(alt);
+    }
+    if (opts.length < 4) {
+      var rest = shuffle(POOL_BASIC);
+      for (var i = 0; i < rest.length && opts.length < 4; i++) {
+        if (opts.indexOf(rest[i]) >= 0) continue;
+        if (romanIsNew(opts, rest[i])) opts.push(rest[i]);
+      }
+    }
+    opts = shuffle(opts);
+    var tipParts = [c.ch + ': ' + c.tip, v.ch + ': ' + v.tip];
+    if (f.ch) tipParts.push(f.ch + ': ' + f.tip);
+    return {
+      kind: 'build', a: c.ch, b: v.ch, c: f.ch, syl: target, roman: romanOf(target),
+      opts: opts, ans: opts.indexOf(target),
+      tip: target + ' = ' + c.ch + ' + ' + v.ch + (f.ch ? ' + ' + f.ch : '') + ' (' + romanOf(target) + ') · ' + tipParts.join(' · ')
+    };
+  }
+
+  function buildVFormQuestion() {
+    var v = pick(VOW_COMPOUND);
+    var opts = [v.ch];
+    var rest = shuffle(VOWELS.filter(function (x) { return x.ch !== v.ch; }));
+    for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i].ch);
+    opts = shuffle(opts);
+    return {
+      kind: 'vform', a: v.form[0], b: v.form[1], v: v.ch, rr: v.rr,
+      opts: opts, ans: opts.indexOf(v.ch),
+      tip: v.ch + ' = ' + v.form.join(' + ') + ' — ' + v.tip
+    };
+  }
+
+  function buildFinalQuestion() {
+    var pool = FINALS.filter(function (f) { return f.grp !== 'none' && f.ex; });
+    var f = pick(pool);
+    var sounds = ['k', 'n', 't', 'l', 'm', 'p', 'ng'];
+    var opts = [f.rr];
+    var rest = shuffle(sounds.filter(function (s) { return s !== f.rr; }));
+    for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i]);
+    opts = shuffle(opts);
+    return {
+      kind: 'final', word: f.ex.w, syl: f.ch, rr: f.rr,
+      opts: opts, ans: opts.indexOf(f.rr),
+      tip: f.tip + ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')'
+    };
+  }
+
+  function buildPicQuestion(pool) {
+    pool = pool || PIC_POOL_ALL;
+    var item = pick(pool);
+    var opts = [item];
+    var rest = shuffle(VOCAB);
+    for (var i = 0; i < rest.length && opts.length < 4; i++) {
+      var x = rest[i];
+      if (x === item) continue;
+      if (opts.some(function (o) { return o.w === x.w || o.m === x.m; })) continue;
+      opts.push(x);
+    }
+    opts = shuffle(opts);
+    return {
+      kind: 'pic', item: item, opts: opts, ans: opts.indexOf(item),
+      tip: item.w + ' (' + item.r + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')'
+    };
+  }
+
+  function buildWordQuestion(kind, pool) {
+    pool = pool || VOCAB;
+    var item = pick(pool);
+    var key = kind === 'w2m' ? 'm' : 'w';
+    var opts = [item];
+    var rest = shuffle(pool);
+    for (var i = 0; i < rest.length && opts.length < 4; i++) {
+      var x = rest[i];
+      if (x === item) continue;
+      if (x[key] === item[key]) continue;
+      if (opts.some(function (o) { return o[key] === x[key]; })) continue;
+      opts.push(x);
+    }
+    opts = shuffle(opts);
+    return {
+      kind: kind, item: item, opts: opts, ans: opts.indexOf(item),
+      tip: item.w + ' (' + item.r + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')'
+    };
+  }
+
+  function buildBlankQuestion(levels) {
+    var pool = SENTENCES.filter(function (s) { return levels.indexOf(s.lvl) >= 0; });
+    var s = pick(pool);
+    var parts = s.ko.split(' ');
+    var cand = [];
+    parts.forEach(function (p, idx) { if (p.replace(/[.?!]/g, '').length >= 2) cand.push(idx); });
+    if (!cand.length) cand = parts.map(function (_, i) { return i; });
+    var vocIdx = cand.filter(function (idx) {
+      var bare = parts[idx].replace(/[.?!]/g, '');
+      return VOCAB.some(function (v) { return bare.indexOf(v.w) >= 0; });
+    });
+    var idx = pick(vocIdx.length ? vocIdx : cand);
+    var word = parts[idx].replace(/[.?!]/g, '');
+    var blanked = parts.map(function (p, i) { return i === idx ? '_____' : p; }).join(' ');
+    var opts = [word];
+    var rest = shuffle(VOCAB);
+    for (var i = 0; i < rest.length && opts.length < 4; i++) {
+      if (rest[i].w === word) continue;
+      if (opts.indexOf(rest[i].w) >= 0) continue;
+      opts.push(rest[i].w);
+    }
+    opts = shuffle(opts);
+    return {
+      kind: 'blank', s: s, blanked: blanked, word: word, opts: opts, ans: opts.indexOf(word),
+      tip: s.ko + ' — ' + s.en
+    };
   }
 
   function buildPhraseQuestion(kind) {
     var answer = pick(PHRASES);
     var opts = [answer];
-    var pool = shuffle(PHRASES.filter(function (p) { return p !== answer; }));
-    for (var i = 0; i < pool.length && opts.length < 4; i++) {
-      var p = pool[i];
-      var key = kind === 'p2e' ? 'en' : 'pol';
-      var dup = opts.some(function (o) { return o[key] === p[key]; });
-      if (!dup) opts.push(p);
+    var rest = shuffle(PHRASES.filter(function (p) { return p !== answer; }));
+    var key = kind === 'p2e' ? 'en' : 'pol';
+    for (var i = 0; i < rest.length && opts.length < 4; i++) {
+      var p = rest[i];
+      if (opts.some(function (o) { return o[key] === p[key]; })) continue;
+      opts.push(p);
     }
     opts = shuffle(opts);
-    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer) };
+    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer), tip: answer.note };
   }
 
-  function buildQuiz() {
-    var qs = [], used = {}, i;
-    var phraseKeys = { e2p: [], p2e: [] };
-    for (i = 0; i < 6; i++) {
-      var q, guard = 0;
-      do { q = buildSoundQuestion(); guard++; } while (used[q.target] && guard < 40);
-      used[q.target] = 1;
+  function addN(qs, seen, n, fn, keyFn) {
+    for (var i = 0; i < n; i++) {
+      var guard = 0, q;
+      do { q = fn(); guard++; } while (seen[keyFn(q)] && guard < 60);
+      seen[keyFn(q)] = 1;
       qs.push(q);
     }
-    var kinds = ['e2p', 'e2p', 'p2e', 'p2e'];
-    for (i = 0; i < kinds.length; i++) {
-      var qq, g2 = 0;
-      do { qq = buildPhraseQuestion(kinds[i]); g2++; } while (phraseKeys[kinds[i]].indexOf(qq.p.pol) >= 0 && g2 < 40);
-      phraseKeys[kinds[i]].push(qq.p.pol);
-      qs.push(qq);
+  }
+
+  function buildStageQuiz(id) {
+    var qs = [], seen = {};
+    var vocab1 = VOCAB.filter(function (v) { return v.lvl === 1; });
+    var vocab2 = VOCAB.filter(function (v) { return v.lvl === 2; });
+    var snd = function (pool) { return function () { return buildSoundQuestion(pool); }; };
+    var bld = function (cs, vs, fs) { return function () { return buildBuildQuestion(cs, vs, fs); }; };
+    if (id === 1) {
+      addN(qs, seen, 2, snd(POOL_BASIC), function (q) { return 's' + q.target; });
+      addN(qs, seen, 2, bld(CONS_BASIC, VOW_BASIC, FIN_BASIC), function (q) { return 'b' + q.syl; });
+      addN(qs, seen, 2, function () { return buildPicQuestion(PIC_POOL_BASIC); }, function (q) { return 'p' + q.item.w; });
+      addN(qs, seen, 2, function () { return buildWordQuestion('w2m', vocab1); }, function (q) { return 'w' + q.item.w; });
+      addN(qs, seen, 2, function () { return buildPhraseQuestion('e2p'); }, function (q) { return 'e' + q.p.pol; });
+    } else if (id === 2) {
+      addN(qs, seen, 2, snd(POOL_JAMO), function (q) { return 's' + q.target; });
+      addN(qs, seen, 2, bld(CONS, VOWELS, FIN_BASIC), function (q) { return 'b' + q.syl; });
+      addN(qs, seen, 2, function () { return buildVFormQuestion(); }, function (q) { return 'v' + q.v; });
+      addN(qs, seen, 2, function () { return buildFinalQuestion(); }, function (q) { return 'f' + q.word; });
+      addN(qs, seen, 2, function () { return buildWordQuestion('w2m', vocab2); }, function (q) { return 'w' + q.item.w; });
+    } else if (id === 3) {
+      addN(qs, seen, 2, function () { return buildPicQuestion(PIC_POOL_ALL); }, function (q) { return 'p' + q.item.w; });
+      addN(qs, seen, 2, function () { return buildWordQuestion('w2m', VOCAB); }, function (q) { return 'w' + q.item.w; });
+      addN(qs, seen, 2, function () { return buildWordQuestion('m2w', VOCAB); }, function (q) { return 'm' + q.item.w; });
+      addN(qs, seen, 2, function () { return buildBlankQuestion([1, 2]); }, function (q) { return 'z' + q.s.ko; });
+      addN(qs, seen, 2, snd(POOL_BASIC), function (q) { return 's' + q.target; });
+    } else {
+      addN(qs, seen, 3, function () { return buildBlankQuestion([2, 3]); }, function (q) { return 'z' + q.s.ko; });
+      addN(qs, seen, 2, function () { return buildPhraseQuestion('e2p'); }, function (q) { return 'e' + q.p.pol; });
+      addN(qs, seen, 2, function () { return buildPhraseQuestion('p2e'); }, function (q) { return 'k' + q.p.pol; });
+      addN(qs, seen, 2, function () { return buildWordQuestion('w2m', VOCAB); }, function (q) { return 'w' + q.item.w; });
+      addN(qs, seen, 1, function () { return buildFinalQuestion(); }, function (q) { return 'f' + q.word; });
     }
     return shuffle(qs);
   }
 
-  var LETTERS = ['A', 'B', 'C', 'D'];
+  function renderStages() {
+    var box = $('#qStages');
+    if (!box) return;
+    box.innerHTML = '';
+    var bests = stageBests();
+    STAGES.forEach(function (st) {
+      var on = st.id === state.stage;
+      var b = el('button', 'stagecard' + (on ? ' on' : ''));
+      b.type = 'button';
+      b.innerHTML = '<span class="sc-top"><span class="sc-n"></span><b></b></span><em></em><span class="sc-best"></span>';
+      $('.sc-n', b).textContent = st.glyph;
+      $('.sc-top b', b).textContent = t(st.nameKey);
+      $('em', b).textContent = t(st.subKey);
+      $('.sc-best', b).textContent = '★ ' + t('best') + ' ' + (bests[st.id] != null ? bests[st.id] + '/10' : '–');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function () { state.stage = st.id; renderStages(); });
+      box.appendChild(b);
+    });
+    var btn = $('#qStartBtn');
+    if (btn) btn.textContent = t('startQuiz') + ' · ' + t(STAGES[state.stage - 1].nameKey);
+  }
 
+  var LETTERS = ['A', 'B', 'C', 'D'];
   function currentQ() { return state.quiz ? state.quiz.qs[state.quiz.i] : null; }
+
+  function qPrompt(q) {
+    if (q.kind === 'sound') return { type: t('qSound'), word: q.roman, cls: 'mono', sub: t('qSubSound'), speak: q.target, emoji: '' };
+    if (q.kind === 'build') return { type: t('qBuild'), word: q.a + ' + ' + q.b + (q.c ? ' + ' + q.c : ''), cls: 'eqline', sub: t('qSubBuild'), speak: '', emoji: '' };
+    if (q.kind === 'vform') return { type: t('qVForm'), word: q.a + ' + ' + q.b, cls: 'eqline', sub: t('qSubVForm'), speak: '', emoji: '' };
+    if (q.kind === 'final') return { type: t('qFinal'), word: q.word, cls: 'wordbig', sub: t('qSubFinal'), speak: q.word, emoji: '' };
+    if (q.kind === 'pic') return { type: t('qPic'), word: '', cls: '', sub: t('qSubPic'), speak: '', emoji: q.item.emoji };
+    if (q.kind === 'w2m') return { type: t('qW2M'), word: q.item.w, cls: 'wordbig', sub: t('qSubW2M'), speak: q.item.w, emoji: '' };
+    if (q.kind === 'm2w') return { type: t('qM2W'), word: q.item.m, cls: '', sub: t('qSubM2W'), speak: '', emoji: '' };
+    if (q.kind === 'blank') return { type: t('qBlank'), word: q.blanked, cls: 'sent', sub: t('qSubBlank'), speak: '', emoji: '' };
+    if (q.kind === 'e2p') return { type: t('qPhrase'), word: q.p.en, cls: '', sub: t('qSubPhrase'), speak: '', emoji: '' };
+    return { type: t('qBack'), word: q.p.pol, cls: '', sub: t('qSubBack'), speak: q.p.pol, emoji: '' };
+  }
+
+  function optView(q, opt) {
+    switch (q.kind) {
+      case 'sound': case 'build': return { text: String(opt), small: '' };
+      case 'vform': return { text: String(opt), small: (VOWEL_BY_CH[opt] || {}).rr || '' };
+      case 'final': return { text: String(opt), small: FINAL_SOUND_CH[opt] || '' };
+      case 'pic': case 'm2w': return { text: opt.w, small: opt.r };
+      case 'w2m': return { text: opt.m, small: '' };
+      case 'blank': return { text: String(opt), small: '' };
+      case 'e2p': return { text: opt.pol, small: opt.rop };
+      case 'p2e': return { text: opt.en, small: '' };
+    }
+    return { text: String(opt), small: '' };
+  }
+
+  function qSummary(q) {
+    switch (q.kind) {
+      case 'sound': return { label: q.roman, answer: q.target, sub: '', speak: q.target };
+      case 'build': return { label: q.a + ' + ' + q.b + (q.c ? ' + ' + q.c : ''), answer: q.syl, sub: q.roman, speak: q.syl };
+      case 'vform': return { label: q.a + ' + ' + q.b, answer: q.v, sub: q.rr, speak: q.v };
+      case 'final': return { label: q.word, answer: q.rr, sub: '(' + (FINAL_SOUND_CH[q.rr] || '') + ')', speak: q.word };
+      case 'pic': return { label: q.item.emoji + ' ' + q.item.m, answer: q.item.w, sub: q.item.r, speak: q.item.w };
+      case 'w2m': return { label: q.item.w, answer: q.item.m, sub: q.item.r, speak: q.item.w };
+      case 'm2w': return { label: q.item.m, answer: q.item.w, sub: q.item.r, speak: q.item.w };
+      case 'blank': return { label: q.blanked, answer: q.word, sub: '', speak: q.s.ko };
+      case 'e2p': return { label: q.p.en, answer: q.p.pol, sub: q.p.rop, speak: q.p.pol };
+    }
+    return { label: q.p.pol, answer: q.p.en, sub: '', speak: q.p.pol };
+  }
 
   function renderQuestion() {
     var z = state.quiz;
@@ -1957,48 +3271,35 @@
     $('#qBarFill').style.width = Math.max(4, Math.round((z.i + (z.answered ? 1 : 0)) / z.qs.length * 100)) + '%';
     $('#qStreak').textContent = '🔥 ' + z.streak;
 
-    var w = $('#qWord'), sub = $('#qSub'), type = $('#qType'), spk = $('#qSpeak');
-    w.className = 'qword';
-    spk.hidden = true;
-
-    if (q.kind === 'sound') {
-      type.textContent = t('qSound');
-      w.classList.add('mono');
-      w.textContent = q.roman;
-      sub.textContent = t('qSubSound');
-      spk.hidden = false;
-      spk.onclick = function () { speak(q.target); };
-    } else if (q.kind === 'e2p') {
-      type.textContent = t('qPhrase');
-      w.textContent = q.p.en;
-      sub.textContent = t('qSubPhrase');
-    } else {
-      type.textContent = t('qBack');
-      w.textContent = q.p.pol;
-      sub.textContent = t('qSubBack');
-      spk.hidden = false;
-      spk.onclick = function () { speak(q.p.pol); };
-    }
+    var p = qPrompt(q);
+    var w = $('#qWord'), sub = $('#qSub'), type = $('#qType'), spk = $('#qSpeak'), em = $('#qEmoji');
+    type.textContent = p.type;
+    w.className = 'qword' + (p.cls ? ' ' + p.cls : '');
+    w.textContent = p.word;
+    w.hidden = !p.word;
+    em.textContent = p.emoji || '';
+    em.hidden = !p.emoji;
+    sub.textContent = p.sub;
+    spk.hidden = !p.speak;
+    spk.onclick = p.speak ? function () { speak(p.speak); } : null;
 
     var box = $('#qOpts');
     box.innerHTML = '';
     q.opts.forEach(function (opt, i) {
       var b = el('button', 'opt');
       b.type = 'button';
-      var text = '', small = '';
-      if (q.kind === 'sound') { text = opt; }
-      else if (q.kind === 'e2p') { text = opt.pol; small = opt.rop; }
-      else { text = opt.en; }
+      var v = optView(q, opt);
       b.innerHTML = '<span class="k">' + LETTERS[i] + '</span><span class="ot"></span>';
       var ot = $('.ot', b);
-      ot.textContent = text;
-      if (small) { var em = el('em', null, small); ot.appendChild(em); }
+      ot.textContent = v.text;
+      if (v.small) { var sm = el('em', null, ''); sm.textContent = v.small; ot.appendChild(sm); }
       b.addEventListener('click', function () { answer(i); });
       box.appendChild(b);
     });
 
     $('#qFb').hidden = true;
     $('#qFb').className = 'fb';
+    $('#qTip').hidden = true;
     $('#qNextBtn').hidden = true;
     $('#qNextBtn').textContent = t('next');
 
@@ -2018,13 +3319,18 @@
     fb.hidden = false;
     if (z.chosen === q.ans) {
       fb.className = 'fb ok';
-      fb.innerHTML = '<span class="fb-ic" aria-hidden="true">🐾</span><span>' + t('correct') + '</span>';
+      fb.innerHTML = '<span class="fb-ic" aria-hidden="true">🐾</span><span></span>';
+      fb.lastChild.textContent = t('correct');
     } else {
       fb.className = 'fb no';
-      var ansText = q.kind === 'sound' ? q.target : (q.kind === 'e2p' ? q.p.pol : q.p.en);
-      var ansSub = q.kind === 'sound' ? ' (' + q.roman + ')' : (q.kind === 'e2p' ? ' · ' + q.p.rop : '');
+      var sm = qSummary(q);
       fb.innerHTML = '<span class="fb-ic" aria-hidden="true">💭</span><span></span>';
-      fb.lastChild.textContent = t('wrongIs')(ansText) + ansText + ansSub;
+      fb.lastChild.textContent = t('wrongIs')(sm.answer) + sm.answer + (sm.sub ? ' · ' + sm.sub : '');
+    }
+    var tip = $('#qTip');
+    if (tip && q.tip) {
+      tip.hidden = false;
+      $('#qTipText').textContent = q.tip;
     }
     $('#qNextBtn').hidden = false;
     $('#qNextBtn').textContent = (z.i + 1 >= z.qs.length) ? t('seeResult') : t('next');
@@ -2043,7 +3349,8 @@
     } else {
       z.streak = 0;
       z.wrong.push(q);
-      sayLine('💭 ' + (q.kind === 'sound' ? q.target + ' = ' + q.roman : q.kind === 'e2p' ? q.p.pol : q.p.en));
+      var sm = qSummary(q);
+      sayLine('💭 ' + sm.label + ' → ' + sm.answer);
     }
     $('#qStreak').textContent = '🔥 ' + z.streak;
     paintAnswer(true);
@@ -2078,31 +3385,35 @@
     if (z.wrong.length) {
       rev.hidden = false;
       z.wrong.forEach(function (q) {
+        var sm = qSummary(q);
         var row = el('div', 'rrow');
-        var label = '', answer = '', sub = '', spkText = '';
-        if (q.kind === 'sound') { label = q.roman; answer = q.target; sub = ''; spkText = q.target; }
-        else if (q.kind === 'e2p') { label = q.p.en; answer = q.p.pol; sub = q.p.rop; spkText = q.p.pol; }
-        else { label = q.p.pol; answer = q.p.en; sub = ''; spkText = q.p.pol; }
         row.innerHTML = '<div class="rq"><span></span><b></b><i></i></div><button class="spk" type="button" aria-label="hear">🔊</button>';
-        $('.rq span', row).textContent = label;
-        $('.rq b', row).textContent = answer;
-        $('.rq i', row).textContent = sub;
-        $('.spk', row).addEventListener('click', function () { speak(spkText); });
+        $('.rq span', row).textContent = sm.label;
+        $('.rq b', row).textContent = sm.answer;
+        $('.rq i', row).textContent = sm.sub;
+        $('.spk', row).addEventListener('click', function () { speak(sm.speak); });
         list.appendChild(row);
       });
     } else {
       rev.hidden = true;
     }
 
-    saveBest(score, z.maxStreak);
+    saveBest(score, z.maxStreak, z.stage);
     $('#qBestMeta').textContent = bestScore() + '/10';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     $('#qAgainBtn').textContent = t('playAgain');
+    var nb = $('#qNextStageBtn');
+    if (nb) {
+      if (z.stage < STAGES.length) { nb.hidden = false; nb.textContent = t('nextStage'); }
+      else nb.hidden = true;
+    }
+    renderStages();
     renderHome();
   }
 
   function startQuiz() {
-    state.quiz = { qs: buildQuiz(), i: 0, score: 0, streak: 0, maxStreak: 0, answered: false, chosen: -1, wrong: [] };
+    var stage = state.stage || 1;
+    state.quiz = { stage: stage, qs: buildStageQuiz(stage), i: 0, score: 0, streak: 0, maxStreak: 0, answered: false, chosen: -1, wrong: [] };
     $('#qStart').hidden = true;
     $('#qEnd').hidden = true;
     $('#qPlay').hidden = false;
@@ -2114,19 +3425,17 @@
   $('#qAgainBtn').addEventListener('click', function () {
     $('#qEnd').hidden = true;
     $('#qStart').hidden = false;
+    $('#qPlay').hidden = true;
     $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
+    renderStages();
+  });
+  var nextStageBtn = $('#qNextStageBtn');
+  if (nextStageBtn) nextStageBtn.addEventListener('click', function () {
+    state.stage = Math.min(STAGES.length, (state.quiz ? state.quiz.stage : state.stage) + 1);
+    startQuiz();
   });
   $('#qNextBtn').addEventListener('click', nextQuestion);
-
-  $$('#wSeg button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.wk = b.getAttribute('data-kind');
-      state.wi = 0;
-      $$('#wSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      renderWrite(true);
-    });
-  });
 
   /* =========================================================
      Language switch
@@ -2147,20 +3456,20 @@
     lang = next;
     try { localStorage.setItem('ch_ui_lang', lang); } catch (e) {}
     applyStaticText();
+    renderBlockChips();
     paintBlocks(false);
-    var j = curJamo();
-    $('#wRom').textContent = (j.rr || 'silent') + ' · ' + t(state.wk === 'c' ? 'consonantOne' : 'vowelOne');
     renderWrite(false);
-    renderPhrases();
+    renderLearn();
+    renderStages();
     $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     if (state.quiz) {
-      if (state.quiz.i < state.quiz.qs.length) renderQuestion();
-      else endQuiz();
+      if (state.quiz.i < state.quiz.qs.length && !$('#qPlay').hidden) renderQuestion();
+      else if (!$('#qEnd').hidden) endQuiz();
     }
     renderHome();
     if (state.tab !== 'home') {
-      sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'phrases' ? 'munjiPhrases' : 'munjiQuiz'));
+      sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'learn' ? 'munjiLearn' : 'munjiQuiz'));
     }
   }
   $$('.langbtn').forEach(function (b) {
@@ -2173,10 +3482,12 @@
   /* =========================================================
      Boot
      ========================================================= */
-  buildChips();
+  computePicPools();
+  renderBlockChips();
   paintBlocks(false);
   renderWrite(false);
-  renderPhrases();
+  renderLearn();
+  renderStages();
   $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
   $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
   applyStaticText();
