@@ -45,6 +45,8 @@
   - 회귀 `results-local-v30regress.json` 219/219 · R27·MK `results-local-v30r27.json` 174/174 · R28 `results-local-v30new.json` 138/138 · v30 콘텐츠 `results-local-v30content.json` 69/69
   - v30 콘텐츠 세부: data 36/36 · hub 16/16 · flow 9/9 · landscape 3/3 · offline 5/5
 - 라이브 **600/600 PASS** — 회귀 219/219(`results-live-v30regress.json`) · R27·MK 174/174(`results-live-v30r27.json`) · R28 138/138(`results-live-v30new.json`) · v30 콘텐츠 69/69(`results-live-v30content.json`, data 36·hub 16·flow 9·landscape 3·offline 5)
+- 피클 미니앱 `c2d10684-33c0-4ae8-9370-5db1a95b01b6` v30 동기화: 풀백 SHA-256 `6a3026b5ace2d8ebf69c4710a48732a55c7ca26581bb11472c50b4ada5caf092`(공개 v30 + 🧪 리모컨 core/adapter) 일치, 파일 `munji-library.webp`·`sw.js` 동봉, 저장값 6건 보존, 리모컨은 미니앱에만(공개 PWA 0건)
+- 이슈 보고: https://github.com/toheartgirl/happystudy-dev/issues/6#issuecomment-7894771864
 - 라이브 index `7e03883e87a282ef8a847fa0f8fcb1c1cf4ad2a2798b7543845bd21c60ebbd3d`(1,666,631 B) · sw `4ce5557e…` — 로컬 해시와 일치(배포 전환 중 v29 해시가 4회 관측된 뒤 5회차에 v30 확인)
 - 콘솔 오류·페이지 예외 0건
 
