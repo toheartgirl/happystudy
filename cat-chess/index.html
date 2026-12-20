@@ -4159,7 +4159,11 @@ var NET = {
   moves: [],              /* 지금 보드에 반영된 확정 수순 [{f, t, p}] — 종료 패킷의 확정 수순 */
   finTf: 0,               /* 내가 종료를 확정한 방장 기준 시각(ms) — 양쪽이 거의 동시에 확정하면 더 이른 쪽을 따른다 */
   applyingFinish: false,  /* 상대 종료 패킷을 적용하는 중 — 되돌림 종료 패킷을 중복 전송하지 않는다 */
-  askAt: 0                /* api 경로: 서버에 시간패 확정을 물은 마지막 시각(ms) */
+  askAt: 0,               /* api 경로: 서버에 시간패 확정을 물은 마지막 시각(ms) */
+  /* 🐱 v44 (R43-01): 판마다 고유 식별자 — 이전 판의 수·종료 패킷을 새 판에 적용하지 않는다.
+     peer: 방장이 welcome/rematch 때 새 gid 를 만들어 양쪽이 공유한다. api: 서버 방의 gid·gen(재대국마다 +1). */
+  gid: '',
+  gen: 0
 };
 
 var cells = [];
@@ -4240,6 +4244,8 @@ function tickClock(){
   clockLast = now;
   if (clockHold) return;
   if (timerPick === 'none' || !inGame || pendingPromo) return;
+  /* 🐱 v44 (R43-03): 종료된 판의 시계는 더 흐르지 않는다. 확정 스냅샷(fz)이면 그 값, 아니면 종료 시점 값 그대로 멈춘다. */
+  if (over){ renderClocks(); return; }
   /* 🐱 v42 (R41-01): 친구 대전은 합의된 스냅샷 + 방장 기준 시각으로 매 틱 다시 계산한다(지연 누적 없음) */
   if (mode === 'friend' && netSnapValid(NET.snap) && NET.snap.tm === timerPick){
     if (NET.snap.fz){
@@ -5730,6 +5736,19 @@ function renderHud(){
     t2.textContent = T('방 코드 ' + NET.code + ' · 친구에게 알려 주세요', 'Room code ' + NET.code + ' · share it with your friend');
     return;
   }
+  /* 🐱 v44 (R43-04): 종료·복기 중에는 차례 안내('내 차례예요 / 냥이를 눌러 이동하세요')보다 종료·복기 안내를 먼저 보여 준다.
+     '이 판 계속 보기'로 결과창을 닫아도 기물은 움직이지 않으므로 차례 안내가 남으면 안 된다. */
+  if (over){
+    el.className = 'hud over';
+    var er = END ? END.result : '';
+    if (er === 'timeout') t1.textContent = T('시간 초과로 끝났어요', 'Time out — game over');
+    else if (er === 'mate') t1.textContent = T('체크메이트로 끝났어요', 'Checkmate — game over');
+    else if (er === 'resign') t1.textContent = T('기권으로 끝났어요', 'Resignation — game over');
+    else if (er === 'left') t1.textContent = T('친구가 나가서 끝났어요', 'Your friend left — game over');
+    else t1.textContent = T('대국이 끝났어요', 'Game over');
+    t2.textContent = T('복기 중이에요 · 기물은 움직이지 않아요', 'Review mode · pieces cannot move now');
+    return;
+  }
   if (thinking){
     el.className = 'hud think';
     var thB = breedById(breedFor(opColor()));
@@ -5884,7 +5903,7 @@ function makeUserMove(mv){
   commitMove(mv);
 }
 
-function commitMove(mv, fromNet){
+function commitMove(mv, fromNet, netMsg){
   var mover = st.turn;
   var victim = st.b[mv.to];
   var epSq = mv.epCap ? (mv.to + (mover === 'w' ? 8 : -8)) : -1;
@@ -5906,9 +5925,21 @@ function commitMove(mv, fromNet){
 
   moveSound(mv, captured);
 
+  /* 🐱 v44 (R43-03): 친구 대전은 마지막 수를 기보(hist·moveLog)·확정 수순(NET.moves)·공유 시계 스냅샷에 먼저 반영한 뒤
+     체크메이트·시간패를 판정한다. 그래야 종료 패킷이 항상 최종 판(h4·4반수·정지 시계)을 싣고 나간다.
+     (v43 은 상대 수를 commitMove(fromNet) 로 받은 뒤 그 안에서 endGame→netFinish 가 먼저 끝나,
+      NET.moves 와 스냅샷 반영이 그 뒤로 밀려 3반수 종료 패킷이 나갔다.) */
+  if (mode === 'friend' && NET.code){
+    if (!fromNet){
+      netSendMove(mv);          /* 내 수: NET.moves·스냅샷 갱신 + 전송 */
+    } else if (netMsg){
+      NET.movesApplied++;
+      NET.moves.push({f: mv.from, t: mv.to, p: mv.promo || null});
+      if (netMsg.snap && netSnapValid(netMsg.snap) && (!NET.snap || !(netMsg.snap.ply < NET.snap.ply))) netSnapApply(netMsg.snap);
+    }
+  }
   renderGame();
   if (!fromNet && mode !== 'friend') saveGame();
-  if (!fromNet && mode === 'friend') netSendMove(mv);
 
   var res = statusOf(st);
   var checked = inCheck(st);
@@ -6471,13 +6502,19 @@ function netFinalSnap(result){
   return { tm: snap.tm, ply: NET.moves.length, w: w, b: b, t0: Math.round(netHostNowMs()), fz: true };
 }
 function netBuildFinish(result, winner){
-  return { t: 'finish', result: result, winner: winner || null,
+  return { t: 'finish', gid: NET.gid || '', result: result, winner: winner || null,
            ply: NET.moves.length, moves: netPackMoves(NET.moves),
            snap: netFinalSnap(result), tf: Math.round(netHostNowMs()), host: !!NET.isHost };
 }
-/* 상대가 보낸 종료 패킷 적용 — 확정 수순·확정 잔여 시간으로 되돌리고 같은 결과로 끝낸다 */
+/* 상대가 보낸 종료 패킷 적용 — 확정 수순·확정 잔여 시간으로 되돌리고 같은 결과로 끝낸다.
+   🐱 v44 (R43-01): 지난 판(다른 gid)의 종료 패킷은 새 판이 시작됐더라도 적용 전에 버린다.
+   🐱 v44 판정 원칙: 이미 끝난 판에서 종료 패킷이 더 도착하면 확정 시각(tf, 방장 기준 시계)이 더 이른 쪽이 최종 판이다
+      (같으면 방장의 확정 판). 만료로 끝난 뒤 도착한 수는 보드에 적용하지 않지만, 그 수 자체가 판을 끝내는 수
+      (체크메이트 등)라면 그 종료 패킷의 tf 가 만료 시각보다 이른 경우에 한해 이 규칙으로 채택된다. */
 function netReceiveFinish(msg){
   if (!msg) return;
+  /* v44 (R43-01): 판 식별자(gid)가 다르면 이전 판의 종료 패킷 — 버린다 */
+  if (!NET.gid || msg.gid !== NET.gid) return;
   var okKinds = { mate:1, resign:1, timeout:1, left:1, draw:1, stale:1, material:1, fifty:1 };
   var result = okKinds[msg.result] ? msg.result : 'draw';
   var winner = (msg.winner === 'w' || msg.winner === 'b') ? msg.winner : null;
@@ -6616,6 +6653,11 @@ function peerSend(obj){
 function peerNewCode(){
   return String(Math.floor(1000 + Math.random() * 9000));
 }
+/* 🐱 v44 (R43-01): 판(대국)마다 고유한 식별자 — 방장이 welcome·rematch 때 만들어 양쪽이 공유한다.
+   재대국·선후공 교체·시간패 뒤 새 판마다 새 gid 가 생겨 이전 판의 늦은 수·종료 패킷이 새 판에 섞이지 않는다. */
+function netNewGid(){
+  return String(Date.now()) + '-' + Math.floor(Math.random() * 0x100000000).toString(36);
+}
 /* 방장이 둘 색 — 설정의 선공 선택대로 */
 function netResolveHostSide(){
   var f = firstVal();
@@ -6744,12 +6786,16 @@ function peerWire(){
     if (!NET.isHost || !NET.code) return;
     if (NET.room && NET.room.status === 'playing') return;
     var hs = NET.hostSide || 'w';
-    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs};
+    /* 🐱 v44 (R43-01): 새 판 식별자(gid)를 만들어 양쪽이 공유한다 */
+    var gid = netNewGid();
+    NET.gid = gid;
+    NET.gen = 0;
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: hs, hostSide: hs, gid: gid};
     /* 🐱 v41 (R39-02): 방장이 정한 제한시간(timer)과 기준 시각(t0)을 양쪽 공통으로 넣는다 */
     var t0 = Date.now();
     NET.clockOffset = 0;
     NET.clock = { tm: timerPick, t0: t0 };
-    peerSend({t: 'welcome', code: NET.code, breeds: NET.breeds, hostSide: hs, timer: timerPick, t0: t0});
+    peerSend({t: 'welcome', code: NET.code, gid: gid, breeds: NET.breeds, hostSide: hs, timer: timerPick, t0: t0});
     enterNetGame();
   };
   conn.on('open', hostBegin);
@@ -6788,7 +6834,10 @@ function peerOnData(msg){
     NET.hostSide = (msg.hostSide === 'b') ? 'b' : 'w';
     NET.seat = OTHER[NET.hostSide];
     NET.breeds = msg.breeds || null;
-    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: NET.seat, hostSide: NET.hostSide};
+    /* 🐱 v44 (R43-01): 방장이 만든 이 판의 식별자 */
+    NET.gid = (typeof msg.gid === 'string' && msg.gid) ? msg.gid : '';
+    NET.gen = 0;
+    NET.room = {code: NET.code, status: 'playing', breeds: NET.breeds, moves: [], side: NET.seat, hostSide: NET.hostSide, gid: NET.gid};
     NET.movesApplied = 0;
     NET.busy = false;
     /* 🐱 v41 (R39-02): 방장의 제한시간과 기준 시각을 그대로 받아 같은 시계로 시작 */
@@ -6824,13 +6873,16 @@ function peerOnData(msg){
   }
   if (msg.t === 'move'){
     if (!inGame || over) return;
+    /* 🐱 v44 (R43-01): 현재 판(gid)·차례(by)·반수(ply)와 맞지 않는 수는 적용 전에 버린다.
+       이전 판의 늦은 수나 중복·순서 어긋난 수가 새 판의 보드·기보를 덮어쓰지 않는다. */
+    if (!NET.gid || msg.gid !== NET.gid) return;
+    if (typeof msg.ply !== 'number' || msg.ply !== NET.movesApplied) return;
+    if (msg.by && msg.by !== st.turn) return;
     var mv = {from: msg.from, to: msg.to};
     if (msg.promo) mv.promo = msg.promo;
-    commitMove(mv, true);
-    NET.movesApplied++;
-    NET.moves.push({f: mv.from, t: mv.to, p: mv.promo || null});   /* v43 (R42-01): 확정 수순에 쌓는다 */
-    /* 🐱 v42 (R41-01): 착수와 함께 온 스냅샷(수순·양쪽 잔여 시간·기준 시각)으로 양쪽 시계를 다시 맞춘다 */
-    if (msg.snap && netSnapValid(msg.snap) && (!NET.snap || !(msg.snap.ply < NET.snap.ply))) netSnapApply(msg.snap);
+    if (!netFindLegal(st, mv.from, mv.to, mv.promo || null)) return;
+    /* v44 (R43-03): 확정 수순(NET.moves)·스냅샷 반영은 commitMove 안에서 메이트 판정 전에 한다 */
+    commitMove(mv, true, msg);
     return;
   }
   if (msg.t === 'finish'){
@@ -6842,6 +6894,8 @@ function peerOnData(msg){
     if (NET.code){
       if (msg.hostSide === 'w' || msg.hostSide === 'b') NET.hostSide = msg.hostSide;
       if (msg.breeds) NET.breeds = msg.breeds;
+      /* 🐱 v44 (R43-01): 재대국은 새 판 — 방장이 만든 새 gid 를 따른다 */
+      if (typeof msg.gid === 'string' && msg.gid) NET.gid = msg.gid;
       if (!NET.isHost){
         NET.seat = OTHER[NET.hostSide];
         if (NET.room){
@@ -6849,6 +6903,7 @@ function peerOnData(msg){
           NET.room.breeds = NET.breeds || NET.room.breeds;
           NET.room.side = NET.seat;
           NET.room.status = 'playing';
+          NET.room.gid = NET.gid;
         }
         /* 🐱 v41 (R39-02): 재대국도 방장의 제한시간·기준 시각을 그대로 따라간다 */
         NET.clock = netValidTimer(msg.timer) ? { tm: msg.timer, t0: (typeof msg.t0 === 'number' && isFinite(msg.t0) && msg.t0 > 0) ? msg.t0 : Date.now() } : null;
@@ -7121,6 +7176,9 @@ function netCreate(forceSide){
       NET.room = j.room || {code: j.code, status: 'waiting', breeds: netBreedsFor(realHs), moves: [], side: NET.seat, hostSide: realHs};
       NET.breeds = NET.room.breeds || netBreedsFor(realHs);
       NET.movesApplied = 0;
+      /* 🐱 v44 (R43-01): 서버 방의 판 식별자·세대 */
+      NET.gid = NET.room.gid || '';
+      NET.gen = (typeof NET.room.gen === 'number') ? NET.room.gen : 0;
       /* v41 (R39-02): 서버 방에 저장된 제한시간·기준 시각을 따른다 */
       NET.clockOffset = 0;
       netSyncServerClock(NET.room);   /* v43 (R42-01): 응답의 서버 시각으로 기기 시계 보정 */
@@ -7148,6 +7206,9 @@ function netJoin(){
       NET.hostSide = (NET.room && NET.room.hostSide === 'b') ? 'b' : ((NET.seat === 'b') ? 'w' : 'b');
       NET.breeds = (NET.room && NET.room.breeds) || null;
       NET.movesApplied = 0;
+      /* 🐱 v44 (R43-01): 서버 방의 판 식별자·세대 */
+      NET.gid = (NET.room && NET.room.gid) || '';
+      NET.gen = (NET.room && typeof NET.room.gen === 'number') ? NET.room.gen : 0;
       /* v41 (R39-02): 방장이 정한 제한시간·기준 시각을 방에서 받아 똑같이 시작 */
       NET.clockOffset = 0;
       netSyncServerClock(NET.room);   /* v43 (R42-01): 응답의 서버 시각으로 기기 시계 보정 */
@@ -7172,6 +7233,8 @@ function netLeave(silent){
   NET.finTf = 0;
   NET.applyingFinish = false;
   NET.askAt = 0;
+  NET.gid = '';
+  NET.gen = 0;
   if (NET.transport === 'peer'){
     peerSend({t: 'bye'});
     peerDestroy();
@@ -7239,17 +7302,21 @@ function hostRematch(){
   NET.breeds = {};
   NET.breeds[hs] = hb;
   NET.breeds[OTHER[hs]] = gb;
+  /* 🐱 v44 (R43-01): 재대국은 새 판 — 새 gid 를 만들어 손님에게 알린다 */
+  var gid = netNewGid();
+  NET.gid = gid;
   if (NET.room){
     NET.room.breeds = NET.breeds;
     NET.room.hostSide = hs;
     NET.room.side = hs;
     NET.room.status = 'playing';
+    NET.room.gid = gid;
   }
   /* 🐱 v41 (R39-02): 재대국에도 방장의 제한시간·새 기준 시각을 실어 보낸다 */
   var t0 = Date.now();
   NET.clockOffset = 0;
   NET.clock = { tm: timerPick, t0: t0 };
-  peerSend({t: 'rematch', hostSide: hs, breeds: NET.breeds, timer: timerPick, t0: t0});
+  peerSend({t: 'rematch', gid: gid, hostSide: hs, breeds: NET.breeds, timer: timerPick, t0: t0});
   enterNetGame();
 }
 function enterNetGame(){
@@ -7307,19 +7374,20 @@ function netSendMove(mv){
   var ply = NET.movesApplied;
   NET.movesApplied = ply + 1;
   NET.moves.push({f: mv.from, t: mv.to, p: mv.promo || null});   /* v43 (R42-01): 확정 수순에 쌓는다 */
+  var mover = (st.turn === 'b') ? 'w' : 'b';   /* 방금 둔 쪽 — st.turn 은 이미 상대로 넘어갔다 */
   /* 🐱 v42 (R41-01): 착수 메시지에 수순 번호·양쪽 잔여 시간·차례 시작 기준 시각(스냅샷)을 함께 싣는다 */
   var snap = null;
   if (mode === 'friend' && timerPick !== 'none' && netSnapValid(NET.snap) && NET.snap.tm === timerPick){
-    var mover = (st.turn === 'b') ? 'w' : 'b';   /* 방금 둔 쪽 — st.turn 은 이미 상대로 넘어갔다 */
     snap = netSnapAfterMove(mover, ply + 1);
     if (snap) netSnapApply(snap);                /* 내 화면도 새 스냅샷 기준으로 */
   }
   if (NET.transport === 'peer'){
-    peerSend({t: 'move', from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap});
+    /* 🐱 v44 (R43-01): 판 식별자(gid)·둔 쪽(by)·반수(ply)를 실어 받는 쪽이 현재 판과 맞는지 검사한다 */
+    peerSend({t: 'move', gid: NET.gid || '', by: mover, from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap});
     return;
   }
   NET.busy = true;
-  var p = netPost('api/room/move', {code: NET.code, from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap})
+  var p = netPost('api/room/move', {code: NET.code, gid: NET.gid || '', from: mv.from, to: mv.to, promo: mv.promo || null, ply: ply, snap: snap})
     .then(function(j){
       if (j && j.room) applyRoom(j.room);
       else if (!j || !j.ok) resyncRoom();
@@ -7339,8 +7407,9 @@ function netFinish(result, winner){
     return;
   }
   var code = NET.code;
+  var gid = NET.gid || '';
   var send = function(){
-    netPost('api/room/finish', {code: code, result: result, winner: winner || null}).catch(function(){});
+    netPost('api/room/finish', {code: code, gid: gid, result: result, winner: winner || null}).catch(function(){});
   };
   /* 마지막 수가 먼저 도착한 뒤에 결과를 알린다 */
   if (NET.pending) NET.pending.then(send); else send();
@@ -7369,6 +7438,12 @@ function resyncRoom(){
 }
 function applyRoom(room){
   if (!room || !room.code) return;
+  /* 🐱 v44 (R43-01): 같은 방 코드라도 판마다 gid·gen 이 다르다. 더 오래된 판(gen 이 작은)의 늦은 응답은 버리고,
+     새 판이면 새 gid·gen 으로 갈아탄다. */
+  var rGen = (typeof room.gen === 'number' && isFinite(room.gen)) ? room.gen : null;
+  if (rGen !== null && typeof NET.gen === 'number' && rGen < NET.gen) return;
+  if (rGen !== null && NET.gen !== rGen) NET.gen = rGen;
+  if (room.gid && room.gid !== NET.gid) NET.gid = room.gid;
   var prevStatus = NET.room ? NET.room.status : null;
   NET.room = room;
   if (room.side) NET.seat = room.side;
@@ -7419,9 +7494,8 @@ function applyRoom(room){
       var m = room.moves[NET.movesApplied];
       var mv = {from: m.f, to: m.t};
       if (m.p) mv.promo = m.p;
-      commitMove(mv, true);
-      NET.movesApplied++;
-      NET.moves.push({f: m.f, t: m.t, p: m.p || null});
+      /* v44: 확정 수순·반수 갱신은 commitMove 안에서 체크메이트 판정 전에 한다 */
+      commitMove(mv, true, {snap: null});
     }
   }
   /* 🐱 v42 (R41-01): 서버가 매 수 확정한 스냅샷(clk)이 있으면 양쪽 같은 값으로 맞춘다
@@ -7455,9 +7529,7 @@ function rebuildFromRoom(room){
     var m = ms[i];
     var mv = {from: m.f, to: m.t};
     if (m.p) mv.promo = m.p;
-    commitMove(mv, true);
-    NET.movesApplied = i + 1;
-    NET.moves.push({f: m.f, t: m.t, p: m.p || null});
+    commitMove(mv, true, {snap: null});
   }
   if (inGame) renderGame();
 }
@@ -11042,7 +11114,10 @@ window.__diag = function(){
     netMoves: NET.moves.length,
     netMovesList: netPackMoves(NET.moves),
     finTf: NET.finTf || 0,
-    netOffset: Math.round(NET.clockOffset || 0)
+    netOffset: Math.round(NET.clockOffset || 0),
+    /* v44 진단값 (R43-01) */
+    netGid: NET.gid || '',
+    netGen: NET.gen || 0
   };
 };
 

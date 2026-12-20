@@ -1,7 +1,11 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
-   범위: /happystudy/cat-chess/ */
+   범위: /happystudy/cat-chess/
+   v44 (R43-02): 필수 HTML(index.html·루트)이 새 캐시에 실제로 저장된 것을 확인한 뒤에만
+   구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
+   정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v43';
+const CACHE = 'cat-chess-v44';
+const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
@@ -39,24 +43,81 @@ const PRECACHE = [
   BASE + 'pieces/tuxedo.webp',
 ];
 
+/* 한 항목을 네트워크에서 받아(HTTP 캐시 우회) 성공(2xx)일 때만 캐시에 넣는다.
+   503 같은 오류 응답은 캐시에 남기지 않는다. */
+async function fetchAndPut(cache, url) {
+  try {
+    const res = await fetch(new Request(url, { cache: 'reload' }));
+    if (res && res.ok) {
+      await cache.put(url, res.clone());
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+/* 필수 HTML(BASE·index.html)을 먼저 받고, 나머지 프리캐시 누락분을 받는다.
+   이미 캐시에 있는 항목은 다시 받지 않는다. 필수 HTML 두 개가 모두 캐시에 있으면 true. */
 async function precache() {
   const cache = await caches.open(CACHE);
+  let essOk = true;
+  for (const url of ESSENTIAL) {
+    if (await cache.match(url)) continue;
+    if (!(await fetchAndPut(cache, url))) essOk = false;
+  }
   await Promise.all(
-    PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
+    PRECACHE.filter((u) => ESSENTIAL.indexOf(u) < 0).map(async (url) => {
+      if (await cache.match(url)) return;
+      await fetchAndPut(cache, url);
+    })
   );
+  return essOk && !!(await cache.match(BASE)) && !!(await cache.match(BASE + 'index.html'));
+}
+
+/* 정상 연결일 때 빠진 프리캐시 항목을 조용히 보충한다(너무 자주 돌지 않게 제한). */
+let healRunning = false;
+let lastHeal = 0;
+async function healCache() {
+  if (healRunning) return;
+  const now = Date.now();
+  if (now - lastHeal < 5000) return;
+  lastHeal = now;
+  healRunning = true;
+  try {
+    await precache();
+  } catch (e) {}
+  healRunning = false;
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(precache().then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    let ok = false;
+    try { ok = await precache(); } catch (e) { ok = false; }
+    if (!ok) {
+      /* 필수 HTML 을 못 받았다 — 이번 새 캐시는 버리고 설치를 실패시킨다.
+         구 워커와 구 캐시는 그대로 남아 오프라인 실행이 계속 된다. */
+      try { await caches.delete(CACHE); } catch (e) {}
+      throw new Error('cat-chess: essential HTML not cached');
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys
-      .filter((k) => k !== CACHE && k.indexOf('cat-chess') === 0)
-      .map((k) => caches.delete(k)));
-    await precache();   // 설치 때 못 받은 파일이 있으면 여기서 한 번 더
+    let hasHtml = false;
+    try {
+      await precache();   // 설치 때 못 받은 파일이 있으면 여기서 한 번 더
+      const cache = await caches.open(CACHE);
+      hasHtml = !!(await cache.match(BASE)) && !!(await cache.match(BASE + 'index.html'));
+    } catch (e) { hasHtml = false; }
+    /* 새 캐시에 필수 HTML(index.html·루트)이 저장된 것이 확인된 뒤에만 구 캐시를 삭제한다. */
+    if (hasHtml) {
+      const keys = await caches.keys();
+      await Promise.all(keys
+        .filter((k) => k !== CACHE && k.indexOf('cat-chess') === 0)
+        .map((k) => caches.delete(k)));
+    }
     await self.clients.claim();
   })());
 });
@@ -72,11 +133,35 @@ self.addEventListener('fetch', (event) => {
   // 온라인 친구 대전은 정적 호스팅에 없다 — 404 를 그대로 돌려준다
   if (url.pathname.indexOf(BASE + 'api/') === 0) return;
 
-  // 페이지 이동: 캐시된 index.html 우선, 없으면 네트워크
+  // 페이지 이동: 캐시된 index.html 우선, 없으면 네트워크 → 받은 HTML 을 캐시에 보충
   if (req.mode === 'navigate') {
-    event.respondWith(
-      caches.match(BASE + 'index.html').then((hit) => hit || fetch(req).catch(() => caches.match(BASE)))
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(BASE + 'index.html');
+      if (hit) {
+        try { event.waitUntil(healCache()); } catch (e) { healCache(); }   // 온라인이면 빠진 항목 보충
+        return hit;
+      }
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const p = url.pathname;
+          if (p === BASE || p === BASE + 'index.html') {
+            const c1 = res.clone(), c2 = res.clone();
+            await Promise.all([
+              cache.put(BASE, c1).catch(() => {}),
+              cache.put(BASE + 'index.html', c2).catch(() => {}),
+            ]);
+          }
+          try { event.waitUntil(healCache()); } catch (e) { healCache(); }
+        }
+        return res;
+      } catch (e) {
+        const alt = (await cache.match(BASE)) || (await cache.match(BASE + 'index.html'));
+        if (alt) return alt;
+        return Response.error();
+      }
+    })());
     return;
   }
 
