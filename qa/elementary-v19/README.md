@@ -47,3 +47,4 @@ LD_LIBRARY_PATH=/workspace/.libs/lib:/workspace/.libs/root/usr/lib/x86_64-linux-
 - `verify19.py` · `verify19-results.json` · `shots/` 16장
 - 원본: `work/elementary-study/src/x19-*.js` · `src/x19.css` · `build.py`(x19 모듈 8개 연결) · 수정 전 `backup-20261221-v19-pre/`
 - 캐시 `elementary-v19` · 라이브 `https://toheartgirl.github.io/happystudy/elementary/` · 피클 미니앱 `caacbb9b-8e39-4f51-ba99-f82308e20eed`(🎒 초등 공부방)
+- 배포: 커밋 `b77b6ce`(happystudy main · author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 해시 일치 확인 — `index.html` sha256 `939be8aa0255…`(7,581,149B) · `sw.js` sha256 `55a2db8dbf6d…`, 라이브 HTML에 `X19` 모듈 8개·`x19v`·`elementary-v19` 포함 확인 · 미니앱 `mini-app update` 완료(저장값 14개 유지)
