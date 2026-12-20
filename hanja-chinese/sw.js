@@ -1,6 +1,13 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-21 v33 (깊은 학습 콘텐츠 — 자원 이야기·연상 팁·실생활 활용 어휘·사자성어 유의어/반의어/구분 팁·헷갈리는 한자)
+   · data-deep.js 추가(PRECACHE 49건): 1,800자 자원 풀이(o)·연상 팁(t)·글자 구성(c), 8~6급 300자 실생활 활용 어휘 3개(뜻·예문),
+     사자성어 100개 유래 이야기·출전·유의어·반의어·구분 팁·예문 2, 헷갈리는 한자 54(모양이 닮은 짝·소리가 같은 짝).
+   · index.html: 상세 시트의 육서 칸에 글자 구성·자원 이야기·연상 팁, 한국어 활용을 뜻·예문 카드로 표시, 사자성어 카드에
+     글자 풀이·유의어·반의어·구분 팁·출처, 쌍둥이 한자에 갈래 배지. 기존 1,800자·이중 획순·음원·시험 로직은 그대로다.
+   · 캐시 이름만 hanja-chinese-v33으로 올렸다(파일 목록에 data-deep.js 1건 추가).
+
    2026-12-20 v32 (이슈 #3 Codex v31 재검수 R31-01~03 — 여러 탭 저장 차단·병음 초안 보존·획수 비교 대상 일치)
    · R31-01: 시험 임시 저장에 시도 ID(attemptId)·단조 증가 저장 차수(rev)·제출 완료(submitted)와 done 레지스트리를 둔다.
      저장 전에 저장소의 rev 를 대조하고 storage 이벤트로 다른 탭의 저장·제출을 보면 이전 탭의 저장·재개·재제출을 막는다.
@@ -65,7 +72,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v32';
+const CACHE = 'hanja-chinese-v33';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
@@ -91,6 +98,8 @@ const PRECACHE = [
   BASE + 'data-hsk.js',
   BASE + 'data-exam.js',
   BASE + 'data-rest.js',
+  // 2026-12-21(v33): 자원 풀이·연상 팁·실생활 활용 어휘(뜻·예문)·사자성어 보강·헷갈리는 한자 54 — 오프라인에도 남긴다
+  BASE + 'data-deep.js',
   // 2026-12-17(v21): 오프라인 필순(획순) 애니메이션 데이터 + 라이선스 원문
   BASE + 'data-strokes.js',
   // 2026-12-18(v27): 한국 획순(차이 나는 글자만) + 글자별 차이 안내
