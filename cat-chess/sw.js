@@ -1,10 +1,11 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/
+   v45: 배움 교실 대확장(전술 퍼즐 200 · 레슨 55스텝) + 공부대전(냥코치 무한 훈수 모드).
    v44 (R43-02): 필수 HTML(index.html·루트)이 새 캐시에 실제로 저장된 것을 확인한 뒤에만
    구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
    정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v44';
+const CACHE = 'cat-chess-v45';
 const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
