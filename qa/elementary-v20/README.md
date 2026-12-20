@@ -59,6 +59,6 @@ LD_LIBRARY_PATH=/workspace/.libs/lib:/workspace/.libs/root/usr/lib/x86_64-linux-
 - `verify20.py` · `verify20-results.json` · `shots/` (`v20-math-subject` · `v20-drill-modal` · `v20-mis-number` · `v20-mis-concept-jump` · `v20-quiz-restored` · `v20-mis-choice` · `v20-home-wrong-pdf` · `v20-social-chips` · `v20-family-gate` · `v20-landscape-*` · `v20-offline-concept` · `v20-drill-m3-7-20.pdf`(+`_p1/_p2.png`) · `v20-drill-m3-1-30.pdf`(렌더) · `v20-wrong-review-20.pdf`(렌더) · `v20-offline-drill-m4-3.pdf`(렌더))
 - 원본: `work/elementary-study/src/x20-*.js` · `src/x20.css` · `build.py` · `gen_pdf_font.py` · 수정 전 백업 `backup-20261221-v20-pre/`
 - 캐시 `elementary-v20` · 라이브 `https://toheartgirl.github.io/happystudy/elementary/` · 피클 미니앱 `caacbb9b-8e39-4f51-ba99-f82308e20eed`(🎒 초등 공부방)
-- 배포: happystudy main 푸시(author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 해시 일치 확인
-  - `index.html` sha256 `f6092d07a58ac360485637e18c4ebe007c36aba508608a64ddc88b8d58217119` (8,185,477B) · `sw.js` sha256 `11be5c4ee1e30fbeb6864417bf6053dac7da72ffca806484ca4a4dcf75206614`
-  - 미니앱 `sha256 837f40c4fc46f256e045861e455c51f58c656d20139a4ddc44f73495a4aa9ddd` (8,184,640B)
+- 배포: 커밋 `da74ee1`(happystudy main · author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) · 라이브 해시 일치 확인
+  - `index.html` sha256 `f6092d07a58ac360485637e18c4ebe007c36aba508608a64ddc88b8d58217119` (8,185,477B) — 라이브 `https://toheartgirl.github.io/happystudy/elementary/index.html` 동일 해시·`X20PDF` 모듈 포함 확인 · `sw.js` sha256 `11be5c4ee1e30fbeb6864417bf6053dac7da72ffca806484ca4a4dcf75206614`(라이브 `elementary-v20`)
+  - 미니앱 `caacbb9b-8e39-4f51-ba99-f82308e20eed` `mini-app update` 완료(저장값 14개 유지) · `sha256 837f40c4fc46f256e045861e455c51f58c656d20139a4ddc44f73495a4aa9ddd` (8,184,640B)
