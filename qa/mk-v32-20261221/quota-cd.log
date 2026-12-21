@@ -1,0 +1,64 @@
+PASS quota manual-0-2tab setup 3 answers saved | [1, 3, 0]
+PASS quota manual-0-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-0-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-0-2tab storage filled to margin 0 | {'initial': 814, 'n': 5242043, 'limit': True, 'margin': 0, 'ok': True}
+PASS quota manual-0-2tab manual at limit shows score 2 with save-failure warning, in-progress kept pending | {'in_progress': [1797858055998, '6월', [1, 3, 0, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': '2', 'counters': {'mid_kor_seen_base': 0}, 'seen': 0
+PASS quota manual-0-2tab other tab is locked when pending submit appears | True
+PASS quota manual-0-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-0-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-0-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-0-2tab B tab produced no extra ledger/last | {'exmxxa9mbi3d2x3e': 1797858061772}
+PASS quota manual-0-2tab no errors in B | ([], [])
+PASS quota manual-0-2tab no errors | ([], [])
+TOTAL 12/12 passed
+SPEC manual:0:1: 12/12 passed (attempt 1)
+PASS quota manual-95-2tab setup 3 answers saved | [0, 0, 2]
+PASS quota manual-95-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-95-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-95-2tab storage filled to margin 95 | {'initial': 815, 'n': 5242042, 'limit': True, 'margin': 95, 'ok': True}
+PASS quota manual-95-2tab manual at limit shows score 2 with save-failure warning, in-progress kept pending | {'in_progress': [1797858070400, '6월', [0, 0, 2, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': '2', 'counters': {'mid_kor_seen_base': 0}, 'seen': 0
+PASS quota manual-95-2tab other tab is locked when pending submit appears | True
+PASS quota manual-95-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-95-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-95-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-95-2tab B tab produced no extra ledger/last | {'exmxxa9xfkj8cbr1': 1797858076108}
+PASS quota manual-95-2tab no errors in B | ([], [])
+PASS quota manual-95-2tab no errors | ([], [])
+TOTAL 12/12 passed
+SPEC manual:95:1: 12/12 passed (attempt 1)
+PASS quota manual-6000-2tab setup 3 answers saved | [1, 3, 3]
+PASS quota manual-6000-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-6000-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-6000-2tab storage filled to margin 6000 | {'initial': 814, 'n': 5242043, 'limit': True, 'margin': 6000, 'ok': True}
+PASS quota manual-6000-2tab control saves immediately (last 2, ledger 1, exam cleared) | {'in_progress': None, 'pending': None, 'journal': None, 'last': ['exmxxaa7mlw3wt4d', '중1 · 6월', 2, False, 1797858087302], 'ledger': 1, 'exam_stats': {'s': 3, 'c': 2}, 'wrong': 1, 'notice': False, 'score': '2', 'counters': {'mid_kor_streak': 1, 'mid_kor_total_c
+PASS quota manual-6000-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-6000-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-6000-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-6000-2tab B tab produced no extra ledger/last | {'exmxxaa7mlw3wt4d': 1797858087302}
+PASS quota manual-6000-2tab no errors in B | ([], [])
+PASS quota manual-6000-2tab no errors | ([], [])
+TOTAL 11/11 passed
+SPEC manual:6000:1: 11/11 passed (attempt 1)
+PASS quota auto-0-2tab B resumed same exam at Q4 | 4 / 45
+PASS quota auto-0-2tab storage filled to margin 0 | {'initial': 812, 'n': 5242045, 'limit': True, 'margin': 0, 'ok': True}
+PASS quota auto-0-2tab at capacity concurrent auto reload keeps answers, no partial grading | {'in_progress': [1797858097185, '6월', [1, 0, 2, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': None, 'counters': {'mid_kor_seen_base': 0}, 'seen': 
+PASS quota auto-0-2tab two tabs reload x2 each: credited exactly once | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota auto-0-2tab no errors A/B | ([], [], [], [])
+TOTAL 5/5 passed
+SPEC autotwo:0:0: 5/5 passed (attempt 1)
+PASS quota auto-95-2tab B resumed same exam at Q4 | 4 / 45
+PASS quota auto-95-2tab storage filled to margin 95 | {'initial': 812, 'n': 5242045, 'limit': True, 'margin': 95, 'ok': True}
+PASS quota auto-95-2tab at capacity concurrent auto reload keeps answers, no partial grading | {'in_progress': [1797858111128, '6월', [0, 2, 1, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': None, 'counters': {'mid_kor_seen_base': 0}, 'seen': 
+PASS quota auto-95-2tab two tabs reload x2 each: credited exactly once | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota auto-95-2tab no errors A/B | ([], [], [], [])
+TOTAL 5/5 passed
+SPEC autotwo:95:0: 5/5 passed (attempt 1)
+PASS quota auto-6000-2tab B resumed same exam at Q4 | 4 / 45
+PASS quota auto-6000-2tab storage filled to margin 6000 | {'initial': 813, 'n': 5242044, 'limit': True, 'margin': 6000, 'ok': True}
+PASS quota auto-6000-2tab after concurrent auto reload: graded once in shared storage | {'in_progress': None, 'pending': None, 'journal': None, 'last': ['exmxxab3zo5269su', '중1 · 6월', 2, True, 1797862926473], 'ledger': 1, 'exam_stats': {'s': 3, 'c': 2}, 'wrong': 1, 'notice': True, 'score': None, 'counters': {'mid_kor_streak': 1, 'mid_kor_total_co
+PASS quota auto-6000-2tab two tabs reload x2 each: credited exactly once | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota auto-6000-2tab no errors A/B | ([], [], [], [])
+TOTAL 5/5 passed
+SPEC autotwo:6000:0: 5/5 passed (attempt 1)
+
+TOTAL 50/50 passed

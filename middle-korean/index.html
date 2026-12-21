@@ -1147,6 +1147,91 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important}
   }
+
+  /* ===== v32 — 갈래별 약점 복습 · 개념 카드/용어 연결 · 오프라인 A4 복습지 PDF ===== */
+  .wrong-wrap{position:relative;display:flex;min-width:0}
+  .wrong-wrap>.bc{flex:1 1 auto;width:100%;min-width:0}
+  .wrong-board-btn{
+    position:absolute;right:7px;top:7px;z-index:2;display:inline-flex;align-items:center;gap:2px;
+    padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.24);
+    color:#fff;font-size:9.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;font-family:inherit;line-height:1.2;
+    box-shadow:0 2px 6px -3px rgba(0,0,0,.5);
+  }
+  .wrong-board-btn:active{transform:scale(.96)}
+
+  .fb-concepts{margin:2px 0 12px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+  .fb-concepts[hidden]{display:none}
+  .fbc-head{display:flex;align-items:center;gap:6px;margin:0 0 7px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;color:var(--navy)}
+  .fbc-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;min-width:0}
+  .fbc-row:first-of-type{margin-top:0}
+  .fbc-lab{font-size:10px;font-weight:700;color:var(--muted);margin-right:1px;white-space:nowrap}
+  .fbc-chip{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 9px;
+    font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer;max-width:100%;text-align:left;
+    overflow-wrap:anywhere;line-height:1.35;min-height:30px;font-family:inherit;
+  }
+  .fbc-chip.card{border-color:var(--navy-tint);background:var(--navy-tint);color:var(--navy)}
+  .fbc-chip:active{transform:translateY(1px)}
+
+  .weak-wrap{margin-top:16px}
+  .weak-card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:4px 14px 14px}
+  .weak-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0 4px}
+  .weak-head h2{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .weak-head small{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .weak-lead{margin:0 0 6px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .weak-cat{border-top:1px solid var(--line-2);padding:11px 0 3px}
+  .weak-cat-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .weak-cat-name{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .weak-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;display:inline-block}
+  .weak-cat-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .weak-cat-list{margin:6px 0 8px;padding:0;list-style:none;display:grid;gap:4px}
+  .weak-cat-list li{font-size:12px;line-height:1.55;color:var(--ink-2);display:flex;gap:7px;min-width:0}
+  .weak-cat-list li b{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--muted);flex:0 0 auto;padding-top:2px}
+  .weak-cat-list li span{min-width:0;overflow-wrap:anywhere}
+  .weak-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .weak-btn{
+    border:1px solid var(--line);border-radius:9px;background:var(--card);padding:8px 10px;
+    font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1.25;min-height:38px;font-family:inherit;
+  }
+  .weak-btn.pri{border-color:var(--navy);background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .weak-btn.pri{color:#12161F} }
+  .weak-btn.pdf{border-color:var(--line);color:var(--ink-2);background:var(--card)}
+  .weak-btn:active{transform:translateY(1px)}
+  .weak-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+  .wb-topacts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 12px}
+  .wb-topacts .weak-btn{min-height:44px;font-size:12.5px}
+  .wb-row{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px;min-width:0;box-shadow:var(--shadow)}
+  .wb-row-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .wb-row-top .wcount{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--navy);background:var(--navy-tint);padding:3px 8px;border-radius:7px;white-space:nowrap}
+  .wb-row .weak-acts{margin-top:0}
+  .wb-list{margin:0 0 14px;border-top:1px solid var(--line)}
+  .wb-item{padding:11px 0 12px;border-bottom:1px solid var(--line-2);min-width:0}
+  .wb-item-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .wb-tag{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.03em;color:#fff;padding:2px 6px;border-radius:4px;line-height:1.4}
+  .wb-item-tag{font-family:var(--mono);font-size:9.5px;color:var(--muted);overflow-wrap:anywhere}
+  .wb-q{display:block;font-size:13px;font-weight:600;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+  .wb-item .fbc-row{margin-top:8px}
+  .wb-empty{border:1px dashed var(--line);border-radius:12px;padding:24px 16px;text-align:center;font-size:13px;color:var(--muted);line-height:1.7;background:var(--card)}
+
+  .card-sheet .scard{border:0;box-shadow:none;padding:0;margin:0;background:none}
+  .card-sheet .scard-head{padding:0}
+  .card-sheet .scard-body{padding:11px 0 4px}
+  .card-sheet-back{
+    width:100%;margin-top:12px;padding:13px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);
+    font-weight:700;font-size:13.5px;color:#fff;cursor:pointer;font-family:inherit;
+  }
+  @media (prefers-color-scheme: dark){ .card-sheet-back{color:#12161F} }
+
+  .v32-toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:130;width:max-content;max-width:min(92vw,420px);margin:0;padding:11px 16px;border-radius:12px;
+    background:#1E2430;color:#F4F7FD;font-size:12.5px;font-weight:600;line-height:1.5;text-align:center;
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.55);overflow-wrap:anywhere;pointer-events:none;
+  }
+  @media (prefers-color-scheme: dark){
+    .v32-toast{background:#E4EAF7;color:#12161F;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+  }
 </style>
 </head>
 <body>
@@ -1314,16 +1399,19 @@
           <span class="ct"><b>개념 공부방</b><i id="hubCardMeta">용어 112 · 카드 46</i></span>
         </button>
 
-        <button class="bc rose half" type="button" data-act="wrong" aria-label="오답노트 다시 풀기">
-          <span class="wm" aria-hidden="true">誤</span>
-          <span class="seal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5.4 3.9h9L19 8.4v11.7H5.4z"/><path d="M14.2 3.9v4.5H19"/>
-              <path d="M13.6 12.2l-3.4 3.4M10.2 12.2l3.4 3.4"/>
-            </svg>
-          </span>
-          <span class="ct"><b>오답노트<span class="badge" id="wrongBadge" hidden>0</span></b><i id="wrongSub">틀린 문항 다시 풀기</i></span>
-        </button>
+        <div class="wrong-wrap">
+          <button class="bc rose half" type="button" data-act="wrong" aria-label="오답노트 다시 풀기">
+            <span class="wm" aria-hidden="true">誤</span>
+            <span class="seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.4 3.9h9L19 8.4v11.7H5.4z"/><path d="M14.2 3.9v4.5H19"/>
+                <path d="M13.6 12.2l-3.4 3.4M10.2 12.2l3.4 3.4"/>
+              </svg>
+            </span>
+            <span class="ct"><b>오답노트<span class="badge" id="wrongBadge" hidden>0</span></b><i id="wrongSub">틀린 문항 다시 풀기</i></span>
+          </button>
+          <button class="wrong-board-btn" type="button" data-act="wrongboard" aria-label="오답노트 갈래별로 보기">갈래별 ›</button>
+        </div>
       </div>
 
       <button class="home-play" id="ctaStart" type="button" aria-label="실전 모의고사 45문항 80분 시작">
@@ -1410,6 +1498,7 @@
             <p id="fbNote"></p>
           </div>
           <div class="fb-more" id="fbMore" hidden></div>
+          <div class="fb-concepts" id="fbConcepts" hidden></div>
           <button class="primary" id="nextBtn" type="button">다음 문제</button>
         </div>
       </div>
@@ -1457,6 +1546,7 @@
           <div class="fb-row"><span class="fb-tag">정답 근거</span><p id="exWhy"></p></div>
           <div class="fb-row"><span class="fb-tag soft">오답 정리</span><p id="exNote"></p></div>
           <div class="fb-more" id="exMore" hidden></div>
+          <div class="fb-concepts" id="exConcepts" hidden></div>
         </div>
       </div>
     </div>
@@ -1489,6 +1579,17 @@
       <div class="miss-head"><h2>틀린 문항</h2><small id="missCount">0</small></div>
       <div id="missList"></div>
     </div>
+    <div id="weakWrap" class="weak-wrap" hidden>
+      <div class="weak-card">
+        <div class="weak-head"><h2>갈래별 약점 복습</h2><small id="weakCount"></small></div>
+        <p class="weak-lead">틀린 문항을 갈래별로 묶었습니다. 갈래를 고르면 바로 다시 풀고, 오프라인 A4 복습지 PDF로 인쇄·공유할 수 있어요.</p>
+        <div id="weakList"></div>
+        <div class="weak-foot">
+          <button class="weak-btn pdf" id="weakPdfAll" type="button">틀린 문항 전체 복습지 PDF</button>
+          <button class="weak-btn" id="weakBoardBtn" type="button">오답 노트 갈래별로 보기</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="hub" class="view" hidden>
@@ -1515,6 +1616,31 @@
     <div id="hubBody"></div>
   </section>
 
+  <section id="wrongBoard" class="view" hidden>
+    <div class="qtop">
+      <button class="qback" id="wbBack" type="button" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="qmeta"><b>오답 노트</b><span id="wbMeta">갈래별 약점 복습</span></div>
+    </div>
+    <div id="wbBody"></div>
+  </section>
+
+  <p class="v32-toast" id="v32Toast" role="status" hidden></p>
+
+</div>
+
+<div class="sheet-wrap" id="cardSheet" hidden>
+  <div class="sheet-bd" data-close="card"></div>
+  <div class="sheet card-sheet" role="dialog" aria-modal="true" aria-label="개념 카드">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <span class="cat-chip" id="cardSheetCat">개념 카드</span>
+      <button class="sheet-x" id="cardSheetClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="cardSheetBody"></div>
+    <button class="card-sheet-back" id="cardSheetBack" type="button">해설로 돌아가기</button>
+  </div>
 </div>
 
 <div class="sheet-wrap" id="termSheet" hidden>
@@ -12814,11 +12940,13 @@ const STUDY = [
       else if(which === 'exam') NAV.dismiss(closeExamSheet);
       else if(which === 'omr') NAV.dismiss(closeOmr);
       else if(which === 'examConfirm') NAV.dismiss(closeExamConfirm);
+      else if(which === 'card'){ NAV.dismiss(function(){ if(MK32) MK32.closeCard(); }); }
     });
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       if(examConfirm && !examConfirm.hidden){ NAV.dismiss(closeExamConfirm); return; }
+      var csEsc = document.getElementById('cardSheet'); if(csEsc && !csEsc.hidden){ if(MK32) MK32.closeCard(); return; }
       closeTerm(); closePicker();
     }
   });
@@ -13377,6 +13505,7 @@ const STUDY = [
       if(!items.length){ toast('아직 오답이 없습니다. 영역 학습에서 틀린 문항이 여기에 모입니다.'); return; }
       startWrong(items);
     }
+    else if(act === 'wrongboard'){ if(MK32) MK32.openWrongBoard(); }
   });
 
   var toastEl = $('toast'), toastTimer = null;
@@ -13395,6 +13524,8 @@ const STUDY = [
     examView.hidden = name !== 'exam';
     resultView.hidden = name !== 'result';
     hubView.hidden = name !== 'hub';
+    var wbv = document.getElementById('wrongBoard');
+    if(wbv) wbv.hidden = name !== 'wrongboard';
     window.scrollTo(0,0);
   }
 
@@ -13456,6 +13587,7 @@ const STUDY = [
     else if(examSheet && !examSheet.hidden) closeExamSheet();
     else if(unitSheet && !unitSheet.hidden) closePicker();
     else if(termSheet && !termSheet.hidden) closeTerm();
+    var csAll = document.getElementById('cardSheet'); if(csAll && !csAll.hidden) csAll.hidden = true;
   }
 
   /* 뒤로가기로 학습·시험 화면을 떠날 때 홈으로 안전하게 돌아온다 */
@@ -13649,6 +13781,7 @@ const STUDY = [
     fbNote.textContent = '';
     fbMore.innerHTML = '';
     fbMore.hidden = true;
+    if(MK32) MK32.clearFeedbackLinks();
     nextBtn.textContent = (session.i === session.list.length - 1) ? '결과 보기' : '다음 문제';
     trackFill.style.width = (session.i / session.list.length * 100) + '%';
     window.scrollTo(0, 0);
@@ -13681,6 +13814,7 @@ const STUDY = [
     fbWhy.innerHTML = linkTerms(q.why);
     fbNote.innerHTML = linkTerms(q.note);
     showFurther(q);
+    if(MK32) MK32.showFeedbackLinks(q);
     feedback.hidden = false;
     chime(ok);
     if(verdict.scrollIntoView){
@@ -13730,6 +13864,7 @@ const STUDY = [
           ? '만점입니다! 틀렸던 문항을 모두 다시 맞혔어요. 오답 노트를 완전히 비웠습니다.'
           : '만점입니다! 이번에 푼 문항은 모두 맞혔어요. 오답 노트에 ' + remainWrong + '문항이 남아 있어요.';
       }
+      else if(session.kind === 'weak') msg = '만점입니다! 이 갈래의 약점을 모두 정복했어요. 맞힌 문항은 오답 노트에서 바로 사라집니다.';
       else if(session.kind === 'mock') msg = '만점입니다! 오늘의 10문제를 모두 맞혔어요. 이 기세 그대로 다음 문제에도 도전해 보세요.';
       else if(session.kind === 'area' || session.kind === 'unit') msg = '만점입니다! 이 단원 문제를 모두 맞혔어요. 다음 단원에도 도전해 보세요.';
       else msg = '만점입니다! ' + total + '문항을 모두 맞혔어요. 이 감각 그대로 다음 문제에도 도전해 보세요.';
@@ -13767,10 +13902,12 @@ const STUDY = [
 
     wrongBtn.hidden = missed.length === 0;
     reviewBtn.hidden = true;
+    if(MK32) MK32.onFinish(missed, session);
     againBtn.textContent = (session.kind === 'mock') ? '10문제 다시' :
       (session.kind === 'wrong' ? '오답 노트 다시' :
+      (session.kind === 'weak' ? '이 갈래 다시' :
       (session.kind === 'unit' ? '같은 단원 다시' :
-      (session.kind === 'random' ? '랜덤 다시' : '같은 영역 다시')));
+      (session.kind === 'random' ? '랜덤 다시' : '같은 영역 다시'))));
 
     showView('result');
     NAV.enter('result');
@@ -13787,6 +13924,7 @@ const STUDY = [
     else if(cfg.kind === 'exam') startExam(cfg.gi, cfg.round);
     else if(cfg.kind === 'unit') startUnit(cfg.areaId, cfg.gi);
     else if(cfg.kind === 'random') startAreaRandom(cfg.areaId, cfg.n || 5);
+    else if(cfg.kind === 'weak'){ if(MK32) MK32.startWeakByIds(cfg.ids || []); }
     else {
       var items = wrongItems();
       if(!items.length){ goHome(); toast('오답 노트가 비었습니다. 모두 맞혔습니다.'); return; }
@@ -14277,10 +14415,12 @@ const STUDY = [
       var fh = furtherHTML(q);
       exMore.innerHTML = fh;
       exMore.hidden = !fh;
+      if(MK32) MK32.showExamLinks(q);
       exFeedback.hidden = false;
     } else {
       exFeedback.hidden = true;
       exMore.innerHTML = '';
+      if(MK32) MK32.clearExamLinks();
     }
     updateExamNav();
   }
@@ -15033,6 +15173,7 @@ const STUDY = [
       kind:'exam', label:exam.label, list:exam.list, correct:got, missed:exam.missed.slice(),
       answers:[], replay:{kind:'exam', gi:exam.gi, round:exam.round}, startedAt:exam.startedAt
     };
+    if(MK32) MK32.onFinish(missed, session);
     showView('result');
     NAV.enter('result');
     renderHome();
@@ -15334,6 +15475,862 @@ const STUDY = [
   /* ---------- 홈 CTA ---------- */
   var ctaStart = $('ctaStart');
   if(ctaStart) ctaStart.addEventListener('click', function(){ unlockAudio(); openExamSheet(); });
+
+
+  /* ============================================================
+     v32 — 갈래별 약점 복습 · 개념 카드/용어 연결 · 오프라인 A4 복습지 PDF
+     ============================================================ */
+  var MK32 = (function(){
+    'use strict';
+
+    /* ---------- 갈래(약점 묶음) ---------- */
+    var WEAK_CATS = [
+      {id:'literature', name:'문학',     area:'literature', color:'#8C4BE0'},
+      {id:'reading',    name:'독해',     area:'reading',    color:'#5348DA'},
+      {id:'grammar',    name:'문법',     area:'grammar',    color:'#0FA47A'},
+      {id:'vocab',      name:'어휘',     area:'vocab',      color:'#EF9717'},
+      {id:'idiom',      name:'관용표현', area:'vocab',      color:'#E8506F'}
+    ];
+    var CAT_BY_ID = {};
+    WEAK_CATS.forEach(function(c){ CAT_BY_ID[c.id] = c; });
+    var HUB_CAT = {grammar:'문법 기초', literature:'문학 개념', reading:'독해·어휘 팁', vocab:'어휘 표현'};
+    var IDIOM_TAG = /관용|속담|사자성어|한자성어|고사성어|성어/;
+
+    function weakCatOf(q){
+      if(!q) return 'vocab';
+      if(q.area === 'literature') return 'literature';
+      if(q.area === 'reading') return 'reading';
+      if(q.area === 'grammar') return 'grammar';
+      if(q.area === 'vocab') return IDIOM_TAG.test(q.tag || '') ? 'idiom' : 'vocab';
+      return 'vocab';
+    }
+    function groupByCat(list){
+      var out = {};
+      (list || []).forEach(function(q){
+        if(!q) return;
+        var c = weakCatOf(q);
+        if(!out[c]) out[c] = [];
+        out[c].push(q);
+      });
+      return out;
+    }
+
+    /* ---------- 개념 카드 매칭 (46장 중) ---------- */
+    var CARD_RULES = [{"id": "s1", "area": "grammar", "tags": ["품사", "품사와 성분", "조사", "수사", "부사"], "unit": "품사|조사|수사|부사", "kw": "품사|체언|용언|수식언|독립언|관계언|명사|대명사|형용사|관형사|감탄사"}, {"id": "s2", "area": "grammar", "tags": ["문장 성분", "문장 호응", "문장 짜임", "부사어", "서술어의 자릿수"], "unit": "문장 성분|문장 성분의|서술어의 자릿수|호응", "kw": "문장 성분|주어|서술어|목적어|보어|관형어|부사어|독립어|호응"}, {"id": "s3", "area": "grammar", "tags": ["문장의 짜임", "홑문장과 겹문장", "겹문장", "이어진 문장"], "unit": "홑문장|겹문장|문장의 종류", "kw": "홑문장|겹문장|이어진 문장|안긴 문장"}, {"id": "s4", "area": "grammar", "tags": ["음운 변동", "비음화", "유음화", "구개음화", "된소리되기", "끝소리 규칙", "음운의 첨가"], "unit": "음운 변동", "kw": "음운 변동|비음화|유음화|구개음화|된소리되기|끝소리 규칙|축약|첨가"}, {"id": "s5", "area": "grammar", "tags": ["주체 높임", "객체 높임", "상대 높임", "높임 어휘", "높임 표현", "높임의 호응", "높임"], "unit": "높임법|높임", "kw": "높임|하십시오체|해요체|께서|-시-"}, {"id": "s6", "area": "grammar", "tags": ["피동", "사동", "피동·사동", "이중 피동"], "unit": "피동|사동", "kw": "피동|사동|이중 피동|-어지다"}, {"id": "s16", "area": "grammar", "tags": ["모음 체계", "자음 체계", "음운의 수", "음절 구조", "음운 체계", "음절"], "unit": "음운 체계|음절", "kw": "자음|모음|음절|단모음|이중모음|예사소리|거센소리|비음|유음"}, {"id": "s17", "area": "grammar", "tags": ["용언의 활용", "불규칙 활용", "어미"], "unit": "용언의 활용|어미의 종류", "kw": "불규칙|활용|어간|어미"}, {"id": "s18", "area": "grammar", "tags": ["이어진 문장", "홑문장과 겹문장", "안긴 문장", "겹문장", "문장 짜임", "문장의 짜임"], "unit": "겹문장|안긴 문장|이어진 문장", "kw": "안긴 문장|이어진 문장|명사절|관형절|부사절|서술절|대등|종속"}, {"id": "s19", "area": "grammar", "tags": ["시제", "상", "부정 표현", "인용 표현", "인용과 높임", "문법 요소"], "unit": "시제|부정 표현|인용|문법 요소|시간 표현", "kw": "시제|부정|인용|진행|상태|-고 있다|-어 있다|-겠-|-더-"}, {"id": "s20", "area": "grammar", "tags": ["높임법", "높임 표현"], "unit": "높임법 심화|높임의 실제", "kw": "간접 높임|압존|높임법|연세|댁|진지|여쭈다|뵙다|모시다|드리다"}, {"id": "s21", "area": "grammar", "tags": ["옛말 표기", "선어말어미", "방점", "옛말의 특징", "중세 국어", "훈민정음", "옛말 어휘", "옛글 독해", "중세 국어 문헌"], "unit": "중세 국어|훈민정음|옛말", "kw": "중세 국어|아래아|방점|선어말어미|옛말|훈민정음|모음 조화|옛글"}, {"id": "s22", "area": "grammar", "tags": ["맞춤법", "두음 법칙", "사이시옷", "띄어쓰기", "준말", "로서·로써", "데·대"], "unit": "맞춤법|띄어쓰기|두음|사이시옷", "kw": "맞춤법|두음 법칙|사이시옷|띄어쓰기|준말|로서|로써"}, {"id": "s23", "area": "grammar", "tags": ["로마자 표기법", "외래어 표기법"], "unit": "로마자|외래어", "kw": "로마자|외래어"}, {"id": "s24", "area": "grammar", "tags": ["형태소", "어근", "접사", "합성어", "파생어", "접미사", "합성어의 짜임"], "unit": "형태소|단어의 형성", "kw": "형태소|어근|접사|합성어|파생어|어절"}, {"id": "s25", "area": "grammar", "tags": ["언어의 특성", "담화"], "unit": "언어의 특성|담화", "kw": "언어의 특성|담화|기호성|창조성|역사성|사회성|공손성"}, {"id": "s7", "area": "literature", "tags": ["표현법"], "unit": "표현법", "kw": "비유|직유|은유|의인|활유|대유"}, {"id": "s8", "area": "literature", "tags": [], "like": ["표현법"], "unit": "변화법", "kw": "반어|역설|설의|대구|도치|반복|변화법"}, {"id": "s9", "area": "literature", "tags": ["심상"], "unit": "심상|운율", "kw": "심상|운율|음보|음수율|압운|공감각"}, {"id": "s10", "area": "literature", "tags": ["시점", "서술자"], "unit": "시점", "kw": "시점|1인칭|3인칭|서술자|전지적|관찰자"}, {"id": "s11", "area": "literature", "tags": ["갈등", "갈등의 성격", "구성", "구성의 기능", "복선", "결말", "결말의 의미"], "unit": "구성|갈등", "kw": "구성|갈등|복선|발단|전개|위기|절정|결말"}, {"id": "s26", "area": "literature", "tags": ["시어의 의미", "정서·태도", "시적 화자", "정서", "화자의 태도", "태도", "정서 파악", "정서·처지", "시어의 기능", "시어 이해", "시상 전개", "감상"], "unit": "시", "kw": "화자|정서|태도|어조|시어"}, {"id": "s27", "area": "literature", "tags": [], "like": ["표현법"], "unit": "변화법과 강조법", "kw": "강조|점층|반어|역설|설의|대구|도치|반복"}, {"id": "s28", "area": "literature", "tags": ["인물", "인물의 심리", "인물의 말", "인물의 태도", "인물의 의도", "서술상 특징", "서술 방식", "소재의 역할", "배경", "배경 이해", "배경·상황", "인과 파악", "내용 확인", "내용 이해", "작품 이해", "세부 내용", "추론", "문맥 의미", "표현의 효과", "표현 방식", "표현 파악", "제목의 의미", "의미 파악", "감상", "주제", "주제 파악", "표현상 특징"], "unit": "소설|수필", "kw": "인물|사건|배경|서술상 특징|서술 방식|복선|갈등|소재|결말"}, {"id": "s29", "area": "literature", "tags": [], "like": ["갈래·특징"], "unit": "극|희곡|수필", "kw": "희곡|무대|방백|독백|지시문|수필"}, {"id": "s30", "area": "literature", "tags": ["시조의 짜임", "갈래의 특성"], "unit": "시조|가사|향가|고려가요|악장|하여가|청산별곡|한산도|단심가|사미인곡|오우가|강호사시가|이화에|이 몸|가노라|국화야|두터비|동짓달|흥망이|찬기파랑가|서경별곡|서동요|제망매가|상춘곡|이화우", "kw": "시조|가사|향가|고려가요|악장|평시조|사설시조|연시조|3장 6구|초장|중장|종장|율격|향찰"}, {"id": "s31", "area": "literature", "tags": ["갈래 구분"], "unit": "고전 소설|춘향전|홍길동전|토끼전|심청전|박씨전|장끼전|콩쥐팥쥐전|배비장전|구운몽|장화홍련전|판소리", "kw": "고전 소설|판소리계|권선징악|이본|전기적|춘향|홍길동|토끼|심청|박씨|장끼|콩쥐|배비장|구운몽|장화홍련"}, {"id": "s32", "area": "literature", "tags": ["갈래", "갈래 구분", "갈래의 특성", "갈래·특징"], "unit": "갈래", "kw": "서정|서사|교술|문학 갈래|갈래"}, {"id": "s33", "area": "literature", "tags": [], "unit": "현대|창작", "kw": "현대시|현대 소설|시대|맥락|창작"}, {"id": "s12", "area": "reading", "tags": ["설명문", "논설문"], "unit": "설명문|논설문", "kw": "설명문|논설문"}, {"id": "s13", "area": "reading", "tags": ["문맥 의미", "지시 대상", "접속어", "빈칸"], "unit": "문맥|지시어", "kw": "문맥|지시어|지시 대상|대응|낱말 뜻|접속어"}, {"id": "s14", "area": "reading", "tags": ["주제", "추론", "핵심 내용", "제목"], "unit": "주제|추론|핵심 내용", "kw": "주제|추론|핵심 내용|중심 생각|제목|함축"}, {"id": "s15", "area": "reading", "tags": [], "unit": "낯선 개념|오버투어리즘|그린워싱|다크 패턴", "kw": "오버투어리즘|그린워싱|다크 패턴|낯선 개념", "body": true}, {"id": "s34", "area": "reading", "tags": ["전개 방식", "설명 방법"], "unit": "설명 방식", "kw": "설명 방식|설명 방법|정의|예시|비교|대조|분류|인과|과정|분석"}, {"id": "s35", "area": "reading", "tags": ["주장"], "unit": "논증", "kw": "논증|주장|연역|귀납|유추|권위|근거|사례"}, {"id": "s36", "area": "reading", "tags": [], "unit": "글의 구조", "kw": "글의 구조|두괄|미괄|양괄|중괄|첫 문단|마지막 문단"}, {"id": "s37", "area": "reading", "tags": ["문맥 의미", "접속어", "지시 대상"], "unit": "문맥|지시어|접속어", "kw": "지시어|접속어|대응|생략|낱말|문맥"}, {"id": "s38", "area": "reading", "tags": ["사실과 의견", "관점 파악", "내용 적용"], "unit": "사실과 의견|추론과 평가", "kw": "사실|의견|평가|전제|함축|관점"}, {"id": "s39", "area": "reading", "tags": [], "unit": "매체", "kw": "매체|그래프|통계|자료|비율|표본|광고|통합"}, {"id": "s40", "area": "vocab", "tags": ["고유어", "고유어와 한자어", "한자어", "외래어"], "unit": "고유어|한자어|외래어|어휘의 체계", "kw": "고유어|한자어|외래어|혼종어|어휘의 체계"}, {"id": "s41", "area": "vocab", "tags": ["유의어", "반의어", "동음이의어", "다의어", "어휘 구분", "단위", "문맥 속 어휘", "어휘의 의미"], "unit": "의미 관계|다의어|동음이의어|어휘 관계", "kw": "다의어|동음이의어|유의어|반의어|상위어|하위어|의미 관계"}, {"id": "s42", "area": "vocab", "tags": ["관용구", "관용 표현", "관용", "속담", "사자성어", "한자성어", "고사성어"], "unit": "관용|속담|사자성어", "kw": "관용구|속담|사자성어|한자성어|관용 표현"}, {"id": "s43", "area": "vocab", "tags": ["관용구", "관용"], "like": ["관용구", "관용"], "unit": "관용구", "kw": "관용구"}, {"id": "s44", "area": "vocab", "tags": ["속담"], "like": ["속담"], "unit": "속담", "kw": "속담"}, {"id": "s45", "area": "vocab", "tags": ["사자성어", "한자성어", "고사성어"], "like": ["사자성어", "한자성어", "고사성어"], "unit": "사자성어", "kw": "사자성어|한자성어|고사성어"}, {"id": "s46", "area": "vocab", "tags": ["맞춤법", "외래어 표기", "단위"], "unit": "표기|맞춤법", "kw": "맞춤법|표기|소리|형태"}];
+    var FALLBACK_CARD = {reading:'s12', literature:'s7', grammar:'s1', vocab:'s42'};
+    var CARD_BY_ID = {};
+    STUDY.forEach(function(s, i){ CARD_BY_ID[s.id] = {s:s, idx:i}; });
+    var MATCH_CACHE = {};
+
+    function matchCardIds(q){
+      if(!q || !q.id) return [];
+      if(MATCH_CACHE[q.id]) return MATCH_CACHE[q.id];
+      var tag = q.tag || '', unit = q.unitLabel || '', qq = q.q || '', why = q.why || '', note = q.note || '';
+      var ptype = (q.passage && q.passage.type) || '';
+      var pbody = (q.passage && q.passage.body) || '';
+      var area = q.area, scored = [], i;
+      for(i = 0; i < CARD_RULES.length; i++){
+        var r = CARD_RULES[i];
+        if(r.area !== area) continue;
+        var s = 0;
+        if(r.tags && r.tags.indexOf(tag) > -1) s += 8;
+        if(r.like && r.like.indexOf(tag) > -1) s += 4;
+        if(r.unit && unit && new RegExp(r.unit).test(unit)) s += 5;
+        if(r.kw){
+          var re1 = new RegExp(r.kw), reG = new RegExp(r.kw, 'g');
+          if(tag && re1.test(tag)) s += 3;
+          if(unit && re1.test(unit)) s += 2;
+          if(ptype && re1.test(ptype)) s += 2;
+          if(r.body && pbody){
+            var mb = pbody.match(reG);
+            s += Math.min(mb ? mb.length : 0, 2) * 2;
+            reG.lastIndex = 0;
+          }
+          var m1 = qq.match(reG); s += Math.min(m1 ? m1.length : 0, 2) * 1.5; reG.lastIndex = 0;
+          var m2 = why.match(reG); s += Math.min(m2 ? m2.length : 0, 3) * 0.75; reG.lastIndex = 0;
+          var m3 = note.match(reG); s += Math.min(m3 ? m3.length : 0, 3) * 0.75;
+        }
+        if(s > 0) scored.push({id:r.id, s:s, i:i});
+      }
+      scored.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+      var top = [];
+      for(i = 0; i < scored.length && top.length < 2; i++){
+        if(scored[i].s >= 2.5) top.push(scored[i].id);
+      }
+      if(!top.length){
+        top = [FALLBACK_CARD[area] || 's1'];
+      } else if(top.length === 1 && scored[0].s < 6){
+        var fb = FALLBACK_CARD[area];
+        if(fb && top[0] !== fb) top.push(fb);
+      }
+      MATCH_CACHE[q.id] = top;
+      return top;
+    }
+
+    /* ---------- 용어 사전(112개) 연결 ---------- */
+    var TAG_ALIAS = {
+      '문맥 의미':['문맥적 의미'], '설명 방법':['설명 방식'], '전개 방식':['설명 방식'], '주장':['논증 방법'],
+      '맞춤법':['한글 맞춤법'], '외래어 표기':['외래어 표기법'], '문법 요소':['시제', '상'],
+      '높임 표현':['주체 높임', '객체 높임', '상대 높임'], '문장 짜임':['문장 성분'],
+      '어휘 구분':['유의어', '반의어', '다의어', '동음이의어'], '한자성어':['한자성어', '사자성어'],
+      '사자성어':['사자성어', '한자성어'], '관용구':['관용구'], '관용 표현':['관용 표현'], '관용':['관용 표현'],
+      '속담':['속담'], '고유어와 한자어':['고유어', '한자어']
+    };
+    var TERM_CACHE = {};
+
+    function termHit(text, name){
+      if(!text || !name) return false;
+      var idx = text.indexOf(name);
+      while(idx >= 0){
+        var prev = idx > 0 ? text.charAt(idx - 1) : '';
+        if(!prev || !/[가-힣]/.test(prev)) return true;
+        idx = text.indexOf(name, idx + 1);
+      }
+      return false;
+    }
+    function termCount(text, name){
+      if(!text || !name) return 0;
+      var n = 0, idx = text.indexOf(name);
+      while(idx >= 0){
+        var prev = idx > 0 ? text.charAt(idx - 1) : '';
+        if(!prev || !/[가-힣]/.test(prev)) n++;
+        idx = text.indexOf(name, idx + 1);
+      }
+      return n;
+    }
+    function relatedTerms(q){
+      if(!q || !q.id) return [];
+      var key = 't:' + q.id;
+      if(TERM_CACHE[key]) return TERM_CACHE[key];
+      var tag = q.tag || '', unit = q.unitLabel || '', why = q.why || '', note = q.note || '', qq = q.q || '';
+      var ptype = (q.passage && q.passage.type) || '';
+      var alias = TAG_ALIAS[tag] || [];
+      var scored = [], i, j;
+      for(i = 0; i < GLOSSARY.length; i++){
+        var g = GLOSSARY[i], names = [g.t].concat(g.alt || []);
+        var s = 0;
+        for(j = 0; j < alias.length; j++){ if(names.indexOf(alias[j]) > -1) s = Math.max(s, 18); }
+        for(j = 0; j < names.length; j++){
+          var n = names[j];
+          if(tag && termHit(tag, n)) s = Math.max(s, 16);
+          if(unit && termHit(unit, n)) s = Math.max(s, 10);
+          if(ptype && termHit(ptype, n)) s = Math.max(s, 8);
+          var cw = termCount(why, n); if(cw) s = Math.max(s, 4 + Math.min(cw, 3));
+          var cn = termCount(note, n); if(cn) s = Math.max(s, 3 + Math.min(cn, 3));
+          var cq = termCount(qq, n); if(cq) s = Math.max(s, 2);
+        }
+        if(s > 0) scored.push({t:g.t, s:s, i:i});
+      }
+      scored.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+      var out = [];
+      for(i = 0; i < scored.length && out.length < 4; i++) out.push(scored[i].t);
+      TERM_CACHE[key] = out;
+      return out;
+    }
+
+    /* ---------- 개념 연결 칩 (해설 · 오답 노트) ---------- */
+    var fbConcepts = $('fbConcepts'), exConcepts = $('exConcepts');
+    var wbBody = $('wbBody'), wbMeta = $('wbMeta');
+    var weakWrap = $('weakWrap'), weakList = $('weakList'), weakCount = $('weakCount');
+    var weakPdfAll = $('weakPdfAll'), weakBoardBtn = $('weakBoardBtn');
+    var cardSheetEl = $('cardSheet'), cardSheetBody = $('cardSheetBody'), cardSheetCat = $('cardSheetCat');
+    var weakCtx = {label:'', items:[]};
+    var mkToastEl = $('v32Toast'), mkToastTimer = null;
+    function mkToast(msg){
+      if(!mkToastEl){ toast(msg); return; }
+      mkToastEl.textContent = msg;
+      mkToastEl.hidden = false;
+      if(mkToastTimer) clearTimeout(mkToastTimer);
+      mkToastTimer = setTimeout(function(){ mkToastEl.hidden = true; }, 4200);
+    }
+
+    function cardChip(id){
+      var e = CARD_BY_ID[id];
+      if(!e) return '';
+      return '<button type="button" class="fbc-chip card" data-card="' + id + '">' + escHTML(e.s.title) + '</button>';
+    }
+    function termChip(t){
+      return '<button type="button" class="fbc-chip" data-term="' + escAttr(t) + '">' + escHTML(t) + '</button>';
+    }
+    function linksHTML(q){
+      var ids = matchCardIds(q), terms = relatedTerms(q);
+      var cardsHtml = ids.map(cardChip).join('');
+      var termsHtml = terms.map(termChip).join('');
+      return '<div class="fbc-head"><span aria-hidden="true">📖</span>이 문제의 개념 연결</div>' +
+        '<div class="fbc-row"><span class="fbc-lab">핵심 개념 카드</span>' + cardsHtml + '</div>' +
+        (termsHtml ? '<div class="fbc-row"><span class="fbc-lab">용어 사전</span>' + termsHtml + '</div>' : '');
+    }
+    function showFeedbackLinks(q){
+      if(!fbConcepts) return;
+      fbConcepts.innerHTML = linksHTML(q);
+      fbConcepts.hidden = false;
+    }
+    function clearFeedbackLinks(){
+      if(!fbConcepts) return;
+      fbConcepts.hidden = true;
+      fbConcepts.innerHTML = '';
+    }
+    function showExamLinks(q){
+      if(!exConcepts) return;
+      exConcepts.innerHTML = linksHTML(q);
+      exConcepts.hidden = false;
+    }
+    function clearExamLinks(){
+      if(!exConcepts) return;
+      exConcepts.hidden = true;
+      exConcepts.innerHTML = '';
+    }
+    function onLinkChipClick(e){
+      var card = e.target.closest ? e.target.closest('[data-card]') : null;
+      if(card){ e.preventDefault(); openCard(card.getAttribute('data-card')); return; }
+      var term = e.target.closest ? e.target.closest('[data-term]') : null;
+      if(term){ e.preventDefault(); openTerm(term.getAttribute('data-term')); return; }
+    }
+    if(fbConcepts) fbConcepts.addEventListener('click', onLinkChipClick);
+    if(exConcepts) exConcepts.addEventListener('click', onLinkChipClick);
+
+    /* ---------- 개념 카드 시트 ---------- */
+    function openCard(id){
+      var e = CARD_BY_ID[id];
+      if(!e || !cardSheetBody) return;
+      var s = e.s;
+      cardSheetCat.textContent = HUB_CAT[s.cat] || '개념 카드';
+      cardSheetBody.innerHTML = scard(s, e.idx);
+      var sheet = cardSheetEl.querySelector('.sheet');
+      if(sheet) sheet.setAttribute('aria-label', '개념 카드 — ' + s.title);
+      cardSheetEl.hidden = false;
+      try{ if(sheet) sheet.scrollTop = 0; }catch(err){}
+      NAV.sheet();
+    }
+    function closeCard(){ if(cardSheetEl) cardSheetEl.hidden = true; }
+    if(cardSheetBody) cardSheetBody.addEventListener('click', function(e){
+      var opt = e.target.closest ? e.target.closest('[data-opt]') : null;
+      if(opt){
+        var box = opt.closest('.chk');
+        if(!box || box.classList.contains('locked')) return;
+        var s = null, i;
+        for(i = 0; i < STUDY.length; i++){ if(STUDY[i].id === box.getAttribute('data-chk')){ s = STUDY[i]; break; } }
+        if(!s || !s.check) return;
+        var idx = parseInt(opt.getAttribute('data-opt'), 10);
+        var ok = idx === s.check.a;
+        box.classList.add('locked');
+        Array.prototype.forEach.call(box.querySelectorAll('.chk-opt'), function(b, bi){
+          if(bi === s.check.a) b.classList.add('ok');
+          else if(bi === idx) b.classList.add('no');
+        });
+        var fb = box.querySelector('.chk-fb');
+        if(fb){
+          fb.hidden = false;
+          fb.innerHTML = '<b>' + (ok ? '맞았습니다.' : '다시 볼까요?') + '</b> ' + linkTerms(s.check.why);
+        }
+        return;
+      }
+      var term = e.target.closest ? e.target.closest('[data-term]') : null;
+      if(term) openTerm(term.getAttribute('data-term'));
+    });
+    var cardSheetCloseBtn = $('cardSheetClose'), cardSheetBackBtn = $('cardSheetBack');
+    if(cardSheetCloseBtn) cardSheetCloseBtn.addEventListener('click', function(){ NAV.dismiss(closeCard); });
+    if(cardSheetBackBtn) cardSheetBackBtn.addEventListener('click', function(){ NAV.dismiss(closeCard); });
+
+    /* ---------- 결과 화면 — 갈래별 약점 복습 ---------- */
+    function startWeak(list){
+      var items = (list || []).filter(Boolean);
+      if(!items.length){ mkToast('다시 풀 문항이 없습니다.'); return; }
+      unlockAudio();
+      var cat = weakCatOf(items[0]);
+      var c = CAT_BY_ID[cat];
+      startSession({
+        kind:'weak',
+        label:'약점 복습 · ' + (c ? c.name : '오답'),
+        list:items,
+        replay:{kind:'weak', ids:items.map(function(q){ return q.id; })}
+      });
+    }
+    function startWeakByIds(ids){
+      var list = (ids || []).map(function(id){ return Q_BY_ID[id]; }).filter(Boolean);
+      startWeak(list);
+    }
+    function renderWeakResult(missed, label){
+      var items = (missed || []).filter(Boolean);
+      weakCtx = {label: label || '오답 노트', items: items.slice()};
+      if(!weakWrap) return;
+      if(!items.length){ weakWrap.hidden = true; weakList.innerHTML = ''; return; }
+      var groups = groupByCat(items);
+      var cats = WEAK_CATS.filter(function(c){ return groups[c.id] && groups[c.id].length; });
+      weakCount.textContent = items.length + '문항 · ' + cats.length + '개 갈래';
+      var html = '';
+      cats.forEach(function(c){
+        var list = groups[c.id];
+        var cardIds = [];
+        list.forEach(function(q){ matchCardIds(q).forEach(function(id){ if(cardIds.indexOf(id) < 0) cardIds.push(id); }); });
+        html += '<div class="weak-cat" data-wcat="' + c.id + '">' +
+          '<div class="weak-cat-top"><span class="weak-cat-name"><span class="weak-dot" style="background:' + c.color + '"></span>' + c.name + '</span>' +
+          '<span class="weak-cat-count">' + list.length + '문항</span></div>' +
+          '<ul class="weak-cat-list">' + list.map(function(q, i){
+            return '<li><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + escHTML(stripTags(q.q)) + '</span></li>';
+          }).join('') + '</ul>' +
+          '<div class="fbc-row"><span class="fbc-lab">이 갈래 개념 카드</span>' + cardIds.slice(0, 4).map(cardChip).join('') + '</div>' +
+          '<div class="weak-acts">' +
+            '<button type="button" class="weak-btn pri" data-weak-go="' + c.id + '">' + c.name + ' 바로 다시 풀기</button>' +
+            '<button type="button" class="weak-btn pdf" data-weak-pdf="' + c.id + '">' + c.name + ' 복습지 PDF</button>' +
+          '</div></div>';
+      });
+      weakList.innerHTML = html;
+      weakWrap.hidden = false;
+    }
+    function onFinish(missed, s){
+      var label = (s && s.label) || '오답 노트';
+      if(s && s.kind === 'exam') label = '실전 모의고사 · ' + label;
+      else if(s && s.kind === 'mock') label = '오늘의 10문제';
+      else if(s && s.kind === 'wrong') label = '오답 노트';
+      renderWeakResult(missed, label);
+    }
+    if(weakList) weakList.addEventListener('click', function(e){
+      var go = e.target.closest ? e.target.closest('[data-weak-go]') : null;
+      if(go){
+        var cid = go.getAttribute('data-weak-go');
+        startWeak(groupByCat(weakCtx.items)[cid] || []);
+        return;
+      }
+      var pdf = e.target.closest ? e.target.closest('[data-weak-pdf]') : null;
+      if(pdf){
+        var pcid = pdf.getAttribute('data-weak-pdf');
+        var pitems = groupByCat(weakCtx.items)[pcid] || [];
+        if(pitems.length) exportReviewPdf({label: weakCtx.label, cat: pcid, items: pitems});
+        return;
+      }
+      onLinkChipClick(e);
+    });
+    if(weakPdfAll) weakPdfAll.addEventListener('click', function(){
+      if(weakCtx.items.length) exportReviewPdf({label: weakCtx.label, cat: null, items: weakCtx.items});
+    });
+    if(weakBoardBtn) weakBoardBtn.addEventListener('click', function(){ openWrongBoard(); });
+
+    /* ---------- 오답 노트 (갈래별 보드) ---------- */
+    function openWrongBoard(){
+      unlockAudio();
+      showView('wrongboard');
+      renderWrongBoard();
+      NAV.enter('wrongboard');
+    }
+    function wbItemHTML(q, c){
+      var ids = matchCardIds(q), terms = relatedTerms(q);
+      var chips = ids.map(function(id){
+        var e = CARD_BY_ID[id];
+        return e ? '<button type="button" class="fbc-chip card" data-card="' + id + '">개념 · ' + escHTML(e.s.title) + '</button>' : '';
+      }).join('');
+      chips += terms.slice(0, 2).map(function(t){
+        return '<button type="button" class="fbc-chip" data-term="' + escAttr(t) + '">' + escHTML(t) + '</button>';
+      }).join('');
+      return '<div class="wb-item" data-wqid="' + escAttr(q.id) + '">' +
+        '<div class="wb-item-top"><span class="wb-tag" style="background:' + c.color + '">' + c.name + '</span>' +
+        '<span class="wb-item-tag">' + escHTML(q.tag || '') + ' · ' + escHTML(q.unitLabel || '') + '</span></div>' +
+        '<span class="wb-q">' + escHTML(stripTags(q.q)) + '</span>' +
+        (chips ? '<div class="fbc-row">' + chips + '</div>' : '') +
+      '</div>';
+    }
+    function renderWrongBoard(){
+      if(!wbBody) return;
+      reloadStateFromStorage();
+      var items = wrongItems();
+      var groups = groupByCat(items);
+      var cats = WEAK_CATS.filter(function(c){ return groups[c.id] && groups[c.id].length; });
+      if(wbMeta) wbMeta.textContent = items.length ? (items.length + '문항 · ' + cats.length + '개 갈래') : '틀린 문항 없음';
+      if(!items.length){
+        wbBody.innerHTML = '<div class="wb-empty">아직 오답이 없습니다.<br>영역 학습이나 모의고사에서 틀린 문항이 생기면 갈래별로 모아 보여 드려요.</div>';
+        return;
+      }
+      var html = '<div class="wb-topacts">' +
+        '<button type="button" class="weak-btn pri" data-wb-go="all">전체 오답 다시 풀기 · ' + items.length + '문항</button>' +
+        '<button type="button" class="weak-btn pdf" data-wb-pdf="all">전체 오답 복습지 PDF</button></div>';
+      cats.forEach(function(c){
+        var list = groups[c.id];
+        html += '<div class="wb-row" data-wbcat="' + c.id + '">' +
+          '<div class="wb-row-top"><span class="weak-cat-name"><span class="weak-dot" style="background:' + c.color + '"></span>' + c.name + '</span>' +
+          '<span class="wcount">' + list.length + '문항</span></div>' +
+          '<div class="weak-acts">' +
+            '<button type="button" class="weak-btn pri" data-wb-go="' + c.id + '">' + c.name + ' 바로 다시 풀기</button>' +
+            '<button type="button" class="weak-btn pdf" data-wb-pdf="' + c.id + '">' + c.name + ' 복습지 PDF</button>' +
+          '</div></div>';
+        html += '<div class="wb-list" data-wblist="' + c.id + '">' + list.map(function(q){ return wbItemHTML(q, c); }).join('') + '</div>';
+      });
+      wbBody.innerHTML = html;
+    }
+    if(wbBody) wbBody.addEventListener('click', function(e){
+      var go = e.target.closest ? e.target.closest('[data-wb-go]') : null;
+      if(go){
+        var k = go.getAttribute('data-wb-go');
+        if(k === 'all'){
+          var all = wrongItems();
+          if(all.length) startWrong(all); else mkToast('오답이 없습니다.');
+        } else {
+          startWeak(groupByCat(wrongItems())[k] || []);
+        }
+        return;
+      }
+      var pdf = e.target.closest ? e.target.closest('[data-wb-pdf]') : null;
+      if(pdf){
+        var pk = pdf.getAttribute('data-wb-pdf');
+        var its = pk === 'all' ? wrongItems() : (groupByCat(wrongItems())[pk] || []);
+        if(its.length) exportReviewPdf({label:'오답 노트', cat: pk === 'all' ? null : pk, items: its});
+        return;
+      }
+      onLinkChipClick(e);
+    });
+    var wbBackBtn = $('wbBack');
+    if(wbBackBtn) wbBackBtn.addEventListener('click', function(){
+      if(NAV.rawTop() !== 'home'){ if(NAV.back()) return; }
+      showView('home');
+      renderHome();
+    });
+
+    /* ============================================================
+       오프라인 A4 복습지 PDF (순수 JS — 캔버스 렌더 + 자체 PDF 조립)
+       ============================================================ */
+    var PDF_W = 1240, PDF_H = 1754, PDF_ML = 78, PDF_MR = 78, PDF_MT = 88, PDF_BOTTOM = PDF_H - 104;
+    var PDF_MAX_Q = 40;
+    var PDF_FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    var PDF_SERIF = 'Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", serif';
+    var PDF_LETTERS = '①②③④⑤';
+
+    function pdfState(){ return {pages:[], cv:null, ctx:null, y:0, pageNo:0}; }
+    function pdfNewPage(st){
+      if(st.cv) pdfFinishPage(st);
+      st.cv = document.createElement('canvas');
+      st.cv.width = PDF_W; st.cv.height = PDF_H;
+      st.ctx = st.cv.getContext('2d');
+      st.pageNo++;
+      var c = st.ctx;
+      c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, PDF_W, PDF_H);
+      c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+      st.y = PDF_MT;
+      if(st.pageNo > 1){
+        c.fillStyle = '#8A93A8'; c.font = '600 19px ' + PDF_FONT;
+        c.fillText('중학 국어 · 언어영역 — 오답·핵심 개념 복습지', PDF_ML, 44);
+        c.textAlign = 'right'; c.fillText('계속', PDF_W - PDF_MR, 44); c.textAlign = 'left';
+        c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(PDF_ML, 58); c.lineTo(PDF_W - PDF_MR, 58); c.stroke();
+        st.y = 94;
+      }
+    }
+    function pdfFinishPage(st){
+      var c = st.ctx;
+      c.save();
+      c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(PDF_ML, PDF_H - 82); c.lineTo(PDF_W - PDF_MR, PDF_H - 82); c.stroke();
+      c.fillStyle = '#7A849B'; c.font = '500 19px ' + PDF_FONT; c.textAlign = 'left';
+      c.fillText('중학 국어 · 언어영역 — 오답·핵심 개념 복습지', PDF_ML, PDF_H - 46);
+      c.textAlign = 'right'; c.fillText('p. ' + st.pageNo, PDF_W - PDF_MR, PDF_H - 46);
+      c.restore();
+      var dataUrl = st.cv.toDataURL('image/jpeg', 0.84);
+      var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+      var bin = atob(b64), u = new Uint8Array(bin.length), i;
+      for(i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      st.pages.push({w:PDF_W, h:PDF_H, jpeg:u});
+      st.cv.width = 0; st.cv.height = 0; st.cv = null; st.ctx = null;
+    }
+    function pdfNeed(st, h){
+      if(st.y + h > PDF_BOTTOM){ pdfNewPage(st); return true; }
+      return false;
+    }
+    function mkRuns(html){
+      var s = String(html == null ? '' : html);
+      s = s.replace(/<보기>/g, '〈보기〉').replace(/<br\s*\/?>/gi, '\n');
+      var parts = s.split(/(<span class="ul">|<\/span>)/);
+      var runs = [], ul = false, i, p, txt;
+      for(i = 0; i < parts.length; i++){
+        p = parts[i];
+        if(!p) continue;
+        if(p === '<span class="ul">'){ ul = true; continue; }
+        if(p === '</span>'){ ul = false; continue; }
+        txt = p.replace(/<[^>]*>/g, '');
+        if(txt) runs.push({t:txt, ul:ul});
+      }
+      return runs;
+    }
+    function wrapRich(ctx, runs, maxW){
+      var toks = [], i, j, k, s, ch;
+      for(i = 0; i < runs.length; i++){
+        s = runs[i].t; j = 0;
+        while(j < s.length){
+          ch = s.charAt(j);
+          if(ch === '\n'){ toks.push({nl:true}); j++; continue; }
+          if(/\s/.test(ch)){
+            k = j; while(k < s.length && /\s/.test(s.charAt(k)) && s.charAt(k) !== '\n') k++;
+            toks.push({sp:true, t:s.slice(j, k), ul:runs[i].ul}); j = k; continue;
+          }
+          k = j; while(k < s.length && !/\s/.test(s.charAt(k))) k++;
+          toks.push({sp:false, t:s.slice(j, k), ul:runs[i].ul}); j = k;
+        }
+      }
+      var lines = [[]], lineW = 0, w, tk;
+      for(i = 0; i < toks.length; i++){
+        tk = toks[i];
+        if(tk.nl){ lines.push([]); lineW = 0; continue; }
+        w = ctx.measureText(tk.t).width;
+        if(tk.sp){ if(lineW === 0) continue; if(lineW + w > maxW){ lines.push([]); lineW = 0; continue; } }
+        else if(lineW > 0 && lineW + w > maxW){ lines.push([]); lineW = 0; }
+        if(!tk.sp && w > maxW && tk.t.length > 1){
+          var buf = '';
+          for(k = 0; k < tk.t.length; k++){
+            var c2 = tk.t.charAt(k);
+            if(buf && ctx.measureText(buf + c2).width > maxW){
+              var bw0 = ctx.measureText(buf).width;
+              lines[lines.length - 1].push({t:buf, ul:tk.ul, sp:false, w:bw0});
+              lines.push([]); lineW = 0; buf = c2;
+            } else buf += c2;
+          }
+          if(buf){ var bw = ctx.measureText(buf).width; lines[lines.length - 1].push({t:buf, ul:tk.ul, sp:false, w:bw}); lineW = bw; }
+          continue;
+        }
+        lines[lines.length - 1].push({t:tk.t, ul:tk.ul, sp:tk.sp, w:w});
+        lineW += w;
+      }
+      return lines;
+    }
+    function drawRichLine(ctx, line, x, y, color){
+      var cx = x, i, tk;
+      ctx.fillStyle = color;
+      for(i = 0; i < line.length; i++){
+        tk = line[i];
+        ctx.fillText(tk.t, cx, y);
+        if(tk.ul && !tk.sp && tk.t.trim()){
+          ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(cx, y + 5); ctx.lineTo(cx + tk.w, y + 5); ctx.stroke(); ctx.restore();
+        }
+        cx += tk.w;
+      }
+    }
+    function drawRichFlow(st, html, o){
+      var size = o.size || 26, weight = o.weight || 500, color = o.color || '#1E2430';
+      var lh = o.lineH || Math.round(size * 1.55);
+      var serif = !!o.serif;
+      var x = o.x != null ? o.x : PDF_ML;
+      var maxW = o.maxW || (PDF_W - PDF_ML - PDF_MR - (x - PDF_ML));
+      var c = st.ctx;
+      c.font = weight + ' ' + size + 'px ' + (serif ? PDF_SERIF : PDF_FONT);
+      var runs = (typeof html === 'string') ? mkRuns(html) : html;
+      var lines = wrapRich(c, runs, maxW);
+      for(var i = 0; i < lines.length; i++){
+        pdfNeed(st, lh);
+        c = st.ctx;
+        c.font = weight + ' ' + size + 'px ' + (serif ? PDF_SERIF : PDF_FONT);
+        c.textAlign = 'left';
+        drawRichLine(c, lines[i], x, st.y + size, color);
+        st.y += lh;
+      }
+      if(o.gap) st.y += o.gap;
+      return lines.length;
+    }
+    function drawPlainFlow(st, text, o){ return drawRichFlow(st, [{t:String(text == null ? '' : text), ul:false}], o); }
+    function drawBand(st, text, sub){
+      pdfNeed(st, 96);
+      var c = st.ctx;
+      c.fillStyle = '#2D3E66'; c.fillRect(PDF_ML, st.y, 8, 44);
+      c.font = '700 31px ' + PDF_SERIF; c.fillStyle = '#1E2430'; c.textAlign = 'left';
+      c.fillText(text, PDF_ML + 22, st.y + 34);
+      if(sub){
+        c.font = '500 20px ' + PDF_FONT; c.fillStyle = '#7A849B'; c.textAlign = 'right';
+        c.fillText(sub, PDF_W - PDF_MR, st.y + 32); c.textAlign = 'left';
+      }
+      st.y += 62;
+      c.strokeStyle = '#D6DDEA'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(PDF_ML, st.y - 8); c.lineTo(PDF_W - PDF_MR, st.y - 8); c.stroke();
+      st.y += 12;
+    }
+    function drawPassagePdf(st, p, seenPassage){
+      var key = p.key || ((p.title || '') + '|' + (p.type || ''));
+      if(seenPassage[key]) return;
+      seenPassage[key] = true;
+      pdfNeed(st, 160);
+      var c = st.ctx;
+      c.fillStyle = '#EEF2FA'; c.fillRect(PDF_ML, st.y, PDF_W - PDF_ML - PDF_MR, 52);
+      c.fillStyle = '#2D3E66'; c.fillRect(PDF_ML, st.y, 6, 52);
+      c.font = '700 21px ' + PDF_FONT; c.fillStyle = '#42598C'; c.textAlign = 'left';
+      c.fillText('지문', PDF_ML + 18, st.y + 34);
+      var lw = c.measureText('지문').width;
+      c.font = '700 27px ' + PDF_SERIF; c.fillStyle = '#1E2430';
+      c.fillText((p.type ? p.type + ' · ' : '') + (p.title || ''), PDF_ML + 18 + lw + 18, st.y + 34);
+      st.y += 68;
+      c = st.ctx;
+      if(p.source){
+        c.font = '500 19px ' + PDF_FONT; c.fillStyle = '#7A849B';
+        c.fillText(String(p.source), PDF_ML + 14, st.y + 20);
+        st.y += 34;
+      }
+      var body = String(p.body || '').replace(/<[^>]*>/g, '');
+      var i;
+      if(p.verse){
+        var vlines = body.split('\n');
+        for(i = 0; i < vlines.length; i++){
+          if(!vlines[i].trim()){ st.y += 14; continue; }
+          drawPlainFlow(st, vlines[i], {size:25, lineH:42, weight:500, color:'#2A3140', x:PDF_ML + 24, maxW:PDF_W - PDF_ML - PDF_MR - 48});
+        }
+      } else {
+        var paras = body.split(/\n\s*\n/);
+        for(i = 0; i < paras.length; i++){
+          var par = paras[i].replace(/\n/g, ' ').trim();
+          if(!par) continue;
+          drawPlainFlow(st, par, {size:25, lineH:40, weight:500, color:'#2A3140', x:PDF_ML + 16, maxW:PDF_W - PDF_ML - PDF_MR - 32});
+          st.y += 12;
+        }
+      }
+      st.y += 18;
+      c = st.ctx;
+      c.strokeStyle = '#D6DDEA'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(PDF_ML, st.y - 6); c.lineTo(PDF_W - PDF_MR, st.y - 6); c.stroke();
+      st.y += 16;
+    }
+    function drawQuestionPdf(st, q, num){
+      pdfNeed(st, 140);
+      var c = st.ctx;
+      var cx = PDF_ML + 62, cw = PDF_W - PDF_MR - cx;
+      c.font = '700 33px ' + PDF_SERIF; c.fillStyle = '#2D3E66'; c.textAlign = 'left';
+      c.fillText(String(num).padStart(2, '0'), PDF_ML, st.y + 30);
+      c.font = '500 19px ' + PDF_FONT; c.fillStyle = '#7A849B';
+      var meta = [q.unitLabel || '', q.tag || '', q.level || ''].filter(Boolean).join(' · ');
+      c.fillText(meta, cx, st.y + 24);
+      st.y += 40;
+      drawRichFlow(st, q.q, {x:cx, maxW:cw, size:27, lineH:42, weight:600, color:'#1E2430'});
+      st.y += 8;
+      for(var i = 0; i < q.choices.length; i++){
+        var letter = LETTERS[i] || (i + 1);
+        var runs = [{t:letter + ' ', ul:false}].concat(mkRuns(q.choices[i]));
+        drawRichFlow(st, runs, {x:cx, maxW:cw, size:25, lineH:39, weight:500, color:'#2A3140'});
+        st.y += 2;
+      }
+      st.y += 24;
+    }
+    function drawTagLine(st, text, x){
+      pdfNeed(st, 34);
+      var c = st.ctx;
+      c.font = '700 19px ' + PDF_FONT; c.fillStyle = '#42598C'; c.textAlign = 'left';
+      c.fillText(text, x, st.y + 20);
+      st.y += 30;
+    }
+    function splitNoteByChoice(note){
+      var s = String(note || '');
+      var marks = [], re = /([①②③④⑤])/g, m;
+      while((m = re.exec(s))) marks.push({idx:m.index, letter:m[1], end:re.lastIndex});
+      var by = {}, leftover = '';
+      if(!marks.length) return {by:by, leftover:s.trim()};
+      if(marks[0].idx > 0) leftover = s.slice(0, marks[0].idx).trim();
+      for(var i = 0; i < marks.length; i++){
+        var cur = marks[i], nxt = marks[i + 1];
+        var seg = s.slice(cur.end, nxt ? nxt.idx : s.length).trim();
+        var li = PDF_LETTERS.indexOf(cur.letter);
+        if(seg) by[li] = by[li] ? (by[li] + ' ' + seg) : seg;
+      }
+      return {by:by, leftover:leftover};
+    }
+    function drawSolutionPdf(st, q, num){
+      pdfNeed(st, 170);
+      var c = st.ctx;
+      var cx = PDF_ML + 62, cw = PDF_W - PDF_MR - cx;
+      c.font = '700 30px ' + PDF_SERIF; c.fillStyle = '#2D3E66'; c.textAlign = 'left';
+      c.fillText(String(num).padStart(2, '0'), PDF_ML, st.y + 28);
+      c.font = '700 25px ' + PDF_FONT; c.fillStyle = '#1F6B4C';
+      c.fillText('정답 ' + (LETTERS[q.a] || (q.a + 1)), cx, st.y + 27);
+      c.font = '500 19px ' + PDF_FONT; c.fillStyle = '#7A849B';
+      c.textAlign = 'right';
+      c.fillText([q.unitLabel || '', q.tag || ''].filter(Boolean).join(' · '), PDF_W - PDF_MR, st.y + 25);
+      c.textAlign = 'left';
+      st.y += 42;
+      drawRichFlow(st, q.q, {x:cx, maxW:cw, size:24, lineH:37, weight:600, color:'#1E2430'});
+      st.y += 8;
+      drawTagLine(st, '정답 근거', cx);
+      drawRichFlow(st, q.why, {x:cx, maxW:cw, size:23, lineH:37, weight:500, color:'#2A3140'});
+      st.y += 8;
+      drawTagLine(st, '선지별 해설', cx);
+      var sp = splitNoteByChoice(q.note || '');
+      for(var i = 0; i < q.choices.length; i++){
+        var letter = LETTERS[i] || (i + 1);
+        var isOk = (i === q.a);
+        pdfNeed(st, 48);
+        c = st.ctx;
+        var label = letter + ' ' + stripTags(q.choices[i]) + (isOk ? '   ✓ 정답' : '');
+        drawRichFlow(st, [{t:label, ul:false}], {x:cx + 6, maxW:cw - 6, size:23, lineH:36, weight:isOk ? 700 : 600, color:isOk ? '#1F6B4C' : '#1E2430'});
+        if(!isOk && sp.by[i]){
+          drawRichFlow(st, [{t:sp.by[i], ul:false}], {x:cx + 26, maxW:cw - 26, size:22, lineH:35, weight:500, color:'#414B5E'});
+        }
+        st.y += 4;
+      }
+      if(sp.leftover){
+        st.y += 4;
+        drawTagLine(st, '오답 정리', cx);
+        drawPlainFlow(st, sp.leftover, {x:cx, maxW:cw, size:22, lineH:35, weight:500, color:'#414B5E'});
+      }
+      var ids = matchCardIds(q), terms = relatedTerms(q);
+      if(ids.length || terms.length){
+        st.y += 6;
+        var parts = [];
+        ids.forEach(function(id){ var e = CARD_BY_ID[id]; if(e) parts.push('개념 카드 · ' + e.s.title); });
+        if(terms.length) parts.push('용어 · ' + terms.join(', '));
+        drawTagLine(st, '이어 볼 개념', cx);
+        drawPlainFlow(st, parts.join('   |   '), {x:cx, maxW:cw, size:21, lineH:34, weight:500, color:'#42598C'});
+      }
+      st.y += 10;
+      pdfNeed(st, 30);
+      c = st.ctx;
+      c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(PDF_ML, st.y); c.lineTo(PDF_W - PDF_MR, st.y); c.stroke();
+      st.y += 24;
+    }
+    function buildReviewPages(opts){
+      var st = pdfState();
+      var items = opts.items || [];
+      var catName = opts.cat && CAT_BY_ID[opts.cat] ? CAT_BY_ID[opts.cat].name : '';
+      var label = opts.label || '오답 노트';
+      var now = new Date();
+      var dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      pdfNewPage(st);
+      var c = st.ctx;
+      c.font = '700 20px ' + PDF_FONT; c.fillStyle = '#42598C'; c.textAlign = 'left';
+      c.fillText('중학 국어 · 언어영역', PDF_ML, st.y + 28);
+      c.textAlign = 'right'; c.fillStyle = '#8A93A8';
+      c.fillText('A4 오답·핵심 개념 복습지 · 오프라인 PDF', PDF_W - PDF_MR, st.y + 28);
+      c.textAlign = 'left';
+      st.y += 58;
+      c.font = '700 52px ' + PDF_SERIF; c.fillStyle = '#1E2430';
+      c.fillText('오답 · 핵심 개념 복습지', PDF_ML, st.y + 48);
+      st.y += 70;
+      var sub = label + (catName ? ' · ' + catName + ' 갈래' : '') + ' · 틀린 문항 ' + items.length + '개';
+      c.font = '600 25px ' + PDF_FONT; c.fillStyle = '#42598C';
+      c.fillText(sub, PDF_ML, st.y + 26);
+      st.y += 44;
+      var cardIds = [], termSet = [];
+      items.forEach(function(q){
+        matchCardIds(q).forEach(function(id){ if(cardIds.indexOf(id) < 0) cardIds.push(id); });
+        relatedTerms(q).forEach(function(t){ if(termSet.indexOf(t) < 0) termSet.push(t); });
+      });
+      c.font = '500 20px ' + PDF_FONT; c.fillStyle = '#7A849B';
+      c.fillText('만든 날 ' + dateStr + ' · 핵심 개념 카드 ' + cardIds.length + '장 · 관련 용어 ' + termSet.length + '개 연결', PDF_ML, st.y + 20);
+      c.textAlign = 'right';
+      c.fillText('이름 ________________   날짜 ______월 ____일', PDF_W - PDF_MR, st.y + 20);
+      c.textAlign = 'left';
+      st.y += 40;
+      c.strokeStyle = '#2D3E66'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(PDF_ML, st.y); c.lineTo(PDF_W - PDF_MR, st.y); c.stroke();
+      st.y += 28;
+      drawBand(st, 'PART 1 · 문제지', items.length + '문항');
+      var seenPassage = {};
+      items.forEach(function(q, idx){
+        if(q.passage) drawPassagePdf(st, q.passage, seenPassage);
+        drawQuestionPdf(st, q, idx + 1);
+      });
+      pdfNewPage(st);
+      drawBand(st, 'PART 2 · 정답과 선지별 해설', items.length + '문항');
+      items.forEach(function(q, idx){ drawSolutionPdf(st, q, idx + 1); });
+      pdfNeed(st, 60);
+      c = st.ctx;
+      c.font = '600 21px ' + PDF_FONT; c.fillStyle = '#7A849B'; c.textAlign = 'center';
+      c.fillText('— 복습지를 마칩니다. 틀린 문항을 다시 풀어 오답 노트를 비워 보세요. —', PDF_W / 2, st.y + 20);
+      c.textAlign = 'left';
+      st.y += 40;
+      pdfFinishPage(st);
+      return st.pages;
+    }
+    function assemblePdf(pages){
+      function strBytes(s){ var u = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff; return u; }
+      function pad10(n){ var s = String(n); while(s.length < 10) s = '0' + s; return s; }
+      var chunks = [], size = 0, offsets = [];
+      function add(x){
+        var u = (typeof x === 'string') ? strBytes(x) : x;
+        chunks.push(u); size += u.length;
+      }
+      function objStart(n){ offsets[n] = size; }
+      add('%PDF-1.4\n');
+      add('%\xE2\xE3\xCF\xD3\n');
+      var n = pages.length, totalObjs = 2 + n * 3, i, pn = 3, ids = [];
+      for(i = 0; i < n; i++){ ids.push({page:pn, img:pn + 1, cont:pn + 2}); pn += 3; }
+      objStart(1);
+      add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      objStart(2);
+      add('2 0 obj\n<< /Type /Pages /Kids [' + ids.map(function(x){ return x.page + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+      for(i = 0; i < n; i++){
+        var pg = pages[i], id = ids[i];
+        objStart(id.page);
+        add(id.page + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + id.img + ' 0 R >> >> /Contents ' + id.cont + ' 0 R >>\nendobj\n');
+        objStart(id.img);
+        add(id.img + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpeg.length + ' >>\nstream\n');
+        add(pg.jpeg);
+        add('\nendstream\nendobj\n');
+        var cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n';
+        objStart(id.cont);
+        add(id.cont + ' 0 obj\n<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream\nendobj\n');
+      }
+      var xref = size;
+      var x = 'xref\n0 ' + (totalObjs + 1) + '\n0000000000 65535 f \n';
+      for(i = 1; i <= totalObjs; i++) x += pad10(offsets[i]) + ' 00000 n \n';
+      x += 'trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+      add(x);
+      var out = new Uint8Array(size), off = 0;
+      for(i = 0; i < chunks.length; i++){ out.set(chunks[i], off); off += chunks[i].length; }
+      return out;
+    }
+    function pdfFileName(opts, n){
+      var now = new Date();
+      var d = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+      var parts = ['중학국어', '오답복습지', d];
+      if(opts.label) parts.push(String(opts.label).replace(/[^가-힣A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
+      if(opts.cat && CAT_BY_ID[opts.cat]) parts.push(CAT_BY_ID[opts.cat].name);
+      parts.push(n + '문항');
+      return parts.filter(Boolean).join('_') + '.pdf';
+    }
+    function triggerDownload(blob, filename){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+      a.textContent = filename;
+      document.body.appendChild(a);
+      try{ a.click(); }catch(e){}
+      setTimeout(function(){
+        try{ a.remove(); }catch(e){}
+        try{ URL.revokeObjectURL(url); }catch(e){}
+      }, 6000);
+    }
+    function exportReviewPdf(opts){
+      var items = (opts.items || []).filter(Boolean);
+      if(!items.length){ mkToast('복습지로 만들 문항이 없습니다.'); return false; }
+      var truncated = false;
+      if(items.length > PDF_MAX_Q){ items = items.slice(0, PDF_MAX_Q); truncated = true; }
+      try{
+        var pages = buildReviewPages({label:opts.label || '오답 노트', cat:opts.cat || null, items:items});
+        var bytes = assemblePdf(pages);
+        var blob = new Blob([bytes], {type:'application/pdf'});
+        var fname = pdfFileName(opts, items.length);
+        triggerDownload(blob, fname);
+        if(truncated) mkToast('한 번에 최대 ' + PDF_MAX_Q + '문항까지 PDF로 만들 수 있어요. 갈래별 PDF를 이용해 주세요.');
+        else mkToast('복습지 PDF를 만들었어요. (' + items.length + '문항 · ' + pages.length + '쪽)');
+        return true;
+      }catch(err){
+        mkToast('PDF를 만들지 못했습니다. 다시 시도해 주세요.');
+        try{ if(window.console && console.warn) console.warn('mk32 pdf error', err); }catch(e){}
+        return false;
+      }
+    }
+
+    return {
+      weakCatOf: weakCatOf,
+      matchCardIds: matchCardIds,
+      relatedTerms: relatedTerms,
+      onFinish: onFinish,
+      renderWeakResult: renderWeakResult,
+      showFeedbackLinks: showFeedbackLinks,
+      clearFeedbackLinks: clearFeedbackLinks,
+      showExamLinks: showExamLinks,
+      clearExamLinks: clearExamLinks,
+      startWeak: startWeak,
+      startWeakByIds: startWeakByIds,
+      openWrongBoard: openWrongBoard,
+      openCard: openCard,
+      closeCard: closeCard,
+      exportPdf: exportReviewPdf,
+      buildReviewPages: buildReviewPages,
+      assemblePdf: assemblePdf
+    };
+  })();
+  try{ window.MK32 = MK32; }catch(eMK32){}
 
   /* ---------- 시작 ---------- */
   var __gIdx = GRADE_IDS.indexOf(myGrade);

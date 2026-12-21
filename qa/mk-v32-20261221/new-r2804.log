@@ -1,0 +1,25 @@
+PASS R28-04 setup: v31 SW controls & v31 cache has index | ['middle-korean-v31']
+PASS R28-04 setup: 3 answers saved before update
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51338)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 711, in process_request
+    t.start()
+  File "/usr/local/lib/python3.12/threading.py", line 994, in start
+    _start_new_thread(self._bootstrap, ())
+RuntimeError: can't start new thread
+----------------------------------------
+PASS R28-04 both index.html fetches got 503 during install+activate | (0, ['503 index.html', '503 index.html'])
+PASS R28-04 v32 cache exists without index.html but old v31 cache is NOT deleted | ['middle-korean-v31', 'middle-korean-v32']
+PASS R28-04 v32 cache missing index.html (503) has other files | ['http://127.0.0.1:8896/happystudy/middle-korean/icons/icon-192.png', 'http://127.0.0.1:8896/happystudy/middle-korean/munji-library.webp', 'http://127.0.0.1:8896/happystudy/middle-korean/manifest.webmanifest', 'http://127.0.0.1:8896/happystudy/middle-korean/ic
+PASS R28-04 offline reload opens immediately via fallback (previous cache / root HTML) | (200, True, '중학 국어 · 언어영역')
+PASS R28-04 saved exam answers & start kept through failed update | {'v': 26, 'examId': 'exmxx9nmkmlf5ryv', 'ids': ['v211', 'v19', 'v05', 'v01', 'iv48', 'v12', 'g06', 'g05', 'g154', 'g86', 'g03', 'g90', 'g185', 'r6q1', 'r6q2', 'r6q3', 'r24q1', 'r24q2', 'r24q3', 'r24q4', 'r45q1', 'r45q2', 'r45q3', 'r45q4', 'r45q5', 'r58q1', 'r5
+PASS R28-04 resume panel still shows 3/45 | 중1 · 6월 · 3/45 · 남은 79:56
+PASS R28-04 resumed at Q4 with timer running | ('4 / 45', '79:56')
+PASS R28-04 online revisit stores index.html in v32 and cleans old v31 cache | (['middle-korean-v32'], ['http://127.0.0.1:8896/happystudy/middle-korean/icons/icon-192.png', 'http://127.0.0.1:8896/happystudy/middle-korean/manifest.webmanifest', 'http://127.0.0.1:8896/happystudy/middle-korean/icons/icon-512.png', 'http://127.0.0.1:8896/hap
+PASS R28-04 offline reload works after recovery | (200, '중학 국어 · 언어영역')
+PASS R28-04 no errors | ([], [])
+
+TOTAL 12/12 passed
