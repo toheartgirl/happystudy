@@ -1,0 +1,77 @@
+PASS S1 허브 index.html 존재·카드 8장 — 8장 · sha256 a38e5aae3a5ae510…
+PASS S2 sw.js CACHE=hub-v23 — sha256 80b13bcb12aa0343…
+PASS S3 SW 구 허브 캐시 정리 규칙(HUB_VER) 포함
+PASS S4 카드 링크 8개 순서 일치 — ['cat-hangul/', 'korean-spelling/', 'cat-chess/', 'middle-korean/', 'hanja-chinese/', 'math-racing/', 'history/', 'elementary/']
+PASS S5 링크·아이콘·SW·매니페스트 존재 cat-hangul/
+PASS S5 링크·아이콘·SW·매니페스트 존재 korean-spelling/
+PASS S5 링크·아이콘·SW·매니페스트 존재 cat-chess/
+PASS S5 링크·아이콘·SW·매니페스트 존재 middle-korean/
+PASS S5 링크·아이콘·SW·매니페스트 존재 hanja-chinese/
+PASS S5 링크·아이콘·SW·매니페스트 존재 math-racing/
+PASS S5 링크·아이콘·SW·매니페스트 존재 history/
+PASS S5 링크·아이콘·SW·매니페스트 존재 elementary/
+PASS S6 보조 링크 존재(tester.html·privacy.html)
+PASS S7 카드 문구 cat-hangul/ — OK
+PASS S7 카드 문구 korean-spelling/ — OK
+PASS S7 카드 문구 cat-chess/ — OK
+PASS S7 카드 문구 middle-korean/ — OK
+PASS S7 카드 문구 hanja-chinese/ — OK
+PASS S7 카드 문구 math-racing/ — OK
+PASS S7 카드 문구 history/ — OK
+PASS S7 카드 문구 elementary/ — OK
+PASS S8 허브 HTML에 🧪 테스트 리모컨 없음
+PASS S9 앱 SW 캐시 cat-hangul-v11
+PASS S10 앱 매니페스트 id/scope cat-hangul/ — /happystudy/cat-hangul/
+PASS S9 앱 SW 캐시 korean-spelling-v15b
+PASS S10 앱 매니페스트 id/scope korean-spelling/ — /happystudy/korean-spelling/
+PASS S9 앱 SW 캐시 cat-chess-v49
+PASS S10 앱 매니페스트 id/scope cat-chess/ — /happystudy/cat-chess/
+PASS S9 앱 SW 캐시 middle-korean-v32
+PASS S10 앱 매니페스트 id/scope middle-korean/ — /happystudy/middle-korean/
+PASS S9 앱 SW 캐시 hanja-chinese-v36
+PASS S10 앱 매니페스트 id/scope hanja-chinese/ — /happystudy/hanja-chinese/
+PASS S9 앱 SW 캐시 math-racing-v48
+PASS S10 앱 매니페스트 id/scope math-racing/ — /happystudy/math-racing/
+PASS S9 앱 SW 캐시 history-v6
+PASS S10 앱 매니페스트 id/scope history/ — /happystudy/history/
+PASS S9 앱 SW 캐시 elementary-v22
+PASS S10 앱 매니페스트 id/scope elementary/ — /happystudy/elementary/
+PASS S11 앱 매니페스트 id 8개 모두 고유 — ['/happystudy/cat-hangul/', '/happystudy/korean-spelling/', '/happystudy/cat-chess/', '/happystudy/middle-korean/', '/happystudy/hanja-chinese/', '/happystudy/math-racing/', '/happystudy/history/', '/happystudy/elementary/']
+PASS S12 허브 메타 설명 8개 앱 포함 — 공부 앱을 한곳에 — Cat Hangul(글로벌 한글), 한글 맞춤법·받아쓰기, 고양이 체스, 중학 국어, 한자·사자성어·중국어, Math Drill Racing 100, 초등 공
+PASS H1 허브 카드 8장 렌더(390×844) — 8
+PASS H2 8장 카드 문구 전부 기대값 일치
+PASS H3 390×844 가로 넘침 0 — {'sw': 390, 'iw': 390}
+PASS H4 카드 박스 뷰포트 안
+PASS H5 SW 등록·활성 — {'ok': True, 'scope': 'http://127.0.0.1:8796/happystudy/', 'active': True, 'controller': True}
+PASS H6 hub-v23 캐시에 최신 index.html — {'keys': ['hub-v23'], 'has': True, 'len': 10312, 'hasNew': True, 'hasOld': False, 'controller': True}
+PASS H7 신규 설치 캐시 키 = hub-v23만 — ['hub-v23']
+PASS H8 오프라인 reload: 카드 8장·v48 문구 — cards=8 text=100문제를 달리며 푸는 암산 레이싱 · 문제 유형 14종 × 4단계 · 오개념 1:1 저격 진단 · 약점 
+PASS H9 허브 390×844 콘솔·페이지 오류 0
+PASS H10 허브 1280×800 카드 8장·가로 넘침 0·중앙 560px 카드 폭 — {'sw': 1280, 'iw': 1280, 'wrapW': 560, 'wrapLeft': 360, 'cards': [[360, 920, 158.25], [360, 920, 283.125], [360, 920, 408], [360, 920, 532.875], [360, 920, 657.75], [360, 920, 782.625], [360, 920, 907.5], [360, 920, 1081]]}
+PASS H11 허브 1280×800 콘솔·페이지 오류 0
+PASS H12 업그레이드 시드: hub-v21·v22·cat-chess-v5·v49 캐시 — ['hub-v22', 'hub-v21', 'cat-chess-v5', 'cat-chess-v49']
+PASS H13 업그레이드: hub-v21·v22·cat-chess-v5 삭제·hub-v23 유지·cat-chess-v49 보존 — ['cat-chess-v49', 'hub-v23']
+PASS H14 업그레이드 뒤 오프라인 reload = 최신 허브(v48 문구) — 100문제를 달리며 푸는 암산 레이싱 · 문제 유형 14종 × 4단계 · 오개념 1:1 저
+PASS H15 업그레이드 시나리오 콘솔·페이지 오류 0
+PASS A cat-hangul 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='Cat Hangul · Learn Korean' sw=390 iw=390 bodyText=768 sw_reg=True errs=[]
+PASS A cat-hangul 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='Cat Hangul · Learn Korean' sw=1280 iw=1280 bodyText=768 sw_reg=True errs=[]
+PASS A korean-spelling 390x844 진입·제목·가로 넘침 0·SW(https 전용 가드)·콘솔/페이지 오류 0 — title='한글 맞춤법 · 받아쓰기' sw=390 iw=390 bodyText=437 sw_reg=True errs=[]
+PASS A korean-spelling 1280x800 진입·제목·가로 넘침 0·SW(https 전용 가드)·콘솔/페이지 오류 0 — title='한글 맞춤법 · 받아쓰기' sw=1280 iw=1280 bodyText=437 sw_reg=True errs=[]
+PASS A cat-chess 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='고양이 체스' sw=390 iw=390 bodyText=130 sw_reg=True errs=[]
+PASS A cat-chess 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='고양이 체스' sw=1280 iw=1280 bodyText=130 sw_reg=True errs=[]
+PASS A middle-korean 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='중학 국어 · 언어영역' sw=390 iw=390 bodyText=548 sw_reg=True errs=[]
+PASS A middle-korean 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='중학 국어 · 언어영역' sw=1280 iw=1280 bodyText=548 sw_reg=True errs=[]
+PASS A hanja-chinese 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='한자·사자성어·중국어' sw=390 iw=390 bodyText=511 sw_reg=True errs=[]
+PASS A hanja-chinese 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='한자·사자성어·중국어' sw=1280 iw=1280 bodyText=511 sw_reg=True errs=[]
+PASS A math-racing 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='Math Drill Racing 100' sw=390 iw=390 bodyText=187 sw_reg=True errs=[]
+PASS A math-racing 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='Math Drill Racing 100' sw=1280 iw=1280 bodyText=187 sw_reg=True errs=[]
+PASS A history 390x844 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='역사 아지트' sw=390 iw=390 bodyText=701 sw_reg=True errs=[]
+PASS A history 1280x800 진입·제목·가로 넘침 0·SW(등록)·콘솔/페이지 오류 0 — title='역사 아지트' sw=1280 iw=1280 bodyText=701 sw_reg=True errs=[]
+PASS A elementary 390x844 진입·제목·가로 넘침 0·SW(https 전용 가드)·콘솔/페이지 오류 0 — title='초등 공부방' sw=390 iw=390 bodyText=162 sw_reg=True errs=[]
+PASS A elementary 1280x800 진입·제목·가로 넘침 0·SW(https 전용 가드)·콘솔/페이지 오류 0 — title='초등 공부방' sw=1280 iw=1280 bodyText=162 sw_reg=True errs=[]
+PASS P math-racing/tester.html 로드·가로 넘침 0·콘솔/페이지 오류 0 — title='Math Drill Racing 100 · 테스터 모드' sw=390 errs=[]
+PASS P privacy.html 로드·가로 넘침 0·콘솔/페이지 오류 0 — title='개인정보처리방침 · Privacy Policy — 해피스터디 HappyStudy' sw=390 errs=[]
+PASS P grade2-math/ → 초등 공부방 이동·콘솔/페이지 오류 0 — http://127.0.0.1:8796/happystudy/elementary/ errs=[]
+PASS P grade2-study/ → 초등 공부방 이동·콘솔/페이지 오류 0 — http://127.0.0.1:8796/happystudy/elementary/ errs=[]
+
+SUMMARY 75/75 PASS
