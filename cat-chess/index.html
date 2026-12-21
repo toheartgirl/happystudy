@@ -1712,6 +1712,16 @@ main.acad > *{min-width:0}
   .acadstudy .tx i{color:rgba(216,242,255,.75)}
   .acadstudy .go{color:rgba(216,242,255,.6)}
 }
+/* ── v48: 공부대전 상황별 연습 시나리오 칩 ── */
+.acadscn{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:-2px; padding:0 2px}
+.acadscnlb{flex:none; font-size:9.5px; font-weight:800; letter-spacing:-.2px; color:var(--ink-3); margin-right:1px}
+.acadscnbtn{padding:6px 10px; min-height:30px; border-radius:999px; border:1px solid rgba(20,110,160,.35); background:var(--card-2); color:var(--ink); font-family:inherit; font-size:10px; font-weight:800; letter-spacing:-.2px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.acadscnbtn:active{transform:scale(.97)}
+@media (prefers-color-scheme: dark){ .acadscnbtn{border-color:rgba(110,190,235,.4)} }
+/* ── v48 (CC-08): 키보드로 체스판을 둘 때 초점 칸 표시 ── */
+.board:focus{outline:3px solid #4A9BFF; outline-offset:2px}
+.sq.kbf{outline:3px solid #4A9BFF; outline-offset:-3px; z-index:6}
+.hero:focus-visible{outline:3px solid #4A9BFF; outline-offset:3px}
 .acaddots{flex-wrap:wrap; gap:5px}
 .acadlv{padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-family:inherit; font-size:10px; font-weight:800; letter-spacing:-.2px; cursor:pointer; -webkit-tap-highlight-color:transparent}
 .acadlv.on{background:linear-gradient(180deg,var(--gray),var(--gray-deep)); color:#fff; border-color:transparent}
@@ -4638,6 +4648,39 @@ function buildBoard(){
     }
   }
   elBoard.addEventListener('click', onBoardClick);
+  elBoard.setAttribute('tabindex', '0');      /* v48 (CC-08): 키보드 진입점 1개 */
+  elBoard.addEventListener('keydown', onBoardKey);
+}
+
+/* v48 (CC-08): 키보드로 체스판 두기 — Tab으로 판 진입, 방향키로 칸 이동, Enter/Space 선택, Esc 취소 */
+var kbCur = -1;
+function kbSync(){
+  for (var i = 0; i < cells.length; i++) cells[i].el.classList.toggle('kbf', i === kbCur);
+}
+function onBoardKey(ev){
+  if (!inGame) return;
+  var k = ev.key;
+  var cur = (kbCur >= 0) ? kbCur : (sel >= 0 ? sel : (flip ? 12 : 52));
+  if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
+    ev.preventDefault();
+    var r = (cur / 8) | 0, c = cur % 8;
+    if (k === 'ArrowUp') r = Math.max(0, r - 1);
+    else if (k === 'ArrowDown') r = Math.min(7, r + 1);
+    else if (k === 'ArrowLeft') c = Math.max(0, c - 1);
+    else c = Math.min(7, c + 1);
+    kbCur = idx(r, c);
+  } else if (k === 'Enter' || k === ' ' || k === 'Spacebar') {
+    ev.preventDefault();
+    kbCur = cur;
+    bgmKick();
+    onCell(cur);
+  } else if (k === 'Escape' || k === 'Esc') {
+    ev.preventDefault();
+    if (sel >= 0) { sel = -1; selMoves = []; renderGame(); }
+    kbSync();
+    return;
+  } else return;
+  kbSync();
 }
 
 function onBoardClick(ev){
@@ -5750,6 +5793,7 @@ function renderBoard(){
     else { cell.mk.style.display = 'none'; }
   }
   landSq = -1;
+  if (cells && cells.length) kbSync();
 }
 
 /* ---------- 체크 경고 배지 ---------- */
@@ -8021,6 +8065,10 @@ document.getElementById('homeAi').addEventListener('click', function(){ sfx('tap
 document.getElementById('homeNet').addEventListener('click', function(){ sfx('tap'); openSetupFor('friend'); });
 document.getElementById('homePick').addEventListener('click', function(){ sfx('tap'); showScreen('setup'); });
 document.getElementById('heroCard').addEventListener('click', function(){ sfx('tap'); showScreen('setup'); });
+/* v48 (CC-08): 키보드 Enter/Space로도 대진 카드(홈 히어로) 열기 */
+document.getElementById('heroCard').addEventListener('keydown', function(e){
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); sfx('tap'); showScreen('setup'); }
+});
 document.getElementById('homeDex').addEventListener('click', function(){ sfx('tap'); openLegend(); });
 document.getElementById('homeSet').addEventListener('click', function(){
   sfx('tap');
@@ -9153,6 +9201,8 @@ var ACAD = (function () {
     last: null,
     phase: 'ask',       /* ask | reply | done */
     hint: false,
+    hintStage: 0,       /* v48: 전술 퍼즐 힌트 2단계 (0없음 · 1방향 · 2칸) */
+    kb: -1,             /* v48 (CC-08): 키보드 초점 칸 */
     tries: 0,
     mate2: false,
     cells: [],
@@ -9266,6 +9316,8 @@ var ACAD = (function () {
       A.cells.push({ el: sq, ring: ring, pc: pc, bdg: bdg, mk: mk, star: star, mark: mark, hint: hintSq, t: '', c: '', bg: '' });
     }
     bd.addEventListener('click', onBoardClick);
+    bd.setAttribute('tabindex', '0');      /* v48 (CC-08): 키보드 진입점 1개 */
+    bd.addEventListener('keydown', onAcadBoardKey);
     var cf = el('acadCoFile'), cr = el('acadCoRank');
     if (cf) { cf.innerHTML = ''; for (var k = 0; k < 8; k++) { var s = document.createElement('span'); s.textContent = 'abcdefgh'.charAt(k); cf.appendChild(s); } }
     if (cr) { cr.innerHTML = ''; for (var k2 = 0; k2 < 8; k2++) { var s2 = document.createElement('span'); s2.textContent = String(8 - k2); cr.appendChild(s2); } }
@@ -9354,6 +9406,37 @@ var ACAD = (function () {
       cell.mark.style.display = (kind === 'ring') ? '' : 'none';
       cell.hint.style.display = (A.hint && A.hintSq === i) ? '' : 'none';
     }
+    acadKbSync();
+  }
+
+  /* v48 (CC-08): 키보드로 연습 체스판 두기 */
+  function acadKbSync() {
+    if (!A.cells) return;
+    for (var i = 0; i < A.cells.length; i++) A.cells[i].el.classList.toggle('kbf', i === A.kb);
+  }
+  function onAcadBoardKey(ev) {
+    if (!A.open || A.view !== 'play') return;
+    var k = ev.key;
+    var cur = (A.kb >= 0) ? A.kb : (A.sel >= 0 ? A.sel : 52);
+    if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
+      ev.preventDefault();
+      var r = (cur / 8) | 0, c = cur % 8;
+      if (k === 'ArrowUp') r = Math.max(0, r - 1);
+      else if (k === 'ArrowDown') r = Math.min(7, r + 1);
+      else if (k === 'ArrowLeft') c = Math.max(0, c - 1);
+      else c = Math.min(7, c + 1);
+      A.kb = idx(r, c);
+    } else if (k === 'Enter' || k === ' ' || k === 'Spacebar') {
+      ev.preventDefault();
+      A.kb = cur;
+      onCell(cur);
+    } else if (k === 'Escape' || k === 'Esc') {
+      ev.preventDefault();
+      if (A.sel >= 0) { A.sel = -1; A.selMoves = []; render(); }
+      acadKbSync();
+      return;
+    } else return;
+    acadKbSync();
   }
 
   function onBoardClick(ev) {
@@ -9685,6 +9768,29 @@ var ACAD = (function () {
     sb.addEventListener('click', function () { startStudy(); });
     hub.appendChild(sb);
 
+    /* ── ①-c v48: 상황별 연습 시나리오 (오프닝 원칙 · 킹+룩 체크메이트 · 폰 승급) ── */
+    var scnWrap = document.createElement('div');
+    scnWrap.className = 'acadscn';
+    scnWrap.setAttribute('role', 'group');
+    scnWrap.setAttribute('aria-label', T('공부대전 상황별 연습', 'Study Match practice scenarios'));
+    var scnLb = document.createElement('span');
+    scnLb.className = 'acadscnlb';
+    scnLb.textContent = T('상황별 연습', 'Practice');
+    scnWrap.appendChild(scnLb);
+    for (var sci = 0; sci < STUDY_SCEN.length; sci++) {
+      (function (sc) {
+        if (sc.id === 'free') return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'acadscnbtn';
+        b.setAttribute('data-scn', sc.id);
+        b.textContent = sc.icon + ' ' + T(sc.ko, sc.en);
+        b.addEventListener('click', function () { startStudy(null, sc.id); });
+        scnWrap.appendChild(b);
+      })(STUDY_SCEN[sci]);
+    }
+    hub.appendChild(scnWrap);
+
     /* ── ② 탭 2개 ── */
     var tabs = document.createElement('div');
     tabs.className = 'acadtabs';
@@ -9928,7 +10034,7 @@ function openCat(c) {
     A.st = A.start;
     A.prevSt = null;
     A.sel = -1; A.selMoves = []; A.last = null;
-    A.phase = 'ask'; A.tries = 0; A.hint = false; A.mate2 = false; A.pendingReplySt = null;
+    A.phase = 'ask'; A.tries = 0; A.hint = false; A.hintStage = 0; A.mate2 = false; A.pendingReplySt = null;
     A.marks = {};
     var g = step.goal || {};
     if (g.t === 'goto' && g.sq) { for (var i = 0; i < g.sq.length; i++) A.marks[sqFromName(g.sq[i])] = 'star'; }
@@ -9957,7 +10063,7 @@ function openCat(c) {
     A.st = A.start;
     A.prevSt = null;
     A.sel = -1; A.selMoves = []; A.last = null;
-    A.phase = 'ask'; A.tries = 0; A.hint = false; A.mate2 = false; A.pendingReplySt = null;
+    A.phase = 'ask'; A.tries = 0; A.hint = false; A.hintStage = 0; A.mate2 = false; A.pendingReplySt = null;
     A.marks = {};
     showPlay();
     renderPlayHead();
@@ -9973,7 +10079,8 @@ function openCat(c) {
     if (!ttl) return;
     if (A.study) {
       ttl.textContent = T('📚 공부대전', '📚 Study Match');
-      sub.textContent = T('냥코치 무한 훈수 모드', 'Cat Coach Unlimited Hints');
+      var scn0 = studyScenById(A.study.scen || 'free');
+      sub.textContent = T('냥코치 무한 훈수 모드', 'Cat Coach Unlimited Hints') + (scn0.id === 'free' ? '' : ' · ' + scn0.icon + ' ' + T(scn0.ko, scn0.en));
       cnt.textContent = '';
       dots.innerHTML = ''; dots.style.display = '';
       for (var q0 = 0; q0 < STUDY_LV.length; q0++) {
@@ -10036,8 +10143,54 @@ function openCat(c) {
       var g = step.goal || {};
       A.hintSq = (g.sq && g.sq.length) ? sqFromName(g.sq[0]) : -1;
     } else {
-      txt = T(A.item.hintKo || '', A.item.hintEn || '');
-      try { A.hintSq = sqFromName(A.item.sol.substring(0, 2)); } catch (e) { A.hintSq = -1; }
+      /* v48: 전술 퍼즐 힌트 2단계 — 1단계는 방향 힌트(글만) · 2단계는 움직일 두 칸 강조 */
+      var fromN = A.item.sol.substring(0, 2), toN = A.item.sol.substring(2, 4);
+      var pimg = null;
+      try { pimg = A.start && A.start.b ? A.start.b[sqFromName(fromN)] : null; } catch (e) { pimg = null; }
+      if ((A.hintStage || 0) < 1) {
+        A.hintStage = 1;
+        A.hintSq = -1;
+        A.marks = {};
+        txt = T(A.item.hintKo || '', A.item.hintEn || '');
+        var extra1 = T('한 번 더 누르면 움직일 칸을 보여 줄게요.', 'Tap again to light up the squares.');
+        var box1 = el('acadMsg');
+        if (box1) {
+          box1.innerHTML = '';
+          var bb1 = document.createElement('b'); bb1.textContent = T('💡 힌트 1단계 · 방향', '💡 Hint 1 · Direction');
+          var ss1 = document.createElement('span'); ss1.textContent = T(A.item.ko, A.item.en);
+          var ll1 = document.createElement('span'); ll1.className = 'hintline'; ll1.textContent = '💡 ' + T(A.item.hintKo || '', A.item.hintEn || '');
+          var ee1 = document.createElement('span'); ee1.className = 'hintline'; ee1.textContent = extra1;
+          box1.appendChild(bb1); box1.appendChild(ss1); box1.appendChild(ll1); box1.appendChild(ee1);
+        }
+      } else {
+        A.hintStage = 2;
+        A.marks = {};
+        try {
+          var fsi = sqFromName(fromN), tsi = sqFromName(toN);
+          if (fsi >= 0) A.marks[fsi] = 'ring';
+          if (tsi >= 0) A.marks[tsi] = 'star';
+        } catch (e) {}
+        A.hintSq = -1;
+        var PCN = { p: T('폰', 'pawn'), n: T('나이트', 'knight'), b: T('비숍', 'bishop'), r: T('룩', 'rook'), q: T('퀸', 'queen'), k: T('킹', 'king') };
+        var fromPc = pimg ? (PCN[pimg.t] || '') : '';
+        txt = T(A.item.hintKo || '', A.item.hintEn || '');
+        var box2 = el('acadMsg');
+        if (box2) {
+          box2.innerHTML = '';
+          var bb2 = document.createElement('b'); bb2.textContent = T('💡 힌트 2단계 · 칸', '💡 Hint 2 · Squares');
+          var ss2 = document.createElement('span'); ss2.textContent = T(A.item.ko, A.item.en);
+          var ll2 = document.createElement('span'); ll2.className = 'hintline'; ll2.textContent = '💡 ' + T(A.item.hintKo || '', A.item.hintEn || '');
+          var ee2 = document.createElement('span'); ee2.className = 'hintline';
+          ee2.textContent = isEn()
+            ? ('Move the piece on ' + fromN + ' to ' + toN + ' — dashed ring → ★ square.')
+            : (fromPc ? (fromPc + ' — ' + fromN + '에 테두리, ' + toN + '에 별이에요. 별 칸으로 옮겨 보세요.') : (fromN + ' → ' + toN + ', 별 칸으로 옮겨 보세요.'));
+          box2.appendChild(bb2); box2.appendChild(ss2); box2.appendChild(ll2); box2.appendChild(ee2);
+        }
+      }
+      var hb = el('acadHintBtn');
+      if (hb) hb.className = 'acbtn on';
+      render();
+      return;
     }
     var btn = el('acadHintBtn');
     if (btn) btn.className = 'acbtn on';
@@ -10224,28 +10377,50 @@ function openCat(c) {
      ============================================================== */
   var STUDY_LV = [['easy', '아기냥', 'Kitten'], ['sprout', '새싹냥', 'Sprout'], ['normal', '똑똑냥', 'Smart']];
   var STUDY_START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  /* v48: 공부대전 상황별 연습 시나리오 — 오프닝 원칙 · 킹+룩 체크메이트 · 폰 승급 */
+  var STUDY_SCEN = [
+    { id: 'free', icon: '🐱', ko: '자유 대국', en: 'Free play', fen: STUDY_START_FEN,
+      startKo: '공부대전을 시작해요! 흰색(내 냥이) 차례예요. 매 수마다 냥코치가 훈수해 드려요.',
+      startEn: 'Study Match begins! You are White — the Cat Coach will guide every move.',
+      exKo: '💡 최선 수 힌트 · ↩ 한 수 무르기 버튼을 언제든 눌러도 좋아요.', exEn: 'Tap “Best move” or “Undo move” any time.' },
+    { id: 'opening', icon: '🎯', ko: '오프닝 원칙', en: 'Opening principles', fen: STUDY_START_FEN,
+      startKo: '오프닝 원칙 연습이에요! ① 중앙 폰 → ② 나이트·비숍 전개 → ③ 캐슬링 순서로 둬 봐요. 냥코치가 체크리스트를 짚어 드려요.',
+      startEn: 'Opening practice! ① Centre pawn → ② Develop knights & bishops → ③ Castle. The Cat Coach ticks off your checklist.',
+      exKo: '킹 앞 폰(f·g·h)은 캐슬링 전까지 그대로 두는 게 안전해요.', exEn: 'Keep the f, g and h pawns home until you castle.' },
+    { id: 'rook', icon: '🏰', ko: '킹+룩 체크메이트', en: 'King + Rook mate', fen: '8/8/8/4k3/8/8/8/R3K3 w - - 0 1',
+      startKo: '킹+룩 체크메이트 연습이에요! 룩으로 상대 킹의 공간을 좁히고, 내 킹을 가까이 불러 메이트를 완성해요.',
+      startEn: 'King + Rook mate practice! Shrink the enemy king with your rook, bring your king up, and finish with mate.',
+      exKo: '룩이 상대 킹에게 잡히지 않게 거리를 지켜요.', exEn: 'Keep the rook away from the enemy king.' },
+    { id: 'promo', icon: '👑', ko: '폰 승급', en: 'Pawn promotion', fen: '8/3k4/8/8/3PK3/8/8/8 w - - 0 1',
+      startKo: '폰 승급 연습이에요! 킹으로 폰을 지키며 끝줄까지 데려가 퀸으로 승급시켜요.',
+      startEn: 'Pawn promotion practice! Escort your pawn to the last rank with your king and promote it to a queen.',
+      exKo: '폰이 끝줄에 닿으면 바로 승급이에요!', exEn: 'Reaching the last rank promotes your pawn!' }
+  ];
+  function studyScenById(id) {
+    for (var i = 0; i < STUDY_SCEN.length; i++) if (STUDY_SCEN[i].id === id) return STUDY_SCEN[i];
+    return STUDY_SCEN[0];
+  }
 
   function studyButtons() {
     var b1 = el('acadHintBtn'), b2 = el('acadRetryBtn');
     if (b1) { b1.textContent = T('💡 최선 수 힌트', '💡 Best move'); b1.className = 'acbtn'; }
     if (b2) b2.textContent = T('↩ 한 수 무르기', '↩ Undo move');
   }
-  function startStudy(level) {
+  function startStudy(level, scen) {
     autoCancel();
     if (A.study && A.study.timer) { try { clearTimeout(A.study.timer); } catch (e) {} }
     var lv = level || (A.study && A.study.level) || 'sprout';
-    A.study = { level: lv, tok: ((A.study && A.study.tok) || 0) + 1, timer: 0, phase: 'ask',
+    var sc = studyScenById(scen || (A.study && A.study.scen) || 'free');
+    A.study = { level: lv, scen: sc.id, tok: ((A.study && A.study.tok) || 0) + 1, timer: 0, phase: 'ask',
                 review: [], moves: [], prevSt: null, prevLast: null, lastHang: null, prevTip: null, msg: null, end: null };
     A.isLesson = false; A.item = null; A.cat = -1; A.view = 'play';
-    A.start = parseFen(STUDY_START_FEN); A.st = A.start; A.prevSt = null;
-    A.sel = -1; A.selMoves = []; A.last = null; A.hint = false; A.hintSq = -1; A.marks = {};
+    A.start = parseFen(sc.fen); A.st = A.start; A.prevSt = null;
+    A.sel = -1; A.selMoves = []; A.last = null; A.hint = false; A.hintSq = -1; A.hintStage = 0; A.marks = {};
     A.phase = 'ask'; A.tries = 0; A.mate2 = false; A.pendingReplySt = null;
     showPlay();
     studyButtons();
     renderPlayHead();
-    studySetMsg('', '🐱', '공부대전을 시작해요! 흰색(내 냥이) 차례예요. 매 수마다 냥코치가 훈수해 드려요.',
-      'Study Match begins! You are White — the Cat Coach will guide every move.',
-      '💡 최선 수 힌트 · ↩ 한 수 무르기 버튼을 언제든 눌러도 좋아요.', 'Tap “Best move” or “Undo move” any time.');
+    studySetMsg('', sc.icon, sc.startKo, sc.startEn, sc.exKo, sc.exEn);
     updateNext(); render(); fitBoard();
     if (typeof __navSync === 'function') __navSync();
   }
@@ -10290,7 +10465,7 @@ function openCat(c) {
     var mnum = Math.floor(A.study.moves.length / 2) + 1;
     var sn = sanOf(before, mv);
     var ev = null;
-    try { ev = (window.__ccCoach && window.__ccCoach.studyEval) ? window.__ccCoach.studyEval(before, mv, A.st) : null; } catch (e) { ev = null; }
+    try { ev = (window.__ccCoach && window.__ccCoach.studyEval) ? window.__ccCoach.studyEval(before, mv, A.st, A.study.scen) : null; } catch (e) { ev = null; }
     if (!ev) ev = { grade: 'ok', icon: '🙂', tipKo: '좋은 수예요.', tipEn: 'Good move.', better: null, hang: null };
     var hasBetter = !!(ev.better && ev.better.san && ev.grade !== 'great' && ev.grade !== 'good');
     var ek = hasBetter ? ('💡 더 좋은 수: ' + ev.better.san + ' — 힌트 버튼으로 칸을 확인해요.') : '';
@@ -10304,6 +10479,7 @@ function openCat(c) {
     studySetMsg(kind, ev.icon, ev.tipKo, ev.tipEn, ek, ee);
     var res = statusOf(A.st);
     if (res !== 'play') { studyEnd(res); render(); return; }
+    if (A.study.scen === 'promo' && mv.promo) { studyEnd('promo'); render(); return; }
     A.study.phase = 'reply'; render();
     studyAIReply();
   }
@@ -10330,7 +10506,7 @@ function openCat(c) {
       var res = statusOf(A.st);
       if (res !== 'play') { studyEnd(res); render(); return; }
       var ai = null;
-      try { ai = (window.__ccCoach && window.__ccCoach.studyAfterAI) ? window.__ccCoach.studyAfterAI(A.st, A.study.lastHang) : null; } catch (e) { ai = null; }
+      try { ai = (window.__ccCoach && window.__ccCoach.studyAfterAI) ? window.__ccCoach.studyAfterAI(A.st, A.study.lastHang, mv, before, A.study.scen) : null; } catch (e) { ai = null; }
       if (!ai) ai = { icon: '🐱', kind: '', ko: '이제 내 차례예요. 어떤 수가 좋을까요?', en: 'Your move — what looks best?' };
       var pv = A.study.prevTip, pk = '', pe = '';
       if (pv) { pk = pv.icon + ' ' + pv.ko; pe = pv.icon + ' ' + pv.en; }
@@ -10346,7 +10522,7 @@ function openCat(c) {
     if (A.study.timer) { try { clearTimeout(A.study.timer); } catch (e) {} A.study.timer = 0; }
     A.study.tok++;
     A.study.phase = 'done';
-    A.study.end = { res: res, winner: (res === 'mate') ? ((A.st.turn === 'w') ? 'b' : 'w') : null };
+    A.study.end = { res: res, winner: (res === 'mate') ? ((A.st.turn === 'w') ? 'b' : 'w') : (res === 'promo' ? 'w' : null) };
     studyPaintEnd();
     updateNext();
     render();
@@ -10355,7 +10531,10 @@ function openCat(c) {
     if (!A.study || !A.study.end) return;
     var e = A.study.end, res = e.res, winner = e.winner;
     var head, body;
-    if (res === 'mate') {
+    if (res === 'promo') {
+      head = T('👑 승급 성공! 퀸이 되었어요!', '👑 Promotion complete — you made a queen!');
+      body = T('폰을 끝줄까지 데려갔어요! 이제 퀸과 킹으로 체크메이트를 노려 볼 수 있어요.', 'You escorted your pawn all the way home. Now try checkmate with your queen and king!');
+    } else if (res === 'mate') {
       if (winner === 'w') {
         head = T('🎉 체크메이트! 이겼어요!', '🎉 Checkmate — you win!');
         body = T('공부대전에서 멋진 한 판을 마쳤어요. 아래에서 내가 둔 수를 되짚어 봐요.', 'Great game! Look back at your moves below.');
@@ -10376,14 +10555,14 @@ function openCat(c) {
     var extra = T('내가 둔 ' + A.study.review.length + '수 · 좋았던 수 ' + good + ' · 아쉬웠던 수 ' + bad,
                   'Your moves: ' + A.study.review.length + ' · good ' + good + ' · to revisit ' + bad);
     var kind = (res === 'mate' && winner === 'b') ? 'bad' : 'good';
-    var icon = (res === 'mate' && winner === 'w') ? '🎉' : (res === 'mate' ? '😿' : '🤝');
+    var icon = (res === 'promo') ? '👑' : ((res === 'mate' && winner === 'w') ? '🎉' : (res === 'mate' ? '😿' : '🤝'));
     A.study.msg = { kind: kind, icon: icon, ko: head, en: head, ek: extra, ee: extra };
     setMsg(kind, icon + ' ' + head, body, extra);
     studyRenderReview();
   }
   function studyRenderReview() {
     var box = el('acadMsg'); if (!box || !A.study) return;
-    var kind = (A.study.end && A.study.end.res === 'mate' && A.study.end.winner === 'b') ? ' bad' : ' good';
+    var kind = (A.study.end && A.study.end.res === 'mate' && A.study.end.winner === 'b') ? ' bad' : ' good';  /* 승급 성공·승리 복기는 good */
     box.className = 'acadmsg studyreview' + kind;
     for (var i = 0; i < A.study.review.length; i++) {
       var r = A.study.review[i];
@@ -10402,7 +10581,7 @@ function openCat(c) {
       return;
     }
     var h = null;
-    try { h = (window.__ccCoach && window.__ccCoach.studyHint) ? window.__ccCoach.studyHint(A.st, 150) : null; } catch (e) { h = null; }
+    try { h = (window.__ccCoach && window.__ccCoach.studyHint) ? window.__ccCoach.studyHint(A.st, 150, A.study.scen) : null; } catch (e) { h = null; }
     if (!h) { studySetMsg('', '💡', '지금은 보여 줄 수가 없어요.', 'No hint available right now.', '', ''); return; }
     A.marks = {}; A.marks[h.from] = 'ring'; A.marks[h.to] = 'star';
     A.hintSq = h.to;
@@ -10507,14 +10686,15 @@ function openCat(c) {
   })();
 
   return {
-    ver: 'v47',
+    ver: 'v48',
     open: open, close: close, depth: depth, back: back, refresh: refresh,
     verifyAll: verifyAll, total: function () { return TOTAL; },
+    parseFen: parseFen, sqFromName: sqFromName, sqName: sqName,   /* v48: 코치 단위 검증용 */
     openCat: openCat, startLesson: startLesson, startPuzzle: startPuzzle, startStudy: startStudy,
     state: function () {
       return { open: A.open, view: A.view, cat: A.cat, item: A.item && A.item.id, step: A.step,
         phase: A.phase, turn: A.st && A.st.turn, solved: solvedCount(), tries: A.tries,
-        study: A.study ? { level: A.study.level, phase: A.study.phase, moves: A.study.moves.length,
+        study: A.study ? { level: A.study.level, scen: A.study.scen || 'free', phase: A.study.phase, moves: A.study.moves.length,
           review: A.study.review.length, end: A.study.end ? A.study.end.res : null } : null };
     }
   };
@@ -10868,7 +11048,15 @@ var COACH = (function () {
     if (isEn() || code < 0xAC00 || code > 0xD7A3) return w + withoutB;
     return w + ((((code - 0xAC00) % 28) !== 0) ? withB : withoutB);
   }
+  /* v48: 목록 뒤에 조사만 붙일 때 (예: '룩, 킹을') */
+  function jsuf(word, withB, withoutB) {
+    var w = String(word);
+    var code = w.charCodeAt(w.length - 1);
+    if (isEn() || code < 0xAC00 || code > 0xD7A3) return withoutB;
+    return (((code - 0xAC00) % 28) !== 0) ? withB : withoutB;
+  }
   function sqName(i) { return 'abcdefgh'.charAt(i % 8) + (8 - ((i / 8) | 0)); }
+  function sqIdx(n) { return (8 - parseInt(n.charAt(1), 10)) * 8 + (n.charCodeAt(0) - 97); }   /* v48: 칸 이름 → 번호 */
   function matOf(s, col) {
     var m = 0, i, p;
     for (i = 0; i < 64; i++) { p = s.b[i]; if (p && p.c === col && p.t !== 'k') m += pvOf(p.t); }
@@ -11527,14 +11715,242 @@ var COACH = (function () {
     h.sort(function (a, b) { return b.v - a.v; });
     return h[0];
   }
-  /* 내가 둔 수를 채점하고 친절한 훈수 한마디를 돌려준다 */
-  function studyEval(before, mv, after) {
+
+  /* ---------- v48: 전술 감지 — 포크·핀·스큐어·디스커버드 체크·오프닝 체크리스트 ---------- */
+  /* sq에 있는 말이 공격하는 상대 말 목록 [{sq,t}] */
+  function sAttacks(st, sq) {
+    var p = st.b[sq]; if (!p) return [];
+    var r = (sq / 8) | 0, c = sq % 8, out = [];
+    function look(rr, cc) {
+      if (!inB(rr, cc)) return;
+      var q = st.b[idx(rr, cc)];
+      if (q && q.c !== p.c) out.push({ sq: idx(rr, cc), t: q.t });
+    }
+    if (p.t === 'p') { var dir = p.c === 'w' ? -1 : 1; look(r + dir, c - 1); look(r + dir, c + 1); }
+    else if (p.t === 'n') { for (var i = 0; i < 8; i++) look(r + N_DIRS[i][0], c + N_DIRS[i][1]); }
+    else if (p.t === 'k') { for (var k = 0; k < 8; k++) look(r + K_DIRS[k][0], c + K_DIRS[k][1]); }
+    else {
+      var dirs = [];
+      if (p.t === 'r' || p.t === 'q') dirs = dirs.concat(R_DIRS);
+      if (p.t === 'b' || p.t === 'q') dirs = dirs.concat(B_DIRS);
+      for (var d = 0; d < dirs.length; d++) {
+        var rr = r + dirs[d][0], cc = c + dirs[d][1];
+        while (inB(rr, cc)) {
+          var q2 = st.b[idx(rr, cc)];
+          if (q2) { if (q2.c !== p.c) out.push({ sq: idx(rr, cc), t: q2.t }); break; }
+          rr += dirs[d][0]; cc += dirs[d][1];
+        }
+      }
+    }
+    return out;
+  }
+  /* fromSq의 직선(룩·비숍·퀸) 위에 상대 말과 킹이 나란히 있으면 핀(말→킹) 또는 스큐어(킹→말) */
+  function sLineTactics(st, fromSq) {
+    var p = st.b[fromSq]; if (!p) return null;
+    var dirs = [];
+    if (p.t === 'r' || p.t === 'q') dirs = dirs.concat(R_DIRS);
+    if (p.t === 'b' || p.t === 'q') dirs = dirs.concat(B_DIRS);
+    if (!dirs.length) return null;
+    var r = (fromSq / 8) | 0, c = fromSq % 8, oppC = p.c === 'w' ? 'b' : 'w';
+    for (var d = 0; d < dirs.length; d++) {
+      var rr = r + dirs[d][0], cc = c + dirs[d][1], list = [];
+      while (inB(rr, cc)) {
+        var q = st.b[idx(rr, cc)];
+        if (q) list.push({ sq: idx(rr, cc), t: q.t, c: q.c });
+        rr += dirs[d][0]; cc += dirs[d][1];
+      }
+      if (list.length >= 2 && list[0].c === oppC && list[1].c === oppC) {
+        if (list[0].t === 'k') return { kind: 'skewer', front: list[0], back: list[1] };
+        if (list[1].t === 'k' && pvOf(list[0].t) >= 300) return { kind: 'pin', front: list[0], back: list[1] };   /* 폰 같은 값싼 말은 핀으로 치지 않는다 */
+      }
+    }
+    return null;
+  }
+  /* toSq의 말이 상대 킹 또는 값 300 이상의 말 둘 이상을 동시에 공격하면 포크 */
+  function sFork(after, toSq) {
+    var p = after.b[toSq]; if (!p) return null;
+    var oppC = p.c === 'w' ? 'b' : 'w';
+    var hits = sAttacks(after, toSq).filter(function (h) { return h.t === 'k' || pvOf(h.t) >= 300; });
+    if (hits.length < 2) return null;
+    var tmp = after.b.slice(); tmp[toSq] = null;
+    if (isAttacked(tmp, toSq, oppC) && !defended(after.b, toSq, p.c)) return null;
+    hits.sort(function (a, b) { return pvOf(b.t) - pvOf(a.t); });
+    return { hits: hits };
+  }
+  function sForkNames(fk) {
+    var names = [];
+    for (var i = 0; i < fk.hits.length; i++) names.push(pieceName(fk.hits[i].t));
+    return names;
+  }
+  /* 흰색이 방금 둔 수가 체크인지: direct · discovered · double */
+  function sCheckKind(after, toSq) {
+    if (!inCheck(after)) return null;
+    var ksq = kingSq(after.b, 'b'); if (ksq < 0) return null;
+    var direct = false, list = sAttacks(after, toSq);
+    for (var i = 0; i < list.length; i++) if (list[i].sq === ksq && list[i].t === 'k') direct = true;
+    if (!direct) return 'discovered';
+    var tmp = after.b.slice(); tmp[toSq] = null;
+    if (isAttacked(tmp, ksq, 'w')) return 'double';
+    return 'direct';
+  }
+  /* 오프닝 원칙 체크리스트 (흰색 기준) */
+  function sOpeningCheck(st) {
+    var b = st.b;
+    var isW = function (r, c, t) { var p = b[idx(r, c)]; return !!(p && p.c === 'w' && p.t === t); };
+    var wk = b[idx(7, 4)];
+    return {
+      center: !(isW(6, 3, 'p') && isW(6, 4, 'p')),
+      knights: !isW(7, 1, 'n') || !isW(7, 6, 'n'),     /* 나이트 하나라도 나왔으면 ✓ */
+      bishops: !isW(7, 2, 'b') || !isW(7, 5, 'b'),     /* 비숍 하나라도 나왔으면 ✓ */
+      castle: !(wk && wk.c === 'w' && wk.t === 'k')
+    };
+  }
+  function sOpeningText(st) {
+    var c = sOpeningCheck(st);
+    var m = function (ok, ko, en) { return (ok ? '✓ ' : '☐ ') + (isEn() ? en : ko); };
+    return (isEn() ? 'Opening checklist: ' : '오프닝 체크리스트: ')
+      + [m(c.center, '중앙 폰', 'centre pawn'), m(c.knights, '나이트 전개', 'knights out'),
+         m(c.bishops, '비숍 전개', 'bishops out'), m(c.castle, '캐슬링', 'castled')].join(' · ');
+  }
+  /* 최선 수의 이유를 전술 이름으로 설명 */
+  function sMoveWhy(st, m) {
+    var after = applyMove(st, m);
+    var g = freeGain(st, m);
+    if (g >= 300) {
+      var ft = st.b[m.to] ? st.b[m.to].t : (m.epCap ? 'p' : null);
+      if (ft) return { ko: '공짜 ' + pieceName(ft) + '를 잡는 수예요. 기물 이득이에요.', en: 'It grabs a free ' + pieceName(ft) + ' — material gain.' };
+    }
+    if (statusOf(after) === 'mate') return { ko: '바로 체크메이트예요!', en: 'It is checkmate!' };
+    var ck = sCheckKind(after, m.to);
+    if (ck === 'double') return { ko: '더블 체크를 거는 수예요!', en: 'It gives double check!' };
+    if (ck === 'discovered') return { ko: '디스커버드 체크를 거는 수예요!', en: 'It gives discovered check!' };
+    var fk = sFork(after, m.to);
+    if (fk) {
+      var names = sForkNames(fk);
+      return { ko: '포크! ' + names.join(', ') + jsuf(names[names.length - 1], '을', '를') + ' 동시에 노려요.', en: 'A fork on ' + names.join(' and ') + '.' };
+    }
+    var lt = sLineTactics(after, m.to);
+    if (lt && lt.kind === 'skewer') return { ko: '스큐어! 체크 뒤에 있는 ' + pieceName(lt.back.t) + '을 노려요.', en: 'A skewer — the ' + pieceName(lt.back.t) + ' behind the king falls.' };
+    if (lt && lt.kind === 'pin') return { ko: '핀! ' + sqName(lt.front.sq) + '의 ' + pieceName(lt.front.t) + '을 묶어 둬요.', en: 'A pin on the ' + pieceName(lt.front.t) + '.' };
+    if (ck === 'direct' || inCheck(after)) return { ko: '체크를 걸면서 좋은 자리를 차지해요.', en: 'It gives check and takes a strong square.' };
+    if (m.castle) return { ko: '캐슬링으로 킹을 안전하게 지켜요.', en: 'Castling tucks your king away safely.' };
+    if (m.promo) return { ko: '폰을 승급시키는 수예요!', en: 'It promotes your pawn!' };
+    var toN = sqName(m.to);
+    if (st.b[m.from] && st.b[m.from].t === 'p' && (toN === 'd4' || toN === 'e4' || toN === 'd5' || toN === 'e5')) {
+      return { ko: '중앙 폰을 밀어 중앙을 차지하는 수예요.', en: 'A central pawn push that takes the centre.' };
+    }
+    if (st.b[m.from] && (st.b[m.from].t === 'n' || st.b[m.from].t === 'b') && ((m.from / 8) | 0) === 7) {
+      return { ko: '나이트·비숍을 전개하는 수예요. 말을 먼저 꺼내요.', en: 'It develops a knight or bishop early.' };
+    }
+    return { ko: '지금 가장 좋은 수예요.', en: 'The best move here.' };
+  }
+  /* 킹+룩 체크메이트 연습 힌트: 룩을 안전하게 두며 상대 킹의 활동 범위를 가장 많이 줄이는 수 */
+  function sRookHint(st, lm) {
+    var i, m, best = null, bestSc = -1e9;
+    for (i = 0; i < lm.length; i++) {
+      m = lm[i];
+      var p = st.b[m.from]; if (!p) continue;
+      var after = applyMove(st, m);
+      if (statusOf(after) === 'mate') return { from: m.from, to: m.to, san: san(st, m), whyKo: '바로 체크메이트예요!', whyEn: 'It is checkmate in one!' };
+      if (statusOf(after) !== 'play') continue;            /* 스테일메이트(무승부)로 가는 수는 피한다 */
+      var tmp = after.b.slice(); tmp[m.to] = null;
+      if (isAttacked(tmp, m.to, 'b') && !defended(after.b, m.to, 'w')) continue;
+      var tm = copyState(after); tm.turn = 'b'; tm.ep = -1;
+      var mob = legalMoves(tm).length;                     /* 흑 킹의 활동 범위 */
+      var kb = kingSq(after.b, 'b'), kw = kingSq(after.b, 'w');
+      if (kb < 0 || kw < 0) continue;
+      var rb = (kb / 8) | 0, cb = kb % 8, rw = (kw / 8) | 0, cw = kw % 8;
+      var edge = Math.min(rb, 7 - rb) + Math.min(cb, 7 - cb);         /* 작을수록 가장자리 */
+      var dk = Math.max(Math.abs(rw - rb), Math.abs(cw - cb));        /* 두 킹 거리(작을수록 가까움) */
+      var sc = -mob * 10 - edge * 8 - dk * 12;
+      if (p.t === 'r') sc += 4; else sc -= 2;
+      if (sc > bestSc) { bestSc = sc; best = m; }
+    }
+    if (!best) return null;
+    var rookMove = st.b[best.from] && st.b[best.from].t === 'r';
+    return { from: best.from, to: best.to, san: san(st, best),
+      whyKo: rookMove ? '룩으로 상대 킹의 공간을 좁히는 수예요. 가장자리로 몰아가요.' : '킹을 상대 킹 가까이 불러 메이트를 준비하는 수예요.',
+      whyEn: rookMove ? 'It shrinks the black king with the rook — push it to the edge.' : 'Bring the king closer to help deliver mate.' };
+  }
+  /* 폰 승급 연습 힌트: 승급 → 안전한 폰 전진 → 폰을 지키는 킹 이동 */
+  function sPromoHint(st, lm) {
+    var i, m;
+    for (i = 0; i < lm.length; i++) {
+      if (lm[i].promo === 'q') {
+        m = lm[i];
+        return { from: m.from, to: m.to, san: san(st, m), whyKo: '폰을 승급시키는 수예요! 바로 퀸을 만들어요.', whyEn: 'Promote now — make a queen!' };
+      }
+    }
+    var best = null, bestSc = -1e9;
+    for (i = 0; i < lm.length; i++) {
+      m = lm[i];
+      var p = st.b[m.from]; if (!p) continue;
+      var after = applyMove(st, m);
+      var tmp = after.b.slice(); tmp[m.to] = null;
+      if (isAttacked(tmp, m.to, 'b')) continue;
+      var pw = -1;
+      for (var q = 0; q < 64; q++) { var z = after.b[q]; if (z && z.c === 'w' && z.t === 'p') { pw = q; break; } }
+      if (pw < 0) continue;
+      var rowW = (pw / 8) | 0;
+      var sc = (7 - rowW) * 10;
+      if (p.t === 'p') sc += 12; else sc -= 4;
+      var kSq = kingSq(after.b, 'w'), kSqB = kingSq(after.b, 'b');
+      if (kSq >= 0 && kSqB >= 0) {
+        var dk = Math.abs(((kSq / 8) | 0) - ((pw / 8) | 0)) + Math.abs((kSq % 8) - (pw % 8));
+        var db = Math.abs(((kSqB / 8) | 0) - ((pw / 8) | 0)) + Math.abs((kSqB % 8) - (pw % 8));
+        if (p.t === 'k' && dk > db) continue;
+        sc -= dk * 1.5;
+      }
+      if (sc > bestSc) { bestSc = sc; best = m; }
+    }
+    if (!best) return null;
+    var pawnMove = st.b[best.from].t === 'p';
+    return { from: best.from, to: best.to, san: san(st, best),
+      whyKo: pawnMove ? '폰을 안전하게 한 칸 더 밀어요. 끝줄까지 가면 퀸이 돼요.' : '킹을 폰 가까이 옮겨 폰을 지켜 주는 수예요.',
+      whyEn: pawnMove ? 'Push the pawn safely — reach the last rank for a queen.' : 'Move the king up to protect and escort the pawn.' };
+  }
+  /* 오프닝 원칙 연습 힌트: 체크리스트 순서대로 다음 원칙 수 */
+  function sOpeningHint(st, lm) {
+    var c = sOpeningCheck(st);
+    function find(fromN, tos) {
+      var f = sqIdx(fromN);
+      for (var i = 0; i < lm.length; i++) {
+        if (lm[i].from !== f) continue;
+        var tn = sqName(lm[i].to);
+        for (var k = 0; k < tos.length; k++) if (tn === tos[k]) return lm[i];
+      }
+      return null;
+    }
+    var m = null, ko = '', en = '';
+    if (!c.center) {
+      m = find('e2', ['e4']) || find('d2', ['d4']);
+      if (m) { ko = '첫 번째 원칙: 중앙 폰(e4·d4)을 밀어 중앙을 차지해요.'; en = 'Rule 1: push a centre pawn (e4/d4) and take the centre.'; }
+    }
+    if (!m && !c.knights) {
+      m = find('g1', ['f3']) || find('b1', ['c3']);
+      if (m) { ko = '두 번째 원칙: 나이트를 전개해요 (f3·c3).'; en = 'Rule 2: develop a knight (f3/c3).'; }
+    }
+    if (!m && !c.bishops) {
+      m = find('f1', ['c4', 'b5', 'e2']) || find('c1', ['g5', 'f4', 'e3', 'd2']);
+      if (m) { ko = '세 번째 원칙: 비숍을 전개해요.'; en = 'Rule 3: develop a bishop.'; }
+    }
+    if (!m && !c.castle) {
+      m = find('e1', ['g1', 'c1']);
+      if (m) { ko = '네 번째 원칙: 캐슬링으로 킹을 안전하게 지켜요!'; en = 'Rule 4: castle your king to safety!'; }
+    }
+    if (!m) return null;
+    return { from: m.from, to: m.to, san: san(st, m), whyKo: ko, whyEn: en };
+  }
+
+  /* 내가 둔 수를 채점하고 친절한 훈수 한마디를 돌려준다 (v48: 전술 감지·오프닝 원칙·상황별 코칭) */
+  function studyEval(before, mv, after, scen) {
+    scen = scen || 'free';
     var out = { grade: 'ok', icon: '🙂',
                 tipKo: '차분한 수예요. 이제 상대의 위협을 한 번 살펴보고 다음 수를 계획해요.',
                 tipEn: 'A calm move. Take a look at Black’s threats and plan your next move.',
-                better: null, hang: null };
+                better: null, hang: null, tag: '' };
     if (statusOf(after) === 'mate') {
-      out.grade = 'great'; out.icon = '🎉';
+      out.grade = 'great'; out.icon = '🎉'; out.tag = 'mate';
       out.tipKo = '체크메이트! 완벽한 마무리예요!';
       out.tipEn = 'Checkmate — a perfect finish!';
       return out;
@@ -11543,7 +11959,7 @@ var COACH = (function () {
     var mm = mateIn1(before, lm);
     if (mm) {
       var ms = san(before, mm);
-      out.grade = 'blunder'; out.icon = '🎯';
+      out.grade = 'blunder'; out.icon = '🎯'; out.tag = 'missed_mate';
       out.tipKo = '바로 체크메이트가 있었어요! ' + ms + '를 두면 끝났어요.';
       out.tipEn = 'There was checkmate in one! ' + ms + ' finishes it.';
       out.better = { from: mm.from, to: mm.to, san: ms, uci: sqName(mm.from) + sqName(mm.to) };
@@ -11555,7 +11971,7 @@ var COACH = (function () {
     if (freeBest >= 300 && playedGain < freeBest - 150) {
       var fs = san(before, freeMv);
       var ft = before.b[freeMv.to] ? before.b[freeMv.to].t : (freeMv.epCap ? 'p' : 'q');
-      out.grade = 'mistake'; out.icon = '🔍';
+      out.grade = 'mistake'; out.icon = '🔍'; out.tag = 'missed_gain';
       out.tipKo = '공짜 ' + pieceName(ft) + '이 보였어요! ' + fs + '로 잡을 수 있었어요.';
       out.tipEn = 'A free ' + pieceName(ft) + ' was there! ' + fs + ' could take it.';
       out.better = { from: freeMv.from, to: freeMv.to, san: fs, uci: sqName(freeMv.from) + sqName(freeMv.to) };
@@ -11574,7 +11990,7 @@ var COACH = (function () {
         out.hang = { sq: h.sq, t: h.t };
         var hs = sqName(h.sq), hn = pieceName(h.t);
         if (h.v >= 300) {
-          out.grade = 'blunder'; out.icon = '🙀';
+          out.grade = 'blunder'; out.icon = '🙀'; out.tag = 'hang';
           out.tipKo = '아차! ' + hs + '의 ' + hn + '이 공격받고 있는데 지켜 주는 말이 없어요. 상대가 그냥 잡을 수 있어요.';
           out.tipEn = 'Oops! Your ' + hn + ' on ' + hs + ' is attacked and undefended — Black can just take it.';
           var sug = engineBest(before, 120);
@@ -11584,7 +12000,7 @@ var COACH = (function () {
           }
           return out;
         }
-        out.grade = 'inaccuracy'; out.icon = '😿';
+        out.grade = 'inaccuracy'; out.icon = '😿'; out.tag = 'hang_small';
         out.tipKo = hs + '의 ' + hn + '이 지켜지지 않고 있어요. 상대가 잡으면 손해예요.';
         out.tipEn = 'Your ' + hn + ' on ' + hs + ' is undefended — Black could grab it for free.';
         return out;
@@ -11592,40 +12008,132 @@ var COACH = (function () {
     }
     if (playedGain >= 300) {
       var pt = before.b[mv.to] ? before.b[mv.to].t : 'p';
-      out.grade = 'great'; out.icon = '👏';
-      out.tipKo = josa(pieceName(pt), '을', '를') + ' 공짜로 잡았어요! 시원한 수예요.';
-      out.tipEn = 'You won a ' + pieceName(pt) + ' for free — nice!';
+      out.grade = 'great'; out.icon = '👏'; out.tag = 'material';
+      out.tipKo = josa(pieceName(pt), '을', '를') + ' 공짜로 잡았어요! 기물 이득이에요.';
+      out.tipEn = 'You won a ' + pieceName(pt) + ' for free — material gain!';
       return out;
     }
     if (mv.castle) {
-      out.grade = 'good'; out.icon = '🏰';
+      out.grade = 'good'; out.icon = '🏰'; out.tag = 'castle';
       out.tipKo = '캐슬링! 킹이 안전해졌고 룩도 싸울 준비를 마쳤어요.';
       out.tipEn = 'Castling! Your king is safe and the rook joins the game.';
       return out;
     }
     if (mv.promo) {
-      out.grade = 'great'; out.icon = '👑';
+      out.grade = 'great'; out.icon = '👑'; out.tag = 'promo';
       out.tipKo = '폰 승급! 새 퀸이 생겼어요. 대역전의 기회예요!';
       out.tipEn = 'Promotion! A new queen is on the board.';
       return out;
     }
-    if (inCheck(after)) {
-      out.grade = 'good'; out.icon = '⚡';
+    /* v48 전술 패턴: 더블 체크 → 디스커버드 체크 → 포크 → 스큐어 → 핀 → 체크 */
+    var ck = sCheckKind(after, mv.to);
+    if (ck === 'double') {
+      out.grade = 'great'; out.icon = '⚡'; out.tag = 'double_check';
+      out.tipKo = '더블 체크! 두 말이 동시에 킹을 공격해요. 한 수로는 둘 다 막을 수 없어요!';
+      out.tipEn = 'Double check! Two pieces hit the king at once — no single move can stop both!';
+      return out;
+    }
+    if (ck === 'discovered') {
+      out.grade = 'great'; out.icon = '⚡'; out.tag = 'discovered_check';
+      var dpn = pieceName(before.b[mv.from].t);
+      out.tipKo = '디스커버드 체크! ' + josa(dpn, '이', '가') + ' 비켜 준 덕분에 뒤의 말이 킹을 공격해요.';
+      out.tipEn = 'Discovered check! Moving your ' + dpn + ' lets the piece behind attack the king.';
+      return out;
+    }
+    var fk = sFork(after, mv.to);
+    if (fk) {
+      var fkNames = sForkNames(fk), fpn = pieceName(after.b[mv.to].t);
+      out.grade = (fk.hits[0].t === 'k' || pvOf(fk.hits[0].t) >= 500) ? 'great' : 'good';
+      out.icon = '🍴'; out.tag = 'fork';
+      out.tipKo = '포크! ' + josa(fpn, '이', '가') + ' ' + fkNames.join(', ') + jsuf(fkNames[fkNames.length - 1], '을', '를') + ' 동시에 공격해요. 하나는 꼭 잡을 수 있어요.';
+      out.tipEn = 'Fork! Your ' + fpn + ' attacks ' + fkNames.join(' and ') + ' at once — one will fall!';
+      return out;
+    }
+    var lt = sLineTactics(after, mv.to);
+    if (lt && lt.kind === 'skewer') {
+      out.grade = 'great'; out.icon = '🎯'; out.tag = 'skewer';
+      var sbk = pieceName(lt.back.t);
+      out.tipKo = '스큐어! 체크를 피하려고 킹이 움직이면 뒤에 있는 ' + josa(sbk, '을', '를') + ' 잡을 수 있어요.';
+      out.tipEn = 'Skewer! When the king steps out of check, the ' + sbk + ' behind it falls.';
+      return out;
+    }
+    if (lt && lt.kind === 'pin') {
+      var pfp = pieceName(lt.front.t);
+      out.grade = 'good'; out.icon = '📌'; out.tag = 'pin';
+      out.tipKo = '핀! ' + sqName(lt.front.sq) + '의 ' + josa(pfp, '은', '는') + ' 뒤의 킹을 가리고 있어서 움직이면 킹이 위험해져요. 묶어 두었어요.';
+      out.tipEn = 'Pin! The ' + pfp + ' on ' + sqName(lt.front.sq) + ' cannot move without exposing its king.';
+      return out;
+    }
+    if (ck === 'direct' || inCheck(after)) {
+      out.grade = 'good'; out.icon = '⚡'; out.tag = 'check';
       out.tipKo = '체크! 상대 킹을 몰아붙였어요. 도망 칸을 막을 수 있을지 살펴봐요.';
       out.tipEn = 'Check! Now see whether you can cover the king’s escapes.';
       return out;
     }
     var toN = sqName(mv.to);
-    if (before.b[mv.from] && before.b[mv.from].t === 'p' && (toN === 'd4' || toN === 'e4' || toN === 'd5' || toN === 'e5') && lm.length >= 20) {
-      out.grade = 'good'; out.icon = '👍';
+    var movedP = before.b[mv.from];
+    if (movedP && movedP.t === 'p' && (toN === 'd4' || toN === 'e4' || toN === 'd5' || toN === 'e5') && lm.length >= 20) {
+      out.grade = 'good'; out.icon = '👍'; out.tag = 'center';
       out.tipKo = '중앙 폰을 밀었어요! 중앙을 차지하면 말들이 편하게 나와요.';
       out.tipEn = 'A central pawn move — taking the centre frees your pieces.';
       return out;
     }
+    /* v48 오프닝 원칙: 퀸 조기 출동·킹 앞 폰·전개·중앙 장악 */
+    var opening = before.full <= 6 && scen !== 'rook' && scen !== 'promo';
+    if (opening && movedP) {
+      var fromFile = mv.from % 8;
+      if (movedP.t === 'q' && before.full <= 4 && !before.b[mv.to] && !mv.epCap) {
+        out.grade = 'ok'; out.icon = '🐱'; out.tag = 'early_queen';
+        out.tipKo = '퀸을 일찍 꺼냈어요. 상대 말에게 쫓기면 시간을 뺏기니 나이트·비숍을 먼저 전개하고 퀸은 아껴 둬요.';
+        out.tipEn = 'Early queen! Develop knights and bishops first — the queen can be chased around.';
+        return out;
+      }
+      if (movedP.t === 'p' && fromFile >= 5 && before.cast.wK && ((mv.from / 8) | 0) === 6) {
+        out.grade = 'inaccuracy'; out.icon = '🛡️'; out.tag = 'king_pawn';
+        out.tipKo = '킹 안전: 캐슬링 전에 킹 앞 폰(f·g·h)을 밀면 킹이 약해져요. 먼저 전개하고 캐슬링해요.';
+        out.tipEn = 'King safety: pushing the f, g or h pawn before castling weakens your king. Develop and castle first.';
+        return out;
+      }
+      if ((movedP.t === 'n' || movedP.t === 'b') && ((mv.from / 8) | 0) === 7) {
+        out.grade = 'good'; out.icon = movedP.t === 'n' ? '♞' : '♝'; out.tag = 'develop';
+        out.tipKo = (movedP.t === 'n' ? '나이트' : '비숍') + ' 전개! 말을 먼저 꺼내는 게 오프닝 원칙이에요.';
+        out.tipEn = 'Development! Bringing your ' + pieceName(movedP.t) + ' out early is an opening principle.';
+        return out;
+      }
+      if ((movedP.t === 'n' || movedP.t === 'b' || movedP.t === 'q') && (toN === 'd4' || toN === 'e4' || toN === 'd5' || toN === 'e5')) {
+        out.grade = 'good'; out.icon = '🎯'; out.tag = 'center';
+        out.tipKo = '중앙 장악! ' + josa(pieceName(movedP.t), '이', '가') + ' 중앙 깊숙이 들어가 넓게 공격해요.';
+        out.tipEn = 'Centre control! Your ' + pieceName(movedP.t) + ' sits in the middle and controls many squares.';
+        return out;
+      }
+    }
+    if (scen === 'opening' && opening) {
+      out.tipKo = '차분한 수예요. ' + sOpeningText(after) + ' — 다음 원칙을 이어서 해 봐요.';
+      out.tipEn = 'A calm move. ' + sOpeningText(after) + ' — keep ticking the next box.';
+      return out;
+    }
+    if (scen === 'rook') {
+      if (movedP && movedP.t === 'r') {
+        out.tipKo = '룩으로 상대 킹의 공간을 좁혔어요. 이제 내 킹을 가까이 불러 메이트를 준비해요.';
+        out.tipEn = 'You shrank the black king’s space with the rook. Now bring your king up for mate.';
+      } else {
+        out.tipKo = '킹을 가까이 불러 메이트를 준비하는 수예요. 룩이 상대 킹에게 잡히지 않게 거리를 지켜요.';
+        out.tipEn = 'You brought your king closer for mate. Keep the rook safe from the enemy king.';
+      }
+    } else if (scen === 'promo') {
+      if (movedP && movedP.t === 'p') {
+        out.tipKo = '폰을 한 칸 밀었어요. 다음 칸이 안전한지 먼저 확인해요.';
+        out.tipEn = 'You pushed the pawn one square — check that the next square is safe.';
+      } else {
+        out.tipKo = '킹으로 폰을 지키며 앞장서는 수예요. 폰이 끝줄까지 가면 퀸이 돼요.';
+        out.tipEn = 'Your king escorts the pawn — one day it becomes a queen.';
+      }
+    }
     return out;
   }
   /* 상대가 수를 둔 뒤: 이번에 내가 노릴 것/조심할 것을 알려 준다 */
-  function studyAfterAI(st, lastHang) {
+  function studyAfterAI(st, lastHang, mv, before, scen) {
+    scen = scen || 'free';
     var out = { icon: '🐱', kind: '', ko: '상대의 수를 잘 보고, 이번 수를 정해 보세요.', en: 'Watch the reply and pick your move.' };
     if (lastHang && typeof lastHang.sq === 'number') {
       var hp = st.b[lastHang.sq];
@@ -11637,11 +12145,39 @@ var COACH = (function () {
       }
     }
     var lm = legalMoves(st);
+    /* v48: 상대가 방금 둔 수가 나를 포크로 묶었는지 먼저 확인 (체크를 겸한 포크도 알려 준다) */
+    if (mv && typeof mv.to === 'number') {
+      var fk = sFork(st, mv.to);
+      if (fk) {
+        var names = sForkNames(fk);
+        out.icon = '⚠️'; out.kind = 'bad';
+        out.ko = '포크! 상대가 ' + names.join(', ') + jsuf(names[names.length - 1], '을', '를') + ' 동시에 공격해요. 하나만 지킬 수 있으니 더 비싼 말을 먼저 살려요.';
+        out.en = 'Fork! Black hits your ' + names.join(' and ') + ' at once — save the more valuable one.';
+        return out;
+      }
+    }
     if (inCheck(st)) {
       out.icon = '🛡️'; out.kind = 'bad';
       out.ko = '체크를 받았어요! 킹을 피하거나, 막거나, 체크한 말을 잡아서 벗어나요.';
       out.en = 'You are in check — move the king, block, or capture the checker.';
       return out;
+    }
+    /* v48: 핀·스큐어로 묶었는지 확인 */
+    if (mv && typeof mv.to === 'number') {
+      var lt = sLineTactics(st, mv.to);
+      if (lt && lt.kind === 'pin') {
+        var lpn = pieceName(lt.front.t);
+        out.icon = '📌'; out.kind = 'bad';
+        out.ko = '핀! ' + sqName(lt.front.sq) + '의 내 ' + josa(lpn, '이', '가') + ' 킹을 가리고 있어서 움직이면 안 돼요. 먼저 핀을 풀거나 킹을 피해요.';
+        out.en = 'Pin! Your ' + lpn + ' on ' + sqName(lt.front.sq) + ' is pinned to your king — do not move it; unpin or step the king away.';
+        return out;
+      }
+      if (lt && lt.kind === 'skewer') {
+        out.icon = '⚠️'; out.kind = 'bad';
+        out.ko = '스큐어! 체크를 피하면 뒤에 있는 내 ' + pieceName(lt.back.t) + '이 위험해요. 킹을 움직이면서 그 말도 지킬 방법을 찾아요.';
+        out.en = 'Skewer! After you answer the check, your ' + pieceName(lt.back.t) + ' behind the king is in danger.';
+        return out;
+      }
     }
     var mm = mateIn1(st, lm);
     if (mm) {
@@ -11669,25 +12205,46 @@ var COACH = (function () {
         return out;
       }
     } catch (e) {}
+    if (scen === 'opening' && before && before.full <= 12) {
+      out.icon = '🎯'; out.kind = '';
+      out.ko = sOpeningText(st) + ' — 다음 원칙을 이어서 해 봐요.';
+      out.en = sOpeningText(st) + ' — keep ticking the next box.';
+      return out;
+    }
+    if (scen === 'rook') {
+      var bkB = kingSq(st.b, 'b');
+      var onEdge = bkB >= 0 && (((bkB / 8) | 0) === 0 || ((bkB / 8) | 0) === 7 || (bkB % 8) === 0 || (bkB % 8) === 7);
+      out.icon = '🏰';
+      out.ko = onEdge ? '상대 킹이 가장자리에 왔어요! 이제 내 킹을 가까이 불러 메이트를 준비해요.'
+                      : '룩으로 상대 킹의 공간을 좁혀요. 가장자리로 몰아가면 메이트가 쉬워져요.';
+      out.en = onEdge ? 'The black king is on the edge! Bring your king up and get ready to mate.'
+                      : 'Shrink the black king’s space with your rook — push it to the edge.';
+      return out;
+    }
+    if (scen === 'promo') {
+      out.icon = '👑';
+      out.ko = '킹으로 폰을 지키며 한 칸씩 밀어 주세요. 폰이 갈 칸이 안전한지 먼저 확인해요.';
+      out.en = 'Escort your pawn with the king, one square at a time — check the square is safe first.';
+      return out;
+    }
     return out;
   }
-  /* 최선 수 힌트: 어느 칸에서 어디로 움직이면 되는지 알려 준다 */
-  function studyHint(st, budget) {
+  /* 최선 수 힌트: 어느 칸에서 어디로 움직이면 되는지 알려 준다 (v48: 전술 이름·상황별 힌트) */
+  function studyHint(st, budget, scen) {
+    scen = scen || 'free';
     var lm = legalMoves(st);
     var mm = mateIn1(st, lm);
     if (mm) return { from: mm.from, to: mm.to, san: san(st, mm), whyKo: '바로 체크메이트예요!', whyEn: 'It is checkmate in one!' };
+    if (!inCheck(st)) {
+      if (scen === 'rook') { var rh = sRookHint(st, lm); if (rh) return rh; }
+      if (scen === 'promo') { var ph = sPromoHint(st, lm); if (ph) return ph; }
+      if (scen === 'opening') { var oh = sOpeningHint(st, lm); if (oh) return oh; }
+    }
     var sug = engineBest(st, budget || 150);
     if (!sug || !sug.move) return null;
     var m = sug.move;
-    var out = { from: m.from, to: m.to, san: san(st, m), whyKo: '지금 가장 좋은 수예요.', whyEn: 'The best move here.' };
-    var g = freeGain(st, m);
-    if (g >= 300) {
-      var ft = st.b[m.to] ? st.b[m.to].t : (m.epCap ? 'p' : null);
-      if (ft) { out.whyKo = '공짜 ' + pieceName(ft) + '를 잡는 수예요.'; out.whyEn = 'It grabs a free ' + pieceName(ft) + '.'; }
-    } else if (inCheck(applyMove(st, m))) {
-      out.whyKo = '체크를 걸면서 좋은 자리를 차지해요.'; out.whyEn = 'It gives check and takes a strong square.';
-    }
-    return out;
+    var why = sMoveWhy(st, m);
+    return { from: m.from, to: m.to, san: san(st, m), whyKo: why.ko, whyEn: why.en };
   }
 
   /* 초기화 */

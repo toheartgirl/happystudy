@@ -1,5 +1,8 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/
+   v48: 냥코치 전술·엔드게임 코칭 심화 — 포크·핀·스큐어·디스커버드 체크 감지,
+   오프닝 원칙 체크리스트, 상황별 연습 시나리오(오프닝·킹+룩 메이트·폰 승급),
+   전술 퍼즐 힌트 2단계(방향 → 칸), 키보드로 체스판 두기(CC-08).
    v47: 친구 대전 가로로 짧은 화면(740×360 등)에서 오른쪽 기둥의 남는 자리를 이모티콘+대사
    2열 칩 그리드가 채우고, 말풍선은 그리드 위 힌트 줄 자리에만 작게 뜬다.
    v46 (L45-01): 배움 교실·공부대전 가로로 짧은 화면(740×360 등)에서 판을 높이에 맞게 줄이고
@@ -9,7 +12,7 @@
    구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
    정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v47';
+const CACHE = 'cat-chess-v48';
 const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
