@@ -1,7 +1,7 @@
 # 고양이 체스 v47 — 친구 대전 가로 화면 대사·이모티콘 배치 개선 (2026-12-21)
 
 - 대상: `cat-chess/index.html` (686,442 bytes · sha256 `e0f2c97d8b65009bf2ab043759e4bbce399132d0d20c89dc0fd8501d91e5ef72`), `cat-chess/sw.js` (7,109 bytes · 캐시 `cat-chess-v47` · sha256 `fb977a4d2abb380b748cd10afe4cfa345b96c92d5cb53ffae090a1d05cd3cc5a`)
-- happystudy `main` 코드 커밋: `ce62fec3654b8b4690be33807814576f1c3cecfc` · QA 기록 커밋: `(이 README 가 담긴 QA 커밋)` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
+- happystudy `main` 코드 커밋: `ce62fec3654b8b4690be33807814576f1c3cecfc` · QA 기록 커밋: `3a8ba58b92845d8fddc52d865301db18b6f3cc3d` · README 해시 기입 커밋: `(다음 커밋)` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
 - 라이브: https://toheartgirl.github.io/happystudy/cat-chess/ — index.html / sw.js SHA-256 라이브 = 로컬 일치 (`verify_live_v47.py` L5·L6)
 - 피클 미니앱 `87e13908-4d34-4fc3-9f79-57085d0e2e07` 동기화: `mini-apps/cat-chess/index.html` = 공개본 + 🧪 5건 (md5 `c96a34f059450ebdb2d18a8681226410`, `mini-app pull` 재확인 일치 · 697,914 bytes), `app.py` (md5 `ce6eab6a6ef067b2763837c17b421cec`, 변경 없음). `mini-app update` 완료(페이지 + 31파일 + `app.py`, 새 seen `ph-E5CE00T8OfeVcIXQ4uB0gpTsVntktyj65RwEDvrqY`, 저장값 11개 보존, 테스트 리모컨 core/adapter 10 actions 유지). 공개본 🧪 0 / 미니앱 🧪 5.
 - 변경 전 백업: `work/backup/20261221-cat-chess-v47/` (v46 `cat-chess/`, `mini-apps/cat-chess/`)
