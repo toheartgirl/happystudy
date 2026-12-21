@@ -1,7 +1,7 @@
 # 고양이 체스 v46 — L45-01 공부대전 · 배움 교실 가로 레이아웃 (2026-12-21)
 
 - 대상: `cat-chess/index.html` (680,298 bytes · sha256 `677c1e39b18d5b1b31e27fd36683ab52121c77aa86da0d9ecd30ef019d9f36bc`), `cat-chess/sw.js` (6,884 bytes · 캐시 `cat-chess-v46` · sha256 `14c3d9e19e3a0f2b92c06d516e0f50eb9c95c8964c0db5809e577f97cfa54b32`)
-- happystudy `main` 코드 커밋: `8b147e1dde09e8bf210e577c8c92b3ecced300ce` · QA 기록 커밋: `(이 README 가 담긴 QA 커밋)` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
+- happystudy `main` 코드 커밋: `8b147e1dde09e8bf210e577c8c92b3ecced300ce` · QA 기록 커밋: `2c88cc4a73c62d09b7389042aee2c18e6379a737` (이 README 커밋 SHA 기입은 바로 다음 커밋) (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
 - 라이브: https://toheartgirl.github.io/happystudy/cat-chess/ — index.html / sw.js SHA-256 라이브 = 로컬 일치 (`verify_live_v46.py` L5·L6)
 - 피클 미니앱 `87e13908-4d34-4fc3-9f79-57085d0e2e07` 동기화: `mini-apps/cat-chess/index.html` = 공개본 + 🧪 5건 (md5 `319c2d97b778d5804f374581f7a6d315`, `mini-app pull` 재확인 일치 · 691,770 bytes), `app.py` (md5 `ce6eab6a6ef067b2763837c17b421cec`, 변경 없음). `mini-app update` 완료(페이지 + 31파일 + `app.py`, 새 seen `ph-E5CE00T8OfeVcIXQ4uB38J3gfink_ulugejL6Ba1o`, 저장값 11개 보존). 공개본 🧪 0 / 미니앱 🧪 5.
 - 변경 전 백업: `work/backup/20261221-cat-chess-v46/` (v45 `cat-chess/`, `mini-apps/cat-chess/`)
