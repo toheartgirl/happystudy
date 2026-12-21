@@ -90,12 +90,12 @@ with sync_playwright() as p:
     pg2.on('pageerror', lambda e: errors.append(('hub-pageerror', str(e))))
     r2 = pg2.goto(BASE, wait_until='load', timeout=45000); pg2.wait_for_timeout(800)
     ck('live hub HTTP 200', r2.status == 200)
-    txt = pg2.inner_text('body')
-    ck('live hub Cat Hangul card present', 'Cat Hangul' in txt and 'A4 연습지 PDF' in txt)
-    if '정복률 보드' in txt:
+    card_txt = pg2.locator('a.card', has_text='Cat Hangul').first.inner_text()
+    ck('live hub Cat Hangul card present', 'Cat Hangul' in card_txt and 'A4 연습지 PDF' in card_txt)
+    if '정복률 보드' in card_txt:
         ck('live hub Cat Hangul card mentions mastery board', True)
     else:
-        print('NOTE live hub card does not mention 정복률 보드 yet (hub index.html edit pending commit by concurrent task)')
+        print('NOTE live hub Cat Hangul card does not mention 정복률 보드 yet (hub card edit pending commit by concurrent task)')
     ck('live zero console errors', len(errors) == 0, errors[:4])
     b.close()
 print('LIVE:', 'ALL PASS' if not fails else f'{len(fails)} FAIL')

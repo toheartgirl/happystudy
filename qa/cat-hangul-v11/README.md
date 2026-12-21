@@ -19,7 +19,7 @@
   - 데이터 수정: `숙제` 로마자 `sukjae` → `sukje`(오타 교정).
   - 읽기 퀴즈: `KOREAN → MEANING`·`KOREAN → MEANING`(문장)·`BATCHIM SOUND` 문제에 발음 힌트(` · say dal` / ` · say annyeonghaseyo` / ` · say guk`) 추가. 어휘·빈칸·문장 문제 팁에 **분절 발음·문장 로마자**를 넣고, 팁 오른쪽 `🔊`(`#qTipSpk`, `q.speakTip`)로 예문/문장/표현을 바로 다시 들을 수 있게 함. (예: `달 (dal) = moon · 밤에 달이 밝게 빛나요. (The moon shines brightly at night.)`)
 - **버전 v11**: `<meta name="cat-hangul-version" content="v11">`, `sw.js` 캐시 `cat-hangul-v10 → cat-hangul-v11`, 매니페스트 설명 갱신, 첫 화면 문구에 mastery board 반영. v10 기능(블록 연구소 3단계·따라쓰기 40자·배움 탭 175단어/48문장/받아쓰기 10/이야기 5편·K-Life 40쌍·퀴즈 4단계·약점 복습·A4 PDF 6종) 모두 보존, 공개본 🧪 0건.
-- **허브 카드**: `happystudy/index.html` Cat Hangul 카드에 `정복률 보드(기본 자모·받침·어휘 175) · 발음 힌트` 추가(같은 시각 다른 작업이 허브 파일을 편집 중이라 커밋 포함 여부는 배포 기록 참고).
+- **허브 카드**: `happystudy/index.html` Cat Hangul 카드에 `정복률 보드(기본 자모·받침·어휘 175) · 발음 힌트` 추가(다른 작업이 편집 중인 역사 아지트 카드 줄은 건드리지 않고 Cat Hangul 줄만 스테이징해 커밋).
 
 ## 검증 결과 (Playwright Chromium, 2026-12-21)
 - **`verify_v11.py`: 123 / 123 PASS**, 콘솔 오류·페이지 오류 0.
@@ -54,4 +54,11 @@
 - 미니앱 `3069faf2-238a-4cf9-9f40-922d890ebb40`: `mini-app update` 성공(페이지 + `hangul-room.webp`·아이콘 2개, `manifest.webmanifest`는 형식상 제외 — v10과 동일). `mini-app pull` md5 `19dcb130f3a83e4114a271d4043c9842` = `mini-apps/cat-hangul/index.html` 349,194 B sha256 `2427f0a541e735e1897fd51d839ae3278adc281ba516969498a37fd35b109be3` (공개본 + 🧪 core/adapter, PWA SW 블록·@font-face 제거). seen `pMGn68iOKTPmfQJItiQ67QLLWM7A2HUTZtnmlWMQx7Cg`.
 
 ## 배포 기록
-- (커밋·라이브 검증 후 기입)
+- 앱·QA 커밋: **`1037ab9`** — `toheartgirl/happystudy` `main` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`), `cat-hangul/`·`qa/cat-hangul-v11/`만 변경. Pages build `1037ab9…` status `built` (2026-12-21 23:35 KST).
+- 라이브 해시 일치 (2026-12-21 23:36 KST, GitHub Pages):
+  - `cat-hangul/index.html` 337,339 B sha256 `b35fb6c37b8f99970e31caeda7424e16934b63a3be0ce604f0bb539cf7dbb310` = 로컬 == 라이브
+  - `cat-hangul/sw.js` 2,816 B sha256 `0be90e2ca0da1be3c70c0f3bae453e1927cf6e0404a67e62d00b6385bd7aa6d5` = 로컬 == 라이브 (`cat-hangul-v11`)
+  - `cat-hangul/manifest.webmanifest` 1,219 B sha256 `28ef739254ef71d46674a1df01694363cf5fcb0fd2743149de0dfdf8abe4f106` = 로컬 == 라이브
+- 라이브 검증 (`live_check_v11.py`: **21 / 21 ALL PASS**, LIVE: ALL PASS) — 해시 3파일 로컬=라이브, HTTP 200, v11 스플래시 문구, 홈 6카드+정복률 스트립(0%·0/206), SW `cat-hangul-v11` 캐시 ≥9, 보드 206항목(타일 31+행 175), 그룹 합계 14/10/7/175, ㄱ 시트 발음 팁·일상 단어·동작 버튼, **라이브 UI에서 보드 → A4 자모 PDF 2쪽 생성(`pdfs/live_jamo.pdf` 642,294 B)**, PDF 안내 문구, 단어 175+분절 발음, 문장 48, 따라쓰기 팁+일상 단어, 퀴즈 4단계+약점 박스, 허브 HTTP 200·Cat Hangul 카드, 콘솔 오류 0. 스크린샷 `shots/live-sheet-jamo.jpg`·`live-board-pdf.jpg`.
+- 미니앱 `3069faf2-238a-4cf9-9f40-922d890ebb40`: 349,194 B sha256 `2427f0a541e735e1897fd51d839ae3278adc281ba516969498a37fd35b109be3` = `mini-apps/cat-hangul/index.html` == `mini-app pull` md5 `19dcb130f3a83e4114a271d4043c9842` (공개본 + 🧪 core/adapter, PWA SW 블록·@font-face 제거), v11 보드 액션 3종 추가·v10 액션 유지 확인(`mini_check_v11.py` 26 PASS).
+- 허브 카드 갱신: 위 커밋과 같은 시각 다른 작업(역사 아지트 v13)이 `index.html`을 편집 중이어서, `HEAD:index.html`에 Cat Hangul 카드 한 줄만 적용한 블롭으로 별도 커밋(`index.html`만 변경, 역사 아지트 카드 줄과 파일은 손대지 않음).
