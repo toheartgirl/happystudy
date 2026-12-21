@@ -1,8 +1,8 @@
 # 고양이 체스 v48 — 냥코치 전술·엔드게임 코칭 심화 및 검증 (2026-12-21)
 
 - 대상: `cat-chess/index.html` (719,237 bytes · sha256 `6401b8dec77be0eecc40b0c72359ef062f0f30d83179e262a6c03c5b271f1d9f`), `cat-chess/sw.js` (7,418 bytes · 캐시 `cat-chess-v48` · sha256 `007d566894f1e96eeb692ae626158e9e630b95ffacde22e0af1806683c2ea11a`)
-- happystudy `main` 코드 커밋: `2255cf7` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
-- 라이브: https://toheartgirl.github.io/happystudy/cat-chess/ — index.html / sw.js SHA-256 라이브 = 로컬 일치 (`verify_live_v48.py` L5·L6, 결과 `results-live-v48.json`)
+- happystudy `main` 코드 커밋: `2255cf7` · QA 기록 커밋: `11794e785136043c884f893c0f78ce3af2e235e5` (작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`)
+- 라이브: https://toheartgirl.github.io/happystudy/cat-chess/ — **719,237 bytes** sha256 `6401b8dec77be0eecc40b0c72359ef062f0f30d83179e262a6c03c5b271f1d9f` · sw.js **7,418 bytes** sha256 `007d566894f1e96eeb692ae626158e9e630b95ffacde22e0af1806683c2ea11a` (라이브 = 로컬 바이트 일치, `verify_live_v48.py` L5·L6 · `results-live-v48.json`)
 - 피클 미니앱 `87e13908-4d34-4fc3-9f79-57085d0e2e07` 동기화: `mini-apps/cat-chess/index.html` = 공개본 + 🧪 5건 (md5 `59d425a9b1684c08e5985f569099f8ca`), `app.py` md5 `ce6eab6a6ef067b2763837c17b421cec` (변경 없음). 공개본 🧪 0 / 미니앱 🧪 5.
 - 변경 전 백업: `work/backup/20261221-cat-chess-v48/` (v47 `cat-chess/`, `mini-apps/cat-chess/`)
 - QA 결과 파일 36개 합계 **1289/1289 PASS** (로컬 35파일 1249건: v39~v47 회귀 1188건 + v48 신규 61건 · 라이브 1파일 40건) + `smoke_boot.py` PASS
