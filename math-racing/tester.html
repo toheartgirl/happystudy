@@ -28,8 +28,7 @@
     Object.defineProperty(window,'localStorage',{configurable:true,get:function(){ return shim; }});
   }catch(e){}
 })();
-</script>
-<style>
+</script><style>
 /* ── PWA 전용: 폰트 파일 직접 불러오기 ─────────────────────────────
    미니앱에서는 Pickle 앱이 Pretendard·Black Han Sans·Barlow Condensed·
    JetBrains Mono 를 이름으로 제공하지만, GitHub Pages 앱에는 그런 공급이
@@ -838,6 +837,29 @@ h1 em{
 .pdfBtn .ic{font-size:13px;line-height:1}
 .pdfBtn:active{transform:scale(.98)}
 .pdfBtn:disabled{opacity:.42;filter:grayscale(.45)}
+/* v47: 🎯 약점 리매치 버튼 · 학습지 단원/난이도 선택 · 주행 중 약점 배지 */
+.rRematch{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 0;padding:10px 12px;border-radius:12px;
+  font-family:'Pretendard',sans-serif;font-size:13px;font-weight:900;letter-spacing:-.2px;color:#2a1a00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(135deg,#ffd166,#ffb01f 55%,#ff9c5a);border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 6px 16px -8px rgba(255,170,40,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.rRematch[hidden]{display:none}
+.rRematch:active{transform:scale(.985)}
+.hRematch{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 8px;padding:12px 12px;border-radius:13px;
+  font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:-.2px;color:#2a1a00;
+  background:linear-gradient(135deg,#ffd166,#ffb01f 55%,#ff9c5a);border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 6px 16px -8px rgba(255,170,40,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.hRematch:active{transform:scale(.985)}
+.hRematch:disabled{opacity:.4;filter:grayscale(.5)}
+.pdfOpts{display:flex;gap:8px;margin:0 0 8px;text-align:left}
+.pdfOpts label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:800;letter-spacing:.2px;color:#9a92b8}
+.pdfOpts select{width:100%;min-width:0;padding:8px 26px 8px 10px;border-radius:10px;font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;color:#eaf7ff;
+  background-color:#141023;border:1px solid rgba(125,211,252,.42);outline:none;-webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8ee9ff 50%),linear-gradient(135deg,#8ee9ff 50%,transparent 50%);
+  background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.pdfOpts select option{background:#141023;color:#eaf7ff}
+#remChip{display:none;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.55);font-size:9px;font-weight:800;color:#ffe9b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+body.rematch #remChip{display:inline-flex}
+body.rematch #paceChip{display:none}
 .rvt{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#ffd166;
   background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.4);border-radius:6px;padding:0 4px;margin-left:5px;flex:none}
 .rvEmpty{padding:11px 8px 3px;text-align:center;font-size:12.5px;font-weight:800;color:#8dffd0}
@@ -1419,6 +1441,7 @@ body.friendRace #pauseBtn{display:none}
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
   <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i>
+    <span id="remChip"><span aria-hidden="true">🎯</span><b id="remChipTxt">약점 리매치</b></span>
     <span id="paceChip"><span aria-hidden="true">🚗</span><b id="paceGap">0.0</b><i>s</i></span>
     <span id="distChip"><span class="dflag" aria-hidden="true">🏁</span><span class="dlab" id="distLab">GATE</span><span class="dnum" id="distNum">0</span><span class="dunit">m</span><span class="dbar" aria-hidden="true"><span id="distFill"></span></span></span>
   </div>
@@ -1656,6 +1679,11 @@ body.friendRace #pauseBtn{display:none}
       <button type="button" class="shX" id="reviewClose" aria-label="닫기">✕</button>
     </div>
     <div class="shBody">
+      <button type="button" class="hRematch" id="hRematchBtn"><span aria-hidden="true">🎯</span><span id="hRematchLbl">약점 리매치</span></button>
+      <div class="pdfOpts" role="group" aria-label="학습지 단원 · 난이도 선택" id="pdfOpts">
+        <label for="pdfKindSel"><span id="pdfKindLab">단원</span><select id="pdfKindSel"></select></label>
+        <label for="pdfLevelSel"><span id="pdfLevelLab">난이도</span><select id="pdfLevelSel"></select></label>
+      </div>
       <div class="revPdfBar">
         <button type="button" class="pdfBtn" id="hPdfDrillBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="hPdfDrillLbl">1장 드릴 PDF</span></button>
         <button type="button" class="pdfBtn" id="hPdfWrongBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="hPdfWrongLbl">오답 복습지 PDF</span></button>
@@ -1749,6 +1777,7 @@ body.friendRace #pauseBtn{display:none}
       </button>
       <div class="revList" id="revList"></div>
     </div>
+    <button type="button" class="rRematch" id="rRematchBtn" hidden><span aria-hidden="true">🎯</span><span id="rRematchLbl">약점 리매치</span></button>
     <div class="rPdfRow" id="rPdfRow">
       <button type="button" class="pdfBtn" id="pdfDrillBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="pdfDrillLbl">1장 드릴 PDF</span></button>
       <button type="button" class="pdfBtn" id="pdfWrongBtn"><span class="ic" aria-hidden="true">🖨️</span><span id="pdfWrongLbl">오답 복습지 PDF</span></button>
@@ -2086,7 +2115,19 @@ var DICT={
   pdf_done:['PDF ready — open it from Downloads or the share sheet','PDF를 만들었어요 — 다운로드함이나 공유 시트에서 열어 보세요'],
   pdf_none_wrong:['No wrong answers to review yet','복습할 오답이 아직 없어요'],
   pdf_err:['Could not make the PDF. Try again.','PDF를 만들지 못했어요. 다시 시도해 주세요'],
-  rev_pdf_note:['Drill: {1} · 20 problems  |  Wrong sheet: {2} wrong + similar practice','1장 드릴: {1} · 20문제  |  오답 복습지: 지난 오답 {2}개 + 닮은 문제']
+  rev_pdf_note:['Drill: {1} · 20 problems  |  Wrong sheet: {2} wrong + similar practice','1장 드릴: {1} · 20문제  |  오답 복습지: 지난 오답 {2}개 + 닮은 문제'],
+  /* ---------- v47: 약점 리매치 · 학습지 단원/난이도 선택 ---------- */
+  rematch:['Weak-Point Rematch','약점 리매치'],
+  rematch_n:['Weak-Point Rematch · {1} wrong','약점 리매치 · 오답 {1}개'],
+  rematch_aria:['Race 20 problems made only from the kinds you just missed','방금 틀린 유형만 모아 20문제로 바로 다시 달리기'],
+  rematch_none:['No weak points to rematch yet','다시 달릴 약점이 아직 없어요'],
+  rematch_done:['🎯 Weak-Point Rematch done · {1} wrong','🎯 약점 리매치 완료 · 오답 {1}개'],
+  rematch_done_perfect:['🎯 Weak-Point Rematch — all 20 correct!','🎯 약점 리매치 — 20문제 모두 정답!'],
+  rematch_chip:['Weak-Point Rematch','약점 리매치'],
+  pdf_kind_lab:['Unit','단원'],
+  pdf_level_lab:['Level','난이도'],
+  pdf_opts_aria:['Choose the unit and level for the 1-sheet drill','1장 드릴 학습지의 단원과 난이도 선택'],
+  pdf_opts_note:['Choose Unit / Level for the 1-sheet drill','1장 드릴의 단원과 난이도를 골라 만들 수 있어요']
 };
 function T(k){
   var v=DICT[k];
@@ -2171,6 +2212,11 @@ var STATIC_TXT=[
   ['#pdfWrongLbl','pdf_wrong'],
   ['#hPdfDrillLbl','pdf_drill'],
   ['#hPdfWrongLbl','pdf_wrong'],
+  /* v47: 약점 리매치 · 학습지 단원/난이도 선택 */
+  ['#rRematchLbl','rematch'],
+  ['#hRematchLbl','rematch'],
+  ['#pdfKindLab','pdf_kind_lab'],
+  ['#pdfLevelLab','pdf_level_lab'],
   /* v35: 🌐 친구 대전 */
   ['#frBtnLb','fr_btn'],
   ['#frBtnSub','fr_btn_sub'],
@@ -2221,7 +2267,10 @@ var STATIC_ARIA=[
   ['#pdfDrillBtn','pdf_drill_aria'],
   ['#pdfWrongBtn','pdf_wrong_aria'],
   ['#hPdfDrillBtn','pdf_drill_aria'],
-  ['#hPdfWrongBtn','pdf_wrong_aria']
+  ['#hPdfWrongBtn','pdf_wrong_aria'],
+  ['#rRematchBtn','rematch_aria'],
+  ['#hRematchBtn','rematch_aria'],
+  ['#pdfOpts','pdf_opts_aria']
 ];
 function applyStaticLang(){
   document.documentElement.lang=LANG;
@@ -4046,6 +4095,10 @@ var PG=(function(){
     if(kind==='all'){
       k=pickAllKind(lv);
       p=(k==='paren')?gParen(lv):GEN[k](lv);
+    } else if(kind==='paren'){
+      /* v47: 약점 리매치·PDF 닮은 문제에서 괄호 문제(kind='paren')를 바로 다시 낼 수 있게 */
+      k='paren';
+      p=gParen(lv);
     } else {
       k = GEN[kind]?kind:'add';
       p = GEN[k](lv);
@@ -9225,9 +9278,76 @@ var COURSES=[
 ];
 var TIME60_LIMIT=60.0;    /* 1분 타임어택 */
 var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 */
-function gateTotal(){ var tr=window.__TESTER; if(tr&&tr.gateCount) return tr.gateCount; return (CFG.course==='50')?50:100; }
-function isTime60(){ return CFG.course==='time60'; }
-function courseCredit(){ return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
+function gateTotal(){ if(REM) return REM.n||REM_N; var tr=window.__TESTER; if(tr&&tr.gateCount) return tr.gateCount; return (CFG.course==='50')?50:100; }
+function isTime60(){ return !REM && CFG.course==='time60'; }
+function courseCredit(){ if(REM) return 0; return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
+/* ================================================================
+   v47 🎯 약점 리매치 — 방금 틀린 유형만 모아 20문제로 바로 다시 달리기
+   · 결과 화면·홈 오답 복습에서 시작한다. CFG.kind·course는 건드리지 않고
+     이번 판만 REM 풀에서 문제를 만든다(순위 기록·해금·고스트·이어하기에는 남기지 않는다).
+   ================================================================ */
+var REM=null, REM_N=20, PDFOPT={ kind:'', level:'' };
+function rematchKindsFrom(items, fallbackKind){
+  var w={}, order=[], i, k;
+  for(i=0;i<(items||[]).length;i++){
+    k=(items[i]&&items[i].kind)||fallbackKind||'mix';
+    if(k==='all'||!k) k=fallbackKind||'mix';
+    if(!w[k]){ w[k]=0; order.push(k); }
+    w[k]+=Math.max(1,(items[i]&&items[i].tries)||1);
+  }
+  var pool=order.map(function(id){ return { kind:id, weight:w[id] }; });
+  pool.sort(function(a,b){ return b.weight-a.weight; });
+  return pool;
+}
+function rematchFromItems(items, level, fallbackKind){
+  var pool=rematchKindsFrom(items, fallbackKind);
+  if(!pool.length) return null;
+  var lv=level||CFG.level;
+  var okLv=false, i;
+  for(i=0;i<PG.LEVELS.length;i++) if(PG.LEVELS[i].id===lv) okLv=true;
+  if(!okLv) lv='mid';
+  return { pool:pool, n:REM_N, level:lv, kinds:pool.map(function(p){ return p.kind; }), wrongN:(items||[]).length };
+}
+function rematchKindName(id){ return PG.kindName(id==='paren'?'all':id); }
+function rematchTitle(){
+  if(!REM) return '';
+  return REM.pool.map(function(p){ return rematchKindName(p.kind); }).join(' · ');
+}
+function makeRematchProblem(){
+  var pool=REM.pool, tot=0, i, r, k='';
+  if(REM._seq && REM._seq.length){ k=REM._seq.shift(); }
+  else {
+    for(i=0;i<pool.length;i++) tot+=pool[i].weight;
+    r=Math.random()*tot;
+    for(i=0;i<pool.length;i++){ r-=pool[i].weight; if(r<0){ k=pool[i].kind; break; } }
+    if(!k) k=pool[0].kind;
+  }
+  return PG.make(k, REM.level);
+}
+function clearRematch(){
+  REM=null;
+  try{ document.body.classList.remove('rematch'); }catch(e){}
+}
+function startRematch(items, level, fallbackKind){
+  var rem=rematchFromItems(items, level, fallbackKind);
+  if(!rem){ try{ flt(T('rematch_none'),'small',0); }catch(e){} return false; }
+  /* 약점 유형이 하나씩은 꼭 나오게 앞자리를 섞어 채운다 */
+  var seq=rem.kinds.slice(), j, t, tmp;
+  for(j=seq.length-1;j>0;j--){ t=Math.floor(Math.random()*(j+1)); tmp=seq[j]; seq[j]=seq[t]; seq[t]=tmp; }
+  rem._seq=seq;
+  REM=rem;
+  closeAllSheets();
+  try{ Snd.ensure(); Snd.tick(true); }catch(e){}
+  startRace({ keepRematch:true });
+  return true;
+}
+function renderRematchBtn(log){
+  var b=$('#rRematchBtn'); if(!b) return;
+  log=log||[];
+  var show=log.length>0 && !frOn();
+  b.hidden=!show;
+  if(show){ var lb=$('#rRematchLbl'); if(lb) lb.textContent=tf('rematch_n', log.length); }
+}
 /* 게이트 사이 거리 = 한 번에 답할 수 있는 거리(gap). 방금 푼 게이트를 지나
    다음 게이트 정지선까지 이 거리를 그대로 달린다 — v34부터는 속도가 콤보 곡선을
    따라 0콤보 64km/h에서 20콤보 최고속까지 올라가므로, 최고속(20콤보)에서
@@ -9253,6 +9373,17 @@ function buildGates(){
   SPEED=speedOf(CFG.speed);
   S.gates=[];
   S.holdBack=Math.round(HOLD_BACK_SEG*SEG);   /* 정지 지점: 게이트 17m 앞 — 3차선 게이트 전체가 화면에 여유 있게 들어온다 */
+  if(REM){
+    /* v47 약점 리매치 — 약한 유형만 모아 20게이트 */
+    var RN=REM.n||REM_N;
+    for(var ri=1;ri<=RN;ri++){
+      var rseg=gateSeg(ri);
+      S.gates.push({ g:ri, seg:rseg, z:rseg*SEG, problem:makeRematchProblem(),
+                     solved:false, passed:false, attempts:0, blocked:false });
+    }
+    S.finishSeg=S.gates[RN-1].seg+10;
+    return;
+  }
   if(isTime60()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
@@ -9270,7 +9401,8 @@ function buildGates(){
   S.finishSeg=S.gates[TOT-1].seg+10;
 }
 
-function startRace(){
+function startRace(opts){
+  if(!(opts&&opts.keepRematch)) clearRematch();
   SPEED=speedOf(CFG.speed);
   /* v36: 본게임 차량은 차고의 3D 모델 — 이번 차종·색의 리어뷰 스프라이트를 미리 찍어 둔다 */
   try{ car3dWarmAsync(CFG.car,colorOf(CFG.color).hex); }catch(e){}
@@ -9308,6 +9440,8 @@ function startRace(){
   hideGateTip(false);
   S.tut=!tutSeen();
   document.body.classList.toggle('t60',isTime60());
+  document.body.classList.toggle('rematch',!!REM);
+  var rct=$('#remChipTxt'); if(rct) rct.textContent=REM?rematchTitle():'';
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   var gtt=$('#gateTip .gtTxt');
   if(gtt) gtt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
@@ -10371,6 +10505,7 @@ var RUNSAVED=false;
 function saveRun(){
   if(S.phase!=='run'&&S.phase!=='count') return false;
   if(isTime60()) return false;
+  if(REM) return false;                /* v47 약점 리매치는 20문제 단발 — 이어하기 저장 안 함 */
   if(friendRace()) return false;      /* 친구 대전은 방이 살아 있는 동안만 — 이어하기 저장 안 함 */
   try{
     var d={ v:34, at:Date.now(),
@@ -10474,6 +10609,7 @@ function resetResultCard(){
   var frb=$('#rFr'); if(frb){ frb.classList.remove('on'); frb.setAttribute('aria-hidden','true'); }
   var fch=$('#rChal'); if(fch) fch.style.display='';
   var frb2=$('#retryBtn'); if(frb2) frb2.textContent=T('play_again');
+  var rmb=$('#rRematchBtn'); if(rmb) rmb.hidden=true;
   var pdb=$('#pdfDrillBtn'), pwb=$('#pdfWrongBtn');
   if(pdb) pdb.disabled=false;
   if(pwb) pwb.disabled=false;
@@ -10490,6 +10626,8 @@ function showResult(repaint){
   document.body.setAttribute('data-screen','result');
   var tb=$('#timeBox'); if(tb) tb.classList.remove('urgent','crit');
   resetResultCard();
+  var isRem=!!REM;
+  if(isRem){ var rchal=$('#rChal'); if(rchal) rchal.style.display='none'; }
   if(isTime60()) return showResultTime60(repaint);
   var elapsed=S.finalElapsed||S.elapsed;
   var bonus=S.finalBonus||0;
@@ -10509,21 +10647,24 @@ function showResult(repaint){
   var prevBest=before.length?before[0].net:null;
   var rank=1;
   for(var i=0;i<before.length;i++) if(before[i].net<rec.net) rank++;
-  var key=(repaint||frLost) ? S.lastRec : saveRecord(rec);
+  var key=null;
+  if(!isRem) key=(repaint||frLost) ? S.lastRec : saveRecord(rec);
   S.lastRec=key;
   /* 👻 최고 기록을 세우면 그 주행을 고스트로 저장 — 다음 판에 같은 차·색으로 함께 달린다 */
   var newGhost=false;
-  if(!repaint && !frLost && (prevBest===null || rec.net<prevBest)){
+  if(!isRem && !repaint && !frLost && (prevBest===null || rec.net<prevBest)){
     newGhost=saveGhost({ kind:rec.kind, level:rec.level, speed:rec.speed, course:rec.course,
                          car:CFG.car, color:CFG.color, net:rec.net, secs:Math.round(elapsed*100)/100,
                          dt:GH_DT, z:(S.ghSamples||[]).slice(0,GH_MAX), date:Date.now() });
   }
   if(!repaint && !frLost){
     saveLastReview();
-    /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
-    addStat('races',courseCredit());
-    setStatMax('combo',S.bestCombo||0);
-    if((S.finalWrongs||0)===0) addStat('perfect',1);
+    if(!isRem){
+      /* 누적 기록 → 해금 (50문제 완주 = 1회, 100문제 완주 = 2회) */
+      addStat('races',courseCredit());
+      setStatMax('combo',S.bestCombo||0);
+      if((S.finalWrongs||0)===0) addStat('perfect',1);
+    }
   }
   renderTitleChips();
   var all=loadRecords();
@@ -10532,14 +10673,18 @@ function showResult(repaint){
   var allSorted=all.filter(function(r){ return typeof r.net==='number'; }).sort(function(a,b){ return a.net-b.net; });
   var myAll=allSorted.findIndex(function(r){ return r._k===key; })+1;
   var line='';
-  if(same.length<=1) line=T('rank_first');
-  else line=tf('rank_mode',(same.findIndex(function(r){ return r._k===key; })+1),same.length);
-  if(myAll>0) line+=tf('rank_all',myAll);
+  if(isRem){
+    line=(S.finalWrongs||0)===0 ? T('rematch_done_perfect') : tf('rematch_done',(S.finalWrongs||0));
+  } else {
+    if(same.length<=1) line=T('rank_first');
+    else line=tf('rank_mode',(same.findIndex(function(r){ return r._k===key; })+1),same.length);
+    if(myAll>0) line+=tf('rank_all',myAll);
+  }
   $('#rRank').textContent=line;
   var note=$('#rNote');
   if(note && !repaint && newGhost){ note.textContent=T('gh_saved'); note.classList.add('on'); }
   var nrb=$('#rNewRec');
-  if(nrb && !repaint) nrb.classList.toggle('on', !frLost && prevBest!==null && rec.net<prevBest);
+  if(nrb && !repaint) nrb.classList.toggle('on', !isRem && !frLost && prevBest!==null && rec.net<prevBest);
   renderUnlocks();
   renderReview();
   refreshBest();
@@ -10659,11 +10804,11 @@ function renderReview(){
   var log=(S.wrongLog||[]).slice();
   log.sort(function(a,b){ return a.g-b.g; });
   var pwb0=$('#pdfWrongBtn'); if(pwb0) pwb0.disabled=!log.length;
+  renderRematchBtn(log);
   /* v44: 기본은 접힘 — 오답이 많아도 아래 버튼이 화면 밖으로 밀리지 않는다 */
   wrap.classList.remove('open');
   if(tg) tg.setAttribute('aria-expanded','false');
   if(!log.length){
-
     if(title) title.textContent=T('rev_perfect');
     if(nEl){ nEl.textContent=''; nEl.classList.add('zero'); }
     list.innerHTML='<div class="rvEmpty">'+esc(T('rev_empty_round'))+'</div>';
@@ -10742,7 +10887,8 @@ var LASTREV='race.lastWrong';
 function saveLastReview(){
   try{
     localStorage.setItem(LASTREV, JSON.stringify({
-      date:Date.now(), kind:CFG.kind, level:CFG.level, speed:CFG.speed, course:CFG.course,
+      date:Date.now(), kind:CFG.kind, level:REM?REM.level:CFG.level, speed:CFG.speed, course:CFG.course,
+      rematch:REM?{ kinds:REM.kinds.slice(), n:REM.n, from:REM.wrongN } : null,
       items:(S.wrongLog||[]).map(function(r){
         return { g:r.g, expr:r.expr, pick:r.pick, pickText:r.pickText||'', ans:r.ans, ansText:r.ansText||'',
                  tries:r.tries, kind:r.kind||'', why:r.why||'', whyEn:r.whyEn||'',
@@ -10750,6 +10896,30 @@ function saveLastReview(){
       })
     }));
   }catch(e){}
+}
+/* ---------- v47: 학습지 단원·난이도 선택 ---------- */
+function fillPdfOpts(){
+  var ks=$('#pdfKindSel'), ls=$('#pdfLevelSel');
+  if(!PDFOPT.kind) PDFOPT.kind=CFG.kind;
+  if(!PDFOPT.level) PDFOPT.level=CFG.level;
+  if(ks){
+    ks.innerHTML='';
+    for(var i=0;i<PG.KINDS.length;i++){
+      var o=document.createElement('option'); o.value=PG.KINDS[i].id; o.textContent=PG.kindName(PG.KINDS[i].id); ks.appendChild(o);
+    }
+  }
+  if(ls){
+    ls.innerHTML='';
+    for(var j=0;j<PG.LEVELS.length;j++){
+      var o2=document.createElement('option'); o2.value=PG.LEVELS[j].id; o2.textContent=levelName(PG.LEVELS[j].id); ls.appendChild(o2);
+    }
+  }
+  if(ks) ks.value=PDFOPT.kind;
+  if(ls) ls.value=PDFOPT.level;
+}
+function paintPdfNote(items){
+  var noteEl=$('#revPdfNote');
+  if(noteEl) noteEl.textContent=tf('rev_pdf_note', PG.kindName(PDFOPT.kind||CFG.kind)+' · '+levelName(PDFOPT.level||CFG.level), (items||[]).length);
 }
 function loadLastReview(){
   try{
@@ -10763,8 +10933,12 @@ function openReview(){
   var items=(v&&v.items)||[];
   var head=$('#reviewHead');
   if(head){
+    var remTxt='';
+    if(v && v.rematch && v.rematch.kinds && v.rematch.kinds.length){
+      remTxt='🎯 '+esc(T('rematch'))+' · '+esc(v.rematch.kinds.map(function(k){ return rematchKindName(k); }).join(' · '));
+    }
     head.innerHTML=v
-      ? (esc(dateLabel(v.date))+' · '+esc(kindChip(v.kind))+' · '+esc(levelName(v.level))+' · '+esc(speedName(v.speed))+(v.course?(' · '+esc(courseLabel(v.course))):''))
+      ? (esc(dateLabel(v.date))+' · '+(remTxt?remTxt:esc(kindChip(v.kind)))+' · '+esc(levelName(v.level))+' · '+esc(speedName(v.speed))+(v.rematch?'':(v.course?(' · '+esc(courseLabel(v.course))):'')))
       : T('rev_no_saved');
   }
   var box=$('#homeRevList');
@@ -10778,7 +10952,10 @@ function openReview(){
   var pdw=$('#hPdfWrongBtn'), pdd=$('#hPdfDrillBtn'), noteEl=$('#revPdfNote');
   if(pdw) pdw.disabled=!items.length;
   if(pdd) pdd.disabled=false;
-  if(noteEl) noteEl.textContent=tf('rev_pdf_note', PG.kindName(CFG.kind)+' · '+levelName(CFG.level), items.length);
+  var hrb=$('#hRematchBtn');
+  if(hrb){ hrb.disabled=!items.length; var hlb=$('#hRematchLbl'); if(hlb) hlb.textContent=tf('rematch_n', items.length); }
+  fillPdfOpts();
+  paintPdfNote(items);
   openSheet('reviewSheet');
   var body=$('#reviewSheet .shBody'); if(body) body.scrollTop=0;
 }
@@ -14057,6 +14234,7 @@ function goHome(){
   if(frOn()) frLeave(true);          /* v35: 친구 대전 중이면 방을 나간다 */
   S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
   clearRun();                        /* v34: 그만두면 이어하기 저장도 지운다 */
+  clearRematch();                    /* v47: 약점 리매치는 한 판 단위 */
   clearWhyTip();
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
@@ -15705,6 +15883,49 @@ var WSP=(function(){
   var F_TITLE='"Black Han Sans","Pretendard","Malgun Gothic",sans-serif';
   var last=null;
 
+  /* ---------- v47: 풀이 힌트 · 오개념 1줄 처방 ---------- */
+  var TIPS={
+    add:  ['Add from the ones digit and carry 1 when a column makes 10.','일의 자리부터 더하고, 10이 넘으면 윗자리로 1을 올려요.'],
+    sub:  ['If a digit is too small to subtract, borrow 10 from the next place.','뺄 수 없으면 윗자리에서 10을 빌려 와서 빼요.'],
+    mix:  ['Add and subtract carefully; check each carry and borrow.','받아올림·받아내림을 확인하며 차례대로 계산해요.'],
+    mul:  ['Multiply one digit at a time and add the carry to the next place.','한 자리씩 곱하고 올림한 수를 윗자리에 더해요.'],
+    div:  ['Think of the times table to find the quotient, then multiply and subtract.','곱셈구구로 몫을 찾고, 곱해서 빼며 내려요.'],
+    mdiv: ['For × keep the carry; for ÷ find the quotient with the times table.','×는 올림수를 기억하고, ÷는 곱셈구구로 몫을 찾아요.'],
+    frac: ['If denominators differ, make common denominators before adding or subtracting.','분모가 다르면 통분한 뒤 분자끼리 계산해요.'],
+    dec:  ['Line up the decimal points, then bring the point straight down.','소수점 자리를 맞춰 세로로 쓰고, 소수점은 그대로 내려요.'],
+    pat:  ['Find the difference or ratio between neighbouring numbers first.','이웃한 두 수의 차이(또는 곱)를 먼저 찾아 규칙을 확인해요.'],
+    shape:['Check whether it asks for perimeter, area or volume, then use the formula.','구하는 것이 둘레·넓이·부피 중 무엇인지 확인하고 공식에 넣어요.'],
+    ratio:['Find the base amount first; scale both sides of a ratio the same way.','기준량을 먼저 찾고, 비례식은 양쪽에 같은 수를 곱해요.'],
+    eq:   ['Undo the operation with its opposite; treat brackets as one block.','□는 반대 연산으로 구하고, 괄호는 한 덩어리로 먼저 계산해요.'],
+    app:  ['Underline what is asked, write the expression, then check the units.','구하는 것을 확인하고 식을 세운 뒤 단위를 확인해요.'],
+    all:  ['Check the order of operations and carry or borrow on every problem.','연산 순서와 받아올림·받아내림을 확인하며 한 문제씩 풀어요.'],
+    paren:['Brackets first, then × and ÷, then + and −.','괄호 안을 먼저, 그다음 곱셈·나눗셈, 마지막은 덧셈·뺄셈이에요.']
+  };
+  var RX=[
+    [/통분|분모끼리|분자만|분모만|분자에 곱할/, 'Make the denominators match first, then work with the numerators only.','분모를 통분(공배수)으로 맞춘 뒤 분자끼리만 계산해요.'],
+    [/뒤집|거꾸로 썼|분수 나눗|나눗셈은 뒤/, 'To divide by a fraction, flip the second fraction and multiply.','분수 나눗셈은 뒤 분수를 뒤집어 곱해요.'],
+    [/분모는 더했|분모를 더했|분자는 곱했/, 'Multiply fractions across: numerator × numerator, denominator × denominator.','분수 곱셈은 분자×분자, 분모×분모로 곱해요.'],
+    [/받아올림/, 'Start at the ones digit and write the carried 1 on the next place.','일의 자리부터 더하고, 올림한 1을 윗자리에 꼭 적어요.'],
+    [/받아내림/, 'Borrow 10 from the next place when the top digit is too small.','뺄 수 없는 자리는 윗자리에서 10을 빌려 와요.'],
+    [/소수점/, 'Moving the point one place right is ×10; left is ÷10.','소수점을 오른쪽 한 자리 옮기면 ×10, 왼쪽은 ÷10이에요.'],
+    [/할인액|할인 전|할인/, 'Sale price = price × (100 − discount)%, not the discount amount.','할인가는 정가×(100−할인%)로 구해요. 할인액을 답으로 쓰지 않아요.'],
+    [/둘레|넓이|겉넓이|부피|공식/, 'Circle what is asked — perimeter, area, surface area or volume.','무엇을 구하는지 동그라미 치고 둘레·넓이·부피 공식을 골라요.'],
+    [/괄호|연산 순서/, 'Do brackets first, then × ÷, then + −.','괄호 안 → 곱셈·나눗셈 → 덧셈·뺄셈 순서를 지켜요.'],
+    [/반대 연산|거꾸로 계산|계산 순서를 거꾸로|□/, 'To find □, undo with the opposite operation step by step.','□는 반대 연산으로 되돌리고, 거꾸로 차례대로 풀어요.'],
+    [/곱셈구구|몫의/, 'Say the times table aloud and check by multiplying back.','곱셈구구를 한 번 더 확인하고 곱해서 검산해요.'],
+    [/부호|횟수|빠뜨렸|더하지|빼지|그대로|두 번|한 번|한쪽|더했어요|뺐어요/, 'Re-read the sign and the steps; write each step down.','부호와 계산 순서를 다시 읽고, 중간 계산을 꼭 적어요.'],
+    [/자리|숫자 순서|십의 자리|일의 자리/, 'Write the numbers in columns and check each place value.','수를 세로로 맞춰 쓰고 자리값을 하나씩 확인해요.'],
+    [/비율|백분율|기준량|비례|비의/, 'Find the base amount and scale both sides of the ratio together.','기준량을 찾고 비의 양쪽에 같은 수를 곱해요.'],
+    [/조건|어떤 수|구하는 것/, 'Underline the question and check which quantity it asks for.','구하는 것에 밑줄을 긋고 어떤 수를 쓸지 다시 확인해요.']
+  ];
+  function normKind(k){ return TIPS[k]?k:'all'; }
+  function tipFor(kind, ko){ var t=TIPS[normKind(kind)]||TIPS.all; return ko?t[1]:t[0]; }
+  function prescribe(kind, misKo, ko){
+    var m=String(misKo||'');
+    for(var i=0;i<RX.length;i++) if(RX[i][0].test(m)) return ko?RX[i][2]:RX[i][1];
+    return tipFor(kind, ko);
+  }
+
   /* ---------- 캔버스 도우미 ---------- */
   function newPage(){
     var cv=document.createElement('canvas'); cv.width=PW; cv.height=PH;
@@ -15876,12 +16097,13 @@ var WSP=(function(){
       var cw=x+w-20-cx, fs=34;
       setFont(g,600,fs,F_BODY);
       var lines=wrapText(g,txt,cw-8);
-      while(lines.length>3 && fs>23){ fs-=2; setFont(g,600,fs,F_BODY); lines=wrapText(g,txt,cw-8); }
+      /* v47: 줄 수·높이를 함께 보고 칸 안에 들어가게 줄인다 */
+      while((lines.length>3 || lines.length*Math.round(fs*1.28)+52>h-4) && fs>20){ fs-=2; setFont(g,600,fs,F_BODY); lines=wrapText(g,txt,cw-8); }
       var lh=Math.round(fs*1.28), blockH=lines.length*lh+52;
-      var ty=y+Math.max(16,(h-blockH)/2)+fs;
+      var ty=y+Math.max(10,(h-blockH)/2)+fs;
       g.fillStyle=INK; g.textAlign='left'; g.textBaseline='alphabetic';
       for(i=0;i<lines.length;i++) g.fillText(lines[i], cx, ty+i*lh);
-      var ay=ty+(lines.length-1)*lh+46;
+      var ay=ty+(lines.length-1)*lh+42;
       var lab=ko?'답':'Answer';
       setFont(g,800,29,F_BODY); g.fillStyle=MUTED;
       g.fillText(lab, cx, ay);
@@ -15967,13 +16189,55 @@ var WSP=(function(){
 
   /* ---------- 1쪽: 문제 ---------- */
   function drawProblemGrid(g,probs,ko){
-    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=332, rowH=193;
+    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=324, rowH=180;
     for(var i=0;i<N_PROB;i++){
       var col=i%2, row=Math.floor(i/2);
       var x=M+col*(colW+gap), y=y0+row*rowH;
       fillRR(g,x+4,y+4,colW-8,rowH-8,18,CELL,LINE,2);
       renderProblem(g,probs[i]||{},x+4,y+4,colW-8,rowH-8,i+1);
     }
+  }
+
+  /* ---------- v47: 지면 학습 완성도 — 풀이 힌트 · 학습 체크박스 ---------- */
+  function drawHintBox(g,y,label,text,ko){
+    var M=64, x=M, w=PW-2*M, h=72;
+    fillRR(g,x,y,w,h,16,'#f1f6ff','#c9d9f3',2);
+    var pl=label||(ko?'풀이 힌트':'Tip');
+    setFont(g,900,22,F_BODY);
+    var pw=g.measureText(pl).width+36;
+    fillRR(g,x+16,y+Math.round((h-38)/2),pw,38,19,ACCENT_SOFT,ACCENT,2);
+    g.fillStyle=ACCENT_D; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(pl, x+16+pw/2, y+h/2+1);
+    g.textAlign='left'; g.textBaseline='alphabetic';
+    var tx=x+16+pw+18, maxW=x+w-24-tx, size=25;
+    setFont(g,700,size,F_BODY); g.fillStyle=INK;
+    var lines=wrapText(g,String(text||''),maxW), lh=Math.round(size*1.28);
+    while(lines.length>2 && size>19){ size-=2; setFont(g,700,size,F_BODY); lines=wrapText(g,String(text||''),maxW); lh=Math.round(size*1.28); }
+    if(lines.length>2) lines=lines.slice(0,2);
+    var ty=y+Math.round((h-lines.length*lh)/2)+Math.round(size*0.86);
+    for(var i=0;i<lines.length;i++) g.fillText(lines[i], tx, ty+i*lh);
+  }
+  function drawCheckRow(g,y,items,ko){
+    var M=64, x=M, w=PW-2*M, h=54;
+    fillRR(g,x,y,w,h,14,CELL,LINE,2);
+    var bs=26, px=x+18, cy=y+h/2;
+    setFont(g,900,20,F_BODY); g.fillStyle=ACCENT_D; g.textAlign='left'; g.textBaseline='middle';
+    var lab=ko?'학습 체크':'Check';
+    g.fillText(lab, px, cy+1);
+    px+=g.measureText(lab).width+22;
+    var maxX=x+w-16, n=items.length, gap=26, i;
+    var avail=maxX-px, cw=(avail-(n-1)*gap)/n;
+    for(i=0;i<n;i++){
+      var cx=px+i*(cw+gap);
+      fillRR(g,cx,cy-bs/2,bs,bs,6,'#ffffff',ACCENT,Math.max(2.5,bs*0.11));
+      var it=items[i];
+      var txt=typeof it==='string'?it:(ko?it[1]:it[0]);
+      var fs=21; setFont(g,700,fs,F_BODY); g.fillStyle=INK2;
+      while(g.measureText(txt).width>cw-bs-10 && fs>15){ fs-=1; setFont(g,700,fs,F_BODY); }
+      g.fillText(txt, cx+bs+10, cy+1);
+    }
+    g.textBaseline='alphabetic';
+    return y+h;
   }
 
   /* ---------- 2쪽: 정답·해설 (1:1) ---------- */
@@ -16005,12 +16269,22 @@ var WSP=(function(){
     drawBadge(g,bx,by,bs,num,item.wrong?RED:ACCENT,'#ffffff');
     var tx=bx+bs+16, ty=by+33, maxW=x+w-18-tx;
     if(item.wrong) fillRR(g,x+3,y+3,w-6,h-6,16,'#fff8f6',null,0);
+    var hx=tx;
+    /* v47: 틀린 문제는 번호 옆에 '다시 풀기' 체크박스 */
+    if(item.wrong){
+      var ck=24, ckx=bx+bs+10, cky=by+7;
+      fillRR(g,ckx,cky,ck,ck,6,'#ffffff',RED,3);
+      setFont(g,800,18,F_BODY); g.fillStyle=RED; g.textAlign='left'; g.textBaseline='alphabetic';
+      var rl=ko?'다시 풀기':'Redo';
+      g.fillText(rl, ckx+ck+6, ty);
+      hx=Math.max(tx, ckx+ck+6+g.measureText(rl).width+14);
+    }
     setFont(g,800,23,F_BODY); g.fillStyle=MUTED; g.textAlign='left'; g.textBaseline='alphabetic';
     var lab=(ko?'정답':'Answer')+' ';
-    g.fillText(lab, tx, ty);
+    g.fillText(lab, hx, ty);
     var lw=g.measureText(lab).width;
-    setFont(g,800,38,F_BODY); g.fillStyle=item.wrong?INK:ACCENT_D;
-    g.fillText(String(item.ansTxt), tx+lw, ty+3);
+    setFont(g,800,item.wrong?34:38,F_BODY); g.fillStyle=item.wrong?INK:ACCENT_D;
+    g.fillText(String(item.ansTxt), hx+lw, ty+3);
     if(item.wrong){
       var my=(ko?'내 답 ':'My answer ')+(item.pickText||'?');
       setFont(g,800,24,F_BODY); g.fillStyle=RED; g.textAlign='right';
@@ -16018,17 +16292,18 @@ var WSP=(function(){
       g.textAlign='left';
     }
     var top=ty+18, bottom=y+h-10;
-    if(item.wrong && item.misText){
-      var blockH=bottom-top;
-      var misH=Math.max(44,Math.min(100,Math.round(blockH*0.46)));
-      var after=drawLabeledBlock(g,tx,top,maxW,bottom-misH-6,ko?'해설':'Tip',ACCENT,INK2,item.why||'',22,600);
-      drawLabeledBlock(g,tx,Math.max(after+4,bottom-misH+2),maxW,bottom,ko?'오답 원인':'Why',WARM,WARM_D,item.misText,22,700);
+    if(item.wrong){
+      /* v47: 해설 · 오답 원인 · 1줄 처방을 차례로 */
+      var yRx=bottom-25, yMis=yRx-3-46;
+      drawLabeledBlock(g,tx,top,maxW,yMis-2,ko?'해설':'Tip',ACCENT,INK2,item.why||'',18,600);
+      drawLabeledBlock(g,tx,yMis,maxW,yRx-2,ko?'원인':'Why',WARM,WARM_D,item.misText,18,700);
+      drawLabeledBlock(g,tx,yRx,maxW,bottom,ko?'처방':'Fix:',TEAL,'#0b5952',item.rxText||'',18,800);
     } else {
       drawLabeledBlock(g,tx,top,maxW,bottom,ko?'해설':'Tip',ACCENT,INK2,item.why||'',24,600);
     }
   }
   function drawKeyGrid(g,items,ko){
-    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=214, rowH=204;
+    var M=64, gap=26, colW=(PW-2*M-gap)/2, y0=214, rowH=186;
     for(var i=0;i<N_PROB;i++){
       var col=i%2, row=Math.floor(i/2);
       var x=M+col*(colW+gap), y=y0+row*rowH;
@@ -16115,7 +16390,7 @@ var WSP=(function(){
     return 'math-drill_wrong-review_'+st+'.pdf';
   }
   function probRow(p){
-    return { wrong:false, raw:p.raw||null, kind:p.kind, noEq:!!p.noEq,
+    return { wrong:false, raw:p.raw||null, kind:p.kind, level:p.level||'', noEq:!!p.noEq,
              ansTxt:PG.ratText(p.ans), why:p.why||'', whyEn:p.whyEn||'' };
   }
   function buildDrill(kind,level){
@@ -16129,24 +16404,29 @@ var WSP=(function(){
     }
     var items=[]; for(i=0;i<probs.length;i++) items.push(probRow(probs[i]));
     var pill=pillDrill(kind,level,ko);
+    var hint=tipFor(kind,ko);
+    var checks=ko?['다 풀었어요','스스로 채점했어요','틀린 문제 다시 풀기']:['Finished all','Checked my work','Redo the wrong ones'];
     var p1=newPage();
     drawKicker(p1.g,ko);
     drawTitle(p1.g, ko?'1일 1장 수학 드릴':'Daily Math Drill', pill);
     drawInfoRow(p1.g,222,ko);
     drawProblemGrid(p1.g,items,ko);
+    drawHintBox(p1.g,2136,ko?'풀이 힌트':'Tip',hint,ko);
+    drawCheckRow(p1.g,2218,checks,ko);
     drawFooter(p1.g,1,2,ko);
     var p2=newPage();
     drawKicker(p2.g,ko);
     drawTitle(p2.g, ko?'정답 및 해설':'Answer Key', pill);
     var kitems=[];
     for(i=0;i<items.length;i++){
-      kitems.push({ wrong:false, ansTxt:items[i].ansTxt, why:ko?items[i].why:items[i].whyEn, misText:null });
+      kitems.push({ wrong:false, ansTxt:items[i].ansTxt, why:ko?items[i].why:items[i].whyEn, misText:null, rxText:'' });
     }
     drawKeyGrid(p2.g,kitems,ko);
+    drawCheckRow(p2.g,2118,ko?['맞힌 문제에 ✓ 했어요','틀린 문제를 다시 풀었어요']:['Ticked the correct ones','Redid the wrong ones'],ko);
     drawFooter(p2.g,2,2,ko);
     var cvs=[p1.cv,p2.cv], bytes=canvasesToPdf(cvs);
     last={ bytes:bytes, canvases:cvs, filename:fileName('drill',kind,level), pages:2,
-           meta:{ mode:'drill', kind:kind, level:level, count:N_PROB } };
+           meta:{ mode:'drill', kind:kind, level:level, count:N_PROB, hint:hint, checks:checks } };
     return last;
   }
   function buildWrong(items,kind,level){
@@ -16160,21 +16440,51 @@ var WSP=(function(){
                   mis:it.mis||null,
                   misText:it.mis?(ko?(it.mis.ko||it.mis.en||''):(it.mis.en||it.mis.ko||'')):'' });
     }
+    /* v47: 틀린 문제마다 1줄 처방 */
+    for(i=0;i<rows.length;i++){
+      if(rows[i].wrong){
+        var mkMis=rows[i].mis?(rows[i].mis.ko||rows[i].mis.en||''):'';
+        rows[i].rxText=prescribe(rows[i].kind, mkMis, ko);
+      }
+    }
+    /* v47: 닮은 문제는 방금 틀린 유형들에서 골고루 뽑는다 */
+    var wKinds=[], wW={};
+    for(i=0;i<rows.length;i++){
+      var wk=rows[i].kind||kind;
+      if(!wW[wk]){ wW[wk]=0; wKinds.push(wk); }
+      wW[wk]+=1;
+    }
+    function pickWeak(){
+      var tot=0,j,r2;
+      for(j=0;j<wKinds.length;j++) tot+=wW[wKinds[j]];
+      r2=Math.random()*tot;
+      for(j=0;j<wKinds.length;j++){ r2-=wW[wKinds[j]]; if(r2<0) return wKinds[j]; }
+      return wKinds[0]||kind;
+    }
+    var likeKinds=[];
     var wN=rows.length, guard=0, seen={}, p, key;
     while(rows.length<N_PROB && guard<200){
-      guard++; p=PG.make(kind,level);
+      guard++;
+      p=PG.make(wKinds.length?pickWeak():kind, level);
       key=PG.toHTML(p.tokens)+'|'+PG.ratText(p.ans);
       if(seen[key] && guard<120) continue;
       seen[key]=1;
-      var r=probRow(p); r.wrong=false; r.misText=''; rows.push(r);
+      var r=probRow(p); r.wrong=false; r.misText=''; r.rxText=''; rows.push(r);
+      likeKinds.push(p.kind);
     }
     var likeN=rows.length-wN;
+    var rxList=[], rxSeen={};
+    for(i=0;i<rows.length;i++) if(rows[i].wrong && rows[i].rxText && !rxSeen[rows[i].rxText]){ rxSeen[rows[i].rxText]=1; rxList.push(rows[i].rxText); }
+    var hintW=rxList.length ? ((ko?'오답 핵심 처방: ':'Fix first: ')+rxList.slice(0,2).join(' / ')) : tipFor(kind,ko);
+    var checks=ko?['내 답을 고치며 다시 풀었어요','스스로 채점했어요','틀린 문제 다시 풀기']:['Redid with correct answers','Checked my work','Redo the wrong ones'];
     var pill=ko?('오답 '+wN+'개 + 닮은 문제 '+likeN+'개'):('Wrong '+wN+' + Similar '+likeN);
     var p1=newPage();
     drawKicker(p1.g,ko);
     drawTitle(p1.g, ko?'오답 집중 복습지':'Wrong-Answer Review', pill);
     drawInfoRow(p1.g,222,ko);
     drawProblemGrid(p1.g,rows,ko);
+    drawHintBox(p1.g,2136,ko?'오답 처방':'Fix',hintW,ko);
+    drawCheckRow(p1.g,2218,checks,ko);
     drawFooter(p1.g,1,2,ko);
     var p2=newPage();
     drawKicker(p2.g,ko);
@@ -16185,13 +16495,14 @@ var WSP=(function(){
       if(rows[i].mis) rmis=ko?(rows[i].mis.ko||rows[i].mis.en||''):(rows[i].mis.en||rows[i].mis.ko||'');
       kitems.push({ wrong:!!rows[i].wrong, ansTxt:rows[i].ansTxt,
                     pickText:rows[i].pickText||'', why:ko?(rows[i].why||rows[i].whyEn||''):(rows[i].whyEn||rows[i].why||''),
-                    misText:rmis });
+                    misText:rmis, rxText:rows[i].rxText||'' });
     }
     drawKeyGrid(p2.g,kitems,ko);
+    drawHintBox(p2.g,2100,ko?'다시 풀기':'Redo', ko?'틀린 문제는 번호 옆 □에 체크하고, 처방대로 한 번 더 풀어 보세요.':'Tick □ next to the wrong ones and redo them using the Fix line.', ko);
     drawFooter(p2.g,2,2,ko);
     var cvs=[p1.cv,p2.cv], bytes=canvasesToPdf(cvs);
     last={ bytes:bytes, canvases:cvs, filename:fileName('wrong',kind,level), pages:2,
-           meta:{ mode:'wrong', kind:kind, level:level, wrong:wN, similar:likeN } };
+           meta:{ mode:'wrong', kind:kind, level:level, wrong:wN, similar:likeN, hint:hintW, rx:rxList, similarKinds:likeKinds, checks:checks } };
     return last;
   }
 
@@ -16255,6 +16566,7 @@ var WSP=(function(){
   }
   return {
     buildDrill:buildDrill, buildWrong:buildWrong, action:action, deliver:deliver, warm:warm,
+    tipFor:tipFor, prescribe:prescribe,
     lastB64:function(){ return last?b64(last.bytes):''; },
     lastPage:function(i){ return (last&&last.canvases&&last.canvases[i])?last.canvases[i].toDataURL('image/jpeg',0.86):''; },
     deliverLast:function(){ return last?deliver(last.bytes,last.filename):{ok:false}; },
@@ -16387,8 +16699,26 @@ function init(){
   /* v46: 구몬식 A4 학습지 PDF — 결과·홈 오답 복습에서 바로 저장(다운로드/공유 폴백) */
   if($('#pdfDrillBtn')) $('#pdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:CFG.kind, level:CFG.level}); },false);
   if($('#pdfWrongBtn')) $('#pdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('wrongLog',{kind:CFG.kind, level:CFG.level}); },false);
-  if($('#hPdfDrillBtn')) $('#hPdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:CFG.kind, level:CFG.level}); },false);
+  if($('#hPdfDrillBtn')) $('#hPdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:PDFOPT.kind||CFG.kind, level:PDFOPT.level||CFG.level}); },false);
   if($('#hPdfWrongBtn')) $('#hPdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('lastReview',{}); },false);
+  /* v47: 🎯 약점 리매치 — 결과 화면·홈 오답 복습 */
+  if($('#rRematchBtn')) $('#rRematchBtn').addEventListener('click',function(){
+    Snd.ensure();
+    var lv=REM?REM.level:CFG.level;
+    startRematch(S.wrongLog||[], lv, CFG.kind);
+  },false);
+  if($('#hRematchBtn')) $('#hRematchBtn').addEventListener('click',function(){
+    var v=loadLastReview(), items=(v&&v.items)||[];
+    if(!items.length){ try{ flt(T('rematch_none'),'small',0); }catch(e){} return; }
+    Snd.ensure();
+    startRematch(items, (v&&v.level)||CFG.level, (v&&v.kind)||CFG.kind);
+  },false);
+  if($('#pdfKindSel')) $('#pdfKindSel').addEventListener('change',function(){
+    PDFOPT.kind=this.value; var v=loadLastReview(); paintPdfNote(v?v.items:[]);
+  },false);
+  if($('#pdfLevelSel')) $('#pdfLevelSel').addEventListener('change',function(){
+    PDFOPT.level=this.value; var v=loadLastReview(); paintPdfNote(v?v.items:[]);
+  },false);
   try{ WSP.warm(); }catch(e){}
   $('#garageClose').addEventListener('click',function(){ closeSheet('garageSheet'); },false);
   $('#setupClose').addEventListener('click',function(){ closeSheet('setupSheet'); },false);
@@ -16408,7 +16738,7 @@ function init(){
     if(frLeaveMode()){ frLeaveCard(false); frLeave(); goHome(); return; }
     setPause(false); goHome();
   },false);
-  $('#retryBtn').addEventListener('click',function(){ if(frOn()) frAgain(); else startRace(); },false);
+  $('#retryBtn').addEventListener('click',function(){ if(frOn()) frAgain(); else if(REM) startRace({ keepRematch:true }); else startRace(); },false);
   $('#rBoardBtn').addEventListener('click',function(){ showBoard(); },false);
   $('#rHomeBtn').addEventListener('click',function(){ if(frOn()) frLeave(true); goHome(); },false);
   $('#boardClose').addEventListener('click',function(){ closeBoard(); },false);
@@ -16729,6 +17059,32 @@ function init(){
     pdfMeta:function(){ return WSP.meta(); },
     pdfDeliver:function(){ return WSP.deliverLast(); },
     pdfAction:function(mode,opts){ return WSP.action(mode,opts||{}); },
+    /* ── v47 검수용: 약점 리매치 · 학습지 단원/난이도 선택 ── */
+    rematch:function(){
+      return REM?{ active:true, n:REM.n, level:REM.level, kinds:REM.kinds.slice(), pool:REM.pool,
+                   wrongN:REM.wrongN, title:rematchTitle(), seqLeft:(REM._seq||[]).length } : null;
+    },
+    rematchBtn:function(){
+      var b=$('#rRematchBtn'), h=$('#hRematchBtn');
+      return { hidden:b?b.hidden:null, text:$('#rRematchLbl')?$('#rRematchLbl').textContent:'',
+               hText:$('#hRematchLbl')?$('#hRematchLbl').textContent:'', hDisabled:h?h.disabled:null };
+    },
+    startRematch:function(items, level, kind){ return startRematch(items||(S.wrongLog||[]), level||CFG.level, kind||CFG.kind); },
+    rematchChip:function(){
+      var el=$('#remChip');
+      return { shown:!!(el&&getComputedStyle(el).display!=='none'), text:el?el.textContent:'', body:document.body.classList.contains('rematch') };
+    },
+    pdfOpts:function(kind, level){
+      if(kind!==undefined) PDFOPT.kind=kind;
+      if(level!==undefined) PDFOPT.level=level;
+      return { kind:PDFOPT.kind, level:PDFOPT.level, selKind:$('#pdfKindSel')?$('#pdfKindSel').value:null,
+               selLevel:$('#pdfLevelSel')?$('#pdfLevelSel').value:null,
+               kindCount:$('#pdfKindSel')?$('#pdfKindSel').options.length:0,
+               levelCount:$('#pdfLevelSel')?$('#pdfLevelSel').options.length:0,
+               note:$('#revPdfNote')?$('#revPdfNote').textContent:'' };
+    },
+    pdfHint:function(kind, ko){ return WSP.tipFor(kind, ko!==undefined?ko:isKR()); },
+    pdfRx:function(kind, mis, ko){ return WSP.prescribe(kind, mis, ko!==undefined?ko:isKR()); },
     setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60') return false; CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
     setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
