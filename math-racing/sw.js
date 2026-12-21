@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v47';   /* v47: 🎯 약점 리매치(틀린 유형 20문제) + 학습지 단원·난이도 선택·힌트·처방·체크 */
+const CACHE = 'math-racing-v48';   /* v48: 📊 단원별 약점 누적 보드(정답률 막대·최근 오답·단원별 리매치/드릴) + 자유연습(FREE) 오개념 진단·연습 끝내기 연결 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',

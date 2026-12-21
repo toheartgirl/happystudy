@@ -842,6 +842,32 @@ h1 em{
   box-shadow:0 6px 16px -8px rgba(255,170,40,.7),inset 0 1px 0 rgba(255,255,255,.55)}
 .hRematch:active{transform:scale(.985)}
 .hRematch:disabled{opacity:.4;filter:grayscale(.5)}
+/* v48: 📊 단원별 약점 보드 · 자유연습 LAP 칩 */
+.ubBox{margin:0 0 9px;padding:9px 9px 7px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.ubHead{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 2px 1px;text-align:left}
+.ubHead b{font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:900;color:#f0eaff;letter-spacing:-.2px}
+.ubSub{margin:0 2px 6px;font-size:10px;font-weight:700;line-height:1.4;color:#9a92b8;text-align:left}
+.ubList{display:flex;flex-direction:column;gap:5px}
+.ubRow{padding:6px 8px;border-radius:11px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.06)}
+.ubRow.weak{border-color:rgba(255,170,80,.45);background:linear-gradient(180deg,rgba(255,150,60,.13),rgba(0,0,0,.26))}
+.ubMain{display:grid;grid-template-columns:minmax(62px,auto) minmax(0,1fr) 40px;align-items:center;gap:7px;text-align:left}
+.ubName{font-size:11.5px;font-weight:900;color:#f4efff;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubTag{display:inline-block;font-style:normal;font-size:8px;font-weight:900;letter-spacing:0;padding:1px 4px;border-radius:5px;background:rgba(255,120,60,.28);color:#ffd0a6;border:1px solid rgba(255,150,90,.5);vertical-align:1px}
+.ubBar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+.ubBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4df0ad,#25c4ff)}
+.ubBar.mid i{background:linear-gradient(90deg,#ffd166,#ffb01f)}
+.ubBar.low i{background:linear-gradient(90deg,#ff7a8f,#ff3d6e)}
+.ubBar.none i{background:none}
+.ubPct{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:800;color:#eae6ff;text-align:right}
+.ubFoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.ubMeta{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:700;color:#a79fbd;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubBtns{display:flex;gap:4px;flex:none}
+.ubBtn{display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:6px 8px;border-radius:9px;font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:900;letter-spacing:-.2px;color:#2a1a00;white-space:nowrap;background:linear-gradient(135deg,#ffd166,#ffb01f 55%,#ff9c5a);border:1px solid rgba(255,255,255,.4)}
+.ubBtn.ubPdf{color:#eaf7ff;background:linear-gradient(180deg,rgba(56,189,248,.24),rgba(14,116,144,.32));border-color:rgba(125,211,252,.5)}
+.ubBtn:active{transform:scale(.96)}
+#lapChip{display:none;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:rgba(77,240,173,.14);border:1px solid rgba(77,240,173,.55);font-size:9px;font-weight:800;color:#c9ffe9;white-space:nowrap}
+body.free #lapChip{display:inline-flex}
+body.free #paceChip,body.free #remChip{display:none}
 .pdfOpts{display:flex;gap:8px;margin:0 0 8px;text-align:left}
 .pdfOpts label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:800;letter-spacing:.2px;color:#9a92b8}
 .pdfOpts select{width:100%;min-width:0;padding:8px 26px 8px 10px;border-radius:10px;font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;color:#eaf7ff;
@@ -1434,6 +1460,7 @@ body.friendRace #pauseBtn{display:none}
   </div>
   <div id="sceneRow"><b id="sceneName">🌇 Clear Morning City</b><i id="sceneCnt">1/100</i>
     <span id="remChip"><span aria-hidden="true">🎯</span><b id="remChipTxt">약점 리매치</b></span>
+    <span id="lapChip"><span aria-hidden="true">🏁</span><b id="lapChipTxt">LAP 1</b></span>
     <span id="paceChip"><span aria-hidden="true">🚗</span><b id="paceGap">0.0</b><i>s</i></span>
     <span id="distChip"><span class="dflag" aria-hidden="true">🏁</span><span class="dlab" id="distLab">GATE</span><span class="dnum" id="distNum">0</span><span class="dunit">m</span><span class="dbar" aria-hidden="true"><span id="distFill"></span></span></span>
   </div>
@@ -1612,7 +1639,7 @@ body.friendRace #pauseBtn{display:none}
     <div class="shBody">
       <section class="pane on" id="paneOpt">
         <div class="lab" id="labCourse">Course Length</div>
-        <div class="chips lv grid3" id="courseChips"></div>
+        <div class="chips lv grid2" id="courseChips"></div>
         <div class="lab" id="labKind">Question Type</div>
         <div class="chips grid4" id="kindChips"></div>
         <div class="lab" id="labLevel">Difficulty</div>
@@ -1672,6 +1699,11 @@ body.friendRace #pauseBtn{display:none}
     </div>
     <div class="shBody">
       <button type="button" class="hRematch" id="hRematchBtn"><span aria-hidden="true">🎯</span><span id="hRematchLbl">약점 리매치</span></button>
+      <div class="ubBox" id="unitBoard" role="group" aria-label="단원별 약점 보드">
+        <div class="ubHead"><b id="ubTitle">📊 단원별 약점 보드</b></div>
+        <p class="ubSub" id="ubSub">14개 단원 정답률이 쌓여요 — 약한 단원이 위로</p>
+        <div class="ubList" id="ubList"></div>
+      </div>
       <div class="pdfOpts" role="group" aria-label="학습지 단원 · 난이도 선택" id="pdfOpts">
         <label for="pdfKindSel"><span id="pdfKindLab">단원</span><select id="pdfKindSel"></select></label>
         <label for="pdfLevelSel"><span id="pdfLevelLab">난이도</span><select id="pdfLevelSel"></select></label>
@@ -1788,6 +1820,7 @@ body.friendRace #pauseBtn{display:none}
 /*__JS__*/
 (function(){
 'use strict';
+var MG_VER='v48';
 
 /* ---------- tiny helpers ---------- */
 var $=function(s,r){ return (r||document).querySelector(s); };
@@ -2121,7 +2154,41 @@ var DICT={
   pdf_kind_lab:['Unit','단원'],
   pdf_level_lab:['Level','난이도'],
   pdf_opts_aria:['Choose the unit and level for the 1-sheet drill','1장 드릴 학습지의 단원과 난이도 선택'],
-  pdf_opts_note:['Choose Unit / Level for the 1-sheet drill','1장 드릴의 단원과 난이도를 골라 만들 수 있어요']
+  pdf_opts_note:['Choose Unit / Level for the 1-sheet drill','1장 드릴의 단원과 난이도를 골라 만들 수 있어요'],
+  /* ---------- v48: 단원별 약점 보드 · 자유연습 ---------- */
+  course_free:['FREE','자유연습'],
+  rule_free:['<b>Free practice</b> No time limit · endless gates · 1 correct = 1 gate · no penalty for a wrong answer · LAP every 10 gates<br><b>Weak-point board</b> See the misconception tip the moment you miss · end practice to rematch or print only the kinds you missed','<b>자유연습</b> 시간 제한 없이 끝없이 · 정답 1개 = 1게이트 · 틀려도 벌점 없음 · 10게이트마다 LAP<br><b>약점 보드</b> 틀린 순간 오개념 진단 한 줄 · 연습을 마치면 틀린 유형만 리매치·PDF로 이어서'],
+  gate_tip_free:['Free practice · Tap the answer — a wrong one shows why right away','자유연습 · 답을 누르면 돼요 — 틀리면 오개념 진단이 바로 떠요'],
+  lap_chip:['LAP {1}','LAP {1}'],
+  lap_up:['LAP {1}!','LAP {1}!'],
+  pause_free_title:['⏸ Practice paused','⏸ 연습 잠깐 멈춤'],
+  pause_free_left:['Free practice · pause anytime','자유연습 · 언제든 멈출 수 있어요'],
+  pause_aria_free:['Pause or end free practice','자유연습 잠깐 멈추기 · 끝내기'],
+  free_quit:['End practice','연습 끝내기'],
+  flt_free_wrong:['No penalty · check the tip','벌점 없음 · 아래 진단을 확인해요'],
+  free_end_title:['🏁 Practice complete!','🏁 연습 끝!'],
+  free_res_net_lab:['{1} gates answered! · Free practice','{1}게이트 풀이! · 자유연습'],
+  free_lab_solved:['Correct','맞힌 문제'],
+  free_lab_wrong:['Wrong','오답'],
+  free_lab_lap:['Laps','바퀴'],
+  free_wrong_n:['{1}','{1}개'],
+  free_lap_n:['{1}','{1}바퀴'],
+  free_time_lab:['Practice time','연습 시간'],
+  free_note_none:['No wrong answers — great practice!','이번 연습은 오답이 없어요 — 완벽해요!'],
+  free_note_weak:['Weak kinds: {1} → Rematch or print PDF below','약점 유형: {1} → 아래 약점 리매치·PDF로 바로 이어서 풀어요'],
+  ub_title:['📊 Unit Weak-Point Board','📊 단원별 약점 보드'],
+  ub_sub:['Accuracy builds up for all 14 units — the weakest come first','14개 단원 정답률이 쌓여요 — 약한 단원이 위로'],
+  ub_total:['14 units · {1} answers so far','14개 단원 · 지금까지 {1}문제'],
+  ub_aria:['Unit weak-point board — rematch or print a drill per unit','단원별 약점 보드 — 단원마다 약점 리매치·드릴 PDF'],
+  ub_weak:['WEAK','약점'],
+  ub_recent:['Recent wrong {1}','최근 오답 {1}'],
+  ub_tries:['{1} answers','{1}문제'],
+  ub_none_row:['No records yet','아직 기록 없음'],
+  ub_rematch:['Rematch','리매치'],
+  ub_drill:['Drill','드릴'],
+  ub_rematch_aria:['{1} weak-point rematch · 20 questions','{1} 약점 리매치 20문제'],
+  ub_drill_aria:['{1} 1-sheet drill PDF','{1} 1장 드릴 PDF'],
+  ub_paren:['Brackets','괄호 계산']
 };
 function T(k){
   var v=DICT[k];
@@ -2141,9 +2208,9 @@ var SPEED_NAME={ low:['Slow','느림'], mid:['Normal','보통'], high:['Fast','�
 function levelName(id){ var p=LV_NAMES[id]||[id,id]; return isKR()?p[1]:p[0]; }
 function speedName(id){ var p=SP_NAMES[id||'mid']||[id,id]; return isKR()?p[1]:p[0]; }
 function kindChip(id){ if(id==='all'||id==='paren') return T('kind_all'); return PG.kindLabel(id); }
-function courseLabel(id){ return id==='time60'?T('course_time')+' '+T('setup_time'):(id==='50'?T('course_half')+' 50':T('course_full')+' 100'); }
-function courseMain(id){ return id==='time60'?T('course_time'):(id==='50'?T('course_half'):T('course_full')); }
-function courseSub(id){ return id==='time60'?T('setup_time'):(id==='50')?'50':'100'; }
+function courseLabel(id){ return id==='time60'?(T('course_time')+' '+T('setup_time')):(id==='50'?T('course_half')+' 50':(id==='100'?T('course_full')+' 100':T('course_free')+' '+courseSub(id))); }
+function courseMain(id){ return id==='time60'?T('course_time'):(id==='50'?T('course_half'):(id==='100'?T('course_full'):T('course_free'))); }
+function courseSub(id){ return id==='time60'?T('setup_time'):(id==='50'?'50':(id==='100'?'100':'∞')); }
 function goWord(){ return L('GO!','출발!'); }
 /* 화면에 고정으로 박혀 있는 글자들 — 셀렉터, 키 */
 var STATIC_TXT=[
@@ -2212,6 +2279,9 @@ var STATIC_TXT=[
   ['#hRematchLbl','rematch'],
   ['#pdfKindLab','pdf_kind_lab'],
   ['#pdfLevelLab','pdf_level_lab'],
+  /* v48: 단원별 약점 보드 */
+  ['#ubTitle','ub_title'],
+  ['#ubSub','ub_sub'],
   /* v35: 🌐 친구 대전 */
   ['#frBtnLb','fr_btn'],
   ['#frBtnSub','fr_btn_sub'],
@@ -2265,7 +2335,8 @@ var STATIC_ARIA=[
   ['#hPdfWrongBtn','pdf_wrong_aria'],
   ['#rRematchBtn','rematch_aria'],
   ['#hRematchBtn','rematch_aria'],
-  ['#pdfOpts','pdf_opts_aria']
+  ['#pdfOpts','pdf_opts_aria'],
+  ['#unitBoard','ub_aria']
 ];
 function applyStaticLang(){
   document.documentElement.lang=LANG;
@@ -2317,7 +2388,7 @@ function setLang(l){
   var wh=$('#wordHit'); if(wh) wh.classList.remove('on');
   carHint(''); colorHint('');
   var gt=$('#gateTip .gtTxt');
-  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':(isFree()?'gate_tip_free':'gate_tip'));
   setGtMis('');
   if(document.body.getAttribute('data-screen')==='race'){ showProblem(); updateHud(true); }
   if(document.body.getAttribute('data-screen')==='result'){ showResult(true); }
@@ -9269,12 +9340,15 @@ function drawBoostFlame(cx,by,w,t){
 var COURSES=[
   { id:'50',     main:'HALF', sub:'50'  },
   { id:'100',    main:'FULL', sub:'100' },
-  { id:'time60', main:'TIME', sub:'60s' }
+  { id:'time60', main:'TIME', sub:'60s' },
+  { id:'free',   main:'FREE', sub:'∞'   }   /* v48: 자유연습 — 시간 제한 없는 연속 학습 */
 ];
 var TIME60_LIMIT=60.0;    /* 1분 타임어택 */
 var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 */
 function gateTotal(){ if(REM) return REM.n||REM_N; return (CFG.course==='50')?50:100; }
 function isTime60(){ return !REM && CFG.course==='time60'; }
+function isFree(){ return !REM && CFG.course==='free'; }        /* v48: 자유연습 — 시간 제한 없는 끝없는 게이트 */
+function isEndless(){ return isTime60() || isFree(); }
 function courseCredit(){ if(REM) return 0; return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
 /* ================================================================
    v47 🎯 약점 리매치 — 방금 틀린 유형만 모아 20문제로 바로 다시 달리기
@@ -9379,7 +9453,7 @@ function buildGates(){
     S.finishSeg=S.gates[RN-1].seg+10;
     return;
   }
-  if(isTime60()){
+  if(isEndless()){
     addGates(TIME60_BATCH);
     S.finishSeg=TRACK_SEGS-40;                /* 결승선은 종료 순간 차 바로 앞에 세운다 */
     return;
@@ -9404,7 +9478,7 @@ function startRace(opts){
   /* 도전 코드가 걸려 있으면 그 시드로, 아니면 매판 새 시드 — 결과 화면에 코드로 남는다 */
   var cs=parseInt(CFG.seed,10);
   S.seed=isFinite(cs)?(cs>>>0):Math.floor(Math.random()*1048576);
-  S.code=makeRunCode(S.seed,CFG);
+  S.code=isFree()?'------':makeRunCode(S.seed,CFG);   /* v48: 자유연습은 도전 코드 없음 */
   buildGates();
   buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
   S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.bonusRaw=0; S.combo=0; S.bestCombo=0; S.stops=0;
@@ -9420,7 +9494,7 @@ function startRace(opts){
   S.warpD=0; S.warpD0=0; S.warpDt=0; S.warpDone=0; S.celebrate=0; S.boostRate=0; S.warpV=0;
   S.rampOn=false; S.rampFrom=0; S.rampTo=0; S.rampTag=''; S.rampT=0; S.comboBoost=0;
   S.comboCruise=comboWantSeg();
-  S.wrongLog=[]; S.turbo=0; S.cheerCount=0; clearBanner(); clearConfetti();
+  S.wrongLog=[]; S.turbo=0; S.cheerCount=0; S.diagN=0; S.lastDiag=null; clearBanner(); clearConfetti();
   S.frLost=false; S.frLeft=false; S.frDropped=false;
   S.ghSamples=[0]; S.ghT=0; S.ghNoRec=false; S.resumeElapsed=null;
   RUNSAVED=false; clearRun();          /* 새 레이스 — 이전 자동 저장은 버린다 */
@@ -9435,11 +9509,12 @@ function startRace(opts){
   hideGateTip(false);
   S.tut=!tutSeen();
   document.body.classList.toggle('t60',isTime60());
+  document.body.classList.toggle('free',isFree());
   document.body.classList.toggle('rematch',!!REM);
   var rct=$('#remChipTxt'); if(rct) rct.textContent=REM?rematchTitle():'';
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   var gtt=$('#gateTip .gtTxt');
-  if(gtt) gtt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  if(gtt) gtt.innerHTML=T(isTime60()?'gate_tip_t60':(isFree()?'gate_tip_free':'gate_tip'));
   setGtMis('');
   document.body.classList.remove('hideQ'); hideResume();
   S.titleBefore=currentTitle().id;
@@ -9572,16 +9647,21 @@ function answerTap(idx){
     Snd.correct(); Snd.gateBurst();
     hap('correct');
     addStat('solved',1);
+    recordUnitAnswer(g.problem.kind, true);   /* v48: 단원별 약점 누적 통계 */
     checkCombo();
     wordCorrect();
     var bn=$('#qBanner');
     if(bn){ bn.classList.remove('good'); void bn.offsetWidth; bn.classList.add('good'); }
     S.qIdx++;                 /* ★ 즉시 다음 문제로 */
-    if(isTime60()){
+    if(isEndless()){
       S.passed=(S.passed||0)+1;                                   /* 게이트 1개 돌파 */
       if(S.qIdx>S.gates.length-4) addGates(TIME60_BATCH);          /* 남은 게이트를 계속 채운다 */
+      if(isFree() && S.passed%10===0){ flt(tf('lap_up',S.passed/10),'mint',0); Snd.tick(true); }   /* v48: 10게이트 = LAP */
     }
-    if(S.qIdx>=S.gates.length){ hap('finish'); S.hapFin=true; celebrateFinish(); }
+    if(S.qIdx>=S.gates.length){
+      if(isFree()){ finishFree(); return; }                        /* v48: 트랙 끝까지 간 자유연습도 안전하게 정리 */
+      hap('finish'); S.hapFin=true; celebrateFinish();
+    }
     else {
       warpToNextGate(S.qIdx); /* ★ 다음 게이트 앞까지 터보 대시 */
       if(wasHeld) startResumeRamp();   /* 정지했다가 다시 출발 — 다음 게이트까지 서서히 가속 */
@@ -9612,12 +9692,18 @@ function answerTap(idx){
       S.timeLeft=Math.max(0,(S.timeLeft||0)-1);
       S.timeCut=(S.timeCut||0)+cut;
       flt(T('flt_time_cut'),'red',0);
+    } else if(isFree()){
+      flt(T('flt_free_wrong'),'mint',0);   /* v48: 자유연습은 벌점 없이 오개념 진단만 */
     } else {
       S.pen+=1;
     }
     logWrong(g,idx);
+    recordUnitAnswer(g.problem.kind,false);   /* v48: 단원별 약점 누적 통계 */
+    var dm=(g.problem.mis&&g.problem.mis[idx])||null;
+    S.diagN=(S.diagN||0)+1;
+    S.lastDiag={ g:g.g, kind:g.problem.kind, pick:PG.ratText(ch), mis:dm?misLineOf(dm, PG.ratText(ch)):'', why:whyOf(g.problem), n:S.diagN, free:isFree() };
     wordMiss();
-    showWhyTip(whyOf(g.problem), (g.problem.mis&&g.problem.mis[idx])||null, PG.ratText(ch));
+    showWhyTip(whyOf(g.problem), dm, PG.ratText(ch));
     setState(T('qstate_wrong'));
     /* 오답 임팩트: 크롤 속도로 뚝 떨어지고 2.2초에 걸쳐 천천히 회복 */
     P.speed=cruiseNow()*0.18;
@@ -9662,7 +9748,7 @@ function checkCombo(){
   var b=COMBO_BONUS[S.combo];
   if(b){
     /* 타임어택은 시간이 줄어드는 모드 — 콤보 초 보너스 없음 */
-    if(!isTime60()){
+    if(!isEndless()){
       /* v34: 마일스톤마다 누적 가산 (끊겼다 다시 쌓아도 매번 더해진다) */
       S.bonusRaw=(S.bonusRaw||0)+b;
       S.bonus=bonusNow(S.bonusRaw,S.elapsed);
@@ -9784,7 +9870,7 @@ function clearWhyTip(){
   el.classList.remove('why','on','out');
   setGtMis('');
   var gt=el.querySelector('.gtTxt');
-  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':(isFree()?'gate_tip_free':'gate_tip'));
 }
 function setState(txt){
   var el=$('#qState');
@@ -9793,14 +9879,19 @@ function setState(txt){
 function paintPauseBtn(){
   var b=$('#pauseBtn');
   if(!b) return;
-  var n=S.pauseCharges||0;
+  var free=isFree();                       /* v48: 자유연습은 충전 없이 언제든 멈추고 끝낼 수 있다 */
+  var n=free?1:(S.pauseCharges||0);
   b.classList.toggle('locked',n<=0);
   b.classList.toggle('ready',n>0);
   var pn=$('#pauseN');
-  if(pn) pn.textContent=String(n);
-  b.setAttribute('aria-label',n>0?tf('pause_aria_left',n):T('pause_aria_none'));
+  if(pn) pn.textContent=free?'∞':String(n);
+  b.setAttribute('aria-label',free?T('pause_aria_free'):(n>0?tf('pause_aria_left',n):T('pause_aria_none')));
   var info=$('#pauseInfo');
-  if(info) info.textContent=n>0?tf('pause_left',n):T('pause_none');
+  if(info) info.textContent=free?T('pause_free_left'):(n>0?tf('pause_left',n):T('pause_none'));
+  if(!frLeaveMode()){
+    var qt=$('#quitBtn'); if(qt) qt.textContent=free?T('free_quit'):T('quit');
+    var ph=document.querySelector('#pause h3'); if(ph) ph.textContent=free?T('pause_free_title'):T('pause_title');
+  }
 }
 function paintSceneTag(pr,k){
   var nm=$('#sceneName'), ct=$('#sceneCnt');
@@ -9988,7 +10079,7 @@ function checkPass(){
     spawnPassFX(g);
     updateHud(true);
   }
-  if(!isTime60() && S.pIdx>=S.gates.length && S.phase==='run') finishRace();
+  if(!isEndless() && S.pIdx>=S.gates.length && S.phase==='run') finishRace();
 }
 
 /* 100번째 정답 순간: 타이머 즉시 정지 + 결승선 터보 대시 + 폭죽 + 박수 함성 */
@@ -10238,7 +10329,14 @@ function updateHud(force){
   var now=performance.now();
   if(!force && now-S.lastHud<70) return;
   S.lastHud=now;
-  if(isTime60()){
+  if(isFree()){
+    /* v48: 자유연습 HUD — 시간은 경과 시간(카운트업), 게이트는 맞힌 수, LAP은 10게이트마다 */
+    var fe=(S.phase==='done'&&S.finalElapsed)?S.finalElapsed:(S.elapsed||0);
+    $('#hTime').textContent=fmtT(fe);
+    $('#hGate').innerHTML=String(S.passed||0)+'<i>'+esc(T('res_t60_unit'))+'</i>';
+    $('#hFill').style.width=(((S.passed||0)%10)/10*100)+'%';
+    var lct=$('#lapChipTxt'); if(lct) lct.textContent=tf('lap_chip',Math.floor((S.passed||0)/10)+1);
+  } else if(isTime60()){
     var tl=(S.phase==='finish'||S.phase==='done')?(S.finalTimeLeft||0):(S.timeLeft||0);
     $('#hTime').textContent=fmtT(tl);
     $('#hGate').textContent=String(S.passed||0);          /* GATE {passed} — 끝없이 이어지는 게이트 */
@@ -10256,7 +10354,7 @@ function updateHud(force){
   $('#hSpd').innerHTML=Math.round(speedKmhNow())+'<i>km/h</i>';
   /* v34: 페이스메이커와의 차이(초) — +면 내가 앞 */
   var pch=$('#paceChip');
-  if(pch&&paceOn()&&!isTime60()){
+  if(pch&&paceOn()&&!isEndless()){
     var dl=paceDeltaSec();
     pch.classList.toggle('ahead',dl>=0);
     pch.classList.toggle('behind',dl<0);
@@ -10269,7 +10367,7 @@ function updateHud(force){
   if(pb) paintPauseBtn();
   var bb=$('#hBonus');
   /* v34: 누적 보너스는 상한(주행 35%)이 함께 커지므로 HUD에서도 같이 계산한다 */
-  if(!isTime60() && (S.bonusRaw||0)>0) S.bonus=bonusNow(S.bonusRaw,S.phase==='finish'||S.phase==='done'?(S.finalElapsed||S.elapsed):S.elapsed);
+  if(!isEndless() && (S.bonusRaw||0)>0) S.bonus=bonusNow(S.bonusRaw,S.phase==='finish'||S.phase==='done'?(S.finalElapsed||S.elapsed):S.elapsed);
   bb.textContent=S.bonus>0?tf('bonus_left',Math.round(S.bonus)):T('bonus_zero');
   bb.classList.toggle('on',S.bonus>0);
   if(friendRace()) frBarPaint();          /* v35: 친구 위치 · 내 위치 미니 트랙 */
@@ -10383,12 +10481,12 @@ function paceTargetSec(){ return clamp(parseInt(CFG.paceSec,10)||300,30,3600); }
 function paceTotalSeg(){ return Math.max(200,(S.finishSeg||0)); }
 function paceSegPerSec(){ return paceTotalSeg()/paceTargetSec(); }   /* 세그먼트/초 */
 function paceLiveSeg(){
-  if(!paceOn()||isTime60()||S.phase!=='run') return null;   /* 타임어택은 결승선이 없어 페이스 기준이 없다 */
+  if(!paceOn()||isEndless()||S.phase!=='run') return null;   /* 타임어택·자유연습은 결승선이 없어 페이스 기준이 없다 */
   return paceSegPerSec()*S.elapsed;                                 /* 세그먼트 */
 }
 /* 내가 페이스보다 몇 초 앞(+)·뒤(−)인지 */
 function paceDeltaSec(){
-  if(!paceOn()||S.phase!=='run') return 0;
+  if(!paceOn()||isEndless()||S.phase!=='run') return 0;
   var v=Math.max(0.001,paceSegPerSec());
   return ((P.z/SEG)-paceSegPerSec()*S.elapsed)/v;
 }
@@ -10501,7 +10599,7 @@ function applyEntryFromStudy(){
   for(var j=0;j<PG.LEVELS.length;j++) if(PG.LEVELS[j].id === lv) okLv = true;
   if(okKind){ CFG.kind = k; saveCfg('kind'); }
   if(okLv){ CFG.level = lv; saveCfg('level'); }
-  if(co === '100' || co === 'time60' || co === '50'){ CFG.course = co; saveCfg('course'); }
+  if(co === '100' || co === 'time60' || co === '50' || co === 'free'){ CFG.course = co; saveCfg('course'); }
   try{ paintModeSeg(); paintPaceRow(); buildHome(); }catch(e){}
   try{
     var back = document.createElement('a');
@@ -10525,6 +10623,7 @@ var RUNSAVED=false;
 function saveRun(){
   if(S.phase!=='run'&&S.phase!=='count') return false;
   if(isTime60()) return false;
+  if(isFree()) return false;           /* v48: 자유연습은 끝이 없어 이어하기 대신 연습 끝내기 */
   if(REM) return false;                /* v47 약점 리매치는 20문제 단발 — 이어하기 저장 안 함 */
   if(friendRace()) return false;      /* 친구 대전은 방이 살아 있는 동안만 — 이어하기 저장 안 함 */
   try{
@@ -10678,6 +10777,7 @@ function resetResultCard(){
   set('rLab2',T('res_lab_pen'));
   var rb=$('#rRowBonus'); if(rb) rb.style.display='';
   var rr=$('#rRows'); if(rr) rr.classList.remove('n4');
+  var rsl=$('#rStopsLab'); if(rsl) rsl.textContent=T('res_lab_stops');   /* v48: 자유연습 결과의 LAPS 라벨 원복 */
   var note=$('#rNote'); if(note){ note.classList.remove('on'); note.textContent=''; }
   /* v34: 도전 코드 · 도전장 */
   var rc=$('#rCode'); if(rc) rc.textContent=S.code||'------';
@@ -10708,6 +10808,7 @@ function showResult(repaint){
   resetResultCard();
   var isRem=!!REM;
   if(isRem){ var rchal=$('#rChal'); if(rchal) rchal.style.display='none'; }
+  if(isFree()) return showResultFree(repaint);   /* v48: 자유연습 결과 */
   if(isTime60()) return showResultTime60(repaint);
   var elapsed=S.finalElapsed||S.elapsed;
   var bonus=S.finalBonus||0;
@@ -10770,6 +10871,66 @@ function showResult(repaint){
   renderStudyLink();
   refreshBest();
   if(frOn()||friendRace()) frResultCard(!S.frLost);
+}
+
+
+/* ---------- 결과: 자유연습 (v48) — 시간 제한 없이 달린 연습의 정리 ---------- */
+function weakKindsOfRound(log){
+  var cnt={}, order=[], i, k;
+  for(i=0;i<(log||[]).length;i++){
+    k=(log[i]&&log[i].kind)||'all';
+    if(!cnt[k]){ cnt[k]=0; order.push(k); }
+    cnt[k]+=Math.max(1,(log[i]&&log[i].tries)||1);
+  }
+  order.sort(function(a,b){ return cnt[b]-cnt[a]; });
+  return order;
+}
+function weakKindLabel(k){ return k==='paren'?T('ub_paren'):rematchKindName(k); }
+function showResultFree(repaint){
+  var passed=S.finalGates||S.passed||0, wrongs=S.finalWrongs||S.wrongs||0, elapsed=S.finalElapsed||S.elapsed||0;
+  var laps=Math.floor(passed/10);
+  var rfl=$('#rFlag'); if(rfl) rfl.textContent=courseLabel('free');
+  $('#rTitle').textContent=T('free_end_title');
+  $('#rNet').innerHTML=passed+'<small>'+esc(T('res_t60_unit'))+'</small>';
+  $('#rNetLab').textContent=tf('free_res_net_lab',passed);
+  $('#rLab1').textContent=T('free_lab_solved');
+  $('#rElapsed').textContent=tf('res_t60_gates',passed);
+  $('#rLab2').textContent=T('free_lab_wrong');
+  $('#rPen').textContent=tf('free_wrong_n',wrongs);
+  var rb=$('#rRowBonus'); if(rb) rb.style.display='none';
+  var rr=$('#rRows'); if(rr) rr.classList.add('n4');
+  $('#rCombo').textContent=tf('res_streak',S.bestCombo||0);
+  var rsl=$('#rStopsLab'); if(rsl) rsl.textContent=T('free_lab_lap');
+  $('#rStops').textContent=tf('free_lap_n',laps);
+  var rchal=$('#rChal'); if(rchal) rchal.style.display='none';
+  var nrb=$('#rNewRec'); if(nrb) nrb.classList.remove('on');
+  var un=$('#rUnlock'); if(un){ un.classList.remove('on'); un.innerHTML=''; }
+  var rk=$('#rRank'); if(rk) rk.textContent=T('free_time_lab')+' '+fmtT(elapsed);
+  if(!repaint){ saveLastReview(); setStatMax('combo',S.bestCombo||0); }
+  var note=$('#rNote');
+  if(note){
+    var wk=weakKindsOfRound(S.wrongLog||[]);
+    note.textContent=wrongs?tf('free_note_weak', wk.map(weakKindLabel).join(' · ')):T('free_note_none');
+    note.classList.add('on');
+  }
+  renderReview();
+  renderStudyLink();
+  refreshBest();
+}
+function finishFree(){
+  if(!isFree()) return false;
+  if(document.body.getAttribute('data-screen')==='result') return false;
+  if(S.phase!=='run'&&S.phase!=='count') return false;
+  S.paused=false;
+  var pd=$('#pause'); if(pd) pd.classList.remove('on');
+  document.body.classList.remove('hideQ');
+  S.finalElapsed=S.elapsed||0;
+  S.finalWrongs=S.wrongs||0;
+  S.finalGates=S.passed||0;
+  S.finalCombo=S.bestCombo||0;
+  S.finalPen=0; S.finalBonus=0;
+  showResult(false);
+  return true;
 }
 
 /* 칭호 표시는 화면에서 뺐다(홈·차고·결과 모두) — 계산용 상태만 남겨 둔다 */
@@ -10964,6 +11125,114 @@ function openBoard(){
   var body=$('#boardSheet .shBody'); if(body) body.scrollTop=0;
 }
 
+/* ================================================================
+   v48 📊 단원별 약점 누적 통계 & 한눈에 보는 약점 보드
+   · 문제에 답할 때마다 실제 유형(kind)별 정답/오답과 최근 10문제(0/1)를 쌓는다.
+   · 'all'(전체 랜덤) 행은 모든 유형의 합계이고, 실제 괄호 문제(paren)는 합계에만 센다.
+   · 보드는 약한 순(정답률 낮은 순 → 최근 오답 많은 순)으로 14개 단원을 늘 보여 주고,
+     단원마다 바로 🎯 약점 리매치(20문제) 또는 🖨️ 1장 드릴 PDF로 이어진다.
+   ================================================================ */
+var UNIT_KEY='race.unitStats', UNIT_RECENT=10;
+function loadUnitStats(){
+  var o={};
+  try{ var raw=localStorage.getItem(UNIT_KEY); if(raw){ var j=JSON.parse(raw); if(j&&typeof j==='object') o=j; } }catch(e){}
+  return o;
+}
+function saveUnitStats(o){ try{ localStorage.setItem(UNIT_KEY, JSON.stringify(o)); }catch(e){} }
+function clearUnitStats(){ try{ localStorage.removeItem(UNIT_KEY); }catch(e){} }
+function unitStatId(kind){
+  if(!kind||kind==='paren'||kind==='all') return 'all';
+  for(var i=0;i<PG.KINDS.length;i++) if(PG.KINDS[i].id===kind) return kind;
+  return 'all';
+}
+function recordUnitAnswer(kind, ok){
+  var id=unitStatId(kind), st=loadUnitStats(), now=Date.now();
+  function bump(k){
+    var u=st[k]||{ c:0, w:0, h:'', t:0 };
+    if(ok) u.c=(u.c||0)+1; else u.w=(u.w||0)+1;
+    u.h=String(u.h||'')+(ok?'1':'0'); if(u.h.length>UNIT_RECENT) u.h=u.h.slice(-UNIT_RECENT);
+    u.t=now; st[k]=u;
+  }
+  if(id==='all') bump('all'); else { bump(id); bump('all'); }
+  saveUnitStats(st);
+}
+function unitRecentWrong(u){
+  var h=(u&&u.h)||'', n=0;
+  for(var i=0;i<h.length;i++) if(h.charAt(i)==='0') n++;
+  return n;
+}
+function unitStatRow(id, u){
+  u=u||{};
+  var c=u.c||0, w=u.w||0, n=c+w;
+  return { id:id, c:c, w:w, n:n, acc:n?Math.round(c/n*100):null, rw:unitRecentWrong(u), last:u.t||0 };
+}
+function unitIsWeak(r){
+  if(!r||!r.n) return false;
+  if(r.rw>=2) return true;
+  if(r.n>=3 && r.acc<60) return true;
+  return r.rw>=1 && r.acc<75;
+}
+function unitWeakScore(r){
+  if(!r||!r.n) return 0;
+  return (100-(r.acc||0)) + Math.min(24,r.rw*4) + Math.min(8,r.n*0.15);
+}
+function unitBoardRows(){
+  var st=loadUnitStats(), rows=[], i;
+  for(i=0;i<PG.KINDS.length;i++){
+    var id=PG.KINDS[i].id, row=unitStatRow(id, st[id]); row.ord=i; rows.push(row);
+  }
+  rows.sort(function(a,b){
+    var an=a.n>0, bn=b.n>0;
+    if(an!==bn) return an?-1:1;
+    if(!an) return a.ord-b.ord;
+    if(a.acc!==b.acc) return a.acc-b.acc;
+    if(b.rw!==a.rw) return b.rw-a.rw;
+    if(b.n!==a.n) return b.n-a.n;
+    return a.ord-b.ord;
+  });
+  return rows;
+}
+function unitRematchItems(kind){
+  if(kind!=='all') return [{ kind:kind, tries:1 }];
+  var rows=unitBoardRows(), out=[], i;
+  for(i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r.id==='all'||!r.n) continue;
+    out.push({ kind:r.id, tries:Math.max(1,Math.round(unitWeakScore(r))) });
+    if(out.length>=3) break;
+  }
+  if(out.length) return out;
+  for(i=0;i<PG.KINDS.length;i++) if(PG.KINDS[i].id!=='all') out.push({ kind:PG.KINDS[i].id, tries:1 });
+  return out;
+}
+function renderUnitBoard(){
+  var box=$('#ubList'); if(!box) return;
+  var rows=unitBoardRows(), html='', tot=0, i;
+  for(i=0;i<rows.length;i++) if(rows[i].id!=='all') tot+=rows[i].n;   /* 'all' 합계 행은 중복 합산에서 제외 */
+  var sub=$('#ubSub'); if(sub) sub.textContent=tot?tf('ub_total',tot):T('ub_sub');
+  for(i=0;i<rows.length;i++){
+    var r=rows[i], nm=PG.kindName(r.id), weak=unitIsWeak(r);
+    var tone=(r.acc==null)?'none':(r.acc>=80?'good':(r.acc>=60?'mid':'low'));
+    var bw=(r.acc==null)?0:Math.max(r.acc,4);
+    var meta=r.n?(tf('ub_recent',r.rw)+' · '+tf('ub_tries',r.n)):T('ub_none_row');
+    html+='<div class="ubRow'+(weak?' weak':'')+'" data-kind="'+r.id+'">'
+      +'<div class="ubMain">'
+        +'<b class="ubName">'+esc(nm)+(weak?' <em class="ubTag">'+esc(T('ub_weak'))+'</em>':'')+'</b>'
+        +'<span class="ubBar '+tone+'" aria-hidden="true"><i style="width:'+bw+'%"></i></span>'
+        +'<span class="ubPct">'+(r.acc==null?'—':esc(r.acc+'%'))+'</span>'
+      +'</div>'
+      +'<div class="ubFoot">'
+        +'<span class="ubMeta">'+esc(meta)+'</span>'
+        +'<span class="ubBtns">'
+          +'<button type="button" class="ubBtn ubRe" data-k="'+r.id+'" aria-label="'+esc(tf('ub_rematch_aria',nm))+'">🎯 '+esc(T('ub_rematch'))+'</button>'
+          +'<button type="button" class="ubBtn ubPdf" data-k="'+r.id+'" aria-label="'+esc(tf('ub_drill_aria',nm))+'">🖨️ '+esc(T('ub_drill'))+'</button>'
+        +'</span>'
+      +'</div>'
+    +'</div>';
+  }
+  box.innerHTML=html;
+}
+
 /* ---------- 오답 복습: 최근 레이스 저장본 ---------- */
 var LASTREV='race.lastWrong';
 function saveLastReview(){
@@ -11038,6 +11307,7 @@ function openReview(){
   if(hrb){ hrb.disabled=!items.length; var hlb=$('#hRematchLbl'); if(hlb) hlb.textContent=tf('rematch_n', items.length); }
   fillPdfOpts();
   paintPdfNote(items);
+  renderUnitBoard();   /* v48: 14개 단원 누적 정답률·최근 오답·약점 순 보드 */
   openSheet('reviewSheet');
   var body=$('#reviewSheet .shBody'); if(body) body.scrollTop=0;
 }
@@ -11181,7 +11451,7 @@ function buildHome(){
       b.setAttribute('aria-pressed',CFG.course===co.id?'true':'false');
       b.addEventListener('click',function(){
         CFG.course=co.id; saveCfg('course');
-        if(CFG.course==='time60'&&CFG.pace==='1'){ CFG.pace='0'; saveCfg('pace'); }   /* 타임어택엔 페이스 기준선이 없다 */
+        if((CFG.course==='time60'||CFG.course==='free')&&CFG.pace==='1'){ CFG.pace='0'; saveCfg('pace'); }   /* 타임어택·자유연습엔 페이스 기준선이 없다 */
         buildHome(); renderBoard(); refreshBest();
       },false);
       csc.appendChild(b);
@@ -11218,7 +11488,7 @@ function buildHome(){
   if(ss) ss.textContent=speedName(CFG.speed);
   if(scs) scs.textContent=courseLabel(CFG.course);
   var ru=$('#setupRule');
-  if(ru) ru.innerHTML=T(isTime60()?'rule_t60':'rule_combo');
+  if(ru) ru.innerHTML=T(isFree()?'rule_free':(isTime60()?'rule_t60':'rule_combo'));
   sizeShowcase();
 
   var st=$('#sfxTog');
@@ -14321,7 +14591,7 @@ function goHome(){
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
-  document.body.classList.remove('t60');
+  document.body.classList.remove('t60','free');
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   $('#pause').classList.remove('on');
   clearBanner(); clearConfetti();
@@ -14348,7 +14618,7 @@ function showGateTip(){
   el.classList.remove('out','why');
   setGtMis('');
   var gt=el.querySelector('.gtTxt');
-  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':'gate_tip');
+  if(gt) gt.innerHTML=T(isTime60()?'gate_tip_t60':(isFree()?'gate_tip_free':'gate_tip'));
   el.classList.add('on');
   el.setAttribute('aria-hidden','false');
 }
@@ -14379,12 +14649,14 @@ function setPause(on){
     /* v35: 친구 대전에서는 멈출 수 없다 — 멈추면 나만 손해다 */
     if(friendRace()){ flt(T('fr_pause_no'),'small',0); return; }
     if(S.phase!=='run'||S.paused||S.resumeT>0) return;
-    if((S.pauseCharges||0)<=0){
-      flt(T('flt_pause_locked'),'small',0);
-      Snd.tick(false);
-      return;
+    if(!isFree()){
+      if((S.pauseCharges||0)<=0){
+        flt(T('flt_pause_locked'),'small',0);
+        Snd.tick(false);
+        return;
+      }
+      S.pauseCharges--;
     }
-    S.pauseCharges--;
     S.paused=true;
     $('#pause').classList.add('on');
     document.body.classList.add('hideQ');   /* 문제는 가려서 일시정지로 미리 풀 수 없게 */
@@ -16555,9 +16827,14 @@ var WSP=(function(){
       likeKinds.push(p.kind);
     }
     var likeN=rows.length-wN;
-    var rxList=[], rxSeen={};
-    for(i=0;i<rows.length;i++) if(rows[i].wrong && rows[i].rxText && !rxSeen[rows[i].rxText]){ rxSeen[rows[i].rxText]=1; rxList.push(rows[i].rxText); }
-    var hintW=rxList.length ? ((ko?'오답 핵심 처방: ':'Fix first: ')+rxList.slice(0,2).join(' / ')) : tipFor(kind,ko);
+    var rxList=[], rxSeen={}, hintSeen={}, hintRx=[];
+    for(i=0;i<rows.length;i++) if(rows[i].wrong && rows[i].rxText){
+      /* v48: 유형이 다르면 같은 문구의 처방도 각각 남기고(오답 2건 → 처방 2건), 힌트 줄은 문구 기준으로만 한 번씩 */
+      var rk=(rows[i].kind||'')+'|'+rows[i].rxText;
+      if(!rxSeen[rk]){ rxSeen[rk]=1; rxList.push(rows[i].rxText); }
+      if(!hintSeen[rows[i].rxText]){ hintSeen[rows[i].rxText]=1; hintRx.push(rows[i].rxText); }
+    }
+    var hintW=hintRx.length ? ((ko?'오답 핵심 처방: ':'Fix first: ')+hintRx.slice(0,2).join(' / ')) : tipFor(kind,ko);
     var checks=ko?['내 답을 고치며 다시 풀었어요','스스로 채점했어요','틀린 문제 다시 풀기']:['Redid with correct answers','Checked my work','Redo the wrong ones'];
     var pill=ko?('오답 '+wN+'개 + 닮은 문제 '+likeN+'개'):('Wrong '+wN+' + Similar '+likeN);
     var p1=newPage();
@@ -16779,7 +17056,12 @@ function init(){
   $('#boardBtn').addEventListener('click',function(){ Snd.ensure(); showBoard(); },false);
   $('#reviewBtn').addEventListener('click',function(){ Snd.ensure(); openReview(); },false);
   /* v46: 구몬식 A4 학습지 PDF — 결과·홈 오답 복습에서 바로 저장(다운로드/공유 폴백) */
-  if($('#pdfDrillBtn')) $('#pdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:CFG.kind, level:CFG.level}); },false);
+  if($('#pdfDrillBtn')) $('#pdfDrillBtn').addEventListener('click',function(){
+    Snd.ensure();
+    var dk=CFG.kind;
+    if(isFree()){ var wk=weakKindOfRound(); if(wk) dk=wk; }   /* v48: 자유연습 결과 드릴은 방금 틀린 유형으로 */
+    WSP.action('drill',{kind:dk, level:CFG.level});
+  },false);
   if($('#pdfWrongBtn')) $('#pdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('wrongLog',{kind:CFG.kind, level:CFG.level}); },false);
   if($('#hPdfDrillBtn')) $('#hPdfDrillBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('drill',{kind:PDFOPT.kind||CFG.kind, level:PDFOPT.level||CFG.level}); },false);
   if($('#hPdfWrongBtn')) $('#hPdfWrongBtn').addEventListener('click',function(){ Snd.ensure(); WSP.action('lastReview',{}); },false);
@@ -16795,6 +17077,28 @@ function init(){
     Snd.ensure();
     startRematch(items, (v&&v.level)||CFG.level, (v&&v.kind)||CFG.kind);
   },false);
+  /* v48: 📊 단원별 약점 보드 — 단원마다 바로 🎯 약점 리매치 / 🖨️ 1장 드릴 PDF */
+  (function(){
+    var ub=$('#ubList');
+    if(!ub) return;
+    ub.addEventListener('click',function(e){
+      var b=e.target;
+      while(b&&b!==ub&&b.tagName!=='BUTTON') b=b.parentNode;
+      if(!b||b.tagName!=='BUTTON') return;
+      var k=b.getAttribute('data-k'); if(!k) return;
+      var lv=PDFOPT.level||CFG.level;
+      if(b.classList.contains('ubRe')){
+        Snd.ensure();
+        startRematch(unitRematchItems(k), lv, k);
+      } else if(b.classList.contains('ubPdf')){
+        Snd.ensure();
+        PDFOPT.kind=k; PDFOPT.level=lv;
+        fillPdfOpts();
+        var v=loadLastReview(); paintPdfNote((v&&v.items)||[]);
+        WSP.action('drill',{kind:k, level:lv});
+      }
+    },false);
+  })();
   if($('#pdfKindSel')) $('#pdfKindSel').addEventListener('change',function(){
     PDFOPT.kind=this.value; var v=loadLastReview(); paintPdfNote(v?v.items:[]);
   },false);
@@ -16818,6 +17122,7 @@ function init(){
   },false);
   $('#quitBtn').addEventListener('click',function(){
     if(frLeaveMode()){ frLeaveCard(false); frLeave(); goHome(); return; }
+    if(isFree()){ finishFree(); return; }   /* v48: 자유연습은 연습 끝내기 → 결과(약점 리매치·PDF 연결) */
     setPause(false); goHome();
   },false);
   $('#retryBtn').addEventListener('click',function(){ if(frOn()) frAgain(); else if(REM) startRace({ keepRematch:true }); else startRace(); },false);
@@ -16953,7 +17258,7 @@ function init(){
     ghostMode:function(v){ if(v===undefined) return ghostOn(); CFG.ghost=v?'1':'0'; saveCfg('ghost'); return CFG.ghost; },
     /* ── v34 검수용 ── */
     mode:function(m){ if(m===undefined) return paceOn()?'pace':(ghostOn()?'ghost':'solo'); setMode(m); return paceOn()?'pace':(ghostOn()?'ghost':'solo'); },
-    course:function(id){ if(id===undefined) return CFG.course; if(id!=='50'&&id!=='100'&&id!=='time60') return CFG.course; CFG.course=id; saveCfg('course'); buildHome(); return CFG.course; },
+    course:function(id){ if(id===undefined) return CFG.course; if(id!=='50'&&id!=='100'&&id!=='time60'&&id!=='free') return CFG.course; if(id==='free'&&CFG.pace==='1'){ CFG.pace='0'; saveCfg('pace'); } CFG.course=id; saveCfg('course'); buildHome(); return CFG.course; },
     speedMode:function(s){ if(s===undefined) return CFG.speed; if(!SPEEDS[s]) return CFG.speed; CFG.speed=s; saveCfg('speed'); buildHome(); return CFG.speed; },
     pace:function(){ return { on:paceOn(), target:paceTargetSec(), total:paceTotalSeg(), seg:Math.round(paceSegPerSec()*1000)/1000, kmh:Math.round(paceSegPerSec()*KMH*10)/10, delta:Math.round(paceDeltaSec()*100)/100, live:Math.round((paceLiveSeg()||-1)*10)/10, drawn:window.__ghostDraw||null }; },
     paceSec:function(v){ if(v===undefined) return paceTargetSec(); CFG.paceSec=String(clamp(parseInt(v,10)||300,60,3600)); saveCfg('paceSec'); paintPaceRow(); return paceTargetSec(); },
@@ -17156,6 +17461,47 @@ function init(){
       var el=$('#remChip');
       return { shown:!!(el&&getComputedStyle(el).display!=='none'), text:el?el.textContent:'', body:document.body.classList.contains('rematch') };
     },
+    /* ── v48 검수용: 📊 단원별 약점 보드 · 자유연습 ── */
+    version:function(){ return MG_VER; },
+    courseList:function(){ return COURSES.map(function(c){ return { id:c.id, main:courseMain(c.id), sub:courseSub(c.id), label:courseLabel(c.id) }; }); },
+    unitStats:function(){ return loadUnitStats(); },
+    resetUnitStats:function(){ clearUnitStats(); return true; },
+    unitBoard:function(){
+      var box=$('#ubList'), rows=unitBoardRows(), o=[], i;
+      for(i=0;i<rows.length;i++){
+        var r=rows[i], el=box?box.querySelector('.ubRow[data-kind="'+r.id+'"]'):null;
+        o.push({ id:r.id, name:PG.kindName(r.id), c:r.c, w:r.w, n:r.n, acc:r.acc, rw:r.rw, weak:unitIsWeak(r),
+                 dom:!!el, cls:el?el.className:null,
+                 tag:el&&el.querySelector('.ubTag')?el.querySelector('.ubTag').textContent:null,
+                 pct:el&&el.querySelector('.ubPct')?el.querySelector('.ubPct').textContent:null,
+                 barW:el&&el.querySelector('.ubBar i')?el.querySelector('.ubBar i').style.width:null,
+                 barCls:el&&el.querySelector('.ubBar')?el.querySelector('.ubBar').className:null,
+                 meta:el&&el.querySelector('.ubMeta')?el.querySelector('.ubMeta').textContent:null,
+                 reAria:el&&el.querySelector('.ubRe')?el.querySelector('.ubRe').getAttribute('aria-label'):null,
+                 pdfAria:el&&el.querySelector('.ubPdf')?el.querySelector('.ubPdf').getAttribute('aria-label'):null });
+      }
+      return { rows:o, count:box?box.querySelectorAll('.ubRow').length:0, sub:$('#ubSub')?$('#ubSub').textContent:'',
+               title:$('#ubTitle')?$('#ubTitle').textContent:'', sheetOpen:!!(document.getElementById('reviewSheet')&&document.getElementById('reviewSheet').classList.contains('on')) };
+    },
+    freeInfo:function(){
+      var lc=$('#lapChip');
+      return { active:isFree(), endless:isEndless(), course:CFG.course, passed:S.passed||0, wrongs:S.wrongs||0, pen:S.pen||0,
+               lap:Math.floor((S.passed||0)/10)+1, laps:Math.floor((S.passed||0)/10), diagN:S.diagN||0, lastDiag:S.lastDiag||null,
+               lapChip:$('#lapChipTxt')?$('#lapChipTxt').textContent:'', lapShown:!!(lc&&getComputedStyle(lc).display!=='none'),
+               body:document.body.classList.contains('free'), pauseTitle:(document.querySelector('#pause h3')||{}).textContent||'',
+               quitTxt:$('#quitBtn')?$('#quitBtn').textContent:'', pauseN:$('#pauseN')?$('#pauseN').textContent:'' };
+    },
+    finishFree:function(){ return finishFree(); },
+    freeResult:function(){
+      return { screen:document.body.getAttribute('data-screen'), title:$('#rTitle')?$('#rTitle').textContent:'',
+               flag:$('#rFlag')?$('#rFlag').textContent:'', net:$('#rNet')?$('#rNet').textContent:'',
+               netLab:$('#rNetLab')?$('#rNetLab').textContent:'', note:$('#rNote')?$('#rNote').textContent:'',
+               rank:$('#rRank')?$('#rRank').textContent:'', chalDisp:$('#rChal')?$('#rChal').style.display:'',
+               row1:$('#rLab1')?$('#rLab1').textContent:'', row2:$('#rLab2')?$('#rLab2').textContent:'',
+               stopsLab:$('#rStopsLab')?$('#rStopsLab').textContent:'', stops:$('#rStops')?$('#rStops').textContent:'',
+               hasN4:$('#rRows')?$('#rRows').classList.contains('n4'):false };
+    },
+    uniqueKindsOfRound:function(){ return weakKindsOfRound(S.wrongLog||[]); },
     pdfOpts:function(kind, level){
       if(kind!==undefined) PDFOPT.kind=kind;
       if(level!==undefined) PDFOPT.level=level;
@@ -17167,7 +17513,7 @@ function init(){
     },
     pdfHint:function(kind, ko){ return WSP.tipFor(kind, ko!==undefined?ko:isKR()); },
     pdfRx:function(kind, mis, ko){ return WSP.prescribe(kind, mis, ko!==undefined?ko:isKR()); },
-    setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60') return false; CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
+    setCourse:function(id){ if(id!=='50'&&id!=='100'&&id!=='time60'&&id!=='free') return false; if(id==='free'&&CFG.pace==='1'){ CFG.pace='0'; saveCfg('pace'); } CFG.course=id; saveCfg('course'); buildHome(); renderBoard(); refreshBest(); return CFG.course; },
     setTime:function(sec){ S.timeLeft=Math.max(0,+sec||0); updateHud(true); return S.timeLeft; },
     records:function(){ return loadRecords().map(function(r){ return { k:r._k, course:r.course, kind:r.kind, level:r.level, speed:r.speed, net:r.net, passed:r.passed, wrongs:r.wrongs, date:r.date }; }); },
     cfg:function(){ return CFG; },
