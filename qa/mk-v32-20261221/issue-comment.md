@@ -5,7 +5,7 @@
 ### 배포 대조
 
 - 공개 앱 https://toheartgirl.github.io/happystudy/middle-korean/ — HTML **1,727,618바이트**, SHA-256 `bc4bbca9eb6dbee8e8f079f55ae3faa2f460eed91e1b4b215332ba41977aafd0`, 캐시 **`middle-korean-v32`**(sw `773f5039…`, 4,537바이트)
-- 공개 커밋 `c51ec33`(중학 국어 v32 — `middle-korean/index.html`·`middle-korean/sw.js`·`qa/mk-v32-20261221/`) · `@@QA_COMMIT_SHORT@@`(QA 라이브 결과·README·미니앱 동기화 기록), author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`
+- 공개 커밋 `c51ec33`(중학 국어 v32 — `middle-korean/index.html`·`middle-korean/sw.js`·`qa/mk-v32-20261221/`) · `037f1f8`(QA 라이브 결과·README·미니앱 동기화 기록), author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`
 - 이전 v31: index `ae01926b…` 1,667,398바이트 · sw `61556fae…` `middle-korean-v31` / 백업 `work/backup/20261221-middle-korean-v32/`
 - 로컬=라이브 해시 일치 확인(직접 URL·캐시버스터, 전환 중 v31 해시 7회 관측 후 8회차에 v32).
 - 공개 HTML·화면에 테스트 리모컨(`hj-test-remote`·`__hjTestRemote`·`hjTest`·🧪) **0건**.
@@ -53,7 +53,7 @@
 
 ### 증거
 
-`happystudy` `qa/mk-v32-20261221/` ([@@QA_COMMIT_SHORT@@](https://github.com/toheartgirl/happystudy/tree/@@QA_COMMIT@@/qa/mk-v32-20261221) — README·`build_v32.py`·`build_v32_miniapp.py`·`v32.css`·`v32.js`·`test_v32_*.py`·`run_quota_chunk.py`·`results-{local,live}-v32*.json`·`mini-pulled-v32.html`·PDF 3종·`shots/` 126장).
+`happystudy` `qa/mk-v32-20261221/` ([037f1f8](https://github.com/toheartgirl/happystudy/tree/037f1f85477e858c0c8580c71d92fa0aba6c7caa/qa/mk-v32-20261221) — README·`build_v32.py`·`build_v32_miniapp.py`·`v32.css`·`v32.js`·`test_v32_*.py`·`run_quota_chunk.py`·`results-{local,live}-v32*.json`·`mini-pulled-v32.html`·PDF 3종·`shots/` 126장).
 
 ### 미검증 범위
 

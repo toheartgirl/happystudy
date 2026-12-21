@@ -3,7 +3,7 @@
 - 대상: `middle-korean/index.html` (v32, **1,727,618 B**, SHA-256 `bc4bbca9eb6dbee8e8f079f55ae3faa2f460eed91e1b4b215332ba41977aafd0`), `middle-korean/sw.js` (`middle-korean-v32`, 4,537 B, SHA-256 `773f5039f724c9d618c0527e711f21550a5ca39559726ae6f0784d938f941ff1`)
 - 이전: v31 — index `ae01926b…` 1,667,398 B · sw `61556fae…` `middle-korean-v31`. 백업: `work/backup/20261221-middle-korean-v32/` (v31 index·sw·manifest·webp·icons + `miniapp-pulled-before.html` = v31 미니앱 원문)
 - 공개 배포: https://toheartgirl.github.io/happystudy/middle-korean/ — 공개 커밋 **`c51ec33`**(`middle-korean/index.html`·`middle-korean/sw.js`·`qa/mk-v32-20261221/`만 변경), author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`
-- QA 커밋: `@@QA_COMMIT@@` (라이브 결과·README·미니앱 동기화 기록)
+- QA 커밋: `037f1f85477e858c0c8580c71d92fa0aba6c7caa` (라이브 결과·README·미니앱 동기화 기록)
 
 ## 추가한 학습 기능 (v32)
 
