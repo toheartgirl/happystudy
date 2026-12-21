@@ -97,7 +97,7 @@
 - 스크린샷·PDF 렌더 PNG: `shots/` 126장
 
 ## 이슈 보고
-- https://github.com/toheartgirl/happystudy-dev/issues/6#@@ISSUE_COMMENT@@
+- https://github.com/toheartgirl/happystudy-dev/issues/6#issuecomment-7913442021
 
 ## 미검증 범위
 - 실물 모바일 기기(iOS/Safari·Android Pickle WebView 포함)에서의 PDF 공유 시트·파일 저장은 헤드리스 Chromium의 `<a download>` 다운로드로만 검증했습니다(피클 미니앱의 blob download 공유 시트 규칙에 의존).
