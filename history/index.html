@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>역사 아지트</title>
-<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 120 · 인물·유물·용어·사료 카드 178 · 사료 퀴즈 396문항 · 약점 집중 복습 · 같은 시대 비교 · A4 요약 PDF.">
+<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 120 · 인물·유물·용어·사료 카드 178 · 사료 퀴즈 396문항 · 약점 집중 복습 · 같은 시대 비교 · 시대별 정복률 보드 · 연표↔도감·퀴즈 연결 · A4 요약 PDF.">
 <meta name="theme-color" content="#233550" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0D09" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -696,7 +696,94 @@ button,input{font-family:inherit;letter-spacing:inherit}
 .pdf-done-file i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.4;color:var(--ink-2)}
 .modal .m-tips{margin:0 0 10px;padding-left:16px;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
 .modal .m-tips li{margin-bottom:3px}
-@media (max-width:349px){ .weakpanel .weak-btns{grid-template-columns:minmax(0,1fr)} .cmp-sum{grid-template-columns:1fr} }
+
+/* ══ v1.5: 시대별 정복률 보드 · 연표↔도감 연결 ══ */
+.tile.wide.board{background:linear-gradient(160deg,#FFF9EA 0%,#F5E7C6 100%);border-color:#E2C98F;color:#3E2C10}
+.tile.wide.board small{color:#7A5C25}
+.tile.wide.board .badge{color:#7A5310;background:rgba(169,124,34,.14)}
+@media (prefers-color-scheme: dark){
+  .tile.wide.board{background:linear-gradient(160deg,#2E2717 0%,#241E12 100%);border-color:#4A3D22;color:#F0DCA8}
+  .tile.wide.board small{color:#C4AE7D}
+  .tile.wide.board .badge{color:#F0D69B;background:rgba(240,214,155,.16)}
+}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.mini-back{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.mini-back:active{transform:scale(.98)}
+.board-kick{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.01em}
+.board-title{margin:0 2px;font-family:var(--title);font-weight:400;font-size:23px;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.board-sub{margin:5px 2px 11px;font-size:12px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.board-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.bsum{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 8px;box-shadow:var(--shadow);text-align:center}
+.bsum span{display:block;font-size:9.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsum b{display:block;margin-top:2px;font-family:var(--title);font-weight:400;font-size:20px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bsum b i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:800;color:var(--ink-3);margin-left:1px}
+.bsum.s1 b{color:var(--navy)}
+.bsum.s2 b{color:var(--green)}
+.bsum.s3 b{color:var(--red)}
+.board-ban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:inherit;font-family:inherit;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:11px 12px;margin:0 0 11px;box-shadow:var(--shadow);cursor:default}
+.board-ban.weak{cursor:pointer;border-color:rgba(165,56,42,.4);background:linear-gradient(140deg,var(--card),var(--red-soft))}
+.board-ban.weak:active{transform:scale(.99)}
+.board-ban.ok{border-color:rgba(44,106,86,.35);background:linear-gradient(140deg,var(--card),var(--green-soft))}
+.board-ban.none{background:var(--card-2)}
+.board-ban .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--paper-2);border:1px solid var(--line)}
+.board-ban .tx{flex:1;min-width:0}
+.board-ban .tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.board-ban .tx small{display:block;margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--ink-2)}
+.board-ban .go{flex:none;color:var(--gold);font-size:16px;font-weight:800}
+.btrack{margin-bottom:14px;min-width:0}
+.btrack-head{display:flex;align-items:center;gap:7px;margin:0 2px 7px}
+.btrack-head .ic{font-size:18px;line-height:1}
+.btrack-head b{font-family:var(--title);font-weight:400;font-size:19px;letter-spacing:-.02em}
+.btrack.kr .btrack-head b{color:var(--terra)}
+.btrack.world .btrack-head b{color:var(--navy)}
+.btrack-head .tx{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink-3);text-align:right;line-height:1.3}
+.bcards{display:grid;gap:8px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:11px 12px 11px;min-width:0;border-left:3px solid var(--line)}
+.bcard.kr{border-left-color:var(--terra)}
+.bcard.wd{border-left-color:var(--navy)}
+.bcard.weak{border-color:rgba(165,56,42,.38);border-left-color:var(--red);background:linear-gradient(150deg,var(--card),var(--red-soft))}
+.bcard.master{border-color:rgba(44,106,86,.34);background:linear-gradient(150deg,var(--card),var(--green-soft))}
+.bcard-top{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.bcard-tt{flex:1;min-width:0}
+.bcard-tt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.bcard-tt i{display:block;font-style:normal;font-size:10px;font-weight:750;color:var(--ink-3);letter-spacing:-.01em;margin-top:1px}
+.bmaster{flex:none;font-size:10px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:3px 8px;border:1px solid}
+.bmaster.none{color:var(--ink-3);background:var(--card-2);border-color:var(--line)}
+.bmaster.master{color:var(--green);background:var(--green-soft);border-color:rgba(44,106,86,.3)}
+.bmaster.learn{color:var(--navy);background:var(--navy-soft);border-color:rgba(59,85,120,.3)}
+.bmaster.weak{color:var(--red);background:var(--red-soft);border-color:rgba(165,56,42,.3)}
+.bcard-stat{display:flex;align-items:baseline;gap:7px;margin:7px 1px 4px}
+.bcard-stat b{font-family:var(--title);font-weight:400;font-size:25px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bcard.master .bcard-stat b{color:var(--green)}
+.bcard.learn .bcard-stat b{color:var(--navy)}
+.bcard.weak .bcard-stat b{color:var(--red)}
+.bcard.none .bcard-stat b{color:var(--ink-3)}
+.bcard-stat span{font-size:11px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bbar{height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.bbar i{display:block;height:100%;border-radius:99px;background:var(--ink-3);transition:width .3s ease}
+.bbar.master i{background:linear-gradient(90deg,#5FA58B,var(--green))}
+.bbar.learn i{background:linear-gradient(90deg,#7E9DBF,var(--navy))}
+.bbar.weak i{background:linear-gradient(90deg,#D98472,var(--red))}
+.bcard-acts{display:grid;grid-template-columns:1.15fr 1fr .78fr;gap:6px;margin:9px 0 0}
+.bact{display:flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:7px 5px;border:0;border-radius:12px;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.25;text-align:center;white-space:nowrap}
+.bact:active{transform:scale(.97)}
+.bact.quiz{background:linear-gradient(178deg,#233550,#182538);color:#F6EFDD;box-shadow:0 8px 14px -10px rgba(20,30,45,.85)}
+.bact.cmp{background:var(--gold-soft);color:var(--ink);border:1.5px solid rgba(169,124,34,.4)}
+.bact.pdf{background:var(--card-2);color:var(--ink-2);border:1.5px solid var(--line)}
+.board-legend{margin:12px 2px 0;font-size:10.5px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
+.board-legend b{color:var(--ink-2);font-weight:800}
+/* 퀴즈 상단 돌아가기 · 시트 관련 도감 · 연표 동시대 바 */
+.qback{display:inline-flex;align-items:center;min-height:36px;margin:0 0 8px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--gold-2);background:var(--card);color:var(--gold);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em}
+.qback:active{transform:scale(.98)}
+.sh-sec .h .hint{margin-left:auto;font-size:10px;font-weight:750;color:var(--ink-3);letter-spacing:0}
+.rdict-links{margin-top:0;padding-top:0;border-top:0}
+.rdict-links .exlink{min-height:36px;font-size:11.5px;padding:7px 11px}
+.near-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.near-acts .exlink{min-height:38px;font-size:11.5px;padding:7px 11px}
+.cmpjump.quiz{background:#233550;color:#F6EFDD}
+.weakpanel .wbtn.board{grid-column:1/-1;background:var(--card-2);color:var(--ink);border:1.5px solid rgba(169,124,34,.4)}
+@media (max-width:349px){ .weakpanel .weak-btns{grid-template-columns:minmax(0,1fr)} .cmp-sum{grid-template-columns:1fr} .bcard-acts{grid-template-columns:1fr 1fr} .bact.quiz{grid-column:1/-1} .bact{white-space:normal} }
+@media (prefers-reduced-motion:reduce){ .bbar i{transition:none} }
 </style>
 </head>
 <body>
@@ -769,6 +856,11 @@ button,input{font-family:inherit;letter-spacing:inherit}
           <span class="e">🗺️</span>
           <span class="tx"><b>한국사 · 세계사 나란히 연표</b><small>같은 시간축에 놓고 동시대 흐름을 비교해요</small></span>
           <span class="badge">핵심</span>
+        </button>
+        <button type="button" class="tile wide board" id="homeBoardTile" data-go="board">
+          <span class="e">📊</span>
+          <span class="tx"><b>시대별 정복률 보드</b><small id="boardTileSub">한국사·세계사 6시대 누적 정답률 한눈에</small></span>
+          <span class="badge" id="boardTileBadge">NEW</span>
         </button>
         <button type="button" class="tile" data-go="explore"><span class="e">🧭</span><span class="badge" id="flowBadge">4편</span><b>시대 탐험</b><small>시대별 사건 + 흐름 애니메이션</small></button>
         <button type="button" class="tile terra" data-go="quiz"><span class="e">🎯</span><b>퀴즈</b><small>4지선다 · 사료 · 오답노트</small></button>
@@ -861,6 +953,20 @@ button,input{font-family:inherit;letter-spacing:inherit}
       <div id="wrongBody"></div>
     </section>
 
+    <!-- 📊 v1.5: 시대별 정복률 & 약점 보드 -->
+    <section class="screen" id="sc-board" aria-label="시대별 정복률 보드" hidden>
+      <div class="board-top">
+        <button type="button" class="mini-back" id="boardBack">← 홈</button>
+        <span class="board-kick">📊 학습 현황</span>
+      </div>
+      <h2 class="board-title">시대별 정복률 보드</h2>
+      <p class="board-sub">한국사(선사~현대)와 세계사 6시대의 퀴즈 누적 정답률이에요. 약점 시대로 남은 곳은 한 번에 눌러 집중 복습하거나, 같은 시대 비교 요약·A4 요약 퀴즈 PDF로 바로 이어요.</p>
+      <div class="board-sum" id="boardSum" role="group" aria-label="전체 학습 요약"></div>
+      <div id="boardBanner"></div>
+      <div id="boardBody"></div>
+      <p class="board-legend">🏆 <b>정복</b> = 5문제 이상 · 정답률 85% 이상 · 남은 오답 없음<br>🎯 <b>약점</b> = 남은 오답이 있거나 정답률 70% 미만 · 📘 <b>학습 중</b> = 그 밖의 기록 · ⬜ <b>시작 전</b> = 아직 기록 없음<br>※ 4지선다·사료·사료 추리·순서 문제의 응답이 시대별로 쌓여요. 스피드 연대기는 연표 게임이라 제외했어요.</p>
+    </section>
+
   </div>
 </main>
 
@@ -948,7 +1054,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
   var S = {
     v: 1, level: 'elem', solved: {}, streakBest: 0,
     best: { mc: 0, speed: 0, reason: 0, order: 0 },
-    wrong: [], seen: {}, tab: 'home', weakSolved: 0
+    wrong: [], seen: {}, tab: 'home', weakSolved: 0,
+    eraStat: {}
   };
 
   function load() {
@@ -969,6 +1076,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
       });
       if (o.seen && typeof o.seen === 'object') S.seen = o.seen;
       if (typeof o.weakSolved === 'number') S.weakSolved = o.weakSolved;
+      if (o.eraStat && typeof o.eraStat === 'object') {
+        for (var ek in o.eraStat) {
+          var es = o.eraStat[ek];
+          if (es && typeof es.n === 'number' && typeof es.ok === 'number' && es.n > 0) {
+            S.eraStat[ek] = { n: es.n, ok: Math.max(0, Math.min(es.n, es.ok)) };
+          }
+        }
+      }
     } catch (e) {}
   }
   var saveTimer = 0;
@@ -997,6 +1112,91 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
   function eraOf(key) {
     for (var i = 0; i < ERAS.length; i++) if (ERAS[i].key === key) return ERAS[i];
+    return null;
+  }
+
+  /* ── v1.5: 시대별 정복률 보드 · 누적 통계 ─────────────────── */
+  function eraStatOf(track, eraKey) {
+    var s = S.eraStat[track + '|' + eraKey];
+    return { n: (s && s.n) || 0, ok: (s && s.ok) || 0 };
+  }
+  function statPctOf(st) { return st.n ? Math.round(st.ok / st.n * 100) : 0; }
+  function bumpEraStat(attr, ok) {
+    if (!attr || !attr.track || !attr.eraKey) return;
+    var k = attr.track + '|' + attr.eraKey;
+    var s = S.eraStat[k] || (S.eraStat[k] = { n: 0, ok: 0 });
+    s.n += 1; if (ok) s.ok += 1;
+    save();
+  }
+  /* 순서 맞추기(세트) 문제 → 시대 속성: 연도 다수결 시대 + 제목·매칭 사건 트랙 */
+  function orderEraAttr(q) {
+    var items = (q && q.items) || [];
+    if (!items.length) return null;
+    var eras = {}, tc = {};
+    items.forEach(function (it) {
+      var y = it.year;
+      if (typeof y === 'number') {
+        for (var i = 0; i < ERAS.length; i++) {
+          if (y >= ERAS[i].from && y < ERAS[i].to) { eras[ERAS[i].key] = (eras[ERAS[i].key] || 0) + 1; break; }
+        }
+      }
+      var m = null;
+      ALL.forEach(function (e) {
+        if (!m && e.title && it.t && (it.t.indexOf(e.title) >= 0 || e.title.indexOf(it.t) >= 0)) m = e;
+      });
+      if (m) tc[m.track] = (tc[m.track] || 0) + 1;
+    });
+    var eraKey = null, best = 0;
+    Object.keys(eras).forEach(function (k) { if (eras[k] > best) { best = eras[k]; eraKey = k; } });
+    if (!eraKey) return null;
+    var track = null, tb = 0;
+    Object.keys(tc).forEach(function (k) { if (tc[k] > tb) { tb = tc[k]; track = k; } });
+    if (!track) {
+      var hay = (q.title || '') + ' ' + items.map(function (x) { return x.t || ''; }).join(' ');
+      track = /유럽|세계|로마|그리스|프랑스|미국|산업 ?혁명|르네상스|냉전|대전/.test(hay) ? 'world' : 'kr';
+    }
+    return { track: track, eraKey: eraKey };
+  }
+  var Q_ERA = null;
+  function buildQEra() {
+    if (Q_ERA) return;
+    Q_ERA = {};
+    ALL.forEach(function (e) {
+      (e.quiz || []).forEach(function (q) { if (q.id) Q_ERA[q.id] = { track: e.track, eraKey: e.eraKey }; });
+    });
+    ((H.quizSets && H.quizSets.reason) || []).forEach(function (q) {
+      var ev = guessEventForText([q.title || '', (q.clues || []).join(' '), (q.options || []).join(' '), q.explain || ''].join(' '));
+      if (ev) Q_ERA[q.id] = { track: ev.track, eraKey: ev.eraKey };
+    });
+    ((H.quizSets && H.quizSets.order) || []).forEach(function (q) {
+      var a = orderEraAttr(q);
+      if (a) Q_ERA[q.id] = a;
+    });
+  }
+  function eraAttrForQ(q, ev) {
+    if (ev && ev.track && ev.eraKey) return { track: ev.track, eraKey: ev.eraKey };
+    if (!q) return null;
+    if (Q_ERA && q.id && Q_ERA[q.id]) return Q_ERA[q.id];
+    return null;
+  }
+  function eventOfQuizObj(q) {
+    for (var i = 0; i < ALL.length; i++) {
+      if ((ALL[i].quiz || []).indexOf(q) >= 0) return ALL[i];
+    }
+    return null;
+  }
+  function wrongEraAttr(w) {
+    if (!w) return null;
+    if (w.track && w.eraKey) return { track: w.track, eraKey: w.eraKey };
+    if (w.ev && BY_ID[w.ev]) return { track: BY_ID[w.ev].track, eraKey: BY_ID[w.ev].eraKey };
+    if (w.ev2 && BY_ID[w.ev2]) return { track: BY_ID[w.ev2].track, eraKey: BY_ID[w.ev2].eraKey };
+    if (Q_ERA) {
+      if (Q_ERA[w.id]) return Q_ERA[w.id];
+      var qid = String(w.id || '');
+      if (w.type === 'reason' && qid.indexOf('rz-') === 0) qid = qid.slice(3);
+      if (w.type === 'order' && qid.indexOf('od-') === 0) qid = qid.slice(3);
+      if (Q_ERA[qid]) return Q_ERA[qid];
+    }
     return null;
   }
 
@@ -1065,6 +1265,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       id: o.id, type: o.type || 'mc', q: o.q || o.title || '',
       chosen: o.chosen || '', right: o.right || '', explain: o.explain || '',
       ev: o.ev || '', ev2: o.ev2 || '',
+      track: o.track || (prev && prev.track) || '', eraKey: o.eraKey || (prev && prev.eraKey) || '',
       tries: prev ? oldTries + 1 : 1, at: Date.now()
     });
     S.wrong = list.slice(0, 80);
@@ -1081,6 +1282,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (wc) wc.textContent = n ? n + '문제' : '';
     var wt = $('#wrongTileN');
     if (wt) wt.textContent = n ? String(n) : '0';
+    if (typeof paintBoardEntry === 'function') paintBoardEntry();
   }
 
   /* ── 홈 ───────────────────────────────────────────────────── */
@@ -1089,6 +1291,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (s) s.innerHTML = solvedCount() + '<i>개</i>';
     if (k) k.innerHTML = S.streakBest + '<i>연속</i>';
     paintWrongBadge();
+    if (typeof paintBoardEntry === 'function') paintBoardEntry();
   }
   function paintLevel() {
     $$('.lvbtn').forEach(function (b) {
@@ -1145,7 +1348,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   }
 
   /* ── 탭 이동 + 폰 뒤로가기 ─────────────────────────────────── */
-  var TABS = ['home', 'timeline', 'explore', 'quiz', 'dict', 'wrong'];
+  var TABS = ['home', 'timeline', 'explore', 'quiz', 'dict', 'wrong', 'board'];
   function go(tab, opt) {
     if (TABS.indexOf(tab) < 0) tab = 'home';
     S.tab = tab;
@@ -1163,8 +1366,11 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (tab === 'explore') renderExplore();
     if (tab === 'dict') renderDict();
     if (tab === 'wrong') renderWrong();
+    if (tab === 'board') renderBoard();
     var st = $('#stage');
     if (st) st.scrollTop = 0;
+    if (typeof stopSpeedTimer === 'function') stopSpeedTimer();
+    if (typeof paintBoardEntry === 'function') paintBoardEntry();
     save();
     __navSync();
   }
@@ -1277,7 +1483,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
               esc(shortYear(p.year)) + ' ' + esc(p.title) + '</button>';
           }).join('')
         : '<span>이 시대에 비교할 사건이 아직 없어요</span>') +
-      '<button type="button" class="cmpjump" data-compare="' + esc(ev.eraKey) + '">⇄ 시대 비교 카드</button>';
+      '<button type="button" class="cmpjump" data-compare="' + esc(ev.eraKey) + '">⇄ 시대 비교 카드</button>' +
+      '<button type="button" class="cmpjump quiz" data-era-quiz="' + esc(ev.track) + '|' + esc(ev.eraKey) + '">🎯 이 시대 퀴즈</button>';
   }
 
   /* ── 시대 탐험 ─────────────────────────────────────────────── */
@@ -1345,6 +1552,53 @@ button,input{font-family:inherit;letter-spacing:inherit}
   /* ── 시트 ─────────────────────────────────────────────────── */
   var sheetOpen = false;
   var sheetCtx = null;
+  var sheetHist = [];
+
+  function sheetCtxLabel(ctx) {
+    if (!ctx) return '';
+    if (ctx.k === 'event' && BY_ID[ctx.id]) return BY_ID[ctx.id].title + ' 설명';
+    if (ctx.k === 'dict' && DICT_BY_ID[ctx.id]) return DICT_BY_ID[ctx.id].name;
+    if (ctx.k === 'compare') { var e = eraOf(ctx.id); return (e ? e.label : '시대') + ' 비교'; }
+    if (ctx.k === 'flow') { var f = FLOWS.filter(function (x) { return x.id === ctx.id; })[0]; return f ? f.title : '흐름'; }
+    return '';
+  }
+  function krRo(s) {
+    if (!s) return s;
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return s + '로';
+    return s + (((c - 0xAC00) % 28) ? '으로' : '로');
+  }
+  function paintSheetBack() {
+    var sb = $('#sheetBack');
+    if (!sb) return;
+    var quizOn = S.tab === 'quiz' && quizPlay() && !quizPlay().hidden;
+    if (sheetHist.length) {
+      sb.hidden = false;
+      sb.textContent = '← ' + krRo(sheetCtxLabel(sheetHist[sheetHist.length - 1]));
+    } else if (quizOn) {
+      sb.hidden = false;
+      sb.textContent = '← 풀던 문제로';
+    } else {
+      sb.hidden = true;
+    }
+  }
+  function sheetShow(ctx, html, replace) {
+    if (sheetOpen && sheetCtx && !replace && !(sheetCtx.k === ctx.k && sheetCtx.id === ctx.id)) sheetHist.push(sheetCtx);
+    sheetCtx = ctx;
+    openSheet(html);
+  }
+  function sheetPop() {
+    if (!sheetHist.length) { closeSheet(); return; }
+    var prev = sheetHist.pop();
+    sheetOpen = false;
+    if (prev.k === 'event' && BY_ID[prev.id]) eventSheet(BY_ID[prev.id], true);
+    else if (prev.k === 'dict' && DICT_BY_ID[prev.id]) dictSheet(DICT_BY_ID[prev.id], true);
+    else if (prev.k === 'compare') compareSheet(prev.id, true);
+    else if (prev.k === 'flow') {
+      var f = FLOWS.filter(function (x) { return x.id === prev.id; })[0];
+      if (f) flowSheet(f, true); else closeSheet();
+    } else closeSheet();
+  }
 
   function openSheet(html) {
     var sh = $('#sheet'), body = $('#sheetBody');
@@ -1353,8 +1607,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     sh.classList.add('on');
     sh.setAttribute('aria-hidden', 'false');
     sheetOpen = true;
-    var sb = $('#sheetBack');
-    if (sb) sb.hidden = !(S.tab === 'quiz' && quizPlay() && !quizPlay().hidden);
+    paintSheetBack();
     $('.pn', sh).scrollTop = 0;
     __navSync();
   }
@@ -1364,6 +1617,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     sh.classList.remove('on');
     sh.setAttribute('aria-hidden', 'true');
     sheetOpen = false;
+    sheetHist = [];
     if (!skipNav) __navSync();
   }
 
@@ -1375,7 +1629,15 @@ button,input{font-family:inherit;letter-spacing:inherit}
     }).slice(0, n || 3);
   }
 
-  /* ── v1.4: 오답 → 관련 도감 카드 찾기 ─────────────────────── */
+  /* ── v1.4: 오답 → 관련 도감 카드 찾기 (v1.5: 흔한 낱말 태그 가중치 낮춤) ── */
+  var DICT_TAG_FREQ = null;
+  function dictTagFreq() {
+    if (DICT_TAG_FREQ) return DICT_TAG_FREQ;
+    var f = {};
+    DICT.forEach(function (d) { (d.tags || []).forEach(function (t) { f[t] = (f[t] || 0) + 1; }); });
+    DICT_TAG_FREQ = f;
+    return f;
+  }
   function relatedDictForEvent(ev, n) {
     if (!ev) return [];
     var kws = (ev.keywords || []).slice();
@@ -1384,24 +1646,43 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var hay = [ev.hook || '', ev.story || '', ev.examPoint || '', ev.trivia || '',
       ev.sourceQuote ? ((ev.sourceQuote.quote || '') + ' ' + (ev.sourceQuote.read || '')) : ''].join(' ');
     ['elem', 'mid', 'csat'].forEach(function (k) { if (L[k]) hay += ' ' + (L[k].story || '') + ' ' + (L[k].point || ''); });
+    var freq = dictTagFreq();
     var scored = [];
     DICT.forEach(function (d) {
       if (d.track !== ev.track) return;
       var sc = 0;
       (d.tags || []).forEach(function (t) {
-        if (!t) return;
-        if (kws.indexOf(t) >= 0) sc += 3;
-        else if (title.indexOf(t) >= 0) sc += 2;
-        else if (hay.indexOf(t) >= 0) sc += 1;
+        if (!t || t.length < 2) return;
+        var f = freq[t] || 1;
+        if (kws.indexOf(t) >= 0) sc += 3.5;
+        else if (title.indexOf(t) >= 0 && f <= 4) sc += 2;
+        else if (hay.indexOf(t) >= 0 && f <= 2) sc += 1;
       });
       if (d.name) {
         if (title.indexOf(d.name) >= 0 || kws.some(function (k) { return d.name.indexOf(k) >= 0 || k.indexOf(d.name) >= 0; })) sc += 4;
-        else if (hay.indexOf(d.name) >= 0) sc += 1;
+        else if (hay.indexOf(d.name) >= 0) sc += 1.5;
       }
-      if (sc >= 2) scored.push({ d: d, sc: sc });
+      if (sc >= 3.5) scored.push({ d: d, sc: sc });
     });
     scored.sort(function (a, b) { return b.sc - a.sc; });
     return scored.slice(0, n || 3).map(function (x) { return x.d; });
+  }
+
+  /* 도감 → 관련 사건: 태그 직접 일치 + (v1.5) 사건→도감 연결의 역방향 포함 */
+  function relatedEventsForDict(d, n) {
+    var scored = [];
+    ALL.forEach(function (e) {
+      if (e.track !== d.track) return;
+      var sc = 0;
+      (d.tags || []).forEach(function (t) {
+        if (t && ((e.keywords || []).indexOf(t) >= 0 || (e.title || '').indexOf(t) >= 0)) sc += 3;
+      });
+      if (d.name && ((e.title || '').indexOf(d.name) >= 0 || (e.keywords || []).some(function (k) { return k && (d.name.indexOf(k) >= 0 || k.indexOf(d.name) >= 0); }))) sc += 4;
+      if (sc < 3 && relatedDictForEvent(e, 3).some(function (x) { return x.id === d.id; })) sc += 2;
+      if (sc > 0) scored.push({ e: e, sc: sc });
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, n || 3).map(function (x) { return x.e; });
   }
 
   function guessEventForText(text) {
@@ -1430,7 +1711,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   }
 
   /* ── v1.4: 같은 시대 나란히 비교 시트 ────────────────────── */
-  function compareSheet(eraKey) {
+  function compareSheet(eraKey, replace) {
     var era = eraOf(eraKey);
     if (!era) return;
     var C = H.compare || [], c = null;
@@ -1465,12 +1746,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
       '<div class="sh-actions">' +
         '<button type="button" class="btn primary" data-compare-explore="' + esc(eraKey) + '">🧭 이 시대 사건 보기</button>' +
         '<button type="button" class="btn ghost" data-pdf-era="' + esc(eraKey) + '">🖨️ 이 시대 요약 PDF</button>' +
+      '</div>' +
+      '<div class="sh-actions" style="margin-top:6px">' +
+        '<button type="button" class="btn ghost" data-era-quiz="all|' + esc(eraKey) + '">🎯 이 시대 퀴즈 풀기 (한국사·세계사)</button>' +
       '</div>';
-    sheetCtx = { k: 'compare', id: eraKey };
-    openSheet(html);
+    sheetShow({ k: 'compare', id: eraKey }, html, !!replace);
   }
 
-  function eventSheet(ev) {
+  function eventSheet(ev, replace) {
     var lv = S.level;
     var lvl = ev.levels && ev.levels[lv] ? ev.levels[lv] : null;
     var story = lvl && lvl.story ? lvl.story : (ev.story || ev.levels.elem.story);
@@ -1494,6 +1777,15 @@ button,input{font-family:inherit;letter-spacing:inherit}
         '<span class="f">— ' + esc(ev.sourceQuote.from) + '</span>' +
         '<div class="r">' + esc(ev.sourceQuote.read) + '</div></div></div>' : '') +
       (ev.trivia ? '<div class="sh-sec"><div class="h">💡 흥미로운 비화</div><div class="trivia"><span aria-hidden="true">✨</span><span class="t">' + esc(ev.trivia) + '</span></div></div>' : '') +
+      (function () {
+        var rd = relatedDictForEvent(ev, 3);
+        if (!rd.length) return '';
+        return '<div class="sh-sec"><div class="h">📚 관련 도감 카드 <span class="hint">열어 보고 여기로 돌아와요</span></div>' +
+          '<div class="exlinks rdict-links">' + rd.map(function (d) {
+            var ic = d.kind === 'person' ? '👤 ' : d.kind === 'relic' ? '🏺 ' : d.kind === 'source' ? '📜 ' : '💬 ';
+            return '<button type="button" class="exlink" data-dict="' + esc(d.id) + '">' + ic + esc(d.name) + '</button>';
+          }).join('') + '</div></div>';
+      })() +
       '<div class="sh-sec near"><div class="h">⇄ 동시대 ' + (ev.track === 'kr' ? '세계' : '한국') + '사</div>' +
         nearEvents(ev, 3).map(function (p) {
           return '<button type="button" class="nr" data-ev="' + esc(p.id) + '">' +
@@ -1501,20 +1793,22 @@ button,input{font-family:inherit;letter-spacing:inherit}
             '<span class="t">' + esc(p.title) + '</span>' +
             '<span class="d">' + Math.abs(p.year - ev.year) + '년 차</span></button>';
         }).join('') +
+        '<div class="near-acts">' +
+          '<button type="button" class="exlink" data-compare="' + esc(ev.eraKey) + '">⇄ ' + esc(ev.era) + ' 비교 카드</button>' +
+          '<button type="button" class="exlink" data-era-quiz="' + esc(ev.track) + '|' + esc(ev.eraKey) + '">🎯 ' + esc(ev.era) + ' 퀴즈</button>' +
+        '</div>' +
       '</div>' +
       '<div class="sh-actions">' +
         '<button type="button" class="btn primary" data-qev="' + esc(ev.id) + '">이 사건 퀴즈 풀기</button>' +
         '<button type="button" class="btn ghost" id="sheetTimeline">연표에서 보기</button>' +
       '</div>';
-    sheetCtx = { k: 'event', id: ev.id };
-    openSheet(html);
+    sheetShow({ k: 'event', id: ev.id }, html, !!replace);
     S.seen[ev.id] = 1; save();
   }
 
-  function dictSheet(d) {
-    sheetCtx = { k: 'dict', id: d.id };
+  function dictSheet(d, replace) {
     var desc = d.desc && d.desc[S.level] ? d.desc[S.level] : d.desc.mid;
-    openSheet('<div class="sh-eyebrow"><span class="tr ' + (d.track === 'kr' ? 'kr' : 'wd') + '">' +
+    var html = '<div class="sh-eyebrow"><span class="tr ' + (d.track === 'kr' ? 'kr' : 'wd') + '">' +
       trackName(d.track) + ' · ' + esc(KINDS[d.kind] || '자료') + '</span>' +
       '<span class="yr">' + esc(d.sub) + '</span></div>' +
       '<h2 class="sh-title" id="sheetTitle">' + esc(d.name) + '</h2>' +
@@ -1529,13 +1823,15 @@ button,input{font-family:inherit;letter-spacing:inherit}
         '<p class="q">“' + esc(d.quote) + '”</p>' +
         '<span class="f">— ' + esc(d.from || '') + '</span>' +
         (d.read ? '<div class="r">' + esc(d.read) + '</div>' : '') + '</div></div>' : '') +
-      '<div class="sh-sec near"><div class="h">🔗 관련 사건</div>' +
-        ALL.filter(function (e) { return e.track === d.track && (d.tags || []).some(function (t) { return (e.keywords || []).indexOf(t) >= 0 || e.title.indexOf(t) >= 0; }); })
-          .slice(0, 3).map(function (e) {
-            return '<button type="button" class="nr" data-ev="' + esc(e.id) + '">' +
-              '<span class="y">' + esc(shortYear(e.year)) + '</span><span class="t">' + esc(e.title) + '</span></button>';
-          }).join('') || '<p style="font-size:12px;color:var(--ink-3)">관련 사건을 찾지 못했어요.</p>' +
-      '</div>');
+      '<div class="sh-sec near"><div class="h">🔗 관련 사건 <span class="hint">누르면 사건 설명으로 넘어가요</span></div>' +
+        (relatedEventsForDict(d, 3).map(function (e) {
+          return '<button type="button" class="nr" data-ev="' + esc(e.id) + '">' +
+            '<span class="y">' + esc(shortYear(e.year)) + '</span><span class="t">' + esc(e.title) + '</span></button>';
+        }).join('') || '<p style="font-size:12px;color:var(--ink-3)">관련 사건을 찾지 못했어요.</p>') +
+      '</div>' +
+      (d.eraKey ? '<div class="sh-actions" style="margin-top:0">' +
+        '<button type="button" class="btn ghost" data-compare="' + esc(d.eraKey) + '">⇄ 이 시대 비교 카드</button></div>' : '');
+    sheetShow({ k: 'dict', id: d.id }, html, !!replace);
   }
 
   /* ── 도감 ─────────────────────────────────────────────────── */
@@ -1607,6 +1903,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       '<div class="weak-btns">' +
         '<button type="button" class="wbtn quiz" id="wrongRetry">🎯 약점만 다시 풀기<em>' + n + '</em></button>' +
         '<button type="button" class="wbtn pdf" id="weakPdfBtn">🖨️ 약점 복습지 PDF (A4 2쪽)</button>' +
+        '<button type="button" class="wbtn board" id="weakBoardBtn">📊 시대별 정복률 보드 보기</button>' +
       '</div></div>';
     body.innerHTML = panel +
       '<p style="margin:0 2px 10px;font-size:11.5px;color:var(--ink-3)">틀린 문제를 다시 읽고, 연결된 사건·도감 카드로 확인해 보세요.</p>' +
@@ -1632,6 +1929,126 @@ button,input{font-family:inherit;letter-spacing:inherit}
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button type="button" class="btn ghost" id="wrongClear">오답노트 비우기</button>' +
       '<button type="button" class="btn primary" id="wrongRetry2">🎯 약점만 다시 풀기</button></div>';
+  }
+
+  /* ── v1.5: 시대별 정복률 & 약점 한눈에 보기 보드 ─────────── */
+  var BOARD_TRACKS = [{ key: 'kr', name: '한국사', ic: '🏺' }, { key: 'world', name: '세계사', ic: '🌍' }];
+
+  function eraComboStats(track, eraKey) {
+    var st = eraStatOf(track, eraKey);
+    var wrongN = 0;
+    S.wrong.forEach(function (w) {
+      var a = wrongEraAttr(w);
+      if (a && a.track === track && a.eraKey === eraKey) wrongN++;
+    });
+    var pct = statPctOf(st);
+    var mt;
+    if (!st.n && !wrongN) mt = { key: 'none', label: '시작 전' };
+    else if (wrongN > 0 || (st.n > 0 && pct < 70)) mt = { key: 'weak', label: '약점' };
+    else if (st.n >= 5 && pct >= 85) mt = { key: 'master', label: '정복' };
+    else mt = { key: 'learn', label: '학습 중' };
+    return { track: track, eraKey: eraKey, n: st.n, ok: st.ok, pct: pct, wrongN: wrongN, mt: mt };
+  }
+
+  function boardSummary() {
+    var n = 0, ok = 0, weakN = 0, weakList = [];
+    BOARD_TRACKS.forEach(function (tr) {
+      ERAS.forEach(function (era) {
+        var c = eraComboStats(tr.key, era.key);
+        n += c.n; ok += c.ok;
+        if (c.mt.key === 'weak') { weakN++; weakList.push(c); }
+      });
+    });
+    weakList.sort(function (a, b) {
+      var ap = a.n ? a.pct : -1, bp = b.n ? b.pct : -1;
+      if (ap !== bp) return ap - bp;
+      return b.wrongN - a.wrongN;
+    });
+    return { n: n, ok: ok, pct: n ? Math.round(ok / n * 100) : 0, weakN: weakN, weakList: weakList };
+  }
+
+  function paintBoardEntry() {
+    var sub = $('#boardTileSub'), badge = $('#boardTileBadge');
+    if (!sub) return;
+    var s = boardSummary();
+    if (s.n) {
+      sub.textContent = '누적 ' + s.n + '문제 · 정답률 ' + s.pct + '%' + (s.weakN ? ' · 약점 ' + s.weakN + '시대' : ' · 약점 0');
+      if (badge) badge.textContent = s.weakN ? '약점 ' + s.weakN : '정복 중';
+    } else {
+      sub.textContent = '한국사·세계사 6시대 누적 정답률 한눈에';
+      if (badge) badge.textContent = 'NEW';
+    }
+  }
+
+  function boardEraCard(track, era) {
+    var c = eraComboStats(track, era.key);
+    var val = c.n ? c.pct + '%' : '—';
+    var sub = c.n ? ('정답 ' + c.ok + '/' + c.n + ' · 오답 ' + c.wrongN + '개') : (c.wrongN ? '남은 오답 ' + c.wrongN + '개' : '아직 기록 없음');
+    return '<div class="bcard ' + c.mt.key + ' ' + (track === 'kr' ? 'kr' : 'wd') + '" data-board-era="' + esc(era.key) + '" data-board-track="' + track + '">' +
+      '<div class="bcard-top">' +
+        '<div class="bcard-tt"><b>' + esc(era.label) + '</b><i>' + esc(rangeLabel(era)) + '</i></div>' +
+        '<span class="bmaster ' + c.mt.key + '">' + c.mt.label + '</span>' +
+      '</div>' +
+      '<div class="bcard-stat"><b>' + val + '</b><span>' + esc(sub) + '</span></div>' +
+      '<div class="bbar ' + c.mt.key + '" aria-hidden="true"><i style="width:' + (c.n ? c.pct : 0) + '%"></i></div>' +
+      '<div class="bcard-acts">' +
+        '<button type="button" class="bact quiz" data-board-focus="' + track + '|' + esc(era.key) + '">🎯 집중 복습</button>' +
+        '<button type="button" class="bact cmp" data-board-compare="' + esc(era.key) + '">⇄ 비교 요약</button>' +
+        '<button type="button" class="bact pdf" data-board-pdf="' + esc(era.key) + '">🖨️ PDF</button>' +
+      '</div></div>';
+  }
+
+  function renderBoard() {
+    paintBoardEntry();
+    var box = $('#boardBody'), sum = $('#boardSum'), ban = $('#boardBanner');
+    if (!box) return;
+    var s = boardSummary();
+    if (sum) sum.innerHTML =
+      '<div class="bsum s1"><span>누적 푼 문제</span><b>' + s.n + '<i>문제</i></b></div>' +
+      '<div class="bsum s2"><span>전체 정답률</span><b>' + (s.n ? s.pct + '<i>%</i>' : '—') + '</b></div>' +
+      '<div class="bsum s3"><span>약점 시대</span><b>' + ((s.n || s.weakN) ? s.weakN + '<i>곳</i>' : '—') + '</b></div>';
+    if (ban) {
+      if (s.weakList.length) {
+        var w = s.weakList[0], tr = w.track === 'kr' ? '한국사' : '세계사', eo = eraOf(w.eraKey);
+        ban.innerHTML = '<button type="button" class="board-ban weak" data-board-focus="' + w.track + '|' + w.eraKey + '">' +
+          '<span class="ic" aria-hidden="true">🎯</span><span class="tx"><b>지금 가장 약한 시대 — ' + tr + ' ' + esc(eo ? eo.label : '') + '</b>' +
+          '<small>' + (w.n ? '정답률 ' + w.pct + '% (' + w.ok + '/' + w.n + ')' : '기록 없음') +
+          (w.wrongN ? ' · 남은 오답 ' + w.wrongN + '개' : '') + ' — 눌러서 바로 집중 복습</small></span><span class="go" aria-hidden="true">›</span></button>';
+      } else if (s.n) {
+        ban.innerHTML = '<div class="board-ban ok"><span class="ic" aria-hidden="true">🏆</span><span class="tx"><b>약점 시대로 남은 곳이 없어요!</b>' +
+          '<small>누적 ' + s.n + '문제 · 정답률 ' + s.pct + '% — 약한 시대가 생기면 여기에 먼저 알려 줄게요</small></span></div>';
+      } else {
+        ban.innerHTML = '<div class="board-ban none"><span class="ic" aria-hidden="true">📊</span><span class="tx"><b>아직 기록이 없어요</b>' +
+          '<small>퀴즈를 풀면 한국사·세계사 시대별 정답률이 여기에 쌓여요</small></span></div>';
+      }
+    }
+    box.innerHTML = BOARD_TRACKS.map(function (tr) {
+      var cs = ERAS.map(function (era) { return eraComboStats(tr.key, era.key); });
+      var n = 0, ok = 0, weak = 0;
+      cs.forEach(function (c) { n += c.n; ok += c.ok; if (c.mt.key === 'weak') weak++; });
+      return '<section class="btrack ' + tr.key + '" aria-label="' + tr.name + ' 시대별 정복률">' +
+        '<div class="btrack-head"><span class="ic" aria-hidden="true">' + tr.ic + '</span><b>' + tr.name + '</b>' +
+        '<span class="tx">' + (n ? '누적 ' + n + '문제 · 정답률 ' + Math.round(ok / n * 100) + '%' : '아직 기록 없음') +
+        (weak ? ' · 🎯 약점 ' + weak : '') + '</span></div>' +
+        '<div class="bcards">' + ERAS.map(function (era) { return boardEraCard(tr.key, era); }).join('') + '</div></section>';
+    }).join('');
+    var stage = $('#stage'); if (stage) stage.scrollTop = 0;
+  }
+
+  function wrongsInEra(track, eraKey) {
+    return S.wrong.filter(function (w) {
+      var a = wrongEraAttr(w);
+      return a && a.track === track && a.eraKey === eraKey;
+    });
+  }
+
+  function focusEra(track, eraKey) {
+    var wrongs = wrongsInEra(track, eraKey);
+    if (wrongs.length) {
+      startWeakReview({ track: track, eraKey: eraKey, board: true });
+      return;
+    }
+    startEraQuiz(track, eraKey, { back: { type: 'board' } });
   }
 /* ══════════════════════════════════════════════════════════════
    🏛️ 역사 아지트 — 퀴즈 4종 + 흐름 애니메이션 (3/4)
@@ -1676,7 +2093,21 @@ button,input{font-family:inherit;letter-spacing:inherit}
   }
 
   /* ── 1. 4지선다 · 사료 ────────────────────────────────────── */
-  var MC = { list: [], i: 0, score: 0, answered: false, evId: '', mode: 'mc', solvedNow: 0 };
+  var MC = { list: [], i: 0, score: 0, answered: false, evId: '', mode: 'mc', solvedNow: 0, eraKey: '', track: '', label: '', back: null };
+
+  function eraShortName(eraKey) {
+    var eo = eraOf(eraKey);
+    return eo ? (eo.short || eo.label) : '시대';
+  }
+  function quizBackHTML() {
+    if (!MC.back) return '';
+    var lab = '';
+    if (MC.back.type === 'event' && BY_ID[MC.back.id]) lab = BY_ID[MC.back.id].title + ' 설명으로';
+    else if (MC.back.type === 'board') lab = '시대별 정복률 보드로';
+    else if (MC.back.type === 'timeline') lab = '연표로';
+    if (!lab) return '';
+    return '<button type="button" class="qback" id="quizBack">← ' + esc(lab) + '</button>';
+  }
 
   /* ── v1.4: 약점 집중 복습 ─────────────────────────────────── */
   function findQuizById(id) {
@@ -1764,6 +2195,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
       seen[w.id] = 1;
       it.wrongId = w.id;
       it.wrong = w;
+      it.attr = wrongEraAttr(w);
       out.push(it);
     });
     /* 4지선다형을 앞에, 2지선다(스피드)를 뒤에 */
@@ -1771,22 +2203,70 @@ button,input{font-family:inherit;letter-spacing:inherit}
     return out;
   }
 
-  function startWeakReview() {
+  function startWeakReview(filter) {
     var pool = buildWeakItems();
+    if (filter && (filter.track || filter.eraKey)) {
+      pool = pool.filter(function (it) {
+        var a = (it.ev && it.ev.track && it.ev.eraKey) ? { track: it.ev.track, eraKey: it.ev.eraKey } : (it.attr || eraAttrForQ(it.q, null));
+        if (!a) return false;
+        if (filter.track && a.track !== filter.track) return false;
+        if (filter.eraKey && a.eraKey !== filter.eraKey) return false;
+        return true;
+      });
+    }
     if (!pool.length) { toast('다시 풀 약점 문제를 찾지 못했어요'); return; }
     MC.mode = 'weak';
     MC.evId = '';
+    MC.eraKey = (filter && filter.eraKey) || '';
+    MC.track = (filter && filter.track) || '';
+    MC.label = MC.eraKey ? (eraShortName(MC.eraKey) + ' 약점 복습' + (MC.track ? ' · ' + trackName(MC.track) : '')) : '약점 복습';
+    MC.back = (filter && filter.board) ? { type: 'board' } : null;
     MC.list = pool.slice(0, 10);
     MC.i = 0; MC.score = 0; MC.solvedNow = 0; MC.answered = false;
     go('quiz', { keepQuiz: true });
     renderMC();
   }
 
-  function startMC(eventId) {
-    MC.mode = 'mc';
-    MC.evId = eventId || '';
+  function eraPool(track, eraKey) {
+    var out = [];
+    ALL.forEach(function (e) {
+      if (eraKey && e.eraKey !== eraKey) return;
+      if (track && track !== 'all' && e.track !== track) return;
+      (e.quiz || []).forEach(function (q) {
+        if (q.type === 'order') return;
+        out.push({ q: q, ev: e });
+      });
+    });
+    return out;
+  }
+
+  function startEraQuiz(trackKey, eraKey, opts) {
+    opts = opts || {};
+    var pool = eraPool(trackKey, eraKey).filter(function (it) { return it.q.level === S.level; });
+    if (pool.length < 3) pool = eraPool(trackKey, eraKey);
+    if (!pool.length) { toast('이 시대에는 풀 문제가 아직 없어요'); return; }
+    MC.mode = 'era';
+    MC.evId = '';
+    MC.eraKey = eraKey || '';
+    MC.track = trackKey || 'all';
+    MC.label = '';
+    MC.back = opts.back || { type: 'board' };
+    MC.list = shuffle(pool).slice(0, 8);
+    MC.i = 0; MC.score = 0; MC.solvedNow = 0; MC.answered = false;
+    go('quiz', { keepQuiz: true });
+    renderMC();
+  }
+
+  function startMC(eventId, opts) {
+    opts = opts || {};
     var pool = mcPool(S.level, eventId);
     if (!pool.length) { toast('이 난이도의 문제가 아직 없어요'); return; }
+    MC.mode = 'mc';
+    MC.evId = eventId || '';
+    MC.eraKey = '';
+    MC.track = '';
+    MC.label = '';
+    MC.back = opts.back || (eventId ? { type: 'event', id: eventId } : null);
     MC.list = shuffle(pool).slice(0, eventId ? 8 : 10);
     MC.i = 0; MC.score = 0; MC.solvedNow = 0; MC.answered = false;
     go('quiz', { keepQuiz: true });
@@ -1798,9 +2278,13 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (!item) { renderMCResult(); return; }
     var q = item.q;
     var isWeak = MC.mode === 'weak';
+    var isEra = MC.mode === 'era';
     var pct = Math.round((MC.i / MC.list.length) * 100);
-    var html = '<div class="qcard">' +
-      '<div class="qtop"><span class="lvl">' + (isWeak ? '🎯 약점 복습' : LV[q.level].emoji + ' ' + LV[q.level].label) + '</span>' +
+    var lvlLabel = isWeak ? ('🎯 ' + (MC.label || '약점 복습'))
+      : isEra ? ('🎯 ' + eraShortName(MC.eraKey) + ' 집중 복습' + (MC.track && MC.track !== 'all' ? ' · ' + trackName(MC.track) : ''))
+      : (LV[q.level].emoji + ' ' + LV[q.level].label);
+    var html = quizBackHTML() + '<div class="qcard">' +
+      '<div class="qtop"><span class="lvl">' + lvlLabel + '</span>' +
       '<span class="cnt">' + (MC.i + 1) + ' / ' + MC.list.length + '</span></div>' +
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       (q.box ? '<div class="qbox"><p class="qq">“' + esc(q.box.quote) + '”</p><span class="src">— ' + esc(q.box.from) + '</span></div>' : '') +
@@ -1833,6 +2317,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var item = MC.list[MC.i], q = item.q, ev = item.ev;
     var ok = k === q.a;
     var isWeak = MC.mode === 'weak';
+    var attr = q.type === 'speed' ? null : (eraAttrForQ(q, ev) || item.attr || (item.wrong ? wrongEraAttr(item.wrong) : null) || null);
     $$('#mcOpts .opt').forEach(function (b) {
       var kk = parseInt(b.getAttribute('data-k'), 10);
       b.disabled = true;
@@ -1857,16 +2342,19 @@ button,input{font-family:inherit;letter-spacing:inherit}
             w.chosen = q.options[k];
             w.right = q.options[q.a];
             w.at = Date.now();
+            if (attr && !w.eraKey) { w.track = w.track || attr.track; w.eraKey = w.eraKey || attr.eraKey; }
           }
         });
         save();
       } else {
         addWrong({
           id: q.id, type: q.type, q: q.q, ev: ev ? ev.id : '',
-          chosen: q.options[k], right: q.options[q.a], explain: q.explain
+          chosen: q.options[k], right: q.options[q.a], explain: q.explain,
+          track: attr ? attr.track : '', eraKey: attr ? attr.eraKey : ''
         });
       }
     }
+    bumpEraStat(attr, ok);
     var ex = $('#mcExplain');
     if (ex) {
       ex.hidden = false;
@@ -1884,24 +2372,62 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var best = Math.max(S.best.mc, pct);
     S.best.mc = best; S.streakBest = Math.max(S.streakBest, MC.score); save();
     var isWeak = MC.mode === 'weak';
+    var isEra = MC.mode === 'era';
+    var eraN = eraShortName(MC.eraKey);
+    var backBoard = !!(MC.back && MC.back.type === 'board');
+    var remaining = S.wrong;
+    if (isWeak && MC.eraKey) {
+      remaining = S.wrong.filter(function (w) {
+        var a = wrongEraAttr(w);
+        return a && a.eraKey === MC.eraKey && (!MC.track || a.track === MC.track);
+      });
+    }
     var msg = isWeak
       ? (MC.solvedNow >= n ? '틀린 문제를 모두 해결했어요! 🎉' : MC.solvedNow > 0 ? '약점 ' + MC.solvedNow + '개를 해결했어요. 남은 약점은 오답노트에서 또 풀어요.' : '아직 약점이 남았어요. 해설의 사건·도감 카드를 읽고 다시 도전!')
-      : (pct >= 90 ? '한능검 합격권 실력이에요!' : pct >= 70 ? '좋아요. 틀린 문제만 다시 보면 완벽!' : pct >= 40 ? '절반 넘게 왔어요. 오답노트부터 볼까요?' : '괜찮아요. 사건을 한 번 더 읽고 다시 도전!');
+      : isEra
+        ? (pct >= 90 ? eraN + ' 시대를 정복할 실력이에요! 정복률 보드에 바로 반영돼요.' : pct >= 70 ? '좋아요. 틀린 문제만 다시 보면 ' + eraN + ' 시대 정복!' : '괜찮아요. 이 시대 사건을 한 번 더 읽고 다시 도전!')
+        : (pct >= 90 ? '한능검 합격권 실력이에요!' : pct >= 70 ? '좋아요. 틀린 문제만 다시 보면 완벽!' : pct >= 40 ? '절반 넘게 왔어요. 오답노트부터 볼까요?' : '괜찮아요. 사건을 한 번 더 읽고 다시 도전!');
+    var h3 = isWeak ? (MC.solvedNow >= n ? '약점 해결 완료!' : MC.solvedNow + '개 약점 해결')
+      : isEra ? (pct >= 90 ? '이 시대 정복 각!' : pct >= 70 ? '거의 다 왔어요' : '한 번 더 다져요')
+        : pct + '점';
+    var row = '';
+    if (isWeak && remaining.length) {
+      row = '<button type="button" class="btn primary" id="mcWeakAgain" style="max-width:170px">남은 약점 다시 풀기</button>' +
+        (backBoard
+          ? '<button type="button" class="btn ghost" id="mcBoard" style="max-width:150px">정복률 보드로</button>'
+          : '<button type="button" class="btn ghost" id="mcToWrong" style="max-width:150px">오답노트로</button>');
+    } else if (isWeak) {
+      row = (backBoard
+          ? '<button type="button" class="btn primary" id="mcBoard" style="max-width:150px">정복률 보드로</button>'
+          : '<button type="button" class="btn primary" id="mcToWrong" style="max-width:150px">오답노트로</button>') +
+        '<button type="button" class="btn ghost" id="mcAgain" style="max-width:150px">다시 풀기</button>';
+    } else if (isEra) {
+      row = '<button type="button" class="btn primary" id="mcAgain" style="max-width:150px">다시 풀기</button>' +
+        '<button type="button" class="btn ghost" id="mcBoard" style="max-width:150px">정복률 보드로</button>';
+    } else {
+      row = '<button type="button" class="btn primary" id="mcAgain" style="max-width:150px">다시 풀기</button>' +
+        '<button type="button" class="btn ghost" id="mcToWrong" style="max-width:150px">오답노트</button>';
+    }
     enterPlay('<div class="qcard"><div class="result">' +
       '<div class="big">' + MC.score + '<span style="font-size:20px;color:var(--ink-3)"> / ' + n + '</span></div>' +
-      '<h3>' + (isWeak ? (MC.solvedNow >= n ? '약점 해결 완료!' : MC.solvedNow + '개 약점 해결') : pct + '점') + '</h3><p>' + msg + '</p>' +
-      '<div class="row">' +
-        (isWeak && S.wrong.length
-          ? '<button type="button" class="btn primary" id="mcWeakAgain" style="max-width:170px">남은 약점 다시 풀기</button>'
-          : '<button type="button" class="btn primary" id="mcAgain" style="max-width:150px">다시 풀기</button>') +
-      '<button type="button" class="btn ghost" id="mcToWrong" style="max-width:150px">' + (isWeak ? '오답노트로' : '오답노트') + '</button></div>' +
-      (isWeak ? '' : '<p style="margin-top:14px;font-size:11.5px;color:var(--ink-3)">최고 기록 ' + best + '점</p>') +
+      '<h3>' + h3 + '</h3><p>' + msg + '</p>' +
+      '<div class="row">' + row + '</div>' +
+      (isWeak || isEra ? '' : '<p style="margin-top:14px;font-size:11.5px;color:var(--ink-3)">최고 기록 ' + best + '점</p>') +
       '</div></div>');
     var again = $('#mcAgain');
-    if (again) again.addEventListener('click', function () { startMC(MC.evId); });
+    if (again) again.addEventListener('click', function () {
+      if (MC.mode === 'era') startEraQuiz(MC.track, MC.eraKey, { back: MC.back });
+      else if (MC.mode === 'weak') startWeakReview(MC.eraKey ? { track: MC.track, eraKey: MC.eraKey, board: backBoard } : undefined);
+      else startMC(MC.evId, { back: MC.back });
+    });
     var wagain = $('#mcWeakAgain');
-    if (wagain) wagain.addEventListener('click', startWeakReview);
-    $('#mcToWrong').addEventListener('click', function () { go('wrong'); });
+    if (wagain) wagain.addEventListener('click', function () {
+      startWeakReview(MC.eraKey ? { track: MC.track, eraKey: MC.eraKey, board: backBoard } : undefined);
+    });
+    var toWrong = $('#mcToWrong');
+    if (toWrong) toWrong.addEventListener('click', function () { go('wrong'); });
+    var toBoard = $('#mcBoard');
+    if (toBoard) toBoard.addEventListener('click', function () { leavePlay(); go('board'); });
     paintStats();
   }
 
@@ -2005,7 +2531,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
         q: '먼저 일어난 사건: ' + q.early.title + ' vs ' + q.late.title,
         chosen: pick < 0 ? '시간 초과' : (pick === 0 ? q.early.title : q.late.title),
         right: q.early.title,
-        explain: q.early.title + '(' + q.early.yearText + ') → ' + q.late.title + '(' + q.late.yearText + ')'
+        explain: q.early.title + '(' + q.early.yearText + ') → ' + q.late.title + '(' + q.late.yearText + ')',
+        track: q.early.track, eraKey: q.early.eraKey
       });
     }
     paintStats();
@@ -2101,20 +2628,23 @@ button,input{font-family:inherit;letter-spacing:inherit}
       if (kk === q.a) b.classList.add('right');
       else if (kk === k) b.classList.add('wrong');
     });
+    var rzText = [q.title || '', (q.clues || []).join(' '), q.options.join(' '), q.explain || ''].join(' ');
+    var rzEv = guessEventForText(rzText);
+    var rzAttr = eraAttrForQ(q, rzEv) || null;
     if (ok) { RZ.score++; markSolved('rz-' + q.id); }
     else {
-      var rzEv = guessEventForText([q.title || '', (q.clues || []).join(' '), q.options.join(' '), q.explain || ''].join(' '));
       addWrong({
         id: 'rz-' + q.id, type: 'reason', q: q.title,
         ev: rzEv ? rzEv.id : '',
-        chosen: q.options[k], right: q.options[q.a], explain: q.explain
+        chosen: q.options[k], right: q.options[q.a], explain: q.explain,
+        track: rzAttr ? rzAttr.track : '', eraKey: rzAttr ? rzAttr.eraKey : ''
       });
     }
+    bumpEraStat(rzAttr, ok);
     var ex = $('#rzExplain');
     if (ex) {
       ex.hidden = false;
-      var rzEv2 = ok ? null : guessEventForText([q.title || '', (q.clues || []).join(' '), q.options.join(' '), q.explain || ''].join(' '));
-      ex.innerHTML = '<b>' + (ok ? '✅ 정답!' : '❌ 아쉬워요') + '</b> ' + esc(q.explain) + relatedLinksHTML(rzEv2);
+      ex.innerHTML = '<b>' + (ok ? '✅ 정답!' : '❌ 아쉬워요') + '</b> ' + esc(q.explain) + relatedLinksHTML(ok ? null : rzEv);
     }
     var nx = $('#rzNext');
     if (nx) nx.hidden = false;
@@ -2213,13 +2743,18 @@ button,input{font-family:inherit;letter-spacing:inherit}
       .sort(function (a, b) { return a.year - b.year; }).map(function (o) { return o.idx; });
     var ok = truth.every(function (idx, k) { return OD.chosen[k] === idx; });
     $$('#odPool .poolbtn').forEach(function (b) { b.disabled = true; });
+    var qEv = eventOfQuizObj(q);
+    var qAttr = qEv ? { track: qEv.track, eraKey: qEv.eraKey } : ((q.id && Q_ERA && Q_ERA[q.id]) || orderEraAttr(q) || null);
     if (ok) { OD.score++; markSolved('od-' + (q.id || q.title)); }
     else addWrong({
       id: 'od-' + (q.id || q.title), type: 'order', q: q.title || '순서 맞추기',
+      ev: qEv ? qEv.id : '',
       chosen: OD.chosen.map(function (i2) { return q.items[i2].t; }).join(' → '),
       right: truth.map(function (i2) { return q.items[i2].t; }).join(' → '),
-      explain: q.explain
+      explain: q.explain,
+      track: qAttr ? qAttr.track : '', eraKey: qAttr ? qAttr.eraKey : ''
     });
+    bumpEraStat(qAttr, ok);
     var ex = $('#odExplain');
     if (ex) {
       ex.hidden = false;
@@ -2285,6 +2820,10 @@ button,input{font-family:inherit;letter-spacing:inherit}
       warm.innerHTML += '<button type="button" class="evrow" data-go="wrong" style="margin-top:9px">' +
         '<span class="dot" style="background:var(--terra)" aria-hidden="true"></span>' +
         '<span class="tx"><b>오답노트 ' + S.wrong.length + '문제</b><small>틀린 문제만 모아 다시 풀기</small></span>' +
+        '<span class="go" aria-hidden="true">›</span></button>';
+      warm.innerHTML += '<button type="button" class="evrow" data-go="board" style="margin-top:7px">' +
+        '<span class="dot" style="background:var(--gold)" aria-hidden="true"></span>' +
+        '<span class="tx"><b>시대별 정복률 보드</b><small>한국사·세계사 6시대 정답률과 약점 시대</small></span>' +
         '<span class="go" aria-hidden="true">›</span></button>';
     }
   }
@@ -3135,11 +3674,10 @@ function bindPdfUi() {
     return s;
   }
 
-  function flowSheet(f) {
-    sheetCtx = { k: 'flow', id: f.id };
+  function flowSheet(f, replace) {
     flowState = { f: f, step: 0 };
     var stage = f.kind === 'industry' ? industrySVG() : balanceSVG(f);
-    openSheet(
+    sheetShow({ k: 'flow', id: f.id },
       '<div class="sh-eyebrow"><span class="tr ' + (f.track === 'kr' ? 'kr' : 'wd') + '">' + trackName(f.track) + ' 흐름</span>' +
       '<span class="yr">애니메이션</span></div>' +
       '<h2 class="sh-title" id="sheetTitle">' + esc(f.title) + '</h2>' +
@@ -3150,7 +3688,8 @@ function bindPdfUi() {
         f.steps.map(function (s2, i) { return '<button type="button" class="flowdot" data-step="' + i + '" aria-label="' + esc(s2.label) + '"></button>'; }).join('') +
       '</div><button type="button" class="flowbtn ghost" id="flowPrev">‹</button>' +
       '<button type="button" class="flowbtn" id="flowPlay">▶ 재생</button></div>' +
-      '<p style="margin:12px 2px 0;font-size:11.5px;color:var(--ink-3);line-height:1.6">' + esc(f.hint || '') + '</p>'
+      '<p style="margin:12px 2px 0;font-size:11.5px;color:var(--ink-3);line-height:1.6">' + esc(f.hint || '') + '</p>',
+      !!replace
     );
     $$('#flowDots .flowdot').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -3229,6 +3768,7 @@ function bindPdfUi() {
     renderDict();
     renderQuizLobby();
     renderWrong();
+    renderBoard();
   }
 
   function routeGo(key) {
@@ -3237,6 +3777,7 @@ function bindPdfUi() {
     if (key === 'dict') { go('dict'); return; }
     if (key === 'quiz') { go('quiz'); return; }
     if (key === 'wrong') { go('wrong'); return; }
+    if (key === 'board') { go('board'); return; }
     if (key === 'speed') { go('quiz', { keepQuiz: true }); startSpeed(); return; }
     if (key === 'reason') { go('quiz', { keepQuiz: true }); startReason(); return; }
     if (key === 'order') { go('quiz', { keepQuiz: true }); startOrder(); return; }
@@ -3254,6 +3795,48 @@ function bindPdfUi() {
     var t = ev.target;
     if (!t || !t.closest) return;
     var b;
+
+    if (t.closest('#quizBack')) {
+      ev.preventDefault();
+      if (!MC.back) return;
+      if (MC.back.type === 'event' && BY_ID[MC.back.id]) openEventById(MC.back.id);
+      else if (MC.back.type === 'board') { leavePlay(); go('board'); }
+      else if (MC.back.type === 'timeline') {
+        leavePlay(); go('timeline');
+        setTimeout(function () {
+          var el = tlSel && $('.tlcard[data-ev="' + tlSel + '"]');
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+        }, 80);
+      }
+      return;
+    }
+
+    b = t.closest('[data-era-quiz]');
+    if (b) {
+      ev.preventDefault();
+      var eq = b.getAttribute('data-era-quiz').split('|');
+      var eqBack = S.tab === 'timeline' ? { type: 'timeline' } : (S.tab === 'board' ? { type: 'board' } : null);
+      closeSheet(true);
+      startEraQuiz(eq[0], eq[1], { back: eqBack });
+      return;
+    }
+
+    b = t.closest('[data-board-focus]');
+    if (b) {
+      ev.preventDefault();
+      var bf = b.getAttribute('data-board-focus').split('|');
+      focusEra(bf[0], bf[1]);
+      return;
+    }
+
+    b = t.closest('[data-board-compare]');
+    if (b) { ev.preventDefault(); compareSheet(b.getAttribute('data-board-compare')); return; }
+
+    b = t.closest('[data-board-pdf]');
+    if (b) { ev.preventDefault(); openPdfModal(b.getAttribute('data-board-pdf')); return; }
+
+    if (t.closest('#boardBack')) { ev.preventDefault(); go('home'); return; }
+    if (t.closest('#weakBoardBtn')) { ev.preventDefault(); go('board'); return; }
 
     b = t.closest('[data-compare]');
     if (b) { ev.preventDefault(); compareSheet(b.getAttribute('data-compare')); return; }
@@ -3295,7 +3878,7 @@ function bindPdfUi() {
 
     if (t.closest('#sheetBack')) {
       ev.preventDefault();
-      closeSheet();
+      if (sheetHist.length) sheetPop(); else closeSheet();
       return;
     }
 
@@ -3309,7 +3892,7 @@ function bindPdfUi() {
     if (b) { ev.preventDefault(); var f = FLOWS.filter(function (x) { return x.id === b.getAttribute('data-flow'); })[0]; if (f) flowSheet(f); return; }
 
     b = t.closest('[data-qev]');
-    if (b) { ev.preventDefault(); var qid = b.getAttribute('data-qev'); closeSheet(true); startMC(qid); return; }
+    if (b) { ev.preventDefault(); var qid = b.getAttribute('data-qev'); closeSheet(true); startMC(qid, { back: { type: 'event', id: qid } }); return; }
 
     b = t.closest('[data-lv]');
     if (b) {
@@ -3317,8 +3900,8 @@ function bindPdfUi() {
       setLevel(b.getAttribute('data-lv'));
       var sh = $('#sheet');
       if (sh && sh.classList.contains('on') && sheetCtx) {
-        if (sheetCtx.k === 'event' && BY_ID[sheetCtx.id]) eventSheet(BY_ID[sheetCtx.id]);
-        else if (sheetCtx.k === 'dict' && DICT_BY_ID[sheetCtx.id]) dictSheet(DICT_BY_ID[sheetCtx.id]);
+        if (sheetCtx.k === 'event' && BY_ID[sheetCtx.id]) eventSheet(BY_ID[sheetCtx.id], true);
+        else if (sheetCtx.k === 'dict' && DICT_BY_ID[sheetCtx.id]) dictSheet(DICT_BY_ID[sheetCtx.id], true);
       }
       return;
     }
@@ -3536,6 +4119,7 @@ function bindPdfUi() {
 
   /* ── 시작 ───────────────────────────────────────────────── */
   function boot() {
+    buildQEra();
     paintLevel();
     paintToday();
     paintStats();
@@ -3556,6 +4140,12 @@ function bindPdfUi() {
         startMC: startMC, startSpeed: startSpeed, startReason: startReason, startOrder: startOrder,
         startWeak: startWeakReview, weakItems: buildWeakItems, lookupWrong: lookupWrongQuestion,
         compareSheet: compareSheet, relatedDict: relatedDictForEvent, relatedLinks: relatedLinksHTML, guessEvent: guessEventForText,
+        startEraQuiz: startEraQuiz, eraPool: eraPool, focusEra: focusEra, wrongsInEra: wrongsInEra,
+        boardSummary: boardSummary, eraComboStats: eraComboStats, wrongEraAttr: wrongEraAttr, buildQEra: buildQEra,
+        eraAttrForQ: eraAttrForQ, orderEraAttr: orderEraAttr, qEra: function () { return Q_ERA; }, save: save,
+        mcList: function () { return MC.list.map(function (x) { return { id: x.q.id, type: x.q.type, lv: x.q.level, ev: x.ev ? x.ev.id : '', track: x.ev ? x.ev.track : '', era: x.ev ? x.ev.eraKey : '' }; }); },
+        dictSheet: dictSheet, sheetHist: function () { return sheetHist.slice(); }, sheetCtx: function () { return sheetCtx; },
+        mcBack: function () { return MC.back; }, mcMode: function () { return MC.mode; },
         pdf: HISTPDF, openPdf: openPdfModal, closePdf: function () { closePdfModal(); closePdfDone(); },
         flowSheet: flowSheet, eventSheet: eventSheet, quizPool: mcPool,
         openSheet: openSheet, closeSheet: closeSheet,
@@ -3577,6 +4167,7 @@ function bindPdfUi() {
         go: go, setLevel: setLevel, openEvent: openEventById,
         startMC: startMC, startSpeed: startSpeed, startReason: startReason, startOrder: startOrder,
         startWeak: startWeakReview, compareSheet: compareSheet, openPdf: openPdfModal,
+        startEraQuiz: startEraQuiz, focusEra: focusEra,
         flowSheet: flowSheet, addWrong: addWrong, markSolved: markSolved,
         reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
       };

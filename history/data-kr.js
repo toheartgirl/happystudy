@@ -6,9 +6,9 @@
    ═══════════════════════════════════════════════════════════════ */
 window.HIST = window.HIST || {};
 window.HIST.meta = {
-  version: 'v1.4',
+  version: 'v1.5',
   updated: '2026-12-21',
-  note: '한국사·세계사 사건/인물·유물·용어·사료 카드/퀴즈를 담는 데이터 파일(v1.4). index.html이 읽어서 그립니다.'
+  note: '한국사·세계사 사건/인물·유물·용어·사료 카드/퀴즈를 담는 데이터 파일(v1.5). index.html이 읽어서 그립니다.'
 };
 window.HIST.eras = [
   { key: 'b1', label: '선사 · 고대 문명', short: '선사·고대', from: -5000, to: 300 },
