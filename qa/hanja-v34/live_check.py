@@ -205,6 +205,7 @@ with sync_playwright() as p:
 
 
     # ================= v34 신규 검수 라이브 확인 =================
+    pg.evaluate('() => window.__hanjaApp.loadStrokeAll()'); pg.wait_for_timeout(1600)
     print('\n=== v34 라이브: R33-01 사자성어 100개 400칸 ===', flush=True)
     v34idi = pg.evaluate("""() => { const A = window.__hanjaApp; A.setTab('idiom'); const cards = [...document.querySelectorAll('#iList .icard')];
       let bad = 0, miss = 0, pos = 0, totalCells = 0; const sample = {};
@@ -291,7 +292,8 @@ with sync_playwright() as p:
     pg2.evaluate("() => window.__hanjaApp.openTrain('exam')"); pg2.wait_for_timeout(200)
     for sel in ['[data-extab="hsk"]', '[data-exmode="ibt"]', '[data-exlv="3"]', '[data-exprac="real"]', '#exGo']:
         pg2.locator(sel).first.tap(); pg2.wait_for_timeout(150)
-    pg2.locator('[data-xo="2"]').first.tap(); pg2.wait_for_timeout(200)
+    pg2.locator('[data-xo="2"]').first.tap(); pg2.wait_for_timeout(150)
+    pg2.locator('#exNext').first.tap(); pg2.wait_for_timeout(200)
     pg3 = c2.new_page(); pg3.set_default_timeout(15000)
     pg3.on('console', lambda m: errs2.append(m.text) if m.type == 'error' else None)
     pg3.goto(LIVE + '?v=34q', wait_until='load', timeout=60000); pg3.wait_for_timeout(900)

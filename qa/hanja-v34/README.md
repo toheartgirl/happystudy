@@ -69,4 +69,12 @@ kind: qa-evidence
 - `v34-layout-390x844-exam.png` · `v34-layout-844x390-exam.png`
 - `v34-A-*` ~ `v34-P-*` — v33 회귀 173건 증거 · `V3-offline-v34.png` · `V4-open-tab-bar-exam.png`
 
-## 4. 라이브·미니앱 (배포 후 기록)
+## 4. 라이브·미니앱
+- 작업 후 커밋: `toheartgirl/happystudy` main `133b5ca6cac44c47185df0c80b874b0c16f94bc4` (코드+로컬 QA) · 라이브 QA 증거(`results-live-v34.json`·`logs/live-v34.log`·`shots/live-v34-*.png`) — 작성자·커미터 `toheartgirl <367353236+toheartgirl@users.noreply.github.com>` · 라이브 `https://toheartgirl.github.io/happystudy/hanja-chinese/`
+- [`live_check.py`](live_check.py) **42/42 PASS · 콘솔 오류 0** ([`results-live-v34.json`](results-live-v34.json) · [`logs/live-v34.log`](logs/live-v34.log))
+  - 파일 11개 해시 로컬=라이브: `index.html` `93cab7e4c948c6c0…`(600,977B) · `sw.js` `7eaf02eb9f4b5b86…`(20,122B) · `data-stroke-info.js` `cf57b30cce9aa505…`(61,185B) · `data-deep.js` `1e2a8a381001ee8a…` · `data-strokes-kr.js` `3c629dcb5d954f2a…` · `data-hsk.js` `368d425edef3e834…` · `data-hanja.js` `6bc62f7a276a9021…` · 글꼴·음원 조각 포함.
+  - SW `hanja-chinese-v34` 캐시 49건(`data-deep.js`·`data-strokes-kr.js`·`data-stroke-info.js` 포함, 구 zh-sprite 0) · 공개 PWA 🧪 리모컨 0 · 라이브 v34 표기.
+  - v33 회귀(라이브): 병음 성조 995/995 · 1,800자 획순 중심선 0건 · 为 6단어×양 탭 · 头发→髮·手表→錶 · 晩/雞/没·丢 안내 · HJ_DEEP 1,800/300/900·사자성어 100·쌍둥이 54 · 시험 저장(attemptId·rev·draft)·이어 풀기 복구 · 오프라인 재접속(v34 · 한자 1,800자).
+  - v34 신규(라이브): **R33-01** 100개 카드 400칸 순서 일치·누락 0·四面楚歌/螳螂捕蟬/塞翁之馬/百發百中 · **R32-04** 14자리×양 탭 28개 설명 𩙿 9획·饣 3획·飠 8획 · **R32-01·02** 여유 240자 제출 실패 안내·새로고침 이어 풀기(2/70)·공간 확보 뒤 재시도 성공(이력 1·오답 20·안내 건수 일치) · **R32-03** 두 탭 즉시 잠금·상시 띠·최신 답안 전환(3답·i=2) · **PBT 지우기** 필기와 ○ 함께 지움.
+- 미니앱 `69b0cc16-4e65-46ec-b4f9-a42289a7b915` v34 동기화 완료(페이지 + 46파일) — `mini-app update`가 저장 바이트 일치를 확인, `mini-app pull` 페이지 SHA-256 `a3c0633eb3e3b66e1480d667…` 로컬 미니 사본과 일치 · `APP_VERSION v34` · `hj-test-remote-core` 1(피클 미니앱 전용, 공개 PWA 0) · 기존 저장값 5개 보존 · 보기 전용 링크 유지.
+- 미니앱 사본 재현: `python3 qa/hanja-v34/_src/build_mini_copy.py` (PWA index + 🧪 리모컨 core/adapter 보존 + `data-stroke-info.js` 포함 46파일).
