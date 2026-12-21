@@ -1247,6 +1247,7 @@ body[data-skin="wood"] .cofile, body[data-skin="wood"] .corank{color:#5A4322}
    한 줄짜리 띠를 맨 아래에 두고 옆으로 넘겨 고른다. 탭하면 곧바로 말풍선이 뜬다. */
 .emotebar{order:5; flex:none; min-width:0; margin-top:1px}
 .emotebar[hidden]{display:none}
+.emotetip{display:none}
 .emotestrip{
   display:grid; grid-auto-flow:column; grid-auto-columns:44px; gap:4px;
   padding:5px 7px; border-radius:15px; border:1px solid var(--line);
@@ -1828,7 +1829,9 @@ main.acad > *{min-width:0}
 /* ============================================================
    📐 v41 (CC-04): 가로로 짧은 화면(폰 회전 740×360 등)
    · 판은 왼쪽 기둥의 실제 높이·폭 안에서만 커진다 (버튼·시계를 덮지 않음)
-   · 명패 2개 · 차례 안내 · 조작 버튼 · 대사 바는 오른쪽 기둥에 차례로 놓는다
+   · 명패 2개 · 차례 안내 · 대사 바 · 조작 버튼은 오른쪽 기둥에 차례로 놓는다
+   · v47: 친구 대전 대사 바는 남는 높이를 모두 쓰는 2열 칩 그리드(이모티콘+대사),
+     말풍선은 그 위 힌트 줄(#emoteTip) 안에만 작게 떠서 명패·안내·칩·버튼을 가리지 않는다
    ============================================================ */
 @media (orientation: landscape) and (max-height: 500px){
   .gamewrap{
@@ -1847,16 +1850,64 @@ main.acad > *{min-width:0}
   .hud{grid-column:2; grid-row:3; width:100%; min-width:0; padding:0; gap:5px}
   .hud .htxt .t2{display:none}
   .hud .iconbtn{width:26px; height:26px; font-size:12px}
-  .gbtns{grid-column:2; grid-row:4; align-self:end; width:100%; gap:4px}
+  .gbtns{grid-column:2; grid-row:5; align-self:end; width:100%; gap:4px}
   .gbtns .btn{padding:8px 3px; font-size:11.5px; border-radius:10px}
-  .emotebar{grid-column:2; grid-row:5; width:100%; min-width:0; position:static; left:auto; right:auto; bottom:auto; margin:0}
-  .emotestrip{padding:3px 5px}
+  /* 🐾 v47: 친구 대전 — 명패·차례 안내와 조작 버튼 사이의 남는 높이를 대사·이모티콘 칩 그리드가 채운다.
+     (예전에는 한 줄 가로 스크롤이라 이모티콘만 잘려 보였고 가운데가 비었다) */
+  .emotebar{grid-column:2; grid-row:4; align-self:stretch; width:100%; min-width:0; min-height:0; height:auto; overflow:hidden; position:static; left:auto; right:auto; bottom:auto; margin:0; display:flex; flex-direction:column; gap:3px}
+  .emotebar[hidden]{display:none}
+  /* 말풍선 자리(힌트 줄) — 평소에는 안내 문구, 말풍선이 뜨면 그 자리만 덮는다 */
+  .emotetip{flex:none; display:flex; align-items:center; height:34px; padding:0 10px; border-radius:12px; border:1px dashed var(--line); background:var(--card-2); font-size:10px; font-weight:800; letter-spacing:-.2px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .emotetip.quiet{color:transparent}
+  .emotestrip{
+    flex:1 1 auto; height:auto; min-height:0;
+    grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-columns:auto;
+    gap:3px; padding:4px; border-radius:14px; align-content:start;
+    overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  }
+  .emotestrip button{
+    display:flex; align-items:center; justify-content:flex-start; gap:4px;
+    width:auto; min-width:0; height:auto; min-height:28px; padding:3px 5px; border-radius:10px; text-align:left;
+  }
+  .emotestrip button b{flex:none; width:17px; font-size:14px; line-height:1.1; text-align:center}
+  .emotestrip button span{
+    position:static; width:auto; height:auto; clip-path:none; white-space:normal;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:10px; font-weight:800; line-height:1.14; letter-spacing:-.25px; color:var(--ink);
+  }
+  /* 말풍선: 친구 대전 가로에서는 힌트 줄 높이에 맞춘 작은 말풍선으로 그 줄 안에만 뜬다 */
+  .bubble.lane{
+    max-width:calc(36vw - 14px); padding:4px 10px 5px 9px; border-radius:15px; border-width:2px; gap:5px;
+    font-size:12px; line-height:1.32;
+    box-shadow:0 8px 18px rgba(18,12,34,.5), 0 0 0 3px rgba(245,183,79,.2);
+    animation:bsay .26s cubic-bezier(.2,1.5,.5,1);
+  }
+  .bubble.lane .paw{font-size:12px; line-height:1.32}
+  .bubble.lane::before{width:10px; height:10px; border-width:2px}
+  .bubble.lane.down::before{bottom:-6px}
+  .bubble.lane.up::before{top:-6px}
+  .bubble.lane.them.up::before{border-left-color:#F7BC55; border-top-color:#F7BC55}
+  .bubble.lane.me{box-shadow:0 8px 18px rgba(18,12,34,.5), 0 0 0 3px rgba(156,164,228,.22)}
   .infocard{display:none}
   .seatrow{width:100%; max-width:100%; padding:3px 6px; gap:5px}
   .seatrow .avatar{width:22px; height:22px}
   .seatrow .avatar .pc{width:18px; height:18px}
   .seatrow .cap{display:none}
   .clk{font-size:12px; min-width:46px; padding:4px 6px}
+}
+/* 아주 작은 가로 화면(568×320 등): 힌트 줄·칩을 더 낮춰 대사 6개 이상이 스크롤 없이 보이게 */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 600px){
+  .emotetip{height:28px; padding:0 8px; font-size:9px}
+  .emotestrip{gap:2px; padding:3px}
+  .emotestrip button{min-height:25px; padding:2px 4px; gap:3px}
+  .emotestrip button b{width:15px; font-size:13px}
+  .emotestrip button span{font-size:9px; line-height:1.12}
+  .bubble.lane{font-size:11px; padding:3px 8px 4px 7px; gap:4px; border-radius:13px}
+  .bubble.lane .paw{font-size:11px}
+  .bubble.lane::before{width:9px; height:9px; border-width:2px}
+  .bubble.lane.down::before{bottom:-5px}
+  .bubble.lane.up::before{top:-5px}
+  .bubble.lane.them.up::before{border-left-color:#F7BC55; border-top-color:#F7BC55}
 }
 
 /* ============================================================
@@ -2246,6 +2297,7 @@ main.acad > *{min-width:0}
     </div>
   </aside>
   <div class="emotebar" id="emoteBar" hidden>
+    <div class="emotetip" id="emoteTip" aria-hidden="true">💬 누르면 냥이 말풍선이 떠요</div>
     <div class="emotestrip" id="emoteStrip" role="group" aria-label="보낼 냥이 대사 고르기" data-nol10n></div>
   </div>
 
@@ -2570,6 +2622,7 @@ Object.assign(EN_UI, {
   '냥이 도감': 'Cat Dex',
   '보기': 'View',
   '소리': 'Sound',
+  '💬 누르면 냥이 말풍선이 떠요': '💬 Tap a line to pop a speech bubble',
   '켜짐': 'On',
   '이동 소리': 'Move sound',
   '체스 말': 'Chess piece',
@@ -7051,15 +7104,37 @@ function seatBubblePlace(el, side){
   var a = ava.getBoundingClientRect();
   var vw = window.innerWidth || document.documentElement.clientWidth;
   var vh = window.innerHeight || document.documentElement.clientHeight;
-  el.className = 'bubble ' + (side === 'them' ? 'them down' : 'me up');
+  var base = 'bubble ' + (side === 'them' ? 'them down' : 'me up');
+  el.className = base;
+  el.style.maxWidth = '';
   el.style.left = '0px'; el.style.top = '0px';
+  /* 🐾 v47: 가로로 짧은 친구 대전 — 대사 그리드 위 힌트 줄(#emoteTip)이 말풍선 자리다.
+     그 줄 높이에 맞춘 작은 말풍선(꼬리는 위로, 명패 쪽)을 그 안에만 띄워
+     명패·차례 안내·대사 칩·조작 버튼을 가리지 않는다. (세로 화면과 AI·2인 대전은 예전 자리 그대로) */
+  var bar = document.getElementById('emoteBar');
+  var tip = document.getElementById('emoteTip');
+  var lane = (bar && !bar.hidden && tip) ? tip.getBoundingClientRect() : null;
+  if (lane && lane.height > 0 && lane.width > 60){
+    el.className = (side === 'them' ? 'bubble them up' : 'bubble me up') + ' lane';
+    el.style.maxWidth = Math.max(120, Math.round(lane.width - 10)) + 'px';
+    var lw = el.offsetWidth, lh = el.offsetHeight;
+    var lx = Math.round(lane.left + 6);
+    if (lx + lw > lane.right - 4) lx = Math.round(lane.right - 4 - lw);
+    if (lx < lane.left + 2) lx = Math.round(lane.left + 2);
+    var ly = Math.round(lane.top + (lane.height - lh) / 2);
+    var atx = a.left + a.width / 2 - lx - 8;
+    el.style.setProperty('--tx', Math.max(10, Math.min(Math.max(10, lw - 26), atx)) + 'px');
+    el.style.left = lx + 'px';
+    el.style.top = ly + 'px';
+    seatTipSync();
+    return;
+  }
   var w = el.offsetWidth, h = el.offsetHeight;
   var left = Math.round(r.left + 6);
   if (left + w > vw - 8) left = vw - 8 - w;
   if (left < 8) left = 8;
   var top;
   var hud = document.getElementById('hud');
-  var bar = document.getElementById('emoteBar');
   if (side === 'them'){
     top = Math.round(r.top - h - 8);
     /* 위에 자리가 모자라면 HUD 는 살리고 명패 쪽으로 내린다 (판은 건드리지 않는다) */
@@ -7075,6 +7150,17 @@ function seatBubblePlace(el, side){
   el.style.setProperty('--tx', Math.max(10, Math.min(w - 26, tx)) + 'px');
   el.style.left = left + 'px';
   el.style.top = top + 'px';
+  seatTipSync();
+}
+/* 🐾 v47: 가로 친구 대전에서 말풍선이 힌트 줄(#emoteTip) 자리에 떠 있는 동안은 안내 문구를 숨긴다 */
+function seatTipSync(){
+  var tip = document.getElementById('emoteTip');
+  if (!tip) return;
+  var on = false;
+  var th = seatBubbleEl('them'), me = seatBubbleEl('me');
+  if (th && !th.hidden && th.classList && th.classList.contains('lane')) on = true;
+  if (me && !me.hidden && me.classList && me.classList.contains('lane')) on = true;
+  if (on) tip.classList.add('quiet'); else tip.classList.remove('quiet');
 }
 function seatBubbleShow(side, st){
   var el = seatBubbleEl(side);
@@ -7088,14 +7174,29 @@ function seatBubbleShow(side, st){
   void el.offsetWidth;
   el.style.animation = '';
   seatBubblePlace(el, side);
+  /* 🐾 v47: 가로로 짧은 친구 대전은 말풍선 자리가 한 줄뿐 — 새 말풍선이 뜨면 다른 쪽 말풍선은 내린다 */
+  if (el.classList && el.classList.contains('lane')){
+    var otherSide = (side === 'them') ? 'me' : 'them';
+    var other = seatBubbleEl(otherSide);
+    if (other && !other.hidden){
+      clearTimeout(bubbleTimer[otherSide]);
+      other.hidden = true;
+      seatTipSync();
+    }
+  }
+  seatTipSync();
   clearTimeout(bubbleTimer[side]);
-  bubbleTimer[side] = setTimeout(function(){ el.hidden = true; }, BUBBLE_HOLD);
+  bubbleTimer[side] = setTimeout(function(){
+    el.hidden = true;
+    seatTipSync();
+  }, BUBBLE_HOLD);
   meow(st.p || 640, side === 'me' ? 0.92 : 0.82, st.len || 1);
 }
 function seatBubbleHide(side){
   clearTimeout(bubbleTimer[side]);
   var el = seatBubbleEl(side);
   if (el) el.hidden = true;
+  seatTipSync();
 }
 function seatBubbleRePlace(){
   var them = seatBubbleEl('them'), me = seatBubbleEl('me');
@@ -10406,7 +10507,7 @@ function openCat(c) {
   })();
 
   return {
-    ver: 'v46',
+    ver: 'v47',
     open: open, close: close, depth: depth, back: back, refresh: refresh,
     verifyAll: verifyAll, total: function () { return TOTAL; },
     openCat: openCat, startLesson: startLesson, startPuzzle: startPuzzle, startStudy: startStudy,
