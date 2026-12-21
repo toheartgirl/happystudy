@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v31-20261221/run_quota_chunk.py", line 27, in main
+    T.quota_case(b, mode, int(margin), two_tab=(two == '1'))
+  File "/workspace/work/happystudy/qa/mk-v31-20261221/test_v31_new.py", line 334, in quota_case
+    first = prepare_three_answers(pg, km)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/happystudy/qa/mk-v31-20261221/test_v31_new.py", line 310, in prepare_three_answers
+    tap(pg, '#ctaStart', 150)
+  File "/workspace/work/happystudy/qa/mk-v31-20261221/test_v31_new.py", line 78, in tap
+    pg.locator(sel).first.click()
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11045, in click
+    self._sync(
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+FAIL auto:0:0 crashed | Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</
+
+TOTAL 0/1 passed
