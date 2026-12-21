@@ -13,8 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cat Hangul">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 175 words in 8 topics, graded sentences, dictation, stories, a four-stage quiz, weak-letter review and offline A4 tracing worksheets (PDF).">
-<meta name="cat-hangul-version" content="v10">
+<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 175 words in 8 topics, graded sentences, dictation, stories, a four-stage quiz, weak-letter review, a mastery board for basic jamo and words, pronunciation hints and offline A4 tracing worksheets (PDF).">
+<meta name="cat-hangul-version" content="v11">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -478,7 +478,7 @@
 
   /* ================= Tier 2 lobby ================= */
   .lobby{padding:0 0 4px}
-  .lobby-hero{position:relative;margin:0 -14px;height:290px;height:clamp(204px, calc(100dvh - 439px), 320px);overflow:hidden;background:#F4E0C6}
+  .lobby-hero{position:relative;margin:0 -14px;height:290px;height:clamp(204px, calc(100dvh - 583px), 320px);overflow:hidden;background:#F4E0C6}
   .lh-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;
     animation:lhIn .9s cubic-bezier(.22,.8,.32,1) both}
   @keyframes lhIn{from{transform:scale(1.05);opacity:.5}to{transform:none;opacity:1}}
@@ -591,10 +591,12 @@
     .bcard{box-shadow:0 10px 20px -12px #000, inset 0 1.5px 0 rgba(255,255,255,.22)}
   }
   @media (max-height:660px){
+    .home-mastery{padding:5px 10px 6px}
+    .home-mastery .hm-sub{display:none}
     .lh-sub{display:none}
     .lh-kick{display:none}
     .lh-title{margin-top:6px;font-size:22px}
-    .lobby-hero{height:clamp(150px, calc(100dvh - 418px), 260px)}
+    .lobby-hero{height:clamp(150px, calc(100dvh - 468px), 260px)}
     .stat{height:44px}
     .bcard.wide{height:56px}
     .brow .bcard{height:60px}
@@ -833,6 +835,167 @@
   .qweakacts{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
   .qweakacts .btn{flex:1 1 44%;padding:10px 8px;font-size:11.5px}
 
+  /* =========================================================
+     v11 · Mastery Board (basic jamo · batchim · 175 words)
+     ========================================================= */
+  /* home mastery strip */
+  .home-mastery{
+    display:flex;align-items:center;gap:10px;width:100%;margin:0 0 7px;padding:7px 12px 8px;
+    border-radius:15px;border:1px solid #F1D9BE;background:rgba(255,255,255,.95);color:inherit;
+    font-family:inherit;text-align:left;cursor:pointer;
+    box-shadow:0 12px 22px -14px rgba(150,100,60,.65), inset 0 1px 0 #fff;
+  }
+  .home-mastery:active{transform:scale(.985)}
+  .home-mastery .hm-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .home-mastery .hm-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .home-mastery .hm-top b{flex:1;min-width:0;font-size:11.5px;font-weight:800;letter-spacing:.01em;color:#43301F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home-mastery .hm-top em{flex:none;font-style:normal;font-family:var(--display);font-size:14px;line-height:1;color:#0C8A62}
+  .home-mastery .hm-bar{display:block;height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);overflow:hidden}
+  .home-mastery .hm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#35D3A0,#12A97C);transition:width .3s ease}
+  .home-mastery .hm-sub{display:block;font-size:9px;font-weight:700;color:#8E7459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home-mastery .hm-go{flex:none;font-size:15px;font-weight:800;color:#B09679}
+  @media (prefers-color-scheme: dark){
+    .home-mastery{background:rgba(38,27,20,.92);border-color:#4A382A;box-shadow:0 12px 22px -14px #000, inset 0 1px 0 rgba(255,240,220,.12)}
+    .home-mastery .hm-top b{color:#F7EFE3}
+    .home-mastery .hm-top em{color:#8AD6B2}
+    .home-mastery .hm-sub{color:#B39C85}
+  }
+
+  /* mastery board */
+  .bd-head{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+  .bd-back{min-height:36px;padding:8px 12px;font-size:11.5px}
+  .bd-title{margin:2px 0 4px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+  .bd-lead{margin:0 0 10px;font-size:10.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+  .bd-overall{display:flex;align-items:center;gap:13px;padding:12px 13px;margin-bottom:8px}
+  .bd-ring{--p:0;position:relative;flex:none;width:72px;height:72px;border-radius:50%;
+    background:conic-gradient(var(--mint) calc(var(--p)*1%), var(--paper-2) 0);
+    display:grid;place-items:center;text-align:center}
+  .bd-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card);border:1px solid var(--line-2)}
+  .bd-ring b,.bd-ring i{position:relative}
+  .bd-ring b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1;color:var(--ink)}
+  .bd-ring i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+  .bd-ovtx{flex:1;min-width:0}
+  .bd-ovtx>b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink)}
+  .bd-ovtx>p{margin:2px 0 0;font-size:10px;line-height:1.4;color:var(--ink-2)}
+  .bd-legend{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:6px}
+  .bd-legend span{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--ink-2)}
+  .bd-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .st-dot-weak{background:var(--persimmon)}
+  .st-dot-learning{background:var(--butter)}
+  .st-dot-mastered{background:var(--mint)}
+  .st-dot-new{background:var(--line)}
+  .bd-quick{display:flex;gap:7px;margin-bottom:10px}
+  .bd-quick .btn{font-size:11px;padding:10px 11px;min-height:40px}
+  .bd-extra{margin:0 2px 10px;font-size:10px;line-height:1.5;color:var(--ink-2);font-weight:700}
+  .bd-groups{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+  .bdg{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:8px 10px 9px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+  .bdg.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .bdg:active{transform:scale(.98)}
+  .bdg .bdg-top{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .bdg .bdg-top b{flex:1;min-width:0;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdg .bdg-top em{flex:none;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-2)}
+  .bdg .bdg-bar{display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--paper-2);margin-top:6px}
+  .bdg .bdg-bar i{display:block;height:100%}
+  .bdg .bdg-sub{display:block;margin-top:4px;font-size:8.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bd-status{margin-bottom:8px}
+  .bd-items{min-width:0}
+  .bdsec{margin-bottom:12px}
+  .bdsec-h{display:flex;align-items:baseline;gap:6px;margin:0 2px 6px}
+  .bdsec-h span{font-size:11.5px;font-weight:800;color:var(--ink)}
+  .bdsec-h i{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+  .bdgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .bditem{position:relative;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:11px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:50px;padding:5px 2px 4px;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+  .bditem:active{transform:scale(.95)}
+  .bditem .bdi-ch{font-size:18px;font-weight:800;line-height:1.1}
+  .bditem .bdi-rr{font-family:var(--mono);font-size:8px;line-height:1.1;color:var(--ink-3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bditem .bdi-st{position:absolute;top:3px;right:4px;font-style:normal;font-size:8.5px;font-weight:800;line-height:1}
+  .bditem.st-weak{border-color:var(--bad-line);background:var(--bad-bg)}
+  .bditem.st-weak .bdi-st{color:var(--bad)}
+  .bditem.st-learning{border-color:var(--butter-line);background:var(--butter-soft)}
+  .bditem.st-learning .bdi-st{color:#B07A12}
+  .bditem.st-mastered{border-color:var(--good-line);background:var(--good-bg)}
+  .bditem.st-mastered .bdi-st{color:var(--good)}
+  .bdwords{display:flex;flex-direction:column;gap:5px}
+  .bdword{appearance:none;width:100%;display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;
+    border:1px solid var(--line);background:var(--card);border-radius:11px;padding:6px 9px;min-height:44px;color:var(--ink);cursor:pointer;min-width:0}
+  .bdword:active{transform:scale(.99)}
+  .bdword .bdw-emo{flex:none;width:22px;text-align:center;font-size:16px}
+  .bdword .bdw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .bdword .bdw-tx b{font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdword .bdw-tx i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdword .bdw-st{flex:none;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);background:var(--paper-2);white-space:nowrap}
+  .bdword.st-weak{border-color:var(--bad-line);background:var(--bad-bg)}
+  .bdword.st-weak .bdw-st{color:var(--bad);border-color:var(--bad-line);background:var(--card)}
+  .bdword.st-learning{border-color:var(--butter-line);background:var(--butter-soft)}
+  .bdword.st-learning .bdw-st{color:#8F6208;border-color:var(--butter-line);background:var(--card)}
+  .bdword.st-mastered{border-color:var(--good-line);background:var(--good-bg)}
+  .bdword.st-mastered .bdw-st{color:var(--good);border-color:var(--good-line);background:var(--card)}
+  .bdempty{margin:10px 2px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:11px;color:var(--ink-3);text-align:center}
+
+  /* mastery sheet */
+  .bdsheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .bdsheet-bg{position:absolute;inset:0;background:rgba(24,16,10,.46)}
+  .bdsheet{position:relative;width:100%;max-width:460px;max-height:86dvh;overflow-y:auto;
+    border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 40px -18px rgba(20,10,0,.5);animation:sheetup .2s ease both}
+  @keyframes sheetup{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .bdsheet-x{position:absolute;top:10px;right:10px;appearance:none;border:1px solid var(--line);background:var(--card);
+    width:32px;height:32px;border-radius:50%;font-size:12px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+  .bdsheet-top{display:flex;align-items:center;gap:11px;padding-right:34px}
+  .bdsheet-glyph{flex:none;min-width:64px;height:64px;padding:0 8px;border-radius:17px;display:grid;place-items:center;
+    background:var(--paper-2);border:1px solid var(--line);font-family:var(--display);font-size:32px;font-weight:400;color:var(--ink);line-height:1}
+  .bdsheet-meta{min-width:0;flex:1}
+  .bdsheet-meta b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--persimmon);letter-spacing:.02em;line-height:1.4;overflow-wrap:anywhere}
+  .bdbadge{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2)}
+  .bdbadge.st-weak{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
+  .bdbadge.st-learning{color:#8F6208;border-color:var(--butter-line);background:var(--butter-soft)}
+  .bdbadge.st-mastered{color:var(--good);border-color:var(--good-line);background:var(--good-bg)}
+  .bdsheet-st{margin:8px 0 0;font-size:10px;font-weight:800;color:var(--ink-2);line-height:1.45}
+  .bdsheet-tip{margin:7px 0 0;padding:8px 10px;border-radius:11px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+  .bdsheet-ex{margin:8px 0 0;padding:9px 10px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line-2)}
+  .bdsheet-ex .bds-ex-lb{display:block;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+  .bdsheet-exline{display:flex;align-items:center;gap:8px}
+  .bdsheet-exline span{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .bdsheet-exline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
+  .bdsheet-ex i{display:block;font-style:normal;margin-top:3px;font-size:10px;line-height:1.4;color:var(--ink-2)}
+  .bdsheet-words{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .bdsheet-words .bds-lb{flex:0 0 100%;font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--ink-3)}
+  .bdsheet-words button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:30px}
+  .bdsheet-words button i{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--ink-3)}
+  .bdsheet-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
+  .bdsheet-acts .btn{font-size:11px;padding:10px 8px;min-height:42px}
+  .bdsheet-acts .btn.on{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
+  body.bdlock{overflow:hidden}
+
+  /* =========================================================
+     v11 · tracing pronunciation hints + everyday words,
+            reading hints in quiz, "I know it" on word cards
+     ========================================================= */
+  .wlearn{margin:0 2px 9px}
+  .wlearn .wtip{margin:0;padding:7px 10px;border-radius:11px;background:var(--mint-soft);border:1px solid var(--mint-line);font-size:10.5px;line-height:1.5;color:var(--ink-2);font-weight:700}
+  .wlearn .wlink{margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .wlearn .wlink-lb{flex:none;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .wlearn .wlink-chips{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+  .wlearn .wlink-chips button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:30px}
+  .wlearn .wlink-chips button:active{transform:scale(.95)}
+  .wlearn .wlink-chips button i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--ink-3)}
+  .wcard .wk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:31px;height:31px;border-radius:50%;
+    display:grid;place-items:center;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink-3);font-family:inherit}
+  .wcard .wk.on{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
+  .qtip #qTipText{flex:1;min-width:0}
+  .qtip .qtips{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;cursor:pointer;color:var(--persimmon)}
+  @media (prefers-color-scheme: dark){
+    .bditem.st-learning .bdi-st{color:var(--butter)}
+    .bdword.st-learning .bdw-st{color:var(--butter)}
+    .bdbadge.st-learning{color:var(--butter)}
+  }
+  @media (max-width:349px){
+    .bdgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .bdsheet-acts{grid-template-columns:1fr}
+  }
+
 </style>
 </head>
 <body>
@@ -890,7 +1053,7 @@
     </div>
     <div class="sp-gap"></div>
     <div class="sp-bot">
-      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review and printable A4 worksheets.</p>
+      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board and printable A4 worksheets.</p>
       <button type="button" class="sp-cta" id="spStart">
         <span data-i18n="splashStart">Start Learning</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -953,6 +1116,15 @@
             <span class="s-lb" data-i18n="progChars">Jamo</span>
           </div>
         </div>
+
+        <button type="button" class="home-mastery" id="homeMastery">
+          <span class="hm-tx">
+            <span class="hm-top"><b data-i18n="hmTitle">Mastery Board</b><em id="hmPct">0%</em></span>
+            <span class="hm-bar"><i id="hmBar"></i></span>
+            <span class="hm-sub" id="hmSub">0 / 206 mastered</span>
+          </span>
+          <span class="hm-go" aria-hidden="true">→</span>
+        </button>
 
         <div class="bento">
           <button type="button" class="bcard wide coral" data-mode="blocks">
@@ -1074,6 +1246,13 @@
         </div>
         <button class="speakbtn" type="button" id="wHear"><span class="sp">🔊</span><span data-i18n="hear">Hear</span></button>
       </div>
+      <div class="wlearn" id="wLearn">
+        <p class="wtip" id="wTip" hidden></p>
+        <div class="wlink" id="wLink" hidden>
+          <span class="wlink-lb" data-i18n="wLinkLabel">Everyday words</span>
+          <div class="wlink-chips" id="wLinkChips"></div>
+        </div>
+      </div>
       <div class="pad" id="pad">
         <canvas class="guides" id="guideC"></canvas>
         <canvas id="inkC"></canvas>
@@ -1186,7 +1365,7 @@
           <p class="qsub" id="qSub"></p>
           <div class="opts" id="qOpts"></div>
           <div class="fb" id="qFb" hidden></div>
-          <div class="qtip" id="qTip" hidden><span class="ti" aria-hidden="true">💡</span><span id="qTipText"></span></div>
+          <div class="qtip" id="qTip" hidden><span class="ti" aria-hidden="true">💡</span><span id="qTipText"></span><button class="qtips" type="button" id="qTipSpk" hidden aria-label="Hear the example">🔊</button></div>
           <div class="qnext">
             <button class="btn primary grow" type="button" id="qNextBtn" hidden data-i18n="next">Next</button>
           </div>
@@ -1211,7 +1390,65 @@
         </div>
       </div>
     </section>
+    <!-- ================= MASTERY BOARD (v11) ================= -->
+    <section class="view" id="view-board" aria-label="Mastery board" hidden>
+      <div class="bd-head">
+        <button type="button" class="btn ghost bd-back" id="bdBack">← <span data-i18n="bdBack">Home</span></button>
+      </div>
+      <h2 class="bd-title" data-i18n="bdTitle">Mastery Board</h2>
+      <p class="bd-lead" data-i18n="bdLead">See what you know at a glance. Tap any letter or word to review it, trace it, or print an A4 worksheet.</p>
+
+      <div class="bd-overall card">
+        <div class="bd-ring" id="bdRing" style="--p:0"><b id="bdPct">0%</b><i data-i18n="bdMastered">mastered</i></div>
+        <div class="bd-ovtx">
+          <b id="bdTotal">0 / 206 mastered</b>
+          <p id="bdSub"></p>
+          <div class="bd-legend" id="bdLegend"></div>
+        </div>
+      </div>
+      <div class="bd-quick">
+        <button type="button" class="btn primary grow" id="bdReviewAll">💪 <span id="bdReviewAllLbl">Review weak items</span></button>
+        <button type="button" class="btn ghost" id="bdPdfWeak">🖨️ <span id="bdPdfWeakLbl">Weak A4 PDF</span></button>
+      </div>
+      <p class="bd-extra" id="bdExtra" hidden></p>
+
+      <div class="bd-groups" id="bdGroups"></div>
+      <div class="filters bd-status" id="bdStatus"></div>
+      <div class="bd-items" id="bdItems"></div>
+
+    </section>
   </main>
+
+      <div class="bdsheet-wrap" id="bdSheetWrap" hidden>
+        <div class="bdsheet-bg" id="bdSheetBg"></div>
+        <div class="bdsheet card" role="dialog" aria-modal="true" aria-labelledby="bdSheetGlyph">
+          <button type="button" class="bdsheet-x" id="bdSheetClose" aria-label="Close">✕</button>
+          <div class="bdsheet-top">
+            <div class="bdsheet-glyph" id="bdSheetGlyph">ㄱ</div>
+            <div class="bdsheet-meta">
+              <b id="bdSheetRom">g</b>
+              <span class="bdbadge" id="bdSheetBadge">Not started</span>
+            </div>
+          </div>
+          <p class="bdsheet-st" id="bdSheetStats"></p>
+          <p class="bdsheet-tip" id="bdSheetTip"></p>
+          <div class="bdsheet-ex" id="bdSheetEx">
+            <span class="bds-ex-lb" data-i18n="bdExLabel">Everyday sentence</span>
+            <div class="bdsheet-exline"><span id="bdSheetExKo"></span><button class="spk" id="bdExSpk" type="button" aria-label="Hear the example">🔊</button></div>
+            <i id="bdSheetExEn"></i>
+          </div>
+          <div class="bdsheet-words" id="bdSheetWords"></div>
+          <div class="bdsheet-acts">
+            <button class="btn ghost" id="bdActHear" type="button">🔊 <span id="bdActHearLbl">Hear</span></button>
+            <button class="btn ghost" id="bdActTrace" type="button">✏️ <span id="bdActTraceLbl">Trace</span></button>
+            <button class="btn primary" id="bdActReview" type="button">🔁 <span id="bdActReviewLbl">Review now</span></button>
+            <button class="btn ghost" id="bdActPdf" type="button">🖨️ <span id="bdActPdfLbl">A4 Jamo sheet</span></button>
+            <button class="btn ghost" id="bdActKnown" type="button">✓ <span id="bdActKnownLbl">I know it</span></button>
+            <button class="btn ghost" id="bdActReset" type="button">↺ <span id="bdActResetLbl">Reset</span></button>
+          </div>
+        </div>
+      </div>
+
 </div>
 
 <nav class="tabbar" aria-label="Sections">
@@ -1262,7 +1499,7 @@
       homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Kitty pads along with you.',
       splashKick: '가 · 나 · 다 · First steps in Hangul',
-      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review and printable A4 worksheets.',
+      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board and printable A4 worksheets.',
       splashStart: 'Start Learning',
       splashNote: 'Blocks · Words · Sentences · Quiz',
       ctaStart: "Start today's Hangul",
@@ -1377,7 +1614,51 @@
       wsT_weak: 'My Weak Letters', wsSubWeak: 'The letters and words you missed — trace them once more on paper.',
       pdfName: 'Name', pdfDate: 'Date', pdfNote: 'Trace the dotted letters, then write your own in the empty box.',
       pdfOwn: 'Write your own blocks', pdfCombineTip: 'Tip: say the sound out loud as you trace each block.',
-      pdfTrace: 'Trace', pdfWrite: 'Write', pdfBrand: 'CAT HANGUL · Learn Korean'
+      pdfTrace: 'Trace', pdfWrite: 'Write', pdfBrand: 'CAT HANGUL · Learn Korean',
+      hmTitle: 'Mastery Board',
+      hmSub: function (m, total, weak) { return m + ' / ' + total + ' mastered' + (weak ? ' · ' + weak + ' weak' : ''); },
+      bdBack: 'Home',
+      bdTitle: 'Mastery Board',
+      bdLead: 'See what you know at a glance. Tap any letter or word to review it, trace it, or print an A4 worksheet.',
+      bdMastered: 'mastered',
+      bdTotal: function (m, total) { return m + ' / ' + total + ' mastered'; },
+      bdSub: function (l, n) { return l + ' learning · ' + n + ' not started yet'; },
+      bdCons: 'Consonants',
+      bdVow: 'Vowels',
+      bdFin: 'Batchim',
+      bdWords: 'Words',
+      bdAll: 'All',
+      bdWeak: 'Weak',
+      bdLearning: 'Learning',
+      bdMasteredS: 'Mastered',
+      bdNew: 'Not started',
+      bdGroupSub: function (m, l, w) { return m + ' mastered · ' + l + ' learning · ' + w + ' weak'; },
+      bdNoItems: 'No items match this view yet.',
+      bdExtra: function (n) { return n + ' weak syllable' + (n === 1 ? '' : 's') + ' or phrases also wait in Weak Review — use Review weak items above.'; },
+      bdPdfWeak: 'Weak A4 PDF',
+      bdPdfJamo: 'A4 Jamo sheet',
+      bdPdfBatchim: 'A4 Batchim sheet',
+      bdPdfWords: 'A4 Word sheet',
+      bdPdfWeakItem: 'A4 Weak sheet',
+      bdStWeak: function (n) { return 'Weak — missed ' + n + '×. Review it to clear it.'; },
+      bdStLearning: function (ok, wrong, st) { return 'Learning — ' + ok + ' right · ' + wrong + ' missed' + (st ? ' · practised ' + st + '×' : '') + '. Two right in a row masters it!'; },
+      bdStMastered: 'Mastered — two in a row!',
+      bdStudied: function (n) { return 'practised ' + n + '×'; },
+      bdStNew: 'Not started yet — trace it or try a review.',
+      bdHear: 'Hear',
+      bdTrace: 'Trace',
+      bdReview: 'Review now',
+      bdKnown: 'I know it',
+      bdReset: 'Reset',
+      bdSavedKnown: 'Marked as mastered, meow!',
+      bdResetDone: 'Progress cleared for this item.',
+      bdWordsWith: 'Everyday words with this letter',
+      bdExLabel: 'Everyday sentence',
+      bdSay: function (say) { return 'Say it: ' + say; },
+      wLinkLabel: 'Everyday words',
+      wTipSyl: function (syl, parts, rr) { return 'Block ' + syl + ' = ' + parts + ' · ' + rr; },
+      qSayHint: function (r) { return ' · say ' + r; },
+      munjiBoard: ['See what you know at a glance, meow!', 'Tap a weak letter or word to review it right away.', 'Trace it by finger or print an A4 worksheet.']
     },
     ko: {
       tagline: '고양이와 한글',
@@ -1388,7 +1669,7 @@
       homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 야옹이가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 야옹이도 따라와요.',
       splashKick: '가 · 나 · 다 · 한글 첫걸음',
-      splashSub: '고양이 야옹이와 함께 — 40자, 175단어와 문장, 받아쓰기, 퀴즈, 약점 복습, A4 따라쓰기 연습지까지 하루 5분이면 충분해요.',
+      splashSub: '고양이 야옹이와 함께 — 40자, 175단어와 문장, 받아쓰기, 퀴즈, 약점 복습, 정복률 보드, A4 따라쓰기 연습지까지 하루 5분이면 충분해요.',
       splashStart: '학습 시작하기',
       splashNote: '블록 · 단어 · 문장 · 퀴즈',
       ctaStart: '오늘의 한글 시작',
@@ -1503,7 +1784,51 @@
       wsT_weak: '나의 약점 글자', wsSubWeak: '틀렸던 글자와 낱말을 종이 위에서 한 번 더 따라 써요.',
       pdfName: '이름', pdfDate: '날짜', pdfNote: '점선 글자를 따라 쓴 뒤, 빈 칸에 혼자 써 보세요.',
       pdfOwn: '내가 만든 블록 쓰기', pdfCombineTip: '팁: 블록을 따라 쓸 때 소리를 내어 읽어 보세요.',
-      pdfTrace: '따라쓰기', pdfWrite: '직접 쓰기', pdfBrand: 'CAT HANGUL · 고양이 한글'
+      pdfTrace: '따라쓰기', pdfWrite: '직접 쓰기', pdfBrand: 'CAT HANGUL · 고양이 한글',
+      hmTitle: '정복률 보드',
+      hmSub: function (m, total, weak) { return m + ' / ' + total + ' 정복' + (weak ? ' · 약점 ' + weak : ''); },
+      bdBack: '홈',
+      bdTitle: '정복률 보드',
+      bdLead: '내가 아는 자모와 낱말을 한눈에 봐요. 글자나 낱말을 누르면 바로 복습·따라쓰기·A4 연습지로 이어져요.',
+      bdMastered: '정복',
+      bdTotal: function (m, total) { return m + ' / ' + total + ' 정복'; },
+      bdSub: function (l, n) { return '학습 중 ' + l + ' · 시작 전 ' + n; },
+      bdCons: '자음',
+      bdVow: '모음',
+      bdFin: '받침',
+      bdWords: '어휘',
+      bdAll: '전체',
+      bdWeak: '약점',
+      bdLearning: '학습 중',
+      bdMasteredS: '정복',
+      bdNew: '시작 전',
+      bdGroupSub: function (m, l, w) { return '정복 ' + m + ' · 학습 ' + l + ' · 약점 ' + w; },
+      bdNoItems: '이 조건에 맞는 항목이 아직 없어요.',
+      bdExtra: function (n) { return '약점 음절·문장 ' + n + '개도 약점 복습에 기다리고 있어요. 위의 약점 다시 풀기를 눌러 보세요.'; },
+      bdPdfWeak: '약점 A4 PDF',
+      bdPdfJamo: 'A4 자모 연습지',
+      bdPdfBatchim: 'A4 받침 연습지',
+      bdPdfWords: 'A4 낱말 연습지',
+      bdPdfWeakItem: 'A4 약점 연습지',
+      bdStWeak: function (n) { return '약점 — ' + n + '번 틀렸어요. 복습해서 지워 보세요.'; },
+      bdStLearning: function (ok, wrong, st) { return '학습 중 — 맞힘 ' + ok + ' · 틀림 ' + wrong + (st ? ' · 연습 ' + st + '번' : '') + '. 두 번 연속 맞히면 정복!'; },
+      bdStMastered: '정복 — 두 번 연속 맞혔어요!',
+      bdStudied: function (n) { return '연습 ' + n + '번'; },
+      bdStNew: '아직 시작 전 — 따라쓰거나 복습해 보세요.',
+      bdHear: '듣기',
+      bdTrace: '따라쓰기',
+      bdReview: '바로 복습',
+      bdKnown: '외웠어요',
+      bdReset: '기록 지우기',
+      bdSavedKnown: '정복으로 표시했어요, 야옹!',
+      bdResetDone: '이 항목 기록을 지웠어요.',
+      bdWordsWith: '이 글자가 들어간 일상 단어',
+      bdExLabel: '일상 예문',
+      bdSay: function (say) { return '이렇게 읽어요: ' + say; },
+      wLinkLabel: '일상 단어',
+      wTipSyl: function (syl, parts, rr) { return '블록 ' + syl + ' = ' + parts + ' · ' + rr; },
+      qSayHint: function (r) { return ' · 읽기 ' + r; },
+      munjiBoard: ['아는 글자와 낱말을 한눈에 봐요, 야옹!', '약점 글자나 낱말을 누르면 바로 복습할 수 있어요.', '손가락으로 따라쓰거나 A4 연습지로 인쇄해요.']
     }
   };
 
@@ -1753,7 +2078,7 @@
     { w: '친구', r: 'chingu', m: 'friend', cat: 'school', lvl: 1, emoji: '🧑‍🤝‍🧑', ex: '친구와 함께 점심을 먹어요.', exEn: 'I eat lunch with my friend.' },
     { w: '선생님', r: 'seonsaengnim', m: 'teacher', cat: 'school', lvl: 1, emoji: '👩‍🏫', ex: '선생님이 친절하게 알려 주세요.', exEn: 'The teacher explains kindly.' },
     { w: '교실', r: 'gyosil', m: 'classroom', cat: 'school', lvl: 1, ex: '교실이 밝고 넓어요.', exEn: 'The classroom is bright and wide.' },
-    { w: '숙제', r: 'sukjae', m: 'homework', cat: 'school', lvl: 1, emoji: '📝', ex: '오늘 숙제는 수학 문제예요.', exEn: "Today's homework is math problems." },
+    { w: '숙제', r: 'sukje', m: 'homework', cat: 'school', lvl: 1, emoji: '📝', ex: '오늘 숙제는 수학 문제예요.', exEn: "Today's homework is math problems." },
     { w: '칠판', r: 'chilpan', m: 'blackboard', cat: 'school', lvl: 1, ex: '칠판에 글씨를 크게 써요.', exEn: 'I write big letters on the blackboard.' },
     { w: '지우개', r: 'jiugae', m: 'eraser', cat: 'school', lvl: 2, ex: '지우개로 잘못 쓴 글자를 지워요.', exEn: 'I erase the wrong letter with an eraser.' },
     { w: '자', r: 'ja', m: 'ruler', cat: 'school', lvl: 2, emoji: '📏', ex: '자로 선을 그어요.', exEn: 'I draw a line with a ruler.' },
@@ -2160,7 +2485,7 @@
   /* =========================================================
      Tabs
      ========================================================= */
-  var TABS = ['home', 'blocks', 'write', 'learn', 'quiz'];
+  var TABS = ['home', 'blocks', 'write', 'learn', 'quiz', 'board'];
   var state = {
     tab: 'home',
     ini: 0, med: 0, fin: 0, bset: 1,
@@ -2172,13 +2497,19 @@
     stage: 1,
     quiz: null,
     dict: null,
-    wsType: 'jamo'
+    wsType: 'jamo',
+    bdGroup: 'all', bdStatus: 'all', bdSel: null
   };
 
   function setTab(name, opts) {
     if (opts && opts.sub) state.lsub = opts.sub;
     if (TABS.indexOf(name) < 0) name = 'home';
     state.tab = name;
+    if (name !== 'board' && state.bdSel) {
+      state.bdSel = null;
+      var bdw = $('#bdSheetWrap'); if (bdw) bdw.hidden = true;
+      document.body.classList.remove('bdlock');
+    }
     TABS.forEach(function (n) {
       var v = $('#view-' + n);
       if (v) v.hidden = (n !== name);
@@ -2199,6 +2530,7 @@
     if (name === 'write' && !(opts && opts.quiet)) sayFrom(t('munjiWrite'));
     if (name === 'learn') { renderLearn(); if (!(opts && opts.quiet)) sayFrom(t('munjiLearn')); }
     if (name === 'quiz') { renderStages(); if (!(opts && opts.quiet)) sayFrom(t('munjiQuiz')); }
+    if (name === 'board') { renderBoard(); if (!(opts && opts.quiet)) sayFrom(t('munjiBoard')); }
     window.scrollTo({ top: 0, behavior: 'auto' });
     __navSync();
   }
@@ -2373,7 +2705,7 @@
     $('#miniSylText').textContent = syl;
     $('#miniSylRom').textContent = roman;
     updateMini();
-    if (animate) markPracticed(syl);
+    if (animate) { markPracticed(syl); masteryStudyBlock(ini, med, fin); }
   }
 
   var miniSylEl = $('#miniSyl');
@@ -2444,6 +2776,7 @@
     var we = $('#wEmpty');
     if (we) we.hidden = !empty;
     if (empty) {
+      renderWriteLearn(null);
       var wc = $('#wChips');
       if (wc) { wc.innerHTML = ''; wc.classList.remove('weakmode'); }
       var ep = $('#wEmptyP');
@@ -2462,6 +2795,7 @@
     var hint = n ? t('strokes')(n) + (j.form ? ' · ' + j.form.join(' + ') : '') : t('traceBlock');
     if (state.wk === 'w' && j.sub) hint += ' · ' + j.sub;
     $('#wHint').textContent = hint;
+    renderWriteLearn(j);
     buildWriteChips();
     var chip = $('#wChips .chip.on');
     if (chip && chip.scrollIntoView) {
@@ -2661,6 +2995,7 @@
       sayLine(t('niceTrace')(j.ch));
       speak(j.ch);
       markPracticed(j.ch);
+      masteryTraceDone(j);
     }
   });
   $$('#wSeg button').forEach(function (b) {
@@ -2737,18 +3072,39 @@
             '<span class="wtag"></span>' +
             '<span class="wmean"></span>' +
           '</div>' +
+          '<button class="wk" type="button" aria-label="mark as known" aria-pressed="false">✓</button>' +
           '<button class="spk" type="button" aria-label="hear the word">🔊</button>' +
         '</div>' +
         '<p class="wex"><button class="spk exspk" type="button" aria-label="hear the example">🔊</button><span class="extx"></span></p>' +
         '<p class="wexen"></p>';
       $('.wword', card).textContent = v.w;
-      $('.wrr', card).textContent = v.r;
+      $('.wrr', card).textContent = v.r + ' · ' + wordSay(v);
       $('.wtag', card).textContent = catLabel + ' · ' + (v.lvl === 1 ? 'Basic' : 'More');
       $('.wmean', card).textContent = v.m;
       $('.extx', card).textContent = v.ex;
       $('.wexen', card).textContent = v.exEn;
-      $('.wtop .spk', card).addEventListener('click', function () { speak(v.w); });
-      $('.exspk', card).addEventListener('click', function () { speak(v.ex); });
+      $('.wtop .spk', card).addEventListener('click', function () { speak(v.w); masteryStudy('w:' + v.w); });
+      $('.exspk', card).addEventListener('click', function () { speak(v.ex); masteryStudy('w:' + v.w); });
+      var wkBtn = $('.wk', card);
+      if (wkBtn) {
+        var markKnown = function () {
+          var on = isItemMastered('w', v.w);
+          wkBtn.classList.toggle('on', on);
+          wkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        };
+        markKnown();
+        wkBtn.addEventListener('click', function () {
+          clearWeakItem('w', v.w);
+          if (isItemMastered('w', v.w)) {
+            masteryReset('w:' + v.w);
+          } else {
+            masteryMarkKnown('w:' + v.w);
+            toast(t('bdSavedKnown'));
+          }
+          renderWeakBox();
+          markKnown();
+        });
+      }
       list.appendChild(card);
     });
     var end = el('p', 'listend');
@@ -3319,12 +3675,14 @@
     var missed = [], i, added = 0;
     for (i = 0; i < ansWords.length; i++) if (gWords[i] !== ansWords[i]) missed.push(ansWords[i]);
     missed.forEach(function (w) {
-      var v = null;
-      for (var k = 0; k < VOCAB.length; k++) if (VOCAB[k].w === w) { v = VOCAB[k]; break; }
-      if (v) { if (weakAdd(vocabWeakSpec(v.w))) added++; return; }
+      var v = vocabMatchToken(w);
+      if (v) { masteryHit('w:' + v.w, false); if (weakAdd(vocabWeakSpec(v.w))) added++; return; }
       var chars = w.replace(/[.?!]/g, '').split('');
       for (var c = 0; c < chars.length && c < 4; c++) {
-        if (/^[\uAC00-\uD7A3]$/.test(chars[c]) && weakAdd(sylWeakSpec(chars[c]))) added++;
+        if (/^[\uAC00-\uD7A3]$/.test(chars[c])) {
+          masterySyllableHit(chars[c], false);
+          if (weakAdd(sylWeakSpec(chars[c]))) added++;
+        }
       }
     });
     if (missed.length) toast(t('weakAdded')(missed.length));
@@ -3334,8 +3692,10 @@
     if (!s) return;
     var ansWords = cleanSentence(s.ko).split(' '), a = weakList(), changed = false;
     ansWords.forEach(function (w) {
-      var id = 'word:' + w;
-      for (var i = a.length - 1; i >= 0; i--) if (a[i].id === id) { a.splice(i, 1); changed = true; }
+      var vv = vocabMatchToken(w);
+      var ids = ['word:' + w, vv ? 'word:' + vv.w : ''];
+      for (var i = a.length - 1; i >= 0; i--) if (ids.indexOf(a[i].id) >= 0) { a.splice(i, 1); changed = true; }
+      if (vv) masteryHit('w:' + vv.w, true);
     });
     if (changed) { weakSave(a); renderWeakBox(); }
   }
@@ -3901,6 +4261,812 @@
   if (wsMakeBtnEl) wsMakeBtnEl.addEventListener('click', function () { wsMake(); });
 
   /* =========================================================
+     v11 — Mastery Board
+     · basic consonants (14) · basic vowels (10) · batchim (7) · 175 words
+     · tracks learning progress in localStorage ch_mastery and reads ch_weak
+     · tap any item for pronunciation hints, everyday examples,
+       instant review, tracing, A4 worksheet PDF and "I know it"
+     ========================================================= */
+  var MASTERY_KEY = 'ch_mastery';
+  var BATCHIM7 = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ'];
+  var WORD_SAY_FIX = {
+    '거북이': 'geo-bu-gi', '초콜릿': 'cho-kol-lit', '숙제': 'suk-je', '졸리다': 'jol-li-da',
+    '놀라다': 'nol-la-da', '일어나다': 'i-reo-na-da', '할아버지': 'ha-ra-beo-ji'
+  };
+  var KO_JAMO_TIPS = {
+    'ㄱ': '혀 뒤쪽을 올려 “그” 할 때의 첫소리 — 가볍고 부드럽게',
+    'ㄲ': '목에 힘을 주고 짧고 단단하게 “끄”',
+    'ㄴ': '혀끝을 윗잇몸에 대고 “느”',
+    'ㄷ': '혀끝을 윗니 뒤에 대고 부드럽게 “드”',
+    'ㄸ': '짧고 단단하게 “뜨”',
+    'ㄹ': '혀끝을 윗잇몸에 가볍게 굴리며 “르”',
+    'ㅁ': '두 입술을 붙였다 떼며 “므”',
+    'ㅂ': '두 입술을 붙였다 떼며 부드럽게 “브”',
+    'ㅃ': '두 입술에 힘을 주고 짧게 “쁘”',
+    'ㅅ': '이가 거의 닿게 하며 바람을 내어 “스”',
+    'ㅆ': '더 세게 바람을 내어 “쓰”',
+    'ㅇ': '처음에는 소리 없이 모음만! 받침에서는 “응”',
+    'ㅈ': '이가 거의 닿게 하며 “즈”',
+    'ㅉ': '짧고 단단하게 “쯔”',
+    'ㅊ': 'ㅈ보다 바람을 더 내어 “츠”',
+    'ㅋ': '바람을 세게 내어 “크”',
+    'ㅌ': '혀끝을 떼며 바람을 세게 “트”',
+    'ㅍ': '두 입술을 떼며 바람을 세게 “프”',
+    'ㅎ': '목에서 바람이 나오게 “흐”',
+    'ㅏ': '입을 크게 벌리고 “아”',
+    'ㅐ': '입을 옆으로 벌려 “애” (ㅔ와 거의 같아요)',
+    'ㅑ': '“야” — ㅏ에서 혀를 한 번 더 올려요',
+    'ㅒ': '“얘” — ㅐ에서 혀를 한 번 더 올려요',
+    'ㅓ': '입을 둥글지 않게 벌리고 “어”',
+    'ㅔ': '입을 살짝 벌려 “에”',
+    'ㅕ': '“여” — ㅓ에서 혀를 한 번 더 올려요',
+    'ㅖ': '“예” — ㅔ에서 혀를 한 번 더 올려요',
+    'ㅗ': '입술을 둥글게 모으고 “오”',
+    'ㅘ': 'ㅗ에서 ㅏ로 이어서 “와”',
+    'ㅙ': 'ㅗ에서 ㅐ로 이어서 “왜”',
+    'ㅚ': 'ㅗ에서 ㅣ로 이어서 “외” (ㅙ와 거의 같아요)',
+    'ㅛ': '입술을 둥글게 모으고 “요”',
+    'ㅜ': '입술을 쭉 내밀고 “우”',
+    'ㅝ': 'ㅜ에서 ㅓ로 이어서 “워”',
+    'ㅞ': 'ㅜ에서 ㅔ로 이어서 “웨”',
+    'ㅟ': 'ㅜ에서 ㅣ로 이어서 “위”',
+    'ㅠ': '입술을 내밀고 “유”',
+    'ㅡ': '입술을 옆으로 펴고 “으”',
+    'ㅢ': 'ㅡ에서 ㅣ로 빠르게 “의”',
+    'ㅣ': '입술을 옆으로 펴고 “이”'
+  };
+
+  function masteryAll() {
+    try {
+      var raw = localStorage.getItem(MASTERY_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      if (!o || typeof o !== 'object' || Object.prototype.toString.call(o) === '[object Array]') return {};
+      return o;
+    } catch (e) { return {}; }
+  }
+  function masterySave(o) {
+    try { localStorage.setItem(MASTERY_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function masteryRec(id) {
+    var o = masteryAll();
+    return (o[id] && typeof o[id] === 'object') ? o[id] : null;
+  }
+  function masteryBump(o, id) {
+    var r = o[id];
+    if (!r || typeof r !== 'object') r = { ok: 0, wrong: 0, streak: 0, studied: 0, last: 0 };
+    if (typeof r.ok !== 'number') r.ok = 0;
+    if (typeof r.wrong !== 'number') r.wrong = 0;
+    if (typeof r.streak !== 'number') r.streak = 0;
+    if (typeof r.studied !== 'number') r.studied = 0;
+    o[id] = r;
+    return r;
+  }
+  function masteryHit(id, ok) {
+    if (!id) return;
+    var o = masteryAll(), r = masteryBump(o, id);
+    if (ok) { r.ok++; r.streak++; } else { r.wrong++; r.streak = 0; }
+    r.last = Date.now();
+    masterySave(o);
+    refreshMasteryViews();
+  }
+  function masteryStudy(id) {
+    if (!id) return;
+    var o = masteryAll(), r = masteryBump(o, id);
+    r.studied++;
+    r.last = Date.now();
+    masterySave(o);
+    refreshMasteryViews();
+  }
+  function masteryMarkKnown(id) {
+    if (!id) return;
+    var o = masteryAll(), r = masteryBump(o, id);
+    if (r.ok < 2) r.ok = 2;
+    if (r.streak < 2) r.streak = 2;
+    r.last = Date.now();
+    masterySave(o);
+    refreshMasteryViews();
+  }
+  function masteryReset(id) {
+    if (!id) return;
+    var o = masteryAll();
+    if (o[id]) { delete o[id]; masterySave(o); }
+    refreshMasteryViews();
+  }
+  function refreshMasteryViews() {
+    try { renderHome(); } catch (e) {}
+    try {
+      if (state.tab === 'board') {
+        renderBoard();
+        if (state.bdSel) renderBoardSheet();
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- board item model ---------- */
+  function itemId(kind, key) { return kind + ':' + key; }
+  function weakIdFor(kind, key) { return kind === 'w' ? 'word:' + key : 'jamo:' + key; }
+  function isWeakItem(kind, key) {
+    var id = weakIdFor(kind, key), a = weakList();
+    for (var i = 0; i < a.length; i++) if (a[i].id === id) return true;
+    return false;
+  }
+  function clearWeakItem(kind, key) {
+    var id = weakIdFor(kind, key), a = weakList();
+    var b = a.filter(function (x) { return x.id !== id; });
+    if (b.length !== a.length) weakSave(b);
+  }
+  function bdFinObj(ch) {
+    for (var i = 0; i < FINALS.length; i++) if (FINALS[i].ch === ch && FINALS[i].grp !== 'none') return FINALS[i];
+    return null;
+  }
+  function consBasicByCh(ch) {
+    for (var i = 0; i < CONS_BASIC.length; i++) if (CONS_BASIC[i].ch === ch) return CONS_BASIC[i];
+    return null;
+  }
+  function vowBasicByCh(ch) {
+    for (var i = 0; i < VOW_BASIC.length; i++) if (VOW_BASIC[i].ch === ch) return VOW_BASIC[i];
+    return null;
+  }
+  function vocabByWord(w) {
+    for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].w === w) return VOCAB[i];
+    return null;
+  }
+  function vocabMatchToken(tok) {
+    var bare = String(tok || '').replace(/[.?!,]/g, '');
+    var hit = vocabByWord(bare);
+    if (hit) return hit;
+    var best = null;
+    for (var i = 0; i < VOCAB.length; i++) {
+      var w = VOCAB[i].w;
+      if (bare.indexOf(w) === 0 && bare.length - w.length <= 2) {
+        if (!best || w.length > best.w.length) best = VOCAB[i];
+      }
+    }
+    return best;
+  }
+  function boardGroupItems(g) {
+    var out = [], i;
+    if (g === 'c') {
+      for (i = 0; i < CONS_BASIC.length; i++) {
+        var cc = CONS_BASIC[i];
+        out.push({ kind: 'c', key: cc.ch, ch: cc.ch, rr: cc.rr || 'silent', tip: cc.tip, src: cc });
+      }
+    } else if (g === 'v') {
+      for (i = 0; i < VOW_BASIC.length; i++) {
+        var vv = VOW_BASIC[i];
+        out.push({ kind: 'v', key: vv.ch, ch: vv.ch, rr: vv.rr, tip: vv.tip, src: vv });
+      }
+    } else if (g === 'f') {
+      for (i = 0; i < BATCHIM7.length; i++) {
+        var f = bdFinObj(BATCHIM7[i]);
+        if (f) {
+          var ftip = f.tip + (f.ex ? ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')' : '');
+          out.push({ kind: 'f', key: f.ch, ch: f.ch, rr: f.rr, tip: ftip, src: f, ex: f.ex });
+        }
+      }
+    } else if (g === 'w') {
+      for (i = 0; i < VOCAB.length; i++) {
+        var wv = VOCAB[i];
+        out.push({ kind: 'w', key: wv.w, ch: wv.w, rr: wv.r, tip: '', src: wv });
+      }
+    }
+    for (i = 0; i < out.length; i++) out[i].id = itemId(out[i].kind, out[i].key);
+    return out;
+  }
+  function boardAllItems() {
+    return boardGroupItems('c').concat(boardGroupItems('v'), boardGroupItems('f'), boardGroupItems('w'));
+  }
+  function boardFindItem(kind, key) {
+    var arr = boardGroupItems(kind);
+    for (var i = 0; i < arr.length; i++) if (arr[i].key === key) return arr[i];
+    return null;
+  }
+  function itemStatus(it) {
+    var kind = it.kind, key = it.key;
+    if (isWeakItem(kind, key)) return 'weak';
+    var r = masteryRec(itemId(kind, key));
+    if (!r) return 'new';
+    if ((r.streak || 0) >= 2) return 'mastered';
+    if ((r.ok || 0) + (r.wrong || 0) + (r.studied || 0) > 0) return 'learning';
+    return 'new';
+  }
+  function isItemMastered(kind, key) {
+    if (isWeakItem(kind, key)) return false;
+    var r = masteryRec(itemId(kind, key));
+    return !!(r && (r.streak || 0) >= 2);
+  }
+  function boardCounts(items) {
+    var c = { total: items.length, weak: 0, learning: 0, mastered: 0, 'new': 0 };
+    items.forEach(function (it) { c[itemStatus(it)]++; });
+    return c;
+  }
+  function statusLabel(st) {
+    if (st === 'weak') return t('bdWeak');
+    if (st === 'learning') return t('bdLearning');
+    if (st === 'mastered') return t('bdMasteredS');
+    return t('bdNew');
+  }
+  function groupLabel(g) {
+    if (g === 'c') return t('bdCons');
+    if (g === 'v') return t('bdVow');
+    if (g === 'f') return t('bdFin');
+    if (g === 'w') return t('bdWords');
+    return t('bdAll');
+  }
+
+  /* ---------- pronunciation hints & everyday words ---------- */
+  function wordSay(item) {
+    var w = (typeof item === 'string') ? item : item.w;
+    var r = (typeof item === 'string') ? null : item.r;
+    if (WORD_SAY_FIX[w]) return WORD_SAY_FIX[w];
+    if (!w) return '';
+    if (w.length <= 1) return r || romanOf(w);
+    var parts = [];
+    for (var i = 0; i < w.length; i++) parts.push(romanOf(w.charAt(i)));
+    return parts.join('-');
+  }
+  function wordsWithJamo(kind, key) {
+    var out = [], seen = {}, i;
+    function add(v) { if (v && !seen[v.w]) { seen[v.w] = 1; out.push(v); } }
+    if (kind === 'c') {
+      var c = CONS.filter(function (x) { return x.ch === key; })[0];
+      if (!c) return out;
+      VOCAB.forEach(function (v) {
+        for (var k = 0; k < v.w.length; k++) if (Math.floor(codeOf(v.w.charAt(k)) / 588) === c.io) { add(v); return; }
+      });
+    } else if (kind === 'v') {
+      var vw = VOWELS.filter(function (x) { return x.ch === key; })[0];
+      if (!vw) return out;
+      VOCAB.forEach(function (v) {
+        for (var k = 0; k < v.w.length; k++) if (Math.floor((codeOf(v.w.charAt(k)) % 588) / 28) === vw.io) { add(v); return; }
+      });
+    } else if (kind === 'f') {
+      var fin = bdFinObj(key);
+      if (!fin) return out;
+      VOCAB.forEach(function (v) {
+        for (var k = 0; k < v.w.length; k++) if ((codeOf(v.w.charAt(k)) % 28) === fin.io) { add(v); return; }
+      });
+    }
+    out.sort(function (a, b) {
+      var ea = a.emoji ? 0 : 1, eb = b.emoji ? 0 : 1;
+      if (ea !== eb) return ea - eb;
+      if ((a.lvl || 1) !== (b.lvl || 1)) return (a.lvl || 1) - (b.lvl || 1);
+      return 0;
+    });
+    if (kind === 'f' && !out.length) {
+      var f2 = bdFinObj(key);
+      if (f2 && f2.ex) out.push({ w: f2.ex.w, r: f2.ex.r, m: f2.ex.m, emoji: '' });
+    }
+    return out.slice(0, 4);
+  }
+  function jamoTipOf(j) {
+    if (!j) return '';
+    if (j.tip) return j.tip;
+    if (j.isVowel || state.wk === 'v') {
+      var v = VOWELS.filter(function (x) { return x.ch === j.ch; })[0];
+      return v ? v.tip : '';
+    }
+    var c = CONS.filter(function (x) { return x.ch === j.ch; })[0];
+    if (c) return c.tip;
+    var f = bdFinObj(j.ch);
+    return f ? f.tip : '';
+  }
+
+  /* ---------- mastery hooks used by quiz / dictation / blocks / write / words ---------- */
+  function masterySyllableHit(syl, ok) {
+    if (!syl || !/^[\uAC00-\uD7A3]$/.test(syl)) return;
+    var c = codeOf(syl);
+    var ci = CONS_BY_IO[Math.floor(c / 588)], vi = VOWEL_BY_IO[Math.floor((c % 588) / 28)], fi = FIN_BY_IO[c % 28];
+    if (ci && consBasicByCh(ci.ch)) masteryHit('c:' + ci.ch, ok);
+    if (vi && vowBasicByCh(vi.ch)) masteryHit('v:' + vi.ch, ok);
+    if (fi && fi.ch && BATCHIM7.indexOf(fi.ch) >= 0) masteryHit('f:' + fi.ch, ok);
+  }
+  function masterySyllableStudy(syl) {
+    if (!syl || !/^[\uAC00-\uD7A3]$/.test(syl)) return;
+    var c = codeOf(syl);
+    var ci = CONS_BY_IO[Math.floor(c / 588)], vi = VOWEL_BY_IO[Math.floor((c % 588) / 28)], fi = FIN_BY_IO[c % 28];
+    if (ci && consBasicByCh(ci.ch)) masteryStudy('c:' + ci.ch);
+    if (vi && vowBasicByCh(vi.ch)) masteryStudy('v:' + vi.ch);
+    if (fi && fi.ch && BATCHIM7.indexOf(fi.ch) >= 0) masteryStudy('f:' + fi.ch);
+  }
+  function qMasterySpecs(q) {
+    var out = [], seen = {};
+    function add(id) { if (id && !seen[id]) { seen[id] = 1; out.push(id); } }
+    function addC(ch) { if (consBasicByCh(ch)) add('c:' + ch); }
+    function addV(ch) { if (vowBasicByCh(ch)) add('v:' + ch); }
+    function addF(ch) { if (ch && BATCHIM7.indexOf(ch) >= 0) add('f:' + ch); }
+    function addW(word) { var m = vocabMatchToken(word); if (m) add('w:' + m.w); }
+    if (!q) return out;
+    if (q.kind === 'sound') {
+      var code = codeOf(q.target);
+      var ci = CONS_BY_IO[Math.floor(code / 588)], vi = VOWEL_BY_IO[Math.floor((code % 588) / 28)], fi = FIN_BY_IO[code % 28];
+      if (ci) addC(ci.ch);
+      if (vi) addV(vi.ch);
+      if (fi && fi.ch) addF(fi.ch);
+    } else if (q.kind === 'build') {
+      addC(q.a); addV(q.b); addF(q.c);
+    } else if (q.kind === 'vform') {
+      addV(q.a); addV(q.b);
+    } else if (q.kind === 'final') {
+      addF(q.syl);
+    } else if (q.kind === 'pic' || q.kind === 'w2m' || q.kind === 'm2w') {
+      addW(q.item.w);
+    } else if (q.kind === 'blank') {
+      addW(q.word);
+    }
+    return out;
+  }
+  function qMasteryRecord(q, ok) {
+    var ids = qMasterySpecs(q);
+    for (var i = 0; i < ids.length; i++) masteryHit(ids[i], ok);
+  }
+  function masteryStudyBlock(ini, med, fin) {
+    if (ini && consBasicByCh(ini.ch)) masteryStudy('c:' + ini.ch);
+    if (med && vowBasicByCh(med.ch)) masteryStudy('v:' + med.ch);
+    if (fin && fin.ch && BATCHIM7.indexOf(fin.ch) >= 0) masteryStudy('f:' + fin.ch);
+  }
+  function masteryTraceDone(j) {
+    if (!j || !j.ch) return;
+    if (j.syl || /^[\uAC00-\uD7A3]$/.test(j.ch)) { masterySyllableStudy(j.ch); return; }
+    if (consBasicByCh(j.ch)) {
+      masteryStudy('c:' + j.ch);
+      if (BATCHIM7.indexOf(j.ch) >= 0) masteryStudy('f:' + j.ch);
+      return;
+    }
+    if (vowBasicByCh(j.ch)) masteryStudy('v:' + j.ch);
+  }
+  function renderWriteLearn(j) {
+    var box = $('#wLearn'), tip = $('#wTip'), link = $('#wLink'), chips = $('#wLinkChips');
+    if (!box) return;
+    if (!j) { box.hidden = true; return; }
+    box.hidden = false;
+    var tipText = '';
+    if (j.syl || /^[\uAC00-\uD7A3]$/.test(j.ch)) {
+      var code = codeOf(j.ch), parts = [];
+      var ci = CONS_BY_IO[Math.floor(code / 588)], vi = VOWEL_BY_IO[Math.floor((code % 588) / 28)], fi = FIN_BY_IO[code % 28];
+      if (ci) parts.push(ci.ch);
+      if (vi) parts.push(vi.ch);
+      if (fi && fi.ch) parts.push(fi.ch);
+      tipText = t('wTipSyl')(j.ch, parts.join(' + '), j.sub || romanOf(j.ch));
+    } else if (lang === 'ko') {
+      tipText = KO_JAMO_TIPS[j.ch] || jamoTipOf(j);
+    } else {
+      tipText = jamoTipOf(j);
+    }
+    if (tip) { tip.hidden = !tipText; tip.textContent = tipText; }
+    var kind = null;
+    if (!(j.syl || /^[\uAC00-\uD7A3]$/.test(j.ch))) kind = (j.isVowel || state.wk === 'v') ? 'v' : 'c';
+    var ww = kind ? wordsWithJamo(kind, j.ch) : [];
+    if (chips) {
+      chips.innerHTML = '';
+      ww.slice(0, 3).forEach(function (wv) {
+        var b = el('button', '');
+        b.type = 'button';
+        b.innerHTML = '<span></span><i></i>';
+        $('span', b).textContent = (wv.emoji ? wv.emoji + ' ' : '') + wv.w;
+        $('i', b).textContent = wv.r;
+        b.addEventListener('click', function () { speak(wv.w); toast(wv.w + ' · ' + wv.r + ' · ' + wv.m); masteryStudy('w:' + wv.w); });
+        chips.appendChild(b);
+      });
+    }
+    if (link) link.hidden = !ww.length;
+  }
+
+  /* ---------- home strip ---------- */
+  function pctText(mastered, total) {
+    var raw = total ? mastered / total * 100 : 0;
+    if (raw > 0 && raw < 1) return '<1%';
+    return Math.round(raw) + '%';
+  }
+  function renderHomeMastery() {
+    var pctEl = $('#hmPct'), bar = $('#hmBar'), sub = $('#hmSub');
+    if (!pctEl) return;
+    var c = boardCounts(boardAllItems());
+    var raw = c.total ? c.mastered / c.total * 100 : 0;
+    pctEl.textContent = pctText(c.mastered, c.total);
+    if (bar) bar.style.width = raw + '%';
+    if (sub) sub.textContent = t('hmSub')(c.mastered, c.total, c.weak);
+  }
+
+  /* ---------- board rendering ---------- */
+  function renderBoard() {
+    if (!$('#view-board')) return;
+    var all = boardAllItems();
+    var c = boardCounts(all);
+    var pct = c.total ? Math.round(c.mastered / c.total * 100) : 0;
+    var pctEl = $('#bdPct'); if (pctEl) pctEl.textContent = pctText(c.mastered, c.total);
+    var ring = $('#bdRing'); if (ring) ring.style.setProperty('--p', Math.max(c.mastered ? 1 : 0, Math.round((c.mastered / (c.total || 1)) * 100)));
+    var tot = $('#bdTotal'); if (tot) tot.textContent = t('bdTotal')(c.mastered, c.total);
+    var sub = $('#bdSub'); if (sub) sub.textContent = t('bdSub')(c.learning, c['new']);
+    var lg = $('#bdLegend');
+    if (lg) {
+      lg.innerHTML = ['weak', 'learning', 'mastered', 'new'].map(function (k) {
+        return '<span><i class="st-dot-' + k + '"></i>' + esc(statusLabel(k)) + ' ' + c[k] + '</span>';
+      }).join('');
+    }
+    var wl = weakList();
+    var rb = $('#bdReviewAll'), pb = $('#bdPdfWeak');
+    if (rb) {
+      rb.disabled = !wl.length;
+      var rbl = $('#bdReviewAllLbl');
+      if (rbl) rbl.textContent = t('weakStart') + (wl.length ? ' (' + wl.length + ')' : '');
+    }
+    if (pb) {
+      pb.disabled = !wl.length;
+      var pbl = $('#bdPdfWeakLbl');
+      if (pbl) pbl.textContent = t('bdPdfWeak');
+    }
+    var extra = $('#bdExtra');
+    if (extra) {
+      var exn = 0;
+      for (var i = 0; i < wl.length; i++) if (wl[i].type === 'syl' || wl[i].type === 'sent') exn++;
+      extra.hidden = !exn;
+      if (exn) extra.textContent = t('bdExtra')(exn);
+    }
+    var gb = $('#bdGroups');
+    if (gb) {
+      gb.innerHTML = '';
+      var gc = {
+        all: c,
+        c: boardCounts(boardGroupItems('c')),
+        v: boardCounts(boardGroupItems('v')),
+        f: boardCounts(boardGroupItems('f')),
+        w: boardCounts(boardGroupItems('w'))
+      };
+      ['all', 'c', 'v', 'f', 'w'].forEach(function (g) {
+        var s = gc[g];
+        var b = el('button', 'bdg' + (state.bdGroup === g ? ' on' : ''));
+        b.type = 'button';
+        b.setAttribute('data-g', g);
+        b.setAttribute('aria-pressed', state.bdGroup === g ? 'true' : 'false');
+        b.innerHTML = '<span class="bdg-top"><b></b><em></em></span><span class="bdg-bar"><i></i><i></i><i></i></span><span class="bdg-sub"></span>';
+        $('.bdg-top b', b).textContent = groupLabel(g);
+        $('.bdg-top em', b).textContent = s.mastered + '/' + s.total;
+        var bars = $$('.bdg-bar i', b);
+        bars[0].style.width = (s.total ? s.mastered / s.total * 100 : 0) + '%'; bars[0].style.background = 'var(--mint)';
+        bars[1].style.width = (s.total ? s.learning / s.total * 100 : 0) + '%'; bars[1].style.background = 'var(--butter)';
+        bars[2].style.width = (s.total ? s.weak / s.total * 100 : 0) + '%'; bars[2].style.background = 'var(--persimmon)';
+        $('.bdg-sub', b).textContent = t('bdGroupSub')(s.mastered, s.learning, s.weak);
+        b.addEventListener('click', function () { state.bdGroup = g; renderBoard(); });
+        gb.appendChild(b);
+      });
+    }
+    var sb = $('#bdStatus');
+    if (sb) {
+      sb.innerHTML = '';
+      var groupItems = state.bdGroup === 'all' ? all : boardGroupItems(state.bdGroup);
+      var sc = boardCounts(groupItems);
+      [['all', groupItems.length], ['weak', sc.weak], ['learning', sc.learning], ['mastered', sc.mastered], ['new', sc['new']]].forEach(function (pair) {
+        var k = pair[0];
+        var b = el('button', state.bdStatus === k ? 'on' : '');
+        b.type = 'button';
+        b.setAttribute('data-s', k);
+        b.setAttribute('aria-pressed', state.bdStatus === k ? 'true' : 'false');
+        b.textContent = (k === 'all' ? t('bdAll') : statusLabel(k)) + ' ' + pair[1];
+        b.addEventListener('click', function () { state.bdStatus = k; renderBoard(); });
+        sb.appendChild(b);
+      });
+    }
+    renderBoardItems();
+  }
+  function boardJamoTile(it) {
+    var st = itemStatus(it);
+    var b = el('button', 'bditem st-' + st);
+    b.type = 'button';
+    b.setAttribute('data-kind', it.kind);
+    b.setAttribute('data-key', it.key);
+    b.setAttribute('data-status', st);
+    b.setAttribute('aria-label', it.ch + ' ' + it.rr + ' — ' + statusLabel(st));
+    b.innerHTML = '<span class="bdi-ch"></span><span class="bdi-rr"></span><i class="bdi-st" aria-hidden="true"></i>';
+    $('.bdi-ch', b).textContent = it.ch;
+    $('.bdi-rr', b).textContent = it.rr;
+    $('.bdi-st', b).textContent = st === 'mastered' ? '✓' : st === 'weak' ? '!' : st === 'learning' ? '•' : '';
+    b.addEventListener('click', function () { openBoardSheet(it.kind, it.key); });
+    return b;
+  }
+  function boardWordRow(it) {
+    var st = itemStatus(it), v = it.src;
+    var b = el('button', 'bdword st-' + st);
+    b.type = 'button';
+    b.setAttribute('data-kind', 'w');
+    b.setAttribute('data-key', it.key);
+    b.setAttribute('data-status', st);
+    b.setAttribute('aria-label', v.w + ' — ' + statusLabel(st));
+    b.innerHTML = '<span class="bdw-emo" aria-hidden="true"></span><span class="bdw-tx"><b></b><i></i></span><span class="bdw-st"></span>';
+    $('.bdw-emo', b).textContent = v.emoji || '·';
+    $('.bdw-tx b', b).textContent = v.w;
+    $('.bdw-tx i', b).textContent = wordSay(v) + ' · ' + v.m;
+    $('.bdw-st', b).textContent = statusLabel(st);
+    b.addEventListener('click', function () { openBoardSheet('w', v.w); });
+    return b;
+  }
+  function renderBoardItems() {
+    var box = $('#bdItems');
+    if (!box) return;
+    box.innerHTML = '';
+    var groups = state.bdGroup === 'all' ? ['c', 'v', 'f', 'w'] : [state.bdGroup];
+    var shown = 0;
+    groups.forEach(function (g) {
+      var groupAll = boardGroupItems(g);
+      var items = groupAll.filter(function (it) { return state.bdStatus === 'all' || itemStatus(it) === state.bdStatus; });
+      if (!items.length) return;
+      var sec = el('div', 'bdsec');
+      sec.setAttribute('data-g', g);
+      var h = el('h3', 'bdsec-h');
+      h.innerHTML = '<span></span><i></i>';
+      $('span', h).textContent = groupLabel(g);
+      $('i', h).textContent = items.length + ' / ' + groupAll.length;
+      sec.appendChild(h);
+      if (g === 'w') {
+        var list = el('div', 'bdwords');
+        items.forEach(function (it) { list.appendChild(boardWordRow(it)); });
+        sec.appendChild(list);
+      } else {
+        var grid = el('div', 'bdgrid');
+        items.forEach(function (it) { grid.appendChild(boardJamoTile(it)); });
+        sec.appendChild(grid);
+      }
+      box.appendChild(sec);
+      shown += items.length;
+    });
+    if (!shown) {
+      var em = el('p', 'bdempty');
+      em.textContent = t('bdNoItems');
+      box.appendChild(em);
+    }
+  }
+
+  /* ---------- item sheet ---------- */
+  function sheetStatusLine(it, st) {
+    var r = masteryRec(it.id) || { ok: 0, wrong: 0, studied: 0, streak: 0 };
+    var wrec = null, a = weakList();
+    for (var i = 0; i < a.length; i++) if (a[i].id === weakIdFor(it.kind, it.key)) { wrec = a[i]; break; }
+    if (st === 'weak') return t('bdStWeak')((wrec && wrec.wrong) || Math.max(1, r.wrong || 1));
+    if (st === 'mastered') return t('bdStMastered') + (r.ok ? ' · ' + r.ok + ' ✓' : '');
+    if (st === 'learning') return t('bdStLearning')(r.ok || 0, r.wrong || 0, r.studied || 0);
+    return t('bdStNew');
+  }
+  function pdfKeyFor(it) {
+    if (it.kind === 'c' || it.kind === 'v') return 'bdPdfJamo';
+    if (it.kind === 'f') return 'bdPdfBatchim';
+    return isWeakItem('w', it.key) ? 'bdPdfWeakItem' : 'bdPdfWords';
+  }
+  function openBoardSheet(kind, key) {
+    var it = boardFindItem(kind, key);
+    if (!it) return;
+    state.bdSel = { kind: kind, key: key };
+    renderBoardSheet();
+    var w = $('#bdSheetWrap');
+    if (w) w.hidden = false;
+    document.body.classList.add('bdlock');
+    __navSync();
+  }
+  function closeBoardSheet() {
+    if (!state.bdSel) return;
+    state.bdSel = null;
+    var w = $('#bdSheetWrap');
+    if (w) w.hidden = true;
+    document.body.classList.remove('bdlock');
+    __navSync();
+  }
+  function renderBoardSheet() {
+    if (!state.bdSel) return;
+    var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+    if (!it) return;
+    var st = itemStatus(it), v = it.src;
+    var glyph = $('#bdSheetGlyph'); if (glyph) glyph.textContent = it.ch;
+    var rom = $('#bdSheetRom');
+    if (rom) {
+      if (it.kind === 'w') rom.textContent = v.r + ' · ' + wordSay(v) + ' · ' + v.m;
+      else rom.textContent = it.ch + ' · ' + it.rr + ' · ' + groupLabel(it.kind);
+    }
+    var badge = $('#bdSheetBadge');
+    if (badge) { badge.textContent = statusLabel(st); badge.className = 'bdbadge st-' + st; }
+    var stl = $('#bdSheetStats'); if (stl) stl.textContent = sheetStatusLine(it, st);
+    var tip = $('#bdSheetTip');
+    if (tip) {
+      tip.hidden = false;
+      if (it.kind === 'w') tip.textContent = t('bdSay')(wordSay(v));
+      else tip.textContent = (lang === 'ko' ? (KO_JAMO_TIPS[it.ch] || it.tip) : it.tip);
+    }
+    var ex = $('#bdSheetEx'), wordsBox = $('#bdSheetWords');
+    if (it.kind === 'w') {
+      if (ex) ex.hidden = false;
+      if (wordsBox) wordsBox.hidden = true;
+      var exKo = $('#bdSheetExKo'), exEn = $('#bdSheetExEn');
+      if (exKo) exKo.textContent = v.ex;
+      if (exEn) exEn.textContent = v.exEn;
+    } else {
+      if (ex) ex.hidden = true;
+      if (wordsBox) {
+        wordsBox.hidden = false;
+        wordsBox.innerHTML = '';
+        var lb = el('span', 'bds-lb');
+        lb.textContent = t('bdWordsWith');
+        wordsBox.appendChild(lb);
+        var ww = wordsWithJamo(it.kind, it.key);
+        ww.forEach(function (wv) {
+          var b = el('button', '');
+          b.type = 'button';
+          b.innerHTML = '<span></span><i></i>';
+          $('span', b).textContent = (wv.emoji ? wv.emoji + ' ' : '') + wv.w;
+          $('i', b).textContent = wv.r;
+          b.addEventListener('click', function () { speak(wv.w); toast(wv.w + ' · ' + wv.r + ' · ' + wv.m); masteryStudy('w:' + wv.w); });
+          wordsBox.appendChild(b);
+        });
+        if (!ww.length) wordsBox.hidden = true;
+      }
+    }
+    var traceBtn = $('#bdActTrace');
+    if (traceBtn) traceBtn.hidden = (it.kind === 'w');
+    var pdfLbl = $('#bdActPdfLbl'); if (pdfLbl) pdfLbl.textContent = t(pdfKeyFor(it));
+    var hLbl = $('#bdActHearLbl'); if (hLbl) hLbl.textContent = t('bdHear');
+    var trLbl = $('#bdActTraceLbl'); if (trLbl) trLbl.textContent = t('bdTrace');
+    var rvLbl = $('#bdActReviewLbl'); if (rvLbl) rvLbl.textContent = t('bdReview');
+    var knLbl = $('#bdActKnownLbl'); if (knLbl) knLbl.textContent = t('bdKnown');
+    var rsLbl = $('#bdActResetLbl'); if (rsLbl) rsLbl.textContent = t('bdReset');
+    var kb = $('#bdActKnown'); if (kb) kb.classList.toggle('on', st === 'mastered');
+  }
+
+  /* ---------- sheet actions ---------- */
+  function boardPdfType(it) {
+    if (it.kind === 'c' || it.kind === 'v') return 'jamo';
+    if (it.kind === 'f') return 'batchim';
+    return isWeakItem('w', it.key) ? 'weak' : 'words';
+  }
+  function boardTrace(it) {
+    if (it.kind === 'w') return;
+    state.wk = it.kind === 'v' ? 'v' : 'c';
+    var list = state.wk === 'c' ? CONS : VOWELS, idx = 0;
+    for (var i = 0; i < list.length; i++) if (list[i].ch === it.ch) { idx = i; break; }
+    state.wi = idx;
+    $$('#wSeg button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-kind') === state.wk); });
+    closeBoardSheet();
+    setTab('write', { quiet: true });
+    renderWrite(true);
+    sayFrom(t('munjiWrite'));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function boardPdf(it) {
+    state.wsType = boardPdfType(it);
+    closeBoardSheet();
+    setTab('write', { quiet: true });
+    renderWsCard();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(function () {
+      try {
+        wsMake();
+        var c = $('#wsCard');
+        if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    }, 80);
+  }
+  function boardSpec(it) {
+    if (it.kind === 'w') return vocabWeakSpec(it.key) || weakSpec('word', it.key, it.src.r + ' · ' + it.src.m, it.key);
+    return jamoWeakSpec(it.key);
+  }
+  function boardReviewQueue(it) {
+    var specs = [], seen = {};
+    function add(sp) { if (sp && sp.id && !seen[sp.id]) { seen[sp.id] = 1; specs.push(sp); } }
+    add(boardSpec(it));
+    weakSorted().forEach(function (e) { if (specs.length < WEAK_ROUND) add(weakSpec(e.type, e.text, e.sub, e.speak)); });
+    var guard = 0;
+    while (specs.length < 5 && guard < 60) {
+      guard++;
+      var extra = null;
+      if (it.kind === 'w') {
+        var pool = VOCAB.filter(function (v) { return v.cat === it.src.cat && v.w !== it.key; });
+        if (pool.length) extra = vocabWeakSpec(pick(pool).w);
+      } else if (it.kind === 'f') {
+        extra = jamoWeakSpec(pick(BATCHIM7));
+      } else if (it.kind === 'v') {
+        extra = jamoWeakSpec(pick(VOW_BASIC).ch);
+      } else {
+        extra = jamoWeakSpec(pick(CONS_BASIC).ch);
+      }
+      add(extra);
+    }
+    return specs.slice(0, WEAK_ROUND);
+  }
+  function startBoardReview(kind, key) {
+    var it = boardFindItem(kind, key);
+    if (!it) return false;
+    var specs = boardReviewQueue(it), qs = [];
+    for (var i = 0; i < specs.length; i++) {
+      var q = buildWeakQuestion(specs[i]);
+      if (q) qs.push(q);
+    }
+    if (!qs.length) { toast(t('weakNone')); return false; }
+    state.quiz = { stage: 0, weak: true, qs: qs, i: 0, score: 0, streak: 0, maxStreak: 0, answered: false, chosen: -1, wrong: [], cleared: [] };
+    closeBoardSheet();
+    $('#qStart').hidden = true;
+    $('#qEnd').hidden = true;
+    $('#qPlay').hidden = false;
+    setTab('quiz', { quiet: true });
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return true;
+  }
+
+  function boardInit() {
+    var back = $('#bdBack');
+    if (back) back.addEventListener('click', function () { setTab('home'); });
+    var hm = $('#homeMastery');
+    if (hm) hm.addEventListener('click', function () { setTab('board'); });
+    var rv = $('#bdReviewAll');
+    if (rv) rv.addEventListener('click', function () {
+      if (!weakList().length) { toast(t('weakNone')); return; }
+      startWeakQuiz();
+    });
+    var pw = $('#bdPdfWeak');
+    if (pw) pw.addEventListener('click', function () {
+      if (!weakList().length) { toast(t('wsWeakEmpty')); return; }
+      state.wsType = 'weak';
+      setTab('write', { quiet: true });
+      renderWsCard();
+      setTimeout(function () { try { wsMake(); } catch (e) {} }, 60);
+    });
+    var closeBtn = $('#bdSheetClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeBoardSheet);
+    var bg = $('#bdSheetBg');
+    if (bg) bg.addEventListener('click', closeBoardSheet);
+    var hear = $('#bdActHear');
+    if (hear) hear.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (!it) return;
+      if (it.kind === 'w') { speak(it.key); masteryStudy('w:' + it.key); }
+      else { speak(it.ch); masteryStudy(itemId(it.kind, it.key)); }
+    });
+    var exsp = $('#bdExSpk');
+    if (exsp) exsp.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (it && it.kind === 'w') { speak(it.src.ex); masteryStudy('w:' + it.key); }
+    });
+    var tr = $('#bdActTrace');
+    if (tr) tr.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (it) boardTrace(it);
+    });
+    var rv2 = $('#bdActReview');
+    if (rv2) rv2.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      startBoardReview(state.bdSel.kind, state.bdSel.key);
+    });
+    var pdf = $('#bdActPdf');
+    if (pdf) pdf.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (it) boardPdf(it);
+    });
+    var kn = $('#bdActKnown');
+    if (kn) kn.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (!it) return;
+      clearWeakItem(it.kind, it.key);
+      masteryMarkKnown(it.id);
+      renderWeakBox();
+      renderBoardSheet();
+      toast(t('bdSavedKnown'));
+    });
+    var rs = $('#bdActReset');
+    if (rs) rs.addEventListener('click', function () {
+      if (!state.bdSel) return;
+      var it = boardFindItem(state.bdSel.kind, state.bdSel.key);
+      if (!it) return;
+      clearWeakItem(it.kind, it.key);
+      masteryReset(it.id);
+      renderWeakBox();
+      renderBoardSheet();
+      toast(t('bdResetDone'));
+    });
+  }
+  boardInit();
+
+  /* =========================================================
      Tab 4 — Stage Quiz
      ========================================================= */
   function stageBests() {
@@ -3963,6 +5129,7 @@
     $('#hpChars').textContent = String(pc);
     var hint = $('#ctaHint');
     if (hint) hint.textContent = pc + ' / ' + JAMO_ALL.length;
+    renderHomeMastery();
   }
 
   var VOWEL_BY_CH = {};
@@ -4047,7 +5214,7 @@
     if (f.ch) tipParts.push(f.ch + ': ' + f.tip);
     return {
       kind: 'build', a: c.ch, b: v.ch, c: f.ch, syl: target, roman: romanOf(target),
-      opts: opts, ans: opts.indexOf(target),
+      opts: opts, ans: opts.indexOf(target), speakTip: target,
       tip: target + ' = ' + c.ch + ' + ' + v.ch + (f.ch ? ' + ' + f.ch : '') + ' (' + romanOf(target) + ') · ' + tipParts.join(' · ')
     };
   }
@@ -4074,9 +5241,10 @@
     for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i]);
     opts = shuffle(opts);
     return {
-      kind: 'final', word: f.ex.w, syl: f.ch, rr: f.rr,
+      kind: 'final', word: f.ex.w, syl: f.ch, rr: f.rr, say: f.ex.r,
       opts: opts, ans: opts.indexOf(f.rr),
-      tip: f.tip + ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')'
+      tip: f.tip + ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')',
+      speakTip: f.ex.w
     };
   }
 
@@ -4095,7 +5263,8 @@
     opts = shuffle(opts);
     return {
       kind: 'pic', item: item, opts: opts, ans: opts.indexOf(item),
-      tip: item.w + ' (' + item.r + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')'
+      tip: item.w + ' (' + wordSay(item) + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')',
+      speakTip: item.ex
     };
   }
 
@@ -4116,7 +5285,8 @@
     opts = shuffle(opts);
     return {
       kind: kind, item: item, opts: opts, ans: opts.indexOf(item),
-      tip: item.w + ' (' + item.r + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')'
+      tip: item.w + ' (' + wordSay(item) + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')',
+      speakTip: item.ex
     };
   }
 
@@ -4144,7 +5314,8 @@
     opts = shuffle(opts);
     return {
       kind: 'blank', s: s, blanked: blanked, word: word, opts: opts, ans: opts.indexOf(word),
-      tip: s.ko + ' — ' + s.en
+      tip: s.ko + ' (' + s.rr + ') — ' + s.en,
+      speakTip: s.ko
     };
   }
 
@@ -4159,7 +5330,7 @@
       opts.push(p);
     }
     opts = shuffle(opts);
-    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer), tip: answer.note };
+    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer), tip: answer.pol + ' (' + answer.rop + ') — ' + answer.note, speakTip: answer.pol };
   }
 
   function addN(qs, seen, n, fn, keyFn) {
@@ -4235,13 +5406,13 @@
     if (q.kind === 'sound') return { type: t('qSound'), word: q.roman, cls: 'mono', sub: t('qSubSound'), speak: q.target, emoji: '' };
     if (q.kind === 'build') return { type: t('qBuild'), word: q.a + ' + ' + q.b + (q.c ? ' + ' + q.c : ''), cls: 'eqline', sub: t('qSubBuild'), speak: '', emoji: '' };
     if (q.kind === 'vform') return { type: t('qVForm'), word: q.a + ' + ' + q.b, cls: 'eqline', sub: t('qSubVForm'), speak: '', emoji: '' };
-    if (q.kind === 'final') return { type: t('qFinal'), word: q.word, cls: 'wordbig', sub: t('qSubFinal'), speak: q.word, emoji: '' };
+    if (q.kind === 'final') return { type: t('qFinal'), word: q.word, cls: 'wordbig', sub: t('qSubFinal') + (q.say ? t('qSayHint')(q.say) : ''), speak: q.word, emoji: '' };
     if (q.kind === 'pic') return { type: t('qPic'), word: '', cls: '', sub: t('qSubPic'), speak: '', emoji: q.item.emoji };
-    if (q.kind === 'w2m') return { type: t('qW2M'), word: q.item.w, cls: 'wordbig', sub: t('qSubW2M'), speak: q.item.w, emoji: '' };
+    if (q.kind === 'w2m') return { type: t('qW2M'), word: q.item.w, cls: 'wordbig', sub: t('qSubW2M') + t('qSayHint')(wordSay(q.item)), speak: q.item.w, emoji: '' };
     if (q.kind === 'm2w') return { type: t('qM2W'), word: q.item.m, cls: '', sub: t('qSubM2W'), speak: '', emoji: '' };
     if (q.kind === 'blank') return { type: t('qBlank'), word: q.blanked, cls: 'sent', sub: t('qSubBlank'), speak: '', emoji: '' };
     if (q.kind === 'e2p') return { type: t('qPhrase'), word: q.p.en, cls: '', sub: t('qSubPhrase'), speak: '', emoji: '' };
-    return { type: t('qBack'), word: q.p.pol, cls: '', sub: t('qSubBack'), speak: q.p.pol, emoji: '' };
+    return { type: t('qBack'), word: q.p.pol, cls: '', sub: t('qSubBack') + t('qSayHint')(q.p.rop), speak: q.p.pol, emoji: '' };
   }
 
   function optView(q, opt) {
@@ -4312,6 +5483,7 @@
     $('#qFb').hidden = true;
     $('#qFb').className = 'fb';
     $('#qTip').hidden = true;
+    $('#qTipSpk').hidden = true;
     $('#qNextBtn').hidden = true;
     $('#qNextBtn').textContent = t('next');
 
@@ -4343,6 +5515,8 @@
     if (tip && q.tip) {
       tip.hidden = false;
       $('#qTipText').textContent = q.tip;
+      var tsp = $('#qTipSpk');
+      if (tsp) { tsp.hidden = !q.speakTip; tsp.onclick = q.speakTip ? function () { speak(q.speakTip); } : null; }
     }
     $('#qNextBtn').hidden = false;
     $('#qNextBtn').textContent = (z.i + 1 >= z.qs.length) ? t('seeResult') : t('next');
@@ -4362,12 +5536,14 @@
         z.cleared.push(q.weakEntry);
         renderWeakBox();
       }
+      qMasteryRecord(q, true);
       sayFrom([t('correct')]);
     } else {
       z.streak = 0;
       z.wrong.push(q);
       if (z.weak && q.weak) { for (var wi = 0; wi < q.weak.length; wi++) weakAdd(q.weak[wi]); }
       else { qWeakRecord(q); }
+      qMasteryRecord(q, false);
       var sm = qSummary(q);
       sayLine('💭 ' + sm.label + ' → ' + sm.answer);
     }
@@ -4501,6 +5677,8 @@
     renderStages();
     renderWeakBox();
     renderWsCard();
+    renderBoard();
+    if (state.bdSel) renderBoardSheet();
     $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     if (state.quiz) {
@@ -4509,7 +5687,7 @@
     }
     renderHome();
     if (state.tab !== 'home') {
-      sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'learn' ? 'munjiLearn' : 'munjiQuiz'));
+      sayFrom(t(state.tab === 'blocks' ? 'munjiBlocks' : state.tab === 'write' ? 'munjiWrite' : state.tab === 'learn' ? 'munjiLearn' : state.tab === 'board' ? 'munjiBoard' : 'munjiQuiz'));
     }
   }
   $$('.langbtn').forEach(function (b) {
@@ -4530,6 +5708,8 @@
   renderStages();
   renderWeakBox();
   renderWsCard();
+  renderBoard();
+  renderHomeMastery();
   $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
   $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
   applyStaticText();
@@ -4603,8 +5783,9 @@ function __navWatch(el, attrs) {
 }
 
 /* ── 뒤로가기 상태 ── */
-function __navState() { return (state.tab === 'home') ? 0 : 1; }
+function __navState() { return (state.tab === 'home') ? 0 : (state.bdSel ? 2 : 1); }
 function __navBack() {
+  if (state.bdSel) { closeBoardSheet(); return; }
   if (state.tab !== 'home') { setTab('home'); }
 }
 
