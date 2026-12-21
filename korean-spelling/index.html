@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>한글 맞춤법 · 받아쓰기</title>
-<meta name="description" content="받아쓰기 140문장 · 맞춤법 퀴즈 264문제 · 공식집 64장 · 오답노트 — 초등~일반 한글 맞춤법 공책.">
+<meta name="description" content="받아쓰기 140문장 · 맞춤법 퀴즈 264문제 · 공식집 64장 · 오답노트 · 약점 집중 복습 · 오프라인 A4 10칸 받아쓰기 연습지 PDF — 초등~일반 한글 맞춤법 공책.">
 <meta name="theme-color" content="#2C3A32" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141A16" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -427,6 +427,75 @@ textarea.answer::placeholder{font-family:var(--sans);font-size:13px;color:var(--
 .rres-btns .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 
 /* ============================================================
+   v12 — 약점 집중 복습 · 맞춤법 처방 한 줄 · 종이 받아쓰기 A4 PDF
+   ============================================================ */
+.rxline{display:flex;gap:6px;margin:9px 0 0;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;color:var(--ink-2);background:var(--blue-soft);border:1px dashed rgba(59,107,156,.38)}
+.rxline .rxi{flex:none;line-height:1.35}
+.rxline b{color:var(--blue);font-weight:800;margin-right:3px}
+.wrx{margin:0 0 8px;padding:7px 9px;border-radius:10px;font-size:11.5px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-2);background:var(--blue-soft);border:1px dashed rgba(59,107,156,.32)}
+.wrx b{color:var(--blue);font-weight:800}
+.home-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.htool{display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;padding:7px 11px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.htool:active{transform:scale(.985)}
+.htool .hi{flex:none;font-size:19px;line-height:1}
+.htool .ht{min-width:0;flex:1}
+.htool b{display:block;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htool i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weakbar{display:flex;align-items:center;gap:7px;margin:7px 0 0;padding:8px 10px;border-radius:12px;background:var(--gold-soft);border:1px solid rgba(172,124,42,.35);min-width:0}
+.weakbar[hidden]{display:none}
+.weakbar .wb-tag{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.weakbar .wb-prog{font-size:10.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.weakbar .wb-end{flex:none;min-height:28px;padding:4px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+.dicttools{display:flex;justify-content:flex-end;margin:6px 2px 0}
+.minitool{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.minitool:active{transform:scale(.98)}
+.weakpanel{margin:0 0 11px;padding:12px;border-radius:16px;background:var(--card);border:1.5px solid rgba(172,124,42,.4);box-shadow:var(--shadow)}
+.weakpanel[hidden]{display:none}
+.weakpanel .weak-head{display:flex;flex-direction:column;gap:2px;margin:0 1px 5px}
+.weakpanel .weak-head b{font-family:var(--title);font-weight:400;font-size:16px;letter-spacing:-.02em;color:var(--gold)}
+.weakpanel .weak-head span{font-size:11px;line-height:1.45;color:var(--ink-3);letter-spacing:-.01em}
+.weakpanel .weak-sum{margin:0 1px 8px;font-size:11px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.weakpanel .weak-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.weakpanel .wbtn{display:flex;align-items:center;justify-content:center;gap:2px;min-height:42px;padding:8px 6px;border-radius:12px;border:0;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.25;text-align:center}
+.weakpanel .wbtn em{font-style:normal;margin-left:4px;font-size:10px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 6px}
+.weakpanel .wbtn:active{transform:scale(.97)}
+.weakpanel .wbtn.quiz{background:linear-gradient(135deg,#F09A5B,#D8632A);color:#fff;box-shadow:0 6px 12px -8px rgba(160,70,20,.75)}
+.weakpanel .wbtn.dict{background:linear-gradient(135deg,#5C93CC,#3B6B9C);color:#fff;box-shadow:0 6px 12px -8px rgba(36,72,110,.7)}
+.weakpanel .wbtn.pdf{background:var(--card-2);color:var(--ink-2);border:1.5px solid var(--line);grid-column:1/-1}
+.weaktop{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--gold-soft);border:1px solid rgba(172,124,42,.35)}
+.weaktop .wt-ic{flex:none;font-size:20px;line-height:1}
+.weaktop b{display:block;font-family:var(--title);font-weight:400;font-size:14.5px;color:var(--gold);letter-spacing:-.01em;line-height:1.2}
+.weaktop i{display:block;font-style:normal;font-size:10.5px;font-weight:750;color:var(--ink-2);letter-spacing:-.01em;margin-top:2px}
+.weakcta{margin:12px 0 0}
+.weakcta .btn{width:100%}
+.sheet-overlay{position:fixed;inset:0;z-index:155;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,18,10,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet-overlay[hidden]{display:none}
+.sheet-card{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -20px rgba(0,0,0,.55)}
+.sheet-kicker{margin:0 0 2px;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.sheet-card h3{margin:0;font-family:var(--title);font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.sheet-sub{margin:5px 0 11px;font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.sheet-lb{display:block;margin:0 0 5px;font-size:11px;font-weight:800;color:var(--ink-2)}
+.pdf-levels{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sheet-note{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.sheet-note b{color:var(--ink-2)}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sheet-actions .primary{display:block;width:100%;padding:14px 16px;border:0;border-radius:15px;background:var(--red);color:#fff;font-family:var(--title);font-size:16px;cursor:pointer;box-shadow:0 8px 16px -10px rgba(196,69,58,.8)}
+.sheet-actions .ghost{display:block;width:100%;padding:12px 16px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:13.5px;font-weight:750;cursor:pointer}
+.sheet-actions .primary:active,.sheet-actions .ghost:active{transform:scale(.985)}
+.sheet-actions [hidden]{display:none!important}
+.pdf-done-card .sheet-kicker{color:var(--green)}
+.pdf-done-file{display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:10px 12px;border-radius:14px;background:var(--green-soft);border:1px solid rgba(46,122,87,.28)}
+.pdf-done-file .pdf-ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--card);border:1px solid rgba(46,122,87,.24)}
+.pdf-done-tx{min-width:0;flex:1}
+.pdf-done-tx b{display:block;font-size:12.5px;font-weight:800;color:var(--green);line-height:1.3;overflow-wrap:anywhere}
+.pdf-done-tx i{display:block;margin-top:2px;font-style:normal;font-size:10.8px;line-height:1.4;color:var(--ink-2)}
+.pdf-done-note{margin:0 2px 8px;font-size:11.2px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.pdf-done-tips{margin:0 2px 4px;padding:0 0 0 16px;font-size:10.5px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.pdf-done-tips li{margin:0 0 3px}
+@media (min-width:720px){ .sheet-overlay{align-items:center} .sheet-card{border-radius:22px} }
+@media (max-width:349px){ .htool b{font-size:11px} .htool i{font-size:9px} .weakpanel .weak-btns{grid-template-columns:minmax(0,1fr)} }
+
+/* ============================================================
    🎬 시작 화면 (Tier 1) — 풀블리드 3D 고양이 책상 · 글로우 시작 버튼
    ============================================================ */
 #titleScreen{
@@ -845,10 +914,24 @@ body.ts-on .tabs{visibility:hidden}
         <span class="tt" id="homeCtaT">오늘의 받아쓰기 시작</span>
         <span class="hint" id="homeCtaN">0 / 140</span>
       </button>
+      <div class="home-tools">
+        <button type="button" class="htool" id="homeWeakBtn">
+          <span class="hi" aria-hidden="true">🎯</span>
+          <span class="ht"><b>약점 집중 복습</b><i id="homeWeakSub">틀린 문제만 다시</i></span>
+        </button>
+        <button type="button" class="htool" id="homePdfBtn">
+          <span class="hi" aria-hidden="true">🖨️</span>
+          <span class="ht"><b>종이 받아쓰기</b><i>10칸 연습지 PDF</i></span>
+        </button>
+      </div>
     </section>
     <!-- ── 받아쓰기 ── -->
     <section class="screen" id="sc-dictation" data-screen="dictation" aria-label="받아쓰기" hidden>
       <div class="chips" id="levelChips" role="group" aria-label="받아쓰기 단계"></div>
+      <div class="weakbar" id="weakBar" hidden role="status" aria-live="polite"></div>
+      <div class="dicttools">
+        <button type="button" class="minitool" id="dictPdfBtn">🖨️ 이 단계 종이 받아쓰기 PDF</button>
+      </div>
       <a class="gostudy" id="dictStudy" href="#" aria-label="초등 공부방 국어 단원으로 이동">🏫 초등 공부방 국어</a>
       <div class="meter-row">
         <div class="meter" aria-hidden="true"><i id="dictMeter"></i></div>
@@ -917,6 +1000,7 @@ body.ts-on .tabs{visibility:hidden}
         <b>📝 오답노트 <span id="wrongCount" style="font-family:var(--sans);font-size:11px;font-weight:800;color:var(--ink-3)"></span></b>
         <span id="wrongTools"></span>
       </div>
+      <div id="weakPanel" class="weakpanel" hidden></div>
       <div id="wrongList"></div>
     </section>
 
@@ -941,6 +1025,44 @@ body.ts-on .tabs{visibility:hidden}
     <span class="n" id="tabWrongN" hidden>0</span>
   </button>
 </nav>
+
+<!-- ========== v12: 종이 받아쓰기 A4 PDF — 단계 선택 창 ========== -->
+<div id="pdfModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="sheet-card">
+    <p class="sheet-kicker">🖨️ 종이 받아쓰기 · 오프라인 PDF</p>
+    <h3 id="pdfTitle">10칸 받아쓰기 연습지 PDF</h3>
+    <p class="sheet-sub">아이가 연필로 직접 써 볼 수 있는 A4 2쪽 연습지예요. 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.</p>
+    <span class="sheet-lb" id="pdfLevelLab">연습할 단계</span>
+    <div class="pdf-levels" id="pdfLevelOpts" role="group" aria-label="연습할 단계 선택"></div>
+    <p class="sheet-note" id="pdfNote"></p>
+    <div class="sheet-actions">
+      <button id="pdfGo" class="primary" type="button">🖨️ PDF 만들기</button>
+      <button id="pdfCancel" class="ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== v12: PDF 완성 창 (다운로드·공유) ========== -->
+<div id="pdfDoneModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pdfDoneTitle">
+  <div class="sheet-card pdf-done-card">
+    <p class="sheet-kicker">🖨️ PDF 완성</p>
+    <h3 id="pdfDoneTitle">받아쓰기 연습지가 준비됐어요!</h3>
+    <div class="pdf-done-file">
+      <span class="pdf-ic" aria-hidden="true">📄</span>
+      <div class="pdf-done-tx"><b id="pdfDoneName">받아쓰기_연습지.pdf</b><i id="pdfDoneMeta">A4 · 2쪽 · 0KB</i></div>
+    </div>
+    <p class="pdf-done-note" id="pdfDoneNote"></p>
+    <ul class="pdf-done-tips">
+      <li>「PDF 다운로드」를 누르면 파일로 저장되고, PDF를 열어 인쇄할 수 있어요.</li>
+      <li>1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.</li>
+    </ul>
+    <div class="sheet-actions">
+      <button id="pdfShareBtn" class="ghost" type="button" hidden>📤 공유하기</button>
+      <button id="pdfSaveBtn" class="primary" type="button">📥 PDF 다운로드</button>
+      <button id="pdfDoneClose" class="ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1014,7 +1136,9 @@ var state = {
   voiceMissing: false,
   quizMode: 'normal',
   raceCat: 'all',
-  quiz: { cat: 'all', round: [], i: 0, score: 0, answered: false, single: false, started: false },
+  weakDict: null,
+  pdfLevel: '',
+  quiz: { cat: 'all', round: [], i: 0, score: 0, answered: false, single: false, started: false, roundWrong: [] },
   ruleQuery: ''
 };
 
@@ -1038,13 +1162,134 @@ function addWrong(item){
   var key = item.type === 'dict'
     ? 'ks:wrong:dict:' + item.level + ':' + item.idx
     : 'ks:wrong:quiz:' + item.id;
+  var prev = KV.get(key, null);
   item.at = Date.now();
+  item.tries = (prev && prev.tries ? prev.tries : 0) + 1;
   KV.set(key, item);
   paintWrongBadge();
 }
 function dropWrong(key){
   KV.del(key);
   paintWrongBadge();
+}
+
+/* ===================== v12: 약점 집중 복습 · 맞춤법 처방 ===================== */
+function quizById(id){
+  for(var i = 0; i < QUIZ.items.length; i++){ if(QUIZ.items[i].id === id) return QUIZ.items[i]; }
+  return null;
+}
+function firstRule(rule){
+  var s = String(rule || '').trim();
+  var m = s.match(/^(.+?[.!?])\s/);
+  return m ? m[1] : s;
+}
+function firstDiffPair(mine, ans){
+  var a = String(mine || ''), b = String(ans || '');
+  var i = 0, la = a.length, lb = b.length;
+  while(i < la && i < lb && a.charAt(i) === b.charAt(i)) i++;
+  var ja = la, jb = lb;
+  while(ja > i && jb > i && a.charAt(ja - 1) === b.charAt(jb - 1)){ ja--; jb--; }
+  var wa = a.slice(i, ja), wb = b.slice(i, jb);
+  if(wa.length > 8) wa = wa.slice(0, 8) + '…';
+  if(wb.length > 8) wb = wb.slice(0, 8) + '…';
+  return { bad: wa, good: wb };
+}
+/* 왜 이 오답을 골랐는지 짚어 주는 맞춤법 처방 한 줄 */
+function prescribeQuiz(item, chosenTxt){
+  var R = String(item.options[item.a]);
+  var W = String(chosenTxt == null ? item.options[(item.a + 1) % item.options.length] : chosenTxt);
+  var rule = String(item.rule || '');
+  var r0 = R.replace(/\s+/g, ''), w0 = W.replace(/\s+/g, '');
+  if(r0 === w0){
+    var rs = (R.match(/\s/g) || []).length, ws = (W.match(/\s/g) || []).length;
+    if(rs > ws) return '띄어쓰기 자리! ‘' + R + '’처럼 낱말끼리 띄어 써요. ' + firstRule(rule);
+    if(ws > rs) return '한 단어! ‘' + R + '’처럼 붙여 써요. ' + firstRule(rule);
+    return '띄어쓰기를 다시 확인해요. ‘' + R + '’처럼 써요. ' + firstRule(rule);
+  }
+  if(R.replace(/돼/g, '되') === W.replace(/돼/g, '되')){
+    return /돼/.test(R)
+      ? '‘돼’는 ‘되어’의 준말! ‘되어’를 넣어 말이 되면 ‘돼’예요.'
+      : '‘되’는 ‘되어’로 줄이지 않아요. ‘하’로 바꿔 말이 되면 ‘되’예요.';
+  }
+  if(R.replace(/않/g, '안') === W.replace(/않/g, '안')){
+    return /않/.test(R)
+      ? '‘않’은 ‘아니하-’의 준말! ‘-지 않다’처럼 ‘-지’ 뒤에 써요.'
+      : '‘안’은 ‘아니’의 준말! 동사·형용사 앞에 따로 써요.';
+  }
+  if(R.replace(/써/g, '서') === W.replace(/써/g, '서')){
+    return /로써/.test(R)
+      ? '‘로써’는 수단·도구! ‘을/를 가지고’가 들어가요.'
+      : '‘로서’는 자격·신분! ‘이라는 신분으로’가 들어가요.';
+  }
+  if(R.replace(/던/g, '든') === W.replace(/던/g, '든')){
+    return /던/.test(R)
+      ? '‘-던’은 과거 회상! ‘-었던’처럼 지난 일을 떠올려요.'
+      : '‘-든’은 ‘-거나’·‘-이라도’! 여럿 중 하나를 고를 때 써요.';
+  }
+  if(/어떡해|어떻게/.test(R)) return /어떡해/.test(R)
+      ? '‘어떡해’는 ‘어떻게 해’의 준말! 문장이 끝나는 자리에 써요.'
+      : '‘어떻게’는 ‘어떠하게’의 준말! 방법을 물을 때 써요.';
+  if(/나았|낫/.test(R)) return '병이 좋아지는 것은 ‘낫다’! ‘났다’(나다 과거)·‘낳다’(아이를 낳다)와 구별해요.';
+  if(/났/.test(R) && /낳/.test(W)) return '‘났다’는 ‘나다’의 과거! 새끼 고양이가 태어났을 때 써요.';
+  if(/낳/.test(R)) return '아이를 태어나게 할 때는 ‘낳다’! 병이 나을 때는 ‘낫다’예요.';
+  if(/맞히/.test(R)) return '정답을 가려낼 때는 ‘맞히다’! 서로 짝을 지을 때는 ‘맞추다’예요.';
+  if(/맞추/.test(R)) return '서로 짝을 지을 때는 ‘맞추다’! 정답을 가려낼 때는 ‘맞히다’예요.';
+  if(/부치/.test(R)) return '편지·소포를 보낼 때는 ‘부치다’! 달라붙게 할 때는 ‘붙이다’예요.';
+  if(/붙이/.test(R)) return '떨어지지 않게 달라붙게 할 때는 ‘붙이다’!';
+  if(/가르치/.test(R)) return '지식이나 기술을 알려 줄 때는 ‘가르치다’!';
+  if(/가리키/.test(R)) return '손가락으로 방향을 알려 줄 때는 ‘가리키다’!';
+  if(/반드시/.test(R)) return '‘꼭’이라는 뜻은 ‘반드시’! ‘반듯이’는 ‘바르게’라는 뜻이에요.';
+  if(/반듯이/.test(R)) return '‘바르게’라는 뜻은 ‘반듯이’! ‘반드시’는 ‘꼭’이라는 뜻이에요.';
+  if(item.cat === 'space') return '띄어쓰기! ‘' + R + '’처럼 낱말끼리 띄어 써요. ' + firstRule(rule);
+  if(R === '히' || R === '이'){
+    return R === '히'
+      ? '기본형이 ‘-하다’로 끝나면 ‘-히’! ‘당당히·열심히’처럼 써요.'
+      : '받침 ‘ㅅ·ㅂ’ 뒤 등에는 ‘-이’! ‘깨끗이·틀림없이’처럼 써요.';
+  }
+  if(item.cat === 'spell'){
+    if(/사이시옷/.test(rule)) return '사이시옷! 소리가 덧나는 자리에 ‘ㅅ’을 넣어 ‘' + R + '’이에요.';
+    if(/‘-히’|-히/.test(rule)) return '기본형이 ‘-하다’로 끝나면 ‘-히’! 글로는 ‘' + R + '’이에요.';
+    if(/활용/.test(rule)) return '기본형을 떠올려요. ‘' + R + '’가 올바른 활용이에요.';
+    return '소리 나는 대로 적지 않아요! 글로는 ‘' + R + '’이에요.';
+  }
+  if(item.cat === 'idiom') return '표준 표현은 ‘' + R + '’ 그대로! ‘' + W + '’로 쓰지 않아요.';
+  return '‘' + W + '’ ✕ → ‘' + R + '’ ○. ' + firstRule(rule);
+}
+function prescribeDict(mine, ans, tip){
+  var m = String(mine || '').trim(), a = String(ans || '').trim();
+  var m2 = m.replace(/[.!?]+$/, ''), a2 = a.replace(/[.!?]+$/, '');
+  if(m2.replace(/\s+/g, '') === a2.replace(/\s+/g, '')){
+    var ms = (m2.match(/\s/g) || []).length, as = (a2.match(/\s/g) || []).length;
+    return ms > as
+      ? '띄어쓰기를 줄여요! 소리는 맞았어요. ‘' + a + '’처럼 써요.'
+      : '띄어쓰기! 소리는 맞았어요. ‘' + a + '’처럼 낱말 사이를 띄어 써요.';
+  }
+  if(m.replace(/\s+/g, '') === a.replace(/\s+/g, '')) return '문장 끝 마침표까지 잊지 마세요! ‘' + a + '’';
+  var p = firstDiffPair(m2, a2);
+  if(p.bad || p.good) return '‘' + (p.bad || '빠짐') + '’ → ‘' + (p.good || '빠짐') + '’로 고쳐 써요.';
+  return tip || '정답을 다시 보고 천천히 써 보세요.';
+}
+function findDictRef(levelKey, idx){
+  for(var i = 0; i < DICT.levels.length; i++){
+    if(DICT.levels[i].key === levelKey){
+      var s = DICT.levels[i].sentences[idx];
+      return s ? { li: i, lvKey: levelKey, idx: idx, s: s } : null;
+    }
+  }
+  return null;
+}
+function weakDictList(){
+  var out = [], seen = {};
+  wrongItems().forEach(function(w){
+    if(w.type !== 'dict') return;
+    var r = findDictRef(w.level, w.idx);
+    if(!r) return;
+    var k = r.lvKey + ':' + r.idx;
+    if(seen[k]) return;
+    seen[k] = 1;
+    out.push({ level: r.lvKey, idx: r.idx, done: false });
+  });
+  return out;
 }
 function paintWrongBadge(){
   var n = wrongKeys().length, b = $('#tabWrongN');
@@ -1093,6 +1338,8 @@ function paintHome(){
   if(cn) cn.textContent = done + ' / ' + total;
   var ct = $('#homeCtaT');
   if(ct) ct.textContent = (total > 0 && done >= total) ? '처음부터 다시 쓰기' : '오늘의 받아쓰기 시작';
+  var ws = $('#homeWeakSub');
+  if(ws) ws.textContent = n ? ('틀린 ' + n + '개 다시 풀기') : '틀린 문제 모아 다시';
 }
 function startToday(){
   var lv = 0, si = 0, found = false;
@@ -1224,6 +1471,50 @@ function paintSentGrid(){
   }
   box.innerHTML = html;
 }
+/* v12: 받아쓰기 약점 집중 복습 — 틀린 문장만 모아 바로 다시 쓰기 */
+function paintWeakBar(){
+  var bar = $('#weakBar'); if(!bar) return;
+  var wd = state.weakDict;
+  if(!wd){ bar.hidden = true; bar.innerHTML = ''; return; }
+  var done = 0;
+  wd.list.forEach(function(x){ if(x.done) done++; });
+  bar.hidden = false;
+  bar.innerHTML = '<span class="wb-tag">🎯 약점 집중 받아쓰기</span>' +
+    '<span class="wb-prog">' + (wd.i + 1) + ' / ' + wd.list.length + ' · 맞힘 ' + done + '</span>' +
+    '<button type="button" class="wb-end" id="weakEndBtn">끝내기</button>';
+  var b = $('#weakEndBtn');
+  if(b) b.addEventListener('click', function(){ endWeakDict(true); });
+}
+function loadWeakDictItem(){
+  var wd = state.weakDict; if(!wd) return;
+  if(wd.i < 0) wd.i = 0;
+  if(wd.i >= wd.list.length) wd.i = 0;
+  var it = wd.list[wd.i];
+  for(var i = 0; i < DICT.levels.length; i++){ if(DICT.levels[i].key === it.level){ state.level = i; break; } }
+  state.idx = it.idx;
+  switchTab('dictation');
+  paintDict();
+}
+function startWeakDict(pinLevel, pinIdx){
+  var list = weakDictList();
+  if(pinLevel != null){
+    var at = -1;
+    for(var i = 0; i < list.length; i++){ if(list[i].level === pinLevel && list[i].idx === pinIdx) at = i; }
+    if(at > 0){ var first = list.splice(at, 1)[0]; list.unshift(first); }
+    else if(at < 0){ list.unshift({ level: pinLevel, idx: pinIdx, done: false }); }
+  }
+  if(!list.length){ toast('다시 받아쓸 약점 문장이 없어요. 🎉'); return; }
+  state.weakDict = { list: list, i: 0 };
+  loadWeakDictItem();
+}
+function endWeakDict(showMsg){
+  if(!state.weakDict) return;
+  state.weakDict = null;
+  paintWeakBar();
+  paintDict();
+  if(showMsg) toast('약점 집중 받아쓰기를 마쳤어요.');
+}
+
 function paintDict(){
   var lv = curLevel();
   $$('#levelChips .chip').forEach(function(c){
@@ -1247,6 +1538,13 @@ function paintDict(){
   if(solvedNow){
     $('#dictSay').innerHTML = '✅ 이미 맞힌 문장이에요. 다시 들어 보고 한 번 더 써 보세요.';
   }
+  var wd = state.weakDict;
+  if(wd){
+    var allDone = wd.list.every(function(x){ return x.done; });
+    $('#btnNext').textContent = allDone ? '약점 복습 끝내기' : '다음 약점 문장 ›';
+    $('#dictSay').innerHTML = '🎯 <b>약점 집중 받아쓰기</b> · 듣기를 눌러 쓰고 확인을 눌러요.';
+  }
+  paintWeakBar();
   $('#stage').scrollTop = 0;
 }
 
@@ -1310,7 +1608,7 @@ function diffHTML(mine, answer){
   };
 }
 
-function renderResult(ok, mineText, answerText, tipText, note){
+function renderResult(ok, mineText, answerText, tipText, note, rxText, extraHtml){
   var box = $('#dictResult');
   var html = '<div class="result ' + (ok ? 'ok' : 'no') + '">';
   html += '<div class="result-head">' + (ok ? '✓ 정답이에요!' : '✗ 아쉬워요, 여기를 고쳐 봐요') + '</div>';
@@ -1330,6 +1628,10 @@ function renderResult(ok, mineText, answerText, tipText, note){
   if(note){
     html += '<p class="tip"><span class="ti">📝</span><span>' + esc(note) + '</span></p>';
   }
+  if(rxText){
+    html += '<div class="rxline"><span class="rxi">🩺</span><span><b>처방</b> ' + esc(rxText) + '</span></div>';
+  }
+  if(extraHtml) html += extraHtml;
   html += '</div>';
   box.innerHTML = html;
 }
@@ -1345,16 +1647,35 @@ function checkDict(){
   if(ok){
     setSolved(lv.key, state.idx);
     if(KV.get(key, null)) KV.del(key);
-    renderResult(true, mine, ans, s.tip, '맞은 문장은 오답노트에서 지웠어요.');
+    var weakOk = false;
+    if(state.weakDict && state.weakDict.list[state.weakDict.i]){
+      state.weakDict.list[state.weakDict.i].done = true;
+      weakOk = true;
+    }
+    renderResult(true, mine, ans, s.tip, weakOk ? '약점 문장을 맞혔어요! 오답노트에서 지웠어요.' : '맞은 문장은 오답노트에서 지웠어요.');
     paintDictHead();
     paintSentGrid();
     paintWrongBadge();
+    if(weakOk){
+      var allOk = true;
+      state.weakDict.list.forEach(function(x){ if(!x.done) allOk = false; });
+      $('#btnNext').textContent = allOk ? '약점 복습 끝내기' : '다음 약점 문장 ›';
+      paintWeakBar();
+    }
     $('#dictSay').innerHTML = '✅ <b>정답!</b> 다음 문장으로 넘어가 볼까요?';
   } else {
     var gapOnly = mine.replace(/ /g, '') === ans.replace(/ /g, '');
     addWrong({ type: 'dict', level: lv.key, idx: state.idx, t: s.t, mine: raw.trim(), tip: s.tip });
+    var rx = prescribeDict(raw.trim(), s.t, s.tip);
+    var extra = '';
+    if(!state.weakDict){
+      var wN = weakDictList().length;
+      if(wN) extra = '<div class="row" style="margin-top:10px"><button type="button" class="btn go" id="dictWeakStart">🎯 틀린 문장 약점 집중 복습 (' + wN + '문장)</button></div>';
+    }
     renderResult(false, mine, ans, s.tip,
-      gapOnly ? '소리는 맞았어요! 띄어쓰기만 다시 확인해 보세요.' : '틀린 문장은 오답노트에 담아 두었어요.');
+      gapOnly ? '소리는 맞았어요! 띄어쓰기만 다시 확인해 보세요.' : '틀린 문장은 오답노트에 담아 두었어요.', rx, extra);
+    var wb = $('#dictWeakStart');
+    if(wb) wb.addEventListener('click', function(){ startWeakDict(lv.key, state.idx); });
     $('#dictSay').innerHTML = '🔴 <b>빨간 글자</b>를 보고 다시 한 번 써 보세요.';
   }
 }
@@ -1396,12 +1717,28 @@ function catName(key){
 function startRound(cat, singleItem){
   var pool;
   if(singleItem){
-    state.quiz = { cat: cat, round: [singleItem], i: 0, score: 0, answered: false, single: true, started: true };
+    state.quiz = { cat: cat, round: [singleItem], i: 0, score: 0, answered: false, single: true, started: true, roundWrong: [], weak: false };
   } else {
     pool = QUIZ.items.filter(function(q){ return cat === 'all' || q.cat === cat; });
-    state.quiz = { cat: cat, round: shuffle(pool.slice()).slice(0, 10), i: 0, score: 0, answered: false, single: false, started: true };
+    state.quiz = { cat: cat, round: shuffle(pool.slice()).slice(0, 10), i: 0, score: 0, answered: false, single: false, started: true, roundWrong: [], weak: false };
   }
   paintQuiz();
+  $('#stage').scrollTop = 0;
+}
+/* v12: 약점 집중 복습 — 틀린 퀴즈 문제만 모아 바로 다시 풀기 */
+function startWeakQuiz(ids){
+  var items = [], seen = {};
+  (ids || []).forEach(function(x){
+    var id = (typeof x === 'string') ? x : (x && x.id);
+    if(!id || seen[id]) return;
+    seen[id] = 1;
+    var it = quizById(id);
+    if(it) items.push(it);
+  });
+  if(!items.length){ toast('다시 풀 약점 문제가 없어요. 🎉'); return; }
+  setQuizMode('normal');
+  state.quiz = { cat: 'weak', round: items, i: 0, score: 0, answered: false, single: false, started: true, roundWrong: [], weak: true, weakFixed: 0 };
+  switchTab('quiz');
   $('#stage').scrollTop = 0;
 }
 function paintQuizChips(){
@@ -1449,19 +1786,40 @@ function paintQuiz(){
       : pct >= 0.8 ? '아주 잘했어요! 거의 다 맞혔어요.'
       : pct >= 0.5 ? '절반 넘게 맞혔어요. 틀린 것은 공식집에서 확인!'
       : '괜찮아요. 공식집을 읽고 다시 도전해 봐요.';
+    if(q.weak){
+      msg = pct === 1 ? '틀린 문제를 모두 맞혔어요! 오답노트에서 지웠어요. 🎉'
+        : (pct >= 0.5 ? '절반 넘게 맞혔어요. 남은 약점만 한 번 더!' : '틀린 문제를 다시 모아 연습해 봐요.');
+    }
+    var titleTxt = q.weak ? '🎯 약점 집중 복습 완료' : (q.single ? '한 문제 다시 풀기 완료' : catName(q.cat) + ' 10문제');
+    var weakCta = '';
+    if(q.roundWrong && q.roundWrong.length){
+      weakCta = '<div class="weakcta"><button type="button" class="btn go" id="qWeakRetry">' +
+        (q.weak ? '🎯 틀린 ' + q.roundWrong.length + '개 한 번 더' : '🎯 약점 집중 복습 — 틀린 ' + q.roundWrong.length + '문제만 다시 풀기') +
+        '</button></div>';
+    }
     body.innerHTML =
       '<div class="qcard scorecard">' +
         '<div class="stamp"><div><b>' + q.score + '</b><span>/ ' + total + '</span></div></div>' +
-        '<p class="score-t">' + esc(q.single ? '한 문제 다시 풀기 완료' : catName(q.cat) + ' 10문제') + '</p>' +
+        '<p class="score-t">' + esc(titleTxt) + '</p>' +
         '<p class="score-s">' + esc(msg) + '</p>' +
+        weakCta +
         '<div class="qfoot" style="margin-top:16px">' +
-          '<button type="button" class="btn primary" id="qAgain">다시 풀기</button>' +
+          '<button type="button" class="btn primary" id="qAgain">' + (q.weak ? '약점 다시 모으기' : '다시 풀기') + '</button>' +
           '<button type="button" class="btn ghost" id="qToWrong">오답노트</button>' +
         '</div>' +
         '<a class="gostudy" id="quizStudy" href="' + studyUrlForGrade(currentStudyGrade(curLevel().key)) + '">🏫 초등 공부방 국어</a>' +
       '</div>';
     var again = $('#qAgain');
-    if(again) again.addEventListener('click', function(){ startRound(q.single ? q.round[0].cat : q.cat); });
+    if(again) again.addEventListener('click', function(){
+      if(q.weak){
+        var ids = wrongItems().filter(function(w){ return w.type === 'quiz'; }).map(function(w){ return w.id; });
+        if(ids.length) startWeakQuiz(ids); else startRound('all');
+      } else {
+        startRound(q.single ? q.round[0].cat : q.cat);
+      }
+    });
+    var wr = $('#qWeakRetry');
+    if(wr) wr.addEventListener('click', function(){ startWeakQuiz(q.roundWrong.slice()); });
     var toW = $('#qToWrong');
     if(toW) toW.addEventListener('click', function(){ switchTab('wrong'); });
     return;
@@ -1492,9 +1850,16 @@ function paintQuiz(){
     feed = '<div class="feed ' + (good ? 'good' : 'bad') + '">' +
       '<span class="fi">' + (good ? '✓' : '✗') + '</span>' +
       '<span><b>' + (good ? '정답!' : '정답은 ‘' + esc(item.options[item.a]) + '’') + '</b> ' + esc(item.rule) + '</span></div>';
+    if(!good){
+      var rx = prescribeQuiz(item, item.options[q.round[q.i]._chosen]);
+      feed += '<div class="rxline"><span class="rxi">🩺</span><span><b>처방</b> ' + esc(rx) + '</span></div>';
+    }
   }
+  var weakTop = q.weak
+    ? '<div class="weaktop"><span class="wt-ic" aria-hidden="true">🎯</span><div><b>약점 집중 복습</b><i>틀린 문제만 모았어요 · ' + (q.i + 1) + ' / ' + q.round.length + ' · 맞힘 ' + (q.weakFixed || 0) + '</i></div></div>'
+    : '';
 
-  body.innerHTML =
+  body.innerHTML = weakTop +
     '<div class="qcard">' +
       '<div class="qtop"><span class="qidx">' + (q.i + 1) + ' / ' + q.round.length + '</span>' +
         '<span class="qcat">' + esc(catName(item.cat)) + '</span></div>' +
@@ -1524,7 +1889,13 @@ function answerQuiz(choice){
   q.answered = true;
   if(choice === item.a){
     q.score++;
+    if(q.weak){
+      q.weakFixed = (q.weakFixed || 0) + 1;
+      dropWrong('ks:wrong:quiz:' + item.id);
+    }
   } else {
+    q.roundWrong = q.roundWrong || [];
+    q.roundWrong.push(item.id);
     addWrong({
       type: 'quiz', id: item.id, cat: item.cat, prompt: item.prompt,
       options: item.options, a: item.a, rule: item.rule,
@@ -1570,10 +1941,48 @@ function paintRules(){
 }
 
 /* ===================== 오답노트 ===================== */
+function paintWeakPanel(list){
+  var box = $('#weakPanel'); if(!box) return;
+  list = list || wrongItems();
+  if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+  var qN = 0, dN = 0, cats = {}, catOrder = [], lvs = {}, lvOrder = [];
+  list.forEach(function(w){
+    if(w.type === 'quiz'){
+      qN++;
+      if(!cats[w.cat]){ cats[w.cat] = 0; catOrder.push(w.cat); }
+      cats[w.cat]++;
+    } else {
+      dN++;
+      if(!lvs[w.level]){ lvs[w.level] = 0; lvOrder.push(w.level); }
+      lvs[w.level]++;
+    }
+  });
+  var parts = [];
+  if(qN) parts.push('퀴즈 ' + qN + ' — ' + catOrder.map(function(k){ return catName(k) + ' ' + cats[k]; }).join(' · '));
+  if(dN) parts.push('받아쓰기 ' + dN + ' — ' + lvOrder.map(function(k){ return levelName(k) + ' ' + lvs[k]; }).join(' · '));
+  var html = '<div class="weak-head"><b>🎯 약점 집중 복습</b><span>틀린 문제만 모아 바로 다시 풀어요.</span></div>' +
+    '<p class="weak-sum">' + esc(parts.join(' / ')) + '</p>' +
+    '<div class="weak-btns">';
+  if(qN) html += '<button type="button" class="wbtn quiz" id="weakQuizBtn">🔥 퀴즈 약점 다시 풀기<em>' + qN + '</em></button>';
+  if(dN) html += '<button type="button" class="wbtn dict" id="weakDictBtn">✍️ 받아쓰기 약점 다시 쓰기<em>' + dN + '</em></button>';
+  if(dN) html += '<button type="button" class="wbtn pdf" id="weakPdfBtn">🖨️ 약점 받아쓰기 PDF (10칸 연습지)</button>';
+  html += '</div>';
+  box.innerHTML = html;
+  box.hidden = false;
+  var qb = $('#weakQuizBtn');
+  if(qb) qb.addEventListener('click', function(){
+    startWeakQuiz(wrongItems().filter(function(w){ return w.type === 'quiz'; }).map(function(w){ return w.id; }));
+  });
+  var db = $('#weakDictBtn');
+  if(db) db.addEventListener('click', function(){ startWeakDict(); });
+  var pb = $('#weakPdfBtn');
+  if(pb) pb.addEventListener('click', function(){ openPdfModal('weak'); });
+}
 function paintWrong(){
   var list = wrongItems();
   var box = $('#wrongList');
   paintWrongBadge();
+  paintWeakPanel(list);
   $('#wrongTools').innerHTML = list.length
     ? '<span id="wrongClearWrap"><button type="button" class="btn ghost" id="wrongClear" style="min-height:32px;padding:6px 10px;font-size:11.5px">전체 지우기</button></span>'
     : '';
@@ -1597,12 +2006,13 @@ function paintWrong(){
     return;
   }
   box.innerHTML = list.map(function(w){
-    var badge, qtext, ans;
+    var badge, qtext, ans, wrx;
     if(w.type === 'dict'){
       badge = '<span class="wbadge dict">받아쓰기 · ' + esc(levelName(w.level)) + '</span>';
       qtext = esc(w.t);
       ans = '<div class="mine"><span class="k">내 답</span>' + esc(w.mine) + '</div>' +
             '<div class="right"><span class="k">정답</span>' + esc(w.t) + '</div>';
+      wrx = prescribeDict(w.mine, w.t, w.tip);
     } else {
       badge = '<span class="wbadge quiz">맞춤법 퀴즈</span>';
       qtext = w.prompt.indexOf('___') > -1
@@ -1610,6 +2020,7 @@ function paintWrong(){
         : esc(w.prompt) + ' <span class="wqfill">→ ‘' + esc(w.rightTxt) + '’</span>';
       ans = '<div class="mine"><span class="k">내 답</span>' + esc(w.chosenTxt) + '</div>' +
             '<div class="right"><span class="k">정답</span>' + esc(w.rightTxt) + '</div>';
+      wrx = prescribeQuiz(w, w.chosenTxt);
     }
     return '<div class="wcard" data-key="' + esc(w._key) + '">' +
       '<div class="wtop">' + badge +
@@ -1619,6 +2030,7 @@ function paintWrong(){
       '<p class="wq">' + qtext + '</p>' +
       '<div class="wans">' + ans + '</div>' +
       '<p class="wrule">💡 ' + esc(w.type === 'dict' ? w.tip : w.rule) + '</p>' +
+      '<p class="wrx"><b>🩺 처방</b> ' + esc(wrx) + '</p>' +
       '<div class="wfoot"><button type="button" class="btn ghost" data-retry="' + esc(w._key) + '">↻ 다시 풀기</button></div>' +
     '</div>';
   }).join('');
@@ -2397,6 +2809,470 @@ function rDrawBig(ts){
   c.restore();
 }
 
+/* ================================================================
+   v12 · 오프라인 A4 종이 받아쓰기 연습지 PDF (순수 JS)
+   · 외부 CDN·서버 전송 0 — 캔버스에 200dpi A4(1654×2339) 두 쪽을 그려
+     JPEG(DCTDecode)로 심은 2장짜리 PDF를 순수 JS로 조립한다.
+   · 1쪽: 10칸 원고지 — 점선 따라쓰기 + 빈칸 / 2쪽: 정답과 해설(+약점 처방)
+   ================================================================ */
+var KSPDF = (function(){
+  var PW = 1654, PH = 2339, PDF_W = 595.28, PDF_H = 841.89;
+  var INK = '#2B2A24', INK2 = '#6B6558', INK3 = '#9C9485', RED = '#C4453A', RED_SOFT = '#FBEDEA',
+      GREEN = '#2E7A57', GREEN_SOFT = '#EDF6F1', BLUE = '#3B6B9C', BLUE_SOFT = '#EDF3FA', BLUE_D = '#2C527A',
+      GOLD = '#AC7C2A', LINE = '#DCD2BC', TRACE = '#C7BBA3', PAPER = '#FFFDF8';
+  var F_BODY = '"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var F_TITLE = '"Jua","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var F_HAND = '"Gaegu","Nanum Pen","Apple SD Gothic Neo","Malgun Gothic",cursive';
+  var last = null;
+
+  function newPage(){
+    var cv = document.createElement('canvas'); cv.width = PW; cv.height = PH;
+    var g = cv.getContext('2d');
+    g.fillStyle = PAPER; g.fillRect(0, 0, PW, PH);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    return { cv: cv, g: g };
+  }
+  function rr(g, x, y, w, h, r){
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function fillRR(g, x, y, w, h, r, fill, stroke, lw){
+    rr(g, x, y, w, h, r);
+    if(fill){ g.fillStyle = fill; g.fill(); }
+    if(stroke){ g.strokeStyle = stroke; g.lineWidth = lw || 2; g.stroke(); }
+  }
+  function setFont(g, weight, px, fam){ g.font = weight + ' ' + px + 'px ' + (fam || F_BODY); }
+  function wrap(g, text, maxW){
+    var s = String(text || ''), lines = [], cur = '';
+    for(var i = 0; i < s.length; i++){
+      var ch = s.charAt(i);
+      if(ch === '\n'){ lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if(g.measureText(test).width > maxW && cur.length){
+        if(/[.,!?)\]]/.test(ch)){ cur = test; continue; }
+        lines.push(cur.replace(/\s+$/, '')); cur = (ch === ' ' ? '' : ch);
+      } else cur = test;
+    }
+    if(cur.replace(/\s+$/, '') !== '') lines.push(cur.replace(/\s+$/, ''));
+    return lines.length ? lines : [''];
+  }
+  function drawBadge(g, x, y, size, num, fill, color){
+    fillRR(g, x, y, size, size, Math.round(size * 0.28), fill, null, 0);
+    g.fillStyle = color || '#FFFFFF';
+    setFont(g, 800, Math.round(size * 0.52), F_BODY);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(String(num), x + size / 2, y + size / 2 + size * 0.045);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function drawTag(g, x, y, text, color, bg){
+    setFont(g, 800, 24, F_BODY);
+    var tw = g.measureText(text).width, w = tw + 28;
+    fillRR(g, x, y, w, 36, 18, bg || '#F4EEDF', null, 0);
+    g.fillStyle = color || INK2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(text, x + 14, y + 19);
+    g.textBaseline = 'alphabetic';
+    return x + w + 12;
+  }
+  function drawPillRight(g, txt, y, bg){
+    setFont(g, 800, 28, F_BODY);
+    var tw = g.measureText(txt).width, pw = tw + 54, px = 1564 - pw;
+    fillRR(g, px, y, pw, 58, 29, bg || BLUE, null, 0);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(txt, px + pw / 2, y + 30);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function drawHeader(g, title, label, n, isWeak){
+    g.fillStyle = RED; g.fillRect(90, 62, 1474, 10);
+    g.fillStyle = GOLD; g.fillRect(90, 62, 240, 10);
+    setFont(g, 800, 30, F_BODY); g.fillStyle = GOLD; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText('한글 맞춤법 · 받아쓰기 — 10칸 원고지', 90, 134);
+    setFont(g, 400, 74, F_TITLE); g.fillStyle = INK;
+    g.fillText(title, 90, 224);
+    drawPillRight(g, label + ' · ' + n + '문장', 170, isWeak ? GOLD : BLUE);
+  }
+  function drawInfoBox(g, x, y, w, h, label, tail){
+    fillRR(g, x, y, w, h, 16, '#FFFFFF', LINE, 2);
+    setFont(g, 800, 27, F_BODY); g.fillStyle = INK3; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(label, x + 24, y + h / 2 + 1);
+    var lw = g.measureText(label).width;
+    var tailW = 0;
+    if(tail){ g.textAlign = 'right'; g.fillStyle = INK2; g.fillText(tail, x + w - 24, y + h / 2 + 1); tailW = g.measureText(tail).width; g.textAlign = 'left'; }
+    g.save(); g.setLineDash([5, 6]); g.strokeStyle = '#CFC3AB'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x + 24 + lw + 16, y + h - 20); g.lineTo(x + w - (tail ? tailW + 30 : 24), y + h - 20); g.stroke(); g.restore();
+    g.textBaseline = 'alphabetic';
+  }
+  function drawFooter(g, pageNo, total){
+    g.strokeStyle = LINE; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(90, 2258); g.lineTo(1564, 2258); g.stroke();
+    setFont(g, 700, 24, F_BODY); g.fillStyle = INK3; g.textAlign = 'left';
+    g.fillText('한글 맞춤법 · 받아쓰기 — 10칸 받아쓰기 연습지', 90, 2298);
+    g.textAlign = 'right'; g.fillText(pageNo + ' / ' + total, 1564, 2298);
+    g.textAlign = 'left';
+  }
+  function drawGrid(g, x0, y0, rows, cw, rh, text, trace){
+    g.save();
+    for(var r = 0; r < rows; r++){
+      for(var c = 0; c < 10; c++){
+        var idx = r * 10 + c;
+        var x = x0 + c * cw, y = y0 + r * rh;
+        g.fillStyle = trace ? '#FFFCF5' : '#FFFFFF';
+        g.fillRect(x + 2, y + 2, cw - 4, rh - 4);
+        g.strokeStyle = trace ? '#E4D9C2' : '#CFC3AB'; g.lineWidth = 2;
+        g.strokeRect(x + 1, y + 1, cw - 2, rh - 2);
+        if(idx < text.length && trace){
+          var ch = text.charAt(idx);
+          if(ch !== ' '){
+            g.textAlign = 'center'; g.textBaseline = 'middle';
+            setFont(g, 400, Math.round(rh * 1.06), F_HAND);
+            g.fillStyle = 'rgba(199,187,163,.30)';
+            g.fillText(ch, x + cw / 2, y + rh / 2 + 1);
+            g.setLineDash([4, 3]); g.lineWidth = 3.4; g.strokeStyle = '#B6A88D';
+            g.strokeText(ch, x + cw / 2, y + rh / 2 + 1);
+            g.setLineDash([]);
+          } else {
+            g.fillStyle = '#E5DCC9'; g.beginPath(); g.arc(x + cw / 2, y + rh / 2, 3, 0, Math.PI * 2); g.fill();
+          }
+        }
+      }
+    }
+    g.restore();
+  }
+  function drawRowLabel(g, cy, text, color){
+    setFont(g, 800, 24, F_BODY); g.fillStyle = color; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.fillText(text, 202, cy + 1);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+
+  function buildFront(items, label, isWeak){
+    var p = newPage(), g = p.g;
+    drawHeader(g, '10칸 받아쓰기 연습지', label, items.length, isWeak);
+    drawInfoBox(g, 90, 262, 470, 76, '이름', '');
+    drawInfoBox(g, 576, 262, 560, 76, '날짜', '');
+    drawInfoBox(g, 1152, 262, 412, 76, '맞힌 문장', '/ ' + items.length);
+    fillRR(g, 90, 354, 1474, 86, 18, '#F7F1E3', LINE, 2);
+    setFont(g, 700, 27, F_BODY); g.fillStyle = INK2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('부모님이 문장을 읽어 주면, 점선을 따라 한 번 쓰고 아래 빈칸에 혼자 써 보세요. (한 칸에 한 글자)', 116, 398);
+    g.textBaseline = 'alphabetic';
+
+    var GX = 222, CW = 120, top = 472, bottom = 2250;
+    var labelH = 50, afterLabel = 4, groupGap = 10, itemGap = 20;
+    var fixed = items.length * (labelH + afterLabel + groupGap + itemGap);
+    var totalRows = 0;
+    items.forEach(function(it){ it.rows = Math.ceil(it.t.length / 10); totalRows += it.rows * 2; });
+    var rowH = Math.floor(((bottom - top) - fixed) / Math.max(1, totalRows));
+    rowH = Math.max(42, Math.min(72, rowH));
+    var y = top;
+    items.forEach(function(it, idx){
+      drawBadge(g, GX, y + 3, 42, idx + 1, RED, '#FFFFFF');
+      var tx = GX + 56;
+      if(it.tag) tx = drawTag(g, tx, y + 6, it.tag, GOLD, '#F7EEDD');
+      setFont(g, 400, 34, F_HAND); g.fillStyle = INK3; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillText('힌트  ' + maskSentence(it.t), tx + 2, y + 36);
+      y += labelH + afterLabel;
+      var groupH = it.rows * rowH;
+      drawRowLabel(g, y + groupH / 2, '따라쓰기', BLUE);
+      drawGrid(g, GX, y, it.rows, CW, rowH, it.t, true);
+      y += groupH + groupGap;
+      drawRowLabel(g, y + groupH / 2, '혼자쓰기', RED);
+      drawGrid(g, GX, y, it.rows, CW, rowH, it.t, false);
+      y += groupH + itemGap;
+    });
+    drawFooter(g, 1, 2);
+    return p;
+  }
+
+  function buildBack(items, label, isWeak){
+    var p = newPage(), g = p.g;
+    drawHeader(g, '정답과 해설', label, items.length, isWeak);
+    drawInfoBox(g, 90, 262, 760, 76, '맞힌 개수', '/ ' + items.length);
+    fillRR(g, 866, 262, 698, 76, 16, GREEN_SOFT, 'rgba(46,122,87,.28)', 2);
+    setFont(g, 700, 26, F_BODY); g.fillStyle = GREEN; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('틀린 문장은 해설을 읽고 한 번 더 써 보세요.', 894, 301);
+    g.textBaseline = 'alphabetic';
+
+    var top = 390, bottom = 2238, avail = bottom - top;
+    var k = 1;
+    function measure(kk){
+      var h = 0;
+      items.forEach(function(it, idx){
+        setFont(g, 400, Math.round(44 * kk), F_TITLE); var sl = wrap(g, it.t, 1450).length;
+        setFont(g, 600, Math.round(30 * kk), F_BODY); var tl = wrap(g, '해설  ' + (it.tip || ''), 1430).length;
+        var rl = 0;
+        if(isWeak && it.rx){ setFont(g, 600, Math.round(27 * kk), F_BODY); rl = wrap(g, '처방  ' + it.rx, 1370).length; }
+        h += Math.round(66 * kk) + sl * Math.round(56 * kk) + 6 + tl * Math.round(42 * kk)
+           + (rl ? (4 + rl * Math.round(36 * kk) + 20) : 0) + 22 + (idx < items.length - 1 ? 24 : 0);
+      });
+      return h;
+    }
+    while(k > 0.82 && measure(k) > avail) k -= 0.04;
+    var y = top;
+    items.forEach(function(it, idx){
+      drawBadge(g, 94, y, Math.round(52 * k), idx + 1, GREEN, '#FFFFFF');
+      var lx = 160;
+      if(it.tag) lx = drawTag(g, lx, y + 8, it.tag, GOLD, '#F7EEDD');
+      if(isWeak && it.mine){
+        setFont(g, 800, 25, F_BODY); g.fillStyle = RED;
+        g.fillText('내 답  ' + it.mine, lx + 2, y + 35);
+      }
+      y += Math.round(66 * k);
+      setFont(g, 400, Math.round(44 * k), F_TITLE); g.fillStyle = INK;
+      var slines = wrap(g, it.t, 1450);
+      slines.forEach(function(ln){ g.fillText(ln, 94, y + Math.round(42 * k)); y += Math.round(56 * k); });
+      y += 6;
+      setFont(g, 600, Math.round(30 * k), F_BODY);
+      var tipLines = wrap(g, '해설  ' + (it.tip || ''), 1430);
+      tipLines.forEach(function(ln, li){
+        g.fillStyle = li === 0 ? GREEN : INK2;
+        g.fillText(ln, 94, y + Math.round(35 * k));
+        y += Math.round(42 * k);
+      });
+      if(isWeak && it.rx){
+        y += 4;
+        setFont(g, 600, Math.round(27 * k), F_BODY);
+        var rxLines = wrap(g, '처방  ' + it.rx, 1370);
+        var bh = rxLines.length * Math.round(36 * k) + 20;
+        fillRR(g, 94, y, 1470, bh, 14, BLUE_SOFT, null, 0);
+        var ly = y + Math.round(33 * k);
+        rxLines.forEach(function(ln, li){
+          g.fillStyle = li === 0 ? BLUE_D : INK2;
+          g.fillText(ln, 116, ly);
+          ly += Math.round(36 * k);
+        });
+        y += bh;
+      }
+      y += 22;
+      if(idx < items.length - 1){
+        g.save(); g.setLineDash([8, 8]); g.strokeStyle = LINE; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(94, y); g.lineTo(1564, y); g.stroke(); g.restore();
+        y += 24;
+      }
+    });
+    /* 공간이 남으면 맨 아래에 틀린 문장 다시 써 보기 칸 */
+    if(y + 250 < 2238){
+      var by = y + 16;
+      fillRR(g, 94, by, 1470, 226, 18, '#F7F1E3', LINE, 2);
+      setFont(g, 400, 38, F_TITLE); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillText('틀린 문장 다시 써 보기', 122, by + 52);
+      setFont(g, 600, 24, F_BODY); g.fillStyle = INK3;
+      g.fillText('1쪽의 틀린 문장을 10칸에 한 글자씩 다시 써 보세요.', 122, by + 88);
+      drawGrid(g, 222, by + 110, 2, 120, 50, '', false);
+    }
+    drawFooter(g, 2, 2);
+    return p;
+  }
+
+  function levelFull(key){
+    for(var i = 0; i < DICT.levels.length; i++){ if(DICT.levels[i].key === key) return DICT.levels[i].name; }
+    return key;
+  }
+  function pickItems(levelKey){
+    var out = [];
+    if(levelKey === 'weak'){
+      var seen = {};
+      wrongItems().forEach(function(w){
+        if(w.type !== 'dict' || out.length >= 5) return;
+        var r = findDictRef(w.level, w.idx);
+        if(!r) return;
+        var key = r.lvKey + ':' + r.idx;
+        if(seen[key]) return;
+        seen[key] = 1;
+        out.push({ t: r.s.t, tag: r.s.tag || '', tip: r.s.tip || '', mine: w.mine || '',
+                   rx: prescribeDict(w.mine || '', r.s.t, r.s.tip || ''), level: r.lvKey, idx: r.idx });
+      });
+      return out;
+    }
+    for(var i = 0; i < DICT.levels.length; i++){
+      if(DICT.levels[i].key === levelKey){
+        var pool = shuffle(DICT.levels[i].sentences.slice()).slice(0, 5);
+        pool.forEach(function(s){ out.push({ t: s.t, tag: s.tag || '', tip: s.tip || '' }); });
+        break;
+      }
+    }
+    return out;
+  }
+  function stamp(){
+    var d = new Date();
+    function z(n){ return (n < 10 ? '0' : '') + n; }
+    return '' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
+  }
+  function fileName(levelKey, label){
+    return '받아쓰기_연습지_' + String(label).replace(/[\\/:*?"<>|\s]/g, '') + '_' + stamp() + '.pdf';
+  }
+
+  /* ---------- PDF 바이트 조립 (순수 JS · 외부 전송 0) ---------- */
+  function dataUrlToBytes(dataUrl){
+    var i = dataUrl.indexOf(',') + 1, bin = atob(dataUrl.slice(i)), n = bin.length, u = new Uint8Array(n);
+    for(var k = 0; k < n; k++) u[k] = bin.charCodeAt(k);
+    return u;
+  }
+  function pdfFromJpegs(jpegs){
+    var n = jpegs.length, parts = [], offsets = [], len = 0, i;
+    function addStr(s){ var u = new Uint8Array(s.length); for(var j = 0; j < s.length; j++) u[j] = s.charCodeAt(j) & 255; parts.push(u); len += u.length; }
+    function addBytes(u){ parts.push(u); len += u.length; }
+    function objStr(id, body){ offsets[id] = len; addStr(id + ' 0 obj\n' + body + '\nendobj\n'); }
+    addStr('%PDF-1.4\n');
+    objStr(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    var pageIds = [], imgIds = [], cntIds = [];
+    for(i = 0; i < n; i++){ pageIds.push(3 + i); imgIds.push(3 + n + i); cntIds.push(3 + 2 * n + i); }
+    objStr(2, '<< /Type /Pages /Kids [' + pageIds.map(function(id){ return id + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>');
+    for(i = 0; i < n; i++){
+      objStr(pageIds[i], '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_W + ' ' + PDF_H + '] /Resources << /XObject << /Im0 ' + imgIds[i] + ' 0 R >> >> /Contents ' + cntIds[i] + ' 0 R >>');
+    }
+    for(i = 0; i < n; i++){
+      var jp = jpegs[i];
+      offsets[imgIds[i]] = len;
+      addStr(imgIds[i] + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + PW + ' /Height ' + PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jp.length + ' >>\nstream\n');
+      addBytes(jp);
+      addStr('\nendstream\nendobj\n');
+    }
+    for(i = 0; i < n; i++){
+      var cs = 'q ' + PDF_W + ' 0 0 ' + PDF_H + ' 0 0 cm /Im0 Do Q\n';
+      objStr(cntIds[i], '<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream');
+    }
+    var maxId = 3 + 3 * n - 1, xref = len;
+    addStr('xref\n0 ' + (maxId + 1) + '\n0000000000 65535 f \n');
+    for(i = 1; i <= maxId; i++) addStr(('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n');
+    addStr('trailer\n<< /Size ' + (maxId + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    var out = new Uint8Array(len), pos = 0;
+    for(i = 0; i < parts.length; i++){ out.set(parts[i], pos); pos += parts[i].length; }
+    return out;
+  }
+  function canvasesToPdf(cvs){
+    var jps = [], i;
+    for(i = 0; i < cvs.length; i++) jps.push(dataUrlToBytes(cvs[i].toDataURL('image/jpeg', 0.9)));
+    return pdfFromJpegs(jps);
+  }
+  function b64(bytes){
+    var s = '', CH = 0x8000;
+    for(var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+
+  function build(levelKey){
+    levelKey = levelKey || 'e12';
+    if(levelKey !== 'weak'){
+      var ok = false;
+      for(var i = 0; i < DICT.levels.length; i++) if(DICT.levels[i].key === levelKey) ok = true;
+      if(!ok) levelKey = 'e12';
+    }
+    var isWeak = levelKey === 'weak';
+    var items = pickItems(levelKey);
+    if(!items.length) return null;
+    var label = isWeak ? '약점 문장' : levelFull(levelKey);
+    var p1 = buildFront(items, label, isWeak);
+    var p2 = buildBack(items, label, isWeak);
+    var cvs = [p1.cv, p2.cv];
+    var bytes = canvasesToPdf(cvs);
+    last = { bytes: bytes, canvases: cvs, filename: fileName(levelKey, label), pages: 2, items: items.length, level: levelKey, label: label };
+    return last;
+  }
+  function warm(){
+    try{
+      if(document.fonts && document.fonts.load){
+        document.fonts.load('400 44px Jua', '가나다 0123456789');
+        document.fonts.load('400 44px Gaegu', '가나다 0123456789');
+        document.fonts.load('700 30px Pretendard', '가나다 0123456789');
+        document.fonts.load('800 30px Pretendard', '가나다 0123456789');
+      }
+    }catch(e){}
+  }
+  function downloadBytes(bytes, filename){
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    try{
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} try{ URL.revokeObjectURL(url); }catch(e){} }, 30000);
+      return { ok: true, via: 'download' };
+    }catch(e){ return { ok: false, via: 'download', error: String(e) }; }
+  }
+  function canShare(){
+    try{
+      if(typeof navigator === 'undefined' || !navigator.canShare) return false;
+      var b = new Blob(['%PDF-1.4'], { type: 'application/pdf' });
+      var f = new File([b], 'test.pdf', { type: 'application/pdf' });
+      return !!navigator.canShare({ files: [f] });
+    }catch(e){ return false; }
+  }
+  function shareBytes(bytes, filename){
+    try{
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var file = new File([blob], filename, { type: 'application/pdf' });
+      if(navigator.canShare && navigator.canShare({ files: [file] })){
+        return navigator.share({ files: [file], title: filename }).then(function(){ return { ok: true, via: 'share' }; }, function(){ return downloadBytes(bytes, filename); });
+      }
+    }catch(e){}
+    return downloadBytes(bytes, filename);
+  }
+  return {
+    build: build, warm: warm, canShare: canShare,
+    downloadLast: function(){ return last ? downloadBytes(last.bytes, last.filename) : { ok: false }; },
+    shareLast: function(){ return last ? shareBytes(last.bytes, last.filename) : { ok: false }; },
+    hasLast: function(){ return !!last; },
+    lastB64: function(){ return last ? b64(last.bytes) : ''; },
+    lastPagePng: function(i){ return (last && last.canvases && last.canvases[i]) ? last.canvases[i].toDataURL('image/png') : ''; },
+    meta: function(){ return last ? { filename: last.filename, pages: last.pages, items: last.items, level: last.level, label: last.label, len: last.bytes.length } : null; }
+  };
+})();
+
+/* ---------- v12: PDF 선택/완성 창 ---------- */
+function paintPdfLevelOpts(){
+  var box = $('#pdfLevelOpts'); if(!box) return;
+  var weakN = weakDictList().length;
+  var opts = [];
+  DICT.levels.forEach(function(lv){ opts.push({ key: lv.key, name: lv.name }); });
+  if(weakN) opts.push({ key: 'weak', name: '🎯 약점 문장 ' + weakN });
+  var ok = false;
+  opts.forEach(function(o){ if(o.key === state.pdfLevel) ok = true; });
+  if(!ok) state.pdfLevel = (DICT.levels[state.level] ? DICT.levels[state.level].key : 'e12');
+  if(state.pdfLevel === 'weak' && !weakN) state.pdfLevel = 'e12';
+  box.innerHTML = opts.map(function(o){
+    return '<button type="button" class="chip" data-pdf-level="' + o.key + '" aria-pressed="' +
+      (o.key === state.pdfLevel ? 'true' : 'false') + '">' + esc(o.name) + '</button>';
+  }).join('');
+  $$('#pdfLevelOpts .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.pdfLevel = b.getAttribute('data-pdf-level');
+      paintPdfLevelOpts(); paintPdfNote();
+    });
+  });
+}
+function paintPdfNote(){
+  var note = $('#pdfNote'); if(!note) return;
+  var isWeak = state.pdfLevel === 'weak';
+  var lvName = isWeak ? '약점 문장' : '';
+  var n = 5;
+  if(isWeak){
+    n = Math.min(5, weakDictList().length);
+    note.innerHTML = '오답노트에 담긴 받아쓰기 약점 문장 <b>' + n + '개</b>로 만든 연습지예요. 내 답과 처방도 2쪽 해설에 함께 실려요.';
+  } else {
+    DICT.levels.forEach(function(lv){ if(lv.key === state.pdfLevel) lvName = lv.name; });
+    note.innerHTML = '<b>' + esc(lvName) + '</b>에서 5문장을 골라 만든 연습지예요. A4 2쪽 — 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.';
+  }
+}
+function openPdfModal(levelKey){
+  if(levelKey) state.pdfLevel = levelKey;
+  KSPDF.warm();
+  paintPdfLevelOpts(); paintPdfNote();
+  var m = $('#pdfModal'); if(!m) return;
+  m.hidden = false;
+  try{ __navSync(); }catch(e){}
+}
+function closePdfModal(){ var m = $('#pdfModal'); if(m) m.hidden = true; try{ __navSync(); }catch(e){} }
+function closePdfDone(){ var m = $('#pdfDoneModal'); if(m) m.hidden = true; try{ __navSync(); }catch(e){} }
+function showPdfDone(r){
+  var nm = $('#pdfDoneName'); if(nm) nm.textContent = r.filename;
+  var meta = $('#pdfDoneMeta'); if(meta) meta.textContent = 'A4 · 2쪽 (연습지 1 + 정답·해설 1) · ' + r.items + '문장 · ' + Math.max(1, Math.round(r.bytes.length / 1024)) + 'KB';
+  var note = $('#pdfDoneNote'); if(note) note.textContent = r.label + ' — 점선을 따라 한 번, 아래 빈칸에 혼자 한 번 써 보세요. 2쪽 정답·해설로 채점해요.';
+  var sb = $('#pdfShareBtn'); if(sb) sb.hidden = !KSPDF.canShare();
+  var modal = $('#pdfModal'); if(modal) modal.hidden = true;
+  var dm = $('#pdfDoneModal'); if(dm) dm.hidden = false;
+  try{ __navSync(); }catch(e){}
+}
+
 /* ===================== 탭 ===================== */
 function switchTab(name){
   state.tab = name;
@@ -2416,7 +3292,9 @@ $('#levelChips').addEventListener('click', function(e){
   var b = e.target.closest('.chip');
   if(!b) return;
   var i = Number(b.getAttribute('data-level'));
-  if(i === state.level) return;
+  var hadWeak = !!state.weakDict;
+  if(hadWeak){ state.weakDict = null; }
+  if(i === state.level && !hadWeak) return;
   state.level = i; state.idx = 0;
   paintDict();
 });
@@ -2427,7 +3305,9 @@ $('#sentGrid').addEventListener('click', function(e){
   var b = e.target.closest('button[data-si]');
   if(!b) return;
   var i = Number(b.getAttribute('data-si'));
-  if(i === state.idx) return;
+  var hadWeak = !!state.weakDict;
+  if(hadWeak){ state.weakDict = null; }
+  if(i === state.idx && !hadWeak) return;
   state.idx = i;
   paintDict();
 });
@@ -2449,6 +3329,17 @@ $('#btnHint').addEventListener('click', function(){
 });
 
 $('#btnNext').addEventListener('click', function(){
+  var wd = state.weakDict;
+  if(wd){
+    var n = wd.list.length, allDone = true;
+    wd.list.forEach(function(x){ if(!x.done) allDone = false; });
+    if(allDone){ endWeakDict(false); toast('🎉 약점 받아쓰기를 모두 통과했어요!'); return; }
+    var ni = (wd.i + 1) % n, guard = 0;
+    while(wd.list[ni].done && guard < n){ ni = (ni + 1) % n; guard++; }
+    wd.i = ni;
+    loadWeakDictItem();
+    return;
+  }
   if(state.idx >= curLevel().sentences.length - 1){ state.idx = 0; }
   else { state.idx++; }
   paintDict();
@@ -2499,6 +3390,15 @@ $$('.tab').forEach(function(b){
 
 $('#sc-home').addEventListener('click', function(e){
   if(e.target.closest('#homeCta')){ startToday(); return; }
+  if(e.target.closest('#homeWeakBtn')){
+    if(!wrongKeys().length) toast('아직 틀린 문제가 없어요. 🎉');
+    switchTab('wrong');
+    return;
+  }
+  if(e.target.closest('#homePdfBtn')){
+    openPdfModal(DICT.levels[state.level] ? DICT.levels[state.level].key : 'e12');
+    return;
+  }
   var go = e.target.closest('[data-home-go]');
   if(!go) return;
   var k = go.getAttribute('data-home-go');
@@ -2528,6 +3428,29 @@ document.body.classList.add('ts-on');
   });
 })();
 
+/* v12: 종이 받아쓰기 PDF 버튼·창 이벤트 */
+$('#dictPdfBtn').addEventListener('click', function(){ openPdfModal(curLevel().key); });
+$('#pdfGo').addEventListener('click', function(){
+  try{
+    var r = KSPDF.build(state.pdfLevel);
+    if(!r){ toast('만들 문장이 없어요.'); return; }
+    showPdfDone(r);
+  }catch(e){ toast('PDF를 만들지 못했어요. 다시 시도해 주세요.'); }
+});
+$('#pdfSaveBtn').addEventListener('click', function(){
+  if(!KSPDF.hasLast()) return;
+  KSPDF.downloadLast();
+  toast('PDF를 준비했어요. 다운로드함이나 공유 창에서 열어 보세요.');
+});
+$('#pdfShareBtn').addEventListener('click', function(){
+  if(!KSPDF.hasLast()) return;
+  KSPDF.shareLast();
+});
+$('#pdfCancel').addEventListener('click', closePdfModal);
+$('#pdfDoneClose').addEventListener('click', closePdfDone);
+$('#pdfModal').addEventListener('click', function(e){ if(e.target === this) closePdfModal(); });
+$('#pdfDoneModal').addEventListener('click', function(e){ if(e.target === this) closePdfDone(); });
+
 /* ===================== 시작 ===================== */
 renderLevelChips();
 paintDict();
@@ -2536,6 +3459,7 @@ paintWrongBadge();
 paintRules();
 paintHome();
 rInit();
+KSPDF.warm();
 
 /* ===================== 공부방에서 들어오기 (?from=study&tab=dictation&lv=e12) ===================== */
 function applyEntryFromStudy(){
@@ -2566,7 +3490,21 @@ try{ applyEntryFromStudy(); }catch(e){}
 
 /* 검증용 훅 — window.__KSRACE_DEBUG__ 를 켰을 때만 열린다(사용자에게는 없음) */
 try{
-  if(window.__KSRACE_DEBUG__) window.KSRACE = { state: RACE, launch: rLaunch, exit: rExit, answer: rAnswer, gates: function(){ return RACE.gates; } };
+  if(window.__KSRACE_DEBUG__){
+    window.KSRACE = { state: RACE, launch: rLaunch, exit: rExit, answer: rAnswer, gates: function(){ return RACE.gates; } };
+    window.KSDEBUG = {
+      pdfBuild: function(levelKey){
+        KSPDF.warm();
+        var r = KSPDF.build(levelKey);
+        return r ? KSPDF.meta() : null;
+      },
+      pdfMeta: KSPDF.meta,
+      pdfB64: KSPDF.lastB64,
+      pdfPage: KSPDF.lastPagePng,
+      prescribeQuiz: prescribeQuiz,
+      prescribeDict: prescribeDict
+    };
+  }
 }catch(e){}
 
 
@@ -2634,14 +3572,24 @@ function __navState() {
   var n = (state.tab === 'home') ? 0 : 1;
   var ov = document.getElementById('raceOverlay');
   if (ov && ov.classList.contains('on')) { n++; }
+  var dm = document.getElementById('pdfDoneModal');
+  if (dm && !dm.hidden) { n++; }
+  var pm = document.getElementById('pdfModal');
+  if (pm && !pm.hidden) { n++; }
   return n;
 }
 function __navBack() {
+  var dm = document.getElementById('pdfDoneModal');
+  if (dm && !dm.hidden) { closePdfDone(); return; }
+  var pm = document.getElementById('pdfModal');
+  if (pm && !pm.hidden) { closePdfModal(); return; }
   var ov = document.getElementById('raceOverlay');
   if (ov && ov.classList.contains('on')) { rExit(true); return; }
   if (state.tab !== 'home') { switchTab('home'); }
 }
 __navWatch(document.getElementById('raceOverlay'), ['class']);
+__navWatch(document.getElementById('pdfModal'), ['hidden']);
+__navWatch(document.getElementById('pdfDoneModal'), ['hidden']);
 
 if('serviceWorker' in navigator && location.protocol === 'https:' && location.pathname.indexOf('/happystudy/') === 0){
   window.addEventListener('load', function(){
