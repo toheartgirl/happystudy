@@ -4,14 +4,15 @@
    · data-kr.js · data-world.js · 그림 · 폰트는 캐시를 바로 주고 뒤에서 갱신합니다.
      (사건·퀴즈를 고쳐 올려도 다음에 열 때 새 내용이 됩니다.)
    · 데이터를 크게 바꾸면 CACHE 이름의 번호를 올려 주세요. */
-/* v1.3 (2026-12-21): 사건 120 · 도감 178 · 퀴즈 396 · 흐름 4편 → 캐시 history-v4 */
+/* v1.4 (2026-12-21): 약점 집중 복습 · 같은 시대 나란히 비교 · A4 요약·확인 퀴즈 PDF 추가 → 캐시 history-v5 */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/history/)·로컬 모두 대응
-const CACHE = 'history-v4';
+const CACHE = 'history-v5';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
   BASE + 'data-kr.js',
   BASE + 'data-world.js',
+  BASE + 'data-compare.js',
   BASE + 'title-attic.jpg',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-192.png',

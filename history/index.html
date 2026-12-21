@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>역사 아지트</title>
-<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 120 · 인물·유물·용어·사료 카드 178 · 사료 퀴즈 396문항.">
+<meta name="description" content="초등 입문부터 수능·한능검까지 — 한국사와 세계사를 나란히 놓고 보는 역사 학습 아지트. 사건 120 · 인물·유물·용어·사료 카드 178 · 사료 퀴즈 396문항 · 약점 집중 복습 · 같은 시대 비교 · A4 요약 PDF.">
 <meta name="theme-color" content="#233550" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0D09" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -607,6 +607,96 @@ button,input{font-family:inherit;letter-spacing:inherit}
 .band-sum .es.kr .tag{background:var(--terra)}
 .band-sum .es.wd .tag{background:var(--navy)}
 .band-sum .es span:last-child{min-width:0}
+
+/* ══ v1.4: 약점 집중 복습 · 같은 시대 나란히 비교 · A4 요약·확인 퀴즈 PDF ══ */
+.weakpanel{margin:0 0 11px;padding:12px;border-radius:16px;background:var(--card);border:1.5px solid rgba(169,124,34,.4);box-shadow:var(--shadow)}
+.weakpanel .weak-head{display:flex;flex-direction:column;gap:2px;margin:0 1px 4px}
+.weakpanel .weak-head b{font-family:var(--title);font-weight:400;font-size:17px;letter-spacing:-.02em;color:var(--gold)}
+.weakpanel .weak-head span{font-size:11px;color:var(--ink-3);line-height:1.45}
+.weakpanel .weak-sum{margin:0 1px 8px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.weakpanel .weak-sum b{color:var(--ink)}
+.weakpanel .weak-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.weakpanel .wbtn{display:flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:8px 6px;border-radius:12px;border:0;font-size:12px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.25;text-align:center;color:#fff}
+.weakpanel .wbtn em{font-style:normal;margin-left:4px;font-size:10px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 6px}
+.weakpanel .wbtn:active{transform:scale(.97)}
+.weakpanel .wbtn.quiz{grid-column:1/-1;background:linear-gradient(135deg,#C8724A,#AE5330);box-shadow:0 6px 12px -8px rgba(140,60,20,.75)}
+.weakpanel .wbtn.pdf{background:var(--card-2);color:var(--ink-2);border:1.5px solid var(--line);grid-column:1/-1}
+.wcard-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.wpill{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--red-soft);color:var(--red)}
+.wlink{border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:800;cursor:pointer;min-height:30px}
+.wlink:active{transform:scale(.97)}
+.wlink.ev{border-color:var(--gold-2);color:var(--gold);background:var(--gold-soft)}
+.wdict{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:10.5px;color:var(--ink-3);font-weight:750}
+.exlinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.exlinks .lbl{flex:none;font-size:10.5px;font-weight:800;color:var(--ink-3)}
+.exlink{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;min-height:32px}
+.exlink.ev{border-color:var(--gold-2);color:var(--gold);background:var(--gold-soft)}
+.exlink:active{transform:scale(.97)}
+.exqclues{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+.exqclues .c{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.exqclues .c .no{flex:none;width:17px;height:17px;border-radius:6px;background:var(--gold-soft);color:var(--gold);font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.sheet-back{display:inline-flex;align-items:center;min-height:32px;margin:0 0 6px;padding:4px 11px;border-radius:999px;border:1px solid var(--gold-2);background:var(--card);color:var(--gold);font-size:11px;font-weight:800;cursor:pointer}
+.sheet-back[hidden]{display:none}
+/* 같은 시대 나란히 비교 (연표 상단) */
+.cmp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:12px 2px 8px}
+.cmp-head b{font-family:var(--title);font-weight:400;font-size:17px;letter-spacing:-.02em}
+.cmp-head span{font-size:10.5px;color:var(--ink-3);font-weight:700;text-align:right}
+.cmpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cmpcard{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);padding:10px 10px 9px;box-shadow:var(--shadow);min-height:110px;overflow:hidden}
+.cmpcard:active{transform:scale(.985)}
+.cmpcard .era{font-size:9.5px;font-weight:800;color:var(--gold);letter-spacing:.01em}
+.cmpcard b{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.cmpcard small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:9.5px;line-height:1.45;color:var(--ink-2)}
+.cmpcard small .k{font-weight:800;margin-right:3px;color:var(--terra)}
+.cmpcard small.wd .k{color:var(--navy)}
+.cmpcard .go{margin-top:auto;font-size:10px;font-weight:800;color:var(--gold)}
+.cmpjump{border:0;background:var(--gold);color:#2A1C06;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;cursor:pointer;flex:none}
+.cmpbanner{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;color:inherit;border:1px solid rgba(169,124,34,.4);border-radius:14px;background:var(--gold-soft);padding:10px 11px;margin:0 0 10px}
+.cmpbanner .ic{font-size:20px;flex:none}
+.cmpbanner .tx{flex:1;min-width:0}
+.cmpbanner .tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.cmpbanner .tx small{display:block;font-size:10.5px;color:var(--ink-2);line-height:1.45;margin-top:1px}
+.cmpbanner .go{flex:none;color:var(--gold);font-weight:800;font-size:12px}
+.cmp-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cmp-sum .box{border-radius:13px;padding:10px 11px;border:1px solid var(--line);background:var(--card);min-width:0}
+.cmp-sum .box.kr{border-color:rgba(174,83,48,.35);background:var(--terra-soft)}
+.cmp-sum .box.wd{border-color:rgba(59,85,120,.32);background:var(--navy-soft)}
+.cmp-sum .box b{display:block;font-size:10px;font-weight:800;margin-bottom:3px}
+.cmp-sum .box.kr b{color:var(--terra)}
+.cmp-sum .box.wd b{color:var(--navy)}
+.cmp-sum .box p{margin:0;font-size:11px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.cmp-pair{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:10px;margin-bottom:8px}
+.cmp-pair .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch}
+.cmp-ev{display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:11px;background:var(--card-2);padding:7px 8px;min-width:0;min-height:48px}
+.cmp-ev.kr{border-left:3px solid var(--terra)}
+.cmp-ev.wd{border-left:3px solid var(--navy)}
+.cmp-ev .y{font-size:9.5px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cmp-ev .t{font-size:11.5px;font-weight:800;line-height:1.32;letter-spacing:-.02em;color:var(--ink)}
+.cmp-ev:active{transform:scale(.98)}
+.cmp-pair .vs{display:grid;place-items:center;font-size:13px;color:var(--gold);font-weight:800}
+.cmp-pair .note{margin:7px 1px 0;font-size:11px;line-height:1.55;color:var(--ink-2)}
+.cmp-pair .gap{display:inline-block;margin-top:5px;font-size:9.5px;font-weight:800;color:var(--gold)}
+/* PDF 모달 */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .m-bd{position:absolute;inset:0;background:rgba(20,14,6,.55)}
+.modal .m-card{position:relative;width:min(100%,430px);max-height:88dvh;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}
+.modal .m-kicker{margin:0 0 3px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--gold)}
+.modal h3{margin:0 0 6px;font-family:var(--title);font-weight:400;font-size:21px;line-height:1.25}
+.modal .m-desc{margin:0 0 11px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.modal .m-lb{display:block;font-size:11px;font-weight:800;color:var(--ink-3);margin:0 0 5px}
+.modal .m-chips{margin:0 0 8px;flex-wrap:wrap;overflow:visible}
+.modal .m-note{margin:0 0 12px;font-size:11.5px;line-height:1.6;color:var(--ink-2);min-height:36px;background:var(--card-2);border:1px solid var(--line-2);border-radius:11px;padding:9px 10px}
+.modal .m-actions{display:flex;flex-direction:column;gap:7px}
+.modal .m-actions .btn{width:100%;min-height:48px}
+.pdf-done-file{display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:10px 12px;border-radius:14px;background:var(--green-soft);border:1px solid rgba(44,106,86,.28)}
+.pdf-done-file .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--card);border:1px solid rgba(44,106,86,.24)}
+.pdf-done-file .ftx{min-width:0;flex:1}
+.pdf-done-file b{display:block;font-size:12px;font-weight:800;color:var(--green);line-height:1.3;overflow-wrap:anywhere}
+.pdf-done-file i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.4;color:var(--ink-2)}
+.modal .m-tips{margin:0 0 10px;padding-left:16px;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
+.modal .m-tips li{margin-bottom:3px}
+@media (max-width:349px){ .weakpanel .weak-btns{grid-template-columns:minmax(0,1fr)} .cmp-sum{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -686,6 +776,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <button type="button" class="tile" data-go="reason"><span class="e">📜</span><span class="badge">NEW</span><b>사료 추리</b><small>단서로 시대·사건 맞히기</small></button>
         <button type="button" class="tile gold" data-go="dict"><span class="e">📚</span><b>인물·유물 도감</b><small id="dictTileSub">인물·유물·용어·사료 178종</small></button>
         <button type="button" class="tile" data-go="order"><span class="e">🔀</span><span class="badge">NEW</span><b>순서 맞추기</b><small>사건을 시간 순으로 탭</small></button>
+        <button type="button" class="tile" id="homePdfTile" data-pdf-open="1"><span class="e">🖨️</span><span class="badge">NEW</span><b>요약·퀴즈 PDF</b><small>A4 2쪽 핵심 요약 + 확인 문제</small></button>
         <button type="button" class="tile" data-go="wrong"><span class="e">🗒️</span><span class="badge" id="wrongTileN">0</span><b>오답노트</b><small>틀린 문제 다시 보기</small></button>
       </div>
 
@@ -707,6 +798,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <button type="button" class="chip" data-track="kr" aria-pressed="false">한국사</button>
         <button type="button" class="chip" data-track="world" aria-pressed="false">세계사</button>
       </div>
+      <div class="cmp-head"><b>⇄ 같은 시대 나란히 비교</b><span>시대를 누르면 짝꿍 사건을 보여줘요</span></div>
+      <div class="cmpgrid" id="tlCompare"></div>
       <div class="tl-legend">
         <span class="kr"><i></i>한국사</span>
         <span class="wd"><i></i>세계사</span>
@@ -722,6 +815,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         <span class="side" id="exCount"></span>
       </div>
       <div class="chips" id="exChips"></div>
+      <div id="exCompare"></div>
       <div id="exFlows"></div>
       <div id="exList"></div>
     </section>
@@ -784,8 +878,48 @@ button,input{font-family:inherit;letter-spacing:inherit}
   <div class="bd" id="sheetBd"></div>
   <div class="pn" id="sheetPn" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="sheet-back" id="sheetBack" hidden>← 풀던 문제로</button>
     <button type="button" class="x" id="sheetX" aria-label="닫기">✕</button>
     <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- v1.4: 오프라인 A4 요약·확인 퀴즈 PDF -->
+<div class="modal" id="pdfModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="m-bd" id="pdfModalBd"></div>
+  <div class="m-card">
+    <p class="m-kicker">🖨️ 오프라인 A4 PDF · 인쇄용</p>
+    <h3 id="pdfTitle">시대 핵심 요약 · 확인 퀴즈</h3>
+    <p class="m-desc">시대를 고르면 핵심 사건 요약과 확인 문제를 <b>A4 2쪽</b>으로 만들어요. 1쪽은 요약 + 문제, 2쪽은 정답과 해설이에요. 인터넷 없이도 만들어져요.</p>
+    <span class="m-lb">어떤 시대로 만들까요?</span>
+    <div class="chips m-chips" id="pdfEraOpts"></div>
+    <p class="m-note" id="pdfNote"></p>
+    <div class="m-actions">
+      <button id="pdfGo" class="btn primary" type="button">🖨️ PDF 만들기</button>
+      <button id="pdfCancel" class="btn ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="pdfDoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdfDoneTitle">
+  <div class="m-bd" id="pdfDoneBd"></div>
+  <div class="m-card">
+    <p class="m-kicker">🖨️ PDF 완성</p>
+    <h3 id="pdfDoneTitle">요약·퀴즈 PDF가 준비됐어요!</h3>
+    <div class="pdf-done-file">
+      <span class="ic" aria-hidden="true">📄</span>
+      <div class="ftx"><b id="pdfDoneName">역사아지트_시대요약.pdf</b><i id="pdfDoneMeta">A4 · 2쪽 · 0KB</i></div>
+    </div>
+    <p class="m-desc" id="pdfDoneNote"></p>
+    <ul class="m-tips">
+      <li>「PDF 다운로드」를 누르면 파일로 저장되고, 파일을 열어 인쇄할 수 있어요.</li>
+      <li>인쇄할 때는 ‘실제 크기’ 또는 ‘A4에 맞추기’를 골라 주세요.</li>
+      <li>종이로 풀고, 2쪽 정답·해설로 채점해요.</li>
+    </ul>
+    <div class="m-actions">
+      <button id="pdfShareBtn" class="btn ghost" type="button" hidden>📤 공유하기</button>
+      <button id="pdfSaveBtn" class="btn primary" type="button">📥 PDF 다운로드</button>
+      <button id="pdfDoneClose" class="btn ghost" type="button">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -793,6 +927,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
 <script src="data-kr.js"></script>
 <script src="data-world.js"></script>
+<script src="data-compare.js"></script>
 
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -813,7 +948,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   var S = {
     v: 1, level: 'elem', solved: {}, streakBest: 0,
     best: { mc: 0, speed: 0, reason: 0, order: 0 },
-    wrong: [], seen: {}, tab: 'home'
+    wrong: [], seen: {}, tab: 'home', weakSolved: 0
   };
 
   function load() {
@@ -828,8 +963,12 @@ button,input{font-family:inherit;letter-spacing:inherit}
       if (o.best && typeof o.best === 'object') {
         for (var k in S.best) if (typeof o.best[k] === 'number') S.best[k] = o.best[k];
       }
-      if (Array.isArray(o.wrong)) S.wrong = o.wrong.slice(0, 80);
+      if (Array.isArray(o.wrong)) S.wrong = o.wrong.slice(0, 80).filter(function (w) { return w && w.id; }).map(function (w) {
+        if (typeof w.tries !== 'number' || w.tries < 1) w.tries = 1;
+        return w;
+      });
       if (o.seen && typeof o.seen === 'object') S.seen = o.seen;
+      if (typeof o.weakSolved === 'number') S.weakSolved = o.weakSolved;
     } catch (e) {}
   }
   var saveTimer = 0;
@@ -919,11 +1058,14 @@ button,input{font-family:inherit;letter-spacing:inherit}
   /* ── 오답노트 ─────────────────────────────────────────────── */
   function addWrong(o) {
     if (!o || !o.id) return;
+    var prev = null, oldTries = 0;
+    S.wrong.forEach(function (w) { if (w.id === o.id) { prev = w; oldTries = w.tries || 1; } });
     var list = S.wrong.filter(function (w) { return w.id !== o.id; });
     list.unshift({
       id: o.id, type: o.type || 'mc', q: o.q || o.title || '',
       chosen: o.chosen || '', right: o.right || '', explain: o.explain || '',
-      ev: o.ev || '', at: Date.now()
+      ev: o.ev || '', ev2: o.ev2 || '',
+      tries: prev ? oldTries + 1 : 1, at: Date.now()
     });
     S.wrong = list.slice(0, 80);
     save();
@@ -1048,6 +1190,24 @@ button,input{font-family:inherit;letter-spacing:inherit}
   var tlTrack = 'all';
   var tlSel = null;
 
+  function renderCompareCards() {
+    var box = $('#tlCompare');
+    if (!box) return;
+    var C = H.compare || [];
+    box.innerHTML = ERAS.map(function (era) {
+      var c = null;
+      for (var i = 0; i < C.length; i++) if (C[i].eraKey === era.key) c = C[i];
+      var sum = (H.eraSummaries || {})[era.key] || {};
+      var np = c && c.pairs ? c.pairs.length : 0;
+      return '<button type="button" class="cmpcard" data-compare="' + era.key + '">' +
+        '<span class="era">' + esc(rangeLabel(era)) + ' · 짝 ' + np + '</span>' +
+        '<b>' + esc(era.label) + '</b>' +
+        '<small class="kr"><span class="k">한</span>' + esc(sum.kr || '') + '</small>' +
+        '<small class="wd"><span class="k">세</span>' + esc(sum.world || '') + '</small>' +
+        '<span class="go">⇄ 비교해 보기</span></button>';
+    }).join('');
+  }
+
   function tlCardHTML(ev) {
     return '<button type="button" class="tlcard ' + ev.track + '" data-ev="' + esc(ev.id) + '">' +
       '<span class="y">' + esc(shortYear(ev.year)) + '</span>' +
@@ -1061,6 +1221,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var body = $('#tlBody');
     if (!body) return;
     var SUM = H.eraSummaries || {};
+    renderCompareCards();
     var shown = ALL.filter(function (e) { return tlTrack === 'all' || e.track === tlTrack; });
     var cnt = $('#tlCount');
     if (cnt) cnt.textContent = shown.length + '사건';
@@ -1115,7 +1276,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
             return '<button type="button" class="plink" data-ev="' + esc(p.id) + '">' +
               esc(shortYear(p.year)) + ' ' + esc(p.title) + '</button>';
           }).join('')
-        : '<span>이 시대에 비교할 사건이 아직 없어요</span>');
+        : '<span>이 시대에 비교할 사건이 아직 없어요</span>') +
+      '<button type="button" class="cmpjump" data-compare="' + esc(ev.eraKey) + '">⇄ 시대 비교 카드</button>';
   }
 
   /* ── 시대 탐험 ─────────────────────────────────────────────── */
@@ -1145,6 +1307,17 @@ button,input{font-family:inherit;letter-spacing:inherit}
     }
     var listEl = $('#exList');
     if (!listEl) return;
+    var exCmp = $('#exCompare');
+    if (exCmp) {
+      if (exEra === 'all') exCmp.innerHTML = '';
+      else {
+        var eraO = eraOf(exEra), ssum = (H.eraSummaries || {})[exEra] || {};
+        exCmp.innerHTML = '<button type="button" class="cmpbanner" data-compare="' + esc(exEra) + '">' +
+          '<span class="ic" aria-hidden="true">⇄</span><span class="tx"><b>' + esc(eraO ? eraO.label : '') + ' — 한국사·세계사 비교</b>' +
+          '<small>한) ' + esc(ssum.kr || '') + '<br>세) ' + esc(ssum.world || '') + '</small></span>' +
+          '<span class="go" aria-hidden="true">보기 ›</span></button>';
+      }
+    }
     var evs = ALL.filter(function (e) { return exEra === 'all' || e.eraKey === exEra; });
     var cnt = $('#exCount');
     if (cnt) cnt.textContent = evs.length + '사건';
@@ -1180,6 +1353,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
     sh.classList.add('on');
     sh.setAttribute('aria-hidden', 'false');
     sheetOpen = true;
+    var sb = $('#sheetBack');
+    if (sb) sb.hidden = !(S.tab === 'quiz' && quizPlay() && !quizPlay().hidden);
     $('.pn', sh).scrollTop = 0;
     __navSync();
   }
@@ -1198,6 +1373,101 @@ button,input{font-family:inherit;letter-spacing:inherit}
     }).sort(function (a, b) {
       return Math.abs(a.year - ev.year) - Math.abs(b.year - ev.year);
     }).slice(0, n || 3);
+  }
+
+  /* ── v1.4: 오답 → 관련 도감 카드 찾기 ─────────────────────── */
+  function relatedDictForEvent(ev, n) {
+    if (!ev) return [];
+    var kws = (ev.keywords || []).slice();
+    var title = ev.title || '';
+    var L = ev.levels || {};
+    var hay = [ev.hook || '', ev.story || '', ev.examPoint || '', ev.trivia || '',
+      ev.sourceQuote ? ((ev.sourceQuote.quote || '') + ' ' + (ev.sourceQuote.read || '')) : ''].join(' ');
+    ['elem', 'mid', 'csat'].forEach(function (k) { if (L[k]) hay += ' ' + (L[k].story || '') + ' ' + (L[k].point || ''); });
+    var scored = [];
+    DICT.forEach(function (d) {
+      if (d.track !== ev.track) return;
+      var sc = 0;
+      (d.tags || []).forEach(function (t) {
+        if (!t) return;
+        if (kws.indexOf(t) >= 0) sc += 3;
+        else if (title.indexOf(t) >= 0) sc += 2;
+        else if (hay.indexOf(t) >= 0) sc += 1;
+      });
+      if (d.name) {
+        if (title.indexOf(d.name) >= 0 || kws.some(function (k) { return d.name.indexOf(k) >= 0 || k.indexOf(d.name) >= 0; })) sc += 4;
+        else if (hay.indexOf(d.name) >= 0) sc += 1;
+      }
+      if (sc >= 2) scored.push({ d: d, sc: sc });
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, n || 3).map(function (x) { return x.d; });
+  }
+
+  function guessEventForText(text) {
+    if (!text) return null;
+    var best = null, bs = 0;
+    ALL.forEach(function (e) {
+      var sc = 0;
+      (e.keywords || []).forEach(function (k) { if (k && k.length >= 2 && text.indexOf(k) >= 0) sc += 2; });
+      if (e.title && e.title.length >= 3 && text.indexOf(e.title) >= 0) sc += 5;
+      if (sc > bs) { bs = sc; best = e; }
+    });
+    return bs >= 2 ? best : null;
+  }
+
+  function relatedLinksHTML(ev) {
+    if (!ev) return '';
+    var ds = relatedDictForEvent(ev, 3);
+    var h = '<div class="exlinks"><span class="lbl">여기서 확인하고 돌아오기</span>' +
+      '<button type="button" class="exlink ev" data-ev="' + esc(ev.id) + '">📖 ' + esc(ev.title) + ' 설명</button>';
+    ds.forEach(function (d) {
+      var ic = d.kind === 'person' ? '👤 ' : d.kind === 'relic' ? '🏺 ' : d.kind === 'source' ? '📜 ' : '💬 ';
+      h += '<button type="button" class="exlink" data-dict="' + esc(d.id) + '">' + ic + esc(d.name) + '</button>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ── v1.4: 같은 시대 나란히 비교 시트 ────────────────────── */
+  function compareSheet(eraKey) {
+    var era = eraOf(eraKey);
+    if (!era) return;
+    var C = H.compare || [], c = null;
+    for (var i = 0; i < C.length; i++) if (C[i].eraKey === eraKey) c = C[i];
+    var sum = (H.eraSummaries || {})[eraKey] || {};
+    var pairs = (c && c.pairs) || [];
+    var html = '<div class="sh-eyebrow"><span class="tr kr">한국사</span><span class="tr wd">세계사</span>' +
+      '<span class="yr">' + esc(rangeLabel(era)) + '</span></div>' +
+      '<h2 class="sh-title" id="sheetTitle">⇄ ' + esc(era.label) + '</h2>' +
+      (c && c.question ? '<p class="sh-hook">' + esc(c.question) + '</p>' : '') +
+      '<div class="cmp-sum">' +
+        '<div class="box kr"><b>한국사 이 시대</b><p>' + esc(sum.kr || '') + '</p></div>' +
+        '<div class="box wd"><b>세계사 이 시대</b><p>' + esc(sum.world || '') + '</p></div>' +
+      '</div>' +
+      '<div class="sh-sec"><div class="h">🔗 짝꿍 사건 — 이렇게 이어져요</div>' +
+        (pairs.map(function (p) {
+          var a = BY_ID[p.kr], b = BY_ID[p.world];
+          if (!a || !b) return '';
+          var gap = Math.abs(b.year - a.year);
+          return '<div class="cmp-pair" data-pair="' + esc(a.id) + '|' + esc(b.id) + '">' +
+            '<div class="row">' +
+              '<button type="button" class="cmp-ev kr" data-ev="' + esc(a.id) + '"><span class="y">' + esc(shortYear(a.year)) + ' · 한국사</span><span class="t">' + esc(a.title) + '</span></button>' +
+              '<span class="vs" aria-hidden="true">⇄</span>' +
+              '<button type="button" class="cmp-ev wd" data-ev="' + esc(b.id) + '"><span class="y">' + esc(shortYear(b.year)) + ' · 세계사</span><span class="t">' + esc(b.title) + '</span></button>' +
+            '</div>' +
+            '<p class="note">' + esc(p.note || '') + '</p>' +
+            '<span class="gap">' + (gap === 0 ? '같은 해!' : gap + '년 차') + '</span>' +
+          '</div>';
+        }).join('') || '<p style="font-size:12px;color:var(--ink-3)">이 시대의 비교 카드는 준비 중이에요.</p>') +
+      '</div>' +
+      (c && c.tip ? '<div class="sh-sec"><div class="h">💡 비교 포인트</div><div class="trivia"><span aria-hidden="true">🧠</span><span class="t">' + esc(c.tip) + '</span></div></div>' : '') +
+      '<div class="sh-actions">' +
+        '<button type="button" class="btn primary" data-compare-explore="' + esc(eraKey) + '">🧭 이 시대 사건 보기</button>' +
+        '<button type="button" class="btn ghost" data-pdf-era="' + esc(eraKey) + '">🖨️ 이 시대 요약 PDF</button>' +
+      '</div>';
+    sheetCtx = { k: 'compare', id: eraKey };
+    openSheet(html);
   }
 
   function eventSheet(ev) {
@@ -1330,19 +1600,38 @@ button,input{font-family:inherit;letter-spacing:inherit}
       body.innerHTML = '<div class="empty"><span class="e">🗒️</span>아직 오답이 없어요.<br>퀴즈를 풀면 틀린 문제가 여기에 모여요.</div>';
       return;
     }
-    body.innerHTML = '<p style="margin:0 2px 10px;font-size:11.5px;color:var(--ink-3)">틀린 문제를 다시 읽으면 오래 기억에 남아요.</p>' +
+    var wsN = S.weakSolved || 0;
+    var panel = '<div class="weakpanel" id="weakPanel">' +
+      '<div class="weak-head"><b>🎯 약점 집중 복습</b><span>틀린 문제만 모아 바로 다시 풀어요</span></div>' +
+      '<p class="weak-sum">아직 약한 문제 <b>' + n + '개</b> · 지금까지 해결한 약점 <b>' + wsN + '개</b></p>' +
+      '<div class="weak-btns">' +
+        '<button type="button" class="wbtn quiz" id="wrongRetry">🎯 약점만 다시 풀기<em>' + n + '</em></button>' +
+        '<button type="button" class="wbtn pdf" id="weakPdfBtn">🖨️ 약점 복습지 PDF (A4 2쪽)</button>' +
+      '</div></div>';
+    body.innerHTML = panel +
+      '<p style="margin:0 2px 10px;font-size:11.5px;color:var(--ink-3)">틀린 문제를 다시 읽고, 연결된 사건·도감 카드로 확인해 보세요.</p>' +
       S.wrong.map(function (w) {
         var ev = w.ev && BY_ID[w.ev];
-        return '<div class="wrongcard"><button type="button" class="x" data-wdel="' + esc(w.id) + '" aria-label="이 문제 지우기">✕</button>' +
+        if (!ev && !w.ev) ev = guessEventForText([w.q || '', w.explain || ''].join(' '));
+        var tries = w.tries || 1;
+        var dicts = ev ? relatedDictForEvent(ev, 3) : [];
+        return '<div class="wrongcard" data-wid="' + esc(w.id) + '">' +
+          '<button type="button" class="x" data-wdel="' + esc(w.id) + '" aria-label="이 문제 지우기">✕</button>' +
           '<div class="q">' + esc(w.q || '') + '</div>' +
           '<div class="m">내 답: <b>' + esc(w.chosen || '—') + '</b><br>정답: <i>' + esc(w.right || '—') + '</i>' +
-          (w.explain ? '<br>' + esc(w.explain) : '') +
-          (ev ? '<br><span style="color:var(--gold);font-weight:750">↳ ' + esc(ev.title) + '</span>' : '') +
-          '</div></div>';
+          (w.explain ? '<br>' + esc(w.explain) : '') + '</div>' +
+          '<div class="wcard-meta">' +
+            '<span class="wpill">' + tries + '번 틀림</span>' +
+            (ev ? '<button type="button" class="wlink ev" data-ev="' + esc(ev.id) + '">📖 ' + esc(ev.title) + ' 설명</button>' : '') +
+          '</div>' +
+          (dicts.length ? '<div class="wdict"><span>📚 관련 도감</span>' + dicts.map(function (d) {
+            return '<button type="button" class="wlink" data-dict="' + esc(d.id) + '">' + esc(d.name) + '</button>';
+          }).join('') + '</div>' : '') +
+          '</div>';
       }).join('') +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button type="button" class="btn ghost" id="wrongClear">오답노트 비우기</button>' +
-      '<button type="button" class="btn primary" id="wrongRetry">다시 풀기</button></div>';
+      '<button type="button" class="btn primary" id="wrongRetry2">🎯 약점만 다시 풀기</button></div>';
   }
 /* ══════════════════════════════════════════════════════════════
    🏛️ 역사 아지트 — 퀴즈 4종 + 흐름 애니메이션 (3/4)
@@ -1361,6 +1650,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   }
   function leavePlay() {
     stopSpeedTimer();
+    MC.mode = 'mc';
     var lobby = quizLobby(), play = quizPlay();
     if (play) { play.hidden = true; play.innerHTML = ''; }
     if (lobby) lobby.hidden = false;
@@ -1386,14 +1676,119 @@ button,input{font-family:inherit;letter-spacing:inherit}
   }
 
   /* ── 1. 4지선다 · 사료 ────────────────────────────────────── */
-  var MC = { list: [], i: 0, score: 0, answered: false, evId: '' };
+  var MC = { list: [], i: 0, score: 0, answered: false, evId: '', mode: 'mc', solvedNow: 0 };
+
+  /* ── v1.4: 약점 집중 복습 ─────────────────────────────────── */
+  function findQuizById(id) {
+    var hit = null;
+    ALL.forEach(function (e) { (e.quiz || []).forEach(function (q) { if (q.id === id) hit = { q: q, ev: e }; }); });
+    if (hit) return hit;
+    var sets = H.quizSets || {};
+    (sets.reason || []).forEach(function (q) { if (q.id === id) hit = { q: q, ev: null }; });
+    (sets.order || []).forEach(function (q) { if (q.id === id) hit = { q: q, ev: null }; });
+    return hit;
+  }
+
+  function orderToMC(q, doShuffle) {
+    var items = (q.items || []).slice().sort(function (a, b) { return a.year - b.year; });
+    var truth = items.map(function (it) { return it.t; });
+    var correct = truth.join(' → ');
+    var dis = [];
+    if (truth.length > 2) { var sw = truth.slice(); var t = sw[0]; sw[0] = sw[1]; sw[1] = t; dis.push(sw.join(' → ')); }
+    var rv = truth.slice().reverse().join(' → ');
+    if (rv !== correct && dis.indexOf(rv) < 0) dis.push(rv);
+    if (truth.length > 2) { var ro = truth.slice(1).concat(truth[0]).join(' → '); if (ro !== correct && dis.indexOf(ro) < 0) dis.push(ro); }
+    var extra = 0;
+    while (dis.length < 3 && truth.length > 1) {
+      extra++;
+      var sw2 = truth.slice();
+      var a = extra % sw2.length, b = (extra + 1) % sw2.length;
+      var tt = sw2[a]; sw2[a] = sw2[b]; sw2[b] = tt;
+      var s = sw2.join(' → ');
+      if (s !== correct && dis.indexOf(s) < 0) dis.push(s);
+      if (extra > 24) break;
+    }
+    var opts = [correct].concat(dis.slice(0, 3));
+    if (doShuffle) opts = shuffle(opts);
+    return {
+      id: q.id || ('od-' + q.title), type: 'order', level: q.level || S.level,
+      q: (q.title || '사건 순서 맞추기') + ' — 시간 순서대로 바른 것은?',
+      options: opts, a: opts.indexOf(correct), explain: q.explain || ('정답: ' + correct)
+    };
+  }
+
+  function lookupWrongQuestion(w) {
+    if (!w || !w.id) return null;
+    var raw = w.id, type = w.type || 'mc';
+    if (type === 'speed') {
+      var early = BY_ID[w.ev || ''], late = BY_ID[w.ev2 || ''];
+      if (!early || !late) {
+        var rest = raw.indexOf('sp-') === 0 ? raw.slice(3) : '';
+        ALL.forEach(function (e) {
+          if (rest.indexOf(e.id + '-') === 0) {
+            early = e;
+            var l = BY_ID[rest.slice(e.id.length + 1)];
+            if (l) late = l;
+          }
+        });
+      }
+      if (!early || !late) return null;
+      var sopts = shuffle([early.title, late.title]);
+      return {
+        q: { id: raw, type: 'speed', level: S.level, q: '두 사건 중 먼저 일어난 사건은?',
+          options: sopts, a: sopts.indexOf(early.title),
+          explain: w.explain || (early.title + '(' + early.yearText + ') → ' + late.title + '(' + late.yearText + ')') },
+        ev: early, weakId: raw
+      };
+    }
+    var qid = raw;
+    if (type === 'reason' && qid.indexOf('rz-') === 0) qid = qid.slice(3);
+    if (type === 'order' && qid.indexOf('od-') === 0) qid = qid.slice(3);
+    var found = findQuizById(qid);
+    if (!found) return null;
+    var q = found.q, ev = found.ev || (w.ev && BY_ID[w.ev]) || null;
+    if (!ev && type === 'reason') ev = guessEventForText([q.title || '', (q.clues || []).join(' '), (q.options || []).join(' '), q.explain || ''].join(' '));
+    if (q.type === 'order') return { q: orderToMC(q, true), ev: ev, weakId: w.id };
+    if (q.type === 'reason') {
+      return { q: { id: q.id, type: 'reason', level: q.level || S.level, q: q.title, clues: q.clues, options: q.options, a: q.a, explain: q.explain }, ev: ev, weakId: w.id };
+    }
+    return { q: q, ev: ev, weakId: w.id };
+  }
+
+  function buildWeakItems() {
+    var out = [], seen = {};
+    S.wrong.forEach(function (w) {
+      if (!w || !w.id || seen[w.id]) return;
+      var it = lookupWrongQuestion(w);
+      if (!it) return;
+      seen[w.id] = 1;
+      it.wrongId = w.id;
+      it.wrong = w;
+      out.push(it);
+    });
+    /* 4지선다형을 앞에, 2지선다(스피드)를 뒤에 */
+    out.sort(function (a, b) { return (a.q.options.length >= 4 ? 0 : 1) - (b.q.options.length >= 4 ? 0 : 1); });
+    return out;
+  }
+
+  function startWeakReview() {
+    var pool = buildWeakItems();
+    if (!pool.length) { toast('다시 풀 약점 문제를 찾지 못했어요'); return; }
+    MC.mode = 'weak';
+    MC.evId = '';
+    MC.list = pool.slice(0, 10);
+    MC.i = 0; MC.score = 0; MC.solvedNow = 0; MC.answered = false;
+    go('quiz', { keepQuiz: true });
+    renderMC();
+  }
 
   function startMC(eventId) {
+    MC.mode = 'mc';
     MC.evId = eventId || '';
     var pool = mcPool(S.level, eventId);
     if (!pool.length) { toast('이 난이도의 문제가 아직 없어요'); return; }
     MC.list = shuffle(pool).slice(0, eventId ? 8 : 10);
-    MC.i = 0; MC.score = 0; MC.answered = false;
+    MC.i = 0; MC.score = 0; MC.solvedNow = 0; MC.answered = false;
     go('quiz', { keepQuiz: true });
     renderMC();
   }
@@ -1402,15 +1797,19 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var item = MC.list[MC.i];
     if (!item) { renderMCResult(); return; }
     var q = item.q;
+    var isWeak = MC.mode === 'weak';
     var pct = Math.round((MC.i / MC.list.length) * 100);
     var html = '<div class="qcard">' +
-      '<div class="qtop"><span class="lvl">' + LV[q.level].emoji + ' ' + LV[q.level].label + '</span>' +
+      '<div class="qtop"><span class="lvl">' + (isWeak ? '🎯 약점 복습' : LV[q.level].emoji + ' ' + LV[q.level].label) + '</span>' +
       '<span class="cnt">' + (MC.i + 1) + ' / ' + MC.list.length + '</span></div>' +
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       (q.box ? '<div class="qbox"><p class="qq">“' + esc(q.box.quote) + '”</p><span class="src">— ' + esc(q.box.from) + '</span></div>' : '') +
+      (q.clues ? '<div class="exqclues">' + q.clues.map(function (c, k) {
+        return '<div class="c"><span class="no">' + (k + 1) + '</span><span>' + esc(c) + '</span></div>';
+      }).join('') + '</div>' : '') +
       '<p class="qtext">' + esc(q.q) + '</p>' +
       '<div class="opts" id="mcOpts">' + q.options.map(function (o, k) {
-        return '<button type="button" class="opt" data-k="' + k + '"><span class="k">' + LETTER[k] + '</span><span>' + esc(o) + '</span></button>';
+        return '<button type="button" class="opt" data-k="' + k + '"><span class="k">' + (LETTER[k] || (k + 1)) + '</span><span>' + esc(o) + '</span></button>';
       }).join('') + '</div>' +
       '<div class="explain" id="mcExplain" hidden></div>' +
       '<div class="qfoot"><button type="button" class="btn primary" id="mcNext" hidden>' +
@@ -1433,24 +1832,47 @@ button,input{font-family:inherit;letter-spacing:inherit}
     MC.answered = true;
     var item = MC.list[MC.i], q = item.q, ev = item.ev;
     var ok = k === q.a;
+    var isWeak = MC.mode === 'weak';
     $$('#mcOpts .opt').forEach(function (b) {
       var kk = parseInt(b.getAttribute('data-k'), 10);
       b.disabled = true;
       if (kk === q.a) b.classList.add('right');
       else if (kk === k) b.classList.add('wrong');
     });
-    if (ok) { MC.score++; markSolved(q.id); }
-    else {
-      addWrong({
-        id: q.id, type: q.type, q: q.q, ev: ev.id,
-        chosen: q.options[k], right: q.options[q.a], explain: q.explain
-      });
+    if (ok) {
+      MC.score++;
+      markSolved(q.id);
+      if (isWeak && item.wrongId) {
+        S.wrong = S.wrong.filter(function (w) { return w.id !== item.wrongId; });
+        S.weakSolved = (S.weakSolved || 0) + 1;
+        MC.solvedNow = (MC.solvedNow || 0) + 1;
+        save();
+        paintWrongBadge();
+      }
+    } else {
+      if (isWeak && item.wrongId) {
+        S.wrong.forEach(function (w) {
+          if (w.id === item.wrongId) {
+            w.tries = (w.tries || 1) + 1;
+            w.chosen = q.options[k];
+            w.right = q.options[q.a];
+            w.at = Date.now();
+          }
+        });
+        save();
+      } else {
+        addWrong({
+          id: q.id, type: q.type, q: q.q, ev: ev ? ev.id : '',
+          chosen: q.options[k], right: q.options[q.a], explain: q.explain
+        });
+      }
     }
     var ex = $('#mcExplain');
     if (ex) {
       ex.hidden = false;
-      ex.innerHTML = '<b>' + (ok ? '✅ 정답!' : '❌ 아쉬워요') + '</b> ' + esc(q.explain) +
-        (q.box ? '<br><span style="color:var(--ink-3)">사료: ' + esc(q.box.from) + '</span>' : '');
+      ex.innerHTML = '<b>' + (ok ? (isWeak ? '✅ 정답! 약점 하나 해결!' : '✅ 정답!') : '❌ 아쉬워요') + '</b> ' + esc(q.explain) +
+        (q.box ? '<br><span style="color:var(--ink-3)">사료: ' + esc(q.box.from) + '</span>' : '') +
+        relatedLinksHTML(ev);
     }
     var nx = $('#mcNext');
     if (nx) nx.hidden = false;
@@ -1461,15 +1883,24 @@ button,input{font-family:inherit;letter-spacing:inherit}
     var pct = n ? Math.round((MC.score / n) * 100) : 0;
     var best = Math.max(S.best.mc, pct);
     S.best.mc = best; S.streakBest = Math.max(S.streakBest, MC.score); save();
-    var msg = pct >= 90 ? '한능검 합격권 실력이에요!' : pct >= 70 ? '좋아요. 틀린 문제만 다시 보면 완벽!' : pct >= 40 ? '절반 넘게 왔어요. 오답노트부터 볼까요?' : '괜찮아요. 사건을 한 번 더 읽고 다시 도전!';
+    var isWeak = MC.mode === 'weak';
+    var msg = isWeak
+      ? (MC.solvedNow >= n ? '틀린 문제를 모두 해결했어요! 🎉' : MC.solvedNow > 0 ? '약점 ' + MC.solvedNow + '개를 해결했어요. 남은 약점은 오답노트에서 또 풀어요.' : '아직 약점이 남았어요. 해설의 사건·도감 카드를 읽고 다시 도전!')
+      : (pct >= 90 ? '한능검 합격권 실력이에요!' : pct >= 70 ? '좋아요. 틀린 문제만 다시 보면 완벽!' : pct >= 40 ? '절반 넘게 왔어요. 오답노트부터 볼까요?' : '괜찮아요. 사건을 한 번 더 읽고 다시 도전!');
     enterPlay('<div class="qcard"><div class="result">' +
       '<div class="big">' + MC.score + '<span style="font-size:20px;color:var(--ink-3)"> / ' + n + '</span></div>' +
-      '<h3>' + pct + '점</h3><p>' + msg + '</p>' +
-      '<div class="row"><button type="button" class="btn primary" id="mcAgain" style="max-width:150px">다시 풀기</button>' +
-      '<button type="button" class="btn ghost" id="mcToWrong" style="max-width:150px">오답노트</button></div>' +
-      '<p style="margin-top:14px;font-size:11.5px;color:var(--ink-3)">최고 기록 ' + best + '점</p>' +
+      '<h3>' + (isWeak ? (MC.solvedNow >= n ? '약점 해결 완료!' : MC.solvedNow + '개 약점 해결') : pct + '점') + '</h3><p>' + msg + '</p>' +
+      '<div class="row">' +
+        (isWeak && S.wrong.length
+          ? '<button type="button" class="btn primary" id="mcWeakAgain" style="max-width:170px">남은 약점 다시 풀기</button>'
+          : '<button type="button" class="btn primary" id="mcAgain" style="max-width:150px">다시 풀기</button>') +
+      '<button type="button" class="btn ghost" id="mcToWrong" style="max-width:150px">' + (isWeak ? '오답노트로' : '오답노트') + '</button></div>' +
+      (isWeak ? '' : '<p style="margin-top:14px;font-size:11.5px;color:var(--ink-3)">최고 기록 ' + best + '점</p>') +
       '</div></div>');
-    $('#mcAgain').addEventListener('click', function () { startMC(MC.evId); });
+    var again = $('#mcAgain');
+    if (again) again.addEventListener('click', function () { startMC(MC.evId); });
+    var wagain = $('#mcWeakAgain');
+    if (wagain) wagain.addEventListener('click', startWeakReview);
     $('#mcToWrong').addEventListener('click', function () { go('wrong'); });
     paintStats();
   }
@@ -1570,7 +2001,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     } else {
       SP.streak = 0;
       addWrong({
-        id: 'sp-' + q.early.id + '-' + q.late.id, type: 'speed', ev: q.early.id,
+        id: 'sp-' + q.early.id + '-' + q.late.id, type: 'speed', ev: q.early.id, ev2: q.late.id,
         q: '먼저 일어난 사건: ' + q.early.title + ' vs ' + q.late.title,
         chosen: pick < 0 ? '시간 초과' : (pick === 0 ? q.early.title : q.late.title),
         right: q.early.title,
@@ -1671,14 +2102,19 @@ button,input{font-family:inherit;letter-spacing:inherit}
       else if (kk === k) b.classList.add('wrong');
     });
     if (ok) { RZ.score++; markSolved('rz-' + q.id); }
-    else addWrong({
-      id: 'rz-' + q.id, type: 'reason', q: q.title,
-      chosen: q.options[k], right: q.options[q.a], explain: q.explain
-    });
+    else {
+      var rzEv = guessEventForText([q.title || '', (q.clues || []).join(' '), q.options.join(' '), q.explain || ''].join(' '));
+      addWrong({
+        id: 'rz-' + q.id, type: 'reason', q: q.title,
+        ev: rzEv ? rzEv.id : '',
+        chosen: q.options[k], right: q.options[q.a], explain: q.explain
+      });
+    }
     var ex = $('#rzExplain');
     if (ex) {
       ex.hidden = false;
-      ex.innerHTML = '<b>' + (ok ? '✅ 정답!' : '❌ 아쉬워요') + '</b> ' + esc(q.explain);
+      var rzEv2 = ok ? null : guessEventForText([q.title || '', (q.clues || []).join(' '), q.options.join(' '), q.explain || ''].join(' '));
+      ex.innerHTML = '<b>' + (ok ? '✅ 정답!' : '❌ 아쉬워요') + '</b> ' + esc(q.explain) + relatedLinksHTML(rzEv2);
     }
     var nx = $('#rzNext');
     if (nx) nx.hidden = false;
@@ -1824,6 +2260,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
   /* ── 퀴즈 로비 ───────────────────────────────────────────── */
   function renderQuizLobby() {
     stopSpeedTimer();
+    MC.mode = 'mc';
     var lobby = quizLobby(), play = quizPlay();
     if (play) { play.hidden = true; play.innerHTML = ''; }
     if (lobby) lobby.hidden = false;
@@ -1851,6 +2288,758 @@ button,input{font-family:inherit;letter-spacing:inherit}
         '<span class="go" aria-hidden="true">›</span></button>';
     }
   }
+/* ══════════════════════════════════════════════════════════════
+   🏛️ 역사 아지트 — v1.4: 오프라인 A4 시대 핵심 요약 · 확인 퀴즈 PDF (5/5)
+   · 외부 CDN·서버 전송 0 — 캔버스에 200dpi A4(1654×2339) 두 쪽을 그려
+     JPEG(DCTDecode)로 심은 2장짜리 PDF를 순수 JS로 조립한다.
+   · 1쪽: 이 시대 핵심 사건 요약(한국사·세계사 4+4) + 확인 문제 5개
+   · 2쪽: 정답과 해설 + 핵심 키워드 / 약점 복습 모드(오답노트 문제)
+   ══════════════════════════════════════════════════════════════ */
+
+var HISTPDF = (function () {
+  var PW = 1654, PH = 2339, PDF_W = 595.28, PDF_H = 841.89;
+  var PAPER = '#FFFDF8', INK = '#2B2A24', INK2 = '#6B6558', INK3 = '#9C9485',
+      NAVY = '#233550', NAVY_SOFT = '#EEF2F8', TERRA = '#AE5330', TERRA_SOFT = '#FBEEE7',
+      GOLD = '#A97C22', GOLD_SOFT = '#F8F0DC', GREEN = '#2C6A56', GREEN_SOFT = '#EAF5F0',
+      RED = '#A5382A', LINE = '#DCD2BC';
+  var F_BODY = '"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var F_TITLE = '"Jua","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var F_NUM = '"BlackHanSans","Pretendard",sans-serif';
+  var LETTERS = ['①', '②', '③', '④'];
+  var LV_NAME = { elem: '초등', mid: '중학', csat: '수능' };
+  var LV_COL = { elem: TERRA, mid: NAVY, csat: GOLD };
+  var last = null;
+
+  function newPage() {
+    var cv = document.createElement('canvas');
+    cv.width = PW; cv.height = PH;
+    var g = cv.getContext('2d');
+    g.fillStyle = PAPER; g.fillRect(0, 0, PW, PH);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    return { cv: cv, g: g };
+  }
+  function rr(g, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function fillRR(g, x, y, w, h, r, fill, stroke, lw) {
+    rr(g, x, y, w, h, r);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 2; g.stroke(); }
+  }
+  function setFont(g, weight, px, fam) { g.font = weight + ' ' + px + 'px ' + (fam || F_BODY); }
+  function wrap(g, text, maxW) {
+    var s = String(text || ''), lines = [], cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if (g.measureText(test).width > maxW && cur.length) {
+        if (/[.,!?)\]]/.test(ch)) { cur = test; continue; }
+        lines.push(cur.replace(/\s+$/, '')); cur = (ch === ' ' ? '' : ch);
+      } else cur = test;
+    }
+    if (cur.replace(/\s+$/, '') !== '') lines.push(cur.replace(/\s+$/, ''));
+    return lines.length ? lines : [''];
+  }
+  function drawBadge(g, x, y, size, num, fill, color) {
+    fillRR(g, x, y, size, size, Math.round(size * 0.28), fill, null, 0);
+    g.fillStyle = color || '#FFFFFF';
+    setFont(g, 800, Math.round(size * 0.52), F_BODY);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(String(num), x + size / 2, y + size / 2 + size * 0.045);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function tagW(g, text, sc) {
+    sc = sc || 1;
+    setFont(g, 800, Math.round(23 * sc), F_BODY);
+    return g.measureText(text).width + Math.round(28 * sc) + 12;
+  }
+  function drawTag(g, x, y, text, color, bg, sc) {
+    sc = sc || 1;
+    setFont(g, 800, Math.round(23 * sc), F_BODY);
+    var tw = g.measureText(text).width, w = tw + Math.round(28 * sc), th = Math.round(34 * sc);
+    fillRR(g, x, y, w, th, Math.round(th / 2), bg || '#F4EEDF', null, 0);
+    g.fillStyle = color || INK2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(text, x + Math.round(14 * sc), y + Math.round(18 * sc));
+    g.textBaseline = 'alphabetic';
+    return x + w + 12;
+  }
+  function drawPillRight(g, txt, y, bg) {
+    setFont(g, 800, 27, F_BODY);
+    var tw = g.measureText(txt).width, pw = tw + 54, px = 1564 - pw;
+    fillRR(g, px, y, pw, 56, 28, bg || NAVY, null, 0);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(txt, px + pw / 2, y + 29);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function yrShort(y) {
+    if (typeof y !== 'number') return '';
+    return y < 0 ? 'BC ' + Math.abs(y) : String(y);
+  }
+  function drawHeader(g, title, accent, meta, sub) {
+    g.fillStyle = GOLD; g.fillRect(90, 62, 1474, 10);
+    g.fillStyle = NAVY; g.fillRect(90, 62, 240, 10);
+    setFont(g, 800, 28, F_BODY); g.fillStyle = GOLD; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText('역사 아지트 — ' + sub, 90, 130);
+    setFont(g, 400, 70, F_TITLE); g.fillStyle = INK;
+    g.fillText(title, 90, 218);
+    drawPillRight(g, meta, 164, accent || NAVY);
+  }
+  function drawInfoBox(g, x, y, w, h, label, tail) {
+    fillRR(g, x, y, w, h, 15, '#FFFFFF', LINE, 2);
+    setFont(g, 800, 26, F_BODY); g.fillStyle = INK3; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(label, x + 22, y + h / 2 + 1);
+    if (tail) {
+      g.textAlign = 'right'; g.fillStyle = INK2;
+      g.fillText(tail, x + w - 22, y + h / 2 + 1);
+      g.textAlign = 'left';
+    }
+    g.textBaseline = 'alphabetic';
+  }
+  function drawFooter(g, pageNo, total, text) {
+    g.strokeStyle = LINE; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(90, 2262); g.lineTo(1564, 2262); g.stroke();
+    setFont(g, 700, 23, F_BODY); g.fillStyle = INK3; g.textAlign = 'left';
+    g.fillText(text, 90, 2300);
+    g.textAlign = 'right'; g.fillText(pageNo + ' / ' + total, 1564, 2300);
+    g.textAlign = 'left';
+  }
+  function drawSection(g, y, num, title, note) {
+    drawBadge(g, 90, y, 44, num, NAVY, '#FFFFFF');
+    setFont(g, 800, 34, F_BODY); g.fillStyle = INK; g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.fillText(title, 148, y + 24);
+    var tw = g.measureText(title).width;
+    if (note) {
+      setFont(g, 600, 22, F_BODY); g.fillStyle = INK3;
+      g.fillText(note, 148 + tw + 22, y + 25);
+    }
+    g.textBaseline = 'alphabetic';
+    return y + 58;
+  }
+  function drawEraSummary(g, y, kr, wd) {
+    setFont(g, 600, 27, F_BODY);
+    var kl = wrap(g, kr || '', 1310), wl = wrap(g, wd || '', 1310);
+    var h = 20 + kl.length * 36 + 10 + wl.length * 36 + 20;
+    fillRR(g, 90, y, 1474, h, 16, '#FFF9EC', LINE, 2);
+    var cy = y + 18;
+    [['한국사', TERRA, TERRA_SOFT, kl], ['세계사', NAVY, NAVY_SOFT, wl]].forEach(function (row) {
+      setFont(g, 800, 23, F_BODY);
+      var tw = g.measureText(row[0]).width + 26;
+      fillRR(g, 112, cy + 3, tw, 32, 16, row[2], null, 0);
+      g.fillStyle = row[1]; g.textBaseline = 'middle'; g.textAlign = 'left';
+      g.fillText(row[0], 125, cy + 20);
+      setFont(g, 600, 27, F_BODY); g.fillStyle = INK; g.textBaseline = 'alphabetic';
+      row[3].forEach(function (ln, i) { g.fillText(ln, 112 + tw + 14, cy + 26 + i * 36); });
+      cy += Math.max(36, row[3].length * 36) + 10;
+    });
+    g.textBaseline = 'alphabetic';
+    return y + h;
+  }
+
+  function drawCoreCol(g, x, y, w, head, color, soft, evs) {
+    fillRR(g, x, y, w, 48, 12, soft, null, 0);
+    setFont(g, 800, 26, F_BODY); g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(head + ' 핵심 사건', x + 16, y + 25);
+    g.textBaseline = 'alphabetic';
+    var cy = y + 64;
+    evs.forEach(function (ev) {
+      var yt = yrShort(ev.year);
+      setFont(g, 800, 23, F_BODY);
+      var yw = g.measureText(yt).width + 24;
+      fillRR(g, x, cy + 3, yw, 32, 9, soft, null, 0);
+      g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(yt, x + yw / 2, cy + 20);
+      setFont(g, 800, 32, F_BODY); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      var tlines = wrap(g, ev.title, w - yw - 16).slice(0, 2);
+      tlines.forEach(function (ln, i) { g.fillText(ln, x + yw + 10, cy + 30 + i * 38); });
+      cy += tlines.length * 38 + 14;
+      var point = (ev.levels && ev.levels.mid && ev.levels.mid.point) || ev.examPoint || '';
+      setFont(g, 600, 25, F_BODY); g.fillStyle = INK2;
+      var pl = wrap(g, point, w - 8).slice(0, 2);
+      pl.forEach(function (ln, i) { g.fillText(ln, x + 2, cy + 20 + i * 33); });
+      cy += pl.length * 33 + 22;
+    });
+    return cy;
+  }
+  function coreKeywordList(core, n) {
+    var seen = {}, out = [];
+    [].concat(core.kr || [], core.world || []).forEach(function (ev) {
+      (ev.keywords || []).forEach(function (k) {
+        if (!seen[k] && out.length < n) { seen[k] = 1; out.push(k); }
+      });
+    });
+    return out;
+  }
+
+  function measureQuestion(g, it, w, k) {
+    var q = it.q, h = Math.round(34 * k);
+    var txOff = Math.round(58 * k);
+    var lv = LV_NAME[q.level] || '';
+    if (lv) txOff += tagW(g, lv, k);
+    setFont(g, 800, Math.round(31 * k), F_BODY);
+    var ql = wrap(g, q.q, w - txOff - 10).length;
+    h += (ql - 1) * Math.round(40 * k) + Math.round(16 * k);
+    if (q.box) {
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      var bl = wrap(g, '“' + q.box.quote + '”  — ' + q.box.from, w - txOff - 28);
+      h += bl.length * Math.round(33 * k) + Math.round(20 * k) + Math.round(8 * k);
+    } else if (q.clues) {
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      q.clues.forEach(function (c, ci) {
+        var cl = wrap(g, (ci + 1) + '. ' + c, w - txOff - 44);
+        h += cl.length * Math.round(33 * k) + Math.round(2 * k);
+      });
+      h += Math.round(8 * k);
+    }
+    var nOpt = q.options.length, cols = nOpt > 2 ? 2 : 1, gapX = 18;
+    var cw = (w - txOff - Math.round(6 * k) - (cols > 1 ? gapX : 0)) / cols;
+    setFont(g, 600, Math.round(27 * k), F_BODY);
+    for (var r = 0; r * cols < nOpt; r++) {
+      var rowLines = 1;
+      for (var c = 0; c < cols; c++) {
+        var oi = r * cols + c;
+        if (oi >= nOpt) continue;
+        var ol = wrap(g, LETTERS[oi] + ' ' + q.options[oi], cw - 8);
+        if (ol.length > rowLines) rowLines = ol.length;
+      }
+      var rl = Math.min(rowLines, 3);
+      h += rl * Math.round(36 * k) + Math.round(6 * k);
+    }
+    return h + Math.round(24 * k);
+  }
+
+  function drawQuestion(g, x, y, w, it, idx, k) {
+    var q = it.q;
+    drawBadge(g, x, y + 2, Math.round(44 * k), idx + 1, NAVY, '#FFFFFF');
+    var tx = x + Math.round(58 * k);
+    var lv = LV_NAME[q.level] || '';
+    if (lv) tx = drawTag(g, tx, y + 4, lv, LV_COL[q.level] || INK2, '#F4EEDF', k);
+    setFont(g, 800, Math.round(31 * k), F_BODY); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    var qlines = wrap(g, q.q, w - (tx - x) - 10);
+    var cy = y + Math.round(34 * k);
+    qlines.forEach(function (ln, i) { g.fillText(ln, tx, cy + i * Math.round(40 * k)); });
+    cy += (qlines.length - 1) * Math.round(40 * k) + Math.round(16 * k);
+    if (q.box) {
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      var bl = wrap(g, '“' + q.box.quote + '”  — ' + q.box.from, w - (tx - x) - 28);
+      var bh = bl.length * Math.round(33 * k) + Math.round(20 * k);
+      fillRR(g, tx, cy, w - (tx - x) - 4, bh, Math.round(10 * k), GOLD_SOFT, null, 0);
+      g.fillStyle = INK2;
+      bl.forEach(function (ln, i) { g.fillText(ln, tx + Math.round(14 * k), cy + Math.round(26 * k) + i * Math.round(33 * k)); });
+      cy += bh + Math.round(8 * k);
+    } else if (q.clues) {
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      q.clues.forEach(function (c, ci) {
+        var cl = wrap(g, (ci + 1) + '. ' + c, w - (tx - x) - 44);
+        g.fillStyle = INK2;
+        cl.forEach(function (ln, i) { g.fillText(ln, tx + Math.round(16 * k), cy + Math.round(26 * k) + i * Math.round(33 * k)); });
+        cy += cl.length * Math.round(33 * k) + Math.round(2 * k);
+      });
+      cy += Math.round(8 * k);
+    }
+    var nOpt = q.options.length, cols = nOpt > 2 ? 2 : 1, gapX = 18;
+    var cw = (w - (tx - x) - Math.round(6 * k) - (cols > 1 ? gapX : 0)) / cols;
+    setFont(g, 600, Math.round(27 * k), F_BODY);
+    for (var r = 0; r * cols < nOpt; r++) {
+      var rowLines = 1;
+      for (var c = 0; c < cols; c++) {
+        var oi = r * cols + c;
+        if (oi >= nOpt) continue;
+        var ol = wrap(g, LETTERS[oi] + ' ' + q.options[oi], cw - 8);
+        if (ol.length > rowLines) rowLines = ol.length;
+      }
+      var rl = Math.min(rowLines, 3);
+      for (var c2 = 0; c2 < cols; c2++) {
+        var oi2 = r * cols + c2;
+        if (oi2 >= nOpt) continue;
+        var ox = tx + c2 * (cw + gapX);
+        var ol2 = wrap(g, LETTERS[oi2] + ' ' + q.options[oi2], cw - 8).slice(0, 3);
+        g.fillStyle = INK;
+        ol2.forEach(function (ln, li) { g.fillText(ln, ox, cy + Math.round(29 * k) + li * Math.round(36 * k)); });
+      }
+      cy += rl * Math.round(36 * k) + Math.round(6 * k);
+    }
+    return cy + Math.round(24 * k);
+  }
+
+  function fitK(fn, avail, kMin, kMax) {
+    var k = 1, total = fn(k);
+    if (total <= avail) {
+      while (k + 0.04 <= kMax && fn(k + 0.04) <= avail) k += 0.04;
+    } else {
+      while (k - 0.03 >= kMin && total > avail) { k -= 0.03; total = fn(k); }
+    }
+    return Math.round(k * 100) / 100;
+  }
+  function drawWriteBox(g, y, h, title, subtitle, lineN) {
+    fillRR(g, 94, y, 1470, h, 16, '#FFF9EC', LINE, 2);
+    setFont(g, 400, 32, F_TITLE); g.fillStyle = INK;
+    g.fillText(title, 120, y + 46);
+    setFont(g, 600, 22, F_BODY); g.fillStyle = INK3;
+    g.fillText(subtitle, 120, y + 80);
+    g.strokeStyle = LINE; g.lineWidth = 2;
+    var top = y + 112, step = Math.max(28, Math.min(36, (h - 130) / Math.max(1, lineN)));
+    for (var i = 0; i < lineN; i++) {
+      var ly = Math.min(y + h - 14, top + i * step);
+      g.beginPath(); g.moveTo(120, ly); g.lineTo(1538, ly); g.stroke();
+    }
+  }
+
+  /* ── 1쪽: 시대 핵심 요약 + 확인 문제 ───────────────────────── */
+  function buildEraFront(era, core, items) {
+    var p = newPage(), g = p.g;
+    var sum = (H.eraSummaries || {})[era.key] || {};
+    var label = era.short || era.label;
+    drawHeader(g, era.label + ' 핵심 요약', TERRA, label + ' · 핵심 ' + (core.kr.length + core.world.length) + ' · 문제 ' + items.length, '시대 핵심 요약 · 확인 퀴즈');
+    var y = 256;
+    drawInfoBox(g, 90, y, 450, 70, '이름', '');
+    drawInfoBox(g, 556, y, 560, 70, '날짜', '');
+    drawInfoBox(g, 1132, y, 432, 70, '맞힌 문제', '/ ' + items.length);
+    y += 70 + 16;
+    y = drawEraSummary(g, y, sum.kr, sum.world) + 14;
+    y = drawSection(g, y, 1, '이 시대 핵심 사건', '한국사와 세계사를 나란히 놓고 읽어 보세요') + 2;
+    var y1 = drawCoreCol(g, 90, y, 720, '한국사', TERRA, TERRA_SOFT, core.kr);
+    var y2 = drawCoreCol(g, 844, y, 720, '세계사', NAVY, NAVY_SOFT, core.world);
+    y = Math.max(y1, y2) + 12;
+    y = drawSection(g, y, 2, '확인 문제', '보기에서 알맞은 것을 골라 번호에 동그라미 하세요') + 2;
+    var bottom = 2228;
+    var k = fitK(function (kk) {
+      var total = 0;
+      items.forEach(function (it) { total += measureQuestion(g, it, 1474, kk); });
+      return total;
+    }, bottom - y, 0.78, 1.26);
+    items.forEach(function (it, i) { y = drawQuestion(g, 90, y, 1474, it, i, k); });
+    if (y + 180 < bottom) {
+      drawWriteBox(g, Math.min(y + 14, bottom - 170), 156, '오늘의 오답 메모', '틀린 문제 번호와 까닭을 한 줄로 적어 두세요.', 2);
+    }
+    drawFooter(g, 1, 2, '역사 아지트 — 시대 핵심 요약 · 확인 퀴즈');
+    return p;
+  }
+
+  /* ── 2쪽: 정답과 해설 ──────────────────────────────────────── */
+  function buildEraBack(era, core, items) {
+    var p = newPage(), g = p.g;
+    var label = era.short || era.label;
+    drawHeader(g, '정답과 해설', GREEN, label + ' · 정답과 해설', '시대 핵심 요약 · 확인 퀴즈');
+    var y = 256;
+    drawInfoBox(g, 90, y, 660, 70, '맞힌 문제', '/ ' + items.length);
+    fillRR(g, 766, y, 798, 70, 15, GREEN_SOFT, 'rgba(44,106,86,.28)', 2);
+    setFont(g, 700, 24, F_BODY); g.fillStyle = GREEN; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('틀린 문제는 해설을 읽고 한 번 더 풀어 보세요.', 792, y + 36);
+    g.textBaseline = 'alphabetic';
+    y += 70 + 20;
+    function totalH(kk) {
+      var h = 0;
+      items.forEach(function (it) {
+        var q = it.q;
+        setFont(g, 800, Math.round(27 * kk), F_BODY); var ql = wrap(g, q.q, 1360).length;
+        setFont(g, 700, Math.round(27 * kk), F_BODY); var al = wrap(g, '정답  ' + LETTERS[q.a] + ' ' + q.options[q.a], 1360).length;
+        setFont(g, 600, Math.round(25 * kk), F_BODY); var el = wrap(g, '해설  ' + (q.explain || ''), 1360).length;
+        h += Math.round(50 * kk) + (ql + al + el) * Math.round(35 * kk) + Math.round(22 * kk) + Math.round(14 * kk);
+      });
+      return h;
+    }
+    var k = fitK(totalH, 2040 - y, 0.78, 1.5);
+    items.forEach(function (it, idx) {
+      var q = it.q;
+      drawBadge(g, 94, y, Math.round(46 * k), idx + 1, GREEN, '#FFFFFF');
+      var lx = 94 + Math.round(58 * k);
+      var lv = LV_NAME[q.level] || '';
+      if (lv) lx = drawTag(g, lx, y + 6, lv, LV_COL[q.level] || INK2, '#F4EEDF', k);
+      if (it.ev) {
+        setFont(g, 700, Math.round(22 * Math.min(k, 1.3)), F_BODY); g.fillStyle = GOLD;
+        g.fillText('관련 사건 · ' + it.ev.title, lx + 2, y + Math.round(6 + 24 * k));
+      }
+      y += Math.round(50 * k);
+      setFont(g, 800, Math.round(27 * k), F_BODY); g.fillStyle = INK;
+      wrap(g, q.q, 1360).forEach(function (ln) { g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k); });
+      setFont(g, 700, Math.round(27 * k), F_BODY); g.fillStyle = GREEN;
+      wrap(g, '정답  ' + LETTERS[q.a] + ' ' + q.options[q.a], 1360).forEach(function (ln) { g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k); });
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      wrap(g, '해설  ' + (q.explain || ''), 1360).forEach(function (ln, li) {
+        g.fillStyle = li === 0 ? INK : INK2;
+        g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k);
+      });
+      y += Math.round(22 * k);
+      if (idx < items.length - 1) {
+        g.save(); g.setLineDash([8, 8]); g.strokeStyle = LINE; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(94, y); g.lineTo(1564, y); g.stroke(); g.restore();
+        y += Math.round(14 * k);
+      }
+    });
+    var kws = coreKeywordList(core, 16);
+    if (kws.length && y + 118 < 1890) {
+      var ky = y + 12;
+      var kh = kws.length ? Math.min(104, 1890 - ky) : 0;
+      fillRR(g, 94, ky, 1470, kh, 16, GOLD_SOFT, 'rgba(169,124,34,.3)', 2);
+      setFont(g, 800, 24, F_BODY); g.fillStyle = GOLD;
+      g.fillText('이 시대 핵심 키워드', 118, ky + 34);
+      setFont(g, 700, 23, F_BODY); g.fillStyle = INK2;
+      wrap(g, kws.join('  ·  '), 1400).slice(0, 2).forEach(function (ln, i) { g.fillText(ln, 118, ky + 67 + i * 30); });
+    }
+    drawWriteBox(g, 2048, 170, '틀린 문제 다시 풀기', '1쪽에서 틀린 문제를 해설 없이 한 번 더 풀어 보세요.', 2);
+    drawFooter(g, 2, 2, '역사 아지트 — 시대 핵심 요약 · 확인 퀴즈');
+    return p;
+  }
+
+  /* ── 약점 복습 모드 (오답노트 문제) ───────────────────────── */
+  function buildWeakFront(items) {
+    var p = newPage(), g = p.g;
+    drawHeader(g, '약점 집중 복습', TERRA, '오답노트 · 약점 문제 ' + items.length, '오답노트 약점 복습지');
+    var y = 256;
+    drawInfoBox(g, 90, y, 450, 70, '이름', '');
+    drawInfoBox(g, 556, y, 560, 70, '날짜', '');
+    drawInfoBox(g, 1132, y, 432, 70, '맞힌 문제', '/ ' + items.length);
+    y += 70 + 16;
+    fillRR(g, 90, y, 1474, 86, 16, '#FFF9EC', LINE, 2);
+    setFont(g, 600, 25, F_BODY); g.fillStyle = INK2; g.textBaseline = 'middle';
+    g.fillText('오답노트에 모인 틀린 문제예요. 종이에서 다시 풀고 2쪽 정답·해설로 채점해 보세요.', 116, y + 44);
+    g.textBaseline = 'alphabetic';
+    y += 86 + 16;
+    y = drawSection(g, y, 1, '약점 다시 풀기', '틀린 문제만 모아 다시 풀어요') + 2;
+    var bottom = 2228;
+    var k = fitK(function (kk) {
+      var total = 0;
+      items.forEach(function (it) { total += measureQuestion(g, it, 1474, kk); });
+      return total;
+    }, 2010 - y, 0.78, 1.6);
+    items.forEach(function (it, i) { y = drawQuestion(g, 90, y, 1474, it, i, k); });
+    drawWriteBox(g, 2030, 188, '이번에 틀린 까닭 적기', '왜 틀렸는지, 무엇을 기억하면 되는지 한 줄로 적어 보세요.', 2);
+    drawFooter(g, 1, 2, '역사 아지트 — 약점 집중 복습');
+    return p;
+  }
+  function buildWeakBack(items) {
+    var p = newPage(), g = p.g;
+    drawHeader(g, '정답과 해설', GREEN, '약점 복습 · 정답과 해설', '오답노트 약점 복습지');
+    var y = 256;
+    drawInfoBox(g, 90, y, 660, 70, '맞힌 문제', '/ ' + items.length);
+    fillRR(g, 766, y, 798, 70, 15, GREEN_SOFT, 'rgba(44,106,86,.28)', 2);
+    setFont(g, 700, 24, F_BODY); g.fillStyle = GREEN; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('내가 고른 답과 해설을 비교해 보세요.', 792, y + 36);
+    g.textBaseline = 'alphabetic';
+    y += 70 + 20;
+    function totalH(kk) {
+      var h = 0;
+      items.forEach(function (it) {
+        var q = it.q;
+        setFont(g, 800, Math.round(27 * kk), F_BODY); var ql = wrap(g, q.q, 1360).length;
+        setFont(g, 700, Math.round(27 * kk), F_BODY); var al = wrap(g, '정답  ' + LETTERS[q.a] + ' ' + q.options[q.a], 1360).length;
+        var ml = 0;
+        if (it.wrong && it.wrong.chosen) { setFont(g, 700, Math.round(25 * kk), F_BODY); ml = wrap(g, '내 답  ' + it.wrong.chosen, 1360).length; }
+        setFont(g, 600, Math.round(25 * kk), F_BODY); var el = wrap(g, '해설  ' + (q.explain || ''), 1360).length;
+        h += Math.round(50 * kk) + (ql + al + el) * Math.round(35 * kk) + ml * Math.round(34 * kk) + Math.round(22 * kk) + Math.round(14 * kk);
+      });
+      return h;
+    }
+    var k = fitK(totalH, 2040 - y, 0.78, 1.55);
+    items.forEach(function (it, idx) {
+      var q = it.q;
+      drawBadge(g, 94, y, Math.round(46 * k), idx + 1, GREEN, '#FFFFFF');
+      var lx = 94 + Math.round(58 * k);
+      var lv = LV_NAME[q.level] || '';
+      if (lv) lx = drawTag(g, lx, y + 6, lv, LV_COL[q.level] || INK2, '#F4EEDF', k);
+      if (it.ev) { setFont(g, 700, Math.round(22 * Math.min(k, 1.3)), F_BODY); g.fillStyle = GOLD; g.fillText('관련 사건 · ' + it.ev.title, lx + 2, y + Math.round(6 + 24 * k)); }
+      y += Math.round(50 * k);
+      setFont(g, 800, Math.round(27 * k), F_BODY); g.fillStyle = INK;
+      wrap(g, q.q, 1360).forEach(function (ln) { g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k); });
+      if (it.wrong && it.wrong.chosen) {
+        setFont(g, 700, Math.round(25 * k), F_BODY); g.fillStyle = RED;
+        wrap(g, '내 답  ' + it.wrong.chosen, 1360).forEach(function (ln) { g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(34 * k); });
+      }
+      setFont(g, 700, Math.round(27 * k), F_BODY); g.fillStyle = GREEN;
+      wrap(g, '정답  ' + LETTERS[q.a] + ' ' + q.options[q.a], 1360).forEach(function (ln) { g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k); });
+      setFont(g, 600, Math.round(25 * k), F_BODY);
+      wrap(g, '해설  ' + (q.explain || ''), 1360).forEach(function (ln, li) {
+        g.fillStyle = li === 0 ? INK : INK2;
+        g.fillText(ln, 94, y + Math.round(26 * k)); y += Math.round(35 * k);
+      });
+      y += Math.round(22 * k);
+      if (idx < items.length - 1) {
+        g.save(); g.setLineDash([8, 8]); g.strokeStyle = LINE; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(94, y); g.lineTo(1564, y); g.stroke(); g.restore();
+        y += Math.round(14 * k);
+      }
+    });
+    drawWriteBox(g, 2048, 170, '틀린 문제 다시 써 보기', '1쪽에서 틀린 문제의 정답과 이유를 한 줄로 적어 보세요.', 2);
+    drawFooter(g, 2, 2, '역사 아지트 — 약점 집중 복습');
+    return p;
+  }
+
+  /* ── 문제 뽑기 ─────────────────────────────────────────────── */
+  function eraQuestions(core) {
+    var seq = [], kmax = Math.max(core.kr.length, core.world.length);
+    for (var i = 0; i < kmax; i++) {
+      if (core.kr[i]) seq.push(core.kr[i]);
+      if (core.world[i]) seq.push(core.world[i]);
+    }
+    var levels = ['elem', 'mid', 'elem', 'csat', 'mid'], out = [];
+    for (var j = 0; j < 5 && seq.length; j++) {
+      var ev = seq[j % seq.length];
+      var qz = (ev.quiz || []).filter(function (q) { return q.type !== 'order' && q.options && q.options.length >= 2; });
+      if (!qz.length) continue;
+      var lv = levels[j], q = null;
+      for (var z = 0; z < qz.length; z++) if (qz[z].level === lv) { q = qz[z]; break; }
+      if (!q) q = qz[0];
+      out.push({ q: q, ev: ev });
+    }
+    return out;
+  }
+  function weakPdfItems() {
+    var ws = buildWeakItems().slice(0, 5);
+    return ws.map(function (it) { return { q: it.q, ev: it.ev || null, wrong: it.wrong || null }; });
+  }
+  function stamp() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return '' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
+  }
+  function fileName(saved, label) {
+    var clean = String(label || '').replace(/[\\/:*?"<>|\s]/g, '');
+    if (saved) return '역사아지트_약점복습_' + stamp() + '.pdf';
+    return '역사아지트_시대요약_' + clean + '_' + stamp() + '.pdf';
+  }
+
+  /* ── PDF 바이트 조립 (순수 JS · 외부 전송 0) ───────────────── */
+  function dataUrlToBytes(dataUrl) {
+    var i = dataUrl.indexOf(',') + 1, bin = atob(dataUrl.slice(i)), n = bin.length, u = new Uint8Array(n);
+    for (var k = 0; k < n; k++) u[k] = bin.charCodeAt(k);
+    return u;
+  }
+  function pdfFromJpegs(jpegs) {
+    var n = jpegs.length, parts = [], offsets = [], len = 0, i;
+    function addStr(s) { var u = new Uint8Array(s.length); for (var j = 0; j < s.length; j++) u[j] = s.charCodeAt(j) & 255; parts.push(u); len += u.length; }
+    function addBytes(u) { parts.push(u); len += u.length; }
+    function objStr(id, body) { offsets[id] = len; addStr(id + ' 0 obj\n' + body + '\nendobj\n'); }
+    addStr('%PDF-1.4\n');
+    objStr(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    var pageIds = [], imgIds = [], cntIds = [];
+    for (i = 0; i < n; i++) { pageIds.push(3 + i); imgIds.push(3 + n + i); cntIds.push(3 + 2 * n + i); }
+    objStr(2, '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>');
+    for (i = 0; i < n; i++) {
+      objStr(pageIds[i], '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_W + ' ' + PDF_H + '] /Resources << /XObject << /Im0 ' + imgIds[i] + ' 0 R >> >> /Contents ' + cntIds[i] + ' 0 R >>');
+    }
+    for (i = 0; i < n; i++) {
+      var jp = jpegs[i];
+      offsets[imgIds[i]] = len;
+      addStr(imgIds[i] + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + PW + ' /Height ' + PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jp.length + ' >>\nstream\n');
+      addBytes(jp);
+      addStr('\nendstream\nendobj\n');
+    }
+    for (i = 0; i < n; i++) {
+      var cs = 'q ' + PDF_W + ' 0 0 ' + PDF_H + ' 0 0 cm /Im0 Do Q\n';
+      objStr(cntIds[i], '<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream');
+    }
+    var maxId = 3 + 3 * n - 1, xref = len;
+    addStr('xref\n0 ' + (maxId + 1) + '\n0000000000 65535 f \n');
+    for (i = 1; i <= maxId; i++) addStr(('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n');
+    addStr('trailer\n<< /Size ' + (maxId + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    var out = new Uint8Array(len), pos = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], pos); pos += parts[i].length; }
+    return out;
+  }
+  function canvasesToPdf(cvs) {
+    var jps = [], i;
+    for (i = 0; i < cvs.length; i++) jps.push(dataUrlToBytes(cvs[i].toDataURL('image/jpeg', 0.9)));
+    return pdfFromJpegs(jps);
+  }
+  function b64(bytes) {
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+
+  function build(pick) {
+    pick = pick || '';
+    var isWeak = pick === 'weak';
+    var era = null, core = null, items = null, label = '';
+    if (isWeak) {
+      items = weakPdfItems();
+      if (!items.length) return null;
+      label = '약점 집중';
+    } else {
+      for (var e = 0; e < ERAS.length; e++) if (ERAS[e].key === pick) era = ERAS[e];
+      if (!era) return null;
+      var C = (H.pdfCore || {})[pick] || { kr: [], world: [] };
+      core = {
+        kr: (C.kr || []).map(function (id) { return BY_ID[id]; }).filter(Boolean),
+        world: (C.world || []).map(function (id) { return BY_ID[id]; }).filter(Boolean)
+      };
+      if (!core.kr.length && !core.world.length) return null;
+      items = eraQuestions(core);
+      if (!items.length) return null;
+      label = era.short || era.label;
+    }
+    var p1 = isWeak ? buildWeakFront(items) : buildEraFront(era, core, items);
+    var p2 = isWeak ? buildWeakBack(items) : buildEraBack(era, core, items);
+    var cvs = [p1.cv, p2.cv];
+    var bytes = canvasesToPdf(cvs);
+    last = {
+      bytes: bytes, canvases: cvs, filename: fileName(isWeak, label), pages: 2,
+      items: items.length, mode: pick, label: label, coreN: core ? core.kr.length + core.world.length : 0
+    };
+    return last;
+  }
+  function warm() {
+    try {
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('400 64px Jua', '역사 아지트');
+        document.fonts.load('800 30px Pretendard', '역사 아지트');
+        document.fonts.load('600 28px Pretendard', '역사 아지트');
+        document.fonts.load('400 40px BlackHanSans', '2026');
+      }
+    } catch (e) {}
+  }
+  function downloadBytes(bytes, filename) {
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e) {} }, 30000);
+      return { ok: true, via: 'download' };
+    } catch (e) { return { ok: false, via: 'download', error: String(e) }; }
+  }
+  function canShare() {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.canShare) return false;
+      var b = new Blob(['%PDF-1.4'], { type: 'application/pdf' });
+      var f = new File([b], 'test.pdf', { type: 'application/pdf' });
+      return !!navigator.canShare({ files: [f] });
+    } catch (e) { return false; }
+  }
+  function shareBytes(bytes, filename) {
+    try {
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var file = new File([blob], filename, { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: filename }).then(function () { return { ok: true, via: 'share' }; }, function () { return downloadBytes(bytes, filename); });
+      }
+    } catch (e) {}
+    return downloadBytes(bytes, filename);
+  }
+  return {
+    build: build, warm: warm, canShare: canShare,
+    downloadLast: function () { return last ? downloadBytes(last.bytes, last.filename) : { ok: false }; },
+    shareLast: function () { return last ? shareBytes(last.bytes, last.filename) : { ok: false }; },
+    hasLast: function () { return !!last; },
+    lastB64: function () { return last ? b64(last.bytes) : ''; },
+    lastPagePng: function (i) { return (last && last.canvases && last.canvases[i]) ? last.canvases[i].toDataURL('image/png') : ''; },
+    meta: function () { return last ? { filename: last.filename, pages: last.pages, items: last.items, mode: last.mode, label: last.label, coreN: last.coreN, len: last.bytes.length } : null; }
+  };
+})();
+
+/* ── v1.4: PDF 선택·완성 창 ─────────────────────────────────── */
+var pdfPick = '';
+function pdfOpenState() {
+  var a = $('#pdfModal'), b = $('#pdfDoneModal');
+  return !!((a && !a.hidden) || (b && !b.hidden));
+}
+function pdfEraDefault() {
+  try {
+    var t = todayPick();
+    if (t && t.ev && t.ev.eraKey) return t.ev.eraKey;
+  } catch (e) {}
+  return 'b1';
+}
+function pdfWeakOpts() {
+  try { return buildWeakItems().slice(0, 5); } catch (e) { return []; }
+}
+function paintPdfOpts() {
+  var box = $('#pdfEraOpts');
+  if (!box) return;
+  var opts = ERAS.map(function (e) {
+    var n = ALL.filter(function (x) { return x.eraKey === e.key; }).length;
+    return { key: e.key, label: (e.short || e.label) + ' ' + n };
+  });
+  var wn = pdfWeakOpts().length;
+  if (wn) opts.push({ key: 'weak', label: '🎯 약점 문제 ' + wn });
+  var ok = false;
+  opts.forEach(function (o) { if (o.key === pdfPick) ok = true; });
+  if (!ok) pdfPick = pdfEraDefault();
+  if (pdfPick === 'weak' && !wn) pdfPick = pdfEraDefault();
+  box.innerHTML = opts.map(function (o) {
+    return '<button type="button" class="chip" data-pdf-pick="' + o.key + '" aria-pressed="' +
+      (o.key === pdfPick ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+  }).join('');
+}
+function paintPdfNote() {
+  var note = $('#pdfNote');
+  if (!note) return;
+  if (pdfPick === 'weak') {
+    var wn = pdfWeakOpts().length;
+    note.innerHTML = '오답노트의 약점 문제 <b>' + wn + '개</b>로 만든 복습지예요. 내가 고른 답과 해설이 2쪽에 함께 실려요.';
+    return;
+  }
+  var lab = '';
+  for (var i = 0; i < ERAS.length; i++) if (ERAS[i].key === pdfPick) lab = ERAS[i].label;
+  note.innerHTML = '<b>' + esc(lab) + '</b>의 핵심 사건 8개(한국사 4 · 세계사 4)와 확인 문제 5개를 <b>A4 2쪽</b>으로 만들어요. 1쪽은 핵심 요약 + 문제, 2쪽은 정답과 해설이에요.';
+}
+function openPdfModal(pick) {
+  HISTPDF.warm();
+  if (pick) pdfPick = pick;
+  else if (!pdfPick) pdfPick = pdfEraDefault();
+  paintPdfOpts();
+  paintPdfNote();
+  var m = $('#pdfModal');
+  if (m) m.hidden = false;
+  __navSync();
+}
+function closePdfModal() {
+  var m = $('#pdfModal');
+  if (m && !m.hidden) { m.hidden = true; __navSync(); }
+}
+function closePdfDone() {
+  var m = $('#pdfDoneModal');
+  if (m && !m.hidden) { m.hidden = true; __navSync(); }
+}
+function showPdfDone(r) {
+  var nm = $('#pdfDoneName');
+  if (nm) nm.textContent = r.filename;
+  var meta = $('#pdfDoneMeta');
+  if (meta) meta.textContent = 'A4 · 2쪽 (요약·문제 1 + 정답·해설 1) · ' + r.items + '문제 · ' + Math.max(1, Math.round(r.bytes.length / 1024)) + 'KB';
+  var note = $('#pdfDoneNote');
+  if (note) note.textContent = r.label + ' — 1쪽 문제를 종이에서 풀고, 2쪽 정답·해설로 채점해요.';
+  var sb = $('#pdfShareBtn');
+  if (sb) sb.hidden = !HISTPDF.canShare();
+  var modal = $('#pdfModal');
+  if (modal) modal.hidden = true;
+  var dm = $('#pdfDoneModal');
+  if (dm) dm.hidden = false;
+  __navSync();
+}
+function bindPdfUi() {
+  var bd = $('#pdfModalBd'), cancel = $('#pdfCancel'), bd2 = $('#pdfDoneBd'), doneClose = $('#pdfDoneClose');
+  if (bd) bd.addEventListener('click', closePdfModal);
+  if (cancel) cancel.addEventListener('click', closePdfModal);
+  if (bd2) bd2.addEventListener('click', closePdfDone);
+  if (doneClose) doneClose.addEventListener('click', closePdfDone);
+  var goBtn = $('#pdfGo');
+  if (goBtn) goBtn.addEventListener('click', function () {
+    function run() {
+      var r = HISTPDF.build(pdfPick);
+      goBtn.disabled = false;
+      if (!r) { toast('만들 내용을 찾지 못했어요'); return; }
+      showPdfDone(r);
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.load) {
+      goBtn.disabled = true;
+      Promise.all([
+        document.fonts.load('400 64px Jua', '역사 아지트'),
+        document.fonts.load('800 30px Pretendard', '역사 아지트'),
+        document.fonts.load('600 28px Pretendard', '역사 아지트'),
+        document.fonts.load('400 40px BlackHanSans', '2026')
+      ]).then(function () { setTimeout(run, 40); }, function () { run(); });
+    } else run();
+  });
+  var save = $('#pdfSaveBtn');
+  if (save) save.addEventListener('click', function () { HISTPDF.downloadLast(); });
+  var share = $('#pdfShareBtn');
+  if (share) share.addEventListener('click', function () { HISTPDF.shareLast(); });
+}
 /* ══════════════════════════════════════════════════════════════
    🏛️ 역사 아지트 — 흐름 애니메이션 · 이벤트 연결 · 시작 (4/4)
    ══════════════════════════════════════════════════════════════ */
@@ -2066,6 +3255,50 @@ button,input{font-family:inherit;letter-spacing:inherit}
     if (!t || !t.closest) return;
     var b;
 
+    b = t.closest('[data-compare]');
+    if (b) { ev.preventDefault(); compareSheet(b.getAttribute('data-compare')); return; }
+
+    b = t.closest('[data-compare-explore]');
+    if (b) {
+      ev.preventDefault();
+      var ck = b.getAttribute('data-compare-explore');
+      closeSheet(true);
+      exEra = ck;
+      go('explore');
+      return;
+    }
+
+    b = t.closest('[data-pdf-era]');
+    if (b) {
+      ev.preventDefault();
+      var pe = b.getAttribute('data-pdf-era');
+      closeSheet(true);
+      openPdfModal(pe);
+      return;
+    }
+
+    b = t.closest('[data-pdf-open]');
+    if (b) {
+      ev.preventDefault();
+      openPdfModal(b.getAttribute('data-pdf-mode') || '');
+      return;
+    }
+
+    b = t.closest('[data-pdf-pick]');
+    if (b) {
+      ev.preventDefault();
+      pdfPick = b.getAttribute('data-pdf-pick');
+      paintPdfOpts();
+      paintPdfNote();
+      return;
+    }
+
+    if (t.closest('#sheetBack')) {
+      ev.preventDefault();
+      closeSheet();
+      return;
+    }
+
     b = t.closest('[data-ev]');
     if (b) { ev.preventDefault(); openEventById(b.getAttribute('data-ev')); return; }
 
@@ -2161,22 +3394,21 @@ button,input{font-family:inherit;letter-spacing:inherit}
 
     if (t.closest('#wrongClear')) {
       ev.preventDefault();
-      S.wrong = []; save(); renderWrong(); paintWrongBadge(); toast('오답노트를 비웠어요');
+      S.wrong = [];
+      save();
+      renderWrong();
+      paintWrongBadge();
+      toast('오답노트를 비웠어요');
       return;
     }
-    if (t.closest('#wrongRetry')) {
+    if (t.closest('#wrongRetry') || t.closest('#wrongRetry2')) {
       ev.preventDefault();
-      var pool = [];
-      S.wrong.forEach(function (w) {
-        ALL.forEach(function (e) {
-          (e.quiz || []).forEach(function (q) { if (q.id === w.id) pool.push({ q: q, ev: e }); });
-        });
-      });
-      if (!pool.length) { toast('다시 풀 문제를 찾지 못했어요'); return; }
-      MC.list = shuffle(pool).slice(0, 10);
-      MC.i = 0; MC.score = 0;
-      go('quiz', { keepQuiz: true });
-      renderMC();
+      startWeakReview();
+      return;
+    }
+    if (t.closest('#weakPdfBtn')) {
+      ev.preventDefault();
+      openPdfModal('weak');
       return;
     }
   });
@@ -2265,9 +3497,15 @@ button,input{font-family:inherit;letter-spacing:inherit}
   function __navState() {
     var n = (S.tab === 'home') ? 0 : 1;
     if (sheetOpen) n++;
+    if (pdfOpenState()) n++;
     return n;
   }
   function __navBack() {
+    if (pdfOpenState()) {
+      if ($('#pdfDoneModal') && !$('#pdfDoneModal').hidden) closePdfDone();
+      else closePdfModal();
+      return true;
+    }
     if (sheetOpen) { closeSheet(true); stopFlow(); return true; }
     if (S.tab !== 'home') { go('home'); return true; }
     return false;
@@ -2303,6 +3541,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
     paintStats();
     renderAll();
     bindBasics();
+    bindPdfUi();
     __navSync();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -2312,12 +3551,19 @@ button,input{font-family:inherit;letter-spacing:inherit}
   try {
     if (/[?&]qa=1/.test(location.search)) {
       window.HAGIT = {
-        S: S, ALL: ALL, DICT: DICT, ERAS: ERAS, FLOWS: FLOWS, ERA_SUM: H.eraSummaries || {},
+        S: S, ALL: ALL, DICT: DICT, ERAS: ERAS, FLOWS: FLOWS, ERA_SUM: H.eraSummaries || {}, COMPARE: H.compare || [], PDF_CORE: H.pdfCore || {},
         go: go, openEvent: openEventById, setLevel: setLevel,
         startMC: startMC, startSpeed: startSpeed, startReason: startReason, startOrder: startOrder,
+        startWeak: startWeakReview, weakItems: buildWeakItems, lookupWrong: lookupWrongQuestion,
+        compareSheet: compareSheet, relatedDict: relatedDictForEvent, relatedLinks: relatedLinksHTML, guessEvent: guessEventForText,
+        pdf: HISTPDF, openPdf: openPdfModal, closePdf: function () { closePdfModal(); closePdfDone(); },
         flowSheet: flowSheet, eventSheet: eventSheet, quizPool: mcPool,
         openSheet: openSheet, closeSheet: closeSheet,
         mcCurrent: function () { return MC.list[MC.i] ? MC.list[MC.i].q : null; },
+        mcWeakId: function () { return MC.list[MC.i] ? (MC.list[MC.i].wrongId || '') : ''; },
+        mcMode: function () { return MC.mode; },
+        rzCurrent: function () { return RZ.list[RZ.i] || null; },
+        odCurrent: function () { return OD.list[OD.i] || null; },
         answerMC: answerMC
       };
     }
@@ -2330,6 +3576,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
         S: S, ALL: ALL, FLOWS: FLOWS,
         go: go, setLevel: setLevel, openEvent: openEventById,
         startMC: startMC, startSpeed: startSpeed, startReason: startReason, startOrder: startOrder,
+        startWeak: startWeakReview, compareSheet: compareSheet, openPdf: openPdfModal,
         flowSheet: flowSheet, addWrong: addWrong, markSolved: markSolved,
         reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
       };
