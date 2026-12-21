@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>초등 공부방</title>
-<meta name="description" content="초등 공부방 v21 — 2022 개정 교육과정 초1~초6 전과목. 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항, 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 약점 개념 바로 복습(틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기), 구몬식 1일 1장 드릴 A4 PDF·오답 집중 복습지 PDF(오프라인 순수 JS, 핵심 개념·오답 핵심 팁 수록), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
+<meta name="description" content="초등 공부방 v22 — 2022 개정 교육과정 초1~초6 전과목. 252단원(개념 카드 187 포함) 학년·학기·과목별 정복률 보드와 약점 단원 바로 연결, 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항, 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 약점 개념 바로 복습(틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기), 구몬식 1일 1장 드릴 A4 PDF(수학 71단원 + 전 과목 단원 문제은행)·오답 집중 복습지 PDF(오프라인 순수 JS, 핵심 개념·오답 핵심 팁 수록), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
 <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1813,6 +1813,213 @@
   .weak-btns{grid-template-columns:minmax(0,1fr)}
 }
 
+/* =========================================================
+   초등 공부방 v22 — 정복률 보드 · 약점 PDF 연결 보강
+   ========================================================= */
+
+/* ---------- 홈: 정복률 보드 진입 카드 ---------- */
+.board-hero{
+  display:flex;align-items:center;gap:10px;width:100%;padding:11px 13px;border-radius:18px;text-align:left;cursor:pointer;
+  background:linear-gradient(135deg,#F1F9F5 0%,#EEF4FF 58%,#FFF7E8 100%);border:1px solid #CFE0F5;
+  box-shadow:0 10px 20px -16px rgba(40,80,140,.5),0 1px 0 rgba(74,52,35,.05);
+}
+.board-hero:active{transform:scale(.99)}
+.board-hero .bh-ic{
+  flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:#fff;border:1px solid #CFE0F5;box-shadow:inset 0 1px 0 #fff;
+}
+.board-hero .bh-tx{min-width:0;flex:1}
+.board-hero .bh-tx b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:15.5px;line-height:1.2;color:#1E3A63}
+.board-hero .bh-tx i{display:block;margin-top:2px;font-style:normal;font-size:11px;line-height:1.4;color:#4E6A8C;word-break:keep-all}
+.board-hero .bh-pct{
+  flex:none;min-width:50px;height:34px;padding:0 9px;border-radius:11px;display:grid;place-items:center;
+  font-family:Jua,Pretendard,sans-serif;font-size:15px;color:#1F6B60;background:#fff;border:1px solid #BFE2DB;
+  font-variant-numeric:tabular-nums;
+}
+.board-hero .bh-go{flex:none;font-size:20px;font-weight:800;color:#9DB4CE;line-height:1}
+
+/* ---------- 보드 공통: 막대 · 상태 알약 ---------- */
+.bd-bar{display:flex;width:100%;height:8px;border-radius:99px;overflow:hidden;background:var(--line);flex:1;min-width:0}
+.bd-bar i{display:block;height:100%}
+.bd-bar i.d{background:#5CA277}
+.bd-bar i.l{background:#6EA8D8}
+.bd-bar i.w{background:#E08A5E}
+.bd-mini-bar{display:block;width:100%;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
+.bd-mini-bar i{display:block;height:100%;border-radius:99px;background:#B9B0A4}
+.bd-mini-bar i.s-done{background:#5CA277}
+.bd-mini-bar i.s-learning{background:#6EA8D8}
+.bd-mini-bar i.s-weak{background:#E08A5E}
+.bd-st{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:99px;
+  font-size:10.5px;font-weight:800;white-space:nowrap;line-height:1.25;
+}
+.bd-st b{margin-left:2px;font-variant-numeric:tabular-nums}
+.bd-st.s-done{background:var(--good-bg);color:var(--good);border:1px solid var(--good-line)}
+.bd-st.s-learning{background:var(--tint-sky);color:#2A5F91;border:1px solid #C7D9F2}
+.bd-st.s-weak{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.bd-st.s-new{background:var(--linen);color:var(--ink-soft);border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){
+  .bd-st.s-learning{color:#A9CFE6;border-color:#3B5366}
+  .bd-mini-bar i{background:#6A6258}
+  .bd-mini-bar i.s-done{background:#7FB58C}
+  .bd-mini-bar i.s-learning{background:#7EA9CC}
+  .bd-mini-bar i.s-weak{background:#D9976F}
+  .bd-sem.on{background:linear-gradient(155deg,#3B2B22,#463023);border-color:var(--terracotta)}
+  .bd-sub.open{border-color:#5A4A3C}
+  .bd-unit.s-learning .bd-card{border-color:#3B5366}
+}
+
+/* ---------- 보드: 전체 정복률 요약 ---------- */
+.bd-sum{margin:0 0 4px;padding:13px 13px 11px;border-radius:20px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bd-sum-top{display:flex;align-items:center;gap:13px;min-width:0}
+.bd-ring{
+  --bdp:0;position:relative;flex:none;width:88px;height:88px;border-radius:50%;
+  display:grid;place-items:center;align-content:center;
+  background:conic-gradient(var(--terracotta) calc(var(--bdp) * 1%), var(--line) 0);
+}
+.bd-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--paper)}
+.bd-ring b,.bd-ring i{position:relative;z-index:1}
+.bd-ring b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;line-height:1;color:var(--terracotta);font-variant-numeric:tabular-nums}
+.bd-ring b em{font-style:normal;font-size:11px}
+.bd-ring i{font-style:normal;margin-top:2px;font-size:9.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.bd-sum-tx{min-width:0;flex:1}
+.bd-sum-t{display:block;font-size:13.5px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all}
+.bd-sum-t em{font-style:normal;color:var(--terracotta)}
+.bd-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin-top:7px}
+.bd-legend .bd-st{justify-content:flex-start}
+.bd-note{margin:9px 1px 0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+
+/* ---------- 보드: 학년 · 학기 12칸 ---------- */
+.bd-sems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bd-sem{
+  display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0;min-height:74px;padding:10px 10px 9px;
+  border-radius:15px;text-align:left;cursor:pointer;
+  background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .1s ease,border-color .12s ease;
+}
+.bd-sem:active{transform:scale(.985)}
+.bd-sem.on{border-color:var(--terracotta);background:linear-gradient(155deg,#FFF7EF,#FFE9D8)}
+.bd-sem-h{display:flex;align-items:baseline;gap:4px;font-family:Jua,Pretendard,sans-serif;font-size:13px;color:var(--ink);white-space:nowrap}
+.bd-sem-h b{font-weight:400;font-size:14.5px}
+.bd-sem-m{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--ink-soft);white-space:nowrap;min-width:0}
+.bd-sem-m em{font-style:normal;color:var(--bad);font-weight:800}
+.bd-sem-m .bd-sem-p{margin-left:auto;font-family:Jua,Pretendard,sans-serif;font-size:12px;color:var(--terracotta);font-variant-numeric:tabular-nums}
+.bd-sem:not(.on) .bd-sem-p{color:var(--ink-soft)}
+
+/* ---------- 보드: 선택한 학기 과목별 ---------- */
+.bd-gsum{display:flex;align-items:center;gap:9px;margin:0 4px 8px;min-width:0}
+.bd-gsum .bd-bar{height:10px}
+.bd-gsum-t{flex:none;font-size:10.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.bd-subs{display:flex;flex-direction:column;gap:8px}
+.bd-sub{border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.bd-sub.open{border-color:#E4CDB3}
+.bd-sub-head{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 11px;border:0;background:transparent;
+  text-align:left;cursor:pointer;
+}
+.bd-sub-head:active{background:var(--linen)}
+.bd-sub-ic{
+  flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  font-family:Jua,Pretendard,sans-serif;font-size:20px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px -8px rgba(60,30,10,.5);
+}
+.bd-sub-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.bd-sub-tx b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:15.5px;line-height:1.2;color:var(--ink)}
+.bd-sub-tx i{display:block;font-style:normal;font-size:10px;line-height:1.35;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-sub-pct{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;white-space:nowrap}
+.bd-sub-pct b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:17px;line-height:1.1;color:var(--terracotta);font-variant-numeric:tabular-nums}
+.bd-sub-pct i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink-soft)}
+.bd-sub.open .bd-sub-pct b{color:#238074}
+
+.bd-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px 10px 11px}
+.bd-unit{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bd-card{
+  flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:92px;padding:9px 10px 8px;
+  border-radius:14px;text-align:left;cursor:pointer;width:100%;
+  background:var(--linen);border:1.5px solid var(--line);
+  transition:transform .1s ease,border-color .12s ease;
+}
+.bd-card:active{transform:scale(.985)}
+.bd-unit.s-done .bd-card{background:var(--good-bg);border-color:var(--good-line)}
+.bd-unit.s-weak .bd-card{background:var(--bad-bg);border-color:var(--bad-line)}
+.bd-unit.s-learning .bd-card{background:var(--tint-sky);border-color:#C7D9F2}
+.bd-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0}
+.bd-card-top .bd-st{padding:2px 6px;font-size:9.8px}
+.bd-kind{font-size:9px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.bd-card-n{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:13.5px;line-height:1.25;color:var(--ink);word-break:keep-all}
+.bd-card-m{display:block;font-size:10px;line-height:1.35;color:var(--ink-soft);word-break:keep-all}
+.bd-card .bd-mini-bar{margin-top:auto}
+.bd-unit.s-done .bd-mini-bar i.s-done{background:#3F7A54}
+.bd-acts{display:flex;flex-direction:column;gap:4px}
+.bd-act{
+  display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;padding:6px 8px;
+  border-radius:11px;cursor:pointer;white-space:normal;line-height:1.25;text-align:center;word-break:keep-all;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:11.5px;letter-spacing:-.01em;
+}
+.bd-act:active{transform:scale(.97)}
+.bd-act.pdf{background:#EEF4FF;color:#24528F;border:1px solid #C7D9F2}
+.bd-act.weak{background:linear-gradient(135deg,#E8893A,#C96E22);color:#fff;border:0;box-shadow:0 6px 12px -8px rgba(160,80,20,.8)}
+.bd-act.learn{background:#EAF5F2;color:#1E7A6E;border:1px solid #C9E6DF}
+@media (prefers-color-scheme: dark){
+  .bd-act.pdf{background:#23303A;color:#A9CFE6;border-color:#3B5366}
+  .bd-act.learn{background:#272F25;color:#A3BE99;border-color:#3E5240}
+}
+
+/* ---------- 보드: 약점 단원 모아보기 ---------- */
+.bd-weaks{display:flex;flex-direction:column;gap:8px}
+.bd-wrow{
+  display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--bad-line);box-shadow:var(--shadow);
+}
+.bd-winfo{min-width:0}
+.bd-wtag{display:inline-block;margin-bottom:3px;padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:800;color:var(--bad);background:var(--bad-bg);white-space:nowrap}
+.bd-winfo b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14px;line-height:1.25;color:var(--ink);word-break:keep-all}
+.bd-winfo i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.4;color:var(--ink-soft)}
+.bd-wbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.bd-wbtns .bd-act{min-height:44px;font-size:11px;padding:5px 4px}
+
+/* ---------- v22: 오답 피드백 상자 — 개념 + 1장 드릴 PDF 나란히 ---------- */
+.mis-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.mis-btns.one{grid-template-columns:minmax(0,1fr)}
+.mis-btns .mis-btn{margin-top:0;min-height:44px;padding:9px 8px;font-size:12px;line-height:1.25;word-break:keep-all}
+.mis-btns .mis-pdf{background:#EEF4FF;border-color:#C7D9F2;color:#24528F}
+.mis-btns .mis-btn[hidden]{display:none}
+
+/* ---------- v22: 결과 — 틀린 문제마다 개념 보기 버튼 ---------- */
+.review-concept{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:7px;min-height:44px;padding:7px 11px;
+  border-radius:11px;border:1px solid #C7D9F2;background:#EEF4FF;color:#24528F;cursor:pointer;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:11.5px;letter-spacing:-.01em;
+}
+.review-concept:active{transform:scale(.97)}
+
+/* ---------- v22: 결과 약점 패널 — 다시 풀기(전체 폭) + 개념·PDF(나란히) ---------- */
+.weak-btns .weak-retry{grid-column:1 / -1}
+.weak-btns .weak-pdf{background:#EEF4FF;color:#24528F;border:1px solid #C7D9F2}
+.weak-btns .weak-concept{background:#EAF5F2;color:#1E7A6E;border:1px solid #C9E6DF}
+
+/* ---------- 좁은 화면 · 넓은 화면 ---------- */
+@media (min-width:600px){
+  .bd-sems{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bd-units{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:359px){
+  .bd-sems{grid-template-columns:minmax(0,1fr)}
+  .bd-units{grid-template-columns:minmax(0,1fr)}
+  .bd-acts{flex-direction:row}
+  .bd-acts .bd-act{flex:1}
+  .mis-btns{grid-template-columns:minmax(0,1fr)}
+  .bd-wbtns{grid-template-columns:minmax(0,1fr)}
+  .bd-legend{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- 어두운 모드: 보드 선택 칸·펼침 테두리 (기본 규칙 뒤에서 덮는다) ---------- */
+@media (prefers-color-scheme: dark){
+  .bd-sem.on{background:linear-gradient(155deg,#3B2B22,#463023);border-color:var(--terracotta)}
+  .bd-unit.s-learning .bd-card{border-color:#3B5366}
+  .bd-sub.open{border-color:#5A4A3C}
+}
+
 </style>
 <!--hj-test-remote-core-->
 <!-- ══════════════════════════════════════════════════════════════
@@ -2111,6 +2318,13 @@
           <button class="dp-pdf" type="button" id="dpWrongPdf" hidden aria-label="오답 복습지 PDF 만들기">🖨️ 오답 복습지 PDF</button>
         </div>
       </div>
+      <!-- v22: 정복률 보드 진입 카드 — 전 학년 단원 정복률·약점 한눈에 -->
+      <button id="homeBoard" class="board-hero" type="button" aria-label="정복률 보드 열기">
+        <span class="bh-ic" aria-hidden="true">🗺️</span>
+        <span class="bh-tx"><b>정복률 보드</b><i id="homeBoardSub">전 학년 252단원 정복·약점 한눈에 보기</i></span>
+        <span class="bh-pct" id="homeBoardPct">0%</span>
+        <span class="bh-go" aria-hidden="true">›</span>
+      </button>
     </div>
 
     <h3 class="section-title" id="homeSubTitle">2학년 교과</h3>
@@ -2289,7 +2503,10 @@
           <div class="mis-box" id="misBox" hidden>
             <p class="mis-cap" id="misCap">🎯 이 답을 고른 이유</p>
             <p class="mis-tx" id="misText"></p>
-            <button class="mis-btn" id="misConceptBtn" type="button">🎬 이 원리 개념 그림 다시 보기</button>
+            <div class="mis-btns" id="misBtns">
+              <button class="mis-btn" id="misConceptBtn" type="button">🎬 이 원리 개념 그림 다시 보기</button>
+              <button class="mis-btn mis-pdf" id="misPdfBtn" type="button" hidden>🖨️ 이 단원 1장 드릴 PDF</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2323,6 +2540,23 @@
         <button id="retrySameBtn" class="ghost" type="button">한 번 더 풀기</button>
         <button id="homeBtn" class="ghost" type="button">돌아가기</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== v22: 학년·학기·과목별 정복률 보드 ========== -->
+  <section id="screen-board" class="screen screen-pad" hidden aria-label="정복률 보드">
+    <div class="narrow">
+      <div class="subhead">
+        <button id="boardBack" class="icon-btn" type="button" aria-label="홈으로 돌아가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        </button>
+        <div class="subhead-tx">
+          <p class="subhead-tag">학습 현황</p>
+          <h2 class="subhead-title">정복률 보드</h2>
+          <p class="subhead-sub" id="boardSub">초1~초6 전 학년 252단원의 정복률과 약점을 과목·학기별로 한눈에 보고, 미완료·약점 단원을 바로 학습이나 1장 드릴 PDF로 이어요.</p>
+        </div>
+      </div>
+      <div id="boardBody"></div>
     </div>
   </section>
 
@@ -47864,9 +48098,27 @@ var X20PDF = (function () {
   function doc() { loadFonts(); return new Doc(); }
   function missingList() { return Object.keys(missing); }
   function resetMissing() { missing = {}; }
+  /* v22: 이 글자가 모두 PDF 폰트로 찍힐 수 있는지 (한자처럼 폰트에 없는 글자 걸러내기) */
+  function covers(str) {
+    str = String(str === null || str === undefined ? '' : str);
+    var font = loadFonts();
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i), code = str.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF) { i++; continue; }
+      if (REP[ch] !== undefined) ch = REP[ch];
+      if (SYM[ch] !== undefined) ch = SYM[ch];
+      if (ch === '' || code === 32 || ch === ' ') continue;
+      if (font.R && font.R.map[ch.charCodeAt(0)]) continue;
+      if (font.B && font.B.map[ch.charCodeAt(0)]) continue;
+      if ((code >= 0xFE00 && code <= 0xFE0F) || (code >= 0x2600 && code <= 0x27BF) || (code >= 0x2B00 && code <= 0x2BFF) || code === 0x200D) continue;
+      if (ch === '\u2070' || ch === '\u00b9' || ch === '\u00b2' || ch === '\u00b3' || ch === '\u2713' || ch === '\u2714' || ch === '\u2715' || ch === '\u2716') continue;
+      return false;
+    }
+    return true;
+  }
 
   return {
-    PW: PW, PH: PH, Mm: Mm, doc: doc, sanitize: sanitize, download: download, canShare: canShare,
+    PW: PW, PH: PH, Mm: Mm, doc: doc, sanitize: sanitize, covers: covers, download: download, canShare: canShare,
     missingList: missingList, resetMissing: resetMissing, usedList: function () { return Object.keys(used); }, resetUsed: function () { used = {}; }, hasFont: function () { return !!(typeof X20FONT !== 'undefined' && X20FONT.R && X20FONT.B); }
   };
 })();
@@ -49323,7 +49575,84 @@ var X20DRILL = (function () {
     return { kind: 'wrong', items: items, n: n, realCount: realCount, padCount: items.length - realCount, coreTip: coreTip };
   }
   function hasUnit(unitId) { return !!U[unitId]; }
-  return { sheet: sheet, mixedSheet: mixedSheet, wrongSheet: wrongSheet, wrongToItem: wrongToItem, bankQToItem: bankQToItem, hasUnit: hasUnit, units: U, gradeOfUnit: gradeOfUnit, unitName: unitName, unitTerm: unitTerm };
+
+  /* =====================================================================
+     v22: 비수학 단원 문제은행 → 구몬식 1일 1장 드릴 PDF (20/30문제)
+     · 정복률 보드·약점 패널·오답 피드백에서 미완료·약점 단원을 바로 PDF로
+     · 그림 문제를 뺀 객관식 문제은행에서 짧고 깔끔한 문제를 골고루 뽑는다.
+     ===================================================================== */
+  var SUB_KO = { kor: '국어', integ: '통합교과', social: '사회', science: '과학', moral: '도덕', music: '음악', art: '미술', pe: '체육', practical: '실과' };
+  function subjectKo(grade, sub) {
+    try { var s = subjectsOf(grade)[sub]; if (s && s.name) return s.name; } catch (e) {}
+    return SUB_KO[sub] || '국어';
+  }
+  function unitLabel(grade, sub, unitId) {
+    try {
+      if (typeof unitObjOf === 'function') {
+        var uo = unitObjOf(grade, sub, unitId);
+        if (uo) return (uo.num ? uo.num + ' ' : '') + uo.name;
+      }
+    } catch (e) {}
+    return unitId;
+  }
+  function bankPoolFor(unitId, grade) {
+    if (typeof BANK === 'undefined') return [];
+    var pool = BANK.filter(function (q) { return q.unit === unitId && !q.passage && (!grade || q.grade === grade); });
+    if (pool.length < 10) pool = BANK.filter(function (q) { return q.unit === unitId && !q.passage; });
+    var noVis = pool.filter(function (q) { return q.type === 'choice' && !q.visual; });
+    if (noVis.length >= 10) return noVis;
+    var choice = pool.filter(function (q) { return q.type === 'choice'; });
+    return choice.length ? choice : noVis;
+  }
+  function canUnitSheet(sub, unitId, grade) {
+    if (sub === 'math') return !!U[unitId];
+    return bankPoolFor(unitId, grade).length >= 10;
+  }
+  function unitSheet(grade, sub, unitId, n) {
+    n = n === 30 ? 30 : 20;
+    var pool = bankPoolFor(unitId, grade);
+    /* PDF 폰트에 없는 글자(한자 등)가 섞인 문제는 빼고 고른다 */
+    function covered(q) {
+      try {
+        if (typeof X20PDF === 'undefined' || !X20PDF.covers) return true;
+        var labs = (q.choices || []).map(function (c) { return String(c && c.label != null ? c.label : ''); }).join(' ');
+        var ex = String(q.ex || '').split(/(?<=[.!?])\s/)[0];
+        return X20PDF.covers(String(q.q || '') + ' ' + labs + ' ' + ex);
+      } catch (e) { return true; }
+    }
+    var cov = pool.filter(covered);
+    if (cov.length >= 10) pool = cov;
+    /* 짧고 보기 좋은 문제를 먼저 — 앞쪽은 글자 수가 적은 문제, 뒤쪽은 나머지로 채운다 */
+    var compact = pool.filter(function (q) {
+      if (!q.q || q.q.length > 64) return false;
+      var labs = (q.choices || []).map(function (c) { return String(c && c.label != null ? c.label : ''); });
+      if (!labs.length || labs.some(function (x) { return !x || x.length > 16; })) return false;
+      return labs.join('').length <= 52;
+    });
+    var rest = pool.filter(function (q) { return compact.indexOf(q) < 0; });
+    var ordered = shuf(compact).concat(shuf(rest));
+    var items = [], seen = {}, i = 0;
+    for (; i < ordered.length && items.length < n; i++) {
+      var it = bankQToItem(ordered[i]);
+      if (!it || seen[it.ky]) continue;
+      seen[it.ky] = 1;
+      it.tipKind = 'drill';
+      items.push(it);
+    }
+    var g = grade || 2;
+    var sem = 1;
+    try { if (typeof semOfUnitId === 'function') sem = semOfUnitId(g, sub, unitId) || 1; } catch (e) {}
+    var uName = unitLabel(g, sub, unitId);
+    var subName = subjectKo(g, sub);
+    var coreTip = '';
+    try { if (typeof X21BOOST !== 'undefined' && X21BOOST.coreFor) coreTip = X21BOOST.coreFor(g, unitId); } catch (e) {}
+    if (!coreTip) coreTip = subName + ' ' + uName + ' 단원의 핵심을 문제로 다시 확인해요.';
+    return {
+      kind: 'drill', grade: g, sem: sem, unitId: unitId, unitTitle: uName, subjectName: subName, fromBank: true,
+      items: items, n: items.length, coreTip: coreTip
+    };
+  }
+  return { sheet: sheet, mixedSheet: mixedSheet, wrongSheet: wrongSheet, wrongToItem: wrongToItem, bankQToItem: bankQToItem, hasUnit: hasUnit, unitSheet: unitSheet, canUnitSheet: canUnitSheet, bankPoolFor: bankPoolFor, subjectKo: subjectKo, units: U, gradeOfUnit: gradeOfUnit, unitName: unitName, unitTerm: unitTerm };
 })();
 
 /* =========================================================
@@ -49393,17 +49722,18 @@ var X20SHEET = (function () {
   /* ---------- 페이지 머리말 ---------- */
   function drawHeader(doc, spec, isAnswer, cont) {
     var isWrong = spec.kind === 'wrong';
+    var subjLabel = spec.subjectName || '수학';
     var gradeTxt = spec.kind === 'drill' ? ('초' + spec.grade + (spec.sem ? ' · ' + spec.sem + '학기' : '')) : '오답 집중 복습지';
     /* 상단 작은 라벨 */
     doc.text(isAnswer ? '정답지 · 1:1 채점용' : (isWrong ? '초등 공부방 · 오답 노트' : '초등 공부방 · 구몬식 1일 1장 드릴'), ML, MT, { size: 8.6, bold: true, color: isAnswer ? C.teal : C.terra });
     doc.text(gradeTxt, PW - MR, MT, { size: 8.6, bold: true, color: C.soft, align: 'right' });
 
-    var title = isAnswer ? ('정답지 · ' + (isWrong ? '오답 집중 복습지' : spec.unitTitle)) : (isWrong ? '오답 집중 복습지' : ('수학 · ' + spec.unitTitle));
+    var title = isAnswer ? ('정답지 · ' + (isWrong ? '오답 집중 복습지' : spec.unitTitle)) : (isWrong ? '오답 집중 복습지' : (subjLabel + ' · ' + spec.unitTitle));
     doc.text(title + (cont ? ' (계속)' : ''), ML, MT + 13, { size: isAnswer ? 15.5 : 18, bold: true, color: C.ink });
     if (isAnswer) {
       doc.text(isWrong ? '한 줄 핵심 해설을 읽고 다시 확인해요' : '틀린 문제는 개념 다시 보기로 이어서 확인해요', PW - MR, MT + 18, { size: 8.4, bold: false, color: C.soft, align: 'right' });
     } else {
-      doc.text(isWrong ? '오답 노트에서 다시 뽑은 문제' : '수학 · 2022 개정 · 매번 새 숫자', PW - MR, MT + 18, { size: 8.4, bold: false, color: C.soft, align: 'right' });
+      doc.text(isWrong ? '오답 노트에서 다시 뽑은 문제' : (spec.fromBank ? (subjLabel + ' · 2022 개정 · 단원 문제은행') : '수학 · 2022 개정 · 매번 새 숫자'), PW - MR, MT + 18, { size: 8.4, bold: false, color: C.soft, align: 'right' });
     }
     if (isAnswer) {
       doc.line(ML, MT + 37, PW - MR, MT + 37, { color: C.line, lw: 0.8 });
@@ -49435,7 +49765,8 @@ var X20SHEET = (function () {
       bx + bw - 12, by + 7, { size: 8, bold: false, color: C.soft, align: 'right' });
 
     doc.text(isWrong ? '오답 노트에서 다시 뽑은 문제예요. 2쪽 정답지로 채점하고, 틀린 문제는 개념 다시 보기로 확인해요.'
-      : '매번 새 숫자로 만들어지는 1일 1장 드릴이에요. 2쪽은 1:1 채점용 정답지와 한 줄 핵심 해설이에요.',
+      : (spec.fromBank ? '이 단원 문제은행에서 고른 1일 1장 드릴이에요. 2쪽은 1:1 채점용 정답지와 핵심 개념 팁이에요.'
+        : '매번 새 숫자로 만들어지는 1일 1장 드릴이에요. 2쪽은 1:1 채점용 정답지와 한 줄 핵심 해설이에요.'),
       ML, by + bh + 4, { size: 7.6, bold: false, color: C.light });
     return by + bh + 16;
   }
@@ -49642,7 +49973,8 @@ var X20SHEET = (function () {
     var clean = String(spec.unitTitle || '').replace(/[^가-힣A-Za-z0-9]+/g, '');
     if (clean.length > 14) clean = clean.slice(0, 14);
     if (spec.unitId === '') clean = '종합';
-    return '초등공부방_1일1장드릴_초' + spec.grade + (spec.sem ? '-' + spec.sem + '학기' : '') + '_' + clean + '_' + st + '.pdf';
+    var subClean = spec.subjectName ? String(spec.subjectName).replace(/[^가-힣A-Za-z0-9]+/g, '') + '_' : '';
+    return '초등공부방_1일1장드릴_초' + spec.grade + (spec.sem ? '-' + spec.sem + '학기' : '') + '_' + subClean + clean + '_' + st + '.pdf';
   }
   function build(spec, opts) {
     opts = opts || {};
@@ -49662,7 +49994,7 @@ var X20SHEET = (function () {
     /* 페이지별 꼬리말을 위해 현재 doc 구조에 직접 ops 를 넣는다 */
     for (var pi = 0; pi < total; pi++) {
       var ops = doc.pages[pi].ops;
-      var leftTxt = pi < firstAnsPageNo - 1 ? (spec.kind === 'wrong' ? '오답 집중 복습지' : '수학 · ' + spec.unitTitle) : '정답지 · 1:1 채점용';
+      var leftTxt = pi < firstAnsPageNo - 1 ? (spec.kind === 'wrong' ? '오답 집중 복습지' : (spec.subjectName ? (spec.subjectName + ' · ' + spec.unitTitle) : '수학 · ' + spec.unitTitle)) : '정답지 · 1:1 채점용';
       var saved = doc.cur; doc.cur = doc.pages[pi];
       drawFooter(doc, pi + 1, total, leftTxt);
       doc.cur = saved;
@@ -49672,7 +50004,8 @@ var X20SHEET = (function () {
     var qPages = firstAnsPageNo - 1;
     return {
       bytes: res.bytes, pages: res.pages, size: res.size, filename: filenameOf(spec),
-      title: spec.kind === 'wrong' ? '오답 집중 복습지' : ('수학 · ' + spec.unitTitle),
+      title: spec.kind === 'wrong' ? '오답 집중 복습지' : (spec.subjectName ? (spec.subjectName + ' · ' + spec.unitTitle) : ('수학 · ' + spec.unitTitle)),
+      subjectName: spec.subjectName || '', fromBank: !!spec.fromBank,
       overflow: qres.overflow, sizes: qres.sizes, missing: miss, items: spec.items.length,
       qPages: qPages, aPages: res.pages - qPages, kind: spec.kind
     };
@@ -50431,6 +50764,292 @@ var X21WEAK = (function () {
 })();
 
 /* =========================================================
+   초등 공부방 v22 — 학년·학기·과목별 정복률 보드 (X22BOARD)
+   · 전 학년 252단원(수학 71 + 비수학 181)의 학습 현황을 상태별로 집계한다.
+     🏆 정복  = 10문제 이상 · 정답률 80% 이상 · 오답 노트에 남은 문제 없음
+     🎯 약점  = 오답 노트에 남은 문제 있음 · 또는 푼 문제 2개 이상에 정답률 70% 미만 · 또는 10문제 이상에 80% 미만
+     📘 학습 중 / ⬜ 시작 전
+   · 홈 진입 카드 · 학년/학기 12칸 한눈에 보기 · 과목별 펼침 · 단원 바로 학습/드릴 PDF/약점 다시 풀기.
+   · 저장소 키(el:v2:*)는 그대로 — 학년별 기록(el:v2:stat:<g>, el:v2:wrong:<g>)만 읽는다.
+   ========================================================= */
+var X22BOARD = (function () {
+  'use strict';
+
+  var TARGET = 10;
+  var STATUS = {
+    done: { mark: '🏆', label: '정복' },
+    learning: { mark: '📘', label: '학습 중' },
+    weak: { mark: '🎯', label: '약점' },
+    'new': { mark: '⬜', label: '시작 전' }
+  };
+
+  function ehtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* 학년별 기록: 현재 학년은 메모리(state), 다른 학년은 저장소에서 읽는다 */
+  function gradeState(g) {
+    try {
+      if (g === state.grade) return { stat: state.stat, wrong: state.wrong };
+      var stat = normalizeStat(readJSON(K.stat + g, null));
+      var wrong = sanitizeWrong(readJSON(K.wrong + g, []));
+      return { stat: stat, wrong: wrong };
+    } catch (e) { return { stat: { units: {} }, wrong: [] }; }
+  }
+
+  function wrongCountsByUnit(wrongList) {
+    var map = {};
+    (wrongList || []).forEach(function (w) {
+      var src = null;
+      try { src = (typeof X21WEAK !== 'undefined') ? X21WEAK.sourceOf(w) : (w && w.q ? w.q : null); } catch (e) { src = null; }
+      if (!src || !src.unit) return;
+      var uid = String(src.unit);
+      map[uid] = (map[uid] || 0) + 1;
+    });
+    return map;
+  }
+
+  /* 한 단원 상태 판정 */
+  function judge(solved, correct, wrongN) {
+    solved = Math.max(0, solved || 0);
+    correct = Math.min(solved, Math.max(0, correct || 0));
+    wrongN = Math.max(0, wrongN || 0);
+    var acc = solved ? correct / solved : 0;
+    var status;
+    if (solved === 0 && wrongN === 0) status = 'new';
+    else if (solved >= TARGET && acc >= 0.8 && wrongN === 0) status = 'done';
+    else if (wrongN > 0 || (solved >= 2 && acc < 0.7) || (solved >= TARGET && acc < 0.8)) status = 'weak';
+    else status = 'learning';
+    return {
+      solved: solved, correct: correct, wrongN: wrongN, acc: acc,
+      accPct: solved ? Math.round(acc * 100) : 0,
+      prog: Math.min(100, Math.round(solved / TARGET * 100)),
+      status: status
+    };
+  }
+
+  /* 전 학년 학습 단원 목록 (읽기 지문 묶음은 제외 — 수학 71 + 비수학 181 = 252단원) */
+  function catalog() {
+    var out = [];
+    for (var g = 1; g <= 6; g++) {
+      var subs = subjectKeysOf(g);
+      for (var si = 0; si < subs.length; si++) {
+        var sub = subs[si];
+        var meta = subjectsOf(g)[sub] || {};
+        var list = buildUnitObjs(g, sub);
+        for (var i = 0; i < list.length; i++) {
+          var u = list[i];
+          if (u.type === 'passages') continue;
+          var sem = (u.sem === 1 || u.sem === 2) ? u.sem : 1;
+          out.push({
+            grade: g, sem: sem, sub: sub,
+            subName: meta.name || sub, subCls: meta.cls || 'c-coral', subWm: meta.wm || '',
+            unitId: u.id, name: (u.num ? u.num + ' ' : '') + u.name, rawName: u.name, num: u.num || '',
+            icon: u.icon || '📘', kind: sub === 'math' ? 'math' : 'card',
+            bank: sub === 'math' ? 0 : (typeof poolOf === 'function' ? poolOf(sub, u.id).length : 0)
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  function blankAgg() { return { total: 0, done: 0, learning: 0, weak: 0, 'new': 0, pct: 0 }; }
+  /* 퍼센트 라벨: 0보다 크고 10% 미만은 소수 한 자리로 보여 준다(1/252 = 0.4%) */
+  function pctLabel(o) {
+    if (!o.total || !o.done) return '0%';
+    var p = o.done / o.total * 100;
+    if (p >= 10) return Math.round(p) + '%';
+    return (Math.round(p * 10) / 10) + '%';
+  }
+  function aggregate(list) {
+    var o = blankAgg();
+    (list || []).forEach(function (u) { o.total++; if (o.hasOwnProperty(u.status)) o[u.status]++; });
+    o.pct = o.total ? Math.round(o.done / o.total * 100) : 0;
+    return o;
+  }
+
+  /* 전체 요약: 상태별 단원 수 · 학년/학기별 집계 · 약점 단원 목록 */
+  function summarize() {
+    var rows = catalog();
+    var dataByGrade = {};
+    for (var g = 1; g <= 6; g++) {
+      var gs = gradeState(g);
+      dataByGrade[g] = { stat: gs.stat, wc: wrongCountsByUnit(gs.wrong) };
+    }
+    var totals = blankAgg();
+    var grades = {};
+    var units = [];
+    rows.forEach(function (r) {
+      var d = dataByGrade[r.grade];
+      var st = (d.stat && d.stat.units && d.stat.units[r.unitId]) || { solved: 0, correct: 0 };
+      var j = judge(st.solved, st.correct, d.wc[r.unitId] || 0);
+      var u = {
+        grade: r.grade, sem: r.sem, sub: r.sub, subName: r.subName, subCls: r.subCls, subWm: r.subWm,
+        unitId: r.unitId, name: r.name, rawName: r.rawName, icon: r.icon, kind: r.kind, bank: r.bank,
+        solved: j.solved, correct: j.correct, wrongN: j.wrongN, acc: j.acc, accPct: j.accPct, prog: j.prog, status: j.status
+      };
+      units.push(u);
+      totals.total++; totals[j.status]++;
+      var gr = grades[r.grade] || (grades[r.grade] = { total: 0, done: 0, learning: 0, weak: 0, 'new': 0, pct: 0, sems: { 1: blankAgg(), 2: blankAgg() } });
+      gr.total++; gr[j.status]++;
+      gr.sems[r.sem].total++; gr.sems[r.sem][j.status]++;
+    });
+    function finish(o) { o.pct = o.total ? Math.round(o.done / o.total * 100) : 0; return o; }
+    finish(totals);
+    Object.keys(grades).forEach(function (k) {
+      finish(grades[k]); finish(grades[k].sems[1]); finish(grades[k].sems[2]);
+    });
+    var weakList = units.filter(function (u) { return u.status === 'weak'; }).sort(function (a, b) {
+      if (b.wrongN !== a.wrongN) return b.wrongN - a.wrongN;
+      if (a.acc !== b.acc) return a.acc - b.acc;
+      return b.solved - a.solved;
+    });
+    return { totals: totals, grades: grades, units: units, weakList: weakList };
+  }
+
+  function barHtml(a) {
+    function w(n) { return a.total ? (n / a.total * 100).toFixed(1) : '0'; }
+    return '<span class="bd-bar" aria-hidden="true">' +
+      '<i class="d" style="width:' + w(a.done) + '%"></i>' +
+      '<i class="l" style="width:' + w(a.learning) + '%"></i>' +
+      '<i class="w" style="width:' + w(a.weak) + '%"></i>' +
+      '</span>';
+  }
+
+  function statChip(k, n) {
+    var s = STATUS[k] || STATUS['new'];
+    return '<span class="bd-st s-' + k + '">' + s.mark + ' ' + s.label + ' <b>' + n + '</b></span>';
+  }
+
+  function summaryHtml(s) {
+    var t = s.totals;
+    return '<section class="bd-sum" aria-label="전체 정복률">' +
+      '<div class="bd-sum-top">' +
+        '<div class="bd-ring" style="--bdp:' + t.pct + '"><b>' + pctLabel(t).replace('%', '<em>%</em>') + '</b><i>전체 정복률</i></div>' +
+        '<div class="bd-sum-tx">' +
+          '<b class="bd-sum-t">전 학년 ' + t.total + '단원 중 <em>' + t.done + '단원</em> 정복</b>' +
+          '<div class="bd-legend">' + statChip('done', t.done) + statChip('learning', t.learning) + statChip('weak', t.weak) + statChip('new', t['new']) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="bd-note">🏆 정복은 10문제 이상 · 정답률 80% 이상 · 남은 오답 없음, 🎯 약점은 오답 노트에 남은 문제나 낮은 정답률이 있는 단원이에요.</p>' +
+      '</section>';
+  }
+
+  function semsHtml(s, ui) {
+    var html = '<h3 class="section-title">학년 · 학기 한눈에 <span class="sec-soft">눌러서 과목 보기</span></h3>' +
+      '<div class="bd-sems" role="group" aria-label="학년 학기별 정복률">';
+    for (var g = 1; g <= 6; g++) {
+      for (var sem = 1; sem <= 2; sem++) {
+        var a = (s.grades[g] && s.grades[g].sems[sem]) ? s.grades[g].sems[sem] : blankAgg();
+        var on = (ui.grade === g && ui.sem === sem);
+        html += '<button class="bd-sem' + (on ? ' on' : '') + '" type="button" data-board-sem="' + sem + '" data-board-grade="' + g + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + g + '학년 ' + sem + '학기 정복률 ' + a.pct + '%, ' + a.total + '단원 중 ' + a.done + '단원 정복' + (a.weak ? ', 약점 ' + a.weak + '단원' : '') + '">' +
+          '<span class="bd-sem-h"><b>' + g + '학년</b> ' + sem + '학기</span>' +
+          barHtml(a) +
+          '<span class="bd-sem-m"><span>정복 ' + a.done + '/' + a.total + '</span>' + (a.weak ? '<em>🎯 ' + a.weak + '</em>' : '') + '<span class="bd-sem-p">' + pctLabel(a) + '</span></span>' +
+          '</button>';
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function unitHtml(u) {
+    var st = STATUS[u.status] || STATUS['new'];
+    var meta;
+    if (u.status === 'new') meta = (u.kind === 'math' ? '아직 시작 전 · 무한 생성 문제' : '아직 시작 전 · 문제 ' + u.bank + '개');
+    else {
+      meta = (u.solved >= TARGET ? u.solved + '문제+' : u.solved + '/' + TARGET) + ' · 정답률 ' + u.accPct + '%';
+      if (u.wrongN > 0) meta += ' · 틀린 ' + u.wrongN + '개';
+    }
+    return '<div class="bd-unit s-' + u.status + '" data-bd-unit="' + ehtml(u.unitId) + '">' +
+      '<button class="bd-card" type="button" data-board-learn="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '" aria-label="' + ehtml(u.name) + ' 바로 학습하기">' +
+        '<span class="bd-card-top"><span class="bd-st s-' + u.status + '">' + st.mark + ' ' + st.label + '</span><span class="bd-kind">' + (u.kind === 'math' ? '🎬 수학' : '📖 카드') + '</span></span>' +
+        '<span class="bd-card-n">' + ehtml(u.name) + '</span>' +
+        '<span class="bd-card-m">' + ehtml(meta) + '</span>' +
+        '<span class="bd-mini-bar" aria-hidden="true"><i class="s-' + u.status + '" style="width:' + u.prog + '%"></i></span>' +
+      '</button>' +
+      '<div class="bd-acts">' +
+        '<button class="bd-act pdf" type="button" data-board-pdf="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '" aria-label="' + ehtml(u.name) + ' 구몬식 1장 드릴 PDF">🖨️ 1장 드릴 PDF</button>' +
+        (u.status === 'weak' ? '<button class="bd-act weak" type="button" data-board-weak="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '">🔥 약점 다시 풀기</button>' : '') +
+      '</div></div>';
+  }
+
+  function subjectsHtml(s, ui) {
+    var list = s.units.filter(function (u) { return u.grade === ui.grade && u.sem === ui.sem; });
+    var agg = aggregate(list);
+    var html = '<h3 class="section-title" id="boardGradeTitle">' + ui.grade + '학년 ' + ui.sem + '학기 과목별 <span class="sec-soft">정복 ' + agg.done + '/' + agg.total + ' · 약점 ' + agg.weak + '</span></h3>' +
+      '<div class="bd-gsum">' + barHtml(agg) + '<span class="bd-gsum-t">🏆 ' + agg.done + ' · 📘 ' + agg.learning + ' · 🎯 ' + agg.weak + ' · ⬜ ' + agg['new'] + '</span></div>' +
+      '<div class="bd-subs">';
+    var subs = subjectKeysOf(ui.grade);
+    subs.forEach(function (sub) {
+      var us = list.filter(function (u) { return u.sub === sub; });
+      if (!us.length) return;
+      var a = aggregate(us);
+      var meta = subjectsOf(ui.grade)[sub] || {};
+      var open = (ui.openSub === sub);
+      html += '<div class="bd-sub' + (open ? ' open' : '') + '" data-bd-subwrap="' + ehtml(sub) + '">' +
+        '<button class="bd-sub-head" type="button" data-board-sub="' + ehtml(sub) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="bd-sub-ic ' + ehtml(meta.cls || 'c-coral') + '" aria-hidden="true">' + ehtml(meta.wm || '') + '</span>' +
+          '<span class="bd-sub-tx"><b>' + ehtml(meta.name || sub) + '</b>' + barHtml(a) +
+            '<i>정복 ' + a.done + '/' + a.total + ' · 📘 ' + a.learning + ' · 🎯 ' + a.weak + ' · ⬜ ' + a['new'] + '</i></span>' +
+          '<span class="bd-sub-pct"><b>' + pctLabel(a) + '</b><i>' + (open ? '접기 ▴' : '단원 보기 ▾') + '</i></span>' +
+        '</button>';
+      if (open) {
+        html += '<div class="bd-units">';
+        us.forEach(function (u) { html += unitHtml(u); });
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function weakHtml(s) {
+    var wl = s.weakList;
+    if (!wl.length) return '';
+    var html = '<h3 class="section-title" id="boardWeakTitle">🎯 약점 단원 모아보기 <span class="sec-soft">전 학년 ' + wl.length + '단원</span></h3><div class="bd-weaks">';
+    wl.forEach(function (u) {
+      html += '<div class="bd-wrow" data-bd-weakrow="' + ehtml(u.unitId) + '">' +
+        '<div class="bd-winfo"><span class="bd-wtag">' + u.grade + '학년 ' + u.sem + '학기 · ' + ehtml(u.subName) + '</span>' +
+        '<b>' + ehtml(u.name) + '</b><i>' + (u.wrongN ? '틀린 ' + u.wrongN + '개 · ' : '') + '푼 문제 ' + u.solved + ' · 정답률 ' + u.accPct + '%</i></div>' +
+        '<div class="bd-wbtns">' +
+          '<button class="bd-act learn" type="button" data-board-learn="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '">' + (u.kind === 'math' ? '🎬 개념' : '📖 개념') + '</button>' +
+          '<button class="bd-act weak" type="button" data-board-weak="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '">🔥 다시 풀기</button>' +
+          '<button class="bd-act pdf" type="button" data-board-pdf="' + ehtml(u.unitId) + '" data-board-u-sub="' + ehtml(u.sub) + '" data-board-u-grade="' + u.grade + '" data-board-u-sem="' + u.sem + '">🖨️ PDF</button>' +
+        '</div></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  /* 보드 화면 본문 HTML + 요약 */
+  function render(ui) {
+    var s = summarize();
+    var html = summaryHtml(s) + semsHtml(s, ui) + subjectsHtml(s, ui) + weakHtml(s);
+    return { html: html, summary: s };
+  }
+
+  /* 홈 진입 카드용 한 줄 요약 */
+  function homeSummary() {
+    var s = summarize();
+    var t = s.totals;
+    return {
+      pct: t.pct, pctText: pctLabel(t), done: t.done, total: t.total, weak: t.weak, learning: t.learning,
+      text: '정복 ' + t.done + '/' + t.total + '단원 · 약점 ' + t.weak + '단원 · 눌러서 한눈에 보기'
+    };
+  }
+
+  return {
+    TARGET: TARGET, STATUS: STATUS, judge: judge, catalog: catalog, summarize: summarize, aggregate: aggregate, pctLabel: pctLabel,
+    render: render, homeSummary: homeSummary, wrongCountsByUnit: wrongCountsByUnit
+  };
+})();
+
+/* =========================================================
    초등 공부방 — 통합 셸 (2022 개정 · 초2 완전판)
    데이터: LEGACY_Q(기존 116문항) + korean-extra.js + math.js
    저장: el:v2:* (기존 math2_* · study2_* 는 건드리지 않고 한 번만 이전)
@@ -51174,16 +51793,17 @@ function screenDepth(name) {
   if (name === 'subject') return 1;
   if (name === 'passages') return 2;
   if (name === 'concept') {
-    if (typeof conceptReturn !== 'undefined' && (conceptReturn === 'quiz' || conceptReturn === 'result')) return 2;
+    if (typeof conceptReturn !== 'undefined' && (conceptReturn === 'quiz' || conceptReturn === 'result' || conceptReturn === 'board')) return 2;
     if (state.link && state.link.subj && state.link.back) return 2;
     return 2;
   }
   if (name === 'quiz' || name === 'result') {
     var p = session && session.parent;
     if (p === 'passages') return 3;
-    if (p === 'subject') return 2;
+    if (p === 'subject' || p === 'board') return 2;
     return 1;
   }
+  if (name === 'board') return 1;
   return 0;
 }
 function __navSyncNow() {
@@ -51209,8 +51829,8 @@ window.addEventListener('popstate', function () {
   __navSyncNow();
 });
 
-var SCREEN_IDS = ['screen-grade', 'screen-home', 'screen-subject', 'screen-passages', 'screen-concept', 'screen-quiz', 'screen-result'];
-var __navScreenName = { 'grade': 'screen-grade', 'home': 'screen-home', 'subject': 'screen-subject', 'passages': 'screen-passages', 'concept': 'screen-concept', 'quiz': 'screen-quiz', 'result': 'screen-result' };
+var SCREEN_IDS = ['screen-grade', 'screen-home', 'screen-subject', 'screen-passages', 'screen-concept', 'screen-quiz', 'screen-result', 'screen-board'];
+var __navScreenName = { 'grade': 'screen-grade', 'home': 'screen-home', 'subject': 'screen-subject', 'passages': 'screen-passages', 'concept': 'screen-concept', 'quiz': 'screen-quiz', 'result': 'screen-result', 'board': 'screen-board' };
 function showOnly(name) {
   var sid = __navScreenName[name] || name;
   __navScreen = (sid.indexOf('screen-') === 0) ? sid.slice(7) : name;
@@ -51227,6 +51847,7 @@ function __navBack() {
   if (__navScreen === 'quiz' || __navScreen === 'result') { returnToParent(); return; }
   if (__navScreen === 'passages') { showSubject('kor'); return; }
   if (__navScreen === 'subject') { goHome(); return; }
+  if (__navScreen === 'board') { goHome(); return; }
   if (__navScreen === 'grade') {
     if (state.hasGrade) { goHome(); }
     return;
@@ -51535,6 +52156,7 @@ function renderHome() {
   renderStamps();
   renderSound();
   updateWrongBadge();
+  renderBoardHero();
   var foot = $('footNote');
   if (foot) {
     var parts = [];
@@ -51550,6 +52172,15 @@ function renderHome() {
     var mn = unitsForSem(grade, 'math', sem).length;
     foot.textContent = semLabel(grade, sem) + ' · ' + parts.join(' · ') + ' · 수학 ' + mn + '단원 무한 생성 · 칭찬 도장은 정답 5개마다 1개';
   }
+}
+/* v22: 홈 정복률 보드 진입 카드 — 전 학년 정복·약점 한 줄 요약 */
+function renderBoardHero() {
+  if (typeof X22BOARD === 'undefined') return;
+  var hs = null;
+  try { hs = X22BOARD.homeSummary(); } catch (e) { hs = null; }
+  if (!hs) return;
+  var s = $('homeBoardSub'); if (s) s.textContent = hs.text;
+  var p = $('homeBoardPct'); if (p) p.textContent = hs.pctText || (hs.pct + '%');
 }
 function updateWrongBadge() {
   var n = state.wrong.length;
@@ -51762,6 +52393,76 @@ function goHome() {
 }
 
 /* =========================================================
+   10-1b. v22 정복률 보드 (학년·학기·과목별 정복률과 약점 한눈에)
+   ========================================================= */
+var boardUi = { grade: 0, sem: 0, openSub: '' };
+function boardEnsureSel() {
+  if (!(boardUi.grade >= 1 && boardUi.grade <= 6)) boardUi.grade = state.grade;
+  if (boardUi.sem !== 1 && boardUi.sem !== 2) boardUi.sem = state.sem;
+}
+function boardSyncSelection(g, sem) {
+  if (g >= 1 && g <= 6) boardUi.grade = g;
+  if (sem === 1 || sem === 2) boardUi.sem = sem;
+}
+function renderBoard(keepScroll) {
+  var box = $('boardBody'); if (!box || typeof X22BOARD === 'undefined') return;
+  boardEnsureSel();
+  var scr = $('screen-board');
+  var y = scr ? scr.scrollTop : 0;
+  var out = X22BOARD.render({ grade: boardUi.grade, sem: boardUi.sem, openSub: boardUi.openSub });
+  box.innerHTML = out.html;
+  if (keepScroll && scr) scr.scrollTop = y;
+}
+function showBoard(reset) {
+  if (reset || !boardUi.grade) { boardUi.grade = state.grade; boardUi.sem = state.sem; boardUi.openSub = ''; }
+  boardEnsureSel();
+  renderBoard(false);
+  showOnly('board');
+  if (reset) { var scr = $('screen-board'); if (scr) scr.scrollTop = 0; }
+}
+/* 보드에서 다른 학년·학기 단원을 열면 공부방 학년·학기도 그 학년·학기로 맞춘다 */
+function boardSwitchGrade(g, sem) {
+  if (!(g >= 1 && g <= 6)) return;
+  var s = (sem === 1 || sem === 2) ? sem : state.sem;
+  var changed = (state.grade !== g);
+  state.hasGrade = true;
+  state.grade = g;
+  state.sem = s;
+  lsSet(K.grade, String(g));
+  lsSet(K.sem, String(s));
+  if (changed) loadGrade(g);
+  renderHome();
+}
+/* 이 단원의 구몬식 1장 드릴 PDF를 만들 수 있는지 (수학 = 생성기 71단원 · 비수학 = 문제은행) */
+function canDrillUnit(grade, sub, unitId) {
+  if (!unitId || typeof X20DRILL === 'undefined') return false;
+  try { if (isReadingUnit(grade, unitId)) return false; } catch (e) {}
+  if (sub === 'math' || X20DRILL.hasUnit(unitId)) return X20DRILL.hasUnit(unitId);
+  return X20DRILL.canUnitSheet ? X20DRILL.canUnitSheet(sub, unitId, grade) : false;
+}
+function makeUnitDrill(grade, sub, unitId, count) {
+  if (typeof X20DRILL === 'undefined' || typeof X20SHEET === 'undefined' || typeof X20PDF === 'undefined' || !X20PDF.hasFont()) {
+    toast('PDF 기능을 준비하고 있어요.'); return null;
+  }
+  grade = (grade >= 1 && grade <= 6) ? grade : state.grade;
+  sub = sub || subjectOfUnit(grade, unitId) || '';
+  count = count === 30 ? 30 : 20;
+  var spec = null;
+  if (sub === 'math' || X20DRILL.hasUnit(unitId)) {
+    var sem = 1;
+    try { sem = semOfUnitId(grade, 'math', unitId) || state.sem; } catch (e) { sem = state.sem; }
+    spec = X20DRILL.sheet(unitId, count, { sem: sem });
+  } else if (X20DRILL.canUnitSheet && X20DRILL.canUnitSheet(sub, unitId, grade)) {
+    spec = X20DRILL.unitSheet(grade, sub, unitId, count);
+  }
+  if (!spec || !spec.items.length) { toast('이 단원의 드릴 문제를 만들지 못했어요.'); return null; }
+  var out = X20SHEET.build(spec);
+  out.kind = 'drill';
+  deliverPdf(out);
+  return out;
+}
+
+/* =========================================================
    10-2. 수학 개념 애니메이션 (전 학년 71단원)
    ========================================================= */
 var concept = null;
@@ -51813,6 +52514,7 @@ function openConcept(unitId, opts) {
   }
   if (opts.from === 'quiz' && session && (session.unitId === unitId || opts.fromMis)) conceptReturn = 'quiz';
   else if (opts.from === 'result' && session) conceptReturn = 'result';
+  else if (opts.from === 'board') conceptReturn = 'board';
   else conceptReturn = 'subject';
   unlockAudio();
   renderConcept();
@@ -51969,6 +52671,14 @@ function conceptGoQuiz() {
     showOnly('quiz');
     return;
   }
+  /* v22: 정복률 보드에서 온 개념 → 이 단원 문제 풀기(결과·뒤로가기는 보드로) */
+  if (conceptReturn === 'board') {
+    conceptReturn = 'subject';
+    concept = null;
+    renderHcExtras();
+    startSession({ kind: 'unit', subject: sub, unitId: uid, parent: 'board' });
+    return;
+  }
   conceptReturn = 'subject';
   concept = null;
   renderHcExtras();
@@ -51981,6 +52691,7 @@ function conceptBack() {
   renderHcExtras();
   if (ret === 'result' && session) { conceptReturn = 'subject'; showOnly('result'); return; }
   if (ret === 'quiz' && session) { renderQuestion(); showOnly('quiz'); return; }
+  if (ret === 'board') { conceptReturn = 'subject'; showBoard(); return; }
   showSubject(sub);
 }
 
@@ -52220,7 +52931,7 @@ function roundTitleFor(subject, unitId) {
 function startSession(opts) {
   var qs = [], parent = 'home', title = '';
   if (opts.kind === 'unit') {
-    parent = 'subject';
+    parent = (opts.parent === 'board') ? 'board' : 'subject';
     title = roundTitleFor(opts.subject, opts.unitId);
     if (opts.subject === 'math') qs = buildMathQuestions(opts.unitId, 10);
     else if (opts.subject === 'kor' && isReadingUnit(state.grade, opts.unitId)) {
@@ -52245,7 +52956,7 @@ function startSession(opts) {
     qs = resolveWrong(10);
   } else if (opts.kind === 'weak') {
     /* v21: 틀린 유형(단원)만 묶어 다시 풀기 — 틀린 문제 + 같은 단원 새 문제로 5~10문제 */
-    parent = (opts.parent === 'subject' || opts.parent === 'passages') ? opts.parent : 'home';
+    parent = (opts.parent === 'subject' || opts.parent === 'passages' || opts.parent === 'board') ? opts.parent : 'home';
     var wlbl = (typeof X21WEAK !== 'undefined') ? X21WEAK.titleOf(state.grade, opts.unitId, opts.subject || '') : '';
     wlbl = String(wlbl || '').replace(/^[^ ]+ · /, '');
     title = '약점 복습 · ' + (wlbl || '약한 유형');
@@ -52498,6 +53209,17 @@ function showMis(item, mis) {
     btn.disabled = false;
     btn.textContent = isMath ? '🎬 이 원리 개념 그림 다시 보기' : '📖 관련 개념 그림 바로 보기';
   }
+  /* v22: 오답을 본 자리에서 바로 이 단원 1장 드릴 PDF로 이어 보기 */
+  var pbtn = $('misPdfBtn');
+  if (pbtn) {
+    var psub = (item && item.src && item.src.sub) || (session && session.subject) || (uid ? subjectOfUnit(grade, uid) : '');
+    pbtn.hidden = !(uid && canDrillUnit(grade, psub, uid));
+  }
+  var bwrap = $('misBtns');
+  if (bwrap) {
+    var visN = (btn && !btn.hidden ? 1 : 0) + (pbtn && !pbtn.hidden ? 1 : 0);
+    bwrap.classList.toggle('one', visN <= 1);
+  }
   box.hidden = false;
   if (item) item.mis = mis;
   if (session) session.mis = mis;
@@ -52602,11 +53324,13 @@ function returnToParent() {
   var p = session.parent;
   if (p === 'subject' && session.subject) { showSubject(session.subject); return; }
   if (p === 'passages') { session = null; showPassages(); return; }
+  if (p === 'board') { showBoard(); return; }
   goHome();
 }
 function returnHomeOrParent() {
   if (session && session.parent === 'subject' && session.subject) { var sub = session.subject; session = null; showSubject(sub); return; }
   if (session && session.parent === 'passages') { session = null; showPassages(); return; }
+  if (session && session.parent === 'board') { showBoard(); return; }
   goHome();
 }
 
@@ -52640,8 +53364,17 @@ function renderResult(acc, gained) {
     var src = it.src;
     var ansTxt = (src.type === 'number') ? String(it.ans === undefined ? src.ans : src.ans) : it.opts[it.ans].label;
     if (src.type === 'number') ansTxt = String(src.ans);
+    /* v22: 틀린 문제 하나하나에서 그 단원의 개념 애니메이션/카드로 바로 점프 */
+    var ruid = src.unit || '';
+    var rg = src.grade || state.grade;
+    var rsub = src.sub || session.subject || (ruid ? subjectOfUnit(rg, ruid) : '');
+    var rMath = !!(ruid && typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[ruid]);
+    var rCard = !!(ruid && !rMath && typeof hcOf === 'function' && hcOf(rg, ruid));
+    var rstep = (it.mis && typeof it.mis.step === 'number') ? it.mis.step : 0;
     html += '<div class="review-item"><p>' + esc(src.passage ? ('[' + src.passage.title + '] ' + src.q) : src.q) + '</p>' +
-      '<p class="ans">정답: ' + esc(ansTxt) + '</p></div>';
+      '<p class="ans">정답: ' + esc(ansTxt) + '</p>' +
+      ((rMath || rCard) ? '<button class="review-concept" type="button" data-result-concept="' + esc(ruid) + '" data-rc-sub="' + esc(rsub) + '" data-rc-grade="' + rg + '" data-rc-step="' + rstep + '">' + (rMath ? '🎬 개념 다시 보기' : '📖 개념 카드 보기') + '</button>' : '') +
+      '</div>';
   });
   if (html) { $('wrongReviewList').innerHTML = html; $('wrongReview').hidden = false; }
   else { $('wrongReviewList').innerHTML = ''; $('wrongReview').hidden = true; }
@@ -52669,6 +53402,7 @@ function renderResult(acc, gained) {
             '<div class="weak-btns">' +
               '<button class="weak-retry" type="button" data-weak-retry="' + esc(g.unitId) + '" data-weak-sub="' + esc(g.subject) + '">🔥 이 유형만 다시 풀기</button>' +
               '<button class="weak-concept" type="button" data-weak-concept="' + esc(g.unitId) + '">' + ic + ' 개념 그림 보기</button>' +
+              '<button class="weak-pdf" type="button" data-weak-pdf="' + esc(g.unitId) + '" data-weak-sub="' + esc(g.subject) + '" data-weak-grade="' + g.grade + '">🖨️ 드릴 PDF</button>' +
             '</div></div>';
         }).join('');
         wp.hidden = false;
@@ -52685,7 +53419,7 @@ function renderResult(acc, gained) {
   else { same.hidden = false; same.textContent = session.kind === 'wrong' ? '오답 노트 한 번 더' : '한 번 더 풀기'; }
 
   var hb = $('homeBtn');
-  hb.textContent = session.parent === 'subject' ? '단원 목록으로' : (session.parent === 'passages' ? '지문 목록으로' : '홈으로');
+  hb.textContent = session.parent === 'subject' ? '단원 목록으로' : (session.parent === 'passages' ? '지문 목록으로' : (session.parent === 'board' ? '정복률 보드로' : '홈으로'));
   var rpd = $('resPdfDrill'); if (rpd) rpd.hidden = !(session.kind === 'unit' && session.subject === 'math' && session.unitId);
   var rpw = $('resPdfWrong'); if (rpw) rpw.hidden = !(state.wrong && state.wrong.length);
 }
@@ -52783,7 +53517,7 @@ function openPdfDone(out) {
   if (!modal) { deliverPdfFallback(out); return; }
   var nm = $('pdfDoneName'); if (nm) nm.textContent = out.filename || '학습지.pdf';
   var meta = $('pdfDoneMeta'); if (meta) meta.textContent = 'A4 · 모두 ' + out.pages + '쪽 (문제지 ' + (out.qPages || 1) + '쪽 + 정답지 ' + (out.aPages || (out.pages - 1)) + '쪽) · ' + out.items + '문제 · ' + Math.max(1, Math.round((out.size || 0) / 1024)) + 'KB';
-  var note = $('pdfDoneNote'); if (note) note.textContent = out.title + ' — ' + (out.kind === 'wrong' ? '틀린 문제로 만든 오답 집중 복습지예요. 정답지의 「오답 핵심 팁」을 꼭 읽어 보세요.' : '매번 새 숫자로 만든 1장 드릴이에요. 정답지의 「핵심 해설」로 1:1로 채점해요.');
+  var note = $('pdfDoneNote'); if (note) note.textContent = out.title + ' — ' + (out.kind === 'wrong' ? '틀린 문제로 만든 오답 집중 복습지예요. 정답지의 「오답 핵심 팁」을 꼭 읽어 보세요.' : (out.fromBank ? '이 단원 문제은행에서 고른 1장 드릴이에요. 정답지의 「핵심 개념」 상자로 1:1로 채점해요.' : '매번 새 숫자로 만든 1장 드릴이에요. 정답지의 「핵심 해설」로 1:1로 채점해요.'));
   var sb = $('pdfShareBtn');
   if (sb) sb.hidden = !(typeof X20PDF !== 'undefined' && X20PDF.canShare && X20PDF.canShare());
   modal.hidden = false;
@@ -52946,13 +53680,83 @@ function wire() {
     var pdr = t.closest('[data-pdf-drill]');
     if (pdr) { unlockAudio(); makeDrill(pdr.getAttribute('data-pdf-drill'), 20); return; }
 
+    /* v22: 정복률 보드 — 학기 선택 · 과목 펼침 · 단원 바로 학습/드릴 PDF/약점 다시 풀기 */
+    var bsem = t.closest('[data-board-sem]');
+    if (bsem) {
+      unlockAudio();
+      boardUi.grade = parseInt(bsem.getAttribute('data-board-grade'), 10) || state.grade;
+      var bsemv = parseInt(bsem.getAttribute('data-board-sem'), 10);
+      boardUi.sem = (bsemv === 1 || bsemv === 2) ? bsemv : state.sem;
+      boardUi.openSub = '';
+      renderBoard(false);
+      try {
+        var bt = $('boardGradeTitle');
+        if (bt && bt.scrollIntoView) bt.scrollIntoView({ block: 'start' });
+      } catch (e) {}
+      return;
+    }
+    var bsub = t.closest('[data-board-sub]');
+    if (bsub) {
+      unlockAudio();
+      var bsubk = bsub.getAttribute('data-board-sub');
+      boardUi.openSub = (boardUi.openSub === bsubk) ? '' : bsubk;
+      renderBoard(true);
+      return;
+    }
+    var bpdf = t.closest('[data-board-pdf]');
+    if (bpdf) {
+      unlockAudio();
+      makeUnitDrill(parseInt(bpdf.getAttribute('data-board-u-grade'), 10) || state.grade, bpdf.getAttribute('data-board-u-sub') || '', bpdf.getAttribute('data-board-pdf'), 20);
+      return;
+    }
+    var blearn = t.closest('[data-board-learn]');
+    if (blearn) {
+      unlockAudio();
+      var blg = parseInt(blearn.getAttribute('data-board-u-grade'), 10) || state.grade;
+      var blsem = parseInt(blearn.getAttribute('data-board-u-sem'), 10);
+      var blsub = blearn.getAttribute('data-board-u-sub') || '';
+      var bluid = blearn.getAttribute('data-board-learn');
+      boardSyncSelection(blg, blsem);
+      boardSwitchGrade(blg, blsem);
+      openConcept(bluid, { from: 'board', subject: blsub, grade: blg });
+      return;
+    }
+    var bweak = t.closest('[data-board-weak]');
+    if (bweak) {
+      unlockAudio();
+      var bwg = parseInt(bweak.getAttribute('data-board-u-grade'), 10) || state.grade;
+      var bwsem = parseInt(bweak.getAttribute('data-board-u-sem'), 10);
+      var bwsub = bweak.getAttribute('data-board-u-sub') || '';
+      var bwuid = bweak.getAttribute('data-board-weak');
+      boardSyncSelection(bwg, bwsem);
+      boardSwitchGrade(bwg, bwsem);
+      startSession({ kind: 'weak', subject: bwsub, unitId: bwuid, parent: 'board' });
+      return;
+    }
+    var rcon = t.closest('[data-result-concept]');
+    if (rcon) {
+      unlockAudio();
+      var rcu = rcon.getAttribute('data-result-concept');
+      var rcg = parseInt(rcon.getAttribute('data-rc-grade'), 10) || state.grade;
+      var rcs = rcon.getAttribute('data-rc-sub') || subjectOfUnit(rcg, rcu);
+      var rcst = parseInt(rcon.getAttribute('data-rc-step'), 10) || 0;
+      openConcept(rcu, { from: 'result', subject: rcs, grade: rcg, step: rcst });
+      return;
+    }
+    var wpdf = t.closest('[data-weak-pdf]');
+    if (wpdf) {
+      unlockAudio();
+      makeUnitDrill(parseInt(wpdf.getAttribute('data-weak-grade'), 10) || state.grade, wpdf.getAttribute('data-weak-sub') || '', wpdf.getAttribute('data-weak-pdf'), 20);
+      return;
+    }
+
     /* v21: 약점 개념 바로 복습 — 이 유형만 다시 풀기 / 개념 그림 바로 열기 */
     var wret = t.closest('[data-weak-retry]');
     if (wret) {
       unlockAudio();
       var wuid = wret.getAttribute('data-weak-retry');
       var wsub = wret.getAttribute('data-weak-sub') || '';
-      var wparent = (session && (session.parent === 'subject' || session.parent === 'passages')) ? session.parent : 'home';
+      var wparent = (session && (session.parent === 'subject' || session.parent === 'passages' || session.parent === 'board')) ? session.parent : 'home';
       startSession({ kind: 'weak', subject: wsub, unitId: wuid, parent: wparent });
       return;
     }
@@ -53018,6 +53822,20 @@ function wire() {
   });
 
   $('gradeChip').addEventListener('click', function () { openGrade(); });
+  $('homeBoard').addEventListener('click', function () { unlockAudio(); showBoard(true); });
+  $('boardBack').addEventListener('click', goHome);
+  var misPdfBtn = $('misPdfBtn');
+  if (misPdfBtn) misPdfBtn.addEventListener('click', function () {
+    if (!session) return;
+    var item = session.items[session.idx];
+    var src = (item && item.src) || {};
+    var grade = src.grade || state.grade;
+    var uid = src.unit || session.unitId;
+    var sub = src.sub || session.subject || (uid ? subjectOfUnit(grade, uid) : '');
+    if (!uid) { toast('이 문제의 단원 드릴을 준비하고 있어요.'); return; }
+    unlockAudio();
+    makeUnitDrill(grade, sub, uid, 20);
+  });
   $('gradeBack').addEventListener('click', function () { if (state.hasGrade) goHome(); });
   $('subjectBack').addEventListener('click', goHome);
   $('passagesBack').addEventListener('click', function () { showSubject('kor'); });
@@ -53235,6 +54053,8 @@ try {
       K: K, unitsForSem: unitsForSem, buildUnitObjs: buildUnitObjs, passagesForSem: passagesForSem, semOfUnitId: semOfUnitId, subjectSemSub: subjectSemSub, semOverview: semOverview, subjectKeysOf: subjectKeysOf, subjectMeta: subjectMeta, pickSem: pickSem, semBankCount: semBankCount, semPool: semPool, buildMixed: buildMixed, defaultSemNow: defaultSemNow,
       X20PDF: X20PDF, X20SHEET: X20SHEET, X20DRILL: X20DRILL, X20MIS: X20MIS, X20FAM: X20FAM,
       X21BOOST: X21BOOST, X21WEAK: X21WEAK, buildWeakQueue: buildWeakQueue, fallbackTip: fallbackTip, getWeakUi: function () { return weakUi; }, getPdfUi: function () { return pdfUi; }, openPdfDone: openPdfDone,
+      X22BOARD: X22BOARD, showBoard: showBoard, renderBoard: renderBoard, getBoardUi: function () { return boardUi; }, makeUnitDrill: makeUnitDrill, canDrillUnit: canDrillUnit,
+      renderHome: renderHome, goHome: goHome,
       makeDrill: makeDrill, makeWrongPdf: makeWrongPdf, openDrillSheet: openDrillSheet, closeDrillSheet: closeDrillSheet,
       getSession: function () { return session; }, startSession: startSession, computeMis: computeMis, showSubject: showSubject
     };
