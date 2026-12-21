@@ -89,6 +89,7 @@
 | `family_qa.py` | **34/34 PASS** · 콘솔 오류 0 | 같은 폰 미리보기(엄마 화면·블록 수정·한마디·프리셋·아이 화면 반영·잘못된 코드), 6자리 코드 P2P 스텁 브리지(코드 생성·연결·실시간 상태·완료/별점 반영·엄마 수정→아이 반영·블록 추가·한마디/칭찬·프리셋 전송·연결 끊김) |
 | `visual_qa.py` | **12/12 PASS** · 콘솔 오류 0 | 390×844 · 다크 모드 · 320×568 전 탭 넘침 없음 · 844×390 가로 · SW 등록/캐시 11파일 · 오프라인 새로고침·타이머·웹폰트 |
 | `peer_real.py` | 1/2 (R1 PASS) | 실제 PeerJS 공개 신호 서버에 방 열기 0.7초 성공 · 샌드박스 WebRTC ICE `checking` 고정으로 실제 DataChannel 개통은 미확인(환경 제약) |
+| `live_check.py` | **26/26 PASS** · 콘솔 오류 0 | 라이브(`https://toheartgirl.github.io/happystudy/haru-block/`) 파일 11종 sha256 로컬=라이브 일치(허브 index 카드·sw hub-v23 포함) · 라이브 화면 로드·수학 5시간 10분·21블록·추천 일과 3종·되돌리기·타이머 시작·잔소리 TTS·가족 미리보기·대기화면 저전력 검정·SW `haru-block-v1` 등록 |
 
 ### 대표 스크린샷 (`qa/haru-block-v1/shots/`, 390×844 @2x)
 - `v01-schedule-top.png` 지금 할 일 히어로 + 수학 5시간 10분 + 컬러 카드 / `v02-schedule-cards.png`
@@ -111,3 +112,11 @@
 - 부모 목소리 녹음은 HTTPS·마이크 권한이 필요하며, iOS Safari는 첫 녹음 시 형식(mp4)을 자동 선택.
 - 알림은 앱이 열려 있을 때(화면이 켜진 대기화면 포함) 발화 — OS 백그라운드 푸시는 네이티브 앱(2단계)에서.
 - 타이머 종료·정각 알림은 화면이 켜져 있어야 정확히 울림(1초 틱 기준).
+
+
+## 배포 기록
+- git 본체 커밋 (`toheartgirl/happystudy` `main`): `fc5ba25` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) — 공개 PWA 11파일 + 허브 카드 + QA 기록·스크린샷 70장.
+- 라이브 해시 확인(2026-12-22): `index.html` `4d0ae4274c04…` · `phrases.js` `263807318433…` · `app.js` `09575b5b8e0c…` · `sw.js` `cf163af9a98f…` · `manifest.webmanifest` `695950c56f4a…` · `vendor/peerjs.min.js` `ad5d8870d1e3…` · 아이콘 3·폰트 2 — **11/11 로컬=라이브 일치**, 허브 `index.html`에 `./haru-block/` 카드·허브 `sw.js` `hub-v23`.
+- 피클 미니앱: `8f1669e3-5932-4d69-bdf2-e51f201eb20f` (`pickle://mini-app?id=8f1669e3-5932-4d69-bdf2-e51f201eb20f`) — `mini-app pull` sha256 `4d0ae4274c04…` 로컬과 일치, 공개본 🧪 0.
+- 수정 전 백업: `work/backup/20261222-haru-block-v1/` (허브 index.html·sw.js).
+- 라이브 스크린샷: `shots/live-01-schedule.png` · `live-02-timer.png` · `live-03-family-parent.png` · `live-04-stand.png`
