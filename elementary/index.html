@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>초등 공부방</title>
-<meta name="description" content="초등 공부방 — 2022 개정 교육과정 초1~초6 전과목. 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항, 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 구몬식 1일 1장 드릴 A4 PDF·오답 집중 복습지 PDF(오프라인 순수 JS), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
+<meta name="description" content="초등 공부방 v21 — 2022 개정 교육과정 초1~초6 전과목. 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항, 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 약점 개념 바로 복습(틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기), 구몬식 1일 1장 드릴 A4 PDF·오답 집중 복습지 PDF(오프라인 순수 JS, 핵심 개념·오답 핵심 팁 수록), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
 <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1762,6 +1762,57 @@
   .fam-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* =========================================================
+   초등 공부방 v21 — 약점 개념 바로 복습 · PDF 완성 창
+   ========================================================= */
+
+/* ---------- 결과 화면: 약점 개념 바로 복습 ---------- */
+.weak-panel{
+  margin:14px 0 0;padding:12px 12px 4px;border-radius:16px;
+  background:linear-gradient(180deg,#FFF8EC,#FFFDF8);border:1px solid #F0D9B5;
+  text-align:left;
+}
+.weak-panel[hidden]{display:none}
+.weak-head{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px}
+.weak-head b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:15.5px;color:#9A4A12;line-height:1.2}
+.weak-head span{font-size:10.8px;line-height:1.45;color:#7A6552;word-break:keep-all}
+.weak-row{
+  display:flex;flex-direction:column;gap:7px;padding:9px 10px;margin:0 0 8px;
+  border-radius:13px;background:#FFFDF9;border:1px solid #F2E2CB;
+}
+.weak-info{min-width:0}
+.weak-info b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:13.5px;line-height:1.25;color:var(--ink,#2B2118)}
+.weak-info i{display:block;margin-top:2px;font-style:normal;font-size:10.6px;line-height:1.4;color:#7A6552;word-break:keep-all;overflow-wrap:anywhere}
+.weak-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.weak-btns button{
+  min-height:44px;padding:8px 9px;border-radius:12px;cursor:pointer;white-space:normal;line-height:1.25;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:12.3px;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all;
+}
+.weak-btns .weak-retry{background:linear-gradient(135deg,#E8893A,#C96E22);color:#fff;border:0;box-shadow:0 6px 12px -8px rgba(160,80,20,.8)}
+.weak-btns .weak-concept{background:#EEF4FF;color:#24528F;border:1px solid #C7D9F2}
+.weak-btns button:active{transform:scale(.97)}
+
+/* ---------- PDF 완성 창 ---------- */
+.pdf-done-card .sheet-kicker{color:#238074}
+.pdf-done-file{
+  display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:10px 12px;border-radius:14px;
+  background:#F3FAF7;border:1px solid #C9E6DF;
+}
+.pdf-done-file .pdf-ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:#fff;border:1px solid #C9E6DF}
+.pdf-done-tx{min-width:0;flex:1}
+.pdf-done-tx b{display:block;font-size:12.5px;font-weight:800;color:#1E5148;line-height:1.3;overflow-wrap:anywhere}
+.pdf-done-tx i{display:block;margin-top:2px;font-style:normal;font-size:10.8px;line-height:1.4;color:#4C7B73}
+.pdf-done-note{margin:0 2px 8px;font-size:11.2px;line-height:1.5;color:#5B4B3B;word-break:keep-all}
+.pdf-done-tips{margin:0 2px 4px;padding:0 0 0 16px;font-size:10.5px;line-height:1.5;color:#7A6A58;word-break:keep-all}
+.pdf-done-tips li{margin:0 0 3px}
+.pdf-done-card .sheet-actions{margin-top:10px}
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width:359px){
+  .weak-btns{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 <!--hj-test-remote-core-->
 <!-- ══════════════════════════════════════════════════════════════
@@ -2259,6 +2310,11 @@
           <h3>이번에 틀린 문제</h3>
           <div id="wrongReviewList"></div>
         </div>
+        <!-- v21: 약점 개념 바로 복습 — 틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기 -->
+        <div id="weakPanel" class="weak-panel" hidden>
+          <div class="weak-head"><b>🔁 약점 개념 바로 복습</b><span id="weakSub"></span></div>
+          <div id="weakList"></div>
+        </div>
       </div>
       <div class="result-actions">
         <button id="resPdfDrill" class="pdf-act" type="button" hidden>🖨️ 구몬식 1장 드릴 PDF</button>
@@ -2287,11 +2343,33 @@
         <button type="button" class="seg-btn" data-drill-count="30" aria-pressed="false">30문제</button>
       </div>
     </div>
-    <p class="sheet-note" id="drillNote">1쪽 위에 이름 · 날짜 · 목표 시간 · 걸린 시간 · 맞힌 개수 칸이 들어가요. A4 두 쪽 PDF로 바로 저장·공유돼요.</p>
+    <p class="sheet-note" id="drillNote">1쪽 위에 이름 · 날짜 · 목표 시간 · 걸린 시간 · 맞힌 개수 칸이 들어가요. A4 PDF로 만들면 공유·다운로드 창에서 저장하거나 인쇄할 수 있어요.</p>
     <p class="sheet-msg" id="drillMsg" aria-live="polite"></p>
     <div class="sheet-actions">
       <button id="drillGo" class="primary" type="button">🖨️ PDF 만들기</button>
       <button id="drillCancel" class="ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== v21: PDF 완성 창 (공유·인쇄·다운로드) ========== -->
+<div id="pdfDoneModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pdfDoneTitle">
+  <div class="sheet-card pdf-done-card">
+    <p class="sheet-kicker">🖨️ PDF 완성</p>
+    <h3 id="pdfDoneTitle">학습지 PDF가 준비됐어요!</h3>
+    <div class="pdf-done-file">
+      <span class="pdf-ic" aria-hidden="true">📄</span>
+      <div class="pdf-done-tx"><b id="pdfDoneName">학습지.pdf</b><i id="pdfDoneMeta">A4 · 0쪽 · 0KB</i></div>
+    </div>
+    <p class="pdf-done-note" id="pdfDoneNote"></p>
+    <ul class="pdf-done-tips">
+      <li>「PDF 다운로드」를 누르면 파일로 저장되고, PDF를 열어 인쇄할 수 있어요.</li>
+      <li>인쇄할 때는 용지 A4 · 양면 인쇄 끄기로 뽑으면 문제지와 정답지가 차례대로 나와요.</li>
+    </ul>
+    <div class="sheet-actions">
+      <button id="pdfShareBtn" class="primary" type="button" hidden>📤 공유·인쇄하기</button>
+      <button id="pdfSaveBtn" class="primary" type="button">📥 PDF 다운로드</button>
+      <button id="pdfDoneClose" class="ghost" type="button">닫기</button>
     </div>
   </div>
 </div>
@@ -47745,7 +47823,16 @@ var X20PDF = (function () {
   };
 
   /* ---------- 파일 전달: 다운로드 + navigator.share 폴백 ---------- */
-  function download(bytes, filename) {
+  /* v21: mode 'download' 면 항상 파일로 저장, 'share' 면 공유 가능할 때 공유(안 되면 저장) */
+  function canShare() {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.canShare) return false;
+      var b = new Blob(['%PDF-1.4'], { type: 'application/pdf' });
+      var f = new File([b], 'test.pdf', { type: 'application/pdf' });
+      return !!navigator.canShare({ files: [f] });
+    } catch (e) { return false; }
+  }
+  function download(bytes, filename, mode) {
     var blob = new Blob([bytes], { type: 'application/pdf' });
     var file = null;
     try { file = new File([blob], filename, { type: 'application/pdf' }); } catch (e) { file = null; }
@@ -47763,12 +47850,14 @@ var X20PDF = (function () {
         return { ok: false, via: 'download', error: String(e) };
       }
     }
-    try {
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: filename }).then(function () { return { ok: true, via: 'share' }; })
-          .catch(function () { return anchor(); });
-      }
-    } catch (e) {}
+    if (mode !== 'download') {
+      try {
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: filename }).then(function () { return { ok: true, via: 'share' }; })
+            .catch(function () { return anchor(); });
+        }
+      } catch (e) {}
+    }
     return anchor();
   }
 
@@ -47777,9 +47866,401 @@ var X20PDF = (function () {
   function resetMissing() { missing = {}; }
 
   return {
-    PW: PW, PH: PH, Mm: Mm, doc: doc, sanitize: sanitize, download: download,
+    PW: PW, PH: PH, Mm: Mm, doc: doc, sanitize: sanitize, download: download, canShare: canShare,
     missingList: missingList, resetMissing: resetMissing, usedList: function () { return Object.keys(used); }, resetUsed: function () { used = {}; }, hasFont: function () { return !!(typeof X20FONT !== 'undefined' && X20FONT.R && X20FONT.B); }
   };
+})();
+
+/* =========================================================
+   초등 공부방 v21 — 핵심 개념·오답 해설 보강 (X21BOOST)
+   · TERM_EX: 설명이 짧았던 용어 문제(x18 등)에 한 문장을 더해 오답 해설을 알차게.
+   · UNIT_CORE: 국어·사회·과학·통합교과 핵심 단원의 '약점 개념 한 줄'(틀린 문제 피드백·약점 복습·PDF 팁에 사용).
+   · cardStepFor: 비수학 문제의 낱말과 가장 잘 맞는 개념 그림 카드 단계를 찾아 바로 연다.
+   ========================================================= */
+var X21BOOST = (function () {
+  'use strict';
+
+  /* ---------- 1) 용어 문제 한 문장 더 (기존 설명 + 덧붙임) ---------- */
+  var TERM_EX = {
+    /* 국어 */
+    '가람': '옛말에서 ‘강’을 뜻하는 고유어예요. 고유어와 한자어를 짝지어 기억해요.',
+    '계시다': '‘있다’를 높이는 말로, 어른이 어딘가에 있을 때 써요. “할머니께서 집에 계세요.”',
+    '높임말': '어른을 공손하게 높여 쓰는 말이에요. ‘밥→진지’, ‘나이→연세’처럼 바꿔 써요.',
+    '낫다': '병이나 상처가 나아지는 뜻이에요. ‘낳다(아이를 낳다)’와 소리가 비슷해 자주 헷갈려요.',
+    '낮다': '높이가 아래로 내려가 있는 모습이에요. 반대말은 ‘높다’예요.',
+    '드시다': '‘먹다’를 높이는 말이에요. “할아버지께서 진지를 드세요.”처럼 써요.',
+    '말씀': '‘말’을 높이는 말이에요. “선생님 말씀을 들어요.”처럼 써요.',
+    '맞장구': '다른 사람의 말에 짧게 호응해 주는 말이에요. “맞아!”, “그러게!” 같은 말이에요.',
+    '문맥': '앞뒤 문장의 흐름을 보면 여러 뜻이 있는 낱말의 뜻을 정확히 알 수 있어요.',
+    '반대말': '뜻이 정반대인 낱말이에요. ‘크다↔작다’, ‘높다↔낮다’처럼 짝을 지어 익혀요.',
+    '반의어': '뜻이 서로 반대인 낱말이에요. ‘밝다’의 반의어는 ‘어둡다’예요.',
+    '보시다': '‘보다’를 높이는 말이에요. “할머니께서 텔레비전을 보세요.”처럼 써요.',
+    '본뜻': '낱말이 바탕으로 가지고 있는 원래의 뜻이에요.',
+    '사실': '누가 보아도 확인할 수 있는 맞는 내용이에요. 의견과 구별해서 써요.',
+    '시다': '맛이 신 느낌을 나타내는 말이에요. ‘맵다’와는 다른 느낌이에요.',
+    '안': '‘아니’의 준말로, “안 가요”처럼 뒤의 말을 부정할 때 써요.',
+    '연세': '‘나이’의 높임말이에요. “할아버지 연세가 어떻게 되세요?”',
+    '올림말': '국어사전에 올려져 있는 낱말이에요. 사전에서 표제어로 찾는 말이에요.',
+    '운율': '시를 읽을 때 느껴지는 리듬감이에요. 비슷한 소리를 되풀이해 만들어요.',
+    '원인': '일이 일어나게 한 까닭이에요. “비가 와서(원인) 운동장이 젖었다(결과).”',
+    '결과': '원인 때문에 일어난 일이에요. 원인 다음에 결과가 와요.',
+    '유의어': '뜻이 비슷한 낱말이에요. ‘기쁘다’와 ‘즐겁다’가 유의어예요.',
+    '주어': '‘누가, 무엇이’에 해당하는 말로, 문장에서 꼭 필요한 뼈대예요.',
+    '진지': '‘밥’을 높이는 말이에요. “어른께 진지를 올려 드려요.”',
+    '한자어': '한자로 이루어진 낱말이에요. ‘국토(國土)’처럼 글자마다 뜻이 있어요.',
+    '하위어': '상위어에 속하는 낱말이에요. ‘과일’이 상위어라면 ‘사과’는 하위어예요.',
+    '할게': '‘할게’는 ‘-ㄹ게’로 적는 말이에요. 약속하거나 말하는 사람의 뜻을 나타내요.',
+    '동사': '움직임을 나타내는 낱말이에요. ‘뛰다’, ‘먹다’, ‘웃다’처럼 행동을 가리켜요.',
+    '사건': '이야기에서 일어난 일이에요. 이야기는 사건을 중심으로 이어져요.',
+    '동화': '상상으로 지어낸 이야기예요. “아기 돼지 삼 형제”처럼 지어낸 글을 말해요.',
+    '처음': '이야기가 시작되는 부분이에요. 누가 나오고 어디서 일어났는지 알려 줘요.',
+    '꿈': '앞으로 이루고 싶은 미래의 모습이에요. 이루려면 작은 목표부터 세워 봐요.',
+    '아이디어': '새롭게 떠오른 생각이에요. 생활 속 불편을 고쳐 주는 생각도 아이디어예요.',
+    '소리': '귀로 들을 수 있는 것이에요. 물체가 떨리면 소리가 나요.',
+    '차례': '순서를 지키는 일이에요. 차례를 지키면 모두 사이좋게 이용할 수 있어요.',
+    '약속': '함께 지키기로 정한 것이에요. 약속을 지키면 서로 믿을 수 있어요.',
+    '뜨겁다': '온도가 아주 높은 느낌이에요. 반대말은 ‘차갑다’예요.',
+    '차갑다': '온도가 아주 낮은 느낌이에요. 반대말은 ‘뜨겁다’예요.',
+    '단점': '내가 잘하지 못하는 점이에요. 단점은 조금씩 고쳐 가면 돼요.',
+    '자립': '스스로 해내는 힘이에요. 내 일을 내가 하는 것이 자립의 첫걸음이에요.',
+    '습관': '날마다 되풀이하는 행동이에요. 좋은 습관을 들이면 하루가 든든해져요.',
+    '성장': '몸과 마음이 자라는 것이에요. 잠과 밥, 운동이 성장을 도와요.',
+    '청결': '깨끗하게 씻고 닦는 것이에요. 손 씻기와 양치가 청결한 생활이에요.',
+    /* 과학 */
+    '씨': '식물의 새끼가 싹트는 것이에요. 씨가 물과 햇빛을 만나 싹을 틔워요.',
+    '싹': '씨에서 처음 돋는 어린싹이에요. 뿌리가 먼저 나오고 그다음 줄기와 잎이 나와요.',
+    '발아': '씨에서 싹이 트는 것이에요. 물, 공기, 알맞은 온도가 필요해요.',
+    '물체': '모양과 크기가 있는 것이에요. 책상, 공, 돌처럼 눈으로 볼 수 있고 만질 수 있어요.',
+    '물질': '물체를 이루는 재료예요. 나무, 유리, 금속처럼 물체를 만드는 바탕이에요.',
+    '빗면': '비스듬히 기울어진 길이에요. 빗면을 쓰면 적은 힘으로 무거운 물체를 올릴 수 있어요.',
+    '조수': '바닷물이 하루에 두 번쯤 오르내리는 것이에요. 밀물과 썰물이 번갈아 일어나요.',
+    '층리': '지층에 나타난 줄무늬예요. 오래된 지층은 아래에, 새로운 지층은 위에 쌓여요.',
+    '질량': '물체가 가진 고유한 양이에요. 장소가 달라져도 질량은 변하지 않아요.',
+    '뉴턴(N)': '무게의 단위예요. 무게는 물체에 작용하는 지구의 인력의 크기예요.',
+    '수증기': '물이 기체로 바뀐 것이에요. 물이 증발하거나 끓을 때 수증기가 돼요.',
+    '지하수': '땅속으로 스며든 물이에요. 빗물이 흙과 바위 사이로 스며들어 모여요.',
+    '분화구': '화산이 터지는 입구예요. 마그마가 지표로 나오는 곳이에요.',
+    '평면거울': '평평한 거울이에요. 물체와 같은 크기로 좌우가 바뀌어 비쳐요.',
+    '온도계': '온도를 재는 도구예요. 온도가 높을수록 액체가 늘어나 눈금이 올라가요.',
+    '지구': '생명이 살아가는 행성이에요. 지구는 자전하며 낮과 밤을 만들어요.',
+    '화성': '붉은 흙을 가진 행성이에요. 산화 철이 많아 붉게 보여요.',
+    '토성': '고리가 뚜렷한 행성이에요. 태양에서 여섯 번째 행성이에요.',
+    '별': '스스로 빛을 내는 천체예요. 태양도 스스로 빛을 내는 별이에요.',
+    '별자리': '별을 이어 만든 모양이에요. 북두칠성, 카시오페이아자리처럼 별을 이어 붙여 이름 지어요.',
+    '용질': '녹는 물질이에요. 소금처럼 물에 녹아 사라지는 물질이에요.',
+    '용매': '녹이는 물질이에요. 물처럼 용질을 녹이는 물질이에요.',
+    '수용액': '물을 용매로 한 용액이에요. 소금물, 식초물이 수용액이에요.',
+    '기온': '공기의 온도예요. 온도계로 재고 섭씨(℃)로 나타내요.',
+    '기압': '공기가 누르는 힘의 크기예요. 높은 곳으로 갈수록 기압이 낮아져요.',
+    '안개': '땅 가까이에 낀 구름이에요. 수증기가 식어 아주 작은 물방울로 변한 거예요.',
+    '위치': '어느 기준에서 본 곳이에요. 기준이 바뀌면 위치를 나타내는 말도 바뀌어요.',
+    '일식': '달이 태양을 가리는 것이에요. 달이 태양과 지구 사이에 들어올 때 일어나요.',
+    '달': '지구의 유일한 위성이에요. 달은 스스로 빛을 내지 않고 태양 빛을 받아 빛나요.',
+    '기공': '잎의 숨구멍이에요. 기공으로 기체가 드나들며 물도 증발해요.',
+    '실상': '스크린에 비치는 상이에요. 볼록 렌즈로 만든 상은 상하좌우가 뒤바뀌어요.',
+    '돋보기': '볼록렌즈를 쓴 도구예요. 가까운 물체를 크게 보이게 해요.',
+    '빛의 성질': '직진·반사·굴절이에요. 빛은 곧게 나아가고, 거울에서 반사되고, 렌즈에서 꺾여요.',
+    '전지': '전기를 공급하는 장치예요. 건전지의 +극과 -극이 전기를 밀어내요.',
+    '회로': '전기가 흐르는 길이에요. 전지, 전선, 전구가 끊김 없이 이어져야 해요.',
+    '도체': '전기가 잘 흐르는 물질이에요. 구리, 철 같은 금속이 도체예요.',
+    '소화': '불을 끄는 것이에요. 산소를 막거나 온도를 낮추면 불이 꺼져요.',
+    '소화기': '불을 끄는 기구예요. 소화기 사용법을 익혀 두면 불이 났을 때 안전해요.',
+    '연소 생성물': '이산화탄소와 물이에요. 탈 물질이 산소와 만나 타면 만들어져요.',
+    '관절': '두 뼈가 이어지는 곳이에요. 팔꿈치, 무릎처럼 뼈와 뼈가 만나는 부분이에요.',
+    '물의 세 가지 모습': '얼음, 물, 수증기예요. 온도가 변하면 상태가 바뀌어요.',
+    /* 사회 */
+    '과거': '지난일, 즉 지금보다 앞서 지나간 시간과 그때 일어난 일이에요.',
+    '현재': '지금 일어나는 일이에요. 과거와 미래 사이의 이 순간이에요.',
+    '미래': '앞으로 올 때와 그때 일어날 일이에요. 오늘의 선택이 미래를 바꿔요.',
+    '절구': '옛날 곡식을 빻던 도구예요. 돌이나 나무로 만들어 곡식을 으깼어요.',
+    '유물': '옛날 사람이 남긴 물건이에요. 토기, 도구, 무기처럼 과거 생활을 알려 줘요.',
+    '지형': '땅의 높낮이와 생김새예요. 산, 들, 강, 바다처럼 땅이 생긴 모양이에요.',
+    '산지': '산이 많은 지형이에요. 경사가 급하고 밭이나 과수원을 많이 만들어요.',
+    '평야': '넓고 평탄한 들판이에요. 물이 풍부해 농사에 좋아요.',
+    '하천': '강과 개울이에요. 빗물이 모여 낮은 곳으로 흘러가요.',
+    '바닷가': '바다에 접한 땅이에요. 어업과 해수욕, 관광이 이루어져요.',
+    '도시': '건물과 사람이 많은 곳이에요. 일자리와 문화 시설이 많아요.',
+    '촌락의 일': '농사·임업·어업이에요. 자연환경을 이용해 생활해요.',
+    '소비': '물건을 사서 쓰는 것이에요. 필요한 것과 원하는 것을 구별해 현명하게 소비해요.',
+    '노동': '사람이 일하는 힘이에요. 노동으로 물건을 만들고 서비스를 제공해요.',
+    '시장': '물건을 사고파는 곳이에요. 파는 사람과 사는 사람이 만나는 곳이에요.',
+    '상인': '물건을 파는 사람이에요. 시장에서 물건을 팔아요.',
+    '영토': '나라의 땅이에요. 영해와 영공을 포함해 나라의 영역이라고 해요.',
+    '영해': '나라의 바다예요. 기준선에서 12해리까지를 영해로 정해요.',
+    '영공': '나라의 하늘이에요. 영토와 영해 위의 하늘까지 나라의 영역이에요.',
+    '수도권': '서울과 그 주변 지역이에요. 사람과 산업이 많이 모여 있어요.',
+    '산업': '농업·공업·서비스업이에요. 사람들이 일해서 돈을 버는 활동이에요.',
+    '권리': '모두가 누려야 할 것이에요. 사람답게 살기 위해 꼭 필요한 것이에요.',
+    '헌법': '나라의 가장 높은 법이에요. 국민의 권리와 나라의 틀을 정해요.',
+    '국회': '법을 만드는 입법 기관이에요. 국민이 뽑은 국회의원이 모여 법을 만들어요.',
+    '고조선': '우리나라 최초의 나라예요. 단군왕검이 세웠다고 전해져요.',
+    '삼국': '고구려·백제·신라가 세 나라예요. 서로 힘을 키우며 겨루었어요.',
+    '신라': '삼국을 통일한 나라예요. 676년에 삼국 통일을 이뤄 냈어요.',
+    '발해': '고구려를 계승한 나라예요. 대조영이 세웠어요.',
+    '왕건': '고려를 세운 임금이에요. 후삼국을 통일하고 고려를 열었어요.',
+    '훈민정음': '한글의 옛 이름이에요. 세종대왕이 만들어 백성에게 널리 알렸어요.',
+    '법': '모두가 지켜야 하는 규칙이에요. 법을 지켜야 사회가 안전하고 질서 있어져요.',
+    '선거': '국민이 대표를 뽑는 일이에요. 보통·평등·직접·비밀 선거로 치러요.',
+    '정견': '후보자의 정치적 생각이에요. 정견을 살펴보고 투표해요.',
+    '수요': '사고 싶어 하는 양이에요. 수요가 많으면 값이 오르기 쉬워요.',
+    '공급': '팔려고 하는 양이에요. 공급이 많으면 값이 내리기 쉬워요.',
+    '국기': '나라를 대표하는 깃발이에요. 우리나라 국기는 태극기예요.',
+    '피자': '이탈리아에서 온 음식이에요. 나라마다 대표 음식이 달라요.',
+    /* 통합교과 */
+    '교실': '수업을 듣는 곳이에요. 학교에서 가장 많은 시간을 보내는 곳이에요.',
+    '급식실': '점심을 먹는 곳이에요. 질서 있게 줄을 서서 식사해요.',
+    '도서관': '책을 읽고 빌리는 곳이에요. 조용히 이용하고 책을 아껴요.',
+    '실내화': '교실에서 신는 신발이에요. 실내를 깨끗하게 지키기 위해 갈아 신어요.',
+    '아침': '하루가 시작되는 때예요. 해가 떠오르고 하루 일과를 시작해요.',
+    '점심': '낮에 먹는 끼니예요. 하루의 가운데 즈음에 먹어요.',
+    '저녁': '해가 질 무렵의 때예요. 하루 일과를 마치고 쉬는 시간이에요.',
+    '밤': '날이 어두워져 잠자는 때예요. 푹 자면 키도 크고 머리가 맑아져요.',
+    '양치': '이를 깨끗이 닦는 일이에요. 하루에 세 번, 식사 뒤에 해요.',
+    '세수': '얼굴과 손을 씻는 일이에요. 아침에 일어나면 세수로 하루를 시작해요.',
+    '숙면': '푹 자는 잠이에요. 어린이는 하루 9~11시간 자는 것이 좋아요.',
+    '산': '높이 솟아오른 땅이에요. 산에는 나무와 여러 동식물이 살아요.',
+    '강': '큰 물이 흘러가는 길이에요. 빗물이 모여 낮은 곳으로 흘러가요.',
+    '바다': '넓고 짠물이 가득한 곳이에요. 지구 표면의 대부분을 덮고 있어요.',
+    '흙': '식물이 뿌리 내리는 땅이에요. 흙에는 식물에 필요한 양분이 있어요.',
+    '공원': '함께 쉬고 노는 곳이에요. 모두가 함께 쓰는 곳이에요.',
+    '우체국': '편지를 보내는 곳이에요. 편지와 소포를 보내고 찾을 수 있어요.',
+    '마을의 시설': '함께 쓰는 곳이에요. 도서관, 우체국, 공원처럼 주민이 같이 이용해요.',
+    '물건': '사람이 만들어 쓰는 것이에요. 쓰임에 맞게 만들어져요.',
+    '업적': '인물이 이룬 중요한 일이에요. 위인들이 남긴 업적을 배워요.',
+    '사진': '그때의 모습을 남긴 것이에요. 기억을 기록으로 남기는 방법이에요.',
+    '한글': '우리나라의 글자예요. 세종대왕 때 만들어 누구나 쉽게 배울 수 있어요.',
+    '한복': '우리나라의 전통 옷이에요. 설날과 추석 같은 명절에 입어요.',
+    '한옥': '우리나라의 전통 집이에요. 나무와 흙으로 지어 여름에는 시원해요.',
+    '삼원색': '빨강·노랑·파랑이에요. 이 세 가지로 여러 색을 만들어 낼 수 있어요.',
+    '색의 3속성': '색상·명도·채도예요. 색을 구별하는 세 가지 기준이에요.',
+    '명도': '색이 밝고 어두운 정도예요. 명도가 높으면 밝고 낮으면 어두워요.',
+    '채도': '색이 맑고 탁한 정도예요. 채도가 높으면 선명하고 낮으면 탁해요.',
+    /* 음악·미술·체육·도덕·실과 */
+    '가락': '높고 낮은 음이 이어지며 만들어지는 노래의 흐름이에요.',
+    '가사': '노래의 말이에요. 가사의 뜻을 생각하며 노래하면 감정이 잘 전해져요.',
+    '발성': '소리를 바르게 내는 것이에요. 바른 자세로 숨을 내쉬며 소리 내요.',
+    '리듬 악보': '리듬을 만든 악보예요. 음높이 없이 리듬만 적어요.',
+    '리듬꼴': '리듬의 짧은 덩어리예요. 길고 짧은 소리가 되풀이되는 틀이에요.',
+    '음높이': '음이 높고 낮은 정도예요. 음높이는 소리의 빠르기와 다르지요.',
+    '빠르기': '음악이 진행되는 속도예요. 빠르면 경쾌하고 느리면 차분하게 들려요.',
+    '장단': '리듬을 나타내는 말이에요. 우리나라 전통 음악의 리듬을 장단이라고 해요.',
+    '악곡': '음악의 곡이에요. 하나의 악곡에는 가락과 리듬이 담겨 있어요.',
+    '셈여림': '소리의 세고 여림이에요. 음악에 느낌을 살려 주는 중요한 요소예요.',
+    '모양': '사물의 생김새예요. 모양을 자세히 보면 느낌이 달라 보여요.',
+    '무늬': '되풀이되는 모양이에요. 같은 모양이 규칙적으로 되풀이돼요.',
+    '느낌': '보고 떠오르는 마음이에요. 같은 작품도 사람마다 느낌이 달라요.',
+    '점': '찍은 작은 자국이에요. 점이 이어지면 선이 되고, 선이 모이면 면이 돼요.',
+    '질감': '만졌을 때 느껴지는 결이에요. 까슬까슬한 질감, 미끈한 질감이 있어요.',
+    '재료': '그림과 작품에 쓰는 것이에요. 재료에 따라 표현이 달라져요.',
+    '예술가': '작품을 만든 사람이에요. 화가, 조각가, 사진작가가 있어요.',
+    '관람': '작품을 보러 가는 일이에요. 관람할 때는 조용하고 예절을 지켜요.',
+    '주제': '표현하려는 중심 생각이에요. 작품을 만들 때 무엇을 표현할지 정해요.',
+    '팀': '함께 편을 이루는 사람들이에요. 팀원끼리 협동해야 힘이 모여요.',
+    '근력': '무거운 것을 드는 힘이에요. 몸속 근육이 내는 힘이에요.',
+    '자기 기록': '나의 최고 기록이에요. 기록을 세우고 조금씩 더 나아가요.',
+    '신뢰': '서로 믿는 마음이에요. 약속을 지키고 정직하게 행동할 때 쌓여요.',
+    '역할': '함께 일할 때 맡은 몫이에요. 가족과 학급에서 맡은 일이에요.',
+    '장점': '내가 가진 좋은 점이에요. 장점을 살리고 단점은 고쳐 가요.',
+    '자신감': '나를 믿는 마음이에요. 작은 성공을 경험하며 키워요.',
+    '봉사': '이웃을 위해 돕는 일이에요. 보답을 바라지 않고 기쁘게 도와요.',
+    '온실가스': '지구를 덥히는 기체예요. 적게 내기 위해 전기와 물을 아껴요.',
+    '발명품': '새로 만들어 낸 물건이에요. 생활의 불편을 해결하려는 생각에서 나와요.',
+    '하드웨어': '컴퓨터의 기계 부분이에요. 화면, 키보드, 본체가 하드웨어예요.'
+  };
+
+  /* ---------- 2) 단원 핵심 개념 한 줄 (국어·사회·과학·통합교과 핵심 단원) ---------- */
+  var UNIT_CORE = {
+    /* 초1 국어 */
+    'g1:g1jamo': '자음과 모음이 만나 글자가 되고, 받침이 있으면 소리가 막혀 끝나요.',
+    'g1:g1word': '낱말은 가리키는 뜻이 있고, 비슷한 말과 반대말로 짝지어 배워요.',
+    'g1:g1sent': '문장은 ‘누가 무엇을 해요’의 뼈대가 갖추어져야 온전해요.',
+    'g1:g1spell': '받아쓰기는 소리 나는 대로가 아니라 낱말의 바른 표기를 써요.',
+    'g1:g1talk': '상대의 말을 끝까지 듣고, 상황과 차례에 맞게 말해요.',
+    /* 초2 국어 */
+    'g2:jamo': '비슷한 소리의 모음도 글자로 구별해 쓰고, 겹받침의 두 소리를 모두 내어 읽어요.',
+    'g2:word': '낱말은 자리에 따라 여러 뜻을 가질 수 있어 문장 속 뜻을 살펴요.',
+    'g2:spell': '소리가 달라도 뜻이 살아 있도록 바르게 표기하고, 낱말은 띄어 써요.',
+    'g2:sent': '문장은 주어와 서술어로 생각을 완전하게 담고, 속담에는 지혜가 담겨 있어요.',
+    'g2:talk': '듣고 싶은 말을 찾으며 듣고, 상황과 상대에 맞게 말해요.',
+    'g2:eng': '알파벳에는 이름과 소리가 따로 있어, 소리 내어 읽으며 기초 낱말을 익혀요.',
+    /* 초3 국어 */
+    'g3:g3vocab': '모르는 낱말은 앞뒤 문맥으로 뜻을 짐작하고, 높임말을 알맞게 써요.',
+    'g3:g3spell': '소리가 바뀌어도 뜻이 드러나게 받침과 사이시옷을 바르게 적어요.',
+    'g3:g3sent': '주어와 서술어가 문장의 뼈대이고, 꾸며 주거나 이어 주는 말이 붙어요.',
+    'g3:g3idiom': '속담은 짧은 말 속에 지혜를, 관용구는 굳어진 표현을 담고 있어요.',
+    'g3:g3word': '사전은 가나다순으로 찾고, 낱말의 기본형과 갈래를 알아보아요.',
+    /* 초4 국어 */
+    'g4:g4vocab': '문맥과 문단의 다른 문장을 힌트 삼아 낱말의 뜻을 파악해요.',
+    'g4:g4spell': '받침이 만나 소리가 바뀌어도 표기는 바꾸지 않아요. 같은 소리 다른 말을 구별해요.',
+    'g4:g4sent': '문장 성분의 자리와 역할을 알고, 높임 표현을 격식에 맞게 써요.',
+    'g4:g4think': '중요한 문장을 골라 짧게 줄이고, 근거를 들어 추론해요.',
+    'g4:g4honor': '높임의 정도를 구별해 쓰고, 관용구와 속담을 상황에 맞게 써요.',
+    'g4:g4dict': '사전과 표·그래프에서 필요한 정보를 찾고, 출처를 확인해 판단해요.',
+    /* 초5 국어 */
+    'g5:g5vocab': '한자어의 짜임을 알면 낱말 뜻을 쉽게 알 수 있어요.',
+    'g5:g5spell': '어간과 어미를 구별하고 된소리·거센소리를 바르게 적어요.',
+    'g5:g5sent': '주어·목적어·서술어의 자릿수와 호응 관계를 맞춰 문장을 써요.',
+    'g5:g5idiom': '관용구는 굳어진 말, 속담은 교훈, 성어는 한자 네 글자예요.',
+    'g5:g5debate': '주장에는 근거가 필요하고, 토론은 정해진 절차로 진행해요.',
+    'g5:g5sum': '중요한 문장을 고르고 짧게 줄여 내 말로 바꾸면 요약이 돼요.',
+    /* 초6 국어 */
+    'g6:g6vocab': '한자어는 글자 뜻의 결합이에요. 문맥에 맞는 낱말을 골라 써요.',
+    'g6:g6spell': '맞춤법은 소리대로 적되 어법에 맞게 적는 것이 원칙이에요.',
+    'g6:g6grammar': '문장 성분과 문법 요소의 역할을 알고 바르게 문장을 써요.',
+    'g6:g6style': '원관념을 보조관념에 빗대는 비유와 어조의 효과를 익혀요.',
+    'g6:g6idiom': '성어의 유래와 속담의 뜻을 알고 상황에 맞게 표현해요.',
+    'g6:g6debate': '입론-반론-최종 발언으로 토론하고, 매체의 근거를 비판적으로 살펴요.',
+    /* 초1~2 통합교과 */
+    'g1:integ1:hakgyo': '학교에는 배우는 곳, 쉬는 곳, 돌보는 곳이 있고 학교 규칙을 지켜요.',
+    'g1:integ1:saram': '가족과 이웃, 여러 직업의 사람들에게 고마운 마음을 표현해요.',
+    'g1:integ1:nara': '태극기, 한글, 한복, 명절처럼 우리나라를 나타내는 것을 알아요.',
+    'g1:integ1:tamheom': '탐험은 계획을 세우고 필요한 것을 챙겨 안전하게 다녀와 기록해요.',
+    'g1:integ1:haru': '하루는 아침·낮·저녁·밤으로 이어지고, 때에 맞는 생활 습관이 중요해요.',
+    'g1:integ1:yaksok': '약속을 지키면 안전하고 사이좋게 지낼 수 있어요.',
+    'g1:integ1:sangsang': '상상은 없는 것을 그려 보는 힘이고, 상상과 현실을 구별해요.',
+    'g1:integ1:iyagi': '이야기는 처음-가운데-끝의 차례로 이어져요.',
+    'g2:integ:na': '나를 이루는 몸과 마음을 알고, 기분과 습관을 가꿔요.',
+    'g2:integ:maeul': '마을의 시설을 함께 아껴 쓰고 이웃에게 인사해요.',
+    'g2:integ:jayeon': '식물과 동물은 저마다 사는 곳이 있고 계절에 따라 모습을 바꿔요.',
+    'g2:integ:segye': '나라마다 언어와 문화가 다르며, 다름을 존중해요.',
+    'g2:integ:gyejeol': '한 해는 사계절로 나뉘고 계절에 맞게 옷과 생활을 준비해요.',
+    'g2:integ:mulgeon': '물건은 쓰임에 맞는 모양과 재료로 만들어지고, 아껴 쓰면 오래가요.',
+    'g2:integ:inmul': '나를 돕는 사람의 고마움을 알고, 존경하는 인물의 좋은 점을 본받아요.',
+    'g2:integ:gieok': '기억은 흐려지므로 그림·사진·글로 기록을 남겨요.',
+    /* 초3 사회·과학 */
+    'g3:soc:1': '우리가 사는 곳은 집·학교·마을·도시처럼 크기가 다른 장소로 이루어져요.',
+    'g3:soc:2': '박물관, 옛 물건, 옛 건물 같은 자료로 과거의 생활을 알 수 있어요.',
+    'g3:soc:3': '사회 변화로 생활이 달라지고, 서로 다른 문화를 존중해야 해요.',
+    'g3:soc:4': '옷·음식·집은 시대에 따라 달라졌고, 지킬 가치가 있는 옛것도 있어요.',
+    'g3:sci:1': '물체를 움직이려면 밀거나 당기는 힘이 필요하고, 도구를 쓰면 힘을 줄일 수 있어요.',
+    'g3:sci:2': '동물은 사는 곳에 맞는 몸과 숨 쉬는 방법, 몸을 지키는 방법을 가지고 있어요.',
+    'g3:sci:3': '식물은 사는 곳에 맞게 잎의 모양과 두께, 뿌리의 생김새가 달라요.',
+    'g3:sci:4': '생물은 태어나 자라 자손을 남기고 죽기까지 한살이의 과정을 거쳐요.',
+    'g3:sci:5': '물체는 모양과 크기가 있는 것이고, 물질은 물체를 이루는 재료예요.',
+    'g3:sci:6': '지구 표면은 바다가 약 71%, 육지가 약 29%이며 조수와 갯벌이 있어요.',
+    'g3:sci:7': '물체가 떨리면 소리가 나고, 떨림의 세기와 빠르기가 소리의 세기와 높낮이를 정해요.',
+    'g3:sci:8': '감염병은 병원체가 몸에 들어와 생기며, 손 씻기와 예방 접종으로 막아요.',
+    /* 초4 사회·과학 */
+    'g4:soc4:1': '산·강·바다·기후처럼 사람의 손을 거치지 않은 환경이 자연환경이에요.',
+    'g4:soc4:2': '사람들이 만든 도로·건물·시장 같은 인문 환경과 중심지의 기능을 알아요.',
+    'g4:soc4:3': '촌락은 자연과 가깝고 도시는 사람과 건물이 많으며, 서로 필요한 것을 주고받아요.',
+    'g4:soc4:4': '생산·소비·유통이 경제 활동이고, 자원을 알맞게 써야 현명한 소비예요.',
+    'g4:soc4:5': '지역끼리 물건·사람·정보를 주고받는 교류는 교통로를 따라 이루어져요.',
+    'g4:soc4:6': '모두를 위해 일하는 공공기관을 알고, 주민으로서 참여해요.',
+    'g4:sci4:1': '자갈·모래·진흙이 쌓이고 굳어 지층이 되며, 그 속에 화석이 남아요.',
+    'g4:sci4:2': '씨가 물을 머금어 싹이 트고, 자라서 꽃이 피고 열매를 맺어 다시 씨를 남겨요.',
+    'g4:sci4:3': '무게는 양팔저울과 용수철저울로 재고, 1kg, 1g, 뉴턴(N) 단위를 써요.',
+    'g4:sci4:4': '빛은 곧게 나아가 그림자가 생기고, 거울에서는 빛이 반사돼요.',
+    'g4:sci4:5': '물은 얼음·물·수증기로 상태가 바뀌어도 무게는 변하지 않아요.',
+    'g4:sci4:6': '물은 증발→응결→강수→흐름의 과정을 되풀이하며 지구를 돌아요.',
+    'g4:sci4:7': '화산은 마그마가 지표로 나와 분출하고, 지진은 땅속 암석이 갈라지며 흔들려요.',
+    'g4:sci4:8': '빛은 물체에 닿아 반사되고, 소리는 물체의 떨림으로 공기까지 전달돼요.',
+    /* 초5 사회·과학 */
+    'g5:soc5:1': '우리나라는 아시아 대륙 동쪽의 반도 국가이고, 영토·영해·영공이 영역이에요.',
+    'g5:soc5:2': '우리나라는 동쪽과 북쪽이 높아 하천이 서쪽과 남쪽으로 흐르고 계절 변화가 뚜렷해요.',
+    'g5:soc5:3': '인구와 도시·교통·산업 시설이 인문 환경이며, 개발과 보전의 균형이 필요해요.',
+    'g5:soc5:4': '인권은 누구나 가지는 권리이고, 인권 침해를 알아차리고 지키는 행동이 중요해요.',
+    'g5:soc5:5': '헌법은 나라의 가장 높은 법이고, 국민의 권리와 함께 의무도 정해요.',
+    'g5:soc5:6': '고조선부터 삼국, 남북국 시대로 이어지며 우리 역사의 틀이 만들어졌어요.',
+    'g5:soc5:7': '고려와 조선의 문화유산(팔만대장경, 청자, 훈민정음 등)에 옛사람의 지혜가 담겨 있어요.',
+    'g5:soc5:8': '조선 후기 실학과 서민 문화, 개화와 일제 강점기를 지나 오늘날의 우리가 되었어요.',
+    'g5:sci5:1': '온도는 온도계로 재고, 열은 온도가 높은 곳에서 낮은 곳으로 이동해요.',
+    'g5:sci5:2': '태양계는 태양과 8개 행성, 위성, 소행성으로 이루어지고 별은 스스로 빛을 내요.',
+    'g5:sci5:3': '용질이 용매에 녹아 용액이 되고, 온도와 용매에 따라 녹는 양이 달라져요.',
+    'g5:sci5:4': '균류·세균·바이러스의 특징을 알고, 발효처럼 생활에 이용하는 경우를 알아요.',
+    'g5:sci5:5': '생물과 비생물이 서로 영향을 주고받는 생태계, 먹이 사슬과 환경 적응을 배워요.',
+    'g5:sci5:6': '기온·습도·바람·구름의 양으로 날씨를 나타내고, 일기도를 읽어요.',
+    'g5:sci5:7': '운동은 기준에 따른 위치 변화이고, 속력은 단위 시간 동안 이동한 거리예요.',
+    'g5:sci5:8': '산성과 염기성은 지시약의 색 변화로 구별하고, 만나면 중화 반응이 일어나요.',
+    /* 초6 사회·과학 */
+    'g6:soc6:1': '4·19 혁명, 5·18 민주화 운동, 6월 민주 항쟁으로 우리 민주주의가 발전했어요.',
+    'g6:soc6:2': '민주 정치의 원리와 삼권 분립을 알고, 국가 기관은 서로 견제하고 균형을 이뤄요.',
+    'g6:soc6:3': '선거의 원칙과 기능을 알고, 선거 말고도 시민 참여 방법이 여러 가지 있어요.',
+    'g6:soc6:4': '산업화와 수출로 경제가 성장했고, 경제 주체의 합리적 선택이 중요해요.',
+    'g6:soc6:5': '위도와 지형에 따라 세계의 자연환경과 문화가 다양하며, 우열을 두지 않아요.',
+    'g6:soc6:6': '무역·인구 이동·문화 교류로 세계가 가까워졌고, 지구촌 문제는 국제 협력으로 풀어요.',
+    'g6:soc6:7': '광복 뒤 남과 북이 분단되었고, 평화와 교류로 통일을 준비해요.',
+    'g6:soc6:8': '지속 가능한 발전은 지금의 필요와 다음 세대의 환경을 함께 생각하는 것이에요.',
+    'g6:sci6:1': '지구의 자전으로 낮과 밤, 공전으로 계절이 생기고 달은 위상이 바뀌어요.',
+    'g6:sci6:2': '산소·이산화탄소·수소는 각각 다른 성질이 있어 성질을 확인하는 방법도 달라요.',
+    'g6:sci6:3': '뿌리는 물과 양분을 흡수하고, 줄기는 길을, 잎은 광합성으로 양분을 만들어요.',
+    'g6:sci6:4': '빛은 직진·반사·굴절하며, 볼록 렌즈와 오목 렌즈는 상을 다르게 만들어요.',
+    'g6:sci6:5': '전지·전선·전구로 회로를 만들고, 직렬·병렬 연결과 전자석의 성질을 알아요.',
+    'g6:sci6:6': '태양 고도가 높을수록 지면이 많이 데워지고 낮의 길이도 계절에 따라 달라져요.',
+    'g6:sci6:7': '연소에는 탈 물질, 산소, 발화점 이상의 온도가 필요하고, 소화는 이 조건을 막아요.',
+    'g6:sci6:8': '뼈와 근육이 몸을 지지하고 움직이며, 소화·순환·호흡 기관이 몸을 유지해요.',
+    'g6:sci6:9': '에너지는 형태를 바꾸며 전환되고, 절약하면 자원과 환경을 지킬 수 있어요.'
+  };
+
+  function unitKey(grade, unitId) { return 'g' + grade + ':' + unitId; }
+
+  function stripTags(s) { return String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+  function coreFor(grade, unitId) {
+    if (!unitId) return '';
+    var k = unitKey(grade, unitId);
+    if (UNIT_CORE[k]) return UNIT_CORE[k];
+    try {
+      /* 수학: 개념 애니메이션 첫 단계 제목 + 선생님 한마디 */
+      if (typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[unitId]) {
+        var c = MATH_CONCEPTS[unitId];
+        var st0 = c && c.steps && c.steps[0];
+        if (st0) {
+          var ttl = stripTags(st0.t || c.name || '');
+          var tip = stripTags(st0.tip || '');
+          if (ttl && tip) return ttl + ' · ' + tip;
+          if (tip) return tip;
+          if (ttl) return ttl;
+        }
+        if (c && c.name) return String(c.name);
+      }
+      if (typeof hcOf === 'function') {
+        var hc = hcOf(grade, unitId);
+        if (hc && hc.st && hc.st.length) {
+          /* 마지막 ‘한눈에 정리’ 단계의 문장이 단원 핵심을 가장 잘 담는다 */
+          for (var i = hc.st.length - 1; i >= 0; i--) {
+            if (hc.st[i] && hc.st[i].t === '한눈에 정리' && hc.st[i].s) return String(hc.st[i].s);
+          }
+          if (hc.st[0] && hc.st[0].s) return String(hc.st[0].s);
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  /* 짧은 설명(26자 미만) 용어 문제에 한 문장 더한다 */
+  function exOf(q, ex) {
+    ex = String(ex == null ? '' : ex).trim();
+    if (!ex || ex.length >= 26) return ex;
+    var m = /^[‘']+([^’']+)[’']+에 대한 설명으로 알맞은 것은\?$/.exec(String(q || '').trim());
+    if (m && TERM_EX[m[1]]) return ex + ' ' + TERM_EX[m[1]];
+    return ex;
+  }
+
+  /* 비수학 문제 본문과 가장 잘 맞는 개념 그림 카드 단계 찾기 (없으면 0) */
+  function cardStepFor(grade, unitId, qText) {
+    try {
+      if (typeof hcOf !== 'function') return 0;
+      var hc = hcOf(grade, unitId);
+      if (!hc || !hc.st || !hc.st.length) return 0;
+      var toks = String(qText || '').replace(/[‘’‘“”"'(){}[\]<>?!.,·…—\-~]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 2; });
+      if (!toks.length) return 0;
+      var n = hc.st.length, best = -1, bestScore = 0, maxIdx = Math.max(0, n - 3);
+      for (var i = 0; i <= maxIdx; i++) {
+        var st = hc.st[i]; if (!st) continue;
+        var hay = String(st.t || '') + ' ' + String(st.s || '');
+        var sc = 0;
+        for (var k = 0; k < toks.length; k++) {
+          var w = toks[k].replace(/(은|는|이|가|을|를|의|에|에서|으로|로|와|과|도|만|한|한테|께)$/u, '');
+          if (w.length < 2) continue;
+          if (hay.indexOf(w) >= 0) sc += (st.t && String(st.t).indexOf(w) >= 0) ? 3 : 1;
+        }
+        if (sc > bestScore) { bestScore = sc; best = i; }
+      }
+      return (best >= 0 && bestScore >= 2) ? best : 0;
+    } catch (e) { return 0; }
+  }
+
+  return { exOf: exOf, coreFor: coreFor, cardStepFor: cardStepFor, TERM_EX: TERM_EX, UNIT_CORE: UNIT_CORE, unitKey: unitKey };
 })();
 
 /* =========================================================
@@ -48657,7 +49138,9 @@ var X20DRILL = (function () {
       }
     }
     var g = gradeOfUnit(unitId);
-    return { kind: 'drill', grade: g, sem: (opts && opts.sem) ? opts.sem : 0, unitId: unitId, unitTitle: unitName(unitId), items: items.slice(0, n), n: n };
+    var coreTip = '';
+    try { if (typeof X21BOOST !== 'undefined' && X21BOOST.coreFor) coreTip = X21BOOST.coreFor(g, unitId); } catch (e) {}
+    return { kind: 'drill', grade: g, sem: (opts && opts.sem) ? opts.sem : 0, unitId: unitId, unitTitle: unitName(unitId), items: items.slice(0, n), n: n, coreTip: coreTip };
   }
   /* 학기 전체 섞기: 이번 학기 연산 단원 위주로 골고루 */
   function mixedSheet(grade, sem, n) {
@@ -48679,11 +49162,37 @@ var X20DRILL = (function () {
       }
     }
     items = shuf(items).slice(0, n);
-    return { kind: 'drill', grade: grade, sem: sem, unitId: '', unitTitle: grade + '학년 ' + sem + '학기 종합', items: items, n: n };
+    return { kind: 'drill', grade: grade, sem: sem, unitId: '', unitTitle: grade + '학년 ' + sem + '학기 종합', items: items, n: n, coreTip: '이 학기 단원의 핵심을 골고루 다시 확인해요. 틀린 문제는 정답지의 핵심 해설을 읽어 보세요.' };
   }
 
   /* ---------- 오답 노트 → 복습지 아이템 ---------- */
   function stripVisualClass(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function gradeOfSrc(src) {
+    if (src && src.grade) return src.grade;
+    if (src && src.unit && typeof gradeOfUnit === 'function' && U[src.unit]) return gradeOfUnit(src.unit);
+    return 2;
+  }
+  function coreOfSrc(src) {
+    try {
+      if (typeof X21BOOST !== 'undefined' && X21BOOST.coreFor && src && src.unit) return X21BOOST.coreFor(gradeOfSrc(src), src.unit);
+    } catch (e) {}
+    return '';
+  }
+  function tipForWrong(w, src) {
+    var core = coreOfSrc(src);
+    var tip = '';
+    if (w && w.misText) tip = '오답 핵심 팁 · ' + stripVisualClass(w.misText);
+    else if (w && w.pick) tip = '오답 핵심 팁 · 지난번엔 ‘' + stripVisualClass(w.pick) + '’을(를) 골랐어요.' + (core ? ' ' + core : '');
+    else if (core) tip = '핵심 개념 · ' + core;
+    if (tip.length > 118) tip = tip.slice(0, 116) + '…';
+    return tip;
+  }
+  function withTip(it, w, src) {
+    if (!it) return it;
+    var tip = tipForWrong(w, src);
+    if (tip) { it.tip = tip; it.tipKind = 'wrong'; }
+    return it;
+  }
   function wrongToItem(w) {
     if (!w) return null;
     var src = w.q || (w.k && w.k.indexOf('b:') === 0 && byId ? byId[w.k.slice(2)] : null);
@@ -48700,34 +49209,50 @@ var X20DRILL = (function () {
       if (m) {
         var a = m[1], op = m[2], b = m[3];
         var ans = (op === '+') ? (Math.round(Number(a) * 1000) + Math.round(Number(b) * 1000)) / 1000 : (op === '-') ? (Math.round(Number(a) * 1000) - Math.round(Number(b) * 1000)) / 1000 : Math.round(Number(a) * Number(b) * 1000) / 1000;
-        var places = Math.max((a.split('.')[1] || '').length, (b.split('.')[1] || '').length);
         var ansStr = op === '×' ? (function () { var v = Number(a) * Number(b); return String(Math.round(v * 1e6) / 1e6); })() : String(Math.round(ans * 1e6) / 1e6);
         if (String(src.ans) !== ansStr && Number(src.ans) !== Number(ansStr)) ansStr = String(src.ans);
-        return V(a, op, b, ansStr, ex || (a + ' ' + op + ' ' + b + ' = ' + ansStr));
+        return withTip(V(a, op, b, ansStr, ex || (a + ' ' + op + ' ' + b + ' = ' + ansStr)), w, src);
       }
       /* 분수 가로셈 'n/d op n/d' → 분수 표시({n/d}) 가로셈 */
       var fm = q.match(/^(\d+)\/(\d+)\s*([+\-×÷])\s*(\d+)\/(\d+)\s*=/);
       if (fm) {
         var x = F(fm[1], fm[2]) + ' ' + fm[3] + ' ' + F(fm[4], fm[5]) + ' = □';
         var chosen = (src.type === 'choice' || src.type === 'tap') && src.choices ? src.choices[src.ans].label : src.ans;
-        return H(x, String(chosen), ex || '');
+        return withTip(H(x, String(chosen), ex || ''), w, src);
       }
       if (src.type === 'choice' || src.type === 'tap') {
         var cl = (src.choices || []).map(function (c) { return String(c.label || ''); });
-        return T(q.replace(/^다음 중 /, '다음 중 '), String(cl[src.ans]), ex, cl);
+        return withTip(T(q.replace(/^다음 중 /, '다음 중 '), String(cl[src.ans]), ex, cl), w, src);
       }
-      return T(q, String(src.ans), ex);
+      return withTip(T(q, String(src.ans), ex), w, src);
     }
     if (src.type === 'choice' || src.type === 'tap') {
       var cl2 = (src.choices || []).map(function (c) { return String(c.label || ''); });
-      return T(q, String(cl2[src.ans]), ex, cl2);
+      return withTip(T(q, String(cl2[src.ans]), ex, cl2), w, src);
     }
-    return T(q, String(src.ans), ex);
+    return withTip(T(q, String(src.ans), ex), w, src);
   }
-  /* 오답 풀 → 20/30문제 복습지 (부족하면 같은 단원 새 문제로 채움) */
+  /* 문제은행 문항 → 복습지 아이템 (같은 단원 새 문제 채우기용) */
+  function bankQToItem(src) {
+    if (!src || !src.q || src.passage) return null;
+    var q = stripVisualClass(src.q);
+    var ex = stripVisualClass(src.ex || '').split(/(?<=[.!?])\s/)[0];
+    if (ex.length > 46) ex = ex.slice(0, 44) + '…';
+    var it;
+    if (src.type === 'choice' || src.type === 'tap') {
+      var cl = (src.choices || []).map(function (c) { return String(c.label || ''); });
+      it = T(q, String(cl[src.ans]), ex, cl);
+    } else {
+      it = T(q, String(src.ans), ex);
+    }
+    var core = coreOfSrc(src);
+    if (core) { it.tip = '핵심 개념 · ' + core.slice(0, 112); it.tipKind = 'wrong'; }
+    return it;
+  }
+  /* 오답 풀 → 20/30문제 복습지 (부족하면 '틀린 단원'의 새 문제로 같은 유형 복습) */
   function wrongSheet(wrongList, n) {
     n = n === 30 ? 30 : 20;
-    var items = [], seen = {}, unitCount = {};
+    var items = [], seen = {}, unitCount = {}, unitMeta = {};
     var list = (wrongList || []).slice();
     list = list.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
     var realCount = 0;
@@ -48737,28 +49262,68 @@ var X20DRILL = (function () {
       if (seen[it.ky]) continue;
       seen[it.ky] = 1; items.push(it); realCount++;
       var src = list[i].q || (byId && list[i].k && list[i].k.indexOf('b:') === 0 ? byId[list[i].k.slice(2)] : null);
-      if (src && src.unit && String(src.unit).charAt(0) === 'm' && U[src.unit]) unitCount[src.unit] = (unitCount[src.unit] || 0) + 1;
+      if (src && src.unit) {
+        var uid0 = String(src.unit);
+        unitCount[uid0] = (unitCount[uid0] || 0) + 1;
+        if (!unitMeta[uid0]) unitMeta[uid0] = { sub: src.sub || '', g: gradeOfSrc(src) };
+      }
     }
-    /* 부족하면 틀린 단원의 새 문제로 채운다(같은 유형 복습) */
+    /* 부족하면 틀린 단원(유형)에서 새 문제를 골고루 채운다 — 수학은 생성기, 비수학은 같은 단원 문제은행 */
     var units = Object.keys(unitCount).sort(function (a, b) { return unitCount[b] - unitCount[a]; });
-    var allMathUnits = Object.keys(U).filter(function (u) { return gradeOfUnit(u) === gradeOfUnit(units[0] || 'm1-1'); });
-    var padUnits = units.concat(shuf(allMathUnits).filter(function (u) { return units.indexOf(u) < 0; }));
+    var pools = {};
     var pi = 0, guard = 0;
-    while (items.length < n && guard++ < 80) {
-      var uid = padUnits[pi % Math.max(1, padUnits.length)]; pi++;
-      var s = sheet(uid, 6);
-      for (var k = 0; k < s.items.length && items.length < n; k++) {
-        if (seen[s.items[k].ky]) continue;
-        seen[s.items[k].ky] = 1;
-        s.items[k].pad = true;
-        items.push(s.items[k]);
+    function buildPool(uid) {
+      var meta = unitMeta[uid] || {};
+      if (U[uid]) {
+        var s = sheet(uid, 10);
+        return s.items.map(function (x) { var c = (typeof X21BOOST !== 'undefined' && X21BOOST.coreFor) ? X21BOOST.coreFor(gradeOfUnit(uid), uid) : ''; if (c) { x.tip = '핵심 개념 · ' + c.slice(0, 112); x.tipKind = 'wrong'; } return x; });
+      }
+      if (typeof BANK === 'undefined') return [];
+      var poolQ = BANK.filter(function (q) { return q.unit === uid && !q.passage; });
+      var noVis = poolQ.filter(function (q) { return !q.visual; });
+      if (noVis.length) poolQ = noVis;
+      var arr = shuf(poolQ).map(bankQToItem).filter(Boolean);
+      return arr;
+    }
+    while (items.length < n && units.length && guard++ < 160) {
+      var uid = units[pi % units.length]; pi++;
+      if (!pools[uid]) pools[uid] = buildPool(uid);
+      var pool = pools[uid];
+      var tries = 0, added = false;
+      while (pool.length && tries++ < pool.length) {
+        var cand = pool.shift();
+        if (!cand || seen[cand.ky]) continue;
+        seen[cand.ky] = 1; cand.pad = true; items.push(cand); added = true; break;
+      }
+      if (!added && !pool.length) { /* 이 단원은 더 채울 문제가 없음 — 다음 단원 차례 */ }
+    }
+    /* 틀린 단원이 하나도 없거나 그래도 모자라면 같은 학년 수학으로 채운다 */
+    if (items.length < n) {
+      var g0 = (units.length && unitMeta[units[0]]) ? unitMeta[units[0]].g : gradeOfUnit('m1-1');
+      var allMathUnits = Object.keys(U).filter(function (u) { return gradeOfUnit(u) === g0; });
+      var padUnits = units.concat(shuf(allMathUnits).filter(function (u) { return units.indexOf(u) < 0; }));
+      var pj = 0, gd2 = 0;
+      while (items.length < n && gd2++ < 80) {
+        var uid2 = padUnits[pj % Math.max(1, padUnits.length)]; pj++;
+        var s2 = sheet(uid2, 6);
+        for (var k = 0; k < s2.items.length && items.length < n; k++) {
+          if (seen[s2.items[k].ky]) continue;
+          seen[s2.items[k].ky] = 1; s2.items[k].pad = true; items.push(s2.items[k]);
+        }
       }
     }
     items = items.slice(0, n);
-    return { kind: 'wrong', items: items, n: n, realCount: realCount, padCount: items.length - realCount };
+    var coreTip = '';
+    try {
+      if (typeof X21BOOST !== 'undefined' && X21BOOST.coreFor) {
+        if (units.length === 1 && unitMeta[units[0]]) coreTip = X21BOOST.coreFor(unitMeta[units[0]].g, units[0]);
+        if (!coreTip) coreTip = '틀린 문제가 나온 단원의 핵심 개념을 다시 확인하고, 정답지의 ‘오답 핵심 팁’을 꼭 읽어 보세요.';
+      }
+    } catch (e) {}
+    return { kind: 'wrong', items: items, n: n, realCount: realCount, padCount: items.length - realCount, coreTip: coreTip };
   }
   function hasUnit(unitId) { return !!U[unitId]; }
-  return { sheet: sheet, mixedSheet: mixedSheet, wrongSheet: wrongSheet, wrongToItem: wrongToItem, hasUnit: hasUnit, units: U, gradeOfUnit: gradeOfUnit, unitName: unitName, unitTerm: unitTerm };
+  return { sheet: sheet, mixedSheet: mixedSheet, wrongSheet: wrongSheet, wrongToItem: wrongToItem, bankQToItem: bankQToItem, hasUnit: hasUnit, units: U, gradeOfUnit: gradeOfUnit, unitName: unitName, unitTerm: unitTerm };
 })();
 
 /* =========================================================
@@ -48924,23 +49489,45 @@ var X20SHEET = (function () {
   }
 
   /* ---------- 문제지 페이지들 ---------- */
+  function itemNeed(doc, it, kind, sz, maxW) {
+    if (kind === 'v') { var step = sz * 1.22; return step * 2 + sz * 0.42 + sz * 0.22 + Math.max(sz * 1.1, sz * 1.2); }
+    if (kind === 't') return measureT(doc, it, maxW, sz).total;
+    return doc.wrap(it.x, sz, maxW, true).length * sz * 1.42;
+  }
   function drawQuestionPages(doc, spec) {
     var n = spec.items.length;
-    var rows = Math.ceil(n / 2);
     var overflow = [], sizes = [];
     var pageIdx = 0;
-    var perPageRows = 10; /* 20문제 → 한 쪽, 30문제 → 한 쪽(15행) */
     var rowMax = { 20: 10, 30: 15 };
     var maxRows = rowMax[n] || Math.ceil(n / 2);
     var start = 0;
-    while (start < n) {
+    var guard = 0;
+    while (start < n && guard++ < 12) {
       var pageStartY;
       if (pageIdx === 0) pageStartY = drawHeader(doc, spec, false, false);
       else { doc.newPage(); pageStartY = drawHeader(doc, spec, false, true); }
       var bodyBottom = PH - 30;
       var bodyH = bodyBottom - pageStartY;
-      var chunk = Math.min(n - start, maxRows * 2);
-      var rws = Math.ceil(chunk / 2);
+      var remaining = n - start;
+      var capRows = Math.min(maxRows, Math.ceil(remaining / 2));
+      /* v21: 이 쪽에 넣을 행 수를 정할 때 가장 작은 글씨에서도 넘치지 않는지 먼저 확인한다.
+         (긴 글 문제가 섞인 오답 복습지 30문제 등은 남는 행을 다음 쪽으로 넘긴다) */
+      var rws = Math.max(1, capRows);
+      while (rws > 1) {
+        var tryH = bodyH / rws, tryChunk = Math.min(remaining, rws * 2), okAll = true;
+        for (var ti = 0; ti < tryChunk && okAll; ti++) {
+          var it0 = spec.items[start + ti];
+          var k0 = it0.k;
+          var mn0 = k0 === 'v' ? 8.5 : (k0 === 'h' ? 9 : 7.2);
+          var nd0 = itemNeed(doc, it0, k0, mn0, COLW - 26);
+          if (nd0 > tryH - 5 + 1) okAll = false;
+        }
+        if (okAll) break;
+        rws--;
+      }
+      var chunk = Math.min(remaining, rws * 2);
+      var rwsActual = Math.ceil(chunk / 2);
+      rws = rwsActual;
       var rowH = bodyH / rws;
       var baseSize = (rws <= 10) ? 10 : 8.8;
       for (var r = 0; r < rws; r++) {
@@ -48955,12 +49542,7 @@ var X20SHEET = (function () {
           var bs = kind === 'v' ? (rws <= 10 ? 13 : 10) : (kind === 'h' ? (rws <= 10 ? 13.5 : 11) : (rws <= 10 ? 10 : 8.8));
           var mn = kind === 'v' ? 8.5 : (kind === 'h' ? 9 : 7.2);
           var sz = fitSize(kind, doc, it, COLW - 26, availH, bs, mn);
-          var need;
-          if (kind === 'v') {
-            var step = sz * 1.22;
-            need = step * 2 + sz * 0.42 + sz * 0.22 + Math.max(sz * 1.1, sz * 1.2);
-          } else if (kind === 't') need = measureT(doc, it, COLW - 26, sz).total;
-          else need = doc.wrap(it.x, sz, COLW - 26, true).length * sz * 1.42;
+          var need = itemNeed(doc, it, kind, sz, COLW - 26);
           sizes.push({ i: idx + 1, kind: kind, size: sz, need: Math.round(need * 10) / 10, avail: Math.round(availH * 10) / 10 });
           if (need > availH + 1) overflow.push({ i: idx + 1, kind: kind, need: Math.round(need), avail: Math.round(availH), q: it.q || it.x || (it.a + it.op + it.b) });
           drawItem(doc, it, x, y, COLW, rowH, sz, idx + 1);
@@ -48968,7 +49550,6 @@ var X20SHEET = (function () {
         doc.line(ML, y + rowH - 1.5, ML + CW, y + rowH - 1.5, { color: C.hair, lw: 0.5 });
       }
       start += chunk; pageIdx++;
-      if (doc.pages.length === 1) { /* 다음 쪽을 위해 아직 newPage 안 함 */ }
     }
     return { overflow: overflow, sizes: sizes };
   }
@@ -48979,20 +49560,35 @@ var X20SHEET = (function () {
     var isWrong = spec.kind === 'wrong';
     var pageStartY = drawHeader(doc, spec, true, false);
     var bodyBottom = PH - 30;
-    var colTop = pageStartY, colBot = bodyBottom;
-    var colH = colBot - colTop;
+    var colTop = pageStartY;
+    /* v21: 정답지 맨 위에 '핵심 개념' 상자 — 정답만 보고 끝내지 않고 개념 한 줄을 먼저 읽는다 */
+    var coreStr = String(spec.coreTip || '').trim();
+    if (coreStr) {
+      var coreSize = items.length <= 20 ? 8.8 : 8.2;
+      if (items.length > 20 && coreStr.length > 74) coreStr = coreStr.slice(0, 72) + '…';
+      var coreLines = doc.wrap(coreStr, coreSize, CW - 24, false);
+      if (coreLines.length > 3) coreLines = coreLines.slice(0, 3);
+      var boxH = 15 + coreLines.length * coreSize * 1.4 + 4;
+      doc.rect(ML, colTop - 2, CW, boxH, { fill: isWrong ? '#FDF1E6' : '#E9F6F2', stroke: isWrong ? '#EFD2B4' : '#BFE2DB', lw: 0.7, r: 7 });
+      doc.text(isWrong ? '오답 복습 핵심' : '이 단원 핵심 개념', ML + 10, colTop + 6.5, { size: 7.4, bold: true, color: isWrong ? C.terra : C.teal });
+      for (var ci = 0; ci < coreLines.length; ci++) {
+        doc.rich(coreLines[ci].text, ML + 10, colTop + 17 + ci * coreSize * 1.4, { size: coreSize, bold: false, color: C.ink2, noWrap: true });
+      }
+      colTop += boxH + 8;
+    }
     var colIdx = 0, y = colTop;
-    var x = ML;
     var pageCount = 0;
     var placed = 0, guard = 0;
     var ansSize = items.length <= 20 ? 11 : 9.6;
     var exSize = items.length <= 20 ? 8.4 : 7.6;
+    var tipSize = items.length <= 20 ? 8.0 : 7.2;
     function colX(c) { return c === 0 ? ML : ML + COLW + COLGAP; }
     function nextCol() {
       colIdx++;
       if (colIdx > 1) {
         doc.newPage(); pageCount++;
-        drawHeader(doc, spec, true, true);
+        var hy = drawHeader(doc, spec, true, true);
+        colTop = hy;
         colIdx = 0;
       }
       y = colTop;
@@ -49005,21 +49601,35 @@ var X20SHEET = (function () {
       var maxW = COLW - 26;
       var exLines = exStr ? doc.wrap(exStr, exSize, maxW, false) : [];
       if (exLines.length > 2) exLines = exLines.slice(0, 2);
-      var need = ansSize * 1.34 + (exLines.length ? 2 + exLines.length * exSize * 1.36 : 0) + 7;
-      if (y + need > colBot && (y > colTop + 1)) { nextCol(); }
-      var cx = colX(colIdx) + 22;
+      /* v21: 오답 핵심 팁 / 핵심 개념 상자 (틀린 이유를 한눈에) */
+      var tipStr = String(it.tip || '').trim();
+      var tipLines = tipStr ? doc.wrap(tipStr, tipSize, maxW - 4, false) : [];
+      if (tipLines.length > 2) tipLines = tipLines.slice(0, 2);
+      var tipH = tipLines.length ? tipLines.length * tipSize * 1.36 + 5 : 0;
+      var need = ansSize * 1.34 + (exLines.length ? 2 + exLines.length * exSize * 1.36 : 0) + (tipLines.length ? 4 + tipH : 0) + 7;
+      if (y + need > bodyBottom && (y > colTop + 1)) { nextCol(); }
+      var bx = colX(colIdx);
+      var cx = bx + 22;
       /* 번호 */
-      doc.text(String(i + 1) + '.', colX(colIdx) + 2, y + 1, { size: Math.max(8.6, ansSize * 0.86), bold: true, color: C.terra });
+      doc.text(String(i + 1) + '.', bx + 2, y + 1, { size: Math.max(8.6, ansSize * 0.86), bold: true, color: C.terra });
       doc.rich(ansStr, cx, y, { size: ansSize, bold: true, color: C.ink, noWrap: true });
       var ly = y + ansSize * 1.34 + 1.5;
       for (var e = 0; e < exLines.length; e++) {
-        doc.rich(exLines[e].text, cx, ly, { size: exSize, bold: false, color: C.soft, noWrap: true });
+        doc.rich(exLines[e].text, cx, ly, { size: exSize, bold: false, color: C.ink2, noWrap: true });
         ly += exSize * 1.36;
+      }
+      if (tipLines.length) {
+        ly += 1.5;
+        doc.rect(bx + 18, ly, COLW - 20, tipH, { fill: it.tipKind === 'wrong' ? '#FCEEDD' : '#E8F5F1', r: 4 });
+        for (var k2 = 0; k2 < tipLines.length; k2++) {
+          doc.rich(tipLines[k2].text, cx, ly + 3.6 + k2 * tipSize * 1.36, { size: tipSize, bold: false, color: it.tipKind === 'wrong' ? '#9A4A12' : '#1F6B60', noWrap: true });
+        }
+        ly += tipH + 1;
       }
       y += need;
       doc.line(ML, y - 3, ML + CW, y - 3, { color: C.hair, lw: 0.5 });
       placed++;
-      if (++guard > 200) break;
+      if (++guard > 400) break;
     }
     pageCount++;
     return pageCount;
@@ -49059,10 +49669,12 @@ var X20SHEET = (function () {
     }
     var res = doc.finish();
     var miss = X20PDF.missingList();
+    var qPages = firstAnsPageNo - 1;
     return {
       bytes: res.bytes, pages: res.pages, size: res.size, filename: filenameOf(spec),
       title: spec.kind === 'wrong' ? '오답 집중 복습지' : ('수학 · ' + spec.unitTitle),
-      overflow: qres.overflow, sizes: qres.sizes, missing: miss, items: spec.items.length
+      overflow: qres.overflow, sizes: qres.sizes, missing: miss, items: spec.items.length,
+      qPages: qPages, aPages: res.pages - qPages, kind: spec.kind
     };
   }
 
@@ -49695,6 +50307,130 @@ var X20FAM = (function () {
 })();
 
 /* =========================================================
+   초등 공부방 v21 — 약점 개념 바로 복습 도우미 (X21WEAK)
+   · 틀린 문제를 단원(유형)별로 묶어, 그 유형만 다시 풀기 + 관련 개념 그림 바로 열기.
+   · 수학은 오개념 저격(X20MIS) 진단 단계로, 비수학은 질문 낱말과 맞는 개념 카드 단계로 연결.
+   ========================================================= */
+var X21WEAK = (function () {
+  'use strict';
+
+  function subjectOf(grade, unitId, fallback) {
+    try { if (typeof subjectOfUnit === 'function') { var s = subjectOfUnit(grade, unitId); if (s) return s; } } catch (e) {}
+    return fallback || '';
+  }
+  function titleOf(grade, unitId, subject) {
+    try {
+      if (typeof roundTitleFor === 'function') {
+        var t = roundTitleFor(subject, unitId);
+        if (t && t.indexOf(' · ') >= 0) return t;
+      }
+    } catch (e) {}
+    try {
+      if (typeof unitObjOf === 'function') {
+        var uo = unitObjOf(grade, subject, unitId);
+        if (uo) return uo.name || unitId;
+      }
+    } catch (e) {}
+    return unitId;
+  }
+  function conceptStepsOf(grade, unitId, subject) {
+    try {
+      if (subject === 'math' && typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[unitId]) return MATH_CONCEPTS[unitId].steps || [];
+      if (typeof hcOf === 'function') { var hc = hcOf(grade, unitId); if (hc && hc.st) return hc.st; }
+    } catch (e) {}
+    return [];
+  }
+  function stepTitle(grade, unitId, subject, step) {
+    var steps = conceptStepsOf(grade, unitId, subject);
+    if (!steps.length) return '';
+    var i = Math.max(0, Math.min(steps.length - 1, step || 0));
+    return String((steps[i] && steps[i].t) || '');
+  }
+  function sourceOf(entry) {
+    if (!entry) return null;
+    if (entry.src) return entry.src;
+    if (entry.q) return entry.q;
+    if (entry.k && entry.k.indexOf('b:') === 0 && typeof byId !== 'undefined') return byId[entry.k.slice(2)] || null;
+    return null;
+  }
+  function misOf(entry) {
+    if (!entry) return null;
+    if (entry.mis && entry.mis.text) return entry.mis;
+    if (entry.misText) return { text: entry.misText, kw: entry.misKw || [], step: entry.misStep || 0 };
+    return null;
+  }
+  function firstSentence(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    var m = /^(.+?[.!?。])\s/.exec(s);
+    var out = m ? m[1] : s;
+    if (out.length > 34) out = out.slice(0, 32) + '…';
+    return out;
+  }
+  function cardStep(grade, unitId, qText) {
+    try { if (typeof X21BOOST !== 'undefined' && X21BOOST.cardStepFor) return X21BOOST.cardStepFor(grade, unitId, qText); } catch (e) {}
+    return 0;
+  }
+
+  /* 틀린 문제(런타임 항목 items 또는 오답 노트 항목 state.wrong)를 단원별로 묶는다 */
+  function groupsFrom(list, grade, opts) {
+    opts = opts || {};
+    var map = {}, order = [];
+    (list || []).forEach(function (entry) {
+      var src = sourceOf(entry);
+      if (!src || !src.unit) return;
+      var uid = String(src.unit);
+      var g = src.grade || grade;
+      var sub = src.sub || opts.subject || subjectOf(g, uid, '');
+      if (!map[uid]) {
+        map[uid] = { unitId: uid, subject: sub, grade: g, count: 0, mis: [], names: {}, first: src, title: titleOf(g, uid, sub) };
+        order.push(uid);
+      }
+      var o = map[uid];
+      o.count++;
+      var mis = misOf(entry);
+      if (mis && mis.text) {
+        o.mis.push(mis);
+        var key = firstSentence(mis.text);
+        if (key) o.names[key] = (o.names[key] || 0) + 1;
+      }
+    });
+    var out = order.map(function (uid) {
+      var o = map[uid];
+      var step = 0;
+      if (o.subject === 'math') {
+        var mSteps = conceptStepsOf(o.grade, o.unitId, 'math');
+        var maxIdx = Math.max(0, mSteps.length - 3);
+        for (var i = 0; i < o.mis.length; i++) {
+          var mst = o.mis[i].step;
+          if (typeof mst === 'number' && mst >= 0 && mst <= maxIdx) { step = mst; break; }
+        }
+        if (!step) { for (var j = 0; j < o.mis.length; j++) { if (typeof o.mis[j].step === 'number' && o.mis[j].step > 0) { step = o.mis[j].step; break; } } }
+      } else {
+        step = cardStep(o.grade, o.unitId, (o.first && o.first.q) || '');
+      }
+      var topName = '', topN = 0;
+      Object.keys(o.names).forEach(function (k) { if (o.names[k] > topN) { topN = o.names[k]; topName = k; } });
+      o.step = step;
+      o.stepTitle = stepTitle(o.grade, o.unitId, o.subject, step);
+      o.hint = (o.subject === 'math') ? (topName || '') : '';
+      return o;
+    });
+    out.sort(function (a, b) { return b.count - a.count; });
+    return out;
+  }
+
+  /* 홈 오답 노트 카드용: 약점 유형(단원) 개수 */
+  function weakUnitCount(wrongList, grade) {
+    var seen = {};
+    (wrongList || []).forEach(function (w) { var s = sourceOf(w); if (s && s.unit) seen[s.unit] = 1; });
+    return Object.keys(seen).length;
+  }
+
+  return { groupsFrom: groupsFrom, weakUnitCount: weakUnitCount, sourceOf: sourceOf, misOf: misOf, titleOf: titleOf, subjectOf: subjectOf, stepTitle: stepTitle, firstSentence: firstSentence };
+})();
+
+/* =========================================================
    초등 공부방 — 통합 셸 (2022 개정 · 초2 완전판)
    데이터: LEGACY_Q(기존 116문항) + korean-extra.js + math.js
    저장: el:v2:* (기존 math2_* · study2_* 는 건드리지 않고 한 번만 이전)
@@ -49994,6 +50730,8 @@ var READING_QS = {};
 
 function addBank(q) {
   if (!q || !q.id || byId[q.id]) return;
+  /* v21: 설명이 짧은 용어 문제에 핵심 해설 한 문장을 더한다 */
+  try { if (typeof X21BOOST !== 'undefined' && X21BOOST.exOf) q.ex = X21BOOST.exOf(q.q, q.ex); } catch (e) {}
   byId[q.id] = q;
   BANK.push(q);
 }
@@ -50244,15 +50982,23 @@ function normalizeStat(raw) {
   }
   return st;
 }
+function copyWrongExtra(dst, src) {
+  if (!dst || !src) return dst;
+  if (typeof src.pick === 'string' && src.pick) dst.pick = src.pick.slice(0, 48);
+  if (typeof src.misText === 'string' && src.misText) dst.misText = src.misText.slice(0, 220);
+  if (Array.isArray(src.misKw)) dst.misKw = src.misKw.slice(0, 6).map(function (x) { return String(x); });
+  if (typeof src.misStep === 'number' && isFinite(src.misStep)) dst.misStep = src.misStep;
+  return dst;
+}
 function sanitizeWrong(raw) {
   var out = [];
   if (!Array.isArray(raw)) return out;
   raw.forEach(function (w) {
     if (!w || typeof w !== 'object') return;
     if (typeof w.k === 'string' && w.k.indexOf('b:') === 0) {
-      if (byId[w.k.slice(2)]) out.push({ k: w.k, at: w.at || 0 });
+      if (byId[w.k.slice(2)]) out.push(copyWrongExtra({ k: w.k, at: w.at || 0 }, w));
     } else if (typeof w.k === 'string' && w.q && typeof w.q === 'object' && w.q.q) {
-      out.push({ k: w.k, q: w.q, at: w.at || 0 });
+      out.push(copyWrongExtra({ k: w.k, q: w.q, at: w.at || 0 }, w));
     }
   });
   return out.slice(0, 60);
@@ -50428,7 +51174,7 @@ function screenDepth(name) {
   if (name === 'subject') return 1;
   if (name === 'passages') return 2;
   if (name === 'concept') {
-    if (typeof conceptReturn !== 'undefined' && conceptReturn === 'quiz') return 2;
+    if (typeof conceptReturn !== 'undefined' && (conceptReturn === 'quiz' || conceptReturn === 'result')) return 2;
     if (state.link && state.link.subj && state.link.back) return 2;
     return 2;
   }
@@ -50809,7 +51555,9 @@ function updateWrongBadge() {
   var n = state.wrong.length;
   var badge = $('wrongBadge'); var sub = $('wrongSub'); var dp = $('dpWrong');
   if (badge) { badge.hidden = n === 0; badge.textContent = n > 99 ? '99+' : n; }
-  if (sub) sub.textContent = n ? '틀린 ' + n + '개 다시 풀기' : '틀린 문제 없음';
+  var wc = 0;
+  try { wc = (n && typeof X21WEAK !== 'undefined') ? X21WEAK.weakUnitCount(state.wrong, state.grade) : 0; } catch (e) {}
+  if (sub) sub.textContent = n ? ('틀린 ' + n + '개 · 유형 ' + wc + '개') : '틀린 문제 없음';
   if (dp) dp.disabled = (n === 0);
   var dpw = $('dpWrongPdf'); if (dpw) dpw.hidden = (n === 0);
 }
@@ -51054,12 +51802,18 @@ function openConcept(unitId, opts) {
     concept = { kind: 'math', unitId: unitId, subject: 'math', def: c, idx: startIdx, grade: grade, title: title, name: c.name, fromMis: !!opts.fromMis };
   } else {
     if (!h) { toast('이 단원의 개념 카드를 준비하고 있어요.'); return; }
+    var hStart = 0;
+    if (opts.step !== undefined && opts.step !== null && !isNaN(parseInt(opts.step, 10))) {
+      hStart = Math.max(0, Math.min(h.st.length - 1, parseInt(opts.step, 10)));
+    }
     concept = {
-      kind: 'card', unitId: unitId, subject: sub, def: { name: h.n, steps: h.st }, idx: 0, grade: grade,
-      title: title, name: h.n, missions: h.m || [], lab: labOf(grade, unitId), extrasShown: false
+      kind: 'card', unitId: unitId, subject: sub, def: { name: h.n, steps: h.st }, idx: hStart, grade: grade,
+      title: title, name: h.n, missions: h.m || [], lab: labOf(grade, unitId), extrasShown: false, fromMis: !!opts.fromMis
     };
   }
-  conceptReturn = (opts.from === 'quiz' && session && (session.unitId === unitId || opts.fromMis)) ? 'quiz' : 'subject';
+  if (opts.from === 'quiz' && session && (session.unitId === unitId || opts.fromMis)) conceptReturn = 'quiz';
+  else if (opts.from === 'result' && session) conceptReturn = 'result';
+  else conceptReturn = 'subject';
   unlockAudio();
   renderConcept();
   renderHcExtras();
@@ -51184,9 +51938,10 @@ function renderConcept() {
   $('conceptNext').textContent = last ? '개념 완료 🎉' : '다음 단계 →';
   var qbtn = $('conceptQuiz');
   if (qbtn) {
+    var backToResult = !!(conceptReturn === 'result' && session);
     var backToQuiz = !!(conceptReturn === 'quiz' && session && (session.unitId === concept.unitId || concept.fromMis));
-    qbtn.textContent = backToQuiz ? '← 문제로 돌아가기' : (last ? '🎉 문제 풀러 가기 →' : '문제 풀러 가기 →');
-    qbtn.classList.toggle('pulse', last || backToQuiz);
+    qbtn.textContent = backToResult ? '← 결과로 돌아가기' : (backToQuiz ? '← 문제로 돌아가기' : (last ? '🎉 문제 풀러 가기 →' : '문제 풀러 가기 →'));
+    qbtn.classList.toggle('pulse', last || backToQuiz || backToResult);
     qbtn.classList.toggle('last', last);
   }
   runConceptCounters();
@@ -51199,6 +51954,13 @@ function conceptReplay() { if (concept) renderConcept(); }
 function conceptGoQuiz() {
   if (!concept) return;
   var uid = concept.unitId, sub = concept.subject || 'math';
+  if (conceptReturn === 'result' && session) {
+    conceptReturn = 'subject';
+    concept = null;
+    renderHcExtras();
+    showOnly('result');
+    return;
+  }
   if (conceptReturn === 'quiz' && session && (session.unitId === uid || concept.fromMis)) {
     conceptReturn = 'subject';
     concept = null;
@@ -51217,6 +51979,7 @@ function conceptBack() {
   var sub = (concept && concept.subject) || 'math';
   concept = null;
   renderHcExtras();
+  if (ret === 'result' && session) { conceptReturn = 'subject'; showOnly('result'); return; }
   if (ret === 'quiz' && session) { renderQuestion(); showOnly('quiz'); return; }
   showSubject(sub);
 }
@@ -51305,7 +52068,12 @@ function goLinkBack() {
    ========================================================= */
 var session = null;
 var numInput = '';
+var weakUi = { groups: [] };
 var DOT = ['①', '②', '③', '④', '⑤'];
+function shortUnitLabel(subject, unitId) {
+  try { if (typeof X21WEAK !== 'undefined') { var t = X21WEAK.titleOf(state.grade, unitId, subject); if (t) return t.replace(/^[^ ]+ · /, ''); } } catch (e) {}
+  return unitId;
+}
 
 function makeRuntimeItem(src) {
   var item = { src: src, key: keyOf(src), picked: null };
@@ -51399,6 +52167,32 @@ function resolveWrong(n) {
   shuffle(arr);
   return arr.slice(0, n || 10);
 }
+/* v21: 한 단원(유형)의 오답만 모으고, 모자라면 같은 단원의 새 문제로 채운다 */
+function buildWeakQueue(subject, unitId) {
+  var out = [], seen = {};
+  var list = (state.wrong || []).slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  list.forEach(function (w) {
+    var q = (typeof X21WEAK !== 'undefined') ? X21WEAK.sourceOf(w) : (w.q || null);
+    if (!q || q.unit !== unitId) return;
+    var k = keyOf(q); if (seen[k]) return; seen[k] = 1; out.push(q);
+  });
+  var want = Math.max(5, Math.min(10, out.length + 2));
+  if (out.length < want) {
+    var need = want - out.length;
+    if (subject === 'math') {
+      var extra = buildMathQuestions(unitId, need + 3) || [];
+      extra.forEach(function (q) { if (out.length < want) { var k2 = keyOf(q); if (!seen[k2]) { seen[k2] = 1; out.push(q); } } });
+    } else if (subject === 'kor' && isReadingUnit(state.grade, unitId)) {
+      var rpid = {}; passagesForSem(state.grade, state.sem).forEach(function (p) { rpid[p.id] = 1; });
+      var rp = sample(poolOf(subject, unitId).filter(function (q) { return q.passage && rpid[q.passage.id]; }), need + 3);
+      rp.forEach(function (q) { if (out.length < want) { var k3 = keyOf(q); if (!seen[k3]) { seen[k3] = 1; out.push(q); } } });
+    } else {
+      var pool = sample(poolOf(subject, unitId), need + 4);
+      pool.forEach(function (q) { if (out.length < want) { var k4 = keyOf(q); if (!seen[k4]) { seen[k4] = 1; out.push(q); } } });
+    }
+  }
+  return out.slice(0, 10);
+}
 function roundTitleFor(subject, unitId) {
   if (subject === 'math') {
     var mu = mathUnitById(unitId);
@@ -51449,6 +52243,13 @@ function startSession(opts) {
     parent = 'home';
     title = '오답 노트';
     qs = resolveWrong(10);
+  } else if (opts.kind === 'weak') {
+    /* v21: 틀린 유형(단원)만 묶어 다시 풀기 — 틀린 문제 + 같은 단원 새 문제로 5~10문제 */
+    parent = (opts.parent === 'subject' || opts.parent === 'passages') ? opts.parent : 'home';
+    var wlbl = (typeof X21WEAK !== 'undefined') ? X21WEAK.titleOf(state.grade, opts.unitId, opts.subject || '') : '';
+    wlbl = String(wlbl || '').replace(/^[^ ]+ · /, '');
+    title = '약점 복습 · ' + (wlbl || '약한 유형');
+    qs = buildWeakQueue(opts.subject, opts.unitId);
   }
   if (!qs.length) { toast('풀 문제가 없어요.'); return; }
 
@@ -51619,8 +52420,20 @@ function onChoose(pos) {
 }
 function afterAnswer(item, ok) {
   var src = item.src;
+  /* v21: 오답 진단(수학) 또는 핵심 개념 한 줄(비수학)을 먼저 만들어 오답 노트·연습지에 함께 저장 */
+  var mis = null;
+  if (!ok) {
+    mis = computeMis(item);
+    if (!mis) mis = fallbackTip(item);
+  }
+  item.mis = mis;
   if (ok) session.correct++; else session.wrongItems.push(item);
-  recordAnswer(src, ok);
+  var pickTxt = '';
+  if (!ok) {
+    if (src.type === 'choice' || src.type === 'tap') { try { pickTxt = String(item.opts[item.picked].label || ''); } catch (e) { pickTxt = ''; } }
+    else pickTxt = String(item.picked === null || item.picked === undefined ? '' : item.picked);
+  }
+  recordAnswer(src, ok, ok ? null : { pick: pickTxt, mis: mis });
   chime(ok);
   showFeedback(item, ok);
 
@@ -51629,6 +52442,25 @@ function afterAnswer(item, ok) {
   nb.hidden = false;
   nb.textContent = (session.idx + 1 >= session.items.length) ? '결과 보기' : '다음 문제';
   try { $('feedback').scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+/* v21: 비수학(또는 진단 없는 수학) 오답에 단원 핵심 개념 한 줄 + 개념 그림 연결 */
+function fallbackTip(item) {
+  if (!item || !item.src) return null;
+  var src = item.src;
+  var uid = src.unit || (session ? session.unitId : '');
+  if (!uid) return null;
+  var grade = src.grade || state.grade;
+  var hasMath = (typeof MATH_CONCEPTS !== 'undefined' && !!MATH_CONCEPTS[uid]);
+  var hasCard = (typeof hcOf === 'function' && !!hcOf(grade, uid));
+  if (!hasMath && !hasCard) return null;
+  var sub = src.sub || (session && session.subject) || (typeof subjectOfUnit === 'function' ? subjectOfUnit(grade, uid) : '');
+  var tip = '';
+  try { if (typeof X21BOOST !== 'undefined') tip = X21BOOST.coreFor(grade, uid); } catch (e) {}
+  if (!tip) { try { var hc = hcOf(grade, uid); if (hc && hc.st && hc.st[0]) tip = hc.st[0].s || ''; } catch (e) {} }
+  if (!tip) return null;
+  var step = 0;
+  if (!hasMath && typeof X21BOOST !== 'undefined' && X21BOOST.cardStepFor) step = X21BOOST.cardStepFor(grade, uid, src.q);
+  return { text: tip, kw: [], step: step, fallback: true, subject: sub, grade: grade, unitId: uid };
 }
 /* ---------- v20: 오개념 저격 — 오답 1:1 원인 진단 ---------- */
 function computeMis(item) {
@@ -51649,20 +52481,25 @@ function showMis(item, mis) {
   if (!mis) {
     box.hidden = true;
     var mt0 = $('misText'); if (mt0) mt0.textContent = '';
+    if (item) item.mis = null;
     if (session) session.mis = null;
     return;
   }
-  var cap = $('misCap'); if (cap) cap.textContent = '🎯 이 답을 고른 이유';
+  var uid = (item && item.src && item.src.unit) ? item.src.unit : (session ? session.unitId : '');
+  var grade = (item && item.src && item.src.grade) || state.grade;
+  var isMath = !!(uid && typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[uid]);
+  var isCard = !isMath && !!(uid && typeof hcOf === 'function' && hcOf(grade, uid));
+  var cap = $('misCap'); if (cap) cap.textContent = mis.fallback ? '📖 이 문제의 핵심 개념' : '🎯 이 답을 고른 이유';
   var mt = $('misText'); if (mt) mt.textContent = mis.text;
   var btn = $('misConceptBtn');
   if (btn) {
-    var uid = (item && item.src && item.src.unit) ? item.src.unit : (session ? session.unitId : '');
-    var can = !!(uid && typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[uid]);
+    var can = isMath || isCard;
     btn.hidden = !can;
     btn.disabled = false;
-    btn.textContent = '🎬 이 원리 개념 그림 다시 보기';
+    btn.textContent = isMath ? '🎬 이 원리 개념 그림 다시 보기' : '📖 관련 개념 그림 바로 보기';
   }
   box.hidden = false;
+  if (item) item.mis = mis;
   if (session) session.mis = mis;
 }
 function showFeedback(item, ok) {
@@ -51678,17 +52515,35 @@ function showFeedback(item, ok) {
     $('fbTitle').textContent = '아쉬워요. 정답은 ‘' + item.opts[item.ans].label + '’이에요.';
   }
   $('fbEx').textContent = src.ex || '';
-  showMis(item, ok ? null : computeMis(item));
+  var m = null;
+  if (!ok) {
+    m = (item.mis !== undefined) ? item.mis : computeMis(item);
+    if (!m) m = fallbackTip(item);
+  }
+  showMis(item, ok ? null : m);
 }
 function openMisConcept() {
   if (!session) return;
   var item = session.items[session.idx];
-  var mis = session.mis;
-  var uid = (item && item.src && item.src.unit && MATH_CONCEPTS[item.src.unit]) ? item.src.unit : session.unitId;
-  if (!uid || typeof MATH_CONCEPTS === 'undefined' || !MATH_CONCEPTS[uid]) { toast('이 문제의 개념 그림을 준비하고 있어요.'); return; }
-  openConcept(uid, { from: 'quiz', fromMis: true, subject: 'math', step: (mis ? mis.step : 0), grade: state.grade });
+  var mis = (item && item.mis) || session.mis;
+  var grade = (item && item.src && item.src.grade) || state.grade;
+  var uid = (item && item.src && item.src.unit) ? item.src.unit : session.unitId;
+  if (!uid) { toast('이 문제의 개념 그림을 준비하고 있어요.'); return; }
+  var hasMath = !!(typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS[uid]);
+  var hasCard = !!(typeof hcOf === 'function' && hcOf(grade, uid));
+  if (hasMath) {
+    openConcept(uid, { from: 'quiz', fromMis: true, subject: 'math', step: (mis ? mis.step : 0), grade: grade });
+    return;
+  }
+  if (hasCard) {
+    var sub = (item && item.src && item.src.sub) || session.subject || (typeof subjectOfUnit === 'function' ? subjectOfUnit(grade, uid) : '');
+    var step = (mis && typeof mis.step === 'number') ? mis.step : ((typeof X21BOOST !== 'undefined' && X21BOOST.cardStepFor) ? X21BOOST.cardStepFor(grade, uid, (item && item.src ? item.src.q : '')) : 0);
+    openConcept(uid, { from: 'quiz', fromMis: true, subject: sub, step: step, grade: grade });
+    return;
+  }
+  toast('이 문제의 개념 그림을 준비하고 있어요.');
 }
-function recordAnswer(src, ok) {
+function recordAnswer(src, ok, extra) {
   var st = state.stat;
   st.solved++; if (ok) st.correct++;
   var t = todayStr();
@@ -51707,10 +52562,22 @@ function recordAnswer(src, ok) {
   if (ok) {
     state.wrong = state.wrong.filter(function (w) { return w.k !== key; });
   } else {
+    var pick = (extra && extra.pick !== undefined && extra.pick !== null) ? String(extra.pick).slice(0, 48) : '';
+    var m = (extra && extra.mis && extra.mis.text) ? extra.mis : null;
     var has = state.wrong.some(function (w) { return w.k === key; });
     if (!has) {
-      state.wrong.unshift({ k: key, q: snapshot(src), at: Date.now() });
+      var nw = { k: key, q: snapshot(src), at: Date.now() };
+      if (pick) nw.pick = pick;
+      if (m) { nw.misText = String(m.text).slice(0, 220); nw.misKw = (m.kw || []).slice(0, 6); nw.misStep = (typeof m.step === 'number') ? m.step : 0; }
+      state.wrong.unshift(nw);
       state.wrong = state.wrong.slice(0, 60);
+    } else {
+      state.wrong.forEach(function (w) {
+        if (w.k !== key) return;
+        w.at = Date.now();
+        if (pick) w.pick = pick;
+        if (m) { w.misText = String(m.text).slice(0, 220); w.misKw = (m.kw || []).slice(0, 6); w.misStep = (typeof m.step === 'number') ? m.step : 0; }
+      });
     }
   }
   saveStat(); saveWrong();
@@ -51778,6 +52645,36 @@ function renderResult(acc, gained) {
   });
   if (html) { $('wrongReviewList').innerHTML = html; $('wrongReview').hidden = false; }
   else { $('wrongReviewList').innerHTML = ''; $('wrongReview').hidden = true; }
+
+  /* v21: 약점 개념 바로 복습 — 틀린 문제를 단원(유형)별로 묶어 다시 풀기·개념 그림 열기 */
+  try {
+    var groups = (typeof X21WEAK !== 'undefined' && session.wrongItems && session.wrongItems.length)
+      ? X21WEAK.groupsFrom(session.wrongItems, state.grade, { subject: session.subject || '' }) : [];
+    weakUi.groups = groups;
+    var wp = $('weakPanel'), wl = $('weakList'), ws = $('weakSub');
+    if (wp && wl) {
+      if (groups.length) {
+        if (ws) ws.textContent = '틀린 ' + session.wrongItems.length + '문제를 유형별로 묶었어요. 약한 유형만 다시 풀거나 개념 그림을 먼저 볼 수 있어요.';
+        wl.innerHTML = groups.map(function (g) {
+          var isMathG = g.subject === 'math';
+          var ic = isMathG ? '🎬' : '📖';
+          var core = '';
+          try { if (typeof X21BOOST !== 'undefined') core = X21BOOST.coreFor(g.grade, g.unitId); } catch (e) {}
+          var hint = '';
+          if (g.hint) hint = g.hint;
+          if (g.stepTitle) hint += (hint ? ' · ' : '') + '개념: ' + g.stepTitle;
+          if (!hint && core) hint = core;
+          return '<div class="weak-row" data-weak-row="' + esc(g.unitId) + '">' +
+            '<div class="weak-info"><b>' + esc(g.title) + '</b><i>틀린 ' + g.count + '문제' + (hint ? ' · ' + esc(hint) : '') + '</i></div>' +
+            '<div class="weak-btns">' +
+              '<button class="weak-retry" type="button" data-weak-retry="' + esc(g.unitId) + '" data-weak-sub="' + esc(g.subject) + '">🔥 이 유형만 다시 풀기</button>' +
+              '<button class="weak-concept" type="button" data-weak-concept="' + esc(g.unitId) + '">' + ic + ' 개념 그림 보기</button>' +
+            '</div></div>';
+        }).join('');
+        wp.hidden = false;
+      } else { wl.innerHTML = ''; wp.hidden = true; }
+    }
+  } catch (e) {}
 
   var rw = $('retryWrongBtn');
   if (state.wrong.length > 0) { rw.hidden = false; rw.textContent = '오답 노트 다시 풀기 (' + Math.min(state.wrong.length, 10) + ')'; }
@@ -51877,21 +52774,55 @@ function enterApp() {
    14-v20. 구몬식 A4 드릴 PDF · 오답 복습지 PDF · 연결 칩 게이트 도우미
    ========================================================= */
 var drillUi = { unitId: '', count: 20, open: false };
-function deliverPdf(out) {
+var pdfUi = { last: null };
+/* v21: PDF 완성 창 — 파일명·쪽수·크기를 보여 주고 공유/다운로드/인쇄 안내를 제공 */
+function openPdfDone(out) {
+  if (!out) return;
+  pdfUi.last = out;
+  var modal = $('pdfDoneModal');
+  if (!modal) { deliverPdfFallback(out); return; }
+  var nm = $('pdfDoneName'); if (nm) nm.textContent = out.filename || '학습지.pdf';
+  var meta = $('pdfDoneMeta'); if (meta) meta.textContent = 'A4 · 모두 ' + out.pages + '쪽 (문제지 ' + (out.qPages || 1) + '쪽 + 정답지 ' + (out.aPages || (out.pages - 1)) + '쪽) · ' + out.items + '문제 · ' + Math.max(1, Math.round((out.size || 0) / 1024)) + 'KB';
+  var note = $('pdfDoneNote'); if (note) note.textContent = out.title + ' — ' + (out.kind === 'wrong' ? '틀린 문제로 만든 오답 집중 복습지예요. 정답지의 「오답 핵심 팁」을 꼭 읽어 보세요.' : '매번 새 숫자로 만든 1장 드릴이에요. 정답지의 「핵심 해설」로 1:1로 채점해요.');
+  var sb = $('pdfShareBtn');
+  if (sb) sb.hidden = !(typeof X20PDF !== 'undefined' && X20PDF.canShare && X20PDF.canShare());
+  modal.hidden = false;
+}
+function closePdfDone() { var m = $('pdfDoneModal'); if (m) m.hidden = true; }
+function deliverPdfFallback(out) {
   try {
-    var r = X20PDF.download(out.bytes, out.filename);
-    if (r && r.then) {
-      r.then(function (res) {
-        if (res && res.ok) toast(res.via === 'share' ? 'PDF를 공유할 수 있게 준비했어요.' : 'PDF를 만들었어요. 다운로드·공유 창을 확인해 주세요.');
-        else toast('PDF를 만들었지만 저장을 시작하지 못했어요.');
-      });
-    } else if (r && r.ok) {
-      toast('PDF를 만들었어요. 다운로드·공유 창을 확인해 주세요.');
-    } else {
-      toast('PDF를 저장하지 못했어요.');
-    }
+    var r = X20PDF.download(out.bytes, out.filename, 'download');
+    if (r && r.then) { r.then(function () { toast('PDF를 만들었어요.'); }); }
+    else toast('PDF를 만들었어요.');
     return r;
-  } catch (e) { toast('PDF를 만들지 못했어요.'); return null; }
+  } catch (e) { return null; }
+}
+function pdfSaveNow() {
+  var out = pdfUi.last; if (!out) { closePdfDone(); return null; }
+  try {
+    var r = X20PDF.download(out.bytes, out.filename, 'download');
+    var done = function (res) {
+      if (res && res.ok) toast(res.via === 'share' ? '공유 창을 열었어요.' : 'PDF를 저장했어요. 다운로드 폴더를 확인해 주세요.');
+      else toast('PDF 저장을 시작하지 못했어요.');
+    };
+    if (r && r.then) r.then(done); else done(r);
+    return r;
+  } catch (e) { toast('PDF를 저장하지 못했어요.'); return null; }
+}
+function pdfShareNow() {
+  var out = pdfUi.last; if (!out) { closePdfDone(); return null; }
+  try {
+    var r = X20PDF.download(out.bytes, out.filename, 'share');
+    var done = function (res) {
+      if (res && res.ok) toast(res.via === 'share' ? 'PDF를 공유할 수 있게 준비했어요.' : 'PDF를 저장했어요.');
+    };
+    if (r && r.then) r.then(done); else done(r);
+    return r;
+  } catch (e) { toast('PDF를 공유하지 못했어요.'); return null; }
+}
+function deliverPdf(out) {
+  openPdfDone(out);
+  return out;
 }
 function makeDrill(unitId, count) {
   if (typeof X20DRILL === 'undefined' || typeof X20SHEET === 'undefined' || typeof X20PDF === 'undefined' || !X20PDF.hasFont()) {
@@ -51903,6 +52834,7 @@ function makeDrill(unitId, count) {
   else spec = X20DRILL.sheet(unitId, count, { sem: state.sem });
   if (!spec || !spec.items.length) { toast('드릴 문제를 만들지 못했어요.'); return null; }
   var out = X20SHEET.build(spec);
+  out.kind = 'drill';
   deliverPdf(out);
   return out;
 }
@@ -51915,6 +52847,7 @@ function makeWrongPdf(count) {
   var spec = X20DRILL.wrongSheet(state.wrong, count);
   if (!spec || !spec.items.length) { toast('복습지로 만들 오답이 없어요.'); return null; }
   var out = X20SHEET.build(spec);
+  out.kind = 'wrong';
   deliverPdf(out);
   return out;
 }
@@ -52013,6 +52946,30 @@ function wire() {
     var pdr = t.closest('[data-pdf-drill]');
     if (pdr) { unlockAudio(); makeDrill(pdr.getAttribute('data-pdf-drill'), 20); return; }
 
+    /* v21: 약점 개념 바로 복습 — 이 유형만 다시 풀기 / 개념 그림 바로 열기 */
+    var wret = t.closest('[data-weak-retry]');
+    if (wret) {
+      unlockAudio();
+      var wuid = wret.getAttribute('data-weak-retry');
+      var wsub = wret.getAttribute('data-weak-sub') || '';
+      var wparent = (session && (session.parent === 'subject' || session.parent === 'passages')) ? session.parent : 'home';
+      startSession({ kind: 'weak', subject: wsub, unitId: wuid, parent: wparent });
+      return;
+    }
+    var wcon = t.closest('[data-weak-concept]');
+    if (wcon) {
+      unlockAudio();
+      var cuid = wcon.getAttribute('data-weak-concept');
+      var wgrp = null;
+      for (var wgi = 0; wgi < weakUi.groups.length; wgi++) if (weakUi.groups[wgi].unitId === cuid) wgrp = weakUi.groups[wgi];
+      if (wgrp) {
+        openConcept(cuid, { from: 'result', subject: wgrp.subject, grade: wgrp.grade, step: wgrp.step });
+      } else {
+        openConcept(cuid, { from: 'result', subject: subjectOfUnit(state.grade, cuid) });
+      }
+      return;
+    }
+
     var dsheet = t.closest('[data-drill-sheet]');
     if (dsheet) { unlockAudio(); openDrillSheet('__mixed__'); return; }
 
@@ -52096,6 +53053,14 @@ function wire() {
   $('drillCancel').addEventListener('click', closeDrillSheet);
   $('drillModal').addEventListener('click', function (e) { if (e.target === $('drillModal')) closeDrillSheet(); });
   $('drillUnit').addEventListener('change', function () { drillUi.unitId = $('drillUnit').value; });
+  var pdfSave = $('pdfSaveBtn');
+  if (pdfSave) pdfSave.addEventListener('click', pdfSaveNow);
+  var pdfShare = $('pdfShareBtn');
+  if (pdfShare) pdfShare.addEventListener('click', pdfShareNow);
+  var pdfClose = $('pdfDoneClose');
+  if (pdfClose) pdfClose.addEventListener('click', closePdfDone);
+  var pdfModal = $('pdfDoneModal');
+  if (pdfModal) pdfModal.addEventListener('click', function (e) { if (e.target === pdfModal) closePdfDone(); });
 
   $('conceptBack').addEventListener('click', conceptBack);
   $('conceptNext').addEventListener('click', conceptNext);
@@ -52269,6 +53234,7 @@ try {
       KOREAN_READING: KOREAN_READING, KOREAN_READING1: KOREAN_READING1, KOREAN_READING3: KOREAN_READING3, KOREAN_READING4: KOREAN_READING4, KOREAN_READING5: KOREAN_READING5, KOREAN_READING6: KOREAN_READING6, state: state, poolOf: poolOf, MATH_CONCEPTS: MATH_CONCEPTS, openConcept: openConcept,
       K: K, unitsForSem: unitsForSem, buildUnitObjs: buildUnitObjs, passagesForSem: passagesForSem, semOfUnitId: semOfUnitId, subjectSemSub: subjectSemSub, semOverview: semOverview, subjectKeysOf: subjectKeysOf, subjectMeta: subjectMeta, pickSem: pickSem, semBankCount: semBankCount, semPool: semPool, buildMixed: buildMixed, defaultSemNow: defaultSemNow,
       X20PDF: X20PDF, X20SHEET: X20SHEET, X20DRILL: X20DRILL, X20MIS: X20MIS, X20FAM: X20FAM,
+      X21BOOST: X21BOOST, X21WEAK: X21WEAK, buildWeakQueue: buildWeakQueue, fallbackTip: fallbackTip, getWeakUi: function () { return weakUi; }, getPdfUi: function () { return pdfUi; }, openPdfDone: openPdfDone,
       makeDrill: makeDrill, makeWrongPdf: makeWrongPdf, openDrillSheet: openDrillSheet, closeDrillSheet: closeDrillSheet,
       getSession: function () { return session; }, startSession: startSession, computeMis: computeMis, showSubject: showSubject
     };
