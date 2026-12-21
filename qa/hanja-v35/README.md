@@ -59,8 +59,9 @@
 | `qa/hanja-v35/mixed_version.py` | **31/31 PASS** | R32-05 혼합 버전(v31·v33↔v35) 답안 격리·단일 탭 업그레이드 |
 | `qa/hanja-v35/verify_sw_v35.py` | **34/34 PASS** | 프리캐시 49건·버전 불변·업데이트 실패 롤백·열린 탭 띠·새로고침 뒤 이어 풀기·구 캐시 정리 |
 | `qa/hanja-v35/verify_v35_new.py` | **63/63 PASS · 콘솔 오류 0** | W1~W9 약점 복습 · T1~T7 혼동 한자 연계 · C1~C4 콘텐츠 · L1~L3 레이아웃/공개본 🧪 0 |
-| `qa/hanja-v35/live_check.py` | (라이브 검증 후 기록) | 공개 v35 라이브 대조 |
+| `qa/hanja-v35/live_check.py` | **46/46 PASS · 콘솔 오류 0** | 공개 v35 라이브 대조 — 해시 11파일 로컬=라이브 · SW 49건 · 오프라인 · R33-01/R32-04/R32-01·02·03/PBT/기본 흐름 + v35 신규(약점 배너·허브·퀴즈, 비교 시트, 콘텐츠) |
 
+- 라이브 파일 11개 해시 로컬=라이브: `index.html` `3508066168d42b7c…` · `sw.js` `f60162b927e54541…` · `data-deep.js` `2457cb9a3bac5577…` · `data-strokes-kr.js` `3c629dcb5d954f2a…` · `data-stroke-info.js` `cf57b30cce9aa505…` · `data-hsk.js` `368d425edef3e834…` · `data-hanja.js` `6bc62f7a276a9021…` · 글꼴 2 · 음원 조각 2. SW `hanja-chinese-v35` 캐시 49건(`data-deep.js`·`data-strokes-kr.js`·`data-stroke-info.js` 포함, 구 zh-sprite 0) · 공개 PWA 🧪 0 · 오프라인 재접속 v35 · 라이브에서도 R33-01 100/400 · R32-04 28설명 · R32-01·02 여유 240자 실패→이어 풀기→재시도 성공(이력 1·오답 20) · R32-03 두 탭 잠금·최신 답안 전환 · PBT 지우기 · v35 약점 배너/허브/퀴즈·비교 시트·콘텐츠 확인.
 - 실행 환경: WebKit 아님 Chromium headless `/workspace/.cache/ms-playwright/...`, `LD_LIBRARY_PATH=/workspace/.libs/lib:/workspace/.libs/root/usr/lib/x86_64-linux-gnu`, 로컬 HTTP 서버(`/workspace/work`).
 - 재실행:
   - `python3 work/happystudy/qa/hanja-v35/verify_v35.py`
@@ -73,9 +74,9 @@
 
 ## 증거 파일
 
-- 결과 JSON: `results-v35.json` · `results-v35-issues.json` · `results-v35-mixed.json` · `results-sw-v35.json` · `results-v35-new.json` · (라이브 후) `results-live-v35.json`
-- 로그: `logs/verify_v35.log` · `logs/verify_v35_issues.log` · `logs/verify_v35_mixed.log` · `logs/verify_sw_v35.log` · `logs/verify_v35_new.log`
-- 스크린샷 `shots/` (68장, read_file 직접 검수): `v35-new-01-flash-done.png`(다시 본 글자 집중 복습) · `02-weak-hub-flash` · `03-quiz-feedback-links` · `04-home-banner` · `05-twin-from-weak` · `06-weak-quiz-play` · `07-weak-result` · `08-weak-all-done` · `09-weak-write` · `10-weak-write-done` · `11-wrong-note` · `12-sheet-twins` · `13-twin-sheet` · `14-idiom-twinrow` · `15-idiom-quiz-feedback` · `16-twin-over-write` · `17-home` · `18-idiom-jianwu` · `19~25` 390 레이아웃(홈·약점 허브·비교 시트·퀴즈 피드백·오답노트·상세 시트·약점 따라 쓰기) · `26~28` 844×390 가로 레이아웃 외 v34 회귀 스크린샷.
+- 결과 JSON: `results-v35.json` · `results-v35-issues.json` · `results-v35-mixed.json` · `results-sw-v35.json` · `results-v35-new.json` · `results-live-v35.json`
+- 로그: `logs/verify_v35.log` · `logs/verify_v35_issues.log` · `logs/verify_v35_mixed.log` · `logs/verify_sw_v35.log` · `logs/verify_v35_new.log` · `logs/live_check.log`
+- 스크린샷 `shots/` (72장, read_file 직접 검수): `v35-new-01-flash-done.png`(다시 본 글자 집중 복습) · `02-weak-hub-flash` · `03-quiz-feedback-links` · `04-home-banner` · `05-twin-from-weak` · `06-weak-quiz-play` · `07-weak-result` · `08-weak-all-done` · `09-weak-write` · `10-weak-write-done` · `11-wrong-note` · `12-sheet-twins` · `13-twin-sheet` · `14-idiom-twinrow` · `15-idiom-quiz-feedback` · `16-twin-over-write` · `17-home` · `18-idiom-jianwu` · `19~25` 390 레이아웃(홈·약점 허브·비교 시트·퀴즈 피드백·오답노트·상세 시트·약점 따라 쓰기) · `26~28` 844×390 가로 레이아웃 외 v34 회귀 스크린샷.
 
 ## 미니앱 동기화 (v35)
 
