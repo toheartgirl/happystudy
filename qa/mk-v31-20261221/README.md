@@ -3,7 +3,7 @@
 - 대상: `middle-korean/index.html` (v31, 1,667,398 B, SHA-256 `ae01926b527a4af9711eef54d59466ca48b72e51f916094fc579b028329c0ae0`), `middle-korean/sw.js` (`middle-korean-v31`, 4,537 B, SHA-256 `61556fae1323e480b34354dc79f748c864ae51a457478b58b3882faa137bfe51`)
 - 이전: v30 (`9bc10d6^` = `1cb375e` 시점, index `7e03883e…` 1,666,631 B, sw `4ce5557e…` `middle-korean-v30`). 백업: `work/backup/20261221-middle-korean-v31/` (v30 index·sw·manifest·webp·icons + `mini-app/` 현재 미니앱 사본)
 - 공개 배포: https://toheartgirl.github.io/happystudy/middle-korean/ — 공개 커밋 `9bc10d6`(이 커밋: `middle-korean/index.html`·`middle-korean/sw.js`·`qa/mk-v31-20261221/`만 변경), author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`
-- 다음 커밋: QA 라이브 결과·README·미니앱 동기화 기록 갱신
+- QA 커밋 `7950bf4` (QA 라이브 결과·README·미니앱 동기화 기록)
 
 ## 수정 내용 (R30-01·02·03)
 
