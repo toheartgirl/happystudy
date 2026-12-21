@@ -13,7 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cat Hangul">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 170+ words in 8 topics, graded sentences, dictation, stories and a four-stage quiz.">
+<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 175 words in 8 topics, graded sentences, dictation, stories, a four-stage quiz, weak-letter review and offline A4 tracing worksheets (PDF).">
+<meta name="cat-hangul-version" content="v10">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -792,6 +793,46 @@
   /* new bento card colors */
   .rose{background:linear-gradient(150deg,#FF9BB0 0%,#F25C7E 54%,#C9365A 100%)}
   .ocean{background:linear-gradient(150deg,#5BC6F5 0%,#2B93D8 56%,#1866A8 100%)}
+
+  /* =========================================================
+     v10 · Weak Review + A4 worksheet
+     ========================================================= */
+  .weakbox{margin:2px 0 12px;padding:10px 11px 10px;border-radius:14px;background:var(--butter-soft);border:1px solid var(--butter-line);text-align:left}
+  .weakbox.none{background:var(--paper-2);border-color:var(--line)}
+  .wb-top{display:flex;align-items:center;gap:6px}
+  .wb-top b{flex:1;font-family:var(--display);font-weight:400;font-size:15px;color:var(--ink);min-width:0}
+  .wb-count{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--persimmon-deep);background:var(--card);border:1px solid var(--butter-line);border-radius:999px;padding:2px 8px}
+  .wb-line{margin:4px 0 8px;font-size:10.5px;line-height:1.45;color:var(--ink-2)}
+  .wb-acts{display:flex;gap:6px}
+  .wb-acts .btn{flex:1;padding:9px 8px;font-size:11px}
+
+  .wchips.weakmode .chip{width:auto;min-width:40px;padding:5px 9px 4px}
+  .wchips.weakmode .chip b{font-size:15px;white-space:nowrap}
+  .wempty{padding:14px 14px 14px;margin-bottom:10px}
+  .wempty b{display:block;font-family:var(--display);font-weight:400;font-size:16px;color:var(--ink);margin-bottom:4px}
+  .wempty p{margin:0 0 10px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+  .wempty .btn{width:100%}
+  #view-write.weakoff .wtarget, #view-write.weakoff #pad, #view-write.weakoff .padacts, #view-write.weakoff #wReact {display:none !important}
+
+  .wsCard{padding:12px 13px 13px;margin-top:12px}
+  .ws-head b{display:block;font-family:var(--display);font-weight:400;font-size:16px;color:var(--ink)}
+  .ws-head i{display:block;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--ink-2);margin:2px 0 8px}
+  .wsFilters{margin:0 0 8px;padding:2px 0 4px;flex-wrap:wrap;overflow:visible}
+  .wsFilters button{flex:0 0 auto}
+  .ws-preview{margin:0 0 9px;padding:8px 10px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+  .ws-preview b{color:var(--ink);font-weight:800}
+  .wsCard .btn{width:100%}
+  .ws-note{margin:8px 0 0;font-size:10px;line-height:1.45;color:var(--good);font-weight:700}
+  .ws-note.err{color:var(--bad)}
+
+  .qend .qnext{flex-wrap:wrap}
+  .qend .qnext .btn{flex:1 1 44%}
+  .dend .dacts{flex-wrap:wrap}
+  .dend .dacts .btn{flex:1 1 44%}
+
+  .qweakacts{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+  .qweakacts .btn{flex:1 1 44%;padding:10px 8px;font-size:11.5px}
+
 </style>
 </head>
 <body>
@@ -849,7 +890,7 @@
     </div>
     <div class="sp-gap"></div>
     <div class="sp-bot">
-      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, words and sentences, five minutes a day.</p>
+      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review and printable A4 worksheets.</p>
       <button type="button" class="sp-cta" id="spStart">
         <span data-i18n="splashStart">Start Learning</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1022,6 +1063,7 @@
       <div class="segmented" id="wSeg">
         <button type="button" data-kind="c" class="on" data-i18n="consonants">Consonants</button>
         <button type="button" data-kind="v" data-i18n="vowels">Vowels</button>
+        <button type="button" data-kind="w" data-i18n="weakTab">Weak</button>
       </div>
       <div class="wchips" id="wChips"></div>
       <div class="wtarget">
@@ -1044,6 +1086,23 @@
       <div class="wreact" id="wReact" hidden>
         <svg class="mcat" aria-hidden="true"><use href="#munji"/></svg>
         <span id="wReactText"></span>
+      </div>
+
+      <div class="wempty card" id="wEmpty" hidden>
+        <b data-i18n="weakEmptyT">Nothing to trace yet</b>
+        <p id="wEmptyP" data-i18n="weakEmptyP">Miss a quiz or dictation question and the letters you missed will wait here for tracing.</p>
+        <button class="btn primary" type="button" data-goto="quiz" data-i18n="weakGoQuiz">Go to the quiz</button>
+      </div>
+
+      <div class="wsCard card" id="wsCard">
+        <div class="ws-head">
+          <b><span aria-hidden="true">🖨️</span> <span data-i18n="wsTitle">A4 Tracing Worksheet</span></b>
+          <i data-i18n="wsSub">Dotted A4 PDF for pencil practice — made offline, right on your phone.</i>
+        </div>
+        <div class="filters wsFilters" id="wsFilters"></div>
+        <p class="ws-preview" id="wsPreview"></p>
+        <button class="btn primary grow" type="button" id="wsMakeBtn" data-i18n="wsMake">Make A4 PDF</button>
+        <p class="ws-note" id="wsNote" hidden></p>
       </div>
     </section>
 
@@ -1092,6 +1151,17 @@
         <h2 data-i18n="quizTitle">Stage Quiz</h2>
         <p data-i18n="quizIntro">Pick a stage — ten questions each, with a friendly tip after every answer. Kitty keeps score.</p>
         <div class="stages" id="qStages"></div>
+        <div class="weakbox" id="weakBox">
+          <div class="wb-top">
+            <b><span aria-hidden="true">💪</span> <span data-i18n="weakTitle">Weak Review</span></b>
+            <span class="wb-count" id="weakCount">0</span>
+          </div>
+          <p class="wb-line" id="weakLine"></p>
+          <div class="wb-acts">
+            <button class="btn primary grow" type="button" id="weakStartBtn" data-i18n="weakStart">Review weak items</button>
+            <button class="btn ghost" type="button" id="weakTraceBtn" data-i18n="weakTrace">Trace</button>
+          </div>
+        </div>
         <div class="qmeta">
           <span><b>10</b> <span data-i18n="questions">questions</span></span>
           <span><span data-i18n="best">best</span> <b id="qBestMeta">–</b></span>
@@ -1127,6 +1197,10 @@
         <div class="ring" id="qRing" style="--p:0"><div class="rnum"><span id="qScore">0/10</span><em data-i18n="score">score</em></div></div>
         <h2 id="qEndTitle">Nice work!</h2>
         <p id="qEndLine">Kitty purrs at you.</p>
+        <div class="qweakacts" id="qWeakActs" hidden>
+          <button class="btn primary" type="button" id="qWeakBtn" hidden>🔁 Review misses</button>
+          <button class="btn ghost" type="button" id="qWeakTraceBtn" hidden>✏️ Trace misses</button>
+        </div>
         <div class="review" id="qReview" hidden>
           <h3 data-i18n="reviewTitle">Review your misses</h3>
           <div id="qReviewList"></div>
@@ -1188,7 +1262,7 @@
       homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Kitty pads along with you.',
       splashKick: '가 · 나 · 다 · First steps in Hangul',
-      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, words and sentences, five minutes a day.',
+      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review and printable A4 worksheets.',
       splashStart: 'Start Learning',
       splashNote: 'Blocks · Words · Sentences · Quiz',
       ctaStart: "Start today's Hangul",
@@ -1271,6 +1345,39 @@
       storyReadAll: '🔊 Read all',
       sentCount: function (n) { return n + ' sentences'; },
       sl1: 'L1 · Short', sl2: 'L2 · Everyday', sl3: 'L3 · Longer'
+      ,weakTab: 'Weak', weakSylOne: 'syllable', weakQType: 'WEAK REVIEW',
+      weakTitle: 'Weak Review', weakStart: 'Review weak items', weakTrace: 'Trace', weakTraceBtn: 'Trace weak letters', weakAgain: 'Review remaining', weakNone: 'No weak items yet',
+      weakLine: function (n) { return n ? n + ' missed item' + (n === 1 ? '' : 's') + ' are waiting — clear them and they leave the list.' : 'No weak items yet. Miss a quiz or dictation question and it lands here for a quick rematch.'; },
+      weakEmptyT: 'Nothing to trace yet', weakEmptyP: 'Miss a quiz or dictation question and the letters you missed will wait here for tracing.',
+      weakEmptyWordP: 'Your weak items are words. Open the A4 worksheet below and choose Weak to trace them on paper.',
+      weakGoQuiz: 'Go to the quiz',
+      weakDone: 'Weak review done!', weakDoneLine: function (c, r) { return c + ' cleared' + (r ? ' · ' + r + ' still to practise.' : ' — your weak list is empty. Purr-fect!'); },
+      weakAdded: function (n) { return 'Added ' + n + ' miss' + (n === 1 ? '' : 'es') + ' to Weak Review'; },
+      qWeakBtn: 'Review misses', qWeakTraceBtn: 'Trace misses', dictWeakBtn: 'Review misses', dictTraceBtn: 'Trace',
+      traceBlock: 'trace the whole block',
+      wsTitle: 'A4 Tracing Worksheet', wsSub: 'Dotted A4 PDF for pencil practice — made offline, right on your phone.',
+      wsMake: 'Make A4 PDF', wsMaking: 'Making PDF…',
+      wsDone: function (p, kb) { return 'PDF ready · ' + p + (p === 1 ? ' page' : ' pages') + ' · ' + kb + ' KB — check your downloads or share sheet.'; },
+      wsErr: 'Could not make the PDF: ',
+      wsJamo: 'Jamo', wsSyl: 'Syllables', wsBatchim: 'Batchim', wsWords: 'Words', wsCombine: 'Combine', wsWeakChip: 'Weak',
+      wsDescJamo: 'All 40 jamo + basic batchim — stroke-order numbers, dotted guides and a blank box',
+      wsDescSyl: '14 basic syllables 가~하 — solid model, two dotted traces, then your own',
+      wsDescBatchim: '14 batchim syllables — 각 간 갈 감 갑 강 · 국 눈 물 밤 집 방 옷',
+      wsDescWords: '24 words from the 8 topics with romanization and meaning',
+      wsDescCombine: '8 consonants × 6 vowels grid — trace and blend every block',
+      wsDescWeak: 'Only your weak letters, syllables, words and phrases',
+      wsWeakEmpty: 'No weak items yet — take a quiz or dictation first.',
+      wsMeta: function (p, it) { return 'A4 200dpi · ' + p + (p === 1 ? ' page' : ' pages') + ' · ' + it + ' items'; },
+      wsT_jamo: 'Jamo Tracing (1) · Basic', wsT_jamo2: 'Jamo Tracing (2) · Double, compound & batchim',
+      wsSubJamo: 'Trace the dotted strokes — follow the numbers in the solid model.',
+      wsT_syl: 'Basic Syllables · 가~하', wsSubSyl: 'Words start with these blocks. Trace the dots, then write in the empty box.',
+      wsT_batchim: 'Batchim Syllables', wsSubBatchim: 'A final consonant sits at the bottom. Say the sound as you trace.',
+      wsT_words: 'Word Tracing', wsSubWords: 'Trace the word twice, then write it on your own in the empty box.',
+      wsT_combine: 'Mix & Match · 조합 연습', wsSubCombine: 'Pick a consonant from the top and a vowel from the side — trace the block they make.',
+      wsT_weak: 'My Weak Letters', wsSubWeak: 'The letters and words you missed — trace them once more on paper.',
+      pdfName: 'Name', pdfDate: 'Date', pdfNote: 'Trace the dotted letters, then write your own in the empty box.',
+      pdfOwn: 'Write your own blocks', pdfCombineTip: 'Tip: say the sound out loud as you trace each block.',
+      pdfTrace: 'Trace', pdfWrite: 'Write', pdfBrand: 'CAT HANGUL · Learn Korean'
     },
     ko: {
       tagline: '고양이와 한글',
@@ -1281,7 +1388,7 @@
       homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 야옹이가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 야옹이도 따라와요.',
       splashKick: '가 · 나 · 다 · 한글 첫걸음',
-      splashSub: '고양이 야옹이와 함께 — 40자, 단어와 문장을 하루 5분이면 충분해요.',
+      splashSub: '고양이 야옹이와 함께 — 40자, 175단어와 문장, 받아쓰기, 퀴즈, 약점 복습, A4 따라쓰기 연습지까지 하루 5분이면 충분해요.',
       splashStart: '학습 시작하기',
       splashNote: '블록 · 단어 · 문장 · 퀴즈',
       ctaStart: '오늘의 한글 시작',
@@ -1364,6 +1471,39 @@
       storyReadAll: '🔊 전체 듣기',
       sentCount: function (n) { return n + '개 문장'; },
       sl1: '1단계 · 짧게', sl2: '2단계 · 생활', sl3: '3단계 · 길게'
+      ,weakTab: '약점', weakSylOne: '음절', weakQType: '약점 복습',
+      weakTitle: '약점 복습', weakStart: '약점 다시 풀기', weakTrace: '따라쓰기', weakTraceBtn: '약점 글자 따라쓰기', weakAgain: '남은 약점 다시 풀기', weakNone: '아직 약점이 없어요',
+      weakLine: function (n) { return n ? '틀린 글자·단어 ' + n + '개가 기다리고 있어요. 맞히면 목록에서 사라져요.' : '아직 약점이 없어요. 퀴즈나 받아쓰기에서 틀린 항목이 여기에 모여요.'; },
+      weakEmptyT: '아직 따라쓸 약점이 없어요', weakEmptyP: '퀴즈나 받아쓰기에서 틀린 글자가 여기에 모여 따라쓰기로 이어져요.',
+      weakEmptyWordP: '지금 약점은 낱말뿐이에요. 아래 A4 연습지에서 약점을 골라 종이에 따라 써 보세요.',
+      weakGoQuiz: '퀴즈 풀러 가기',
+      weakDone: '약점 복습 완료!', weakDoneLine: function (c, r) { return c + '개를 지웠어요' + (r ? ' · 아직 ' + r + '개 남았어요.' : ' — 약점 목록이 비었어요. 완벽해요!'); },
+      weakAdded: function (n) { return '약점 복습에 ' + n + '개를 담았어요'; },
+      qWeakBtn: '틀린 것 다시 풀기', qWeakTraceBtn: '틀린 것 따라쓰기', dictWeakBtn: '틀린 것 다시 풀기', dictTraceBtn: '따라쓰기',
+      traceBlock: '음절 블록 전체를 따라 써 보세요',
+      wsTitle: 'A4 따라쓰기 연습지', wsSub: '점선 A4 PDF를 휴대폰에서 오프라인으로 바로 만들어요.',
+      wsMake: 'A4 PDF 만들기', wsMaking: 'PDF 만드는 중…',
+      wsDone: function (p, kb) { return 'PDF 완성 · ' + p + '쪽 · ' + kb + 'KB — 다운로드 목록이나 공유 창을 확인하세요.'; },
+      wsErr: 'PDF를 만들지 못했어요: ',
+      wsJamo: '자모', wsSyl: '기본 글자', wsBatchim: '받침 글자', wsWords: '낱말', wsCombine: '조합 연습', wsWeakChip: '약점',
+      wsDescJamo: '자모 40자와 기본 받침 — 획 순서 숫자, 점선 따라쓰기, 빈 칸',
+      wsDescSyl: '가~하 기본 글자 14자 — 본 글자, 점선 두 번, 혼자 쓰기',
+      wsDescBatchim: '받침 글자 14자 — 각 간 갈 감 갑 강 · 국 눈 물 밤 집 방 옷',
+      wsDescWords: '8가지 주제 낱말 24개 — 로마자와 뜻과 함께',
+      wsDescCombine: '자음 8 × 모음 6 조합 격자 — 조합하며 따라쓰기',
+      wsDescWeak: '틀린 글자·음절·낱말·문장만 모아서',
+      wsWeakEmpty: '아직 약점이 없어요 — 퀴즈나 받아쓰기를 먼저 풀어 보세요.',
+      wsMeta: function (p, it) { return 'A4 200dpi · ' + p + '쪽 · ' + it + '개'; },
+      wsT_jamo: '자모 따라쓰기 (1) · 기본', wsT_jamo2: '자모 따라쓰기 (2) · 쌍자음·복모음·받침',
+      wsSubJamo: '점선을 따라 쓰고, 본 글자의 번호 순서를 지켜요.',
+      wsT_syl: '기본 글자 · 가~하', wsSubSyl: '여기서 낱말이 시작돼요. 점선을 따라 쓰고 빈 칸에 혼자 써 보세요.',
+      wsT_batchim: '받침 글자', wsSubBatchim: '받침은 아래에 놓이는 자음이에요. 소리 내며 따라 써 보세요.',
+      wsT_words: '낱말 따라쓰기', wsSubWords: '낱말을 두 번 따라 쓰고, 빈 칸에 혼자 써 보세요.',
+      wsT_combine: '조합 연습', wsSubCombine: '위의 자음과 옆의 모음을 골라 만들어지는 블록을 따라 써 보세요.',
+      wsT_weak: '나의 약점 글자', wsSubWeak: '틀렸던 글자와 낱말을 종이 위에서 한 번 더 따라 써요.',
+      pdfName: '이름', pdfDate: '날짜', pdfNote: '점선 글자를 따라 쓴 뒤, 빈 칸에 혼자 써 보세요.',
+      pdfOwn: '내가 만든 블록 쓰기', pdfCombineTip: '팁: 블록을 따라 쓸 때 소리를 내어 읽어 보세요.',
+      pdfTrace: '따라쓰기', pdfWrite: '직접 쓰기', pdfBrand: 'CAT HANGUL · 고양이 한글'
     }
   };
 
@@ -2031,7 +2171,8 @@
     lsub: 'words',
     stage: 1,
     quiz: null,
-    dict: null
+    dict: null,
+    wsType: 'jamo'
   };
 
   function setTab(name, opts) {
@@ -2268,13 +2409,15 @@
     return (v && v.trim()) || fallback;
   }
 
-  function writeList() { return state.wk === 'c' ? CONS : VOWELS; }
+  function writeList() { return state.wk === 'c' ? CONS : state.wk === 'v' ? VOWELS : weakTraceList(); }
   function curJamo() {
     var list = writeList();
+    if (!list.length) return null;
     if (state.wi >= list.length) state.wi = 0;
     return list[state.wi];
   }
   function jamoTypeKey(j) {
+    if (state.wk === 'w') return j.syl ? 'weakSylOne' : j.isVowel ? 'vowelOne' : 'consonantOne';
     if (state.wk === 'c') return j.grp === 'double' ? 'doubleOne' : 'consonantOne';
     return j.grp === 'compound' ? 'compoundOne' : 'vowelOne';
   }
@@ -2282,6 +2425,7 @@
   function buildWriteChips() {
     var box = $('#wChips');
     box.innerHTML = '';
+    box.classList.toggle('weakmode', state.wk === 'w');
     writeList().forEach(function (j, i) {
       var b = el('button', 'chip' + (i === state.wi ? ' on' : ''));
       b.type = 'button';
@@ -2293,11 +2437,31 @@
   }
 
   function renderWrite(clear) {
+    var list = writeList();
+    var empty = state.wk === 'w' && !list.length;
+    var vw = $('#view-write');
+    if (vw) vw.classList.toggle('weakoff', empty);
+    var we = $('#wEmpty');
+    if (we) we.hidden = !empty;
+    if (empty) {
+      var wc = $('#wChips');
+      if (wc) { wc.innerHTML = ''; wc.classList.remove('weakmode'); }
+      var ep = $('#wEmptyP');
+      if (ep) ep.textContent = t(weakList().length ? 'weakEmptyWordP' : 'weakEmptyP');
+      var rr0 = $('#wReact');
+      if (rr0) { rr0.hidden = true; rr0.className = 'wreact'; }
+      if (padSize) { ictx.clearRect(0, 0, padSize, padSize); gctx.clearRect(0, 0, padSize, padSize); }
+      inkTouched = false;
+      return;
+    }
     var j = curJamo();
+    if (!j) return;
     $('#wGlyph').textContent = j.ch;
-    $('#wRom').textContent = (j.rr || 'silent') + ' · ' + t(jamoTypeKey(j));
+    $('#wRom').textContent = state.wk === 'w' ? ((j.rr || '') + ' · ' + t(jamoTypeKey(j))) : ((j.rr || 'silent') + ' · ' + t(jamoTypeKey(j)));
     var n = (STROKES[j.ch] || []).length;
-    $('#wHint').textContent = t('strokes')(n) + (j.form ? ' · ' + j.form.join(' + ') : '');
+    var hint = n ? t('strokes')(n) + (j.form ? ' · ' + j.form.join(' + ') : '') : t('traceBlock');
+    if (state.wk === 'w' && j.sub) hint += ' · ' + j.sub;
+    $('#wHint').textContent = hint;
     buildWriteChips();
     var chip = $('#wChips .chip.on');
     if (chip && chip.scrollIntoView) {
@@ -2341,13 +2505,27 @@
   function drawGuide() {
     if (!padSize) return;
     var j = curJamo();
+    var S = padSize;
+    gctx.clearRect(0, 0, S, S);
+    if (!j) return;
     var strokes = STROKES[j.ch] || [];
-    var S = padSize, pad = S * 0.13, sc = (S - pad * 2) / 100;
+    var pad = S * 0.13, sc = (S - pad * 2) / 100;
     var guideColor = cssVar('--guide', 'rgba(150,134,112,.45)');
     var inkColor = cssVar('--persimmon', '#D95B3F');
     var paperColor = cssVar('--paper-2', '#F7EEDE');
 
-    gctx.clearRect(0, 0, S, S);
+    if (!strokes.length) {
+      gctx.save();
+      gctx.font = '400 ' + Math.round(S * 0.66) + 'px Jua, "Pretendard", sans-serif';
+      gctx.textAlign = 'center';
+      gctx.textBaseline = 'middle';
+      gctx.setLineDash([Math.max(3, S * 0.02), Math.max(5, S * 0.032)]);
+      gctx.lineWidth = Math.max(1.6, S * 0.012);
+      gctx.strokeStyle = guideColor;
+      gctx.strokeText(j.ch, S / 2, S * 0.53);
+      gctx.restore();
+      return;
+    }
     gctx.save();
     gctx.lineCap = 'round';
     gctx.lineJoin = 'round';
@@ -2469,6 +2647,7 @@
   $('#wHear').addEventListener('click', function () { speak(curJamo().ch); });
   $('#wDone').addEventListener('click', function () {
     var j = curJamo();
+    if (!j) { toast(t('weakEmptyT')); return; }
     var box = $('#wReact');
     var cov = inkCoverage();
     box.hidden = false;
@@ -2712,7 +2891,8 @@
     if (!guess) { toast(t('dictHint')); return; }
     d.checked = true;
     d.ok = (guess === answer);
-    if (d.ok) d.correct++;
+    if (d.ok) { d.correct++; weakClearDict(d.list[d.i]); }
+    else { weakFromDict(d.list[d.i], guess); }
     if (inp) inp.disabled = true;
     var cb = $('#dCheckBtn'), sb = $('#dShowBtn'), nb = $('#dNextBtn');
     if (cb) { cb.disabled = true; cb.classList.remove('primary'); cb.classList.add('ghost'); }
@@ -2728,6 +2908,7 @@
     d.checked = true;
     d.ok = false;
     d.revealed = true;
+    weakFromDict(d.list[d.i], '');
     var inp = $('#dInput');
     if (inp) inp.disabled = true;
     var cb = $('#dCheckBtn'), sb = $('#dShowBtn'), nb = $('#dNextBtn');
@@ -2752,16 +2933,33 @@
     if (!d) return;
     var box = $('#dictation');
     if (d.done) {
+      var wlq = weakList().length;
       box.innerHTML =
         '<div class="dend"><b class="dbig"></b><p></p>' +
           '<div class="dacts"><button class="btn ghost" type="button" id="dCloseBtn2"></button>' +
-          '<button class="btn primary" type="button" id="dAgainBtn"></button></div></div>';
+          '<button class="btn primary" type="button" id="dAgainBtn"></button></div>' +
+          '<div class="dacts" id="dWeakActs"' + (wlq ? '' : ' hidden') + '>' +
+            '<button class="btn primary" type="button" id="dWeakBtn"></button>' +
+            '<button class="btn ghost" type="button" id="dWeakTraceBtn"></button></div></div>';
       $('.dbig', box).textContent = t('dictDone');
       $('p', box).textContent = t('dictDoneLine')(d.correct, d.list.length);
       $('#dCloseBtn2', box).textContent = t('dictClose');
       $('#dAgainBtn', box).textContent = t('dictAgain');
       $('#dCloseBtn2', box).addEventListener('click', closeDictation);
       $('#dAgainBtn', box).addEventListener('click', function () { startDictation(); });
+      if (wlq) {
+        $('#dWeakBtn', box).textContent = t('dictWeakBtn');
+        $('#dWeakTraceBtn', box).textContent = t('dictTraceBtn');
+        $('#dWeakBtn', box).addEventListener('click', function () {
+          closeDictation();
+          setTab('quiz');
+          startWeakQuiz();
+        });
+        $('#dWeakTraceBtn', box).addEventListener('click', function () {
+          closeDictation();
+          goWeakTrace();
+        });
+      }
       return;
     }
     var s = d.list[d.i];
@@ -2899,6 +3097,810 @@
   }
 
   /* =========================================================
+     v10 — Weak Review (missed jamo / syllables / words / phrases)
+     ========================================================= */
+  var WEAK_KEY = 'ch_weak', WEAK_MAX = 40, WEAK_ROUND = 10;
+  function weakList() {
+    try {
+      var raw = localStorage.getItem(WEAK_KEY);
+      var a = raw ? JSON.parse(raw) : [];
+      if (Object.prototype.toString.call(a) !== '[object Array]') return [];
+      return a.filter(function (x) { return x && x.id && x.type && x.text; });
+    } catch (e) { return []; }
+  }
+  function weakSave(a) {
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function weakKind(ch) {
+    if (!ch) return null;
+    var i;
+    for (i = 0; i < CONS.length; i++) if (CONS[i].ch === ch) return { ch: ch, rr: CONS[i].rr || 'silent', isCons: true, isVowel: false, grp: CONS[i].grp, tip: CONS[i].tip };
+    for (i = 0; i < VOWELS.length; i++) if (VOWELS[i].ch === ch) return { ch: ch, rr: VOWELS[i].rr, isCons: false, isVowel: true, grp: VOWELS[i].grp, form: VOWELS[i].form, tip: VOWELS[i].tip };
+    for (i = 0; i < FINALS.length; i++) if (FINALS[i].ch === ch && FINALS[i].grp !== 'none') return { ch: ch, rr: FINALS[i].rr, isCons: false, isVowel: false, isFinal: true, grp: FINALS[i].grp, tip: FINALS[i].tip };
+    return null;
+  }
+  function weakSpec(type, text, sub, speak) {
+    if (!type || !text) return null;
+    return { id: type + ':' + text, type: type, text: text, sub: sub || '', speak: speak || text };
+  }
+  function jamoWeakSpec(ch) {
+    var k = weakKind(ch);
+    return k ? weakSpec('jamo', ch, k.rr, ch) : null;
+  }
+  function sylWeakSpec(s) {
+    return /^[\uAC00-\uD7A3]$/.test(s) ? weakSpec('syl', s, romanOf(s), s) : null;
+  }
+  function vocabWeakSpec(w) {
+    for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].w === w) return weakSpec('word', w, VOCAB[i].r + ' · ' + VOCAB[i].m, w);
+    return null;
+  }
+  function weakAdd(spec) {
+    if (!spec || !spec.id) return false;
+    var a = weakList(), hit = null, i;
+    for (i = 0; i < a.length; i++) if (a[i].id === spec.id) { hit = a[i]; break; }
+    if (hit) {
+      hit.wrong = (hit.wrong || 1) + 1;
+      hit.ts = Date.now();
+      if (spec.sub) hit.sub = spec.sub;
+    } else {
+      if (a.length >= WEAK_MAX) {
+        a.sort(function (x, y) { return (x.wrong || 1) - (y.wrong || 1) || (x.ts || 0) - (y.ts || 0); });
+        a.shift();
+      }
+      a.push({ id: spec.id, type: spec.type, text: spec.text, sub: spec.sub || '', speak: spec.speak || spec.text, wrong: 1, ts: Date.now() });
+    }
+    weakSave(a);
+    renderWeakBox();
+    return true;
+  }
+  function weakRemove(id) {
+    var a = weakList().filter(function (x) { return x.id !== id; });
+    weakSave(a);
+  }
+  function weakCount(type) {
+    var a = weakList(), n = 0;
+    for (var i = 0; i < a.length; i++) if (!type || a[i].type === type) n++;
+    return n;
+  }
+  function weakSorted(a) {
+    return (a || weakList()).slice().sort(function (x, y) { return (y.wrong || 1) - (x.wrong || 1) || (y.ts || 0) - (x.ts || 0); });
+  }
+  function weakTraceList() {
+    var a = weakSorted(), out = [];
+    for (var i = 0; i < a.length; i++) {
+      var e = a[i];
+      if (e.type === 'jamo') {
+        var k = weakKind(e.text);
+        if (!k) continue;
+        out.push({ ch: e.text, rr: e.rr || k.rr, isVowel: k.isVowel, isCons: !!k.isCons, isFinal: !!k.isFinal, grp: k.grp, form: k.form, weakId: e.id });
+      } else if (e.type === 'syl') {
+        out.push({ ch: e.text, rr: e.sub || romanOf(e.text), syl: true, weakId: e.id });
+      }
+    }
+    return out;
+  }
+  function qWeakSpecs(q) {
+    var out = [], seen = {};
+    function add(s) { if (s && !seen[s.id]) { seen[s.id] = 1; out.push(s); } }
+    if (!q) return out;
+    if (q.kind === 'sound') add(sylWeakSpec(q.target));
+    else if (q.kind === 'build') { add(sylWeakSpec(q.syl)); [q.a, q.b, q.c].forEach(function (c) { if (c) add(jamoWeakSpec(c)); }); }
+    else if (q.kind === 'vform') add(jamoWeakSpec(q.v));
+    else if (q.kind === 'final') { add(jamoWeakSpec(q.syl)); add(vocabWeakSpec(q.word)); }
+    else if (q.kind === 'pic' || q.kind === 'w2m' || q.kind === 'm2w') add(vocabWeakSpec(q.item.w));
+    else if (q.kind === 'blank') {
+      add(vocabWeakSpec(q.word));
+      add(weakSpec('word', q.word, q.s ? q.s.ko : '', q.word));
+    }
+    else if (q.kind === 'e2p' || q.kind === 'p2e') add(weakSpec('sent', q.p.pol, q.p.rop, q.p.pol));
+    return out;
+  }
+  function qWeakRecord(q) {
+    var specs = qWeakSpecs(q);
+    for (var i = 0; i < specs.length; i++) weakAdd(specs[i]);
+    return specs.length;
+  }
+  function weakEmojiCounts() {
+    var c = {};
+    VOCAB.forEach(function (v) { if (v.emoji) c[v.emoji] = (c[v.emoji] || 0) + 1; });
+    return c;
+  }
+  function buildWeakQuestion(entry) {
+    if (!entry) return null;
+    var q = null;
+    if (entry.type === 'syl') {
+      var s = entry.text;
+      if (!/^[\uAC00-\uD7A3]$/.test(s)) return null;
+      q = Math.random() < 0.5 ? buildSoundQuestion(POOL_BASIC, s) : buildBuildQuestion(CONS, VOWELS, FINALS, s);
+    } else if (entry.type === 'jamo') {
+      var ch = entry.text, k = weakKind(ch);
+      if (!k) return null;
+      if (k.isVowel) {
+        if (k.grp === 'compound' && Math.random() < 0.45) q = buildVFormQuestion(ch);
+        else {
+          var vObj = VOWELS.filter(function (x) { return x.ch === ch; })[0];
+          q = buildBuildQuestion(CONS_BASIC, VOWELS, FIN_BASIC, mkSyl(pick(CONS_BASIC), vObj, FINALS[0]));
+        }
+      } else if (k.isFinal && !k.isCons) {
+        q = buildFinalQuestion(ch);
+      } else {
+        var cObj = CONS.filter(function (x) { return x.ch === ch; })[0];
+        if (!cObj) return null;
+        var fObj = FINALS.filter(function (x) { return x.ch === ch && x.grp !== 'none' && x.ex; })[0];
+        if (fObj && Math.random() < 0.3) q = buildFinalQuestion(ch);
+        else q = buildBuildQuestion(CONS, VOW_BASIC, FIN_BASIC, mkSyl(cObj, pick(VOW_BASIC), pick(FIN_BASIC)));
+      }
+    } else if (entry.type === 'word') {
+      var item = null;
+      for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].w === entry.text) { item = VOCAB[i]; break; }
+      if (!item) return null;
+      var counts = weakEmojiCounts(), roll = Math.random();
+      if (item.emoji && counts[item.emoji] === 1 && roll < 0.34) q = buildPicQuestion(PIC_POOL_ALL, item);
+      else q = buildWordQuestion(roll < 0.67 ? 'w2m' : 'm2w', VOCAB, item);
+    } else if (entry.type === 'sent') {
+      var p = null, j;
+      for (j = 0; j < PHRASES.length; j++) if (PHRASES[j].pol === entry.text) { p = PHRASES[j]; break; }
+      if (p) q = buildPhraseQuestion(Math.random() < 0.5 ? 'e2p' : 'p2e', p);
+      else {
+        var ss = null;
+        for (j = 0; j < SENTENCES.length; j++) if (SENTENCES[j].ko === entry.text) { ss = SENTENCES[j]; break; }
+        if (ss) q = buildBlankQuestion([1, 2, 3], ss);
+      }
+    }
+    if (!q) return null;
+    var rel = qWeakSpecs(q), uniq = [], seen = {};
+    [entry].concat(rel).forEach(function (sp) { if (sp && !seen[sp.id]) { seen[sp.id] = 1; uniq.push(sp); } });
+    q.weakEntry = entry;
+    q.weak = uniq;
+    return q;
+  }
+  function weakQueueFrom(entries, max) {
+    var qs = [], used = {}, i;
+    for (i = 0; i < entries.length && qs.length < max; i++) {
+      var e = entries[i];
+      if (!e || used[e.id]) continue;
+      var q = buildWeakQuestion(e);
+      if (!q) continue;
+      used[e.id] = 1;
+      qs.push(q);
+    }
+    return qs;
+  }
+  function startWeakQuiz(fromQuiz) {
+    var qs = [];
+    if (fromQuiz && fromQuiz.wrong && fromQuiz.wrong.length) {
+      var seen = {}, entries = [], all = weakList();
+      fromQuiz.wrong.forEach(function (q) {
+        qWeakSpecs(q).forEach(function (sp) {
+          if (seen[sp.id]) return;
+          seen[sp.id] = 1;
+          var hit = null;
+          for (var i = 0; i < all.length; i++) if (all[i].id === sp.id) { hit = all[i]; break; }
+          entries.push(hit || sp);
+        });
+      });
+      qs = weakQueueFrom(entries, WEAK_ROUND);
+    }
+    if (!qs.length) qs = weakQueueFrom(weakSorted(), WEAK_ROUND);
+    if (!qs.length) { toast(t('weakNone')); renderWeakBox(); return false; }
+    state.quiz = { stage: 0, weak: true, qs: qs, i: 0, score: 0, streak: 0, maxStreak: 0, answered: false, chosen: -1, wrong: [], cleared: [] };
+    $('#qStart').hidden = true;
+    $('#qEnd').hidden = true;
+    $('#qPlay').hidden = false;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return true;
+  }
+  function renderWeakBox() {
+    var box = $('#weakBox');
+    if (!box) return;
+    var n = weakList().length;
+    box.classList.toggle('none', !n);
+    var wc = $('#weakCount');
+    if (wc) wc.textContent = lang === 'ko' ? n + '개' : String(n);
+    var wl = $('#weakLine');
+    if (wl) wl.textContent = t('weakLine')(n);
+    var sb = $('#weakStartBtn');
+    if (sb) sb.disabled = !n;
+    var tb = $('#weakTraceBtn');
+    if (tb) tb.disabled = !n;
+  }
+  function goWeakTrace() {
+    state.wk = 'w';
+    state.wi = 0;
+    $$('#wSeg button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-kind') === 'w'); });
+    setTab('write', { quiet: true });
+    renderWrite(true);
+    sayFrom(t('munjiWrite'));
+  }
+  function weakFromDict(s, guess) {
+    if (!s) return 0;
+    var ansWords = cleanSentence(s.ko).split(' '), gWords = cleanSentence(guess || '').split(' ').filter(Boolean);
+    var missed = [], i, added = 0;
+    for (i = 0; i < ansWords.length; i++) if (gWords[i] !== ansWords[i]) missed.push(ansWords[i]);
+    missed.forEach(function (w) {
+      var v = null;
+      for (var k = 0; k < VOCAB.length; k++) if (VOCAB[k].w === w) { v = VOCAB[k]; break; }
+      if (v) { if (weakAdd(vocabWeakSpec(v.w))) added++; return; }
+      var chars = w.replace(/[.?!]/g, '').split('');
+      for (var c = 0; c < chars.length && c < 4; c++) {
+        if (/^[\uAC00-\uD7A3]$/.test(chars[c]) && weakAdd(sylWeakSpec(chars[c]))) added++;
+      }
+    });
+    if (missed.length) toast(t('weakAdded')(missed.length));
+    return added;
+  }
+  function weakClearDict(s) {
+    if (!s) return;
+    var ansWords = cleanSentence(s.ko).split(' '), a = weakList(), changed = false;
+    ansWords.forEach(function (w) {
+      var id = 'word:' + w;
+      for (var i = a.length - 1; i >= 0; i--) if (a[i].id === id) { a.splice(i, 1); changed = true; }
+    });
+    if (changed) { weakSave(a); renderWeakBox(); }
+  }
+  var weakStartBtnEl = $('#weakStartBtn');
+  if (weakStartBtnEl) weakStartBtnEl.addEventListener('click', function () { startWeakQuiz(); });
+  var weakTraceBtnEl = $('#weakTraceBtn');
+  if (weakTraceBtnEl) weakTraceBtnEl.addEventListener('click', function () { if (!weakList().length) { toast(t('weakNone')); return; } goWeakTrace(); });
+  var qWeakBtnEl = $('#qWeakBtn');
+  if (qWeakBtnEl) qWeakBtnEl.addEventListener('click', function () { startWeakQuiz(state.quiz); });
+  var qWeakTraceBtnEl = $('#qWeakTraceBtn');
+  if (qWeakTraceBtnEl) qWeakTraceBtnEl.addEventListener('click', function () { goWeakTrace(); });
+  $$('#wEmpty [data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-goto')); });
+  });
+
+  /* =========================================================
+     v10 — Offline A4 tracing worksheet (pure JS PDF)
+     · canvas 1654×2339 (A4 200dpi) → JPEG (DCTDecode) → PDF 1.4
+     · no network, local fonts only (Jua / Pretendard)
+     ========================================================= */
+  var WS_TYPES = [
+    { id: 'jamo', label: 'wsJamo', desc: 'wsDescJamo' },
+    { id: 'syl', label: 'wsSyl', desc: 'wsDescSyl' },
+    { id: 'batchim', label: 'wsBatchim', desc: 'wsDescBatchim' },
+    { id: 'words', label: 'wsWords', desc: 'wsDescWords' },
+    { id: 'combine', label: 'wsCombine', desc: 'wsDescCombine' },
+    { id: 'weak', label: 'wsWeakChip', desc: 'wsDescWeak' }
+  ];
+  var WS_PW = 1654, WS_PH = 2339, WS_PDF_W = 595.28, WS_PDF_H = 841.89;
+  var WS_INK = '#2B2420', WS_INK2 = '#6D6154', WS_MUTED = '#A0937F', WS_PERS = '#D95B3F', WS_PERS_D = '#B8432C',
+      WS_LINE = '#E6DCCB', WS_GRID = '#E3D8C6', WS_GRID2 = '#F0E8DA', WS_TRACE = '#C9BBA6', WS_SOFT = '#FBF6EC',
+      WS_BUTTER_BG = '#FDF3D9', WS_BUTTER_LINE = '#F0DDB0', WS_MINT_BG = '#E4F3EC', WS_MINT_LINE = '#C3E2D4';
+  var WS_F_BODY = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  var WS_F_DISP = '"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var WS_F_MONO = '"JetBrains Mono","Pretendard","Apple SD Gothic Neo",sans-serif';
+  var wsBusy = false, wsLast = null;
+
+  function wsKo() { return lang === 'ko'; }
+  function wsPage() {
+    var cv = document.createElement('canvas');
+    cv.width = WS_PW; cv.height = WS_PH;
+    var g = cv.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, WS_PW, WS_PH);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    return { cv: cv, g: g };
+  }
+  function wsRR(g, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function wsFont(g, weight, px, fam) { g.font = weight + ' ' + px + 'px ' + (fam || WS_F_BODY); }
+  function wsBox(g, x, y, w, h) {
+    wsRR(g, x, y, w, h, Math.min(18, Math.min(w, h) * 0.14));
+    g.fillStyle = '#FFFFFF'; g.fill();
+    g.strokeStyle = WS_GRID; g.lineWidth = 2; g.stroke();
+    g.save();
+    g.strokeStyle = WS_GRID2; g.lineWidth = 1.5; g.setLineDash([7, 7]);
+    g.beginPath();
+    g.moveTo(x + w / 2, y + 8); g.lineTo(x + w / 2, y + h - 8);
+    g.moveTo(x + 8, y + h / 2); g.lineTo(x + w - 8, y + h / 2);
+    g.stroke();
+    g.restore();
+  }
+  function wsStrokeJamo(g, ch, x, y, s, mode, numbers) {
+    var strokes = STROKES[ch] || [];
+    if (!strokes.length) return false;
+    var pad = s * 0.13, sc = (s - pad * 2) / 100;
+    g.save();
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    if (mode === 'solid') { g.strokeStyle = WS_INK; g.lineWidth = Math.max(3, s * 0.078); g.setLineDash([]); }
+    else { g.strokeStyle = WS_TRACE; g.lineWidth = Math.max(2.4, s * 0.058); g.setLineDash([Math.max(4, s * 0.055), Math.max(5, s * 0.05)]); }
+    strokes.forEach(function (st) {
+      g.beginPath();
+      if (st[0] === 'arc') g.arc(x + pad + st[1] * sc, y + pad + st[2] * sc, Math.max(2, st[3] * sc), 0, Math.PI * 2);
+      else {
+        g.moveTo(x + pad + st[0][0] * sc, y + pad + st[0][1] * sc);
+        for (var i = 1; i < st.length; i++) g.lineTo(x + pad + st[i][0] * sc, y + pad + st[i][1] * sc);
+      }
+      g.stroke();
+    });
+    g.restore();
+    if (mode === 'solid' && numbers !== false) {
+      var r = Math.max(9, s * 0.07), placed = [];
+      strokes.forEach(function (st, i) {
+        var sx, sy;
+        if (st[0] === 'arc') { sx = st[1]; sy = st[2] - st[3]; } else { sx = st[0][0]; sy = st[0][1]; }
+        var ax = x + pad + sx * sc - r * 1.05, ay = y + pad + sy * sc - r * 1.05;
+        ax = Math.max(x + r + 2, Math.min(x + s - r - 2, ax));
+        ay = Math.max(y + r + 2, Math.min(y + s - r - 2, ay));
+        var guard = 0;
+        while (guard < 8 && placed.some(function (q) { return Math.abs(q.x - ax) < r * 1.8 && Math.abs(q.y - ay) < r * 1.8; })) {
+          ax += r * 2.05;
+          if (ax > x + s - r - 2) { ax = x + r + 2; ay += r * 2.05; }
+          guard++;
+        }
+        placed.push({ x: ax, y: ay });
+        g.beginPath(); g.arc(ax, ay, r, 0, Math.PI * 2);
+        g.fillStyle = '#FFFDF9'; g.fill();
+        g.lineWidth = 2; g.strokeStyle = WS_PERS; g.stroke();
+        g.fillStyle = WS_PERS_D; g.textAlign = 'center'; g.textBaseline = 'middle';
+        wsFont(g, 700, Math.round(r * 1.12), WS_F_BODY);
+        g.fillText(String(i + 1), ax, ay + r * 0.05);
+      });
+      g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    }
+    return true;
+  }
+  function wsTextGlyph(g, text, x, y, w, h, mode) {
+    text = String(text || '');
+    var n = Math.max(1, text.length);
+    var size = Math.min(Math.round(h * 0.64), Math.floor((w * 0.88) / (n * 1.06)));
+    wsFont(g, 400, size, WS_F_DISP);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    var cx = x + w / 2, cy = y + h / 2 + size * 0.03;
+    if (mode === 'solid') { g.fillStyle = WS_INK; g.fillText(text, cx, cy); }
+    else {
+      g.fillStyle = 'rgba(43,36,32,.05)'; g.fillText(text, cx, cy);
+      g.save();
+      g.setLineDash([Math.max(3, size * 0.07), Math.max(4, size * 0.055)]);
+      g.lineWidth = Math.max(1.8, size * 0.03); g.strokeStyle = WS_TRACE; g.lineJoin = 'round';
+      g.strokeText(text, cx, cy);
+      g.restore();
+    }
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  }
+  function wsStrip(g, item, x, y, cell) {
+    var gap = Math.max(8, Math.round(cell * 0.075));
+    var modes = ['solid', 'trace', 'trace', 'blank'];
+    for (var i = 0; i < 4; i++) {
+      var cx = x + i * (cell + gap);
+      wsBox(g, cx, y, cell, cell);
+      if (i < 3) {
+        var ch = item.ch || item.text;
+        if (item.kind === 'jamo' && STROKES[ch]) wsStrokeJamo(g, ch, cx, y, cell, modes[i], i === 0);
+        else wsTextGlyph(g, ch, cx, y, cell, cell, modes[i]);
+      }
+    }
+    return 4 * cell + 3 * gap;
+  }
+  function wsHeader(g, title, subtitle, pageNo, total, pill) {
+    var M = 72, W = WS_PW - M * 2;
+    g.save();
+    g.fillStyle = WS_PERS;
+    g.beginPath(); g.arc(M + 30, 78, 26, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(M + 8, 62); g.lineTo(M + 12, 38); g.lineTo(M + 30, 54); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(M + 52, 62); g.lineTo(M + 48, 38); g.lineTo(M + 30, 54); g.closePath(); g.fill();
+    g.fillStyle = '#FFFDF9';
+    g.beginPath(); g.arc(M + 21, 76, 3.6, 0, Math.PI * 2); g.arc(M + 39, 76, 3.6, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(M + 25, 86); g.quadraticCurveTo(M + 30, 92, M + 35, 86); g.closePath(); g.fill();
+    g.restore();
+    wsFont(g, 800, 24, WS_F_BODY); g.fillStyle = WS_PERS_D; g.textAlign = 'left';
+    g.fillText(t('pdfBrand'), M + 72, 86);
+    if (pill) {
+      wsFont(g, 700, 22, WS_F_BODY);
+      var pw = g.measureText(pill).width + 40;
+      wsRR(g, WS_PW - M - pw, 56, pw, 44, 22);
+      g.fillStyle = WS_SOFT; g.fill(); g.strokeStyle = WS_LINE; g.lineWidth = 2; g.stroke();
+      g.fillStyle = WS_INK2; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(pill, WS_PW - M - pw / 2, 79);
+      g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    }
+    wsFont(g, 400, 62, WS_F_DISP); g.fillStyle = WS_INK; g.textAlign = 'left';
+    g.fillText(title, M, 178);
+    wsFont(g, 600, 25, WS_F_BODY); g.fillStyle = WS_INK2;
+    g.fillText(subtitle, M, 220);
+    var ly = 272;
+    wsFont(g, 800, 22, WS_F_BODY); g.fillStyle = WS_PERS_D; g.textAlign = 'left';
+    var nm = t('pdfName') + (wsKo() ? '' : ' / 이름');
+    g.fillText(nm, M, ly);
+    var nx = M + g.measureText(nm).width + 16;
+    g.strokeStyle = WS_LINE; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(nx, ly + 4); g.lineTo(nx + 360, ly + 4); g.stroke();
+    var dx = nx + 420;
+    var dt = t('pdfDate') + (wsKo() ? '' : ' / 날짜');
+    g.fillStyle = WS_PERS_D; g.fillText(dt, dx, ly);
+    var dxx = dx + g.measureText(dt).width + 16;
+    g.beginPath(); g.moveTo(dxx, ly + 4); g.lineTo(dxx + 300, ly + 4); g.stroke();
+    g.textAlign = 'right'; g.fillStyle = WS_MUTED; wsFont(g, 700, 20, WS_F_BODY);
+    g.fillText(t('pdfTrace') + '        ' + t('pdfWrite'), WS_PW - M, ly);
+    g.textAlign = 'left';
+    g.strokeStyle = '#F0E3D0'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(M, 296); g.lineTo(WS_PW - M, 296); g.stroke();
+  }
+  function wsFooter(g, pageNo, total) {
+    var M = 72, y = WS_PH - 54;
+    g.strokeStyle = WS_LINE; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(M, y - 30); g.lineTo(WS_PW - M, y - 30); g.stroke();
+    wsFont(g, 600, 19, WS_F_BODY); g.fillStyle = WS_MUTED; g.textAlign = 'left';
+    g.fillText(t('pdfNote'), M, y);
+    g.textAlign = 'right';
+    g.fillText((wsKo() ? '쪽 ' : 'Page ') + pageNo + ' / ' + total, WS_PW - M, y);
+    g.textAlign = 'left';
+  }
+  var WS_V_A = VOWELS.filter(function (v) { return v.ch === 'ㅏ'; })[0];
+  function wsConsCh(ch) { for (var i = 0; i < CONS.length; i++) if (CONS[i].ch === ch) return CONS[i]; return null; }
+  function wsFinCh(ch) { for (var i = 0; i < FINALS.length; i++) if (FINALS[i].ch === ch) return FINALS[i]; return null; }
+  function wsVowCh(ch) { for (var i = 0; i < VOWELS.length; i++) if (VOWELS[i].ch === ch) return VOWELS[i]; return null; }
+  function wsJamoItems() {
+    var out = [];
+    CONS_BASIC.forEach(function (c) { out.push({ kind: 'jamo', ch: c.ch, rr: c.rr || 'silent' }); });
+    VOW_BASIC.forEach(function (v) { out.push({ kind: 'jamo', ch: v.ch, rr: v.rr }); });
+    return out;
+  }
+  function wsJamoItems2() {
+    var out = [];
+    CONS.filter(function (c) { return c.grp === 'double'; }).forEach(function (c) { out.push({ kind: 'jamo', ch: c.ch, rr: c.rr }); });
+    VOWELS.filter(function (v) { return v.grp === 'compound'; }).forEach(function (v) { out.push({ kind: 'jamo', ch: v.ch, rr: v.rr }); });
+    ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ'].forEach(function (ch) {
+      var f = wsFinCh(ch);
+      out.push({ kind: 'jamo', ch: ch, rr: f ? f.rr : '' });
+    });
+    return out;
+  }
+  function wsSylItems() {
+    return CONS_BASIC.map(function (c) { var s = mkSyl(c, WS_V_A, FINALS[0]); return { kind: 'syl', ch: s, text: s, rr: romanOf(s) }; });
+  }
+  function wsBatchimItems() {
+    var rows = [['ㄱ','ㅏ','ㄱ'], ['ㄱ','ㅏ','ㄴ'], ['ㄱ','ㅏ','ㄹ'], ['ㄱ','ㅏ','ㅁ'], ['ㄱ','ㅏ','ㅂ'], ['ㄱ','ㅏ','ㅇ'], ['ㄱ','ㅏ','ㄷ'],
+                ['ㄱ','ㅜ','ㄱ'], ['ㄴ','ㅜ','ㄴ'], ['ㅁ','ㅜ','ㄹ'], ['ㅂ','ㅏ','ㅁ'], ['ㅈ','ㅣ','ㅂ'], ['ㅂ','ㅏ','ㅇ'], ['ㅇ','ㅗ','ㅅ']];
+    return rows.map(function (r) { var s = mkSyl(wsConsCh(r[0]), wsVowCh(r[1]), wsFinCh(r[2])); return { kind: 'syl', ch: s, text: s, rr: romanOf(s) }; });
+  }
+  function wsWordItems() {
+    var cats = ['animal', 'food', 'nature', 'school', 'feel', 'action', 'people', 'life'], out = [];
+    cats.forEach(function (cat) {
+      var l1 = VOCAB.filter(function (v) { return v.cat === cat && v.lvl === 1; });
+      var l2 = VOCAB.filter(function (v) { return v.cat === cat && v.lvl === 2; });
+      l1.concat(l2).slice(0, 3).forEach(function (v) { out.push({ kind: 'word', ch: v.w, text: v.w, rr: v.r, mean: v.m }); });
+    });
+    return out;
+  }
+  function wsCombCons() { return ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ'].map(wsConsCh); }
+  function wsCombVow() { return ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ'].map(wsVowCh); }
+  function wsWeakItems() {
+    var a = weakSorted(), out = [];
+    for (var i = 0; i < a.length && out.length < 24; i++) {
+      var e = a[i];
+      if (e.type === 'jamo') {
+        var k = weakKind(e.text);
+        if (!k) continue;
+        out.push({ kind: STROKES[e.text] ? 'jamo' : 'syl', ch: e.text, text: e.text, rr: e.rr || k.rr });
+      } else if (e.type === 'syl') out.push({ kind: 'syl', ch: e.text, text: e.text, rr: e.sub || romanOf(e.text) });
+      else if (e.type === 'word') out.push({ kind: 'word', ch: e.text, text: e.text, rr: e.sub || '' });
+      else if (e.type === 'sent') out.push({ kind: 'sent', ch: e.text, text: e.text, rr: e.sub || '' });
+    }
+    return out;
+  }
+  function wsDrawJamoPages() {
+    var pages = [], M = 72, W = WS_PW - M * 2, gapX = 40, colW = (W - gapX) / 2;
+    var cell = 126, gap = Math.round(cell * 0.075), labelW = 58;
+    var stripW = 4 * cell + 3 * gap, itemW = stripW + labelW;
+    var rowsPer = 12, y0 = 336, y1 = 2220, rowH = (y1 - y0) / rowsPer;
+    var offX = Math.max(0, (colW - itemW) / 2);
+    function draw(list, title, pill) {
+      var pg = wsPage(), g = pg.g;
+      list.forEach(function (it, idx) {
+        var col = Math.floor(idx / rowsPer), row = idx % rowsPer;
+        var x = M + col * (colW + gapX) + offX;
+        var y = y0 + row * rowH + (rowH - cell) / 2;
+        wsFont(g, 800, 19, WS_F_BODY); g.fillStyle = WS_PERS; g.textAlign = 'right'; g.textBaseline = 'middle';
+        g.fillText(it.rr || '', x + labelW - 12, y + cell / 2);
+        g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+        wsStrip(g, it, x + labelW, y, cell);
+      });
+      pages.push({ cv: pg.cv, g: pg.g, title: title, subtitle: t('wsSubJamo'), pill: pill });
+    }
+    draw(wsJamoItems(), t('wsT_jamo'), '1 / 2');
+    draw(wsJamoItems2(), t('wsT_jamo2'), '2 / 2');
+    return pages;
+  }
+  function wsDrawItemSheet(items, title, sub, pill) {
+    var pg = wsPage(), g = pg.g;
+    var M = 72, W = WS_PW - M * 2, gapX = 44, colW = (W - gapX) / 2;
+    var cell = 164, gap = Math.round(cell * 0.075), stripW = 4 * cell + 3 * gap;
+    var rowsPer = Math.max(1, Math.ceil(items.length / 2));
+    var y0 = 336, y1 = 2220, rowH = (y1 - y0) / rowsPer;
+    var offX = Math.max(0, (colW - stripW) / 2);
+    items.forEach(function (it, idx) {
+      var col = Math.floor(idx / rowsPer), row = idx % rowsPer;
+      var x = M + col * (colW + gapX) + offX;
+      var y = y0 + row * rowH + (rowH - cell - 26) / 2;
+      wsStrip(g, it, x, y, cell);
+      wsFont(g, 700, 20, WS_F_MONO); g.fillStyle = WS_PERS; g.textAlign = 'center';
+      g.fillText(it.rr || '', x + cell / 2, y + cell + 26);
+      g.textAlign = 'left';
+    });
+    return [{ cv: pg.cv, g: pg.g, title: title, subtitle: sub, pill: pill }];
+  }
+  function wsDrawWordRow(g, it, x, y, boxW, boxH) {
+    var gap = 12, i, modes = ['solid', 'trace', 'trace', 'blank'];
+    for (i = 0; i < 4; i++) {
+      var cx = x + i * (boxW + gap);
+      wsBox(g, cx, y, boxW, boxH);
+      if (i < 3) wsTextGlyph(g, it.ch, cx, y, boxW, boxH, modes[i]);
+    }
+    var ix = x + 4 * boxW + 3 * gap + 22;
+    wsFont(g, 700, 21, WS_F_MONO); g.fillStyle = WS_PERS; g.textAlign = 'left';
+    g.fillText(it.rr || '', ix, y + 52);
+    wsFont(g, 700, 23, WS_F_BODY); g.fillStyle = WS_INK2;
+    var mean = String(it.mean || '');
+    g.fillText(mean.length > 22 ? mean.slice(0, 21) + '…' : mean, ix, y + 88);
+    return 4 * boxW + 3 * gap + 250;
+  }
+  function wsDrawWordsPages() {
+    var items = wsWordItems(), pages = [];
+    for (var p = 0; p < 2; p++) {
+      var pg = wsPage(), g = pg.g, M = 72;
+      var boxW = 280, boxH = 122;
+      var rows = items.slice(p * 12, p * 12 + 12);
+      var y0 = 336, y1 = 2220, rowH = (y1 - y0) / 12;
+      rows.forEach(function (it, i) {
+        var y = y0 + i * rowH + (rowH - boxH) / 2;
+        wsDrawWordRow(g, it, M, y, boxW, boxH);
+      });
+      pages.push({ cv: pg.cv, g: pg.g, title: t('wsT_words'), subtitle: t('wsSubWords'), pill: (p + 1) + ' / 2' });
+    }
+    return pages;
+  }
+  function wsDrawCombinePage() {
+    var pg = wsPage(), g = pg.g;
+    var cons = wsCombCons(), vows = wsCombVow();
+    var M = 72, labelW = 118, cell = 166, gap = 4;
+    var x0 = M + labelW, y0 = 400, i, j;
+    for (i = 0; i < cons.length; i++) {
+      var cx = x0 + i * (cell + gap);
+      wsRR(g, cx, y0, cell, 104, 16); g.fillStyle = WS_MINT_BG; g.fill(); g.strokeStyle = WS_MINT_LINE; g.lineWidth = 2; g.stroke();
+      wsFont(g, 400, 80, WS_F_DISP); g.fillStyle = WS_INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(cons[i].ch, cx + cell / 2, y0 + 55);
+    }
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    var gy = y0 + 104 + 12;
+    for (j = 0; j < vows.length; j++) {
+      var ry = gy + j * (cell + gap);
+      wsRR(g, M, ry, labelW - 10, cell, 16); g.fillStyle = WS_BUTTER_BG; g.fill(); g.strokeStyle = WS_BUTTER_LINE; g.lineWidth = 2; g.stroke();
+      wsFont(g, 400, 80, WS_F_DISP); g.fillStyle = WS_INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(vows[j].ch, M + (labelW - 10) / 2, ry + cell / 2 + 2);
+      g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+      for (i = 0; i < cons.length; i++) {
+        var sx = x0 + i * (cell + gap);
+        var syl = mkSyl(cons[i], vows[j], FINALS[0]);
+        wsBox(g, sx, ry, cell, cell);
+        wsTextGlyph(g, syl, sx, ry, cell, cell, (j === 0 && i < 2) ? 'solid' : 'trace');
+      }
+    }
+    var ty = gy + vows.length * (cell + gap) + 10;
+    if (ty + 70 < 2210) {
+      wsRR(g, M, ty, WS_PW - M * 2, 64, 16); g.fillStyle = WS_SOFT; g.fill(); g.strokeStyle = WS_LINE; g.lineWidth = 2; g.stroke();
+      wsFont(g, 700, 22, WS_F_BODY); g.fillStyle = WS_INK2; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillText(t('pdfCombineTip'), M + 22, ty + 34);
+      g.textBaseline = 'alphabetic';
+    }
+    var oy = ty + 104;
+    if (oy + cell - 20 < 2210) {
+      wsFont(g, 800, 22, WS_F_BODY); g.fillStyle = WS_PERS_D; g.textAlign = 'left';
+      g.fillText(t('pdfOwn'), M, oy);
+      for (i = 0; i < cons.length; i++) wsBox(g, x0 + i * (cell + gap), oy + 18, cell, 116);
+    }
+    return [{ cv: pg.cv, g: pg.g, title: t('wsT_combine'), subtitle: t('wsSubCombine'), pill: '48' }];
+  }
+  function wsDrawWeakPages() {
+    var items = wsWeakItems();
+    if (!items.length) return [];
+    var pages = [];
+    function newPage() { var pg = wsPage(); var p = { cv: pg.cv, g: pg.g, y: 336 }; pages.push(p); return p; }
+    var cur = newPage(), M = 72;
+    items.forEach(function (it) {
+      var need = it.kind === 'sent' ? 196 : 150;
+      if (cur.y + need > 2220) cur = newPage();
+      var g = cur.g, y = cur.y, cell = 122, labelW = 150;
+      if (it.kind === 'jamo' || it.kind === 'syl') {
+        wsFont(g, 800, 19, WS_F_BODY); g.fillStyle = WS_MUTED; g.textAlign = 'left'; g.textBaseline = 'middle';
+        g.fillText(t(it.kind === 'jamo' ? 'wsJamo' : 'wsSyl'), M, y + cell / 2);
+        g.textBaseline = 'alphabetic';
+        wsStrip(g, it, M + labelW, y, cell);
+        wsFont(g, 700, 21, WS_F_MONO); g.fillStyle = WS_PERS; g.textAlign = 'left';
+        g.fillText(it.rr || '', M + labelW + 4 * cell + 3 * Math.round(cell * 0.075) + 24, y + cell / 2 + 7);
+        cur.y += 150;
+      } else if (it.kind === 'word') {
+        var bw = 250, bh = 120;
+        wsFont(g, 800, 19, WS_F_BODY); g.fillStyle = WS_MUTED; g.textAlign = 'left'; g.textBaseline = 'middle';
+        g.fillText(t('wsWords'), M, y + bh / 2);
+        g.textBaseline = 'alphabetic';
+        wsDrawWordRow(g, it, M + 130, y, bw, bh);
+        cur.y += 150;
+      } else {
+        wsFont(g, 400, 54, WS_F_DISP);
+        g.fillStyle = WS_INK; g.textAlign = 'left'; g.textBaseline = 'middle';
+        g.fillText(it.text, M, y + 40);
+        g.fillStyle = 'rgba(43,36,32,.06)';
+        g.fillText(it.text, M, y + 122);
+        g.save(); g.setLineDash([7, 6]); g.lineWidth = 2.2; g.strokeStyle = WS_TRACE;
+        g.strokeText(it.text, M, y + 122); g.restore();
+        g.textBaseline = 'alphabetic';
+        g.strokeStyle = WS_GRID2; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(M, y + 164); g.lineTo(WS_PW - M, y + 164); g.stroke();
+        cur.y += 196;
+      }
+    });
+    return pages.map(function (p, i) { return { cv: p.cv, g: p.g, title: t('wsT_weak'), subtitle: t('wsSubWeak'), pill: (i + 1) + ' / ' + pages.length }; });
+  }
+  function wsRender(type) {
+    if (type === 'jamo') return wsDrawJamoPages();
+    if (type === 'syl') return wsDrawItemSheet(wsSylItems(), t('wsT_syl'), t('wsSubSyl'), '14');
+    if (type === 'batchim') return wsDrawItemSheet(wsBatchimItems(), t('wsT_batchim'), t('wsSubBatchim'), '14');
+    if (type === 'words') return wsDrawWordsPages();
+    if (type === 'combine') return wsDrawCombinePage();
+    if (type === 'weak') return wsDrawWeakPages();
+    return [];
+  }
+  function wsDataUrlToBytes(dataUrl) {
+    var i = dataUrl.indexOf(',') + 1, bin = atob(dataUrl.slice(i)), n = bin.length, u = new Uint8Array(n);
+    for (var k = 0; k < n; k++) u[k] = bin.charCodeAt(k);
+    return u;
+  }
+  function wsPdfFromJpegs(jpegs) {
+    var n = jpegs.length, parts = [], offsets = [], len = 0, i;
+    function addStr(s) { var u = new Uint8Array(s.length); for (var j = 0; j < s.length; j++) u[j] = s.charCodeAt(j) & 255; parts.push(u); len += u.length; }
+    function addBytes(u) { parts.push(u); len += u.length; }
+    function objStr(id, body) { offsets[id] = len; addStr(id + ' 0 obj\n' + body + '\nendobj\n'); }
+    addStr('%PDF-1.4\n');
+    objStr(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    var pageIds = [], imgIds = [], cntIds = [];
+    for (i = 0; i < n; i++) { pageIds.push(3 + i); imgIds.push(3 + n + i); cntIds.push(3 + 2 * n + i); }
+    objStr(2, '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>');
+    for (i = 0; i < n; i++) objStr(pageIds[i], '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + WS_PDF_W + ' ' + WS_PDF_H + '] /Resources << /XObject << /Im0 ' + imgIds[i] + ' 0 R >> >> /Contents ' + cntIds[i] + ' 0 R >>');
+    for (i = 0; i < n; i++) {
+      var jp = jpegs[i];
+      offsets[imgIds[i]] = len;
+      addStr(imgIds[i] + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + WS_PW + ' /Height ' + WS_PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jp.length + ' >>\nstream\n');
+      addBytes(jp);
+      addStr('\nendstream\nendobj\n');
+    }
+    for (i = 0; i < n; i++) {
+      var cs = 'q ' + WS_PDF_W + ' 0 0 ' + WS_PDF_H + ' 0 0 cm /Im0 Do Q\n';
+      objStr(cntIds[i], '<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream');
+    }
+    var maxId = 3 + 3 * n - 1, xref = len;
+    addStr('xref\n0 ' + (maxId + 1) + '\n0000000000 65535 f \n');
+    for (i = 1; i <= maxId; i++) addStr(('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n');
+    addStr('trailer\n<< /Size ' + (maxId + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    var out = new Uint8Array(len), p = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+    return out;
+  }
+  function wsStamp() { var d = new Date(); function z(n) { return (n < 10 ? '0' : '') + n; } return '' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()); }
+  function wsFileName(type) { return 'cat-hangul-worksheet-' + type + '-' + wsStamp() + '.pdf'; }
+  function wsDeliver(bytes, filename) {
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      if ('download' in a) {
+        a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e) {} }, 20000);
+        return { ok: true, mode: 'download' };
+      }
+      URL.revokeObjectURL(url);
+    } catch (e) {}
+    try {
+      if (navigator.share) {
+        var file = null;
+        try { file = new File([blob], filename, { type: 'application/pdf' }); } catch (e2) { file = null; }
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: filename }).catch(function () {}); return { ok: true, mode: 'share' }; }
+      }
+    } catch (e3) {}
+    return { ok: false, mode: 'none' };
+  }
+  function wsBuild(type) {
+    type = type || state.wsType || 'jamo';
+    var pages = wsRender(type);
+    if (!pages.length) return null;
+    var total = pages.length, i;
+    for (i = 0; i < total; i++) {
+      wsHeader(pages[i].g, pages[i].title, pages[i].subtitle, i + 1, total, pages[i].pill);
+      wsFooter(pages[i].g, i + 1, total);
+    }
+    var jps = [];
+    for (i = 0; i < total; i++) jps.push(wsDataUrlToBytes(pages[i].cv.toDataURL('image/jpeg', 0.9)));
+    var bytes = wsPdfFromJpegs(jps);
+    wsLast = { type: type, pages: total, bytes: bytes, size: bytes.length, filename: wsFileName(type), canvases: pages.map(function (p) { return p.cv; }) };
+    return wsLast;
+  }
+  function wsMake() {
+    if (wsBusy) return;
+    var type = state.wsType || 'jamo';
+    if (type === 'weak' && !weakList().length) { toast(t('wsWeakEmpty')); renderWsCard(); return; }
+    wsBusy = true;
+    var btn = $('#wsMakeBtn'), note = $('#wsNote');
+    if (btn) { btn.disabled = true; btn.textContent = t('wsMaking'); }
+    if (note) { note.hidden = true; note.className = 'ws-note'; note.textContent = ''; }
+    function run() {
+      try {
+        var r = wsBuild(type);
+        if (!r) throw new Error('empty worksheet');
+        var dv = wsDeliver(r.bytes, r.filename);
+        wsBusy = false;
+        var kb = Math.max(1, Math.round(r.size / 1024));
+        if (btn) { btn.disabled = false; btn.textContent = t('wsMake'); }
+        if (note) { note.hidden = false; note.className = 'ws-note'; note.textContent = t('wsDone')(r.pages, kb); }
+        toast(t('wsDone')(r.pages, kb));
+        return r;
+      } catch (e) {
+        wsBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = t('wsMake'); }
+        if (note) { note.hidden = false; note.className = 'ws-note err'; note.textContent = t('wsErr') + String((e && e.message) || e); }
+        return null;
+      }
+    }
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('400 80px Jua'),
+        document.fonts.load('700 30px Pretendard'),
+        document.fonts.load('800 30px Pretendard'),
+        document.fonts.load('700 24px "JetBrains Mono"')
+      ]).catch(function () {}).then(function () {
+        try { return document.fonts.ready; } catch (e) { return null; }
+      }).then(run, run);
+    } else {
+      setTimeout(run, 30);
+    }
+  }
+  function wsTypeById(id) {
+    for (var i = 0; i < WS_TYPES.length; i++) if (WS_TYPES[i].id === id) return WS_TYPES[i];
+    return WS_TYPES[0];
+  }
+  function wsMeta(type) {
+    var n = weakList().length;
+    if (type === 'jamo') return t('wsMeta')(2, 47);
+    if (type === 'syl') return t('wsMeta')(1, 14);
+    if (type === 'batchim') return t('wsMeta')(1, 14);
+    if (type === 'words') return t('wsMeta')(2, 24);
+    if (type === 'combine') return t('wsMeta')(1, 48);
+    if (type === 'weak') return n ? t('wsMeta')(Math.max(1, Math.ceil(Math.min(n, 24) / 12)), Math.min(n, 24)) : t('wsWeakEmpty');
+    return '';
+  }
+  function renderWsCard() {
+    var fbox = $('#wsFilters');
+    if (!fbox) return;
+    var cur = wsTypeById(state.wsType || 'jamo').id;
+    fbox.innerHTML = '';
+    WS_TYPES.forEach(function (wt) {
+      var b = el('button', cur === wt.id ? 'on' : '');
+      b.type = 'button';
+      var label = t(wt.label);
+      if (wt.id === 'weak') label = t('wsWeakChip') + (weakCount() ? ' ' + weakCount() : '');
+      b.textContent = label;
+      b.setAttribute('aria-pressed', cur === wt.id ? 'true' : 'false');
+      b.addEventListener('click', function () { state.wsType = wt.id; renderWsCard(); });
+      fbox.appendChild(b);
+    });
+    var wt2 = wsTypeById(cur);
+    var pv = $('#wsPreview');
+    if (pv) pv.innerHTML = '<b>' + esc(t(wt2.label)) + '</b><br>' + esc(t(wt2.desc)) + '<br>' + esc(wsMeta(cur));
+    var btn = $('#wsMakeBtn');
+    if (btn) {
+      if (!wsBusy) btn.textContent = t('wsMake');
+      btn.disabled = wsBusy || (cur === 'weak' && !weakCount());
+    }
+  }
+  var wsMakeBtnEl = $('#wsMakeBtn');
+  if (wsMakeBtnEl) wsMakeBtnEl.addEventListener('click', function () { wsMake(); });
+
+  /* =========================================================
      Tab 4 — Stage Quiz
      ========================================================= */
   function stageBests() {
@@ -2984,9 +3986,10 @@
     return true;
   }
 
-  function buildSoundQuestion(pool) {
+  function buildSoundQuestion(pool, forcedTarget) {
     pool = pool || POOL_BASIC;
-    var target = pick(pool);
+    if (forcedTarget && pool.indexOf(forcedTarget) < 0) pool = pool.concat([forcedTarget]);
+    var target = forcedTarget || pick(pool);
     var opts = [target];
     var sameIni = shuffle(pool.filter(function (s) { return s !== target && iniIdx(s) === iniIdx(target); }));
     var sameMed = shuffle(pool.filter(function (s) { return s !== target && medIdx(s) === medIdx(target); }));
@@ -3009,10 +4012,16 @@
     return { kind: 'sound', target: target, roman: roman, opts: opts, ans: opts.indexOf(target), tip: parts.join(' · ') };
   }
 
-  function buildBuildQuestion(cs, vs, fs) {
+  function buildBuildQuestion(cs, vs, fs, forcedSyl) {
     cs = cs || CONS_BASIC; vs = vs || VOW_BASIC; fs = fs || FIN_BASIC;
-    var c = pick(cs), v = pick(vs), f = pick(fs);
-    var target = mkSyl(c, v, f);
+    var c, v, f, forced = (forcedSyl && /^[\uAC00-\uD7A3]$/.test(forcedSyl)) ? codeOf(forcedSyl) : -1;
+    if (forced >= 0) {
+      c = CONS_BY_IO[Math.floor(forced / 588)];
+      v = VOWEL_BY_IO[Math.floor((forced % 588) / 28)];
+      f = FIN_BY_IO[forced % 28];
+    }
+    if (!c || !v || !f) { c = pick(cs); v = pick(vs); f = pick(fs); }
+    var target = forced >= 0 ? forcedSyl : mkSyl(c, v, f);
     var opts = [target];
     var guard = 0;
     while (opts.length < 4 && guard < 400) {
@@ -3043,8 +4052,8 @@
     };
   }
 
-  function buildVFormQuestion() {
-    var v = pick(VOW_COMPOUND);
+  function buildVFormQuestion(forcedCh) {
+    var v = forcedCh ? (VOWELS.filter(function (x) { return x.ch === forcedCh; })[0] || pick(VOW_COMPOUND)) : pick(VOW_COMPOUND);
     var opts = [v.ch];
     var rest = shuffle(VOWELS.filter(function (x) { return x.ch !== v.ch; }));
     for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i].ch);
@@ -3056,9 +4065,9 @@
     };
   }
 
-  function buildFinalQuestion() {
+  function buildFinalQuestion(forcedCh) {
     var pool = FINALS.filter(function (f) { return f.grp !== 'none' && f.ex; });
-    var f = pick(pool);
+    var f = forcedCh ? (pool.filter(function (x) { return x.ch === forcedCh; })[0] || pick(pool)) : pick(pool);
     var sounds = ['k', 'n', 't', 'l', 'm', 'p', 'ng'];
     var opts = [f.rr];
     var rest = shuffle(sounds.filter(function (s) { return s !== f.rr; }));
@@ -3071,9 +4080,10 @@
     };
   }
 
-  function buildPicQuestion(pool) {
+  function buildPicQuestion(pool, forcedItem) {
     pool = pool || PIC_POOL_ALL;
-    var item = pick(pool);
+    if (forcedItem && pool.indexOf(forcedItem) < 0) pool = pool.concat([forcedItem]);
+    var item = forcedItem || pick(pool);
     var opts = [item];
     var rest = shuffle(VOCAB);
     for (var i = 0; i < rest.length && opts.length < 4; i++) {
@@ -3089,9 +4099,10 @@
     };
   }
 
-  function buildWordQuestion(kind, pool) {
+  function buildWordQuestion(kind, pool, forcedItem) {
     pool = pool || VOCAB;
-    var item = pick(pool);
+    if (forcedItem && pool.indexOf(forcedItem) < 0) pool = pool.concat([forcedItem]);
+    var item = forcedItem || pick(pool);
     var key = kind === 'w2m' ? 'm' : 'w';
     var opts = [item];
     var rest = shuffle(pool);
@@ -3109,9 +4120,9 @@
     };
   }
 
-  function buildBlankQuestion(levels) {
+  function buildBlankQuestion(levels, forcedS) {
     var pool = SENTENCES.filter(function (s) { return levels.indexOf(s.lvl) >= 0; });
-    var s = pick(pool);
+    var s = forcedS || pick(pool);
     var parts = s.ko.split(' ');
     var cand = [];
     parts.forEach(function (p, idx) { if (p.replace(/[.?!]/g, '').length >= 2) cand.push(idx); });
@@ -3137,8 +4148,8 @@
     };
   }
 
-  function buildPhraseQuestion(kind) {
-    var answer = pick(PHRASES);
+  function buildPhraseQuestion(kind, forcedP) {
+    var answer = forcedP || pick(PHRASES);
     var opts = [answer];
     var rest = shuffle(PHRASES.filter(function (p) { return p !== answer; }));
     var key = kind === 'p2e' ? 'en' : 'pol';
@@ -3214,6 +4225,7 @@
     });
     var btn = $('#qStartBtn');
     if (btn) btn.textContent = t('startQuiz') + ' · ' + t(STAGES[state.stage - 1].nameKey);
+    renderWeakBox();
   }
 
   var LETTERS = ['A', 'B', 'C', 'D'];
@@ -3273,7 +4285,7 @@
 
     var p = qPrompt(q);
     var w = $('#qWord'), sub = $('#qSub'), type = $('#qType'), spk = $('#qSpeak'), em = $('#qEmoji');
-    type.textContent = p.type;
+    type.textContent = (z.weak ? t('weakQType') + ' · ' : '') + p.type;
     w.className = 'qword' + (p.cls ? ' ' + p.cls : '');
     w.textContent = p.word;
     w.hidden = !p.word;
@@ -3345,10 +4357,17 @@
       z.score++;
       z.streak++;
       if (z.streak > z.maxStreak) z.maxStreak = z.streak;
+      if (z.weak && q.weakEntry) {
+        weakRemove(q.weakEntry.id);
+        z.cleared.push(q.weakEntry);
+        renderWeakBox();
+      }
       sayFrom([t('correct')]);
     } else {
       z.streak = 0;
       z.wrong.push(q);
+      if (z.weak && q.weak) { for (var wi = 0; wi < q.weak.length; wi++) weakAdd(q.weak[wi]); }
+      else { qWeakRecord(q); }
       var sm = qSummary(q);
       sayLine('💭 ' + sm.label + ' → ' + sm.answer);
     }
@@ -3376,9 +4395,9 @@
     $('#qScore').textContent = score + '/' + total;
     $('#qRing').style.setProperty('--p', Math.round((score / total) * 100));
     var which = score >= 9 ? 'endHigh' : score >= 6 ? 'endMid' : 'endLow';
-    $('#qEndTitle').textContent = score >= 9 ? t('endTitleHigh') : score >= 6 ? t('endTitleMid') : t('endTitleLow');
-    $('#qEndLine').textContent = pick(t(which));
-    sayLine('🐾 ' + score + '/' + total + ' — ' + pick(t(which)));
+    $('#qEndTitle').textContent = z.weak ? t('weakDone') : (score >= 9 ? t('endTitleHigh') : score >= 6 ? t('endTitleMid') : t('endTitleLow'));
+    $('#qEndLine').textContent = z.weak ? t('weakDoneLine')(z.cleared.length, weakList().length) : pick(t(which));
+    sayLine('🐾 ' + score + '/' + total + ' — ' + (z.weak ? t('weakDone') : pick(t(which))));
 
     var rev = $('#qReview'), list = $('#qReviewList');
     list.innerHTML = '';
@@ -3398,10 +4417,27 @@
       rev.hidden = true;
     }
 
+    var qw = $('#qWeakBtn'), qt = $('#qWeakTraceBtn'), qa = $('#qWeakActs');
+    if (z.weak) {
+      $('#qAgainBtn').textContent = weakList().length ? t('weakAgain') : t('playAgain');
+      if (qw) qw.hidden = true;
+      if (qt) qt.hidden = !weakList().length;
+      if (qa) qa.hidden = !weakList().length;
+      var nbw = $('#qNextStageBtn');
+      if (nbw) nbw.hidden = true;
+      renderStages();
+      renderHome();
+      renderWeakBox();
+      return;
+    }
+
     saveBest(score, z.maxStreak, z.stage);
     $('#qBestMeta').textContent = bestScore() + '/10';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     $('#qAgainBtn').textContent = t('playAgain');
+    if (qw) qw.hidden = !z.wrong.length;
+    if (qt) qt.hidden = !z.wrong.length;
+    if (qa) qa.hidden = !z.wrong.length;
     var nb = $('#qNextStageBtn');
     if (nb) {
       if (z.stage < STAGES.length) { nb.hidden = false; nb.textContent = t('nextStage'); }
@@ -3409,6 +4445,7 @@
     }
     renderStages();
     renderHome();
+    renderWeakBox();
   }
 
   function startQuiz() {
@@ -3423,6 +4460,7 @@
 
   $('#qStartBtn').addEventListener('click', startQuiz);
   $('#qAgainBtn').addEventListener('click', function () {
+    if (state.quiz && state.quiz.weak && weakList().length) { startWeakQuiz(); return; }
     $('#qEnd').hidden = true;
     $('#qStart').hidden = false;
     $('#qPlay').hidden = true;
@@ -3461,6 +4499,8 @@
     renderWrite(false);
     renderLearn();
     renderStages();
+    renderWeakBox();
+    renderWsCard();
     $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
     $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
     if (state.quiz) {
@@ -3488,6 +4528,8 @@
   renderWrite(false);
   renderLearn();
   renderStages();
+  renderWeakBox();
+  renderWsCard();
   $('#qBestMeta').textContent = bestScore() ? bestScore() + '/10' : '–';
   $('#qStreakMeta').textContent = '🔥 ' + bestStreak();
   applyStaticText();
