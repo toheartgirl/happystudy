@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>한글 맞춤법 · 받아쓰기</title>
-<meta name="description" content="받아쓰기 140문장 · 맞춤법 퀴즈 264문제 · 공식집 64장 · 오답노트 · 약점 집중 복습 · 오프라인 A4 10칸 받아쓰기 연습지 PDF — 초등~일반 한글 맞춤법 공책.">
+<meta name="description" content="받아쓰기 140문장 · 맞춤법 퀴즈 304문제(7갈래) · 공식집 64장 · 오답노트 · 약점 집중 복습 · 유형별 정복률 보드 · 오프라인 A4 10칸 받아쓰기·오답 낱말 반복 쓰기 연습지 PDF — 초등~일반 한글 맞춤법 공책.">
 <meta name="theme-color" content="#2C3A32" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141A16" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -781,6 +781,76 @@ body.ts-on .tabs{visibility:hidden}
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   v13 — 유형별 정복률 보드 · 오답 낱말 반복 쓰기 PDF
+   ============================================================ */
+.home-board-wrap{margin:8px 0 0}
+.htool.board{width:100%;padding:9px 12px;border-color:rgba(59,107,156,.34);background:linear-gradient(135deg,var(--card),var(--blue-soft))}
+.htool.board .go2{margin-left:auto;flex:none;color:var(--ink-3);font-size:18px;line-height:1;font-weight:800}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.mini-back{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.mini-back:active{transform:scale(.98)}
+.board-kick{font-size:10.5px;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.board-title{margin:0 2px;font-family:var(--title);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.board-sub{margin:5px 2px 11px;font-size:12px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.board-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.bsum{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 8px;box-shadow:var(--shadow);text-align:center}
+.bsum span{display:block;font-size:9.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsum b{display:block;margin-top:2px;font-family:var(--title);font-weight:400;font-size:19px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bsum b i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:800;color:var(--ink-3);margin-left:1px}
+.bsum.s1 b{color:var(--blue)}
+.bsum.s2 b{color:var(--green)}
+.bsum.s3 b{color:var(--red)}
+.board-list{display:grid;gap:10px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 13px 12px;min-width:0}
+.bcard-top{display:flex;align-items:center;gap:9px;min-width:0}
+.bcard-ic{flex:none;font-size:20px;line-height:1}
+.bcard-tt{flex:1;min-width:0}
+.bcard-tt b{display:block;font-family:var(--title);font-weight:400;font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.bcard-tt i{display:block;font-style:normal;font-size:10px;font-weight:750;color:var(--ink-3);letter-spacing:-.01em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmaster{flex:none;font-size:10px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:3px 8px;border:1px solid}
+.bmaster.none{color:var(--ink-3);background:var(--card-2);border-color:var(--line)}
+.bmaster.master{color:var(--green);background:var(--green-soft);border-color:rgba(46,122,87,.3)}
+.bmaster.learn{color:var(--blue);background:var(--blue-soft);border-color:rgba(59,107,156,.3)}
+.bmaster.weak{color:var(--red);background:var(--red-soft);border-color:rgba(196,69,58,.3)}
+.bcard-stat{display:flex;align-items:baseline;gap:7px;margin:9px 1px 4px}
+.bcard-stat b{font-family:var(--title);font-weight:400;font-size:26px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bcard.master .bcard-stat b{color:var(--green)}
+.bcard.learn .bcard-stat b{color:var(--blue)}
+.bcard.weak .bcard-stat b{color:var(--red)}
+.bcard.none .bcard-stat b{color:var(--ink-3)}
+.bcard-stat span{font-size:11px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bbar{height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.bbar i{display:block;height:100%;border-radius:99px;background:var(--ink-3);transition:width .3s ease}
+.bbar.master i{background:linear-gradient(90deg,var(--green-2),var(--green))}
+.bbar.learn i{background:linear-gradient(90deg,#7FA8D8,var(--blue))}
+.bbar.weak i{background:linear-gradient(90deg,var(--red-2),var(--red))}
+.bcard-weak{margin:8px 1px 0;font-size:11.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.bcard-weak b{color:var(--gold);font-weight:800;margin-right:3px}
+.bsubs{display:grid;gap:5px;margin:9px 0 0}
+.bsub{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;width:100%;min-height:44px;padding:7px 10px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.bsub:active{transform:scale(.985)}
+.bsub.weak{border-color:rgba(196,69,58,.4);background:var(--red-soft)}
+.bsub-n{min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub-n em{font-style:normal;margin-left:5px;padding:1px 6px;border-radius:999px;background:var(--red);color:#fff;font-size:9px;font-weight:800;vertical-align:1px}
+.bsub-v{max-width:172px;font-size:10.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub-bar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.bsub-bar i{display:block;height:100%;border-radius:99px;background:var(--ink-3)}
+.bsub.weak .bsub-bar i{background:var(--red)}
+.bcard-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 0}
+.bact{display:flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:8px 6px;border:0;border-radius:12px;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.25;text-align:center}
+.bact:active{transform:scale(.97)}
+.bact.quiz{background:linear-gradient(135deg,#F09A5B,#D8632A);color:#fff;box-shadow:0 6px 12px -8px rgba(160,70,20,.75)}
+.bact.pdf{background:var(--card-2);color:var(--ink-2);border:1.5px solid var(--line)}
+.board-foot{display:grid;gap:8px;margin:13px 0 0}
+.weakpanel .wbtn.board{grid-column:1/-1;min-height:38px;background:var(--card-2);color:var(--blue);border:1.5px solid rgba(59,107,156,.32)}
+.pdf-types{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+@media (max-width:349px){
+  .bcard-acts{grid-template-columns:minmax(0,1fr)}
+  .bsum b{font-size:17px}
+  .bcard-tt b{font-size:15.5px}
+}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -792,7 +862,7 @@ body.ts-on .tabs{visibility:hidden}
     <span class="slot-ic" aria-hidden="true">✍️</span>
     <span class="slot-tx">한글 맞춤법 · 받아쓰기</span>
   </div>
-  <span class="slot-r" aria-hidden="true">140문장 · 264문제</span>
+  <span class="slot-r" aria-hidden="true">140문장 · 304문제</span>
 </div>
 
 <!-- ── 🎬 시작 화면 (Tier 1) — 풀블리드 3D 고양이 책상 ── -->
@@ -810,7 +880,7 @@ body.ts-on .tabs{visibility:hidden}
         <span>시작하기</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M11.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="ts-meta">받아쓰기 140문장 · 퀴즈 264문제 · 공식집 64장</p>
+      <p class="ts-meta">받아쓰기 140문장 · 퀴즈 304문제 · 공식집 64장</p>
     </div>
   </div>
 </div>
@@ -866,7 +936,7 @@ body.ts-on .tabs{visibility:hidden}
           </button>
 
           <button type="button" class="bc emerald half" data-home-go="quiz">
-            <span class="wm" aria-hidden="true">264</span>
+            <span class="wm" aria-hidden="true">304</span>
             <span class="seal" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path class="f" d="M4.4 19.6l1.1-3.8L16.6 4.7a2 2 0 0 1 2.9 2.9L8.4 18.5l-4 1.1z" fill="currentColor"/>
@@ -874,7 +944,7 @@ body.ts-on .tabs{visibility:hidden}
                 <path d="M14.9 6.5l2.6 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="ct"><b>맞춤법 퀴즈</b><i>264문항 · 6갈래</i></span>
+            <span class="ct"><b>맞춤법 퀴즈</b><i>304문항 · 7갈래</i></span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
         </div>
@@ -923,6 +993,27 @@ body.ts-on .tabs{visibility:hidden}
           <span class="hi" aria-hidden="true">🖨️</span>
           <span class="ht"><b>종이 받아쓰기</b><i>10칸 연습지 PDF</i></span>
         </button>
+      </div>
+      <div class="home-board-wrap">
+        <button type="button" class="htool board" id="homeBoardBtn">
+          <span class="hi" aria-hidden="true">📊</span>
+          <span class="ht"><b>유형별 정복률 보드</b><i id="homeBoardSub">맞춤법·띄어쓰기·외래어·받아쓰기 누적 정답률</i></span>
+          <span class="go2" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+    <!-- ── v13: 유형별 정복률 보드 ── -->
+    <section class="screen" id="sc-board" data-screen="board" aria-label="유형별 정복률 보드" hidden>
+      <div class="board-head">
+        <button type="button" class="mini-back" id="boardBack">← 홈</button>
+        <span class="board-kick">📊 학습 현황</span>
+      </div>
+      <h2 class="board-title">유형별 정복률 보드</h2>
+      <p class="board-sub">맞춤법 · 띄어쓰기 · 외래어 · 받아쓰기 영역별 누적 정답률이에요. 약한 유형은 한 번에 눌러 집중 복습하거나 오답 낱말 반복 쓰기 PDF로 인쇄해요.</p>
+      <div class="board-sum" id="boardSum" role="group" aria-label="전체 학습 요약"></div>
+      <div class="board-list" id="boardList"></div>
+      <div class="board-foot">
+        <button type="button" class="btn primary wide" id="boardPdfAll">🖨️ 전체 오답 낱말 반복 쓰기 PDF</button>
       </div>
     </section>
     <!-- ── 받아쓰기 ── -->
@@ -1029,9 +1120,10 @@ body.ts-on .tabs{visibility:hidden}
 <!-- ========== v12: 종이 받아쓰기 A4 PDF — 단계 선택 창 ========== -->
 <div id="pdfModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
   <div class="sheet-card">
-    <p class="sheet-kicker">🖨️ 종이 받아쓰기 · 오프라인 PDF</p>
+    <p class="sheet-kicker" id="pdfKicker">🖨️ 종이 받아쓰기 · 오프라인 PDF</p>
     <h3 id="pdfTitle">10칸 받아쓰기 연습지 PDF</h3>
-    <p class="sheet-sub">아이가 연필로 직접 써 볼 수 있는 A4 2쪽 연습지예요. 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.</p>
+    <p class="sheet-sub" id="pdfSub">아이가 연필로 직접 써 볼 수 있는 A4 2쪽 연습지예요. 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.</p>
+    <div class="pdf-types" id="pdfTypeOpts" role="group" aria-label="PDF 종류 선택"></div>
     <span class="sheet-lb" id="pdfLevelLab">연습할 단계</span>
     <div class="pdf-levels" id="pdfLevelOpts" role="group" aria-label="연습할 단계 선택"></div>
     <p class="sheet-note" id="pdfNote"></p>
@@ -1052,7 +1144,7 @@ body.ts-on .tabs{visibility:hidden}
       <div class="pdf-done-tx"><b id="pdfDoneName">받아쓰기_연습지.pdf</b><i id="pdfDoneMeta">A4 · 2쪽 · 0KB</i></div>
     </div>
     <p class="pdf-done-note" id="pdfDoneNote"></p>
-    <ul class="pdf-done-tips">
+    <ul class="pdf-done-tips" id="pdfDoneTips">
       <li>「PDF 다운로드」를 누르면 파일로 저장되고, PDF를 열어 인쇄할 수 있어요.</li>
       <li>1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.</li>
     </ul>
@@ -1138,6 +1230,8 @@ var state = {
   raceCat: 'all',
   weakDict: null,
   pdfLevel: '',
+  pdfType: 'dict',
+  pdfRepeat: 'all',
   quiz: { cat: 'all', round: [], i: 0, score: 0, answered: false, single: false, started: false, roundWrong: [] },
   ruleQuery: ''
 };
@@ -1240,6 +1334,7 @@ function prescribeQuiz(item, chosenTxt){
   if(/가리키/.test(R)) return '손가락으로 방향을 알려 줄 때는 ‘가리키다’!';
   if(/반드시/.test(R)) return '‘꼭’이라는 뜻은 ‘반드시’! ‘반듯이’는 ‘바르게’라는 뜻이에요.';
   if(/반듯이/.test(R)) return '‘바르게’라는 뜻은 ‘반듯이’! ‘반드시’는 ‘꼭’이라는 뜻이에요.';
+  if(item.cat === 'loan') return '‘' + W + '’ ✕ → ‘' + R + '’ ○. ' + firstRule(rule);
   if(item.cat === 'space') return '띄어쓰기! ‘' + R + '’처럼 낱말끼리 띄어 써요. ' + firstRule(rule);
   if(R === '히' || R === '이'){
     return R === '히'
@@ -1300,6 +1395,210 @@ function paintWrongBadge(){
   if(c) c.textContent = n ? '· ' + n + '개' : '';
 }
 
+
+/* ===================== v13: 유형별 정복률 보드 · 누적 통계 ===================== */
+var BOARD_AREAS = [
+  { key: 'grammar', name: '맞춤법', icon: '📝', cats: ['dwa', 'ro', 'vocab', 'spell', 'idiom'], desc: '되·돼·안·않 · 어휘 · 소리와 표기 · 관용구' },
+  { key: 'space',   name: '띄어쓰기', icon: '⌨️', cats: ['space'], desc: '띄어쓰기 갈래' },
+  { key: 'loan',    name: '외래어', icon: '🌍', cats: ['loan'], desc: '외래어 표기 갈래' },
+  { key: 'dict',    name: '받아쓰기', icon: '✍️', cats: [], dict: true, desc: '4단계 140문장' }
+];
+function statKey(kind, key){ return 'ks:stat:' + kind + ':' + key; }
+function statGet(kind, key){
+  var s = KV.get(statKey(kind, key), null);
+  return { n: (s && s.n) || 0, ok: (s && s.ok) || 0 };
+}
+function bumpStat(kind, key, ok){
+  if(!key) return;
+  var s = statGet(kind, key);
+  s.n += 1; if(ok) s.ok += 1;
+  KV.set(statKey(kind, key), s);
+}
+function statPct(s){ return s.n ? Math.round(s.ok / s.n * 100) : 0; }
+function masteryOf(s){
+  if(!s.n) return { key: 'none', label: '시작 전' };
+  var p = statPct(s);
+  if(p >= 90) return { key: 'master', label: '정복' };
+  if(p >= 70) return { key: 'learn', label: '학습 중' };
+  return { key: 'weak', label: '약점' };
+}
+function areaByKey(key){
+  for(var i = 0; i < BOARD_AREAS.length; i++){ if(BOARD_AREAS[i].key === key) return BOARD_AREAS[i]; }
+  return null;
+}
+function areaStats(area){
+  var n = 0, ok = 0;
+  if(area.dict){
+    DICT.levels.forEach(function(lv){ var s = statGet('dict', lv.key); n += s.n; ok += s.ok; });
+  } else {
+    area.cats.forEach(function(c){ var s = statGet('cat', c); n += s.n; ok += s.ok; });
+  }
+  return { n: n, ok: ok };
+}
+function wrongQuizItems(){ return wrongItems().filter(function(w){ return w.type === 'quiz'; }); }
+function wrongDictItems(){ return wrongItems().filter(function(w){ return w.type === 'dict'; }); }
+function wrongQuizInCats(cats){
+  var set = {}; (cats || []).forEach(function(c){ set[c] = 1; });
+  return wrongQuizItems().filter(function(w){ return set[w.cat]; });
+}
+function areaWrongCount(area){
+  if(area.dict) return wrongDictItems().length;
+  return wrongQuizInCats(area.cats).length;
+}
+function areaSubs(area){
+  if(area.dict){
+    return DICT.levels.map(function(lv){
+      var s = statGet('dict', lv.key);
+      var wN = wrongDictItems().filter(function(w){ return w.level === lv.key; }).length;
+      return { key: lv.key, name: lv.name, kind: 'dict', s: s, pct: statPct(s), wrong: wN };
+    });
+  }
+  return area.cats.map(function(c){
+    var s = statGet('cat', c);
+    var wN = wrongQuizInCats([c]).length;
+    return { key: c, name: catName(c), kind: 'cat', s: s, pct: statPct(s), wrong: wN };
+  });
+}
+function weakestSub(subs){
+  var best = null;
+  subs.forEach(function(x){
+    if(!x.s.n) return;
+    if(!best || x.pct < best.pct || (x.pct === best.pct && x.s.n > best.s.n)) best = x;
+  });
+  return best;
+}
+function weakestDictTag(){
+  var tags = {}, order = [];
+  DICT.levels.forEach(function(lv){ lv.sentences.forEach(function(s){ var t = s.tag || '기타'; if(!tags[t]){ tags[t] = 1; order.push(t); } }); });
+  var best = null;
+  order.forEach(function(t){
+    var s = statGet('dtag', t); if(!s.n) return;
+    var p = statPct(s);
+    if(!best || p < best.pct || (p === best.pct && s.n > best.s.n)) best = { tag: t, s: s, pct: p };
+  });
+  return best;
+}
+function boardSummary(){
+  var n = 0, ok = 0, weakN = 0;
+  BOARD_AREAS.forEach(function(area){
+    var st = areaStats(area); n += st.n; ok += st.ok;
+    areaSubs(area).forEach(function(sub){ if(sub.s.n && sub.pct < 70) weakN++; });
+  });
+  return { n: n, ok: ok, pct: n ? Math.round(ok / n * 100) : 0, weakN: weakN };
+}
+function paintBoard(){
+  var box = $('#boardList'), sum = $('#boardSum');
+  if(!box || !sum) return;
+  var bs = boardSummary();
+  sum.innerHTML =
+    '<div class="bsum s1"><span>누적 푼 문제</span><b>' + bs.n + '<i>문제</i></b></div>' +
+    '<div class="bsum s2"><span>전체 정답률</span><b>' + (bs.n ? bs.pct + '<i>%</i>' : '—') + '</b></div>' +
+    '<div class="bsum s3"><span>약점 유형</span><b>' + (bs.n ? bs.weakN + '<i>개</i>' : '—') + '</b></div>';
+  var html = '';
+  BOARD_AREAS.forEach(function(area){
+    var st = areaStats(area), pct = statPct(st), mt = masteryOf(st);
+    var subs = areaSubs(area), wk = weakestSub(subs);
+    var wWrong = areaWrongCount(area);
+    var weakLine;
+    if(wk){
+      weakLine = '<b>약점 유형</b> ' + esc(wk.name) + ' · ' + wk.pct + '% (' + wk.s.ok + '/' + wk.s.n + ')' +
+        (wk.wrong ? ' · 오답 ' + wk.wrong + '개' : '');
+    } else if(wWrong){
+      weakLine = '<b>약점 유형</b> 오답 ' + wWrong + '개 — 약점 집중 복습으로 바로 잡아요';
+    } else {
+      weakLine = '<b>첫 시작</b> 아직 기록이 없어요. 문제를 풀면 정복률이 쌓여요';
+    }
+    if(area.dict){
+      var wt = weakestDictTag();
+      if(wt) weakLine += ' · 약점 받아쓰기 유형: ' + esc(wt.tag) + ' ' + wt.pct + '%';
+    }
+    var subHtml = subs.map(function(sub){
+      var isW = wk && wk.key === sub.key && wk.pct < 70;
+      var val = sub.s.n ? (sub.s.ok + '/' + sub.s.n + ' · ' + sub.pct + '%' + (sub.wrong ? ' · 오답 ' + sub.wrong : '')) : '0문제';
+      return '<button type="button" class="bsub' + (isW ? ' weak' : '') + '" data-sub-area="' + area.key + '" data-sub-key="' + esc(sub.key) + '">' +
+        '<span class="bsub-n">' + esc(sub.name) + (isW ? '<em>약점</em>' : '') + '</span>' +
+        '<span class="bsub-v">' + esc(val) + '</span>' +
+        '<span class="bsub-bar"><i style="width:' + (sub.s.n ? sub.pct : 0) + '%"></i></span>' +
+      '</button>';
+    }).join('');
+    html += '<div class="bcard ' + mt.key + '" data-area="' + area.key + '">' +
+      '<div class="bcard-top">' +
+        '<span class="bcard-ic" aria-hidden="true">' + area.icon + '</span>' +
+        '<div class="bcard-tt"><b>' + esc(area.name) + '</b><i>' + esc(area.desc) + '</i></div>' +
+        '<span class="bmaster ' + mt.key + '">' + mt.label + '</span>' +
+      '</div>' +
+      '<div class="bcard-stat"><b>' + (st.n ? pct + '%' : '—') + '</b><span>' + (st.n ? ('누적 ' + st.ok + '/' + st.n + '문제') : '아직 0문제') + '</span></div>' +
+      '<div class="bbar ' + mt.key + '" aria-hidden="true"><i style="width:' + (st.n ? pct : 0) + '%"></i></div>' +
+      '<p class="bcard-weak">' + weakLine + '</p>' +
+      '<div class="bsubs">' + subHtml + '</div>' +
+      '<div class="bcard-acts">' +
+        '<button type="button" class="bact quiz" data-area-focus="' + area.key + '">🎯 약점 집중 복습</button>' +
+        '<button type="button" class="bact pdf" data-area-pdf="' + area.key + '">🖨️ 오답 쓰기 PDF' + (wWrong ? ' (' + wWrong + ')' : '') + '</button>' +
+      '</div>' +
+    '</div>';
+  });
+  box.innerHTML = html;
+  var all = $('#boardPdfAll');
+  if(all){
+    var allN = wrongQuizItems().length + wrongDictItems().length;
+    all.textContent = '🖨️ 전체 오답 낱말 반복 쓰기 PDF' + (allN ? ' (' + allN + ')' : '');
+  }
+  var stage = $('#stage'); if(stage) stage.scrollTop = 0;
+}
+function focusArea(area){
+  if(!area) return;
+  if(area.dict){
+    if(weakDictList().length){ startWeakDict(); return; }
+    var wk = weakestSub(areaSubs(area));
+    var li = 0;
+    if(wk){ DICT.levels.forEach(function(lv, i){ if(lv.key === wk.key) li = i; }); }
+    state.weakDict = null;
+    state.level = li; state.idx = 0;
+    switchTab('dictation'); paintDict();
+    return;
+  }
+  var wrongs = wrongQuizInCats(area.cats);
+  if(wrongs.length){ startWeakQuiz(wrongs.map(function(w){ return w.id; })); return; }
+  var wk2 = weakestSub(areaSubs(area));
+  var cat = wk2 ? wk2.key : area.cats[0];
+  setQuizMode('normal');
+  startRound(cat);
+  switchTab('quiz');
+  $('#stage').scrollTop = 0;
+}
+function focusSub(area, subKey){
+  if(!area) return;
+  if(area.dict){
+    if(weakDictList().length){ startWeakDict(); return; }
+    var li = 0;
+    DICT.levels.forEach(function(lv, i){ if(lv.key === subKey) li = i; });
+    state.weakDict = null;
+    state.level = li; state.idx = 0;
+    switchTab('dictation'); paintDict();
+    return;
+  }
+  var wrongs = wrongQuizInCats([subKey]);
+  if(wrongs.length){ startWeakQuiz(wrongs.map(function(w){ return w.id; })); return; }
+  setQuizMode('normal');
+  startRound(subKey);
+  switchTab('quiz');
+  $('#stage').scrollTop = 0;
+}
+function areaRepeatScope(area){
+  if(!area) return 'all';
+  if(area.dict) return 'dict';
+  if(area.key === 'grammar') return 'grammar';
+  if(area.key === 'space') return 'space';
+  if(area.key === 'loan') return 'loan';
+  return 'all';
+}
+function areaPdf(area){
+  if(!area) return;
+  var sc = areaRepeatScope(area);
+  if(!KSPDF.repeatCount(sc)){ toast('이 영역에는 아직 틀린 낱말이 없어요. 🎉'); return; }
+  openPdfModal(sc, 'repeat');
+}
+
 /* ===================== 홈 ===================== */
 function dictSolvedCount(){
   var n = 0;
@@ -1340,6 +1639,13 @@ function paintHome(){
   if(ct) ct.textContent = (total > 0 && done >= total) ? '처음부터 다시 쓰기' : '오늘의 받아쓰기 시작';
   var ws = $('#homeWeakSub');
   if(ws) ws.textContent = n ? ('틀린 ' + n + '개 다시 풀기') : '틀린 문제 모아 다시';
+  var bsub = $('#homeBoardSub');
+  if(bsub){
+    var bsm = boardSummary();
+    bsub.textContent = bsm.n
+      ? ('누적 ' + bsm.n + '문제 · 정답률 ' + bsm.pct + '%' + (bsm.weakN ? ' · 약점 ' + bsm.weakN + '유형' : ' · 약점 0'))
+      : '맞춤법·띄어쓰기·외래어·받아쓰기 누적 정답률';
+  }
 }
 function startToday(){
   var lv = 0, si = 0, found = false;
@@ -1643,6 +1949,8 @@ function checkDict(){
   if(!mine){ toast('들은 문장을 먼저 적어 보세요.'); $('#dictInput').focus(); return; }
   state.checked = true;
   var ok = (mine === ans);
+  bumpStat('dict', lv.key, ok);
+  bumpStat('dtag', s.tag || '기타', ok);
   var key = 'ks:wrong:dict:' + lv.key + ':' + state.idx;
   if(ok){
     setSolved(lv.key, state.idx);
@@ -1887,6 +2195,7 @@ function answerQuiz(choice){
   var item = q.round[q.i];
   q.round[q.i]._chosen = choice;
   q.answered = true;
+  bumpStat('cat', item.cat, choice === item.a);
   if(choice === item.a){
     q.score++;
     if(q.weak){
@@ -1966,6 +2275,7 @@ function paintWeakPanel(list){
   if(qN) html += '<button type="button" class="wbtn quiz" id="weakQuizBtn">🔥 퀴즈 약점 다시 풀기<em>' + qN + '</em></button>';
   if(dN) html += '<button type="button" class="wbtn dict" id="weakDictBtn">✍️ 받아쓰기 약점 다시 쓰기<em>' + dN + '</em></button>';
   if(dN) html += '<button type="button" class="wbtn pdf" id="weakPdfBtn">🖨️ 약점 받아쓰기 PDF (10칸 연습지)</button>';
+  html += '<button type="button" class="wbtn board" id="weakBoardBtn">📊 유형별 정복률 보드 보기</button>';
   html += '</div>';
   box.innerHTML = html;
   box.hidden = false;
@@ -1977,6 +2287,8 @@ function paintWeakPanel(list){
   if(db) db.addEventListener('click', function(){ startWeakDict(); });
   var pb = $('#weakPdfBtn');
   if(pb) pb.addEventListener('click', function(){ openPdfModal('weak'); });
+  var bb = $('#weakBoardBtn');
+  if(bb) bb.addEventListener('click', function(){ switchTab('board'); });
 }
 function paintWrong(){
   var list = wrongItems();
@@ -2359,6 +2671,7 @@ function rAnswer(choice){
   var R = RACE, item = R.qItem;
   if(R.phase !== 'ask' || !item) return;
   var ok = (choice === item.a);
+  bumpStat('cat', item.cat, ok);
   $$('#raceOpts .ropt').forEach(function(b, k){
     b.classList.add('dead');
     b.setAttribute('aria-disabled', 'true');
@@ -2883,14 +3196,14 @@ var KSPDF = (function(){
     g.fillText(txt, px + pw / 2, y + 30);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   }
-  function drawHeader(g, title, label, n, isWeak){
+  function drawHeader(g, title, label, n, isWeak, unit){
     g.fillStyle = RED; g.fillRect(90, 62, 1474, 10);
     g.fillStyle = GOLD; g.fillRect(90, 62, 240, 10);
     setFont(g, 800, 30, F_BODY); g.fillStyle = GOLD; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
     g.fillText('한글 맞춤법 · 받아쓰기 — 10칸 원고지', 90, 134);
     setFont(g, 400, 74, F_TITLE); g.fillStyle = INK;
     g.fillText(title, 90, 224);
-    drawPillRight(g, label + ' · ' + n + '문장', 170, isWeak ? GOLD : BLUE);
+    drawPillRight(g, label + ' · ' + n + (unit || '문장'), 170, isWeak ? GOLD : BLUE);
   }
   function drawInfoBox(g, x, y, w, h, label, tail){
     fillRR(g, x, y, w, h, 16, '#FFFFFF', LINE, 2);
@@ -2903,11 +3216,11 @@ var KSPDF = (function(){
     g.beginPath(); g.moveTo(x + 24 + lw + 16, y + h - 20); g.lineTo(x + w - (tail ? tailW + 30 : 24), y + h - 20); g.stroke(); g.restore();
     g.textBaseline = 'alphabetic';
   }
-  function drawFooter(g, pageNo, total){
+  function drawFooter(g, pageNo, total, foot){
     g.strokeStyle = LINE; g.lineWidth = 2;
     g.beginPath(); g.moveTo(90, 2258); g.lineTo(1564, 2258); g.stroke();
     setFont(g, 700, 24, F_BODY); g.fillStyle = INK3; g.textAlign = 'left';
-    g.fillText('한글 맞춤법 · 받아쓰기 — 10칸 받아쓰기 연습지', 90, 2298);
+    g.fillText(foot || '한글 맞춤법 · 받아쓰기 — 10칸 받아쓰기 연습지', 90, 2298);
     g.textAlign = 'right'; g.fillText(pageNo + ' / ' + total, 1564, 2298);
     g.textAlign = 'left';
   }
@@ -3063,6 +3376,165 @@ var KSPDF = (function(){
     return p;
   }
 
+
+  /* ---------- v13: 오답 낱말 반복 쓰기 (10칸 원고지 + 바른 표기 예시) ---------- */
+  function repeatLabel(scope){
+    return ({ all: '전체 오답', grammar: '맞춤법', space: '띄어쓰기', loan: '외래어', dict: '받아쓰기' })[scope] || '전체 오답';
+  }
+  function pickRepeat(scope){
+    var quizW = [], dictW = [];
+    wrongItems().forEach(function(w){ if(w.type === 'quiz') quizW.push(w); else if(w.type === 'dict') dictW.push(w); });
+    function byTries(a, b){ return ((b.tries || 1) - (a.tries || 1)) || ((b.at || 0) - (a.at || 0)); }
+    quizW.sort(byTries); dictW.sort(byTries);
+    var out = [], seen = {};
+    function addQuiz(w){
+      var text = String(w.rightTxt || ''); if(!text || seen['q:' + text]) return;
+      seen['q:' + text] = 1;
+      out.push({ kind: 'quiz', text: text, tag: catName(w.cat), mine: String(w.chosenTxt || ''),
+        tip: String(w.rule || ''), rx: prescribeQuiz(w, w.chosenTxt), label: '맞춤법 퀴즈 · ' + catName(w.cat) });
+    }
+    function addDict(w){
+      var r = findDictRef(w.level, w.idx);
+      var text = String((r && r.s.t) || w.t || ''); if(!text || seen['d:' + text]) return;
+      seen['d:' + text] = 1;
+      var tip = String((r && r.s.tip) || w.tip || '');
+      out.push({ kind: 'dict', text: text, tag: levelName(w.level), mine: String(w.mine || ''),
+        tip: tip, rx: prescribeDict(w.mine || '', text, tip), label: '받아쓰기 · ' + levelName(w.level) });
+    }
+    if(scope === 'dict') dictW.forEach(addDict);
+    else if(scope === 'grammar') quizW.filter(function(w){ return ['dwa', 'ro', 'vocab', 'spell', 'idiom'].indexOf(w.cat) >= 0; }).forEach(addQuiz);
+    else if(scope === 'space') quizW.filter(function(w){ return w.cat === 'space'; }).forEach(addQuiz);
+    else if(scope === 'loan') quizW.filter(function(w){ return w.cat === 'loan'; }).forEach(addQuiz);
+    else { quizW.forEach(addQuiz); dictW.forEach(addDict); }
+    /* 원고지 줄 수(최대 24줄)에 맞춰 앞에서부터 고른다 */
+    var picked = [], totalRows = 0, cap = 8;
+    for(var i = 0; i < out.length && picked.length < cap; i++){
+      var rows = Math.max(1, Math.ceil(out[i].text.length / 10));
+      if(picked.length && totalRows + rows * 3 > 24) continue;
+      out[i].rows = rows; totalRows += rows * 3; picked.push(out[i]);
+    }
+    return picked;
+  }
+  function buildRepeatFront(items, label){
+    var p = newPage(), g = p.g;
+    drawHeader(g, '오답 낱말 반복 쓰기', label, items.length, false, '개');
+    drawInfoBox(g, 90, 262, 470, 76, '이름', '');
+    drawInfoBox(g, 576, 262, 560, 76, '날짜', '');
+    drawInfoBox(g, 1152, 262, 412, 76, '바르게 쓴 개수', '/ ' + items.length);
+    fillRR(g, 90, 354, 1474, 86, 18, '#F7F1E3', LINE, 2);
+    setFont(g, 700, 26, F_BODY); g.fillStyle = INK2; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('바른 표기를 점선으로 한 번 따라 쓰고, 아래 빈칸에 두 번 더 반복해 써 보세요. (한 칸에 한 글자, 띄어쓰기도 한 칸)', 116, 398);
+    g.textBaseline = 'alphabetic';
+
+    var GX = 222, CW = 120, top = 468, bottom = 2250;
+    var totalRows = 0;
+    items.forEach(function(it){
+      it.rows = Math.max(1, Math.ceil(it.text.length / 10));
+      setFont(g, 400, 33, F_TITLE);
+      it._lines = wrap(g, it.text, 1180);
+      it.labelH = 18 + it._lines.length * 42;
+      totalRows += it.rows * 3;
+    });
+    var fixed = items.length * 16;
+    var labelSum = items.reduce(function(a, it){ return a + it.labelH; }, 0);
+    var rowH = Math.floor(((bottom - top) - fixed - labelSum) / Math.max(1, totalRows));
+    rowH = Math.max(34, Math.min(76, rowH));
+    var y = top;
+    items.forEach(function(it, idx){
+      drawBadge(g, GX, y + 2, 40, idx + 1, RED, '#FFFFFF');
+      var tx = GX + 54;
+      if(it.tag) tx = drawTag(g, tx, y + 4, it.tag, GOLD, '#F7EEDD');
+      var maxW = 1564 - tx - 8;
+      setFont(g, 400, 33, F_TITLE);
+      var lines = wrap(g, it.text, maxW);
+      g.fillStyle = INK;
+      lines.forEach(function(ln, li){ g.fillText(ln, tx + 2, y + 34 + li * 42); });
+      y += it.labelH;
+      var groupH = it.rows * rowH;
+      drawRowLabel(g, y + groupH / 2, '따라쓰기', BLUE);
+      drawGrid(g, GX, y, it.rows, CW, rowH, it.text, true);
+      y += groupH;
+      drawRowLabel(g, y + groupH / 2, '반복 ①', RED);
+      drawGrid(g, GX, y, it.rows, CW, rowH, '', false);
+      y += groupH;
+      drawRowLabel(g, y + groupH / 2, '반복 ②', RED);
+      drawGrid(g, GX, y, it.rows, CW, rowH, '', false);
+      y += groupH + 16;
+    });
+    drawFooter(g, 1, 2, '한글 맞춤법 · 받아쓰기 — 오답 낱말 반복 쓰기 연습지');
+    return p;
+  }
+  function buildRepeatBack(items, label){
+    var p = newPage(), g = p.g;
+    drawHeader(g, '바른 표기와 해설', label, items.length, false, '개');
+    drawInfoBox(g, 90, 262, 760, 76, '바르게 쓴 개수', '/ ' + items.length);
+    fillRR(g, 866, 262, 698, 76, 16, GREEN_SOFT, 'rgba(46,122,87,.28)', 2);
+    setFont(g, 700, 26, F_BODY); g.fillStyle = GREEN; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('내 답과 바른 표기를 비교하고, 처방을 읽어 보세요.', 894, 301);
+    g.textBaseline = 'alphabetic';
+    var top = 390, bottom = 2238, avail = bottom - top;
+    var k = 1;
+    function measure(kk){
+      var h = 0;
+      items.forEach(function(it, idx){
+        setFont(g, 400, Math.round(40 * kk), F_TITLE); var sl = wrap(g, it.text, 1450).length;
+        setFont(g, 600, Math.round(28 * kk), F_BODY); var rl = it.rx ? wrap(g, '처방  ' + it.rx, 1390).length : 0;
+        setFont(g, 600, Math.round(28 * kk), F_BODY); var tl = it.tip ? wrap(g, '해설  ' + it.tip, 1430).length : 0;
+        h += Math.round(60 * kk) + sl * Math.round(52 * kk) + 4;
+        if(rl) h += rl * Math.round(38 * kk) + 22;
+        if(tl) h += tl * Math.round(40 * kk) + 8;
+        h += 18 + (idx < items.length - 1 ? 22 : 0);
+      });
+      return h;
+    }
+    while(k > 0.8 && measure(k) > avail) k -= 0.04;
+    var y = top;
+    items.forEach(function(it, idx){
+      drawBadge(g, 94, y, Math.round(48 * k), idx + 1, GREEN, '#FFFFFF');
+      var lx = 156;
+      if(it.tag) lx = drawTag(g, lx, y + 6, it.tag, GOLD, '#F7EEDD');
+      if(it.mine){
+        setFont(g, 800, 24, F_BODY); g.fillStyle = RED;
+        g.fillText('내 답  ' + it.mine, lx + 2, y + 32);
+      }
+      y += Math.round(60 * k);
+      setFont(g, 400, Math.round(40 * k), F_TITLE); g.fillStyle = INK;
+      wrap(g, it.text, 1450).forEach(function(ln){ g.fillText(ln, 94, y + Math.round(40 * k)); y += Math.round(52 * k); });
+      y += 4;
+      if(it.rx){
+        setFont(g, 600, Math.round(28 * k), F_BODY);
+        var rxLines = wrap(g, '처방  ' + it.rx, 1390);
+        var bh = rxLines.length * Math.round(38 * k) + 18;
+        fillRR(g, 94, y, 1470, bh, 14, BLUE_SOFT, null, 0);
+        var ly = y + Math.round(31 * k);
+        rxLines.forEach(function(ln, li){ g.fillStyle = li === 0 ? BLUE_D : INK2; g.fillText(ln, 116, ly); ly += Math.round(38 * k); });
+        y += bh;
+      }
+      if(it.tip){
+        setFont(g, 600, Math.round(28 * k), F_BODY);
+        var tipLines = wrap(g, '해설  ' + it.tip, 1430);
+        tipLines.forEach(function(ln, li){ g.fillStyle = li === 0 ? GREEN : INK2; g.fillText(ln, 94, y + Math.round(33 * k)); y += Math.round(40 * k); });
+        y += 8;
+      }
+      y += 18;
+      if(idx < items.length - 1){
+        g.save(); g.setLineDash([8, 8]); g.strokeStyle = LINE; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(94, y); g.lineTo(1564, y); g.stroke(); g.restore();
+        y += 22;
+      }
+    });
+    if(y + 240 < 2238){
+      var by = y + 14;
+      fillRR(g, 94, by, 1470, 216, 18, '#F7F1E3', LINE, 2);
+      setFont(g, 400, 36, F_TITLE); g.fillStyle = INK;
+      g.fillText('틀린 낱말 다시 써 보기', 122, by + 50);
+      setFont(g, 600, 24, F_BODY); g.fillStyle = INK3;
+      g.fillText('1쪽에서 틀린 낱말을 10칸에 한 글자씩 다시 써 보세요.', 122, by + 84);
+      drawGrid(g, 222, by + 104, 2, 120, 48, '', false);
+    }
+    drawFooter(g, 2, 2, '한글 맞춤법 · 받아쓰기 — 오답 낱말 반복 쓰기 연습지');
+    return p;
+  }
   function levelFull(key){
     for(var i = 0; i < DICT.levels.length; i++){ if(DICT.levels[i].key === key) return DICT.levels[i].name; }
     return key;
@@ -3165,7 +3637,22 @@ var KSPDF = (function(){
     var p2 = buildBack(items, label, isWeak);
     var cvs = [p1.cv, p2.cv];
     var bytes = canvasesToPdf(cvs);
-    last = { bytes: bytes, canvases: cvs, filename: fileName(levelKey, label), pages: 2, items: items.length, level: levelKey, label: label };
+    last = { bytes: bytes, canvases: cvs, filename: fileName(levelKey, label), pages: 2, items: items.length, level: levelKey, label: label, kind: 'dict' };
+    return last;
+  }
+  function buildRepeat(scope){
+    scope = scope || 'all';
+    if(['all', 'grammar', 'space', 'loan', 'dict'].indexOf(scope) < 0) scope = 'all';
+    var items = pickRepeat(scope);
+    if(!items.length) return null;
+    var label = repeatLabel(scope);
+    var p1 = buildRepeatFront(items, label);
+    var p2 = buildRepeatBack(items, label);
+    var cvs = [p1.cv, p2.cv];
+    var bytes = canvasesToPdf(cvs);
+    last = { bytes: bytes, canvases: cvs,
+      filename: '오답낱말_반복쓰기_' + String(label).replace(/[\/:*?"<>|\s]/g, '') + '_' + stamp() + '.pdf',
+      pages: 2, items: items.length, level: scope, label: label, kind: 'repeat' };
     return last;
   }
   function warm(){
@@ -3208,17 +3695,63 @@ var KSPDF = (function(){
     return downloadBytes(bytes, filename);
   }
   return {
-    build: build, warm: warm, canShare: canShare,
+    build: build, buildRepeat: buildRepeat, warm: warm, canShare: canShare,
+    repeatCount: function(scope){ return pickRepeat(scope).length; },
+    repeatTexts: function(scope){ return pickRepeat(scope).map(function(x){ return x.text; }); },
     downloadLast: function(){ return last ? downloadBytes(last.bytes, last.filename) : { ok: false }; },
     shareLast: function(){ return last ? shareBytes(last.bytes, last.filename) : { ok: false }; },
     hasLast: function(){ return !!last; },
     lastB64: function(){ return last ? b64(last.bytes) : ''; },
     lastPagePng: function(i){ return (last && last.canvases && last.canvases[i]) ? last.canvases[i].toDataURL('image/png') : ''; },
-    meta: function(){ return last ? { filename: last.filename, pages: last.pages, items: last.items, level: last.level, label: last.label, len: last.bytes.length } : null; }
+    meta: function(){ return last ? { filename: last.filename, pages: last.pages, items: last.items, level: last.level, label: last.label, kind: last.kind, len: last.bytes.length } : null; }
   };
 })();
 
-/* ---------- v12: PDF 선택/완성 창 ---------- */
+/* ---------- v12/v13: PDF 선택/완성 창 — 받아쓰기 연습지 · 오답 낱말 반복 쓰기 ---------- */
+var PDF_COPY = {
+  dict: {
+    kicker: '🖨️ 종이 받아쓰기 · 오프라인 PDF',
+    title: '10칸 받아쓰기 연습지 PDF',
+    sub: '아이가 연필로 직접 써 볼 수 있는 A4 2쪽 연습지예요. 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.',
+    lab: '연습할 단계',
+    go: '🖨️ PDF 만들기',
+    tips: ['「PDF 다운로드」를 누르면 파일로 저장되고, PDF를 열어 인쇄할 수 있어요.', '1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.']
+  },
+  repeat: {
+    kicker: '🖨️ 오답 낱말 반복 쓰기 · 오프라인 PDF',
+    title: '오답 낱말 반복 쓰기 PDF',
+    sub: '틀린 낱말과 문장을 바른 표기 예시와 함께 10칸 원고지에 반복해 쓰는 A4 2쪽 연습지예요. 1쪽은 따라쓰기 1번 + 반복 쓰기 2번, 2쪽은 바른 표기와 해설이에요.',
+    lab: '연습할 영역',
+    go: '🖨️ 반복 쓰기 PDF 만들기',
+    tips: ['「PDF 다운로드」를 누르면 파일로 저장되고, PDF를 열어 인쇄할 수 있어요.', '1쪽은 바른 표기 예시를 따라 쓰고 두 번 더 반복하는 10칸 원고지, 2쪽은 내 답·처방·해설이에요.']
+  }
+};
+function repeatScopeName(k){ return ({ all: '전체 오답', grammar: '맞춤법', space: '띄어쓰기', loan: '외래어', dict: '받아쓰기' })[k] || k; }
+function paintPdfTypeOpts(){
+  var box = $('#pdfTypeOpts'); if(!box) return;
+  box.innerHTML =
+    '<button type="button" class="chip" data-pdf-type="dict" aria-pressed="' + (state.pdfType === 'dict' ? 'true' : 'false') + '">📝 받아쓰기 연습지</button>' +
+    '<button type="button" class="chip" data-pdf-type="repeat" aria-pressed="' + (state.pdfType === 'repeat' ? 'true' : 'false') + '">✍️ 오답 낱말 반복 쓰기</button>';
+  $$('#pdfTypeOpts .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-pdf-type');
+      if(t === state.pdfType) return;
+      state.pdfType = t;
+      paintPdfAll();
+    });
+  });
+}
+function paintPdfAll(){
+  var c = PDF_COPY[state.pdfType] || PDF_COPY.dict;
+  var k = $('#pdfKicker'); if(k) k.textContent = c.kicker;
+  var tt = $('#pdfTitle'); if(tt) tt.textContent = c.title;
+  var sb = $('#pdfSub'); if(sb) sb.textContent = c.sub;
+  var lb = $('#pdfLevelLab'); if(lb) lb.textContent = c.lab;
+  var go = $('#pdfGo'); if(go){ go.textContent = c.go; go.disabled = false; }
+  paintPdfTypeOpts();
+  if(state.pdfType === 'repeat') paintPdfRepeatOpts(); else paintPdfLevelOpts();
+  paintPdfNote();
+}
 function paintPdfLevelOpts(){
   var box = $('#pdfLevelOpts'); if(!box) return;
   var weakN = weakDictList().length;
@@ -3240,33 +3773,81 @@ function paintPdfLevelOpts(){
     });
   });
 }
+function paintPdfRepeatOpts(){
+  var box = $('#pdfLevelOpts'); if(!box) return;
+  var scopes = ['all', 'grammar', 'space', 'loan', 'dict'];
+  var opts = [];
+  scopes.forEach(function(sc){
+    var n = KSPDF.repeatCount(sc);
+    if(n) opts.push({ key: sc, name: (sc === 'all' ? '🗂 전체 오답 ' : repeatScopeName(sc) + ' ') + n });
+  });
+  var go = $('#pdfGo');
+  if(!opts.length){
+    box.innerHTML = '';
+    if(go) go.disabled = true;
+    return;
+  }
+  if(go) go.disabled = false;
+  var ok = false;
+  opts.forEach(function(o){ if(o.key === state.pdfRepeat) ok = true; });
+  if(!ok) state.pdfRepeat = opts[0].key;
+  box.innerHTML = opts.map(function(o){
+    return '<button type="button" class="chip" data-pdf-level="' + o.key + '" aria-pressed="' +
+      (o.key === state.pdfRepeat ? 'true' : 'false') + '">' + esc(o.name) + '</button>';
+  }).join('');
+  $$('#pdfLevelOpts .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.pdfRepeat = b.getAttribute('data-pdf-level');
+      paintPdfRepeatOpts(); paintPdfNote();
+    });
+  });
+}
 function paintPdfNote(){
   var note = $('#pdfNote'); if(!note) return;
+  if(state.pdfType === 'repeat'){
+    var n = KSPDF.repeatCount(state.pdfRepeat);
+    if(!n){
+      note.innerHTML = '아직 담긴 오답이 없어요. 받아쓰기나 퀴즈에서 틀린 낱말·문장이 생기면 여기서 반복 쓰기 연습지로 만들 수 있어요.';
+      return;
+    }
+    var sample = KSPDF.repeatTexts(state.pdfRepeat).slice(0, 3).join(' · ');
+    note.innerHTML = '<b>' + esc(repeatScopeName(state.pdfRepeat)) + '</b> 오답 <b>' + n + '개</b>로 만드는 10칸 원고지 반복 쓰기 연습지예요. 바른 표기 예시와 함께 따라쓰기 1번 + 반복 쓰기 2번, 2쪽에는 내 답·처방·해설이 실려요.<br>예: ' + esc(sample);
+    return;
+  }
   var isWeak = state.pdfLevel === 'weak';
   var lvName = isWeak ? '약점 문장' : '';
-  var n = 5;
+  var n2 = 5;
   if(isWeak){
-    n = Math.min(5, weakDictList().length);
-    note.innerHTML = '오답노트에 담긴 받아쓰기 약점 문장 <b>' + n + '개</b>로 만든 연습지예요. 내 답과 처방도 2쪽 해설에 함께 실려요.';
+    n2 = Math.min(5, weakDictList().length);
+    note.innerHTML = '오답노트에 담긴 받아쓰기 약점 문장 <b>' + n2 + '개</b>로 만든 연습지예요. 내 답과 처방도 2쪽 해설에 함께 실려요.';
   } else {
     DICT.levels.forEach(function(lv){ if(lv.key === state.pdfLevel) lvName = lv.name; });
     note.innerHTML = '<b>' + esc(lvName) + '</b>에서 5문장을 골라 만든 연습지예요. A4 2쪽 — 1쪽은 점선 따라쓰기와 빈칸, 2쪽은 정답과 해설이에요.';
   }
 }
-function openPdfModal(levelKey){
-  if(levelKey) state.pdfLevel = levelKey;
+function openPdfModal(levelKey, type){
+  if(type === 'repeat'){ state.pdfType = 'repeat'; if(levelKey) state.pdfRepeat = levelKey; }
+  else if(levelKey === 'repeat'){ state.pdfType = 'repeat'; }
+  else { state.pdfType = 'dict'; if(levelKey) state.pdfLevel = levelKey; }
   KSPDF.warm();
-  paintPdfLevelOpts(); paintPdfNote();
+  paintPdfAll();
   var m = $('#pdfModal'); if(!m) return;
   m.hidden = false;
   try{ __navSync(); }catch(e){}
 }
 function closePdfModal(){ var m = $('#pdfModal'); if(m) m.hidden = true; try{ __navSync(); }catch(e){} }
 function closePdfDone(){ var m = $('#pdfDoneModal'); if(m) m.hidden = true; try{ __navSync(); }catch(e){} }
-function showPdfDone(r){
+function showPdfDone(r, type){
+  var isRepeat = (type || (r && r.kind)) === 'repeat';
   var nm = $('#pdfDoneName'); if(nm) nm.textContent = r.filename;
-  var meta = $('#pdfDoneMeta'); if(meta) meta.textContent = 'A4 · 2쪽 (연습지 1 + 정답·해설 1) · ' + r.items + '문장 · ' + Math.max(1, Math.round(r.bytes.length / 1024)) + 'KB';
-  var note = $('#pdfDoneNote'); if(note) note.textContent = r.label + ' — 점선을 따라 한 번, 아래 빈칸에 혼자 한 번 써 보세요. 2쪽 정답·해설로 채점해요.';
+  var meta = $('#pdfDoneMeta');
+  if(meta) meta.textContent = 'A4 · 2쪽 (연습지 1 + 정답·해설 1) · ' + r.items + (isRepeat ? '낱말' : '문장') + ' · ' + Math.max(1, Math.round(r.bytes.length / 1024)) + 'KB';
+  var note = $('#pdfDoneNote');
+  if(note) note.textContent = isRepeat
+    ? (r.label + ' — 바른 표기 예시를 한 번 따라 쓰고 두 번 더 반복해 써 보세요. 2쪽 바른 표기·해설로 채점해요.')
+    : (r.label + ' — 점선을 따라 한 번, 아래 빈칸에 혼자 한 번 써 보세요. 2쪽 정답·해설로 채점해요.');
+  var tips = $('#pdfDoneTips');
+  if(tips){ var c = PDF_COPY[isRepeat ? 'repeat' : 'dict']; tips.innerHTML = c.tips.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join(''); }
   var sb = $('#pdfShareBtn'); if(sb) sb.hidden = !KSPDF.canShare();
   var modal = $('#pdfModal'); if(modal) modal.hidden = true;
   var dm = $('#pdfDoneModal'); if(dm) dm.hidden = false;
@@ -3282,6 +3863,7 @@ function switchTab(name){
   if(name === 'rules') paintRules();
   if(name === 'wrong') paintWrong();
   if(name === 'quiz') paintQuiz();
+  if(name === 'board') paintBoard();
   if(name === 'dictation' && !state.checked) paintDictHead();
   $('#stage').scrollTop = 0;
   __navSync();
@@ -3399,6 +3981,7 @@ $('#sc-home').addEventListener('click', function(e){
     openPdfModal(DICT.levels[state.level] ? DICT.levels[state.level].key : 'e12');
     return;
   }
+  if(e.target.closest('#homeBoardBtn')){ switchTab('board'); return; }
   var go = e.target.closest('[data-home-go]');
   if(!go) return;
   var k = go.getAttribute('data-home-go');
@@ -3432,10 +4015,25 @@ document.body.classList.add('ts-on');
 $('#dictPdfBtn').addEventListener('click', function(){ openPdfModal(curLevel().key); });
 $('#pdfGo').addEventListener('click', function(){
   try{
-    var r = KSPDF.build(state.pdfLevel);
-    if(!r){ toast('만들 문장이 없어요.'); return; }
-    showPdfDone(r);
+    var isRep = state.pdfType === 'repeat';
+    var r = isRep ? KSPDF.buildRepeat(state.pdfRepeat) : KSPDF.build(state.pdfLevel);
+    if(!r){ toast(isRep ? '반복 쓰기로 만들 오답이 없어요.' : '만들 문장이 없어요.'); return; }
+    showPdfDone(r, isRep ? 'repeat' : 'dict');
   }catch(e){ toast('PDF를 만들지 못했어요. 다시 시도해 주세요.'); }
+});
+/* v13: 정복률 보드 — 뒤로가기 · 영역/유형 바로 복습 · 영역 PDF · 전체 오답 PDF */
+$('#boardBack').addEventListener('click', function(){ switchTab('home'); });
+$('#boardList').addEventListener('click', function(e){
+  var fb = e.target.closest('[data-area-focus]');
+  if(fb){ focusArea(areaByKey(fb.getAttribute('data-area-focus'))); return; }
+  var pb = e.target.closest('[data-area-pdf]');
+  if(pb){ areaPdf(areaByKey(pb.getAttribute('data-area-pdf'))); return; }
+  var sb = e.target.closest('[data-sub-key]');
+  if(sb){ focusSub(areaByKey(sb.getAttribute('data-sub-area')), sb.getAttribute('data-sub-key')); return; }
+});
+$('#boardPdfAll').addEventListener('click', function(){
+  if(!KSPDF.repeatCount('all')){ toast('아직 담긴 오답이 없어요. 받아쓰기나 퀴즈에서 틀리면 여기에 모여요.'); return; }
+  openPdfModal('all', 'repeat');
 });
 $('#pdfSaveBtn').addEventListener('click', function(){
   if(!KSPDF.hasLast()) return;
@@ -3502,7 +4100,17 @@ try{
       pdfB64: KSPDF.lastB64,
       pdfPage: KSPDF.lastPagePng,
       prescribeQuiz: prescribeQuiz,
-      prescribeDict: prescribeDict
+      prescribeDict: prescribeDict,
+      pdfBuildRepeat: function(scope){ KSPDF.warm(); var r = KSPDF.buildRepeat(scope); return r ? KSPDF.meta() : null; },
+      repeatCount: KSPDF.repeatCount,
+      repeatTexts: KSPDF.repeatTexts,
+      statGet: statGet,
+      statBump: bumpStat,
+      addWrongDbg: addWrong,
+      paintHomeDbg: paintHome,
+      paintBoardDbg: paintBoard,
+      boardAreas: BOARD_AREAS,
+      boardSummary: boardSummary
     };
   }
 }catch(e){}
