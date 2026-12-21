@@ -139,7 +139,7 @@ def run():
         pubb = pathlib.Path('/workspace/work/happystudy/korean-spelling/index.html').read_text(encoding='utf-8')
         minib = pathlib.Path('/workspace/mini-apps/korean-spelling/index.html').read_text(encoding='utf-8')
         chk('V02 버전 v15(sw·manifest·허브 카드·허브 SW)와 공개본 🧪 0',
-            "korean-spelling-v15" in swtxt and '304문제' in mantxt and '정복률 보드' in mantxt and '오답 낱말' in mantxt and '예쁜 글씨' in mantxt and '23종' in mantxt and '12칸' in mantxt
+            "korean-spelling-v15b" in swtxt and '304문제' in mantxt and '정복률 보드' in mantxt and '오답 낱말' in mantxt and '예쁜 글씨' in mantxt and '23종' in mantxt and '12칸' in mantxt
             and '정복률 보드' in hubtxt and '오답 낱말' in hubtxt and '304문제' in hubtxt and '예쁜 글씨' in hubtxt and '23종' in hubtxt and "hub-v22" in hubsw
             and pubb.count('🧪') == 0 and '🧪 테스트 리모컨' in minib and 'KSPDF' in minib and 'buildRepeat' in minib and 'BOARD_AREAS' in minib, swtxt[:0])
 

@@ -226,7 +226,7 @@ def main():
     hubsw = (HUB_DIR / 'sw.js').read_text(encoding='utf-8')
 
     chk('N01 공개본 🧪 0 · v15 버전(sw·manifest·허브 카드·허브 SW)',
-        pub.count('🧪') == 0 and "korean-spelling-v15" in sw and '23종' in man and '12칸' in man
+        pub.count('🧪') == 0 and "korean-spelling-v15b" in sw and '23종' in man and '12칸' in man
         and '예쁜 글씨' in hub and '23종' in hub and '12칸' in hub and "hub-v22" in hubsw, '')
 
     # @font-face: Pretendard·Jua + 23 KS 만
@@ -263,16 +263,22 @@ def main():
                     continue
                 if ord(c) not in cmap:
                     kw['ks_miss'] += 1
-                    if key != 'dongdong' or c != '룬':
-                        kw['bad_name'].append((key, 'miss', c))
+                    kw['bad_name'].append((key, 'miss', c))
         if any(ord(c) not in cmap for c in jamo):
             kw['jamo_miss'] += key + ':' + ''.join(c for c in jamo if ord(c) not in cmap) + ';'
         if not all(ord(c) in cmap for c in 'ABCxyz0123456789!?.,'):
             kw['ascii_bad'] += 1
-    chk('N04 선택 23종 글꼴 — KS 2,350자·자모·ASCII 커버(동동 라이트 ‘룬’ 1자 제외)·내부 이름 KS…·woff2',
-        kw['ks_miss'] == 1 and not kw['jamo_miss'] and kw['ascii_bad'] == 0 and not kw['bad_name']
+    # 동동 라이트 ‘룬’(U+B8EC) 합성 글리프: KS X 1001 에 없던 1자 · advance/lsb 751/73 · 3윤곽(ㄹ·ㅜ·ㄴ)
+    dd = TTFont(str(PWA_DIR / 'fonts' / 'dongdong.woff2'))
+    dd_cmap = dd.getBestCmap()
+    rg = dd['glyf'][dd_cmap[0xB8EC]] if 0xB8EC in dd_cmap else None
+    run_ok = (rg is not None and rg.numberOfContours == 3 and dd['hmtx'][dd_cmap[0xB8EC]] == (751, 73)
+              and (rg.xMin, rg.yMin, rg.xMax, rg.yMax) == (73, -57, 686, 762))
+    kw['run_ok'] = run_ok
+    chk('N04 선택 23종 글꼴 — KS 2,350자 100% 커버(동동 라이트 ‘룬’ 합성 포함)·자모·ASCII·내부 이름 KS…·woff2',
+        kw['ks_miss'] == 0 and run_ok and not kw['jamo_miss'] and kw['ascii_bad'] == 0 and not kw['bad_name']
         and all(80_000 <= v <= 900_000 for v in kw['sizes'].values()),
-        {'ks_miss': kw['ks_miss'], 'bad_name': kw['bad_name'][:5], 'jamo': kw['jamo_miss'], 'min': min(kw['sizes'].values()), 'max': max(kw['sizes'].values())})
+        {'ks_miss': kw['ks_miss'], 'run_ok': run_ok, 'bad_name': kw['bad_name'][:5], 'jamo': kw['jamo_miss'], 'min': min(kw['sizes'].values()), 'max': max(kw['sizes'].values())})
 
     # 라이선스·README
     lic = sorted(p.name for p in (PWA_DIR / 'fonts' / 'licenses').iterdir())
@@ -285,7 +291,7 @@ def main():
     # SW 프리캐시 32종
     pre = sw[sw.index('const PRECACHE = ['):sw.index('];', sw.index('const PRECACHE = ['))]
     chk('N06 SW korean-spelling-v15 · 프리캐시 32종(글꼴 25종: UI 2 + 선택 23)',
-        "korean-spelling-v15" in sw and "korean-spelling-v14" not in sw
+        "korean-spelling-v15b" in sw and "korean-spelling-v14" not in sw
         and all(f"fonts/{k}.woff2" in pre for k in KEYS) and 'fonts/jua-400.woff2' in pre and 'fonts/pretendard-var.woff2' in pre
         and pre.count('fonts/') == 25, pre.count('fonts/'))
 

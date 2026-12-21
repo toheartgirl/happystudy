@@ -36,6 +36,7 @@ def main():
         'korean-spelling/fonts/dahaeng.woff2': pathlib.Path('/workspace/work/happystudy/korean-spelling/fonts/dahaeng.woff2').read_bytes(),
         'korean-spelling/fonts/somi.woff2': pathlib.Path('/workspace/work/happystudy/korean-spelling/fonts/somi.woff2').read_bytes(),
         'korean-spelling/fonts/monggeul.woff2': pathlib.Path('/workspace/work/happystudy/korean-spelling/fonts/monggeul.woff2').read_bytes(),
+        'korean-spelling/fonts/dongdong.woff2': pathlib.Path('/workspace/work/happystudy/korean-spelling/fonts/dongdong.woff2').read_bytes(),
         'sw.js': subprocess.check_output(['git', '-C', '/workspace/work/happystudy', 'show', 'origin/main:sw.js']),
         'index.html': subprocess.check_output(['git', '-C', '/workspace/work/happystudy', 'show', 'origin/main:index.html']),
     }
@@ -221,7 +222,15 @@ def main():
           const dims = KSDEBUG.penState().dims;
           const meta = KSDEBUG.penBuildPdf('somi');
           const st1 = document.getElementById('stage').scrollTop;
-          return { names, grp, view0, view1, detailShown, kick, guideCollapsed, expanded, dark, dims, meta, fontsOk: ok, b64: KSDEBUG.pdfB64().length,
+          // 동동 라이트 합성 ‘룬’(U+B8EC): KSDongdong 으로 그려지고 Jua 대체 글자와 픽셀 서명이 다름
+          await document.fonts.load('400 44px KSDongdong', '룬루둔군');
+          function runSig(fam) { const cv = document.createElement('canvas'); cv.width = 200; cv.height = 200; const g2 = cv.getContext('2d');
+            g2.fillStyle = '#fff'; g2.fillRect(0, 0, 200, 200); g2.fillStyle = '#000'; g2.font = '400 130px ' + fam; g2.textBaseline = 'alphabetic';
+            g2.fillText('룬', 18, 158); const dd2 = g2.getImageData(0, 0, 200, 200).data; let n = 0, h = 0;
+            for (let i = 0; i < dd2.length; i += 4) if (dd2[i] < 128) { n++; h = (h * 31 + dd2[i] + i) >>> 0; } return { n, h }; }
+          const runDd = runSig("'KSDongdong'"), runJua = runSig("'Jua'");
+          const runOk = document.fonts.check('400 44px KSDongdong', '룬') && runDd.n > 300 && runDd.h !== runJua.h;
+          return { names, grp, view0, view1, detailShown, kick, guideCollapsed, expanded, dark, dims, meta, fontsOk: ok, runOk, runDd, runJua, b64: KSDEBUG.pdfB64().length,
             screen: document.querySelector('.screen:not([hidden])').dataset.screen, scrollTop: st1,
             sw: document.documentElement.scrollWidth, iw: window.innerWidth };
         }""")
@@ -229,14 +238,15 @@ def main():
                   '나눔손글씨 다시 시작해', '나눔손글씨 비상체', '나눔손글씨 안쌍체', '나눔손글씨 또박또박', 'Gaegu (개구)',
                   '나눔손글씨 아빠의 연애편지', '나눔손글씨 할아버지의나눔', '나눔손글씨 소미체', '나눔손글씨 장미체', '카페24 고운밤', '나눔손글씨 펜',
                   '나눔손글씨 미니 손글씨', '나눔손글씨 시우 귀여워', 'Hi Melody (하이멜로디)', '나눔손글씨 범솜체', '카페24 동동 라이트', '학교안심 몽글몽글', '나눔손글씨 기쁨밝음']
-        chk('L 라이브 예쁜 글씨·캘리 교실 — 선택 23종(10·6·7) 로드·카드 탭 즉시 전용 화면·12칸 캔버스·A4 교정 PDF 3쪽',
+        chk('L 라이브 예쁜 글씨·캘리 교실 — 선택 23종(10·6·7) 로드·카드 탭 즉시 전용 화면·12칸 캔버스·A4 교정 PDF 3쪽·동동 ‘룬’ 합성 글리프 렌더',
             lp['screen'] == 'pen' and lp['names'] == want23 and len(lp['grp']) == 3 and '10종' in lp['grp'][0] and '6종' in lp['grp'][1] and '7종' in lp['grp'][2]
             and lp['view0'] == 'list' and lp['view1'] == 'detail' and lp['detailShown'] and '소미체' in lp['kick']
             and lp['guideCollapsed'] and lp['expanded'] and lp['fontsOk'] == 23 and lp['dark'] > 500
             and 72 <= lp['dims']['cell'] <= 84 and lp['dims']['cols'] == 4
             and lp['meta'] and lp['meta'].get('kind') == 'pen' and lp['meta'].get('filename', '').startswith('예쁜글씨_교정_나눔손글씨소미체_')
-            and lp['meta'].get('pages') == 3 and lp['b64'] > 100000 and lp['sw'] <= lp['iw'] + 1,
-            {k: lp[k] for k in ('names', 'grp', 'fontsOk', 'view0', 'view1', 'detailShown', 'kick', 'guideCollapsed', 'expanded', 'dark', 'dims', 'meta', 'b64', 'screen', 'sw', 'iw')})
+            and lp['meta'].get('pages') == 3 and lp['b64'] > 100000 and lp['sw'] <= lp['iw'] + 1
+            and lp['runOk'],
+            {k: lp[k] for k in ('names', 'grp', 'fontsOk', 'runOk', 'runDd', 'runJua', 'view0', 'view1', 'detailShown', 'kick', 'guideCollapsed', 'expanded', 'dark', 'dims', 'meta', 'b64', 'screen', 'sw', 'iw')})
         pg.screenshot(path=str(HERE / 'shots' / '19-live-pen.png'))
         # 라이브 서비스워커 캐시 버전
         sw = pg.evaluate("""async () => {
@@ -244,7 +254,7 @@ def main():
           const r = await navigator.serviceWorker.ready; return r.active ? r.active.state : 'none';
         }""")
         keys = pg.evaluate("async () => await caches.keys()")
-        chk('L 라이브 SW 활성화·v15 캐시', sw == 'activated' and keys == ['korean-spelling-v15'], (sw, keys))
+        chk('L 라이브 SW 활성화·v15 캐시', sw == 'activated' and keys == ['korean-spelling-v15b'], (sw, keys))
         br.close()
 
     print('ERRS:', len(ERRS), ERRS[:5])

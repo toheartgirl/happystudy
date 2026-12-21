@@ -64,9 +64,9 @@ def main():
         }""")
         chk('O1 서비스워커 활성화(https+/happystudy/)', reg == 'activated', reg)
         keys = pg.evaluate("async () => await caches.keys()")
-        chk('O2 korean-spelling-v15 캐시만 생성', keys == ['korean-spelling-v15'], keys)
+        chk('O2 korean-spelling-v15 캐시만 생성', keys == ['korean-spelling-v15b'], keys)
         cached = pg.evaluate("""async () => {
-          const c = await caches.open('korean-spelling-v15');
+          const c = await caches.open('korean-spelling-v15b');
           const urls = (await c.keys()).map(r => new URL(r.url).pathname);
           return urls;
         }""")
@@ -101,7 +101,7 @@ def main():
         chk('O3 프리캐시 32종(index·data·webp·manifest·아이콘2·폰트25) — v15 선택 글씨체 23종 포함', all(u in cached for u in need) and len(cached) >= 32, cached)
 
         swsrc = pg.evaluate("async () => await (await fetch('/happystudy/korean-spelling/sw.js')).text()")
-        chk('O4 SW 버전 v15·구 캐시 정리 필터', "korean-spelling-v15" in swsrc and "indexOf('korean-spelling') === 0" in swsrc)
+        chk('O4 SW 버전 v15·구 캐시 정리 필터', "korean-spelling-v15b" in swsrc and "indexOf('korean-spelling') === 0" in swsrc)
 
         # 구 캐시(v13) 정리 확인: 가짜 v13 캐시를 심고 SW 재등록(activate) 유도
         pg.evaluate("""async () => {
@@ -118,7 +118,7 @@ def main():
         pg.evaluate("""async () => { const r = await navigator.serviceWorker.ready; return r.active ? r.active.state : 'none'; }""")
         pg.wait_for_timeout(500)
         after = pg.evaluate("async () => await caches.keys()")
-        chk('O5 구 캐시 v13 정리 후 v15만 남음(재설치 activate)', 'korean-spelling-v13' in before and after == ['korean-spelling-v15'], (before, after))
+        chk('O5 구 캐시 v13 정리 후 v15만 남음(재설치 activate)', 'korean-spelling-v13' in before and after == ['korean-spelling-v15b'], (before, after))
 
         # 오프라인 전환 → 새로고침
         ctx.set_offline(True)
