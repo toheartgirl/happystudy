@@ -1,0 +1,116 @@
+
+=== U1 홈 띠 · 진입 · 뒤로 ===
+PASS U1 홈 정복률 보드 띠 표시 · 문구(익힘 0/1,800 · 정복률 0% · 약점 한자 0 · A4 연습지 PDF)
+PASS U1 [급수 정복률 보드] 띠 클릭 → 보드 열림(하단 탭은 홈 강조)
+PASS U1 보드 뒤로가기 버튼 → 홈
+PASS U1 한자 탭 圖 버튼 존재(36px 이상·접근성 이름)
+PASS U1 한자 탭 圖 버튼 → 보드 열림
+PASS U1 콘솔 오류 0
+
+=== U2 빈 상태 보드 ===
+PASS U2 빈 상태: 0% 링 · 1,800자 합계 · 급수별 50/100/150/196/494/810자 · 약한 급수 없음
+PASS U2 빈 상태 안내: "아직 첫 글자를 외우기 전이에요. 8급 50자부터…" · 약점 없음 · 오늘 없음 · PDF 버튼 비활성
+PASS U2 PDF 소스 8개(약점·오늘·6개 급수) · 약점/오늘 비활성 · 급수 활성
+PASS U2 콘솔 오류 0
+
+=== U3 학습·약점 반영 ===
+PASS U3 홈 띠 문구 갱신: 익힘 10/1,800 · 정복률 0.6% · 약점 한자 3
+PASS U3 통계 일치: 익힘 10(0.6%) · 약점 한자 3 · 사자성어 1 · 약한 급수 8급
+PASS U3 8급 카드: 10% · 약한 급수·약점 2 태그 · 익힘 5 약점 2 남음 45 · 막대 폭 10%·4%
+PASS U3 7급 카드: 3% · 약점 1 · 익힘 3 약점 1 남음 97 · 약한 급수 아님
+PASS U3 3급 카드: 0%·익힘 2·남음 808 / 6급: 0%·집중 복습 10문제
+PASS U3 약점 한자 칩 3(家·南·金) · 오늘의 한자 칩 3(東·六·萬) · 개수 제목
+PASS U3 콘솔 오류 0
+
+=== U4 약한 급수 선정 ===
+PASS U4 약점이 없을 때: 8급 다 외움 → 약한 급수는 정복률 최저 6급(2%) (7급 10%)
+PASS U4 8급 카드: 100% · 다 외움 ✓ · 약한 급수 아님 / 6급 카드가 약한 급수
+PASS U4 콘솔 오류 0
+
+=== U5 약점 칩 → 카드 → 뒤로 ===
+PASS U5 약점 한자 칩 클릭 → 한자 상세 시트 열림(보드 유지)
+PASS U5 뒤로가기 → 상세 시트만 닫히고 보드 유지
+
+=== U6 급수 카드 집중 복습 ===
+PASS U6 8급(약점 2) [약점 집중 복습] → 약점 퀴즈 2문제(그 급수 약점만)·약점 띠 표시
+PASS U6 6급(약점 없음) [집중 복습] → 6급 안 외운 글자 훈음 퀴즈 10문제 · 약점 띠 없음 · 급수 칩 6급
+PASS U6 콘솔 오류 0
+
+=== U7 사자성어 약점만 ===
+PASS U7 사자성어 약점만 있으면: 약점 집중 복습은 활성 · 약점 한자 PDF는 비활성 · 안내 유지
+PASS U7 [약점 집중 복습] → 약점 허브 열림(사자성어 1개) · 약점 한자 PDF 버튼 비활성
+PASS U7 콘솔 오류 0
+
+=== U8 급수 연습지 PDF 버튼 · 시트 ===
+PASS U8 8급 카드 [연습지 PDF] → PDF 시트 열림·8급 선택·24자 미리보기·소스 8개·옵션 버튼
+PASS U9 뒤로가기 1회 → PDF 시트만 닫히고 보드 유지
+PASS U9 뒤로가기 2회 → 보드에서 홈으로
+PASS U9 시트 ✕ 닫기 → 시트 닫힘·보드 유지
+PASS U8·U9 콘솔 오류 0
+
+=== P1 약점 한자 PDF ===
+PASS P1 약점 한자 시트: 담을 한자 3자 · 미리보기 3칸
+PASS P1 다운로드: 파일명 한자아지트_쓰기연습지_<날짜>_약점한자_3자.pdf · %PDF-1.4 · %%EOF · 3쪽 이하 구조
+PASS P1 다운로드 뒤 시트 버튼 복구(다시 만들기 활성 · 연습지를 만드는 중 아님)
+PASS P1 PDF: A4 2쪽(595.28×841.89) · 쪽마다 JPEG 1240×1754 1장
+PASS P1 콘솔 오류 0
+
+=== P2 8급 24자 · P3 옵션 · P5 픽셀 검사 ===
+PASS P2 8급 24자(안 외운 글자·약점 먼저): 약점 2자 포함·외운 글자는 뒤에만 · 파일명 · 8쪽(연습 4+정답 4)
+PASS P2 PDF 8쪽 모두 A4·JPEG 1240×1754 · 쪽 번호 구조
+PASS P3 옵션: 12자 → 미리보기 12 · 책 차례(첫 글자 = 8급 첫 글자) · 30자 → 30 · 최대 30자 제한
+PASS P2·P3 콘솔 오류 0
+
+=== P5 PDF 페이지 픽셀 검사 ===
+/workspace/work/happystudy/qa/hanja-v36/verify_v36_new.py:544: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b in reg.getdata():
+/workspace/work/happystudy/qa/hanja-v36/verify_v36_new.py:551: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b in reg.getdata():
+/workspace/work/happystudy/qa/hanja-v36/verify_v36_new.py:565: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b in a1im.crop((78, 92, 1000, 155)).getdata():
+/workspace/work/happystudy/qa/hanja-v36/verify_v36_new.py:569: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  white = sum(1 for r, g, b in p1im.crop((10, 1700, 120, 1750)).getdata() if r > 248 and g > 248 and b > 248)
+PASS P5 연습 1쪽: 따라쓰기 칸에만 흐린 회색 글자(회색 화소 다수) · 옆 빈 칸엔 회색 글자 없음 · 2번째 글자도 따라쓰기 칸에 글자
+PASS P5 정답·뜻풀이 1쪽: 글자 상자 잉크 · 붉은 띠/도장 색 · 페이지 여백 흰색
+PASS P5 콘솔 오류 0
+
+=== P4 오늘의 한자 PDF ===
+PASS P4 오늘의 한자 3자 PDF: trads = 오늘 3자 · 2쪽 · 파일명 오늘의한자_3자
+PASS P4 콘솔 오류 0
+
+=== P6 약점 허브 PDF 버튼 ===
+PASS P6 약점 없을 때 허브: [약점 한자 연습지 PDF] 버튼 비활성
+PASS P6 약점 2자 있을 때: [약점 한자 연습지 PDF] 활성 · 안내 문구
+PASS P6 [약점 한자 연습지 PDF] → 약점 시트(약점 목록 유지) · 글자 家·學
+PASS P6 뒤로가기 → PDF 시트만 닫히고 약점 허브 유지
+PASS P6 콘솔 오류 0
+
+=== P7 오프라인 SW 캐시에서 보드·PDF ===
+PASS P7 SW 프리캐시 49건(필순 자료 포함)·v36 캐시 완료
+PASS P7 오프라인 재접속: v36 화면 · 홈 보드 띠 존재 · 필순 자료 아직 미로드(지연 로드)
+PASS P7 오프라인에서 약점 2자 PDF 생성·다운로드 성공(필순 자료 캐시 로드 · 2쪽 · %PDF)
+PASS P7 오프라인 콘솔 오류 0
+
+=== P8 엣지 · P9 844×390 시트 ===
+PASS P8 빈 상태에서 openPdfSheet("weak") → 8급으로 대체 · 약점/오늘 비활성 · 24자
+PASS P8 3급 30자 PDF 빌드: 3급만 30자 · 10쪽 내외(연습 5 + 정답 5) · 5MB 미만 · 1%PDF
+PASS P9 844×390 보드 가로 넘침 0
+PASS P9 844×390 PDF 시트 가로 넘침 0 · 화면 안에 들어옴
+PASS P9 콘솔 오류 0
+
+=== L1 390×844 홈·보드·시트 ===
+PASS L1 390×844 홈(약점 띠 + 정복률 띠): 가로 넘침 0 · 더보기 4버튼이 탭바 위에 모두 보임 · 정복률 띠 폭 정상
+PASS L1 390×844 보드: 가로 넘침 0 · 급수 카드 6 · 약점·오늘 칩
+PASS L1 390×844 PDF 시트: 가로 넘침 0 · 화면 안에 들어옴
+PASS L1 콘솔 오류 0
+
+=== L2 844×390 ===
+PASS L2 844×390 보드: 가로 넘침 0
+PASS L2 844×390 PDF 시트: 가로 넘침 0
+PASS L2 콘솔 오류 0
+
+=== L3 공개본 🧪 0 · v36 ===
+PASS L3 공개 PWA v36 · 🧪 테스트 리모컨 0 · 1,800자·deep 1,800·쌍둥이 54 보존 · 보드/PDF API 존재
+PASS L3 콘솔 오류 0
+
+=== 70/70 PASS · console errors 0 ===

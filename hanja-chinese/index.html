@@ -2212,6 +2212,124 @@ body.entered #app{animation:appIn .5s ease both}
 .wrprompt .wtwin{margin-top:8px;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 11px;border-radius:9px;
   border:1px solid rgba(40,110,160,.32);background:rgba(60,140,190,.10);font-size:11.5px;font-weight:700;color:#1F4E6B}
 .src-lic pre{margin:6px 0 0;padding:9px 10px;max-height:180px;overflow:auto;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:9.5px;line-height:1.5;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+/* ================= v36 — 급수 정복률 보드 · A4 한자 쓰기 연습지 PDF ================= */
+.hv-board{position:relative;z-index:4;display:flex;align-items:center;gap:9px;width:100%;margin:8px 0 0;padding:9px 11px;
+  border-radius:16px;text-align:left;font-family:var(--sans);color:#0F3524;
+  background:linear-gradient(150deg,rgba(244,255,246,.96),rgba(210,242,222,.94));
+  border:1px solid rgba(63,107,87,.35);box-shadow:0 4px 0 rgba(80,140,110,.35),0 10px 20px rgba(10,40,25,.18)}
+.hv-board:active{transform:translateY(2px)}
+.hv-board .hb-ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:17px;
+  background:linear-gradient(180deg,#5FD39A,#288D62);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.hv-board .hb-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.hv-board b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#14432B;line-height:1.2}
+.hv-board i{font-style:normal;font-size:10px;line-height:1.4;color:#3F6B57;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv-board .hb-go{flex:none;font-size:18px;line-height:1;color:#2E7A56}
+#hBoard{font-family:var(--hanja);font-size:17px;color:var(--jade)}
+/* ---------- 급수 정복률 보드 ---------- */
+.bdwrap{display:flex;flex-direction:column;gap:10px;padding:0 14px 30px}
+.bd-hero{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:var(--shadow)}
+.bd-ring{position:relative;width:92px;height:92px;flex:none}
+.bd-ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.bd-ring circle{fill:none;stroke-width:9}
+.bd-ring .bg{stroke:var(--line-2)}
+.bd-ring .fg{stroke:var(--jade);stroke-linecap:round}
+.bd-ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.bd-ring .num b{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.bd-ring .num i{font-style:normal;font-size:8.5px;font-weight:700;color:var(--ink-3);margin-top:4px}
+.bd-hx{flex:1;min-width:0}
+.bd-hx b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.bd-hx b em{font-style:normal;color:var(--jade);font-family:var(--serif);font-size:17px}
+.bd-hx p{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.bd-hx p b{display:inline;font-size:inherit;font-weight:800;color:var(--joo-ink)}
+.bd-sums{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.bd-sums span{font-size:10px;font-weight:750;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);white-space:nowrap}
+.bd-sums span.wk{color:var(--joo-ink);border-color:rgba(178,58,44,.3);background:var(--joo-soft)}
+.bd-sums span.st{color:var(--gold);border-color:rgba(154,122,46,.3);background:rgba(154,122,46,.08)}
+.bd-glist{display:flex;flex-direction:column;gap:8px}
+.bd-gcard{padding:10px 12px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.bd-gcard.weak{border-color:rgba(178,58,44,.42);background:linear-gradient(160deg,var(--joo-soft),var(--card))}
+.bd-gtop{display:flex;align-items:center;gap:6px;min-width:0}
+.bd-gname{flex:none;font-family:'Jua',var(--sans);font-weight:400;font-size:17px;color:var(--ink);letter-spacing:-.01em;line-height:1.1}
+.bd-gpct{flex:none;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--jade);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bd-gcard.weak .bd-gpct{color:var(--joo-ink)}
+.bd-gtag{flex:none;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;border:1px solid rgba(178,58,44,.3);background:var(--joo-soft);color:var(--joo-ink);white-space:nowrap}
+.bd-gtag.ok{color:var(--jade);border-color:rgba(63,107,87,.3);background:var(--jade-soft)}
+.bd-gcnt{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bd-bar{display:flex;height:9px;margin-top:8px;border-radius:999px;overflow:hidden;background:var(--line-2)}
+.bd-bar i{display:block;height:100%}
+.bd-bar .lr{background:linear-gradient(90deg,#63B98F,#3F8F6A)}
+.bd-bar .wk{background:linear-gradient(90deg,#E0705D,#C94A36)}
+.bd-gsub{display:flex;gap:9px;margin-top:6px;font-size:10px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bd-gsub .lr{color:var(--jade)}
+.bd-gsub .wk{color:var(--joo-ink)}
+.bd-gacts{display:flex;gap:6px;margin-top:8px}
+.bd-gacts button{flex:1 1 0;min-width:0;min-height:38px;padding:6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);
+  font-size:11.5px;font-weight:750;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
+.bd-gacts button.q{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bd-gacts button.p{color:var(--jade);border-color:rgba(63,107,87,.35);background:var(--jade-soft)}
+.bd-card{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.bd-card.wk{border-color:rgba(178,58,44,.35);background:linear-gradient(160deg,var(--joo-soft),var(--card))}
+.bd-card > b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.bd-card > p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.bd-card > p b{font-weight:800;color:var(--ink)}
+.bd-wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bd-wchips button{display:flex;align-items:center;gap:5px;min-height:42px;padding:4px 9px 4px 7px;border-radius:11px;border:1px solid var(--line);background:var(--paper);text-align:left}
+.bd-wchips button b{font-family:var(--hanja);font-size:21px;font-weight:500;color:var(--ink);line-height:1}
+.bd-wchips button i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--joo-ink);line-height:1.25;display:flex;flex-direction:column;white-space:nowrap}
+.bd-wchips button i em{font-style:normal;font-size:8.5px;font-weight:600;color:var(--ink-3)}
+.bd-acts{display:flex;gap:6px;margin-top:10px}
+.bd-acts button{flex:1 1 0;min-width:0;min-height:42px;padding:6px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.bd-acts button.pri{background:linear-gradient(180deg,#FF9B62,#E14B25);border-color:#C13F1E;color:#fff}
+.bd-acts button.pdf{color:var(--jade);border-color:rgba(63,107,87,.35);background:var(--jade-soft)}
+.bd-acts button:disabled{opacity:.45}
+.bd-pdfsrc{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bd-pdfsrc button{min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:11px;font-weight:750;color:var(--ink-2)}
+.bd-pdfsrc button:disabled{opacity:.45}
+.bd-pdfsrc button.g{color:var(--jade);border-color:rgba(63,107,87,.3);background:var(--jade-soft)}
+/* ---------- A4 한자 쓰기 연습지 PDF 시트 ---------- */
+#pdfWrap{position:fixed;inset:0;z-index:135;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+#pdfWrap.on{visibility:visible}
+#pdfWrap .veil{position:absolute;inset:0;background:rgba(28,20,12,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease}
+#pdfWrap.on .veil{opacity:1}
+#pdfSheet{position:relative;width:100%;max-width:520px;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  box-shadow:0 -18px 40px -20px rgba(20,12,4,.6);padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.25,1)}
+#pdfWrap.on #pdfSheet{transform:translateY(0)}
+.pdf-src{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.pdf-src button{min-height:38px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:750;color:var(--ink-2)}
+.pdf-src button[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.pdf-src button:disabled{opacity:.4}
+.pdf-row{display:flex;align-items:center;gap:6px;margin:6px 0 0;flex-wrap:wrap}
+.pdf-row .lab{font-size:11px;font-weight:800;color:var(--ink-3);flex:none}
+.pdf-row .pdf-opts{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.pdf-row .pdf-opts button{min-height:34px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.pdf-row .pdf-opts button[aria-pressed="true"]{border-color:var(--joo);background:var(--joo-soft);color:var(--joo-ink)}
+.pdf-prev{margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.pdf-prev .pt{font-size:11px;font-weight:750;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.pdf-prev .pt b{color:var(--jade);font-weight:800}
+.pdf-glyphs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pdf-glyphs span{width:38px;height:38px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);display:grid;place-items:center;font-family:var(--hanja);font-size:21px;color:var(--ink)}
+.pdf-glyphs span.wk{border-color:rgba(178,58,44,.4);color:var(--joo-ink);background:var(--joo-soft)}
+.pdf-glyphs span.ck{border-color:rgba(63,107,87,.35);color:var(--jade);background:var(--jade-soft)}
+.pdf-glyphs span.pgempty{width:auto;padding:0 9px;font-family:var(--sans);font-size:11px;color:var(--ink-3)}
+.pdf-go{width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid var(--jade);background:linear-gradient(180deg,#4C9878,#2F7256);color:#F4FFF9;font-size:14px;font-weight:800}
+.pdf-go:disabled{opacity:.5}
+.pdf-note{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+/* v36 — 홈에 정복률 보드 띠가 더해져도 390×844·짧은 화면에서 홈 로비가 한 화면에 들어오게 장면 높이를 줄인다 */
+@media (min-height:741px){ .hv-stage{min-height:108px} }
+@media (max-height:740px) and (min-height:681px){ .hv-stage{min-height:62px} .hv-board{margin-top:6px;padding:7px 10px} }
+@media (max-height:680px){
+  .hv-stage{min-height:18px}
+  .hv-weak{margin-top:5px;padding:6px 9px}
+  .hv-weak .hw-ic{width:28px;height:28px;font-size:14px}
+  .hv-weak i{font-size:9px}
+  .hv-board{margin-top:5px;padding:6px 9px}
+  .hv-board .hb-ic{width:28px;height:28px;font-size:14px}
+  .hv-board b{font-size:12px}
+  .hv-board i{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -2289,6 +2407,13 @@ body.entered #app{animation:appIn .5s ease both}
           <span class="hw-go" aria-hidden="true">›</span>
         </button>
 
+        <!-- v36 — 급수 정복률 보드 · A4 연습지 PDF 입구 -->
+        <button class="hv-board" id="homeBoard" type="button" data-go="board" aria-label="급수 정복률 보드 — 급수별 학습·약점 현황과 A4 한자 쓰기 연습지 PDF">
+          <span class="hb-ic" aria-hidden="true">📊</span>
+          <span class="hb-tx"><b>급수 정복률 보드</b><i id="homeBoardSub">익힘 0/1,800 · 정복률 0% · A4 연습지 PDF</i></span>
+          <span class="hb-go" aria-hidden="true">›</span>
+        </button>
+
         <div class="hv-stage" aria-hidden="true"></div>
 
         <div class="hv-sec">
@@ -2343,6 +2468,7 @@ body.entered #app{animation:appIn .5s ease both}
           <h2>한자 1,800자</h2>
           <p id="hStat">교육용 기초한자 · 익힌 0자</p>
         </div>
+        <button class="starfilter" id="hBoard" type="button" aria-label="급수 정복률 보드 열기">圖</button>
         <button class="starfilter" id="hStar" aria-pressed="false" aria-label="즐겨찾기만 보기">★</button>
       </div>
 
@@ -2701,6 +2827,19 @@ body.entered #app{animation:appIn .5s ease both}
       <div class="plist" id="pList"></div>
     </section>
 
+    <!-- ========== 6-B. 급수 정복률 보드 (v36) ========== -->
+    <section class="page" id="page-board" aria-label="급수 정복률 보드">
+      <div class="tabhead">
+        <button class="backbtn" id="boardBack" type="button" aria-label="홈으로">‹</button>
+        <span class="seal" aria-hidden="true">圖</span>
+        <div class="thtext">
+          <h2>급수 정복률 보드</h2>
+          <p id="bdStat">1,800자 중 익힌 0자 · 약점 한자 0개</p>
+        </div>
+      </div>
+      <div id="bdBody"></div>
+    </section>
+
   </main>
 
   <nav id="tabs" role="tablist" aria-label="화면 선택">
@@ -2777,6 +2916,15 @@ body.entered #app{animation:appIn .5s ease both}
   <div id="twinSheet" role="dialog" aria-modal="true" aria-label="헷갈리는 한자 비교">
     <div class="grip"></div>
     <div id="twinBody"></div>
+  </div>
+</div>
+
+<!-- v36 — A4 한자 쓰기·복습지 PDF 시트 -->
+<div id="pdfWrap" aria-hidden="true">
+  <div class="veil" data-pdfclose="1"></div>
+  <div id="pdfSheet" role="dialog" aria-modal="true" aria-label="A4 한자 쓰기 연습지 PDF">
+    <div class="grip"></div>
+    <div id="pdfBody"></div>
   </div>
 </div>
 
@@ -3168,7 +3316,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v35';
+const APP_VERSION = 'v36';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -3633,7 +3781,7 @@ const St = { tab: 'home', grade: ALL, cat: ALL, starOnly: false, same: 'all', q:
 
 /* ================= 탭 ================= */
 /* 당시·교과서·부수 화면은 홈에서 들어가는 하위 화면 — 탭은 홈이 켜진 채로 둔다 */
-const TAB_OF = { poem: 'home', textbook: 'home', rady: 'home', hsk: 'hanja' };
+const TAB_OF = { poem: 'home', textbook: 'home', rady: 'home', hsk: 'hanja', board: 'home' };
 function setTab(name){
   St.tab = name;
   const onTab = TAB_OF[name] || name;
@@ -3651,6 +3799,7 @@ function setTab(name){
   if (name === 'textbook') renderTerms();
   if (name === 'hsk') renderHsk();
   if (name === 'rady') renderRady();
+  if (name === 'board') renderBoard();
   if (name === 'train') renderTrainPage();
   __navSync();
 }
@@ -3911,6 +4060,8 @@ function renderHome(){
   $('#homeStreak').textContent = streakInfo().n;
   renderMission();
   renderWeakEntryPoints();
+  const bsub = $('#homeBoardSub');
+  if (bsub) bsub.textContent = boardStripText();
   const b = bestRaceMs();
   $('#homeRace').textContent = b ? fmtMs(b) : '—';
 }
@@ -3932,7 +4083,7 @@ function goHomeDest(go){
   }
   setTab(go);
 }
-['#homeModes', '#homeMore', '#homeExam', '#homeWrite'].forEach((sel) => {  const box = $(sel);
+['#homeModes', '#homeMore', '#homeExam', '#homeWrite', '#homeBoard'].forEach((sel) => {  const box = $(sel);
   if (!box) return;
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -3942,6 +4093,8 @@ function goHomeDest(go){
 const homeSrcBtn = $('#homeSrc');
 if (homeSrcBtn) homeSrcBtn.addEventListener('click', () => openSrc());
 $('#poemBack').addEventListener('click', () => setTab('home'));
+const hBoardBtn = $('#hBoard');
+if (hBoardBtn) hBoardBtn.addEventListener('click', () => setTab('board'));
 
 /* ================= 첫 화면 (Tier 1) ================= */
 const titleEl = $('#titleScreen');
@@ -4990,7 +5143,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v35 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v36 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -10441,6 +10594,7 @@ function renderWeakReview(){
         '<div class="wkacts">' +
           '<button type="button" class="pri" id="wkQuiz"' + (list.length ? '' : ' disabled') + '>🔥 약점 퀴즈 풀기<em>' + (list.length ? '뜻·음 퀴즈 ' + Math.min(10, list.length) + '문제 · 맞히면 목록에서 지워져요' : '모은 약점이 없어요') + '</em></button>' +
           '<button type="button" id="wkWrite"' + (han.length ? '' : ' disabled') + '>✍️ 약점 한자 따라 쓰기<em>' + (han.length ? '필순 연계 · 한자 ' + han.length + '자' : '따라 쓸 약점 한자가 없어요') + '</em></button>' +
+          '<button type="button" id="wkPdf"' + (han.length ? '' : ' disabled') + '>🖨️ 약점 한자 연습지 PDF<em>' + (han.length ? 'A4 따라쓰기 연습지 · 한자 ' + han.length + '자' : '따라 쓸 약점 한자가 없어요') + '</em></button>' +
         '</div>' +
       '</div>' +
       (all.length
@@ -10457,6 +10611,8 @@ function renderWeakReview(){
   if (quizBtn) quizBtn.addEventListener('click', () => startWeakQuiz(list));
   const writeBtn = $('#wkWrite');
   if (writeBtn) writeBtn.addEventListener('click', () => startWeakWrite(han.map((x) => x.src)));
+  const pdfBtn = $('#wkPdf');
+  if (pdfBtn) pdfBtn.addEventListener('click', () => openPdfSheet('weak'));
   $$('#trBody [data-wkf]').forEach((b) => b.addEventListener('click', () => { WK.filter = b.dataset.wkf; renderWeakReview(); }));
   $$('#trBody [data-wktwin]').forEach((b) => b.addEventListener('click', () => openTwinSheet(b.dataset.wktwin)));
   $$('#trBody [data-wkwrite]').forEach((b) => b.addEventListener('click', () => startWeakWrite([b.dataset.wkwrite])));
@@ -10479,9 +10635,640 @@ function startWeakQuiz(list){
   startRound(picked.map(weakKeyOf), { weak: true });
 }
 
+/* ================= v36 — 급수 정복률 보드 · A4 한자 쓰기 연습지 PDF ================= */
+const BOARD_GRADES = GRADES.filter((g) => g !== ALL);
+const HP_MAX = 30;
+
+function boardWeakMap(){
+  const m = {};
+  weakItems().forEach((w) => { if (w.kind === 'hanja' && w.src && !m[w.src]) m[w.src] = w; });
+  return m;
+}
+function boardGradeStats(){
+  const wm = boardWeakMap();
+  const grades = BOARD_GRADES.map((g) => {
+    const pool = HANJA.filter((h) => h.grade === g);
+    const learned = pool.filter((h) => isLearned(h.trad)).length;
+    const weakH = pool.filter((h) => wm[h.trad]);
+    const weakUn = weakH.filter((h) => !isLearned(h.trad)).length;
+    const star = pool.filter((h) => isStarred(h.trad)).length;
+    return { grade: g, total: pool.length, learned: learned, unlearned: pool.length - learned,
+      weak: weakH.length, weakUnlearned: weakUn, weakTrads: weakH.map((h) => h.trad), star: star,
+      pct: pool.length ? Math.round(learned / pool.length * 100) : 0,
+      pctF: pool.length ? Math.round(learned / pool.length * 1000) / 10 : 0 };
+  });
+  const tot = grades.reduce((a, x) => a + x.total, 0);
+  const lrn = grades.reduce((a, x) => a + x.learned, 0);
+  const wk = grades.reduce((a, x) => a + x.weak, 0);
+  /* 약한 급수 — 약점이 있는 급수 가운데 약점이 가장 많은 급수(동률이면 정복률이 낮은 쪽),
+     약점이 없으면 공부를 시작했지만 아직 다 못 외운 급수 가운데 정복률이 가장 낮은 급수 */
+  let weakGrade = '';
+  const withWeak = grades.filter((x) => x.weak > 0);
+  if (withWeak.length){
+    withWeak.sort((a, b) => (b.weak - a.weak) || (a.pctF - b.pctF));
+    weakGrade = withWeak[0].grade;
+  } else {
+    const started = grades.filter((x) => x.learned > 0 && x.unlearned > 0);
+    if (started.length){ started.sort((a, b) => (a.pctF - b.pctF)); weakGrade = started[0].grade; }
+  }
+  const wi = weakItems();
+  return { total: tot, learned: lrn, weak: wk, weakSaved: weakSavedList().length, star: starCount(),
+    pct: tot ? Math.round(lrn / tot * 100) : 0, pctF: tot ? Math.round(lrn / tot * 1000) / 10 : 0, grades: grades, weakGrade: weakGrade,
+    weakHanja: wi.filter((w) => w.kind === 'hanja'), weakIdiom: wi.filter((w) => w.kind === 'idiom'),
+    today: dailyList().map((t) => HANJA.find((h) => h.trad === t)).filter(Boolean) };
+}
+function hpPctText(p){ return (p > 0 && p < 1) ? p.toFixed(1) : String(Math.round(p)); }
+function boardStripText(s){
+  s = s || boardGradeStats();
+  return '익힘 ' + s.learned + '/1,800 · 정복률 ' + hpPctText(s.pctF) + '% · 약점 한자 ' + s.weakHanja.length + ' · A4 연습지 PDF';
+}
+function renderBoard(){
+  const body = document.getElementById('bdBody');
+  if (!body) return;
+  const s = boardGradeStats();
+  const stat = document.getElementById('bdStat');
+  if (stat) stat.textContent = '1,800자 중 익힌 ' + s.learned + '자 · 약점 한자 ' + s.weakHanja.length + '개';
+  const C = 2 * Math.PI * 38;
+  const off = C * (1 - s.pctF / 100);
+  const todayN = s.today.length;
+  const wHan = s.weakHanja, wIdi = s.weakIdiom;
+  let html = '<div class="bdwrap">';
+  html += '<div class="bd-hero">' +
+    '<div class="bd-ring" aria-hidden="true"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="38"></circle>' +
+      '<circle class="fg" cx="46" cy="46" r="38" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"></circle></svg>' +
+      '<span class="num"><b>' + hpPctText(s.pctF) + '%</b><i>전체 정복률</i></span></div>' +
+    '<div class="bd-hx"><b>1,800자 중 <em>' + s.learned + '자</em> 익혔어요</b>' +
+      '<p>' + (s.weakGrade
+        ? '지금 가장 약한 급수는 <b>' + esc(s.weakGrade) + '</b>이에요. 그 급수를 집중 복습하거나 약점 한자로 연습지를 만들어 보세요.'
+        : (s.learned === 0 ? '아직 첫 글자를 외우기 전이에요. <b>8급</b> 50자부터 차근차근 시작해 보세요.'
+          : '8~3급 1,800자를 모두 익혔어요! 약점 한자로 복습 연습지를 만들어 마무리해요.')) + '</p>' +
+      '<div class="bd-sums"><span class="wk">약점 한자 ' + wHan.length + ' · 사자성어 ' + wIdi.length + '</span>' +
+        '<span class="st">★ 즐겨찾기 ' + s.star + '</span><span>오늘의 한자 ' + todayN + '/5</span></div>' +
+    '</div></div>';
+
+  html += '<div class="sech"><h3>급수별 정복률</h3><span class="line"></span><span class="hint">약한 급수부터 채워요</span></div><div class="bd-glist">';
+  s.grades.forEach((g) => {
+    const isWk = g.grade === s.weakGrade;
+    const lr = g.total ? (g.learned / g.total * 100) : 0;
+    const wkp = g.total ? (g.weakUnlearned / g.total * 100) : 0;
+    const focusN = Math.min(10, g.weak || g.unlearned || g.total);
+    html += '<div class="bd-gcard' + (isWk ? ' weak' : '') + '" data-bgrade="' + esc(g.grade) + '">' +
+      '<div class="bd-gtop"><b class="bd-gname">' + esc(g.grade) + '</b><span class="bd-gpct">' + hpPctText(g.pctF) + '%</span>' +
+        (isWk ? '<span class="bd-gtag">약한 급수</span>' : '') +
+        (g.weak ? '<span class="bd-gtag">약점 ' + g.weak + '</span>' : '') +
+        (g.unlearned === 0 && !g.weak ? '<span class="bd-gtag ok">다 외움 ✓</span>' : '') +
+        '<span class="bd-gcnt">' + g.total + '자</span></div>' +
+      '<div class="bd-bar" aria-hidden="true"><i class="lr" style="width:' + lr.toFixed(2) + '%"></i><i class="wk" style="width:' + wkp.toFixed(2) + '%"></i></div>' +
+      '<div class="bd-gsub"><span class="lr">익힘 ' + g.learned + '</span><span class="wk">약점 ' + g.weak + '</span><span>남음 ' + g.unlearned + '</span></div>' +
+      '<div class="bd-gacts">' +
+        '<button type="button" class="q" data-bdquiz="' + esc(g.grade) + '">' + (g.weak ? '🔥 약점 집중 복습' : '🔥 집중 복습') + ' · ' + focusN + '문제</button>' +
+        '<button type="button" class="p" data-bdpdf="' + esc(g.grade) + '">🖨️ 연습지 PDF</button>' +
+      '</div></div>';
+  });
+  html += '</div>';
+
+  html += '<div class="sech"><h3>약점 한자 한눈에</h3><span class="line"></span><span class="hint">오답노트 · 다시 볼래요 합산</span></div>';
+  html += '<div class="bd-card wk"><b>' + ((wHan.length || wIdi.length) ? '약점 한자 ' + wHan.length + '자 · 사자성어 ' + wIdi.length + '개' : '아직 약점 한자가 없어요') + '</b>';
+  if (wHan.length){
+    html += '<p>틀리거나 ‘다시 볼래요’ · ‘조금 헷갈렸어요’로 모인 한자예요. 글자를 누르면 카드가 열리고, 바로 약점 집중 복습이나 연습지 PDF로 이어져요.</p>';
+    html += '<div class="bd-wchips">' + wHan.slice(0, 40).map((w) => {
+      const h = HANJA.find((x) => x.trad === w.src); if (!h) return '';
+      return '<button type="button" data-bdweak="' + esc(h.trad) + '" aria-label="' + esc(h.trad + ' ' + hunEum(h) + ' 카드 열기') + '"><b>' + esc(h.trad) + '</b><i>' + esc(hunEum(h)) + '<em>' + esc(h.grade) + '</em></i></button>';
+    }).join('') + '</div>';
+  } else if (wIdi.length){
+    html += '<p>사자성어 약점 ' + wIdi.length + '개가 있어요. 한자 약점은 퀴즈에서 틀리거나, 플래시카드 ‘다시 볼래요’ · 따라 쓰기 ‘조금 헷갈렸어요’로 표시하면 여기에 모여요.</p>';
+  } else {
+    html += '<p>퀴즈에서 틀리거나, 플래시카드 ‘다시 볼래요’ · 따라 쓰기 ‘조금 헷갈렸어요’로 표시하면 여기에 모여요.</p>';
+  }
+  html += '<div class="bd-acts">' +
+    '<button type="button" class="pri" data-bdweakquiz="1"' + ((wHan.length || wIdi.length) ? '' : ' disabled') + '>🔥 약점 집중 복습</button>' +
+    '<button type="button" class="pdf" data-bdpdf="weak"' + (wHan.length ? '' : ' disabled') + '>🖨️ 약점 한자 연습지 PDF</button>' +
+  '</div></div>';
+
+  html += '<div class="sech"><h3>오늘의 한자</h3><span class="line"></span><span class="hint">' + todayN + '/5 · 오늘의 5자</span></div>';
+  html += '<div class="bd-card"><b>' + (todayN ? '오늘 만난 한자 ' + todayN + '자' : '오늘의 5자를 아직 시작하지 않았어요') + '</b>';
+  if (todayN){
+    html += '<div class="bd-wchips">' + s.today.map((h) =>
+      '<button type="button" data-bdweak="' + esc(h.trad) + '" aria-label="' + esc(h.trad + ' ' + hunEum(h) + ' 카드 열기') + '"><b>' + esc(h.trad) + '</b><i>' + esc(hunEum(h)) + '<em>' + esc(h.grade) + '</em></i></button>').join('') + '</div>' +
+      '<div class="bd-acts"><button type="button" class="pdf" data-bdpdf="today">🖨️ 오늘의 한자 연습지 PDF</button></div>';
+  } else {
+    html += '<p>홈의 <b>오늘의 5자</b>를 시작하면 오늘 만난 글자로 연습지를 만들 수 있어요.</p>' +
+      '<div class="bd-acts"><button type="button" data-bdtoday="1">오늘의 5자 시작하기</button>' +
+      '<button type="button" class="pdf" data-bdpdf="today" disabled>🖨️ 오늘의 한자 연습지 PDF</button></div>';
+  }
+  html += '</div>';
+
+  html += '<div class="sech"><h3>A4 한자 쓰기 연습지 PDF</h3><span class="line"></span><span class="hint">오프라인 · 순수 JS</span></div>' +
+    '<div class="bd-card"><b>🖨️ 흐린 글자를 따라 쓰는 A4 연습지 + 정답·뜻풀이</b>' +
+    '<p>글자를 고르면 <b>훈·음·획수·부수·자원 요약</b>과 <b>흐린 회색 따라쓰기 칸(田자 격자)</b>이 든 연습지, 그리고 정답·뜻풀이 페이지를 PDF로 만들어요. 한 번에 최대 30자까지 담고 인터넷 없이 이 기기에서 바로 만들어요.</p>' +
+    '<div class="bd-pdfsrc">' +
+      '<button type="button" data-bdpdf="weak"' + (wHan.length ? '' : ' disabled') + '>🔥 약점 한자 (' + wHan.length + ')</button>' +
+      '<button type="button" data-bdpdf="today"' + (todayN ? '' : ' disabled') + '>☀️ 오늘의 한자 (' + todayN + ')</button>' +
+      s.grades.map((g) => '<button type="button" class="g" data-bdpdf="' + esc(g.grade) + '">' + esc(g.grade) + ' (' + g.total + ')</button>').join('') +
+    '</div></div>';
+  html += '</div>';
+  body.innerHTML = html;
+}
+function startBoardQuiz(g){
+  const pool = HANJA.filter((h) => h.grade === g);
+  const weakH = weakItems().filter((w) => w.kind === 'hanja' && pool.some((h) => h.trad === w.src));
+  if (weakH.length){ startWeakQuiz(weakH); return; }
+  const un = pool.filter((h) => !isLearned(h.trad));
+  const pick = shuffled(un.length ? un : pool).slice(0, 10);
+  if (!pick.length){ toast('이 급수에는 낼 문제가 없어요.'); return; }
+  trClose(); sheetClose(); closeTwinSheet(); closePdfSheet();
+  Q.mode = 'hun';
+  selectMode('hun');
+  Q.grade = g;
+  renderQChips();
+  startRound(pick.map((h) => 'h::' + h.trad + '::hun'));
+}
+(function bindBoard(){
+  const body = document.getElementById('bdBody');
+  if (!body) return;
+  body.addEventListener('click', (e) => {
+    const quiz = e.target.closest('[data-bdquiz]');
+    if (quiz){ startBoardQuiz(quiz.dataset.bdquiz); return; }
+    const pdf = e.target.closest('[data-bdpdf]');
+    if (pdf && !pdf.disabled){ openPdfSheet(pdf.dataset.bdpdf); return; }
+    const wk = e.target.closest('[data-bdweak]');
+    if (wk){ openHanja(wk.dataset.bdweak); return; }
+    const wq = e.target.closest('[data-bdweakquiz]');
+    if (wq && !wq.disabled){ trOpen('weak'); return; }
+    const td = e.target.closest('[data-bdtoday]');
+    if (td){ startDaily(); return; }
+  });
+  const back = document.getElementById('boardBack');
+  if (back) back.addEventListener('click', () => setTab('home'));
+})();
+
+/* ---------- A4 한자 쓰기·복습지 PDF (순수 JS — 캔버스 렌더 + 자체 PDF 조립) ---------- */
+const HPF = { src: '8급', order: 'smart', count: 24, last: null };
+function pdfSrcLabel(src){
+  if (src === 'weak') return '약점 한자';
+  if (src === 'today') return '오늘의 한자';
+  return src;
+}
+function pdfPick(src, order, count){
+  const wm = boardWeakMap();
+  if (src === 'weak'){
+    return weakItems().filter((w) => w.kind === 'hanja').map((w) => HANJA.find((h) => h.trad === w.src)).filter(Boolean).slice(0, HP_MAX);
+  }
+  if (src === 'today'){
+    return dailyList().map((t) => HANJA.find((h) => h.trad === t)).filter(Boolean).slice(0, HP_MAX);
+  }
+  const pool = HANJA.filter((h) => h.grade === src);
+  let list = pool.slice();
+  if (order !== 'book'){
+    const rank = (h) => (wm[h.trad] ? 0 : (isLearned(h.trad) ? 2 : 1));
+    list = pool.map((h, i) => ({ h: h, i: i }))
+      .sort((a, b) => (rank(a.h) - rank(b.h)) || (a.i - b.i)).map((x) => x.h);
+  }
+  const n = Math.min(Math.max(1, count || 24), HP_MAX);
+  return list.slice(0, n);
+}
+function pdfPlan(src, order, count){
+  const list = pdfPick(src, order, count);
+  let title, sub;
+  if (src === 'weak'){ title = '약점 한자 복습 연습지'; sub = '약점 한자 ' + list.length + '자 · 틀리거나 헷갈렸던 글자'; }
+  else if (src === 'today'){ title = '오늘의 한자 쓰기 연습지'; sub = '오늘 만난 한자 ' + list.length + '자'; }
+  else { title = src + ' 한자 쓰기 연습지'; sub = src + ' ' + (order === 'book' ? '책 차례대로 ' : '안 외운 글자·약점부터 ') + list.length + '자'; }
+  return { title: title, sub: sub, howto: '① 흐린 글자를 따라 쓰고 ② 옆 빈 칸에 혼자 써 보세요.', src: src, order: order, count: count };
+}
+function pdfSrcOk(src){
+  if (src === 'weak') return boardGradeStats().weakHanja.length > 0;
+  if (src === 'today') return dailyList().length > 0;
+  return BOARD_GRADES.indexOf(src) >= 0;
+}
+function renderPdfSheet(){
+  const body = document.getElementById('pdfBody');
+  if (!body) return;
+  const s = boardGradeStats();
+  const weakN = s.weakHanja.length, todayN = s.today.length;
+  if (!pdfSrcOk(HPF.src)) HPF.src = (weakN ? 'weak' : (todayN ? 'today' : '8급'));
+  const list = pdfPick(HPF.src, HPF.order, HPF.count);
+  const isGrade = BOARD_GRADES.indexOf(HPF.src) >= 0;
+  const wm = boardWeakMap();
+  const glyphs = list.map((h) => '<span class="' + (wm[h.trad] ? 'wk' : (isLearned(h.trad) ? 'ck' : '')) + '" title="' + esc(hunEum(h)) + '">' + esc(h.trad) + '</span>').join('');
+  body.innerHTML =
+    '<div class="twin-top"><b>🖨️ A4 한자 쓰기 연습지 PDF</b><button type="button" class="x" data-pdfclose="1" aria-label="닫기">✕</button></div>' +
+    '<p class="twin-lead">고른 글자로 <b>A4 연습지</b>(흐린 회색 글자를 따라 쓰는 田자 격자 칸)와 <b>정답·뜻풀이</b> 페이지를 인터넷 없이 바로 PDF로 만들어요.</p>' +
+    '<div class="pdf-src" role="group" aria-label="연습지 글자 고르기">' +
+      '<button type="button" data-pdfsrc="weak"' + (weakN ? '' : ' disabled') + ' aria-pressed="' + (HPF.src === 'weak') + '">🔥 약점 한자 ' + weakN + '</button>' +
+      '<button type="button" data-pdfsrc="today"' + (todayN ? '' : ' disabled') + ' aria-pressed="' + (HPF.src === 'today') + '">☀️ 오늘의 한자 ' + todayN + '</button>' +
+      BOARD_GRADES.map((g) => { const gg = s.grades.find((x) => x.grade === g); return '<button type="button" data-pdfsrc="' + esc(g) + '" aria-pressed="' + (HPF.src === g) + '">' + esc(g) + ' ' + (gg ? gg.total : 0) + '</button>'; }).join('') +
+    '</div>' +
+    (isGrade
+      ? '<div class="pdf-row"><span class="lab">순서</span><div class="pdf-opts" role="group" aria-label="글자 순서">' +
+          '<button type="button" data-pdforder="smart" aria-pressed="' + (HPF.order !== 'book') + '">안 외운 글자·약점 먼저</button>' +
+          '<button type="button" data-pdforder="book" aria-pressed="' + (HPF.order === 'book') + '">책 차례대로</button></div></div>' +
+        '<div class="pdf-row"><span class="lab">글자 수</span><div class="pdf-opts" role="group" aria-label="글자 수">' +
+          [12, 24, 30].map((n) => '<button type="button" data-pdfcount="' + n + '" aria-pressed="' + (HPF.count === n) + '">' + n + '자</button>').join('') +
+        '</div></div>'
+      : '') +
+    '<div class="pdf-prev"><div class="pt">담을 한자 <b>' + list.length + '자</b> · ' + esc(pdfSrcLabel(HPF.src)) +
+      (isGrade ? ' · ' + (HPF.order === 'book' ? '책 차례대로' : '안 외운 글자·약점부터') : '') + ' · 연습 ' + Math.max(1, Math.ceil(list.length / 6)) + '쪽 + 정답·뜻풀이</div>' +
+      '<div class="pdf-glyphs">' + (glyphs || '<span class="pgempty">담을 글자가 없어요</span>') + '</div></div>' +
+    '<button type="button" class="pdf-go" id="pdfGo"' + (list.length ? '' : ' disabled') + '>🖨️ A4 연습지 PDF 만들기' + (list.length ? ' (' + list.length + '자)' : '') + '</button>' +
+    '<p class="pdf-note">PDF는 이 기기에서 바로 만들어져요(오프라인 동작). 인쇄하거나 저장·공유 앱으로 보내 A4로 뽑아 보세요. 흐린 글자를 따라 쓴 뒤 옆 빈 칸에 혼자 써요.</p>';
+}
+function openPdfSheet(src){
+  const w = document.getElementById('pdfWrap');
+  if (!w) return;
+  if (src && pdfSrcOk(src)) HPF.src = src;
+  w.classList.add('on'); w.setAttribute('aria-hidden', 'false');
+  renderPdfSheet();
+  try { loadStrokeAll(); } catch (e) {}
+  __navSync();
+}
+function closePdfSheet(){
+  const w = document.getElementById('pdfWrap');
+  if (!w) return;
+  w.classList.remove('on'); w.setAttribute('aria-hidden', 'true');
+  __navSync();
+}
+(function bindPdfSheet(){
+  const body = document.getElementById('pdfBody');
+  if (!body) return;
+  body.addEventListener('click', (e) => {
+    if (e.target.closest('[data-pdfclose]')){ closePdfSheet(); return; }
+    const src = e.target.closest('[data-pdfsrc]');
+    if (src && !src.disabled){ HPF.src = src.dataset.pdfsrc; renderPdfSheet(); return; }
+    const ord = e.target.closest('[data-pdforder]');
+    if (ord){ HPF.order = ord.dataset.pdforder; renderPdfSheet(); return; }
+    const cnt = e.target.closest('[data-pdfcount]');
+    if (cnt){ HPF.count = parseInt(cnt.dataset.pdfcount, 10) || 24; renderPdfSheet(); return; }
+    const go = e.target.closest('#pdfGo');
+    if (go && !go.disabled){ exportHanjaPdf({ src: HPF.src, order: HPF.order, count: HPF.count }); return; }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-pdfclose]')) closePdfSheet();
+  });
+  document.addEventListener('keydown', (e) => {
+    const w = document.getElementById('pdfWrap');
+    if (e.key === 'Escape' && w && w.classList.contains('on')) closePdfSheet();
+  });
+})();
+
+const HP_W = 1240, HP_H = 1754, HP_ML = 78, HP_MR = 78, HP_MT = 80, HP_BOTTOM = HP_H - 106;
+const HP_FONT = "'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+const HP_SERIF = "'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',serif";
+const HP_INK = '#2A2116', HP_INK2 = '#5B5040', HP_INK3 = '#8B7E68', HP_JOO = '#B23A2C', HP_JADE = '#3F6B57';
+const HP_LINE = '#D9CBB0', HP_LINE2 = '#EADFC6', HP_TINT = '#FBF5E6', HP_GUIDE = '#C2BAAE';
+
+function hpState(){ return { pages: [], cv: null, ctx: null, y: 0, pageNo: 0, kind: '' }; }
+function hpNewPage(st, kind){
+  if (st.cv) hpFinishPage(st);
+  st.cv = document.createElement('canvas');
+  st.cv.width = HP_W; st.cv.height = HP_H;
+  st.ctx = st.cv.getContext('2d');
+  st.pageNo++;
+  st.kind = kind || st.kind || 'prac';
+  const c = st.ctx;
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, HP_W, HP_H);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  st.y = HP_MT;
+  if (st.pageNo > 1){
+    c.fillStyle = HP_INK3; c.font = '600 19px ' + HP_FONT;
+    c.fillText('한자 아지트 · A4 한자 쓰기 연습지', HP_ML, 46);
+    c.textAlign = 'right'; c.fillText(st.kind === 'ans' ? '정답 · 뜻풀이' : '연습지 계속', HP_W - HP_MR, 46);
+    c.textAlign = 'left';
+    c.strokeStyle = HP_LINE; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(HP_ML, 60); c.lineTo(HP_W - HP_MR, 60); c.stroke();
+    st.y = 96;
+  }
+  return st;
+}
+function hpFinishPage(st){
+  const c = st.ctx;
+  c.save();
+  c.strokeStyle = HP_LINE; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(HP_ML, HP_H - 84); c.lineTo(HP_W - HP_MR, HP_H - 84); c.stroke();
+  c.fillStyle = HP_INK3; c.font = '500 19px ' + HP_FONT; c.textAlign = 'left';
+  c.fillText('한자 아지트 — A4 한자 쓰기 연습지' + (st.kind === 'ans' ? ' · 정답·뜻풀이' : ''), HP_ML, HP_H - 48);
+  c.textAlign = 'right'; c.fillText('p. ' + st.pageNo, HP_W - HP_MR, HP_H - 48);
+  c.restore();
+  const dataUrl = st.cv.toDataURL('image/jpeg', 0.85);
+  const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  st.pages.push({ w: HP_W, h: HP_H, jpeg: u });
+  st.cv.width = 0; st.cv.height = 0; st.cv = null; st.ctx = null;
+}
+function hpNeed(st, h, kind){
+  if (st.y + h > HP_BOTTOM){ hpNewPage(st, kind || st.kind); return true; }
+  return false;
+}
+/* 한자 글자 그리기 — 앱의 필순 SVG 경로(D.s)를 캔버스 Path2D로 채워 그대로 그린다. 자료가 없으면 글꼴로 대신한다. */
+function hpDrawHanja(c, ch, x, y, size, color){
+  let D = null;
+  try { const r = strokeResolve(ch, 'kr', 'hanja'); D = r && r.D; } catch (e) {}
+  if (D && D.s && D.s.length && typeof Path2D !== 'undefined'){
+    const s = size / 1024;
+    c.save();
+    c.translate(x, y + 900 * s); c.scale(s, -s);
+    c.fillStyle = color;
+    for (let i = 0; i < D.s.length; i++){ try { c.fill(new Path2D(D.s[i])); } catch (e) {} }
+    c.restore();
+    return true;
+  }
+  c.save();
+  c.fillStyle = color; c.font = '500 ' + Math.round(size * 0.9) + 'px ' + HP_SERIF;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(ch, x + size / 2, y + size / 2);
+  c.restore();
+  return false;
+}
+function hpWrap(c, text, maxW){
+  const s = String(text == null ? '' : text);
+  const lines = []; let cur = '';
+  for (let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+    if (cur && c.measureText(cur + ch).width > maxW){ lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if (cur || !lines.length) lines.push(cur);
+  return lines;
+}
+function hpFlow(st, text, o){
+  o = o || {};
+  const size = o.size || 20, weight = o.weight || 500;
+  const lh = o.lineH || Math.round(size * 1.5);
+  const x = o.x != null ? o.x : HP_ML;
+  const maxW = o.maxW || (HP_W - HP_ML - HP_MR - (x - HP_ML));
+  const maxLines = o.maxLines || 0;
+  let c = st.ctx;
+  c.font = weight + ' ' + size + 'px ' + (o.serif ? HP_SERIF : HP_FONT);
+  let lines = hpWrap(c, text, maxW);
+  if (maxLines && lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    const last = lines[maxLines - 1];
+    lines[maxLines - 1] = last.slice(0, Math.max(0, last.length - 1)) + '…';
+  }
+  for (let i = 0; i < lines.length; i++){
+    hpNeed(st, lh, o.kind || st.kind);
+    c = st.ctx;
+    c.font = weight + ' ' + size + 'px ' + (o.serif ? HP_SERIF : HP_FONT);
+    c.fillStyle = o.color || HP_INK; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.fillText(lines[i], x, st.y + size);
+    st.y += lh;
+  }
+  if (o.gap) st.y += o.gap;
+  return lines.length;
+}
+function hpPracticeHeader(st, list, plan){
+  const c = st.ctx;
+  const now = new Date();
+  const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  c.font = '800 20px ' + HP_FONT; c.fillStyle = HP_JOO; c.textAlign = 'left';
+  c.fillText('한자 아지트 · A4 한자 쓰기 연습지', HP_ML, st.y + 22);
+  c.textAlign = 'right'; c.font = '500 19px ' + HP_FONT; c.fillStyle = HP_INK3;
+  c.fillText('오프라인 PDF · 만든 날 ' + dateStr, HP_W - HP_MR, st.y + 22);
+  c.textAlign = 'left';
+  st.y += 50;
+  /* 붉은 도장 漢 */
+  const sx = HP_W - HP_MR - 62, sy = st.y + 2;
+  c.fillStyle = HP_JOO; c.fillRect(sx, sy, 62, 62);
+  hpDrawHanja(c, '漢', sx + 8, sy + 8, 46, '#FBF3E2');
+  c.font = '700 52px ' + HP_SERIF; c.fillStyle = HP_INK;
+  c.fillText(plan.title, HP_ML, st.y + 48);
+  st.y += 74;
+  c.font = '700 24px ' + HP_FONT; c.fillStyle = HP_JADE;
+  c.fillText(plan.sub, HP_ML, st.y + 22);
+  st.y += 42;
+  c.font = '500 18px ' + HP_FONT; c.fillStyle = HP_INK3;
+  c.fillText(plan.howto, HP_ML, st.y + 16);
+  c.textAlign = 'right';
+  c.fillText('이름 ______________   날짜 ____월 ____일', HP_W - HP_MR, st.y + 16);
+  c.textAlign = 'left';
+  st.y += 36;
+  c.strokeStyle = HP_INK; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(HP_ML, st.y); c.lineTo(HP_W - HP_MR, st.y); c.stroke();
+  st.y += 22;
+}
+function hpPracticeRow(st, h, idx){
+  const BLOCK = 200;
+  hpNeed(st, BLOCK, 'prac');
+  const c = st.ctx;
+  const x0 = HP_ML, y0 = st.y;
+  const W = HP_W - HP_ML - HP_MR;
+  const infoW = 310;
+  const cell = 130, gap = 14, nCell = 5;
+  const cellsW = nCell * cell + (nCell - 1) * gap;
+  const cellX = HP_W - HP_MR - cellsW;
+  /* 번호 · 급수 · 획수 · 부수 */
+  c.font = '800 23px ' + HP_FONT; c.fillStyle = HP_JOO; c.textAlign = 'left';
+  c.fillText(String(idx + 1).padStart(2, '0'), x0, y0 + 22);
+  c.font = '600 16.5px ' + HP_FONT; c.fillStyle = HP_INK3;
+  c.fillText(h.grade + ' · ' + h.strokes + '획 · 부수 ' + h.radical + '(' + h.radicalKo + ')', x0 + 42, y0 + 22);
+  /* 훈 · 음 */
+  c.font = '700 32px ' + HP_SERIF; c.fillStyle = HP_INK;
+  c.fillText(hunEum(h), x0, y0 + 62);
+  /* 자원 요약 */
+  const deep = DEEP_H[h.trad] || {};
+  const origin = deep.t || deep.c || '';
+  if (origin){
+    c.font = '500 15.5px ' + HP_FONT; c.fillStyle = HP_INK2;
+    let lines = hpWrap(c, '자원 ' + origin, infoW);
+    if (lines.length > 2){ lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(0, lines[1].length - 1)) + '…'; }
+    for (let i = 0; i < lines.length; i++) c.fillText(lines[i], x0, y0 + 88 + i * 22);
+  }
+  /* 田자 격자 칸 — 첫 칸은 흐린 회색 따라쓰기, 나머지 네 칸은 빈 칸 */
+  for (let i = 0; i < nCell; i++){
+    const cx = cellX + i * (cell + gap), cy = y0 + 6;
+    c.fillStyle = i === 0 ? '#FCFAF4' : '#FFFFFF';
+    c.fillRect(cx, cy, cell, cell);
+    c.strokeStyle = i === 0 ? '#C9B99B' : '#D3C5AA'; c.lineWidth = 2;
+    c.strokeRect(cx + 1, cy + 1, cell - 2, cell - 2);
+    c.save();
+    c.strokeStyle = i === 0 ? '#DCCFB6' : '#E4D8C1'; c.lineWidth = 1.5;
+    c.setLineDash([7, 7]);
+    c.beginPath();
+    c.moveTo(cx + cell / 2, cy + 4); c.lineTo(cx + cell / 2, cy + cell - 4);
+    c.moveTo(cx + 4, cy + cell / 2); c.lineTo(cx + cell - 4, cy + cell / 2);
+    c.stroke();
+    c.restore();
+    if (i === 0) hpDrawHanja(c, h.trad, cx + 13, cy + 13, cell - 26, HP_GUIDE);
+  }
+  const nextY = y0 + BLOCK;
+  c.strokeStyle = HP_LINE2; c.lineWidth = 1.5;
+  c.save(); c.setLineDash([3, 8]);
+  c.beginPath(); c.moveTo(x0, nextY - 22); c.lineTo(HP_W - HP_MR, nextY - 22); c.stroke();
+  c.restore();
+  st.y = nextY;
+}
+function hpEntryEstimate(c, h){
+  const cw = HP_W - HP_ML - HP_MR;
+  const deep = DEEP_H[h.trad] || {};
+  let hgt = 72;
+  if (deep.o){ c.font = '500 20px ' + HP_FONT; hgt += Math.max(1, hpWrap(c, deep.o, cw - 96).length) * 31 + 3; }
+  if (deep.t){ c.font = '500 19px ' + HP_FONT; hgt += Math.max(1, hpWrap(c, deep.t, cw - 96).length) * 29 + 3; }
+  if (deep.wd && deep.wd.length){ c.font = '500 19px ' + HP_FONT; hgt += Math.max(1, hpWrap(c, deep.wd.slice(0, 3).map((w) => w[0] + '(' + w[1] + ') ' + w[2]).join('  ·  '), cw - 96).length) * 29 + 3; }
+  else if (h.krWords && h.krWords.length){ c.font = '500 19px ' + HP_FONT; hgt += Math.max(1, hpWrap(c, h.krWords.join(' · '), cw - 96).length) * 29 + 3; }
+  return hgt + 26;
+}
+function hpMeaningsPages(st, list){
+  if (!list.length) return;
+  hpNewPage(st, 'ans');
+  let c = st.ctx;
+  c.fillStyle = HP_JOO; c.fillRect(HP_ML, st.y + 6, 8, 44);
+  c.font = '700 34px ' + HP_SERIF; c.fillStyle = HP_INK; c.textAlign = 'left';
+  c.fillText('정답 · 뜻풀이', HP_ML + 24, st.y + 40);
+  c.font = '600 20px ' + HP_FONT; c.fillStyle = HP_INK3; c.textAlign = 'right';
+  c.fillText('연습지 ' + list.length + '자 · 훈·음·획수·부수·자원·활용 어휘', HP_W - HP_MR, st.y + 38);
+  c.textAlign = 'left';
+  st.y += 64;
+  c.strokeStyle = HP_LINE; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(HP_ML, st.y); c.lineTo(HP_W - HP_MR, st.y); c.stroke();
+  st.y += 18;
+  list.forEach((h, idx) => {
+    const deep = DEEP_H[h.trad] || {};
+    c = st.ctx;
+    const est = hpEntryEstimate(c, h);
+    if (st.y + est > HP_BOTTOM) hpNewPage(st, 'ans');
+    const y0 = st.y;
+    c = st.ctx;
+    const gs = 62;
+    c.font = '800 20px ' + HP_FONT; c.fillStyle = HP_JOO; c.textAlign = 'left';
+    c.fillText(String(idx + 1).padStart(2, '0'), HP_ML, y0 + 30);
+    c.fillStyle = HP_TINT; c.fillRect(HP_ML + 38, y0, gs, gs);
+    c.strokeStyle = HP_LINE; c.lineWidth = 1.5; c.strokeRect(HP_ML + 38.5, y0 + 0.5, gs - 1, gs - 1);
+    hpDrawHanja(c, h.trad, HP_ML + 44, y0 + 6, gs - 12, HP_INK);
+    const tx = HP_ML + 38 + gs + 16;
+    c.font = '700 30px ' + HP_SERIF; c.fillStyle = HP_INK; c.textAlign = 'left';
+    c.fillText(hunEum(h), tx, y0 + 31);
+    c.font = '600 18px ' + HP_FONT; c.fillStyle = HP_JADE; c.textAlign = 'right';
+    c.fillText(h.grade + ' · ' + h.strokes + '획 · 부수 ' + h.radical + '(' + h.radicalKo + ')' +
+      (h.pinyin ? ' · ' + h.pinyin : '') + (h.simp && h.simp !== h.trad ? ' · 간체 ' + h.simp : ''), HP_W - HP_MR, y0 + 29);
+    c.textAlign = 'left';
+    st.y = y0 + gs + 10;
+    const lx = HP_ML, lw = HP_W - HP_ML - HP_MR;
+    const lab = (t) => { c = st.ctx; c.font = '800 18px ' + HP_FONT; c.fillStyle = HP_JADE; c.textAlign = 'left'; c.fillText(t, lx, st.y + 19); };
+    if (deep.o){
+      lab('자원'); st.ctx.fillStyle = HP_INK;
+      hpFlow(st, deep.o, { size: 20, lineH: 31, weight: 500, color: HP_INK, x: lx + 64, maxW: lw - 64, kind: 'ans' });
+      st.y += 3;
+    }
+    if (deep.t){
+      lab('연상'); 
+      hpFlow(st, deep.t, { size: 19, lineH: 29, weight: 500, color: HP_JADE, x: lx + 64, maxW: lw - 64, kind: 'ans' });
+      st.y += 3;
+    }
+    const wd = deep.wd;
+    if (wd && wd.length){
+      lab('활용');
+      hpFlow(st, wd.slice(0, 3).map((w) => w[0] + '(' + w[1] + ') ' + w[2]).join('  ·  '), { size: 19, lineH: 29, weight: 500, color: HP_INK2, x: lx + 64, maxW: lw - 64, kind: 'ans' });
+      st.y += 3;
+    } else if (h.krWords && h.krWords.length){
+      lab('활용');
+      hpFlow(st, h.krWords.join(' · '), { size: 19, lineH: 29, weight: 500, color: HP_INK2, x: lx + 64, maxW: lw - 64, kind: 'ans' });
+      st.y += 3;
+    }
+    st.y += 12;
+    c = st.ctx;
+    c.strokeStyle = HP_LINE2; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(HP_ML, st.y); c.lineTo(HP_W - HP_MR, st.y); c.stroke();
+    st.y += 16;
+  });
+}
+function hpBuildPages(list, plan){
+  const st = hpState();
+  hpNewPage(st, 'prac');
+  hpPracticeHeader(st, list, plan);
+  list.forEach((h, idx) => hpPracticeRow(st, h, idx));
+  const pracPages = st.pageNo;
+  hpMeaningsPages(st, list);
+  hpFinishPage(st);
+  return { pages: st.pages, pracPages: pracPages, ansPages: st.pageNo - pracPages };
+}
+function hpAssemblePdf(pages){
+  function strBytes(s){ const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff; return u; }
+  function pad10(n){ let s = String(n); while (s.length < 10) s = '0' + s; return s; }
+  const chunks = []; let size = 0; const offsets = [];
+  function add(x){ const u = (typeof x === 'string') ? strBytes(x) : x; chunks.push(u); size += u.length; }
+  function objStart(n){ offsets[n] = size; }
+  add('%PDF-1.4\n');
+  add('%\xE2\xE3\xCF\xD3\n');
+  const n = pages.length, totalObjs = 2 + n * 3, ids = []; let pn = 3;
+  for (let i = 0; i < n; i++){ ids.push({ page: pn, img: pn + 1, cont: pn + 2 }); pn += 3; }
+  objStart(1); add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  objStart(2); add('2 0 obj\n<< /Type /Pages /Kids [' + ids.map((x) => x.page + ' 0 R').join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+  for (let i = 0; i < n; i++){
+    const pg = pages[i], id = ids[i];
+    objStart(id.page);
+    add(id.page + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + id.img + ' 0 R >> >> /Contents ' + id.cont + ' 0 R >>\nendobj\n');
+    objStart(id.img);
+    add(id.img + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpeg.length + ' >>\nstream\n');
+    add(pg.jpeg);
+    add('\nendstream\nendobj\n');
+    const cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n';
+    objStart(id.cont);
+    add(id.cont + ' 0 obj\n<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream\nendobj\n');
+  }
+  const xref = size;
+  let x = 'xref\n0 ' + (totalObjs + 1) + '\n0000000000 65535 f \n';
+  for (let i = 1; i <= totalObjs; i++) x += pad10(offsets[i]) + ' 00000 n \n';
+  x += 'trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  add(x);
+  const out = new Uint8Array(size); let off = 0;
+  for (let i = 0; i < chunks.length; i++){ out.set(chunks[i], off); off += chunks[i].length; }
+  return out;
+}
+function hpFileName(src, n){
+  const now = new Date();
+  const d = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+  const tag = src === 'weak' ? '약점한자' : src === 'today' ? '오늘의한자' : src;
+  return '한자아지트_쓰기연습지_' + d + '_' + tag + '_' + n + '자.pdf';
+}
+function hpTriggerDownload(blob, filename){
+  let url = null;
+  try { url = URL.createObjectURL(blob); } catch (e) {}
+  if (!url) return false;
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none'; a.textContent = filename;
+  document.body.appendChild(a);
+  try { a.click(); } catch (e) {}
+  setTimeout(() => {
+    try { a.remove(); } catch (e) {}
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 8000);
+  return true;
+}
+async function exportHanjaPdf(opts){
+  opts = opts || {};
+  const src = opts.src || HPF.src;
+  const order = opts.order || HPF.order;
+  const count = opts.count || HPF.count;
+  const list = pdfPick(src, order, count);
+  if (!list.length){ toast('연습지로 만들 한자가 없어요.'); return false; }
+  const go = document.getElementById('pdfGo');
+  if (go){ go.disabled = true; go.textContent = '🖨️ 연습지를 만드는 중…'; }
+  try {
+    try { await loadStrokeAll(); } catch (e) {}
+    const plan = pdfPlan(src, order, count);
+    const built = hpBuildPages(list, plan);
+    const bytes = hpAssemblePdf(built.pages);
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const fname = hpFileName(src, list.length);
+    hpTriggerDownload(blob, fname);
+    HPF.last = { name: fname, src: src, count: list.length, pages: built.pages.length, pracPages: built.pracPages, ansPages: built.ansPages, bytes: bytes.length, at: Date.now(), trads: list.map((h) => h.trad) };
+    toast('한자 쓰기 연습지 PDF를 만들었어요. (' + list.length + '자 · ' + built.pages.length + '쪽)');
+    return true;
+  } catch (err) {
+    toast('PDF를 만들지 못했어요. 다시 시도해 주세요.');
+    try { console.warn('hj36 pdf error', err); } catch (e) {}
+    return false;
+  } finally {
+    const w = document.getElementById('pdfWrap');
+    if (w && w.classList.contains('on')) renderPdfSheet();
+  }
+}
+
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v35 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v36 검수'; })();
 renderHome();
+renderBoard();
 renderHChips();
 renderSameBar();
 renderTrainPage();
@@ -10597,6 +11384,7 @@ function __navState() {
   var n = (St.tab === 'home') ? 0 : 1;
   if (St.tab === 'quiz' && !__hjHidden('qPlay')) { n++; }
   if (__hjOn('twinWrap')) { n++; }
+  if (__hjOn('pdfWrap')) { n++; }
   if (__hjOn('sheetWrap')) { n++; }
   /* HS-05: 훈련·시험 무대도 뒤로가기 스택에 올린다 */
   if (__hjOn('train')) { n++; }
@@ -10618,6 +11406,7 @@ function __navBack() {
     Rt.paused = false; RC.last = 0;
     return;
   }
+  if (__hjOn('pdfWrap')) { closePdfSheet(); return; }
   if (__hjOn('twinWrap')) { closeTwinSheet(); return; }
   if (__hjOn('sheetWrap')) { sheetClose(); return; }
   if (__hjOn('studyWrap')) { closeStudy(false); return; }
@@ -10642,7 +11431,7 @@ function __navBack() {
   /* 3) 탭 → 홈 */
   if (St.tab !== 'home') { setTab('home'); }
 }
-['twinWrap', 'sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race', 'train'].forEach(function (id) {
+['twinWrap', 'pdfWrap', 'sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race', 'train'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['class']);
 });
 __navWatch(document.getElementById('raceQuitBox'), ['hidden']);
@@ -10686,6 +11475,10 @@ window.__hanjaApp = {
   yakjaPairs: YAKJA_PAIRS, openSrc: openSrc, closeSrc: closeSrc,
   buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
   examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,
+  /* v36 — 급수 정복률 보드 · A4 한자 쓰기 연습지 PDF 검증용 */
+  boardStats: boardGradeStats, renderBoard, openBoard: () => setTab('board'), startBoardQuiz,
+  openPdfSheet, closePdfSheet, renderPdfSheet, exportHanjaPdf, HPF, pdfPick, pdfPlan,
+  hpBuildPages, hpAssemblePdf, hpFileName, hpDrawHanja, PDF_MAX: HP_MAX,
   appVersion: APP_VERSION,
   deep: DEEP, deepHanja: DEEP_H, deepIdioms: DEEP_I, deepTwins: DEEP.twins || [], twins: TWINS,
   strokeDataFor: strokeDataFor, strokeBlocked: strokeBlocked, loadStrokeData: loadStrokeData, strokeHintSvg: strokeHintSvg,
