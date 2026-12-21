@@ -53,3 +53,13 @@
   - `cat-hangul/manifest.webmanifest` 1,058 B sha256 `bb949084238ba1bcbed1d2af8686605ad4e0d9d4f87336f1587d11659681be2b`
 - 미니앱 `3069faf2-238a-4cf9-9f40-922d890ebb40`: `mini-app update` 성공(페이지 + `hangul-room.webp`·아이콘 2개, manifest.webmanifest는 미니앱 파일 형식상 제외 — v9와 동일). `mini-app pull` md5 `24e965e7e9a669068318b63b272a4683` = `mini-apps/cat-hangul/index.html` 288,994 B (공개본 + 🧪 core/adapter, PWA 전용 SW 등록 스크립트 제거). seen `pMGn68iOKTPmfQJItiQ67QOLfGbpvkEi_nG8Ej-XONRg`.
 - 커밋/라이브: (아래 '배포 기록'에 추가)
+
+## 배포 기록
+- 앱·QA 커밋: **`46e1301`** — `toheartgirl/happystudy` `main` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`), `cat-hangul/`·`index.html`·`sw.js`·`qa/cat-hangul-v10/` 외 다른 앱 무변경
+- 라이브 해시 일치 (GitHub Pages build `46e1301…` status `built`, 2026-12-21):
+  - `cat-hangul/index.html` 278,461 B sha256 `90111ce9a3469430f6bbba513bb4be1ab4405d793ea1a73c5ef1a7a0a49c353f` = 로컬 == 라이브
+  - `cat-hangul/sw.js` 2,816 B sha256 `bca6a12e8768d187d3dab8352f7ad6eae7ba027cd05e9fcfa69f935c49328486` = 로컬 == 라이브 (`cat-hangul-v10`)
+  - `cat-hangul/manifest.webmanifest` 1,058 B sha256 `bb949084238ba1bcbed1d2af8686605ad4e0d9d4f87336f1587d11659681be2b` = 로컬 == 라이브
+  - 허브 `index.html` sha256 `51bd2b7efaedde0397d6e4bd0d95d08f8a259d9962642231a04e8d7d220d389c`, `sw.js` sha256 `c6ced3985b726038b4030a371aeb224a18c3aa65c29de525c23b369fbd331fc3` (`hub-v18`) = 로컬 == 라이브
+- 라이브 검증 (`live_check_v10.py`: **18 / 18 ALL PASS**) — HTTP 200, v10 스플래시 문구, 홈 6카드, SW 캐시 `cat-hangul-v10`(≥9), 블록 세트3 28받침, 단어 175, 문장 48, 퀴즈 4단계+약점 박스 빈 상태, 연습지 카드 6칩, **라이브 UI에서 A4 자모 PDF 2쪽 생성(`pdfs/live_jamo.pdf`)**, 허브 카드 5종 최신 문구(Cat Hangul·체스·중학 국어·매쓰 레이싱·초등 공부방), 콘솔 오류 0. 스크린샷 `shots/live-write-worksheet.jpg`.
+- 미니앱 `3069faf2-238a-4cf9-9f40-922d890ebb40`은 위 46e1301 공개본 + 🧪 core/adapter로 동기화 완료(위 '배포 좌표' 참고).
