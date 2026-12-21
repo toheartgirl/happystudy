@@ -1982,6 +1982,18 @@ body.entered #app{animation:appIn .5s ease both}
   background:var(--card);font-size:12px;font-weight:800;color:var(--ink-2)}
 .exresume .btns button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
+/* v34 — R32-03 저장 잠금 띠 · R32-01 제출 저장 실패 안내 */
+.exstale{margin:8px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--joo);background:var(--joo-soft);text-align:left}
+.exstale b{display:block;font-size:12.5px;font-weight:850;color:var(--joo-ink)}
+.exstale span{display:block;margin-top:4px;font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.exstale-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.exstale-btns button{flex:1 1 44%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink-2);padding:0 8px}
+.exstale-btns button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.exsheetbox.exsavefail{border-color:var(--joo)}
+.exopts button:disabled,.exarr button:disabled,.exwbtns button:disabled{opacity:.45;cursor:not-allowed}
+.expy-in:disabled{opacity:.55}
+.ichars .ipchar.miss{border-style:dashed;border-color:var(--joo);color:var(--joo-ink)}
+
 /* HS-29: 기록 줄에 방식·모드 표시 */
 .exhist li .md{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--joo-ink);
   background:var(--joo-soft);border-radius:999px;padding:1px 6px;white-space:nowrap}
@@ -3029,7 +3041,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v33';
+const APP_VERSION = 'v34';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -4075,6 +4087,26 @@ const STROKE_CMP_CN = (function () {
   }
   return m;
 })();
+/* v34 — R33-01: 사자성어 전용 훈음 사전
+   기초한자 1,800자·공식 배정 보충 21자 밖의 성어 글자 30자의 표준 훈음을 채우고,
+   성어 문맥에서 읽는 훈이 달라지는 글자는 그 성어에서 읽는 훈(IDIOM_HUN_CTX)을 따로 둔다.
+   한자 데이터의 [ ]·( ) 구분 표기는 성어 카드에서 읽기 쉽게 정리한 훈을 쓴다. */
+const IDIOM_HUN = {
+  '刮': ['비빌', '괄'], '即': ['곧', '즉'], '强': ['강할', '강'], '摸': ['더듬을', '모'], '斧': ['도끼', '부'],
+  '昧': ['어두울', '매'], '晚': ['늦을', '만'], '楚': ['초나라', '초'], '瀉': ['쏟을', '사'], '牢': ['우리', '뢰'],
+  '狐': ['여우', '호'], '琢': ['다듬을', '탁'], '睛': ['눈동자', '정'], '瞭': ['밝을', '료'], '磋': ['갈', '차'],
+  '穿': ['뚫을', '천'], '絶': ['끊을', '절'], '縛': ['묶을', '박'], '繩': ['줄', '승'], '膽': ['쓸개', '담'],
+  '舉': ['들', '거'], '薪': ['섶', '신'], '藍': ['쪽', '람'], '蛙': ['개구리', '와'], '螂': ['사마귀', '랑'],
+  '螳': ['사마귀', '당'], '蟬': ['매미', '선'], '軸': ['굴대', '축'], '青': ['푸를', '청'], '鮑': ['절인 물고기', '포'],
+  /* 1,800자 데이터의 구분 표기([生]·[味覺]·[勳]·[索]·[棱]·(半)) 정리 */
+  '出': ['날', '출'], '苦': ['쓸', '고'], '功': ['공적', '공'], '求': ['구할', '구'], '方': ['모', '방'], '半': ['반', '반']
+};
+const IDIOM_HUN_CTX = {
+  '塞翁之馬': { '塞': ['변방', '새'] },     /* 새옹지마 — 막힐 색이 아니라 변방 새 */
+  '狐假虎威': { '假': ['빌릴', '가'] },     /* 호가호위 — 거짓 가가 아니라 빌릴 가 */
+  '日就月將': { '將': ['나아갈', '장'] },   /* 일취월장 — 장수 장이 아니라 나아갈 장 */
+  '百發百中': { '中': ['맞힐', '중'] }      /* 백발백중 — 가운데 중이 아니라 맞힐 중 */
+};
 const HANJA_BY_TRAD = (function () { const m = {}; HANJA.forEach((h) => { m[h.trad] = h; }); return m; })();
 function koStrokesOf(ch){ const h = HANJA_BY_TRAD[ch]; return h ? h.strokes : 0; }
 function strokeCmpOf(ch){ return STROKE_CMP[ch] || null; }
@@ -4234,6 +4266,22 @@ function koAutoNoteFor(ko, cn, cnN, cnt){
   }
   return note;
 }
+/* R32-04 — 밥식변(食 부수) 글자의 획수 안내
+   한국 정자는 밥식변(𩙿)을 9획으로 세고, 중국 번체의 부수는 飠 8획, 중국 간체의 부수는 饣 3획이다.
+   화면 제목이 비교하는 한국 정자·중국 간체·중국 번체의 부수 자형과 획수를 모두 구분해 적는다. */
+function isFood9Info(info){ return !!(info && info.notes && info.notes.indexOf('food9') !== -1); }
+function food9Note(t, cn, hShow, cnN, cnt){
+  const tradN = (cnt && cnt.cn) || 0;
+  const hN = hShow || (cnt && (cnt.h || cnt.kr)) || 0;
+  const rightN = hN > 9 ? hN - 9 : 0;
+  let s = '한국 정자 ' + t + (hN ? ' ' + hN + '획' : '') + '은 밥식변(𩙿)을 9획으로 세요';
+  if (rightN > 0) s += ' (𩙿 9획 + 오른쪽 ' + rightN + '획)';
+  s += '. 중국 간체 ' + cn + (cnN ? ' ' + cnN + '획' : '') + '의 왼쪽은 饣 3획';
+  if (cnN > 3 && rightN > 0) s += ' + 오른쪽 ' + (cnN - 3) + '획';
+  s += '이고, 중국 번체 ' + t + (tradN ? ' ' + tradN + '획' : '') + '에 쓰는 飠는 8획이에요';
+  if (tradN > 8 && rightN > 0) s += ' (飠 8획 + 오른쪽 ' + (tradN - 8) + '획)';
+  return s + '.';
+}
 /* R31-03 — 안내문에 적힌 획수가 지금 화면의 수치(한국 정자 hShow · 중국 간체 cnN)와 어긋나는지 */
 function koNoteMismatch(note, hShow, cnN){
   if (!note) return true;
@@ -4347,7 +4395,9 @@ function strokeResolve(ch, lang, ctx, opt){
         kind = 'glyph';
         note = ko.note || '';
         const showH = koCnt && (koCnt.h || koCnt.kr) || 0;
-        if (!note || koNoteMismatch(note, showH, cnN)) note = koAutoNoteFor(ko, ch, cnN, koCnt) || note;
+        const tInfoCn = strokeInfoOf(ko.t);
+        if (isFood9Info(tInfoCn)) note = food9Note(ko.t, ch, showH, cnN, koCnt);   /* R32-04 — 간체 饣 3획 · 번체 飠 8획 구분 */
+        else if (!note || koNoteMismatch(note, showH, cnN)) note = koAutoNoteFor(ko, ch, cnN, koCnt) || note;
         warn = ko.warn || '';
       }
     } else if (info){
@@ -4384,7 +4434,8 @@ function strokeResolve(ch, lang, ctx, opt){
     const hShow = tCnt.h || tCnt.kr || 0;
     const autoNote = koAutoNoteFor(ko, ch, cnN, tCnt);
     let custom = ko.note || '';
-    if (tInfo && tInfo.note && custom.indexOf(tInfo.note) === -1) custom = custom ? custom + ' ' + tInfo.note : tInfo.note;
+    if (isFood9Info(tInfo)) custom = food9Note(t, ch, hShow, cnN, tCnt);   /* R32-04 — 제목의 한국 정자·중국 간체·중국 번체 부수를 구분 */
+    else if (tInfo && tInfo.note && custom.indexOf(tInfo.note) === -1) custom = custom ? custom + ' ' + tInfo.note : tInfo.note;
     /* R31-03 — 간체와 다른 자형(ch≠t)인데 '같은 자형인데 획 순서만 다르다'는 옛 안내는 화면의 간체와 어긋난다 */
     if (ch !== t && /같은 자형/.test(custom)) custom = '';
     /* R31-03 — 안내문의 획수가 화면의 한국 정자·중국 간체 수치와 어긋나면(예: 爲 12 ↔ 为 4 인데 '획수는 같아요') 실제 수치로 다시 만든다 */
@@ -4729,7 +4780,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v33 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v34 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -5480,11 +5531,16 @@ function renderIdioms(){
       (i.zhAlt ? ' ' + i.zhAlt.simp + ' ' + i.zhAlt.py + ' ' + i.zhAlt.note : '')).indexOf(q) !== -1;
   });
   const ichars = (trad) => {
+    const ctx = IDIOM_HUN_CTX[trad] || null;
     const out = Array.from(trad).map((c) => {
+      const o = (ctx && ctx[c]) || IDIOM_HUN[c];
+      if (o) return '<span class="ipchar"><b>' + esc(c) + '</b> ' + esc(o[0] + ' ' + o[1]) + '</span>';
       const h = HANJA_BY_TRAD[c] || HANJA_EXTRA.find((x) => x.trad === c);
-      return h ? '<span class="ipchar"><b>' + esc(c) + '</b> ' + esc(h.hun + ' ' + h.eum) + '</span>' : '';
+      if (h) return '<span class="ipchar"><b>' + esc(c) + '</b> ' + esc(h.hun + ' ' + h.eum) + '</span>';
+      /* R33-01 — 어느 사전에도 없는 글자는 빈칸으로 두지 않고 글자와 미등록 안내를 보여 준다 */
+      return '<span class="ipchar miss"><b>' + esc(c) + '</b> 훈음 미등록</span>';
     });
-    return out.join('') ? '<div class="ichars">' + out.join('') + '</div>' : '';
+    return out.length ? '<div class="ichars">' + out.join('') + '</div>' : '';
   };
   const irel = (arr, cls, lab) => (arr && arr.length)
     ? '<div class="irel ' + cls + '"><b>' + lab + '</b>' + arr.map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '';
@@ -8602,7 +8658,12 @@ function examBadge(k) { return store.get('hj.exam2.badge.' + k, ''); }
    나가기를 고르면 지금까지 푼 답안과 멈춘 시계를 담아 두고, 같은 시험으로 돌아오면
    이어 풀 수 있게 한다. 최근 1건만 담고(다른 시험을 나가면 덮어쓴다),
    날짜로 자동 삭제하지 않으며 제출하거나 '새로 시작'을 고를 때만 지운다. */
-const EXAM_PEND_KEY = 'hj.exam2.pending';
+/* v34 — R32-05: 구버전(v31·v32·v33) 탭은 'hj.exam2.pending'만 읽고 쓴다(주기 저장도 그 키로 한다).
+   그래서 새 형식은 격리된 키 'hj.exam2.pending.v3'에 저장한다. 구 탭이 남아 주기 저장·새로고침을 해도
+   새 키의 답안·제출 표식을 덮어쓰지 못한다. 구 키에는 최신본을 비춰 주기만 하고(미러),
+   구 키에만 답안이 있으면 새 키로 옮긴다(v31·v32·v33 → v34 올릴 때 한 번). */
+const EXAM_PEND_KEY = 'hj.exam2.pending.v3';
+const EXAM_PEND_LEGACY_KEY = 'hj.exam2.pending';
 /* R31-01 — 같은 시험을 여러 탭에서 열어도 이전 탭 저장이 최신 저장본을 덮어쓰지 않게 한다.
    · attemptId: 시험 시도마다 하나 (이어 풀기는 같은 ID를 잇는다)
    · rev: 저장할 때마다 1씩 커지는 차수 — 저장 전에 저장소의 rev와 대조해 더 오래된 탭의 저장을 막는다
@@ -8611,7 +8672,25 @@ const EXAM_DONE_KEY = 'hj.exam2.done';
 const EXAM_LOCK_KEY = 'hj.exam2.lock';
 const EXAM_TAB_ID = 'tab-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
 function examNewId(){ return 'att-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
-function examRawPend(){ return store.get(EXAM_PEND_KEY, null); }
+function examLsRaw(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function examPendingMigrateFromLegacy(){
+  const old = store.get(EXAM_PEND_LEGACY_KEY, null);
+  if (!old || typeof old !== 'object' || !old.savedAt || !old.qs || !old.qs.length || !old.ans) return null;
+  const rec = Object.assign({}, old);
+  rec.v = 3;
+  if (!rec.attemptId) rec.attemptId = examNewId();
+  if (typeof rec.rev !== 'number') rec.rev = 0;
+  try { localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec)); } catch (e) {}
+  return rec;
+}
+function examRawPend(){
+  const cur = store.get(EXAM_PEND_KEY, null);
+  if (cur) return cur;
+  return examPendingMigrateFromLegacy();
+}
+function examMirrorLegacy(recStr){
+  try { if (examLsRaw(EXAM_PEND_LEGACY_KEY) !== recStr) localStorage.setItem(EXAM_PEND_LEGACY_KEY, recStr); } catch (e) {}
+}
 function examRawDone(){ const d = store.get(EXAM_DONE_KEY, {}); return (d && typeof d === 'object') ? d : {}; }
 function examIsDone(id){
   if (!id) return false;
@@ -8620,7 +8699,9 @@ function examIsDone(id){
   return !!(p && p.attemptId === id && p.submitted);
 }
 /* 저장소 읽기-비교-쓰기 사이에 다른 탭이 끼어들지 않게 짧은 잠금을 잡는다(같은 토큰을 되읽어 확인) */
+let __examLockErr = '';
 function examLockAcquire(){
+  __examLockErr = '';
   try {
     const cur = store.get(EXAM_LOCK_KEY, null);
     if (cur && cur.t && cur.exp > Date.now() && String(cur.t).indexOf(EXAM_TAB_ID + ':') !== 0) return null;
@@ -8628,7 +8709,7 @@ function examLockAcquire(){
     localStorage.setItem(EXAM_LOCK_KEY, JSON.stringify({ t: tok, exp: Date.now() + 1500 }));
     const back = store.get(EXAM_LOCK_KEY, null);
     return (back && back.t === tok) ? tok : null;
-  } catch (e) { return null; }
+  } catch (e) { __examLockErr = (e && e.name) || 'error'; return null; }
 }
 function examLockRelease(tok){
   if (!tok) return;
@@ -8647,9 +8728,11 @@ function examMarkStale(st, reason){
 }
 function examPendClear(){
   try { localStorage.removeItem(EXAM_PEND_KEY); } catch (e) {}
+  /* 구 키에는 '지워짐' 표시만 남긴다 — 구 탭이 읽어도 이어 풀기로 보이지 않고, 구 키의 옛 답안이 다시 옮겨지지 않는다 */
+  try { localStorage.setItem(EXAM_PEND_LEGACY_KEY, JSON.stringify({ v: 1, submitted: true, cleared: true, savedAt: Date.now() })); } catch (e) {}
 }
 function examPendAny(){
-  const v = store.get(EXAM_PEND_KEY, null);
+  const v = examRawPend();   /* v34 — 새 키 우선, 없으면 구 키를 새 키로 옮겨 읽는다 */
   if (!v || v.submitted || !v.savedAt || !v.qs || !v.qs.length || !v.ans) return null;
   if (v.attemptId && examIsDone(v.attemptId)) return null;   /* R31-01 — 이미 제출한 시도는 이어 풀기로 보여 주지 않는다 */
   return v;
@@ -8686,17 +8769,19 @@ function examPendSet(opts){
     });
     const baseRev = Math.max(st.rev || 0, (cur && cur.attemptId === st.attemptId) ? (cur.rev || 0) : 0);
     const rec = {
-      v: 2, attemptId: st.attemptId, rev: baseRev + 1, tab: EXAM_TAB_ID, submitted: false,
+      v: 3, attemptId: st.attemptId, rev: baseRev + 1, tab: EXAM_TAB_ID, submitted: false,
       kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice,
       qs: st.qs, ans: st.ans, i: st.i, leftMs: exLeft(), savedAt: Date.now(),
       plays: st.plays || {}, autoSeen: st.autoSeen || {}, typed: st.typed || {}, draft: st.draft || {}, draw: draw
     };
-    localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec));
+    const recStr = JSON.stringify(rec);
+    localStorage.setItem(EXAM_PEND_KEY, recStr);
     const back = examRawPend();
     if (!back || back.attemptId !== st.attemptId || back.rev !== rec.rev || back.submitted){
       examMarkStale(st, 'newer'); return false;
     }
     st.rev = rec.rev;
+    examMirrorLegacy(recStr);   /* 구 키는 최신본 미러(실패해도 새 키 저장에는 영향 없음) */
     return true;
   } catch (e) { return false; }
   finally { examLockRelease(tok); }
@@ -8738,19 +8823,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && exa
 window.addEventListener('storage', (e) => {
   const st = HJE.st;
   if (!st || st.submitted) return;
+  let marked = false;
   try {
     if (e.key === EXAM_PEND_KEY || e.key === null){
       const v = examRawPend();
-      if (!v){ examMarkStale(st, examIsDone(st.attemptId) ? 'submitted' : 'replaced'); return; }
-      if (v.attemptId !== st.attemptId){ examMarkStale(st, 'replaced'); return; }
-      if (v.submitted){ examMarkStale(st, 'submitted'); return; }
-      if ((v.rev || 0) > (st.rev || 0)){ examMarkStale(st, 'newer'); return; }
+      if (!v){ examMarkStale(st, examIsDone(st.attemptId) ? 'submitted' : 'replaced'); marked = true; }
+      else if (v.attemptId !== st.attemptId){ examMarkStale(st, 'replaced'); marked = true; }
+      else if (v.submitted){ examMarkStale(st, 'submitted'); marked = true; }
+      else if ((v.rev || 0) > (st.rev || 0)){ examMarkStale(st, 'newer'); marked = true; }
     } else if (e.key === EXAM_DONE_KEY){
-      if (examRawDone()[st.attemptId]) examMarkStale(st, 'submitted');
+      if (examRawDone()[st.attemptId]){ examMarkStale(st, 'submitted'); marked = true; }
     }
   } catch (err) {}
+  /* R32-03 — 오래된 탭이 된 즉시 화면을 잠금 상태로 다시 그린다(띠·입력 잠금이 잠깐 뜨는 알림이 사라진 뒤에도 남는다) */
+  if (marked && st.stale && HJE.st === st && !st.submitted){ try { exRender(); } catch (err) {} }
 });
-function examResume(rec){
+function examResume(rec, opts){
   if (!rec) return;
   /* R31-01 — 누르는 순간 저장소를 다시 확인한다: 이미 제출됐거나 다른 시도로 바뀌었으면 재개하지 않는다 */
   if (rec.submitted || (rec.attemptId && examIsDone(rec.attemptId))){ toast('이미 제출한 시험이에요.'); examSetup(); return; }
@@ -8782,9 +8870,10 @@ function examResume(rec){
   document.body.classList.add('train-open');
   exRender();
   __navSync();
-  /* R30-02 — 이어 풀기 기준 시각·남은 시간을 새로 저장. R31-01 — 옛 저장본은 새 attemptId로 옮긴다 */
-  if (typeof examPendSet === 'function') examPendSet({ fresh: legacy });
-  toast('이어 풀기 — 남은 시간부터 이어서 풀어요.');
+  /* R30-02 — 이어 풀기 기준 시각·남은 시간을 새로 저장. R31-01 — 옛 저장본은 새 attemptId로 옮긴다.
+     R32-03 — 다른 탭의 최신 답안으로 전환만 할 때는 새로 쓰지 않는다(rev를 올리면 최신본을 가진 탭이 잠기게 된다). */
+  if (!(opts && opts.noSave) && typeof examPendSet === 'function') examPendSet({ fresh: legacy });
+  toast((opts && opts.noSave) ? '최신 답안을 불러왔어요 — 이제 이 탭에서 이어서 풀 수 있어요.' : '이어 풀기 — 남은 시간부터 이어서 풀어요.');
 }
 /* HS-05: 시험 중 이탈은 확인을 거친다 */
 function trRequestClose(){
@@ -8800,12 +8889,13 @@ function trRequestClose(){
       try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
       $('#exStay').addEventListener('click', () => { box.innerHTML = ''; box.dataset.confirm = ''; });
       $('#exLeave').addEventListener('click', () => {
+        const staleNow = !!st.stale;
         const saved = examPendSet();
         box.innerHTML = ''; box.dataset.confirm = '';
         HJE.st = null;
         trClose();
         toast(saved ? '답안을 담아 뒀어요 — 같은 시험으로 들어오면 이어서 풀 수 있어요.'
-          : '다른 탭에서 시험이 바뀌어 이 탭의 답안은 저장하지 않았어요.');
+          : (staleNow ? '다른 탭에서 시험이 바뀌어 이 탭의 답안은 저장하지 않았어요.' : '저장 공간이 부족해 답안을 저장하지 못했어요.'));
       });
       return;
     }
@@ -8952,7 +9042,7 @@ let __exSaveN = 0;
 function exTick() {
   const st = HJE.st;
   if (!st || st.submitted) return;
-  if (exLeft() <= 0) { exSubmit(true); return; }
+  if (exLeft() <= 0) { if (!st.autoBlocked && !st.submitting) exSubmit(true); return; }
   const t = $('#exClock');
   if (t) t.textContent = exFmt(exLeft());
   const a = $('#exAnsN');
@@ -8962,9 +9052,47 @@ function exTick() {
 }
 function exAnswered(q, pick, extra) {
   const st = HJE.st;
+  if (!st || st.stale) return;   /* R32-03 — 다른 탭의 최신본을 덮지 않게 잠긴 탭의 답안 입력을 막는다 */
   st.ans[st.i] = Object.assign({ pick: pick, done: true }, extra || {});
   examPendSet();   /* R30-02 — 답·정정 때마다 바로 저장 */
   exRender();
+}
+/* R32-03 — 오래된 탭 잠금 띠. 잠깐 뜨는 toast와 달리 시험 화면 안에 계속 남는다. */
+function examStaleBarHtml(st){
+  if (!st || !st.stale) return '';
+  const r = st.staleReason || 'newer';
+  let title, text, btns;
+  if (r === 'submitted' || r === 'done'){
+    title = '다른 탭에서 이 시험을 제출했어요';
+    text = '이 탭의 답안은 더 이상 저장할 수 없어 입력을 잠갔어요. 모의고사로 돌아가 최신 기록을 확인해 주세요.';
+    btns = '<button id="exStaleBack2" class="primary">모의고사로 돌아가기</button>';
+  } else if (r === 'replaced'){
+    title = '다른 탭에서 새 시험을 시작했어요';
+    text = '이 탭의 답안은 더 이상 저장할 수 없어 입력을 잠갔어요. 새로고침해 최신 시험으로 이어서 풀어 주세요.';
+    btns = '<button id="exStaleReload" class="primary">새로고침</button><button id="exStaleBack2">모의고사로 돌아가기</button>';
+  } else {
+    title = '다른 탭에서 이 시험의 최신 답안을 저장했어요';
+    text = '이 탭에서는 새 답안을 저장할 수 없어 입력을 잠갔어요. 최신 답안으로 전환하거나 새로고침해 이어서 풀어 주세요.';
+    btns = '<button id="exStaleSwitch" class="primary">최신 답안으로 전환</button><button id="exStaleReload">새로고침</button>';
+  }
+  return '<div class="exstale" id="exStaleBar" role="alert"><b>' + title + '</b><span>' + text + '</span><div class="exstale-btns">' + btns + '</div></div>';
+}
+/* R32-01 — 제출을 저장하지 못했을 때 답안을 지우지 않고 남겼다는 것과 다시 제출할 방법을 계속 보여 준다 */
+function examSaveBarHtml(st){
+  if (!st || !st.saveFailed || st.submitted) return '';
+  return '<div class="exstale" id="exSaveBar" role="alert"><b>아직 제출하지 못했어요 — 저장 공간 부족</b>' +
+    '<span>기기 저장 공간이 부족해 시험 결과를 저장하지 못했어요. 답안은 그대로 남아 있어요. 공간을 조금 비운 뒤 다시 제출해 주세요.</span>' +
+    '<div class="exstale-btns"><button id="exRetrySubmit2" class="primary">다시 제출</button></div></div>';
+}
+/* R32-03 — 이전 탭이 사용자 선택으로 저장소의 최신 답안을 그대로 이어 받는다 */
+function examSwitchLatest(){
+  const st = HJE.st;
+  if (!st) return;
+  const cur = examRawPend();
+  if (cur && !cur.submitted && cur.attemptId === st.attemptId && !examIsDone(st.attemptId)){ examResume(cur, { noSave: true }); return; }
+  if ((cur && cur.attemptId === st.attemptId && (cur.submitted || examIsDone(st.attemptId))) || examIsDone(st.attemptId)){ examBlockedSubmitNotice(st, 'done'); return; }
+  if (!cur || cur.attemptId !== st.attemptId){ examBlockedSubmitNotice(st, 'replaced'); return; }
+  try { location.reload(); } catch (e) {}
 }
 function exRender() {
   const st = HJE.st;
@@ -8992,7 +9120,7 @@ function exRender() {
   else if (q.arrange) bodyHtml = exArrangeHtml(q, ans);
   else if (q.pywrite) bodyHtml = exPyWriteHtml(q, ans);
   else bodyHtml = '<div class="exopts' + (q.options.some((o) => o.glyph) ? ' glyphs' : '') + '" id="exOpts">' +
-    q.options.map((o, i) => '<button class="' + (o.glyph ? 'g' : '') + (ans && ans.pick === i ? ' sel' : '') + '" data-xo="' + i + '">' +
+    q.options.map((o, i) => '<button class="' + (o.glyph ? 'g' : '') + (ans && ans.pick === i ? ' sel' : '') + '" data-xo="' + i + '"' + (st.stale ? ' disabled aria-disabled="true"' : '') + '>' +
       '<b>' + '①②③④'[i] + '</b>' + esc(o.label) + '</button>').join('') + '</div>';
 
   $('#trBody').innerHTML =
@@ -9003,6 +9131,8 @@ function exRender() {
       '<button class="exomr" id="exOmr">답안지</button>' +
     '</div>' +
     '<div class="exbar"><i style="width:' + Math.round((st.i + 1) / n * 100) + '%"></i></div>' +
+    examStaleBarHtml(st) +
+    examSaveBarHtml(st) +
     '<p class="exask">' + esc(q.ask) + '</p>' +
     promptHtml +
     bodyHtml +
@@ -9020,6 +9150,10 @@ function exRender() {
       : (q.write.order ? '필순 문항: 옅게 보이는 글자를 획순대로 따라 쓴 뒤 ○/×로 표시해요.' : '쓰기 문항: 손으로 쓴 뒤 스스로 채점해요. 아래 ○/×로 표시해 주세요.')) + '</p>' : '') +
     '<div id="exSheet"></div>';
 
+  const swBtn = $('#exStaleSwitch'); if (swBtn) swBtn.addEventListener('click', examSwitchLatest);
+  const rlBtn = $('#exStaleReload'); if (rlBtn) rlBtn.addEventListener('click', () => { try { location.reload(); } catch (e) {} });
+  const bkBtn = $('#exStaleBack2'); if (bkBtn) bkBtn.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
+  const rt2 = $('#exRetrySubmit2'); if (rt2) rt2.addEventListener('click', () => { st.autoBlocked = false; exSubmit(!!st.lastAuto); });
   if (q.options.length) {
     const optBox = $('#exOpts');
     if (optBox) optBox.addEventListener('click', (e) => {
@@ -9101,21 +9235,22 @@ function exWriteHtml(q, ans) {
   const chars = Array.from(String(q.write.trad || ''));
   const gridCls = chars.length > 2 ? ' tri' : (chars.length > 1 ? ' multi' : '');
   const label = q.write.strokes > 0 ? q.write.strokes + '획' : (q.write.trad ? String(chars.length) + '자' : '');
+  const dis = (HJE.st && HJE.st.stale) ? ' disabled aria-disabled="true"' : '';
   return '<div class="exwrite' + (order ? ' order' : '') + '">' +
     '<div class="exwgrid' + gridCls + '">' +
     '<canvas id="exCanvas" width="300" height="300" aria-label="한자 쓰기 칸"></canvas>' +
     exGhostHtml(q.write, order) +
     (order ? '<span class="exworder">필순 · ' + label + '</span>' : '') +
     '</div>' +
-    '<div class="exwbtns"><button id="exShowAns">정답 보기</button>' +
-    '<button id="exClear">지우기</button>' +
-    '<button id="exMarkO"' + (ans && ans.mark === 1 ? ' class="sel"' : '') + '>○ 맞게 썼어요</button>' +
-    '<button id="exMarkX"' + (ans && ans.mark === 0 ? ' class="sel"' : '') + '>× 틀렸어요</button></div>' +
+    '<div class="exwbtns"><button id="exShowAns"' + dis + '>정답 보기</button>' +
+    '<button id="exClear"' + dis + '>지우기</button>' +
+    '<button id="exMarkO"' + (ans && ans.mark === 1 ? ' class="sel"' : '') + dis + '>○ 맞게 썼어요</button>' +
+    '<button id="exMarkX"' + (ans && ans.mark === 0 ? ' class="sel"' : '') + dis + '>× 틀렸어요</button></div>' +
     '<p class="exwans" id="exWAns" hidden><span class="hw">' + esc(q.write.trad) + '</span>' +
       (exStrokeText(q.write) ? '<span class="sw" id="exWStroke">' + esc(exStrokeText(q.write)) + '</span>' : '') + '</p>' +
     '<p class="exwhint">' + (order
-      ? '옅게 보이는 글자를 획순대로 따라 쓴 뒤 스스로 채점해요.'
-      : '가려 둔 글자를 기억해서 쓴 뒤 스스로 채점해요.') + '</p>' +
+      ? '옅게 보이는 글자를 획순대로 따라 쓴 뒤 스스로 채점해요. 「지우기」는 필기와 ○/× 표시를 함께 지워요.'
+      : '가려 둔 글자를 기억해서 쓴 뒤 스스로 채점해요. 「지우기」는 필기와 ○/× 표시를 함께 지워요.') + '</p>' +
     '</div>';
 }
 function exBindWrite(q) {
@@ -9141,24 +9276,36 @@ function exBindWrite(q) {
     const t = e.touches ? e.touches[0] : e;
     return { x: (t.clientX - r.left) / r.width * cv.width, y: (t.clientY - r.top) / r.height * cv.height };
   };
-  const start = (e) => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
-  const move = (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-  const end = () => { if (drawing) saveDraw(); drawing = false; };
+  const start = (e) => { if (HJE.st && HJE.st.stale) return; drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+  const move = (e) => { if (!drawing || (HJE.st && HJE.st.stale)) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+  const end = () => { if (drawing && !(HJE.st && HJE.st.stale)) saveDraw(); drawing = false; };
   cv.addEventListener('pointerdown', start);
   cv.addEventListener('pointermove', move);
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointerleave', end);
   cv.style.touchAction = 'none';
   $('#exShowAns').addEventListener('click', () => {
+    if (st.stale) return;
     $('#exWAns').hidden = false;
     const g = $('#exGhost');
     /* HS-16: 두 글자 이상은 칸마다 따로 겹쳐 보여 준다 */
     if (g) { g.innerHTML = Array.from(String(q.write.trad || '')).map((c) => '<span>' + esc(c) + '</span>').join(''); g.style.opacity = '.18'; }
   });
   $('#exClear').addEventListener('click', () => {
+    if (st.stale) return;
     ctx.clearRect(0, 0, cv.width, cv.height);
     delete st.draw[st.i];
-    examPendSoon();
+    /* v34 — PBT 정책: 지우기는 쓴 필기와 함께 자기 채점(○/×)도 지운다.
+       필기를 지웠는데 ○가 남아 빈 답안이 정답으로 채점되는 일을 막는다. */
+    if (st.ans[st.i]) {
+      st.ans[st.i] = null;
+      const mo = $('#exMarkO'), mx = $('#exMarkX');
+      if (mo) mo.classList.remove('sel');
+      if (mx) mx.classList.remove('sel');
+      const an = $('#exAnsN');
+      if (an) an.textContent = st.ans.filter((x) => x && x.done).length + '/' + st.qs.length;
+    }
+    examPendSet();
   });
   $('#exMarkO').addEventListener('click', () => exAnswered(q, null, { mark: 1 }));
   $('#exMarkX').addEventListener('click', () => exAnswered(q, null, { mark: 0 }));
@@ -9168,8 +9315,8 @@ function exPyWriteHtml(q, ans) {
   /* 정답 병음을 예시로 보여 주면 답이 그대로 노출된다 — 성조·입력 규칙만 안내한다 */
   return '<div class="expy">' +
     '<div class="expy-row">' +
-      '<input id="exPyIn" class="expy-in" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음 입력 (성조 없이, ü는 v로)" aria-label="병음 입력">' +
-      (HJE.st && HJE.st.practice ? '<button id="exPyShow" type="button" class="expy-show">후보 보기</button>' : '') +
+      '<input id="exPyIn" class="expy-in" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음 입력 (성조 없이, ü는 v로)" aria-label="병음 입력"' + ((HJE.st && HJE.st.stale) ? ' disabled' : '') + '>' +
+      (HJE.st && HJE.st.practice ? '<button id="exPyShow" type="button" class="expy-show"' + ((HJE.st && HJE.st.stale) ? ' disabled' : '') + '>후보 보기</button>' : '') +
     '</div>' +
     '<p class="expy-hint" id="exPyHint">알파벳으로 병음을 입력하면 같은 병음의 한자 후보가 떠요. 성조 숫자는 없어도 돼요.</p>' +
     '<div class="exopts glyphs expy-opts" id="exPyOpts" hidden></div>' +
@@ -9182,6 +9329,7 @@ function exBindPyWrite(q) {
   if (!inp || !box) return;
   const cur = st.ans[st.i] || null;
   const pool = hskPool(parseInt(st.level, 10));
+  if (st.stale) inp.disabled = true;
   st.typed = st.typed || {};
   st.draft = st.draft || {};   /* R31-02 — 확정 답과 별도로 입력 중인 병음 초안 */
   const HINT_TYPING = '같은 병음의 한자 중에서 골라요. 성조 숫자(예: ji4)를 넣으면 성조까지 맞춰요.';
@@ -9222,6 +9370,7 @@ function exBindPyWrite(q) {
       '<button class="' + (cur && cur.done && cur.label === word ? 'sel' : '') + '" data-word="' + esc(word) + '">' + esc(word) + '</button>'
     ).join('') + (total > view.length ? '<button type="button" class="more" data-pymore="1">더 보기 (' + (total - view.length) + '개)</button>' : '');
     box.querySelectorAll('[data-word]').forEach((btn) => btn.addEventListener('click', () => {
+      if (st.stale) return;
       const picked = btn.dataset.word;
       const idx = q.options.findIndex((o) => o.label === picked);
       st.draft[st.i] = inp.value;
@@ -9235,6 +9384,7 @@ function exBindPyWrite(q) {
   /* HS-06: 'change'가 blur 순간 후보 DOM을 갈아 끼워 첫 탭이 사라졌다 —
      값이 실제로 바뀔 때만 다시 그리고 change 리스너는 두지 않는다. */
   const onType = () => {
+    if (HJE.st && HJE.st.stale) return;
     st.draft[st.i] = inp.value;   /* R31-02 — 빈 문자열까지 최신 초안으로 보존 */
     st.typed[st.i] = inp.value;
     examPendSoon();   /* R30-02 — 입력한 병음도 새로고침 뒤에 남는다 */
@@ -9250,7 +9400,7 @@ function exBindPyWrite(q) {
   inp.addEventListener('keyup', onType);
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); draw(false); } });
   const show = $('#exPyShow');
-  if (show) show.addEventListener('click', () => { shown = 12; draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
+  if (show) show.addEventListener('click', () => { if (HJE.st && HJE.st.stale) return; shown = 12; draw(true); hint.textContent = '후보 가운데 알맞은 한자를 골라요.'; });
   /* 이동해 돌아와도 입력·선택이 그대로 남는다. R31-02 — 확정 답과 별도로 입력 중인 병음 초안(draft)을
      빈 문자열까지 포함해 그대로 보존한다(확정 뒤 다시 고쳐 입력한 초안이 확정 때의 병음으로 돌아가지 않게). */
   const hasOwn = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
@@ -9264,11 +9414,12 @@ function exBindPyWrite(q) {
 }
 function exArrangeHtml(q, ans) {  const left = ans && ans.left ? ans.left : q.arrange.chips.slice();
   const picked = ans && ans.picked ? ans.picked : [];
+  const dis = (HJE.st && HJE.st.stale) ? ' disabled aria-disabled="true"' : '';
   return '<div class="exarr">' +
     '<p class="exarr-hint">제시어를 순서대로 놓아 문장을 만드는 연습이에요. 실제 IBT 쓰기처럼 문장을 직접 타이핑하는 방식과는 달라요.</p>' +
-    '<div class="exarr-ans" id="exArrAns">' + (picked.length ? picked.map((c, i) => '<button data-unpick="' + i + '">' + esc(c) + '</button>').join('') : '<span class="ph">단어를 눌러 문장을 만드세요</span>') + '</div>' +
-    '<div class="exarr-pool" id="exArrPool">' + left.map((c, i) => '<button data-pick="' + i + '">' + esc(c) + '</button>').join('') + '</div>' +
-    '<div class="exarr-btns"><button id="exArrReset">다시</button><button id="exArrDone">이대로 답하기</button></div>' +
+    '<div class="exarr-ans" id="exArrAns">' + (picked.length ? picked.map((c, i) => '<button data-unpick="' + i + '"' + dis + '>' + esc(c) + '</button>').join('') : '<span class="ph">단어를 눌러 문장을 만드세요</span>') + '</div>' +
+    '<div class="exarr-pool" id="exArrPool">' + left.map((c, i) => '<button data-pick="' + i + '"' + dis + '>' + esc(c) + '</button>').join('') + '</div>' +
+    '<div class="exarr-btns"><button id="exArrReset"' + dis + '>다시</button><button id="exArrDone"' + dis + '>이대로 답하기</button></div>' +
     '</div>';
 }
 function exBindArrange(q) {
@@ -9277,6 +9428,7 @@ function exBindArrange(q) {
   /* HS-01: 단어를 만지거나 '다시'를 누르면 확정 상태와 채점값을 함께 무효화한다.
      예전에는 done/ok가 남아 빈 답안도 정답으로 채점됐다(170 → 180 합격 뒤집힘). */
   const redraw = () => {
+    if (st.stale) return;
     st.ans[st.i] = { picked: cur.picked.slice(), left: cur.left.slice() };
     examPendSoon();
     cur.done = false; cur.ok = false;
@@ -9296,9 +9448,11 @@ function exBindArrange(q) {
   };
   bind();
   $('#exArrReset').addEventListener('click', () => {
+    if (st.stale) return;
     cur.picked = []; cur.left = q.arrange.chips.slice(); redraw();
   });
   $('#exArrDone').addEventListener('click', () => {
+    if (st.stale) return;
     const ok = cur.picked.join('') === q.arrange.answer.join('');
     st.ans[st.i] = { pick: ok ? 1 : 0, mark: ok ? 1 : 0, done: true, picked: cur.picked.slice(), left: cur.left.slice(), ok: ok };
     examPendSet();
@@ -9395,102 +9549,8 @@ function exScore() {
   });
   return res;
 }
-/* R31-01 — 같은 시도 ID(attemptId)는 한 번만 제출·기록한다. 잠금 안에서 done 레지스트리와 저장본을 대조하고
-   pending 레코드를 submitted 표시로 남겨 다른 탭·새로고침이 '이미 제출'임을 알 수 있게 한다. */
-function examClaimSubmit(st){
-  if (!st || !st.attemptId) return { ok: false, why: 'noid' };
-  const tok = examLockAcquire();
-  if (!tok) return { ok: false, why: 'busy' };
-  try {
-    const done = examRawDone();
-    const cur = examRawPend();
-    if (done[st.attemptId] || (cur && cur.attemptId === st.attemptId && cur.submitted)) return { ok: false, why: 'done' };
-    if (st.stale) return { ok: false, why: st.staleReason || 'stale' };
-    if (cur && cur.attemptId !== st.attemptId) return { ok: false, why: 'replaced' };
-    if (cur && (cur.rev || 0) > (st.rev || 0)) return { ok: false, why: 'newer' };
-    done[st.attemptId] = { at: Date.now(), kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice };
-    const ids = Object.keys(done);
-    if (ids.length > 30){
-      ids.sort((a, b) => (done[b].at || 0) - (done[a].at || 0));
-      const keep = {}; ids.slice(0, 30).forEach((k) => { keep[k] = done[k]; });
-      Object.keys(done).forEach((k) => { if (!keep[k]) delete done[k]; });
-    }
-    localStorage.setItem(EXAM_DONE_KEY, JSON.stringify(done));
-    /* 저장본은 지우지 않고 submitted 표시로 남긴다 — 다른 탭·새로고침이 '이미 제출된 시도'임을 알 수 있게 */
-    const tomb = (cur && cur.attemptId === st.attemptId) ? cur : {
-      v: 2, attemptId: st.attemptId, kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice
-    };
-    const rec = {};
-    Object.keys(tomb).forEach((k) => { rec[k] = tomb[k]; });
-    rec.submitted = true; rec.submittedAt = Date.now(); rec.savedAt = Date.now(); rec.tab = EXAM_TAB_ID;
-    rec.rev = Math.max((cur && cur.attemptId === st.attemptId) ? (cur.rev || 0) : 0, st.rev || 0) + 1;
-    localStorage.setItem(EXAM_PEND_KEY, JSON.stringify(rec));
-    st.rev = rec.rev;
-    return { ok: true };
-  } catch (e) { return { ok: false, why: 'error' }; }
-  finally { examLockRelease(tok); }
-}
-function examBlockedSubmitNotice(st, why){
-  const already = (why === 'done' || why === 'submitted');
-  const msg = already ? '이미 다른 탭에서 제출한 시험이에요. 새 기록은 남기지 않았어요.'
-    : (why === 'replaced' ? '다른 탭에서 새 시험을 시작해 이 시험은 제출할 수 없어요.'
-      : (why === 'busy' ? '저장소가 잠시 바빠요. 잠깐 뒤 다시 제출해 주세요.'
-        : '다른 탭에서 이 시험의 답안을 고쳐 이 탭에서는 제출할 수 없어요. 새로고침해 최신 답안을 이어서 풀어 주세요.'));
-  try { toast(msg); } catch (e) {}
-  try {
-    if (why === 'busy') return;
-    if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
-    const box = $('#exSheet');
-    if (box){
-      box.innerHTML = '<div class="exsheetbox"><b>' + (already ? '이미 제출한 시험이에요' : '다른 탭에서 바뀐 시험이에요') + '</b>' +
-        '<p>' + esc(msg) + '</p><div class="btns"><button id="exStaleBack">모의고사로 돌아가기</button></div></div>';
-      const b = $('#exStaleBack');
-      if (b) b.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
-    }
-  } catch (e) {}
-}
-function exSubmit(auto) {
-  const st = HJE.st;
-  if (!st || st.submitted) return;
-  const claim = examClaimSubmit(st);
-  if (!claim.ok){ examBlockedSubmitNotice(st, claim.why); return; }
-  st.submitted = true;
-  st.usedMs = Math.max(0, Date.now() - (st.endAt - st.info.min * 60000));
-  if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
-  if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
-  const res = exScore();
-  const n = st.qs.length;
-  const isH = st.kind === 'hanja';
-  let label, pass;
-  if (isH) {
-    pass = res.correct >= st.info.pass;
-    label = res.correct + '/' + n + ' (' + Math.round(res.correct / n * 100) + '점)';
-  } else {
-    const parts = st.info.parts.filter((p) => p[1]);
-    const secs = parts.map(([name]) => {
-      const r = res.byPart[name] || [0, 1];
-      return Math.round(r[0] / r[1] * 100);
-    });
-    const total = secs.reduce((a, b) => a + b, 0);
-    pass = total >= st.info.pass;
-    label = total + '/' + st.info.total + '점';
-    res.secs = secs; res.parts = parts; res.total = total;
-  }
-  st.last = { res: res, label: label, pass: pass, correct: res.correct, total: res.total, blank: res.blank };
-  const key = (isH ? 'hj:' : 'hsk:') + st.level;
-  const date = new Date().toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
-  /* HS-29: 방식(PBT·IBT)과 모드(실전·연습)를 함께 저장한다 */
-  const mdName = (st.mode === 'ibt' ? 'IBT' : 'PBT');
-  const pName = st.practice ? '연습' : '실전';
-  const hist = store.get('hj.exam2.hist', []);
-  hist.unshift({ key: key, level: st.level, label: label, pass: pass, date: date, at: Date.now(), mode: mdName, practice: !!st.practice });
-  store.set('hj.exam2.hist', hist.slice(0, 20));
-  const bkey = 'hj.exam2.best.' + key + '.' + mdName.toLowerCase() + (st.practice ? '.prac' : '');
-  const best = store.get(bkey, null);
-  const val = isH ? res.correct / n : res.total;
-  if (!best || val > best.val) store.set(bkey, { val: val, label: label, date: date, mode: mdName, practice: !!st.practice });
-  if (pass) store.set('hj.exam2.badge.' + key, isH ? 'pass' : 'pass');
-  /* 틀린 문항을 오답·복습 목록에 담는다(한자 + HSK 단어·문장) */
+/* 제출 시 담을 오답 목록을 만든다(한자 + HSK 단어·문장) — 저장은 하지 않는다 */
+function examWrongForSubmit(st){
   const addWrong = [];
   st.qs.forEach((q, i) => {
     const a = st.ans[i];
@@ -9536,16 +9596,186 @@ function exSubmit(auto) {
       chosen: '', py: h ? h.pinyin : '', tts: h ? h.simp : '', at: Date.now(), review: 1
     });
   });
-  st.savedWrong = 0;
+  return addWrong;
+}
+/* 제출 기록 묶음 — 이력·최고 기록·배지·오답노트에 쓸 값과 실제 저장 건수를 만든다 */
+function examBuildResultBundle(st, res, label, pass){
+  const n = st.qs.length, isH = st.kind === 'hanja';
+  const key = (isH ? 'hj:' : 'hsk:') + st.level;
+  const date = new Date().toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
+  /* HS-29: 방식(PBT·IBT)과 모드(실전·연습)를 함께 저장한다 */
+  const mdName = (st.mode === 'ibt' ? 'IBT' : 'PBT');
+  const histPrev = store.get('hj.exam2.hist', []);
+  const histArr = Array.isArray(histPrev) ? histPrev : [];
+  const newHist = [{ key: key, level: st.level, label: label, pass: pass, date: date, at: Date.now(), mode: mdName, practice: !!st.practice }].concat(histArr).slice(0, 20);
+  const bkey = 'hj.exam2.best.' + key + '.' + mdName.toLowerCase() + (st.practice ? '.prac' : '');
+  const best = store.get(bkey, null);
+  const val = isH ? res.correct / n : res.total;
+  const bestRec = (!best || val > best.val) ? { val: val, label: label, date: date, mode: mdName, practice: !!st.practice } : null;
+  const badgeKey = pass ? 'hj.exam2.badge.' + key : null;
+  const addWrong = examWrongForSubmit(st);
+  let wrongList2 = null, savedWrong = 0;
   if (addWrong.length) {
     /* HS-32: 실제로 저장하는 keep(회차당 20건)의 id만 기존 기록에서 교체한다.
        전체 addWrong으로 제외하면 21번째 이후 오답과 같은 기존 항목까지 함께 사라졌다. */
     const merged = mergeWrongForExam(addWrong, wrongList(), 20, 60);
-    store.set(WRONG_KEY, merged.list);
-    st.savedWrong = merged.saved;
-    renderWrongBadge && renderWrongBadge();
+    wrongList2 = merged.list; savedWrong = merged.saved;
   }
-  exResult(res, label, pass, auto);
+  return { key: key, bkey: bkey, bestRec: bestRec, badgeKey: badgeKey, newHist: newHist, wrongList2: wrongList2, savedWrong: savedWrong };
+}
+/* R32-01·R32-02 — 시험 제출을 하나의 트랜잭션으로 저장한다.
+   ① 잠금 안에서 시도 ID·최신 rev·stale을 다시 확인한다.
+   ② 이력·최고 기록·배지·오답노트를 쓰고, 이어서 done 레지스트리와 pending의 submitted 표시를 쓴다.
+   ③ 어느 쓰기든 실패하거나 다시 읽은 값이 다르면, 손대기 전 값으로 모두 되돌리고 ok:false를 돌려준다.
+      그러면 pending은 submitted=false 그대로 남아 이어 풀기·다시 제출이 가능하다(결과 유실 없음).
+   ④ 모두 저장됐을 때만 실제 저장된 오답 건수(savedWrong)를 돌려줘 안내 문구와 일치시킨다. */
+function examClaimSubmit(st, bundle){
+  if (!st || !st.attemptId) return { ok: false, why: 'noid' };
+  if (!bundle) return { ok: false, why: 'nobundle' };
+  const tok = examLockAcquire();
+  if (!tok) return { ok: false, why: (__examLockErr === 'QuotaExceededError' ? 'quota' : 'busy') };
+  const snap = {};
+  const snapKey = (k) => { if (!Object.prototype.hasOwnProperty.call(snap, k)) snap[k] = examLsRaw(k); };
+  const rollback = () => {
+    Object.keys(snap).forEach((k) => {
+      try { if (snap[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, snap[k]); } catch (e) {}
+    });
+  };
+  try {
+    const done = examRawDone();
+    const cur = examRawPend();
+    if (done[st.attemptId] || (cur && cur.attemptId === st.attemptId && cur.submitted)) return { ok: false, why: 'done' };
+    if (st.stale) return { ok: false, why: st.staleReason || 'stale' };
+    if (cur && cur.attemptId !== st.attemptId) return { ok: false, why: 'replaced' };
+    if (cur && (cur.rev || 0) > (st.rev || 0)) return { ok: false, why: 'newer' };
+    const writes = [];
+    snapKey('hj.exam2.hist');
+    writes.push(['hj.exam2.hist', JSON.stringify(bundle.newHist)]);
+    if (bundle.bestRec){ snapKey(bundle.bkey); writes.push([bundle.bkey, JSON.stringify(bundle.bestRec)]); }
+    if (bundle.badgeKey){ snapKey(bundle.badgeKey); writes.push([bundle.badgeKey, JSON.stringify('pass')]); }
+    if (bundle.wrongList2){ snapKey(WRONG_KEY); writes.push([WRONG_KEY, JSON.stringify(bundle.wrongList2)]); }
+    const done2 = Object.assign({}, done);
+    done2[st.attemptId] = { at: Date.now(), kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice };
+    const ids = Object.keys(done2);
+    if (ids.length > 30){
+      ids.sort((a, b) => (done2[b].at || 0) - (done2[a].at || 0));
+      const keep = {}; ids.slice(0, 30).forEach((k) => { keep[k] = done2[k]; });
+      Object.keys(done2).forEach((k) => { if (!keep[k]) delete done2[k]; });
+    }
+    snapKey(EXAM_DONE_KEY);
+    writes.push([EXAM_DONE_KEY, JSON.stringify(done2)]);
+    /* 저장본은 지우지 않고 submitted 표시로 남긴다 — 다른 탭·새로고침이 '이미 제출된 시도'임을 알 수 있게 */
+    const tomb = (cur && cur.attemptId === st.attemptId) ? cur : {
+      v: 3, attemptId: st.attemptId, kind: st.kind, level: st.level, mode: st.mode, practice: !!st.practice
+    };
+    const rec = {};
+    Object.keys(tomb).forEach((k) => { rec[k] = tomb[k]; });
+    rec.v = 3;
+    rec.submitted = true; rec.submittedAt = Date.now(); rec.savedAt = Date.now(); rec.tab = EXAM_TAB_ID;
+    rec.rev = Math.max((cur && cur.attemptId === st.attemptId) ? (cur.rev || 0) : 0, st.rev || 0) + 1;
+    const recStr = JSON.stringify(rec);
+    snapKey(EXAM_PEND_KEY);
+    writes.push([EXAM_PEND_KEY, recStr]);
+    /* 실제 쓰기 + 다시 읽어 확인 — 하나라도 실패하면 전부 되돌린다 */
+    for (let i = 0; i < writes.length; i++){
+      const k = writes[i][0], v = writes[i][1];
+      localStorage.setItem(k, v);
+      if (examLsRaw(k) !== v) throw new Error('verify:' + k);
+    }
+    st.rev = rec.rev;
+    examMirrorLegacy(recStr);   /* 구 키 미러는 실패해도 새 키 제출 저장에는 영향 없음 */
+    return { ok: true, savedWrong: bundle.savedWrong };
+  } catch (e) {
+    rollback();
+    return { ok: false, why: 'quota' };
+  } finally { examLockRelease(tok); }
+}
+function examBlockedSubmitNotice(st, why){
+  const already = (why === 'done' || why === 'submitted');
+  const msg = already ? '이미 다른 탭에서 제출한 시험이에요. 새 기록은 남기지 않았어요.'
+    : (why === 'replaced' ? '다른 탭에서 새 시험을 시작해 이 시험은 제출할 수 없어요.'
+      : (why === 'busy' ? '저장소가 잠시 바빠요. 잠깐 뒤 다시 제출해 주세요.'
+        : '다른 탭에서 이 시험의 답안을 고쳐 이 탭에서는 제출할 수 없어요. 새로고침해 최신 답안을 이어서 풀어 주세요.'));
+  try { toast(msg); } catch (e) {}
+  try {
+    if (why === 'busy') return;
+    if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
+    const box = $('#exSheet');
+    if (box){
+      box.innerHTML = '<div class="exsheetbox"><b>' + (already ? '이미 제출한 시험이에요' : '다른 탭에서 바뀐 시험이에요') + '</b>' +
+        '<p>' + esc(msg) + '</p><div class="btns"><button id="exStaleBack">모의고사로 돌아가기</button></div></div>';
+      const b = $('#exStaleBack');
+      if (b) b.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
+    }
+  } catch (e) {}
+}
+/* R32-01 — 저장 공간 부족 등으로 제출 결과를 저장하지 못했을 때: 답안(원본)은 그대로 둔 채 다시 제출 안내를 보여 준다.
+   제출 확정(submitted·done)을 하지 않았으므로 새로고침해도 이어 풀기가 남아 있다. */
+function examSubmitFailed(st, auto, why){
+  if (why === 'done' || why === 'submitted' || why === 'replaced' || why === 'newer' || why === 'stale'){
+    examBlockedSubmitNotice(st, why); return;
+  }
+  if (why === 'busy' || why === 'noid' || why === 'nobundle'){
+    try { toast('다른 탭의 저장과 겹쳤어요. 잠깐 뒤 다시 제출해 주세요.'); } catch (e) {}
+    return;
+  }
+  st.saveFailed = true;
+  st.lastAuto = !!auto;
+  if (auto) st.autoBlocked = true;
+  const msg = '기기 저장 공간이 부족하거나 저장이 막혀 시험 결과와 오답노트를 저장하지 못했어요. 지금까지 푼 답안은 그대로 남아 있어요. 저장 공간을 조금 비운 뒤 다시 제출해 주세요.';
+  const box = $('#exSheet');
+  if (box){
+    box.innerHTML = '<div class="exsheetbox exsavefail" id="exSaveFailBox"><b>결과를 저장하지 못했어요</b><p>' + esc(msg) + '</p>' +
+      '<div class="btns"><button id="exRetrySubmit" class="primary">다시 제출</button>' +
+      (auto ? '<button id="exFailHome">모의고사로 돌아가기</button>' : '<button id="exFailStay">계속 풀기</button>') + '</div></div>';
+    try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    const rt = $('#exRetrySubmit');
+    if (rt) rt.addEventListener('click', () => { box.innerHTML = ''; st.autoBlocked = false; exSubmit(!!st.lastAuto); });
+    const stay = $('#exFailStay');
+    if (stay) stay.addEventListener('click', () => { box.innerHTML = ''; st.autoBlocked = false; exRender(); });
+    const home = $('#exFailHome');
+    if (home) home.addEventListener('click', () => { box.innerHTML = ''; HJE.st = null; try { examSetup(); } catch (e) {} });
+  }
+  try { toast('저장 공간이 부족해 결과를 저장하지 못했어요. 답안은 그대로 남아 있어요.'); } catch (e) {}
+}
+function exSubmit(auto) {
+  const st = HJE.st;
+  if (!st || st.submitted || st.submitting) return;
+  if (st.stale){ examBlockedSubmitNotice(st, st.staleReason || 'newer'); return; }
+  st.submitting = true;
+  try {
+    const res = exScore();
+    const n = st.qs.length;
+    const isH = st.kind === 'hanja';
+    let label, pass;
+    if (isH) {
+      pass = res.correct >= st.info.pass;
+      label = res.correct + '/' + n + ' (' + Math.round(res.correct / n * 100) + '점)';
+    } else {
+      const parts = st.info.parts.filter((p) => p[1]);
+      const secs = parts.map(([name]) => {
+        const r = res.byPart[name] || [0, 1];
+        return Math.round(r[0] / r[1] * 100);
+      });
+      const total = secs.reduce((a, b) => a + b, 0);
+      pass = total >= st.info.pass;
+      label = total + '/' + st.info.total + '점';
+      res.secs = secs; res.parts = parts; res.total = total;
+    }
+    const usedMs = Math.max(0, Date.now() - (st.endAt - st.info.min * 60000));
+    const bundle = examBuildResultBundle(st, res, label, pass);
+    const commit = examClaimSubmit(st, bundle);
+    if (!commit.ok){ examSubmitFailed(st, auto, commit.why); return; }
+    st.saveFailed = false;
+    st.submitted = true;
+    st.usedMs = usedMs;
+    if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
+    if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
+    st.last = { res: res, label: label, pass: pass, correct: res.correct, total: res.total, blank: res.blank };
+    st.savedWrong = commit.savedWrong || 0;
+    renderWrongBadge && renderWrongBadge();
+    exResult(res, label, pass, auto);
+  } finally { st.submitting = false; }
 }
 /* HS-32: 이번 회차의 오답을 기존 오답노트와 합친다.
    · 실제 저장할 앞 20건(keep)만 고른다 — 한 회차에 같은 표제어(id)가 여러 번이면 처음 것만
@@ -9774,7 +10004,7 @@ $('#wClear').addEventListener('click', () => {
 });
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v33 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v34 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -9966,6 +10196,8 @@ window.__hanjaApp = {
   pyCandidateScore: pyCandidateScore, pyWordSyls: pyWordSyls, pyWordVariants: pyWordVariants, pyGroupSyllables: pyGroupSyllables,
   examPendSet: examPendSet, examPendSoon: examPendSoon, examPendVerify: examPendVerify, examActive: examActive, examSaveBeforeReload: examSaveBeforeReload,
   examIsDone: examIsDone, examClaimSubmit: examClaimSubmit, examRawPend: examRawPend, examRawDone: examRawDone,
+  examSwitchLatest: examSwitchLatest, examBuildResultBundle: examBuildResultBundle, examWrongForSubmit: examWrongForSubmit,
+  examPendingKey: EXAM_PEND_KEY, examLegacyPendingKey: EXAM_PEND_LEGACY_KEY,
   hk: HK, closeHkPractice: closeHkPractice,
   /* 검증용 — 간체 획수 표와 임시 저장(이어 풀기) */
   simpStrokes: simpStrokes, wordStrokes: wordStrokes, examPendGet: examPendGet, examResume: examResume,
