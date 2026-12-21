@@ -1,0 +1,297 @@
+PASS bank 1000 questions | 1050
+PASS bank answer positions spread (① no longer dominant) | {0: 236, 1: 238, 2: 236, 3: 236, 4: 104}
+PASS per-grade spread | {'h1': {0: 57, 1: 51, 2: 56, 3: 57, 4: 19}, 'm1': {0: 39, 1: 42, 2: 41, 3: 41, 4: 18}, 'm2': {0: 93, 1: 96, 2: 94, 3: 93, 4: 46}, 'm3': {0: 47, 1: 49, 2: 45, 3: 45, 4: 21}}
+PASS 4-choice answers no longer all ① | 131
+PASS exam draws: ① share never dominant (max <= 40%) | max ① 15/45 (33%) avg=[9.6, 9.9, 10.3, 9.9, 5.3] n=32
+PASS exam draws: all positions appear on average | [9.6, 9.9, 10.3, 9.9, 5.3]
+PASS all-① answers stored 45 | [0, 0, 0, 0, 0]
+PASS all-① score == static answer key count (not 37/45) | score=11 expect=11
+PASS all-① share < 40% (v25 was 82%) | 24%
+PASS result score message shows auto? | 고1 · 11월 · 정답률 24% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 
+PASS review: 45/45 choice order·correct index·정답 번호·해설 일치 | []
+PASS review returns to result
+PASS no page/console errors in MK-01 flow | ([], [])
+PASS quit mid-exam → home CTA shows 이어서 풀기 | 모의고사 이어서 풀기
+PASS resume panel visible after reload | 중2 · 6월 · 1/45 · 남은 79:58
+PASS after resume, first unanswered (Q2) is shown | 2 / 45
+PASS resume keeps choice order | ['하던 일에서 완전히 물러났다', '일을 도와주었다']
+PASS resume keeps stored answer at same choice meaning | (1, 1)
+PASS resume keeps ids/startedAt/answers/ts | (26, 1)
+PASS resumed exam grades by same meaning (score 1) | 1
+PASS no errors in resume flow | ([], [])
+PASS setup: 2 answers saved | [0, 2, None]
+PASS sheet shows saved exam | 중1 · 6월 · 2/45 · 남은 79:59
+PASS MK-02 start button opens delete confirm (not silent overwrite) | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS confirm text shows answer count & remaining time | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS before confirm stored exam unchanged | [0, 2, None]
+PASS cancel closes confirm
+PASS cancel keeps exam sheet open
+PASS cancel keeps answers·ids·startedAt·ts | [0, 2, None]
+PASS after cancel, resume continues at 3rd question | 3 / 45
+PASS after cancel, saved exam still the same
+PASS resume-drop opens confirm | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:57이 사라집니다. 저장된 답안을 지울까요?
+PASS resume-drop cancel keeps saved exam
+PASS resume-drop confirm removes saved exam | None
+PASS resume panel hidden after drop
+PASS different exam start also confirms | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS cancel keeps previous saved exam
+PASS confirm OK starts new exam (m2 3월, fresh answers) | (1, '3월', [None, None])
+PASS confirm dialog closed
+PASS no errors in MK-02 flow | ([], [])
+PASS MK-03 clock passed 80 minutes | 4803382
+PASS expired exam auto-graded: saved exam cleared | None
+PASS auto-graded result preserved (1/45, auto) | {'auto': True, 'correct': 1, 'total': 45, 'label': '중3 · 9월'}
+PASS graded ledger records fingerprint (1회 집계 장부) | {'exmxxajm5vie6gg0': 1797863326025}
+PASS stats applied once: 1 answered (attempts 1, solved 1, correct 1) | (1, 1, 1)
+PASS stats.exam = 1 / 1 (unanswered not counted, MK-06) | {'s': 1, 'c': 1}
+PASS wrong list NOT filled for unanswered (MK-06: 0) | 0
+PASS result record keeps 45 total / 1 correct / 44 missed | (45, 1, 44)
+PASS home notice visible with score | 중3 · 9월 · 1/45 · 저장된 답안으로 채점
+PASS reload after auto-grade does NOT double count | (1, 1)
+PASS notice still shown after reload | 중3 · 9월 · 1/45 · 저장된 답안으로 채점
+PASS 결과 보기 opens preserved result (1/45) | 시간이 끝나 자동으로 채점했습니다. 중3 · 9월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어 보세요.
+PASS review of auto-graded exam shows first answer 정답 | 정답입니다
+내 답 ④ · 정답 ④
+PASS home notice cleared after viewing result
+PASS focus/visibility return auto-grades expired exam once | (2, 2, 2, 1)
+PASS repeated focus does NOT double count | (2, 2, 2)
+PASS no errors in MK-03 flow | ([], [])
+PASS tab B sees resume panel | 중2 · 9월 · 1/45 · 남은 79:59
+PASS tab B resumes same test at Q2 | 2 / 45
+PASS tab B saved Q2 | [0, 1, None]
+PASS tab A at Q3 | 3 / 45
+PASS MK-04 A save merges B's Q2: [1,2,3] all kept | [0, 1, 2]
+PASS tab A OMR shows 3 answered | 3
+PASS tab B syncs A's Q3 (storage event) → 3 answered | 3
+PASS reload B keeps all 3 answers | [0, 1, 2]
+PASS reload B resumes at Q4 | 4 / 45
+PASS reloaded B has no picked choice on new Q4 | -1
+PASS reverse order merge keeps Q1(B) & Q3(A) | [1, None, 2]
+PASS same-question conflict: latest edit (B ①) wins | [0, None, 2]
+PASS stale tab A does not overwrite newer Q1 (① kept) | [0, 3, 2]
+PASS no errors in MK-04 flow | ([], [])
+PASS r2601-same setup: examId issued at start | exmxxak91zv661xh
+PASS r2601-same setup: 1 answer saved
+PASS r2601-same sheet shows resume before expiry | 중1 · 6월 · 1/45 · 남은 80:00
+PASS r2601-same sheet still open before expiry
+PASS r2601-same clock past 80 min while sheet open | 4802534
+PASS r2601-same old exam auto-graded first (ledger 1) | {'exmxxak91zv661xh': 1797863354671}
+PASS r2601-same old result saved 1/45 auto (missed 44) | {'key': 'exmxxak91zv661xh', 'auto': True, 'correct': 1, 'total': 45, 'label': '중1 · 6월'}
+PASS r2601-same new exam started with new examId, empty answers | ('exmxxdf6swn74gfm', 0, '6월')
+PASS r2601-same stats: 1 answered counted once (attempts/solved/correct = 1) | (1, 1, 1)
+PASS r2601-same stats.exam 1/1 · wrong list 0 | ({'s': 1, 'c': 1}, [])
+PASS r2601-same notice saved (1/45) | {'key': 'exmxxak91zv661xh', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797863354671}
+PASS r2601-same exam view banner explains expiry & 1/45 | ('시간이 끝난 이전 모의고사는 자동으로 채점했어요', '중1 · 6월 · 1/45 · 저장된 답안으로 채점')
+PASS r2601-same reload1: home notice visible (1/45) | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS r2601-same reload1: last result not overwritten | exmxxak91zv661xh
+PASS r2601-same reload1: CTA resumes new exam 0/45 | ('모의고사 이어서 풀기', '0/45')
+PASS r2601-same reload1: stats & ledger unchanged | (1, 1)
+PASS r2601-same reload2: still 1 result / 1 ledger / 1 attempt | (1, 1)
+PASS r2601-same reload2: notice visible & new exam kept | exmxxdf6swn74gfm
+PASS r2601-same sheet reopens with new exam resume meta | 중1 · 6월 · 0/45 · 남은 79:56
+PASS r2601-same home notice 결과 보기 opens 1/45 auto result | 시간이 끝나 자동으로 채점했습니다. 중1 · 6월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어
+PASS r2601-same no page/console errors | ([], [])
+PASS r2601-cross setup: examId issued at start | exmxxakgmm05saa3
+PASS r2601-cross setup: 1 answer saved
+PASS r2601-cross sheet shows resume before expiry | 중1 · 6월 · 1/45 · 남은 80:00
+PASS r2601-cross sheet still open before expiry
+PASS r2601-cross clock past 80 min while sheet open | 4802480
+PASS r2601-cross old exam auto-graded first (ledger 1) | {'exmxxakgmm05saa3': 1797863364442}
+PASS r2601-cross old result saved 1/45 auto (missed 44) | {'key': 'exmxxakgmm05saa3', 'auto': True, 'correct': 1, 'total': 45, 'label': '중1 · 6월'}
+PASS r2601-cross new exam started with new examId, empty answers | ('exmxxdfeccpeh5iu', 3, '11월')
+PASS r2601-cross stats: 1 answered counted once (attempts/solved/correct = 1) | (1, 1, 1)
+PASS r2601-cross stats.exam 1/1 · wrong list 0 | ({'s': 1, 'c': 1}, [])
+PASS r2601-cross notice saved (1/45) | {'key': 'exmxxakgmm05saa3', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797863364442}
+PASS r2601-cross exam view banner explains expiry & 1/45 | ('시간이 끝난 이전 모의고사는 자동으로 채점했어요', '중1 · 6월 · 1/45 · 저장된 답안으로 채점')
+PASS r2601-cross reload1: home notice visible (1/45) | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS r2601-cross reload1: last result not overwritten | exmxxakgmm05saa3
+PASS r2601-cross reload1: CTA resumes new exam 0/45 | ('모의고사 이어서 풀기', '0/45')
+PASS r2601-cross reload1: stats & ledger unchanged | (1, 1)
+PASS r2601-cross reload2: still 1 result / 1 ledger / 1 attempt | (1, 1)
+PASS r2601-cross reload2: notice visible & new exam kept | exmxxdfeccpeh5iu
+PASS r2601-cross sheet reopens with new exam resume meta | 고1 · 11월 · 0/45 · 남은 79:56
+PASS r2601-cross home notice 결과 보기 opens 1/45 auto result | 시간이 끝나 자동으로 채점했습니다. 중1 · 6월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어
+PASS r2601-cross no page/console errors | ([], [])
+PASS boundary 79:59 not expired yet | 4799033
+PASS just-before limit: normal confirm modal, not graded yet | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:01이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS cancel keeps saved exam & no ledger
+PASS boundary exactly at 80:00 (>= EXAM_MS) | 4800033
+PASS exactly-at-limit: old graded first, new started | ('exmxxako862m3zp0', 'exmxxdfjzd231mcn')
+PASS exactly-at-limit reload x2: still 1 result, 1 attempt | (1, 1, 1)
+PASS boundary no errors | ([], [])
+PASS tab B sees resume panel | 중1 · 6월 · 2/45 · 남은 79:58
+PASS B resumed same examId at Q3 | 3 / 45
+PASS MK-04 merge: 4 answers saved | [1, 1, 1, 3]
+PASS A first submit result 4/45 | 4
+PASS ledger 1 entry keyed by examId | {'exmxxakv6rgstaki': 1797858584917}
+PASS stats: attempts 4 / solved 4 / correct 4 (not 45, not 90) | (4, 4, 4)
+PASS stats.exam 4 / 4 · wrong list 0 | ({'s': 4, 'c': 4}, [])
+PASS saved exam cleared after submit
+PASS B locked to read-only confirmed result 4/45 | 다른 탭에서 먼저 제출했어요. 중1 · 6월 · 정답률 9% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역
+PASS B late change/submit ignored: still 4/45, ledger 1, attempts 4 | (4, 1, 4)
+PASS B reload: no resume, 4/45 kept, no double count | (4, 4, 4)
+PASS A reload: result 4/45, 45 not 90 | (4, 4)
+PASS no errors in R26-02 A/B | ([], ([], []))
+GROUP r2602 attempt 1 crashed: BrowserContext.new_page: Target crashed 
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 979, in main
+    fn(b, ctx0, pg0)
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 714, in group_r2602
+    ctx2 = fresh_ctx(b); pa2 = attach(ctx2.new_page())
+                                      ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 2752, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/browser_context.py", line 472, in new_page
+    return Page.from_((await self._channel.newPage(timeout=NO_TIMEOUT))["page"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserContext.new_page: Target crashed 
+PASS tab B sees resume panel | 중1 · 6월 · 2/45 · 남은 79:58
+PASS B resumed same examId at Q3 | 3 / 45
+PASS MK-04 merge: 4 answers saved | [0, 3, 2, 3]
+PASS A first submit result 4/45 | 4
+PASS ledger 1 entry keyed by examId | {'exmxxal5xnpsfdgr': 1797858598632}
+PASS stats: attempts 4 / solved 4 / correct 4 (not 45, not 90) | (4, 4, 4)
+PASS stats.exam 4 / 4 · wrong list 0 | ({'s': 4, 'c': 4}, [])
+PASS saved exam cleared after submit
+PASS B locked to read-only confirmed result 4/45 | 다른 탭에서 먼저 제출했어요. 중1 · 6월 · 정답률 9% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역
+PASS B late change/submit ignored: still 4/45, ledger 1, attempts 4 | (4, 1, 4)
+PASS B reload: no resume, 4/45 kept, no double count | (4, 4, 4)
+PASS A reload: result 4/45, 45 not 90 | (4, 4)
+PASS no errors in R26-02 A/B | ([], ([], []))
+GROUP r2602 attempt 2 crashed: BrowserContext.new_page: Target crashed 
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 979, in main
+    fn(b, ctx0, pg0)
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 714, in group_r2602
+    ctx2 = fresh_ctx(b); pa2 = attach(ctx2.new_page())
+                                      ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 2752, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/browser_context.py", line 472, in new_page
+    return Page.from_((await self._channel.newPage(timeout=NO_TIMEOUT))["page"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserContext.new_page: Target crashed 
+PASS tab B sees resume panel | 중1 · 6월 · 2/45 · 남은 79:58
+PASS B resumed same examId at Q3 | 3 / 45
+PASS MK-04 merge: 4 answers saved | [0, 2, 3, 1]
+PASS A first submit result 4/45 | 4
+PASS ledger 1 entry keyed by examId | {'exmxxalgcwunusnx': 1797858612298}
+PASS stats: attempts 4 / solved 4 / correct 4 (not 45, not 90) | (4, 4, 4)
+PASS stats.exam 4 / 4 · wrong list 0 | ({'s': 4, 'c': 4}, [])
+PASS saved exam cleared after submit
+PASS B locked to read-only confirmed result 4/45 | 다른 탭에서 먼저 제출했어요. 중1 · 6월 · 정답률 9% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역
+PASS B late change/submit ignored: still 4/45, ledger 1, attempts 4 | (4, 1, 4)
+PASS B reload: no resume, 4/45 kept, no double count | (4, 4, 4)
+PASS A reload: result 4/45, 45 not 90 | (4, 4)
+PASS no errors in R26-02 A/B | ([], ([], []))
+PASS scenario2: B on Q3 of same exam
+PASS scenario2: A submitted 2/45 | 2
+PASS scenario2: B sees locked 2/45 result | 2
+PASS scenario2: B late pick ignored; no second result (not 3/45) | (2, 2, None)
+PASS scenario2: A reload has no resume (already submitted)
+PASS scenario2: attempts 2, stats.exam 2 (not 90) | (2, {'s': 2, 'c': 2})
+PASS scenario2: no errors | ([], [])
+PASS simultaneous submit: single ledger entry | {'exmxxalw8hwm7hm9': 1797858631872}
+PASS simultaneous submit: one score 2/45, attempts 2 (no double count) | (2, 45, 2, {'s': 2, 'c': 2})
+PASS simultaneous submit: saved exam cleared
+PASS simultaneous submit: both tabs show confirmed 2/45 (or read-only lock) | ('2', '2')
+PASS simultaneous submit: no errors | ([], [], [], [])
+PASS B on old exam Q3
+PASS swap confirm shows old exam | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:56이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS A new exam: different examId, 고1 11월, empty | ('exmxxam5p1dwb6di', 3, '11월')
+PASS A new exam Q1 answer saved | [1, None]
+PASS B detects replace → stale banner | 다른 탭에서 모의고사가 바뀌었어요
+PASS B choices locked (read-only)
+PASS B late pick rejected: new exam id/startedAt/ids/answers intact | ('exmxxam5p1dwb6di', 1797858640981, [1, None, None, None])
+PASS B late pick: no grading/stats from old exam | (None, None, None)
+PASS B stale tab hides grade submit button
+PASS B reload: home CTA resumes new exam 1/45 | ('모의고사 이어서 풀기', '1/45')
+GROUP r2603 attempt 1 crashed: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempti
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 979, in main
+    fn(b, ctx0, pg0)
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 811, in group_r2603
+    tap(pb, '#ctaStart'); pb.wait_for_timeout(200)
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_regress.py", line 76, in tap
+    pg.locator(sel).first.click()
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11045, in click
+    self._sync(
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+PASS B on old exam Q3
+PASS swap confirm shows old exam | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:57이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS A new exam: different examId, 고1 11월, empty | ('exmxxamflh7cwma4', 3, '11월')
+PASS A new exam Q1 answer saved | [0, None]
+PASS B detects replace → stale banner | 다른 탭에서 모의고사가 바뀌었어요
+PASS B choices locked (read-only)
+PASS B late pick rejected: new exam id/startedAt/ids/answers intact | ('exmxxamflh7cwma4', 1797858653813, [0, None, None, None])
+PASS B late pick: no grading/stats from old exam | (None, None, None)
+PASS B stale tab hides grade submit button
+PASS B reload: home CTA resumes new exam 1/45 | ('모의고사 이어서 풀기', '1/45')
+PASS B reload: resume panel shows 고1 · 11월 1/45 | 고1 · 11월 · 1/45 · 남은 79:57
+PASS B resumes new exam at Q2; ids/startedAt/order/answers intact | ('2 / 45', 'exmxxamflh7cwma4', [0, None])
+PASS A reload: new exam preserved (examId/startedAt/answers)
+PASS no errors in R26-03 | ([], ([], []))
+
+TOTAL 159/159 passed

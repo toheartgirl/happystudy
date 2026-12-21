@@ -1,0 +1,171 @@
+PASS setup: 중1 6월 1답 저장
+PASS B sees resume panel 1/45 | 중1 · 6월 · 1/45 · 남은 79:58
+PASS B drop confirm open (중1 6월 · 1문항) | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS A swap confirm appears
+PASS A new exam 고1 11월 with new examId | ('exmxxap4e9xlwodk', 3, '11월')
+PASS A saved new exam 2 answers
+PASS B stale confirm still open before click | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지
+PASS R27-01(1) B approval discarded: new exam id/startedAt/ids/answers intact | ('exmxxap4e9xlwodk', 1797858779265, [3, 2, None])
+PASS R27-01(1) B sees notice that previous approval was cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(1) B exam sheet now reflects new exam (고1 · 11월 2/45) | 고1 · 11월 · 2/45 · 남은 79:59
+PASS R27-01(1) no grading/ledger from discarded approval | (None, None)
+PASS A reload: CTA resumes new exam 2/45 | ('모의고사 이어서 풀기', '2/45')
+PASS A reload: resume meta 고1 · 11월 2/45 | 고1 · 11월 · 2/45 · 남은 79:56
+PASS A resume keeps examId/startedAt/ids/answers at Q3 | ('3 / 45', 'exmxxap4e9xlwodk')
+PASS A no page errors in (1) | ([], [])
+PASS B no page errors in (1) | ([], [])
+PASS R27-01(2) B start confirm open with 삭제하고 새로 시작 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS R27-01(2) A new exam starts with 2 answers
+PASS R27-01(2) B stale start approval discarded: new exam intact (not empty 중1) | ('exmxxapd7v10c38k', 3, [0, 1, None])
+PASS R27-01(2) B informed approval cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(2) B reload x2: new exam preserved (id/startedAt/ids/answers) | ('exmxxapd7v10c38k', [0, 1, None])
+PASS R27-01(2) B home CTA shows 2/45 resume | ('모의고사 이어서 풀기', '2/45')
+PASS R27-01(2) no errors | ([], [])
+PASS R27-01(3) B drop confirm shows 1문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS setup: A same exam now 3 answers
+PASS B stale dialog still says 1문항 before clicking | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) after first OK: dialog re-asks with latest count 3문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 3문항과 남은 시간 79:56이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) saved 3-answer exam NOT deleted on first OK | exmxxapj4zqr5gbp
+PASS R27-01(3) second OK deletes saved exam | None
+PASS R27-01(3) no ledger/result from delete | (None, None)
+PASS R27-01(3) no errors | ([], [])
+GROUP r2701 attempt 1 crashed: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempti
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_r27.py", line 922, in main
+    fn(b, ctx0, pg0)
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_r27.py", line 276, in group_r2701
+    tap(pb4, '#ctaStart'); pb4.wait_for_timeout(150); tap(pb4, '#exResumeDrop'); pb4.wait_for_timeout(180)
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_r27.py", line 76, in tap
+    pg.locator(sel).first.click()
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11045, in click
+    self._sync(
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+PASS setup: 중1 6월 1답 저장
+PASS B sees resume panel 1/45 | 중1 · 6월 · 1/45 · 남은 79:58
+PASS B drop confirm open (중1 6월 · 1문항) | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS A swap confirm appears
+PASS A new exam 고1 11월 with new examId | ('exmxxapy6go4nktx', 3, '11월')
+PASS A saved new exam 2 answers
+PASS B stale confirm still open before click | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지
+PASS R27-01(1) B approval discarded: new exam id/startedAt/ids/answers intact | ('exmxxapy6go4nktx', 1797858817864, [0, 3, None])
+PASS R27-01(1) B sees notice that previous approval was cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(1) B exam sheet now reflects new exam (고1 · 11월 2/45) | 고1 · 11월 · 2/45 · 남은 79:59
+PASS R27-01(1) no grading/ledger from discarded approval | (None, None)
+PASS A reload: CTA resumes new exam 2/45 | ('모의고사 이어서 풀기', '2/45')
+PASS A reload: resume meta 고1 · 11월 2/45 | 고1 · 11월 · 2/45 · 남은 79:57
+PASS A resume keeps examId/startedAt/ids/answers at Q3 | ('3 / 45', 'exmxxapy6go4nktx')
+PASS A no page errors in (1) | ([], [])
+PASS B no page errors in (1) | ([], [])
+PASS R27-01(2) B start confirm open with 삭제하고 새로 시작 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS R27-01(2) A new exam starts with 2 answers
+PASS R27-01(2) B stale start approval discarded: new exam intact (not empty 중1) | ('exmxxaq6zkx6hcfg', 3, [2, 3, None])
+PASS R27-01(2) B informed approval cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(2) B reload x2: new exam preserved (id/startedAt/ids/answers) | ('exmxxaq6zkx6hcfg', [2, 3, None])
+PASS R27-01(2) B home CTA shows 2/45 resume | ('모의고사 이어서 풀기', '2/45')
+PASS R27-01(2) no errors | ([], [])
+PASS R27-01(3) B drop confirm shows 1문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS setup: A same exam now 3 answers
+PASS B stale dialog still says 1문항 before clicking | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) after first OK: dialog re-asks with latest count 3문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 3문항과 남은 시간 79:56이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) saved 3-answer exam NOT deleted on first OK | exmxxaqcvs9tqqv8
+PASS R27-01(3) second OK deletes saved exam | None
+PASS R27-01(3) no ledger/result from delete | (None, None)
+PASS R27-01(3) no errors | ([], [])
+PASS control: B drop confirm open
+PASS control: cancel keeps new exam fully intact | ('exmxxaqmll0wxn7o', [0, None])
+PASS control: confirm closed after cancel
+PASS control: no errors | ([], [])
+PASS setup: clock at 79:58 (< 80 min) | 4798043
+PASS R27-02 confirm open with ~00:02 left | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:02이 사라집니다. 저장된 답안을 지울까요?
+PASS clock past 80:01.1 while dialog open | 4801142
+PASS R27-02(1) expired exam auto-graded 1/45 (auto) on drop approval | {'key': 'exmxxaqpvplrtzm1', 'auto': True, 'correct': 1, 'total': 45}
+PASS R27-02(1) ledger has 1 entry for examId | {'exmxxaqpvplrtzm1': 1797863654941}
+PASS R27-02(1) notice saved 1/45 | {'key': 'exmxxaqpvplrtzm1', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797863654941}
+PASS R27-02(1) stats once: attempts 1 / solved 1 / correct 1 | (1, 1, 1)
+PASS R27-02(1) stats.exam 1/1 · wrong 0 | ({'s': 1, 'c': 1}, [])
+PASS R27-02(1) saved exam cleared only after grading | None
+PASS R27-02(1) sheet resume panel hidden after graded
+PASS R27-02(1) home notice visible 1/45 | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS R27-02(1) reload1: same result, ledger 1, attempts 1, notice still | (1, 1, 1, True)
+PASS R27-02(1) reload2: still 1 result / 1 ledger / 1 attempt | (1, 1, 1)
+PASS R27-02(1) home 1/1050 & 100% & 1일 | ('1\n/1050', '100\n%')
+PASS R27-02(1) no errors | ([], [])
+PASS boundary: confirm open just before 80:00 | 4799551
+PASS boundary: clock at 80:00 (within 150ms of exact limit) | 4800043
+PASS boundary 80:00: graded first, ledger 1, result 1/45, saved cleared | ('exmxxaqwrfr1gjgt', 1, None)
+PASS boundary 80:00 reload x2: still 1 result / 1 attempt | (1, 1, 1)
+PASS boundary no errors | ([], [])
+PASS 79:59 approval before expiry: normal delete, no grading | (None, None, None)
+PASS 79:59 normal delete toast | 저장된 답안을 삭제했습니다. 새 모의고사를 시작할 수 있어요.
+PASS 79:59 no errors | ([], [])
+PASS cancel-expired setup: confirm open
+PASS cancel after expiry: auto-graded once (1/45, ledger 1, saved cleared) | (1, 1, True)
+PASS cancel after expiry reload x2: still 1 result / 1 attempt | (1, 1, 1)
+PASS cancel-expired no errors | ([], [])
+PASS start-modal setup: confirm open before expiry | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:02이 사라집니다. 지우고 처음부터 
+PASS start-modal expired: old graded first (1/45 auto, ledger 1) | ('exmxxarcjy1xxgmc', 1)
+PASS start-modal expired: new exam started (m2 9월, new examId, empty) | ('exmxxgh2pau7qnxx', 1, '9월')
+PASS start-modal expired: banner shows old 1/45 | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS start-modal expired no errors | ([], [])
+PASS R27-03 setup: B on same exam at Q5 | 5 / 45
+PASS R27-03 A submits: 3/45, attempts 4 / solved 4 / correct 3, wrong 1 | ('3', 4, 4, 3, ['v09'])
+PASS R27-03 A stats.exam 4/3 & ledger 1 | ({'s': 4, 'c': 3}, {'exmxxargw021waor': 1797858892878})
+PASS R27-03 B sees confirmed 3/45 | 3
+PASS R27-03 B home (no reload) shows 4/1050 · 75% · 1일 · wrong 1 | ('4\n/1050', '75\n%', '1일', '1\n개')
+PASS R27-03 B starts 고1 11월 without reload (no stale confirm) | 고1 · 11월
+PASS R27-03 second exam has non-overlapping question | 45
+PASS R27-03 B second exam 1/45 | 1
+PASS R27-03 after 2nd exam: ledger 2 entries | ['exmxxargw021waor', 'exmxxarlztoh5fjc']
+PASS R27-03 merged: solved 5 / attempts 5 / correct 4 (not 1/1/1) | (5, 5, 4)
+PASS R27-03 merged: wrong note keeps first exam wrong (1건, lost 0) | ['v09']
+PASS R27-03 merged: stats.exam 5 / 4 | {'s': 5, 'c': 4}
+PASS R27-03 merged: area stats sum 5 / 4 | (5, 4, {'vocab': {'s': 5, 'c': 4}, 'exam': {'s': 5, 'c': 4}})
+PASS R27-03 merged: seen ids include first 4 + unique new one | 5
+PASS R27-03 B home after reload: 5/1050 · 80% · wrong 1 | ('5\n/1050', '80\n%', '1\n개')
+PASS R27-03 A reload: same merged totals 5/5/4, wrong kept, ledger 2 | (5, 5, 4, ['v09'])
+PASS R27-03 A home: 5/1050 · 80% · wrong 1 | ('5\n/1050', '80\n%', '1\n개')
+PASS R27-03 wrong-note opens the lost-then-kept first-exam wrong item | ('1 / 1', '오답 노트')
+PASS R27-03 no errors A | ([], [])
+PASS R27-03 no errors B | ([], [])
+PASS R27-03 control with mid-reload: same merged totals 5/5/4 & wrong kept | (5, 5, 4, ['v25'])
+PASS R27-03 control no errors | ([], [])
+PASS R27-03 swap setup: B submits first 3/45
+PASS R27-03 swap: A sees confirmed 3/45 from B | 3
+PASS R27-03 swap: A home (no reload) shows 4/1050 · 75% | ('4\n/1050', '75\n%')
+PASS R27-03 swap order: same merged totals 5/5/4, wrong kept, ledger 2 | (5, 5, 4, ['v10'], 2)
+PASS R27-03 swap order: B reload sees 5/1050 · 80% · wrong 1 | ('5\n/1050', '80\n%')
+PASS R27-03 swap no errors | ([], [])
+
+TOTAL 95/95 passed

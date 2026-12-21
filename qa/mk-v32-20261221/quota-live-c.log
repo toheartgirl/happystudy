@@ -1,0 +1,86 @@
+PASS quota manual-0-2tab setup 3 answers saved | [1, 1, 3]
+PASS quota manual-0-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-0-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-0-2tab storage filled to margin 0 | {'initial': 810, 'n': 5242047, 'limit': True, 'margin': 0, 'ok': True}
+PASS quota manual-0-2tab manual at limit shows score 2 with save-failure warning, in-progress kept pending | {'in_progress': [1797859148240, '6월', [1, 1, 3, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': '2', 'counters': {'mid_kor_seen_base': 0}, 'seen': 0
+PASS quota manual-0-2tab other tab is locked when pending submit appears | True
+PASS quota manual-0-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-0-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-0-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-0-2tab B tab produced no extra ledger/last | {'exmxxax13k0s69rj': 1797859154024}
+PASS quota manual-0-2tab no errors in B | ([], [])
+PASS quota manual-0-2tab no errors | ([], [])
+TOTAL 12/12 passed
+SPEC manual:0:1: 12/12 passed (attempt 1)
+PASS quota manual-95-2tab setup 3 answers saved | [1, 3, 3]
+Traceback (most recent call last):
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/run_quota_chunk.py", line 39, in main
+    res = run_one(spec)
+          ^^^^^^^^^^^^^
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/run_quota_chunk.py", line 27, in run_one
+    T.quota_case(b, mode, int(margin), two_tab=(two == '1'))
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_new.py", line 342, in quota_case
+    tap(pb, '#ctaStart', 180)
+  File "/workspace/work/happystudy/qa/mk-v32-20261221/test_v32_new.py", line 78, in tap
+    pg.locator(sel).first.click()
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11045, in click
+    self._sync(
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Locator.click: Target crashed 
+Call log:
+  - waiting for locator("#ctaStart").first
+    - locator resolved to <button id="ctaStart" type="button" class="home-play" aria-label="실전 모의고사 45문항 80분 시작">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+TOTAL 0/1 passed
+SPEC manual:95:1 attempt 1: 0/1 passed, retry
+PASS quota manual-95-2tab setup 3 answers saved | [1, 3, 2]
+PASS quota manual-95-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-95-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-95-2tab storage filled to margin 95 | {'initial': 809, 'n': 5242048, 'limit': True, 'margin': 95, 'ok': True}
+PASS quota manual-95-2tab manual at limit shows score 2 with save-failure warning, in-progress kept pending | {'in_progress': [1797859169573, '6월', [1, 3, 2, None, None]], 'pending': True, 'journal': False, 'last': [None, None, None, None, None], 'ledger': 0, 'exam_stats': None, 'wrong': 0, 'notice': False, 'score': '2', 'counters': {'mid_kor_seen_base': 0}, 'seen': 0
+PASS quota manual-95-2tab other tab is locked when pending submit appears | True
+PASS quota manual-95-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-95-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-95-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-95-2tab B tab produced no extra ledger/last | {'exmxxaxhk5xz36qp': 1797859175183}
+PASS quota manual-95-2tab no errors in B | ([], [])
+PASS quota manual-95-2tab no errors | ([], [])
+TOTAL 12/12 passed
+SPEC manual:95:1: 12/12 passed (attempt 2)
+PASS quota manual-6000-2tab setup 3 answers saved | [3, 1, 3]
+PASS quota manual-6000-2tab B sees resume 3/45 | 중1 · 6월 · 3/45 · 남은 79:58
+PASS quota manual-6000-2tab B on same Q4 (3 answered) | 4 / 45
+PASS quota manual-6000-2tab storage filled to margin 6000 | {'initial': 813, 'n': 5242044, 'limit': True, 'margin': 6000, 'ok': True}
+PASS quota manual-6000-2tab control saves immediately (last 2, ledger 1, exam cleared) | {'in_progress': None, 'pending': None, 'journal': None, 'last': ['exmxxaxress46fdn', '중1 · 6월', 2, False, 1797859186133], 'ledger': 1, 'exam_stats': {'s': 3, 'c': 2}, 'wrong': 1, 'notice': False, 'score': '2', 'counters': {'mid_kor_streak': 1, 'mid_kor_total_c
+PASS quota manual-6000-2tab after release reload1 credited once, exam cleared | ([2, 1, 3, 1, 3, 2], None, None)
+PASS quota manual-6000-2tab after release reload2 still same (no double count) | [2, 1, 3, 1, 3, 2]
+PASS quota manual-6000-2tab B tab reload x2 same counters (dup 0) | ([2, 1, 3, 1, 3, 2], [2, 1, 3, 1, 3, 2])
+PASS quota manual-6000-2tab B tab produced no extra ledger/last | {'exmxxaxress46fdn': 1797859186133}
+PASS quota manual-6000-2tab no errors in B | ([], [])
+PASS quota manual-6000-2tab no errors | ([], [])
+TOTAL 11/11 passed
+SPEC manual:6000:1: 11/11 passed (attempt 1)
+
+TOTAL 35/35 passed
