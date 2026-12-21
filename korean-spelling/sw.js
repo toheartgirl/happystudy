@@ -4,7 +4,7 @@
    · data.js·아이콘·매니페스트는 캐시를 바로 주고, 뒤에서 새 파일로 갱신합니다
      (문장·문제를 고쳐 올려도 다음에 열 때 새 내용이 됩니다). */
 const BASE = '/happystudy/korean-spelling/';
-const CACHE = 'korean-spelling-v14';
+const CACHE = 'korean-spelling-v15';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
@@ -15,18 +15,29 @@ const PRECACHE = [
   BASE + 'icons/icon-512.png',
   BASE + 'fonts/pretendard-var.woff2',
   BASE + 'fonts/jua-400.woff2',
-  BASE + 'fonts/gaegu-400.woff2',
-  BASE + 'fonts/gosi.woff2',
-  BASE + 'fonts/jeongja.woff2',
-  BASE + 'fonts/myeongjo.woff2',
-  BASE + 'fonts/postcard.woff2',
-  BASE + 'fonts/cloud.woff2',
-  BASE + 'fonts/dakku.woff2',
-  BASE + 'fonts/notebook.woff2',
-  BASE + 'fonts/slim.woff2',
-  BASE + 'fonts/baby.woff2',
-  BASE + 'fonts/brush.woff2',
-  BASE + 'fonts/pen.woff2'
+  BASE + 'fonts/dahaeng.woff2',
+  BASE + 'fonts/godik.woff2',
+  BASE + 'fonts/junghak.woff2',
+  BASE + 'fonts/cheolpil.woff2',
+  BASE + 'fonts/bareun.woff2',
+  BASE + 'fonts/dasi.woff2',
+  BASE + 'fonts/bisang.woff2',
+  BASE + 'fonts/anssang.woff2',
+  BASE + 'fonts/ttobak.woff2',
+  BASE + 'fonts/gaegu.woff2',
+  BASE + 'fonts/yeonae.woff2',
+  BASE + 'fonts/harabeoji.woff2',
+  BASE + 'fonts/somi.woff2',
+  BASE + 'fonts/jangmi.woff2',
+  BASE + 'fonts/gounbam.woff2',
+  BASE + 'fonts/pen.woff2',
+  BASE + 'fonts/mini.woff2',
+  BASE + 'fonts/siu.woff2',
+  BASE + 'fonts/himelody.woff2',
+  BASE + 'fonts/beomsom.woff2',
+  BASE + 'fonts/dongdong.woff2',
+  BASE + 'fonts/monggeul.woff2',
+  BASE + 'fonts/gippeum.woff2'
 ];
 
 async function precache() {
