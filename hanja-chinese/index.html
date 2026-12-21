@@ -2110,6 +2110,107 @@ body.entered #app{animation:appIn .5s ease both}
 .zwords .zempty{list-style:none;padding:9px 10px;border-radius:11px;border:1px dashed var(--line);background:var(--card-2);font-size:11.5px;line-height:1.55;color:var(--ink-3);text-align:center;word-break:keep-all}
 .src-lic{margin-top:6px}
 .src-lic summary{cursor:pointer;font-size:11px;font-weight:800;color:var(--ink-2)}
+/* ================= v35 — 약점 집중 복습 · 혼동 한자 연계 ================= */
+.hv-weak{position:relative;z-index:4;display:flex;align-items:center;gap:9px;width:100%;margin:8px 0 0;padding:9px 11px;
+  border-radius:16px;text-align:left;font-family:var(--sans);color:#4A1A12;
+  background:linear-gradient(150deg,rgba(255,246,232,.96),rgba(255,226,205,.94));
+  border:1px solid rgba(178,58,44,.35);box-shadow:0 4px 0 rgba(190,110,80,.35),0 10px 20px rgba(60,20,10,.18)}
+.hv-weak[hidden]{display:none}
+.hv-weak:active{transform:translateY(2px)}
+.hv-weak .hw-ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:17px;
+  background:linear-gradient(180deg,#FF9B62,#E14B25);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.hv-weak .hw-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.hv-weak b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#7C2216;line-height:1.2}
+.hv-weak i{font-style:normal;font-size:10px;line-height:1.4;color:#8A5346;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv-weak .hw-go{flex:none;font-size:18px;line-height:1;color:#B2503C}
+.wtools .weakbtn{background:linear-gradient(180deg,#FF9B62,#E14B25);border-color:#C13F1E;color:#fff}
+.wtools .weakbtn[hidden]{display:none}
+.qweakbar{margin:-2px 0 9px;padding:7px 10px;border-radius:10px;background:var(--joo-soft);
+  border:1px dashed var(--joo);color:var(--joo-ink);font-size:11.5px;font-weight:700;line-height:1.45;text-align:center}
+.qweakbar[hidden]{display:none}
+.fblinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fblink{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 10px;border-radius:9px;
+  border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.fblink.twin{color:#1F4E6B;background:rgba(60,140,190,.12);border-color:rgba(40,110,160,.35)}
+.rweak{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.rweak[hidden]{display:none}
+.rweak button{width:100%;height:42px;border-radius:11px;font-size:13px;font-weight:700;
+  border:1px solid rgba(178,58,44,.35);background:var(--joo-soft);color:var(--joo-ink)}
+.rweak button:first-child{background:linear-gradient(180deg,#FF9B62,#E14B25);color:#fff;border-color:#C13F1E}
+#twinWrap{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+#twinWrap.on{visibility:visible}
+#twinWrap .veil{position:absolute;inset:0;background:rgba(28,20,12,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease}
+#twinWrap.on .veil{opacity:1}
+#twinSheet{position:relative;width:100%;max-width:520px;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  box-shadow:0 -18px 40px -20px rgba(20,12,4,.6);padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.25,1)}
+#twinWrap.on #twinSheet{transform:translateY(0)}
+.twin-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.twin-top b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.twin-top .x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+.twin-lead{margin:2px 2px 10px;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.twcard{margin-top:10px;padding:11px 11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.twcard .tk{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.twcard .tk.shp{color:var(--joo);background:var(--joo-soft);border-color:rgba(178,58,44,.3)}
+.twcard .tk.snd{color:var(--jade);background:var(--jade-soft);border-color:rgba(63,107,87,.3)}
+.twrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.twcell{flex:1 1 88px;min-width:0;padding:9px 6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.twcell .ch{font-family:var(--hanja);font-size:42px;line-height:1.05;color:var(--ink)}
+.twcell .r{font-size:11px;font-weight:700;color:var(--joo-ink);word-break:keep-all}
+.twcell .m{font-size:10px;line-height:1.35;color:var(--ink-3);word-break:keep-all}
+.twtip{margin:9px 1px 0;font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.twacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.twacts button{min-height:36px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.twacts button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.twin-all{width:100%;height:42px;margin-top:12px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);
+  font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.twinsheetLinks{display:flex;flex-direction:column;gap:7px;margin:6px 0 2px}
+.twlink{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:9px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card)}
+.twlink .tlkind{font-size:9.5px;font-weight:800;color:var(--joo)}
+.twlink .tlkind.snd{color:var(--jade)}
+.twlink b{font-family:var(--hanja);font-size:18px;letter-spacing:.08em;color:var(--ink);line-height:1.25}
+.twlink i{font-style:normal;font-size:10.5px;line-height:1.45;color:var(--ink-3);word-break:keep-all}
+.itwinrow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.itwinrow button{min-height:32px;padding:5px 9px;border-radius:8px;border:1px solid rgba(40,110,160,.32);
+  background:rgba(60,140,190,.10);font-size:10.5px;font-weight:700;color:#1F4E6B}
+.wkhub{display:flex;flex-direction:column;gap:10px}
+.wkhero{padding:12px;border-radius:14px;border:1px solid rgba(178,58,44,.35);background:linear-gradient(160deg,var(--joo-soft),var(--card));box-shadow:var(--shadow)}
+.wkhero > b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--joo-ink)}
+.wkhero p{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.wkhero p b{display:inline;font-size:inherit;font-weight:800;letter-spacing:0;color:var(--joo-ink)}
+.wkacts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.wkacts button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800;color:var(--ink)}
+.wkacts button em{font-style:normal;font-size:10px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.wkacts button.pri{background:linear-gradient(180deg,#FF9B62,#E14B25);border-color:#C13F1E;color:#fff}
+.wkacts button.pri em{color:#FFE9DC}
+.wkacts button:disabled{opacity:.45}
+.wkchips{display:flex;flex-wrap:wrap;gap:6px}
+.wkchips button{min-height:34px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.wkchips button[aria-pressed="true"]{border-color:var(--joo);background:var(--joo-soft);color:var(--joo-ink)}
+.wkitem{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.wkitem + .wkitem{margin-top:8px}
+.wktop{display:flex;align-items:center;gap:8px;min-width:0}
+.wkch{font-family:var(--hanja);font-size:30px;line-height:1.1;color:var(--ink);flex:none}
+.wkch.idi{font-size:19px;letter-spacing:.02em}
+.wkinfo{flex:1;min-width:0}
+.wkinfo b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
+.wkinfo i{display:block;font-style:normal;font-size:10.5px;line-height:1.4;color:var(--ink-3);margin-top:1px;overflow-wrap:anywhere}
+.wkwhy{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.wkwhy span{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--joo-soft);color:var(--joo-ink);border:1px solid rgba(178,58,44,.25)}
+.wkwhy span.flash{background:rgba(60,140,190,.10);color:#1F4E6B;border-color:rgba(40,110,160,.3)}
+.wkbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wkbtns button{min-height:34px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card-2);font-size:11px;font-weight:700;color:var(--ink-2)}
+.wkbtns button.tw{color:#1F4E6B;background:rgba(60,140,190,.10);border-color:rgba(40,110,160,.3)}
+.wkbtns button.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wkempty{padding:18px 12px;border-radius:12px;border:1px dashed var(--line);text-align:center;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.wbtns .wtwin,.wbtns .wwrite{padding:6px 10px;border-radius:9px;border:1px solid rgba(40,110,160,.32);background:rgba(60,140,190,.10);font-size:11px;font-weight:700;color:#1F4E6B}
+.wrprompt .wtwin{margin-top:8px;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 11px;border-radius:9px;
+  border:1px solid rgba(40,110,160,.32);background:rgba(60,140,190,.10);font-size:11.5px;font-weight:700;color:#1F4E6B}
 .src-lic pre{margin:6px 0 0;padding:9px 10px;max-height:180px;overflow:auto;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:9.5px;line-height:1.5;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
@@ -2180,6 +2281,13 @@ body.entered #app{animation:appIn .5s ease both}
             <span id="questGoLabel">바로 시작하기</span>
           </button>
         </div>
+
+        <!-- v35 — 약점 집중 복습 입구 (약점이 있을 때만 보인다) -->
+        <button class="hv-weak" id="homeWeak" type="button" hidden aria-label="약점 집중 복습">
+          <span class="hw-ic" aria-hidden="true">🔥</span>
+          <span class="hw-tx"><b>약점 집중 복습</b><i id="homeWeakSub">틀린 한자·사자성어를 모았어요</i></span>
+          <span class="hw-go" aria-hidden="true">›</span>
+        </button>
 
         <div class="hv-stage" aria-hidden="true"></div>
 
@@ -2471,6 +2579,7 @@ body.entered #app{animation:appIn .5s ease both}
           <span class="sc" id="qScore">✓ 0</span>
           <button class="quit" id="qQuit">그만</button>
         </div>
+        <div class="qweakbar" id="qWeakBar" hidden>🔥 약점 집중 복습 — 틀리거나 ‘다시 볼래요’로 모은 문제예요. 맞히면 목록에서 사라져요.</div>
         <p class="qask" id="qAsk"></p>
         <div class="qprompt" id="qPrompt"></div>
         <div class="opts" id="qOpts"></div>
@@ -2486,6 +2595,11 @@ body.entered #app{animation:appIn .5s ease both}
           <div class="rbtns">
             <button id="rAgain">한 번 더</button>
             <button id="rWrongBtn" class="primary">오답노트</button>
+          </div>
+          <div class="rweak" id="rWeakBox" hidden>
+            <button id="rWeakGo" type="button">🔥 약점 집중 복습 시작</button>
+            <button id="rWeakWrite" type="button">✍️ 약점 한자 따라 쓰기</button>
+            <button id="rWeakHub" type="button">📋 약점 목록 보기</button>
           </div>
           <ul class="rlist" id="rList"></ul>
         </div>
@@ -2503,6 +2617,7 @@ body.entered #app{animation:appIn .5s ease both}
       </div>
       <div class="wtools" id="wTools" hidden>
         <button class="primary" id="wRetryAll">오답 10문제 풀기</button>
+        <button class="weakbtn" id="wWeak" type="button">🔥 약점 복습<span id="wWeakN"></span></button>
         <button id="wClear">전체 삭제</button>
       </div>
       <div id="wConfirm" hidden></div>
@@ -2653,6 +2768,15 @@ body.entered #app{animation:appIn .5s ease both}
   <div id="sheet" role="dialog" aria-modal="true" aria-label="한자 상세">
     <div class="grip"></div>
     <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- v35 — 헷갈리는 한자(쌍둥이) 비교 시트 -->
+<div id="twinWrap" aria-hidden="true">
+  <div class="veil" data-twinclose="1"></div>
+  <div id="twinSheet" role="dialog" aria-modal="true" aria-label="헷갈리는 한자 비교">
+    <div class="grip"></div>
+    <div id="twinBody"></div>
   </div>
 </div>
 
@@ -3011,6 +3135,9 @@ IDIOMS.forEach((it) => {
   it.syn = d.syn || []; it.ant = d.ant || [];
   if (d.tip) it.tip = d.tip;
   if (d.ex2) it.ex2 = d.ex2;
+  /* v35 — 짧은 뜻풀이·예문을 보강한 값이 있으면 기존 값을 대체한다 */
+  if (d.mean) it.meaning = d.mean;
+  if (d.ex1) it.example = d.ex1;
 });
 const ALL = '전체';
 
@@ -3041,13 +3168,95 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v34';
+const APP_VERSION = 'v35';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
   /* HS-02: 예전 버그가 만든 빈 표제어(undefined) 항목은 목록에서 걸러 낸다 */
   return Array.isArray(v) ? v.filter((x) => x && x.id && x.src && x.src !== 'undefined') : [];
 };
+
+/* ================= v35 — 약점 집중 복습 =================
+   약점 목록 = 오답노트(틀린 것 · 따라 쓰기 '조금 헷갈렸어요') + 플래시카드 '다시 볼래요'(hj.weak.v1).
+   기존 저장값(hj.wrong 등)은 그대로 두고 새 키 hj.weak.v1에 '다시 볼래요'만 따로 모은다. */
+const WEAK_KEY = 'hj.weak.v1';
+const WEAK_WHY_LABEL = { flash: '다시 볼래요', write: '조금 헷갈렸어요', wrong: '틀림' };
+function weakSavedList(){
+  const v = store.get(WEAK_KEY, []);
+  return Array.isArray(v) ? v.filter((x) => x && x.src && (x.kind === 'idiom'
+    ? IDIOMS.some((i) => i.trad === x.src) : (x.kind === 'hanja' && HANJA.some((h) => h.trad === x.src)))) : [];
+}
+function addWeak(kind, src, why){
+  if (!src || (kind !== 'hanja' && kind !== 'idiom')) return;
+  const list = weakSavedList();
+  const hit = list.find((x) => x.kind === kind && x.src === src);
+  if (hit){ hit.at = Date.now(); hit.why = Array.isArray(hit.why) ? hit.why : []; if (why && hit.why.indexOf(why) === -1) hit.why.push(why); }
+  else list.unshift({ kind: kind, src: src, why: why ? [why] : [], at: Date.now() });
+  store.set(WEAK_KEY, list.slice(0, 60));
+  renderWeakEntryPoints();
+}
+function dropWeak(kind, src){
+  const list = weakSavedList();
+  const keep = list.filter((x) => !(x.kind === kind && x.src === src));
+  if (keep.length !== list.length){ store.set(WEAK_KEY, keep); renderWeakEntryPoints(); }
+}
+function weakKindOf(it){
+  if (!it || !it.src) return null;
+  if (it.mode === 'idiom') return IDIOMS.some((i) => i.trad === it.src) ? 'idiom' : null;
+  if (it.mode === 'hun' || it.mode === 'trans') return HANJA.some((h) => h.trad === it.src) ? 'hanja' : null;
+  return null;
+}
+function weakItems(){
+  const map = new Map();
+  const put = (kind, src, why, at, mode) => {
+    if (!src) return;
+    const k = kind + ':' + src;
+    let it = map.get(k);
+    if (!it){ it = { kind: kind, src: src, why: [], at: at || 0, mode: mode || (kind === 'idiom' ? 'idiom' : 'hun') }; map.set(k, it); }
+    if (why && it.why.indexOf(why) === -1) it.why.push(why);
+    if (at && at > it.at) it.at = at;
+    if (mode) it.mode = mode;
+  };
+  weakSavedList().forEach((x) => {
+    const ws = (Array.isArray(x.why) && x.why.length) ? x.why : ['flash'];
+    ws.forEach((w) => put(x.kind, x.src, w, x.at, null));
+  });
+  wrongList().forEach((it) => {
+    const kind = weakKindOf(it);
+    if (!kind) return;
+    put(kind, it.src, it.chosen === '스스로 헷갈림 표시' ? 'write' : 'wrong', it.at,
+      it.mode === 'idiom' ? 'idiom' : (it.mode === 'trans' ? 'trans' : 'hun'));
+  });
+  return Array.from(map.values()).sort((a, b) => (b.at || 0) - (a.at || 0));
+}
+function weakKeyOf(it){
+  return (it.kind === 'idiom' ? 'i' : 'h') + '::' + it.src + '::' + (it.mode || (it.kind === 'idiom' ? 'idiom' : 'hun'));
+}
+function weakHanjaTrads(){
+  const out = [];
+  weakItems().forEach((x) => { if (x.kind === 'hanja' && out.indexOf(x.src) === -1) out.push(x.src); });
+  return out;
+}
+function dropWeakFor(q){
+  if (!q || !q.src) return;
+  dropWeak(q.mode === 'idiom' ? 'idiom' : 'hanja', q.src);
+}
+function renderWeakEntryPoints(){
+  const all = weakItems();
+  const hn = all.filter((x) => x.kind === 'hanja').length, hi = all.length - hn;
+  const hw = $('#homeWeak');
+  if (hw){
+    hw.hidden = all.length === 0;
+    const sub = $('#homeWeakSub');
+    if (sub) sub.textContent = '한자 ' + hn + ' · 사자성어 ' + hi + ' — 뜻·음 퀴즈와 따라 쓰기로 정리해요';
+  }
+  const wb = $('#wWeak');
+  if (wb){
+    const n = $('#wWeakN');
+    if (n) n.textContent = all.length ? ' · ' + all.length : '';
+    wb.hidden = all.length === 0;
+  }
+}
 
 /* ================= 중국어 발음 (TTS) =================
    v29: 안드로이드 피클 미니앱 WebView에는 speechSynthesis가 아예 없다.
@@ -3683,7 +3892,7 @@ function startTodayQuiz(){
   const pool = first.concat(rest);
   if (!pool.length) { toast('낼 문제가 없어요.'); return; }
   Q.queue = pool.map((h) => makeQuestion('hun', h));
-  Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true; Q.mixed = false;
+  Q.i = 0; Q.score = 0; Q.wrong = []; Q.locked = false; Q.running = true; Q.mixed = false; Q.weak = false;
   setTab('quiz');
   showPanel('play');
   renderQuestion();
@@ -3701,6 +3910,7 @@ function renderHome(){
   $('#homeStars').textContent = starCount();
   $('#homeStreak').textContent = streakInfo().n;
   renderMission();
+  renderWeakEntryPoints();
   const b = bestRaceMs();
   $('#homeRace').textContent = b ? fmtMs(b) : '—';
 }
@@ -4780,7 +4990,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v34 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v35 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -4807,6 +5017,7 @@ function openHanja(trad){
   const soBadge0 = strokeKindBadge(soRes0);
   const dh = DEEP_H[h.trad] || null;
   const dwords = (dh && dh.wd && dh.wd.length) ? dh.wd : null;
+  const tws = twinGroupsOfChar(h.trad);
   const zw = h.zhWords.length ? h.zhWords.map((z) =>
     '<li><span class="zw" lang="zh-CN">' + esc(z.w) + '</span><span class="zp">' + esc(z.py) + '</span>' +
     '<span class="zm">' + esc(z.mean) + '</span>' +
@@ -4882,6 +5093,15 @@ function openHanja(trad){
       : '<ul class="words">' + kw + '</ul>') +
     '<div class="sech"><h3>중국어 활용</h3><span class="line"></span>' + (h.zhWords.length ? '<span class="hint">🔊 로 발음</span>' : '') + '</div>' +
     '<ul class="zwords">' + zw + '</ul>' +
+    (tws.length
+      ? '<div class="sech"><h3>헷갈리는 한자</h3><span class="line"></span><span class="hint">눌러서 비교</span></div>' +
+        '<div class="twinsheetLinks">' + tws.map((t) =>
+          '<button type="button" class="twlink" data-twinsheet="' + esc(h.trad) + '">' +
+            '<span class="tlkind' + (t.kind === '소리' ? ' snd' : '') + '">' + (t.kind === '소리' ? '소리가 같은 짝' : '모양이 닮은 짝') + '</span>' +
+            '<b>' + esc(t.chars.map((c) => c.ch).join(' · ')) + '</b>' +
+            '<i>' + esc(t.tip) + '</i>' +
+          '</button>').join('') + '</div>'
+      : '') +
     '<div class="acts">' +
       '<button class="star" id="sStar" aria-pressed="' + star + '">' + (star ? '★ 즐겨찾기' : '☆ 즐겨찾기') + '</button>' +
       '<button id="sLearn" aria-pressed="' + learned + '">' + (learned ? '✓ 외운 글자' : '외웠어요') + '</button>' +
@@ -4890,6 +5110,7 @@ function openHanja(trad){
   $('#sheetWrap').setAttribute('aria-hidden', 'false');
   document.body.classList.add('sheet-open');
   $('#sheet').scrollTop = 0;
+  $$('#sheetBody [data-twinsheet]').forEach((b) => b.addEventListener('click', () => openTwinSheet(b.dataset.twinsheet)));
 
   $('#sStar').addEventListener('click', () => {
     const on = !isStarred(trad);
@@ -5544,6 +5765,14 @@ function renderIdioms(){
   };
   const irel = (arr, cls, lab) => (arr && arr.length)
     ? '<div class="irel ' + cls + '"><b>' + lab + '</b>' + arr.map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '';
+  const itwin = (trad) => {
+    const chs = twinCharsIn(trad);
+    if (!chs.length) return '';
+    return '<div class="itwinrow">' + chs.map((ch) => {
+      const g = TWINS[(TWIN_BY_CHAR[ch] || [])[0]];
+      return '<button type="button" data-twinopen="' + esc(ch) + '">⚖️ ' + esc(ch) + ' · ' + esc(g.chars.map((c) => c.ch).join('·')) + ' 비교</button>';
+    }).join('') + '</div>';
+  };
   $('#iList').innerHTML = list.map((i) =>
     '<article class="icard">' +
       '<div class="ihead">' +
@@ -5555,6 +5784,7 @@ function renderIdioms(){
       '<div class="iread"><span class="r">' + esc(i.reading) + '</span><span class="p">' + esc(i.pinyin) + '</span><span class="cat">' + esc(i.category) + '</span></div>' +
       '<p class="imean">' + esc(i.meaning) + '</p>' +
       ichars(i.trad) +
+      itwin(i.trad) +
       '<p class="iex"><b>예</b> ' + esc(i.example) + '</p>' +
       (i.ex2 ? '<p class="iex"><b>예</b> ' + esc(i.ex2) + '</p>' : '') +
       ((i.syn && i.syn.length) || (i.ant && i.ant.length)
@@ -5584,6 +5814,11 @@ $('#iSearch').addEventListener('input', (e) => {
   St.iq = e.target.value;
   $('#iSearchWrap').classList.toggle('has', !!St.iq);
   renderIdioms();
+});
+$('#iList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-twinopen]');
+  if (!b) return;
+  openTwinSheet(b.dataset.twinopen);
 });
 $('#iClear').addEventListener('click', () => {
   St.iq = ''; $('#iSearch').value = '';
@@ -5628,7 +5863,7 @@ if ($('#pList')) $('#pList').addEventListener('click', (e) => {
 });
 
 /* ================= 3) 퀴즈 ================= */
-const Q = { mode: 'hun', grade: ALL, queue: [], i: 0, score: 0, wrong: [], locked: false, running: false, mixed: false };
+const Q = { mode: 'hun', grade: ALL, queue: [], i: 0, score: 0, wrong: [], locked: false, running: false, mixed: false, weak: false };
 const MODE_LABEL = { hun: '한자', idiom: '사자성어', trans: '번체↔간체', hsk: 'HSK', tb: '교과서' };
 
 /* 번체↔간체는 급수별로 간체가 다른 글자 수가 달라(8급은 3자뿐)
@@ -5814,8 +6049,9 @@ $('#qGrades').addEventListener('click', (e) => {
   renderMastery();
 });
 
-function startRound(sourceKeys){
+function startRound(sourceKeys, opts){
   if (Q.mode === 'race' && !(sourceKeys && sourceKeys.length)){ startRace(); return; }
+  Q.weak = !!(opts && opts.weak);
   touchStreak();
   const mode = Q.mode;
   let srcs;
@@ -5863,6 +6099,8 @@ function renderQuestion(){
   $('#qProgFill').style.width = ((Q.i) / Q.queue.length * 100) + '%';
   $('#qScore').textContent = '✓ ' + Q.score;
   $('#qAsk').textContent = q.ask;
+  const wkb = $('#qWeakBar');
+  if (wkb) wkb.hidden = !Q.weak;
   const pr = $('#qPrompt');
   pr.innerHTML = q.promptKind === 'glyph'
     ? '<span class="qglyph">' + esc(q.prompt) + '</span>'
@@ -5952,10 +6190,23 @@ function answerLabelOf(q){
 }
 function showQFeedback(q, ok){
   /* HS-10: 복습에서 맞히면 그 항목을 오답노트에서 지운다 — '다시 풀면 지워져요' */
-  if (ok) dropWrongFor(q);
+  if (ok){ dropWrongFor(q); dropWeakFor(q); }
+  if (!ok && (q.mode === 'idiom' || q.mode === 'hun' || q.mode === 'trans') && q.src){
+    addWeak(q.mode === 'idiom' ? 'idiom' : 'hanja', q.src, 'wrong');
+  }
   const fb = $('#qFb');
   fb.hidden = false;
   fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  /* v35 — 피드백에서 헷갈리는 짝 비교·따라 쓰기·한자 카드로 바로 연결 */
+  const twChs = q.mode === 'idiom' ? twinCharsIn(q.src) : ((q.src && TWIN_BY_CHAR[q.src]) ? [q.src] : []);
+  const isHanjaQ = (q.mode === 'hun' || q.mode === 'trans') && HANJA.some((h) => h.trad === q.src);
+  let linkHtml = '';
+  if (twChs.length){
+    const lab = twChs.map((ch) => { const g = TWINS[(TWIN_BY_CHAR[ch] || [])[0]]; return g ? g.chars.map((c) => c.ch).join('·') : ch; }).join(' / ');
+    linkHtml += '<button type="button" class="fblink twin" data-fbtwin="' + esc(twChs.join(',')) + '">⚖️ 헷갈리는 짝 비교: ' + esc(lab) + '</button>';
+  }
+  if (isHanjaQ) linkHtml += '<button type="button" class="fblink" data-fbwrite="' + esc(q.src) + '">✍️ 이 글자 따라 쓰기</button>' +
+    '<button type="button" class="fblink" data-fbcard="' + esc(q.src) + '">📖 한자 카드</button>';
   fb.innerHTML =
     '<div class="fbhead">' +
       '<span class="fbmark">' + (ok ? '✓' : '✕') + '</span>' +
@@ -5964,8 +6215,15 @@ function showQFeedback(q, ok){
     '</div>' +
     '<p class="expl">' + esc(q.expl) + '</p>' +
     (ok ? '' : '<p class="expl">정답은 <b>' + esc(answerLabelOf(q)) + '</b> 이에요.</p>') +
+    (linkHtml ? '<div class="fblinks">' + linkHtml + '</div>' : '') +
     '<button class="nextbtn" id="qNext">' + (Q.i + 1 >= Q.queue.length ? '결과 보기' : '다음 문제 →') + '</button>';
   $('#qNext').addEventListener('click', nextQuestion);
+  const twb = fb.querySelector('[data-fbtwin]');
+  if (twb) twb.addEventListener('click', () => openTwinSheet(twb.dataset.fbtwin));
+  const wrb = fb.querySelector('[data-fbwrite]');
+  if (wrb) wrb.addEventListener('click', () => startWriteFor(wrb.dataset.fbwrite));
+  const crb = fb.querySelector('[data-fbcard]');
+  if (crb) crb.addEventListener('click', () => openHanja(crb.dataset.fbcard));
   // 피드백·다음 버튼이 화면 아래에 있으면 보이게 끌어 올린다
   try {
     const r = fb.getBoundingClientRect();
@@ -5998,12 +6256,21 @@ function finishRound(){
   const n = Q.queue.length;
   const sc = Q.score;
   const pct = Math.round(sc / n * 100);
-  const best = store.get('hj.best.' + Q.mode, 0);
-  if (sc > best) store.set('hj.best.' + Q.mode, sc);
+  let isBest = false;
+  if (!Q.weak){
+    const best = store.get('hj.best.' + Q.mode, 0);
+    if (sc > best){ store.set('hj.best.' + Q.mode, sc); isBest = true; }
+  }
   $('#rScore').innerHTML = sc + '<span>/' + n + '</span>';
   $('#rPct').textContent = pct + '점';
   let msg;
-  if (sc === n) msg = '완벽해요! 이 판은 다 맞혔어요.';
+  if (Q.weak){
+    const remain = weakItems().length;
+    msg = remain
+      ? ('약점을 ' + sc + '/' + n + ' 맞혔어요 — 아직 ' + remain + '개 남았어요. 맞힌 글자는 약점 목록에서 지웠어요.')
+      : '약점을 모두 맞혔어요! 약점 목록이 비었어요 🎉';
+  }
+  else if (sc === n) msg = '완벽해요! 이 판은 다 맞혔어요.';
   else if (pct >= 80) msg = '잘했어요. 틀린 문제만 한 번 더 보면 완벽해요.';
   else if (pct >= 50) msg = '절반은 넘었어요. 오답노트로 다시 익혀 봐요.';
   else msg = '괜찮아요, 틀린 문제가 오답노트에 모였어요. 한 문제씩 다시 풀어 봐요.';
@@ -6013,12 +6280,25 @@ function finishRound(){
         '<li><span class="m">✕</span><span class="a">' + esc(w.prompt) + ' — 정답 <b>' + esc(w.correct) + '</b></span></li>'
       ).join('')
     : '<li class="none">틀린 문제가 없어요 🎉</li>';
+  /* v35 — 약점 복습 결과·약점 집중 복습 이어 가기 */
+  $('#rAgain').textContent = Q.weak ? (weakItems().length ? '남은 약점 더 풀기' : '약점 목록 보기') : '한 번 더';
+  const rw = $('#rWeakBox');
+  if (rw){
+    const wk = weakItems();
+    rw.hidden = wk.length === 0;
+    const ww = $('#rWeakWrite');
+    if (ww) ww.hidden = !wk.some((x) => x.kind === 'hanja');
+  }
   showPanel('result');
   renderWrongBadge();
-  if (sc > best) toast('최고 기록! ' + sc + '/' + n);
+  renderWeakEntryPoints();
+  if (!Q.weak && isBest) toast('최고 기록! ' + sc + '/' + n);
 }
-$('#rAgain').addEventListener('click', () => { if (Q.mixed) startRound(null); else startRound(null); });
+$('#rAgain').addEventListener('click', () => { if (Q.weak){ if (weakItems().length) startWeakQuiz(); else trOpen('weak'); } else startRound(null); });
 $('#rWrongBtn').addEventListener('click', () => setTab('wrong'));
+$('#rWeakGo').addEventListener('click', () => startWeakQuiz());
+$('#rWeakWrite').addEventListener('click', () => startWeakWrite());
+$('#rWeakHub').addEventListener('click', () => trOpen('weak'));
 
 /* 오답 저장 — 퀴즈·레이싱 공통 */
 function saveWrongItem(q, chosen){
@@ -7232,6 +7512,65 @@ const PICTO = DATA.picto || {};
 const TWINS = (DEEP.twins && DEEP.twins.length) ? DEEP.twins : (DATA.twins || []);
 const WORDS = DATA.words || [];
 
+/* v35 — 헷갈리는 한자(쌍둥이 54쌍)를 퀴즈·오답 카드·상세 시트에서 바로 열어 비교한다 */
+const TWIN_BY_CHAR = {};
+TWINS.forEach((t, i) => { (t.chars || []).forEach((c) => { (TWIN_BY_CHAR[c.ch] = TWIN_BY_CHAR[c.ch] || []).push(i); }); });
+function twinGroupsOfChar(ch){ return (TWIN_BY_CHAR[ch] || []).map((i) => TWINS[i]).filter(Boolean); }
+function twinCharsIn(text){
+  const out = [];
+  Array.from(String(text || '')).forEach((c) => { if (TWIN_BY_CHAR[c] && out.indexOf(c) === -1) out.push(c); });
+  return out;
+}
+function twinCharsOfWrong(it){
+  if (!it) return [];
+  if (it.mode === 'idiom') return twinCharsIn(it.src);
+  return (it.src && TWIN_BY_CHAR[it.src]) ? [it.src] : [];
+}
+function closeTwinSheet(){
+  const w = document.getElementById('twinWrap');
+  if (!w) return;
+  w.classList.remove('on'); w.setAttribute('aria-hidden', 'true');
+}
+function openTwinSheet(chars){
+  const raw = Array.isArray(chars) ? chars : String(chars || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const list = [];
+  raw.forEach((x) => Array.from(String(x)).forEach((c) => { if (list.indexOf(c) === -1) list.push(c); }));
+  const groups = [];
+  list.forEach((ch) => (TWIN_BY_CHAR[ch] || []).forEach((i) => { if (groups.indexOf(i) === -1) groups.push(i); }));
+  const w = document.getElementById('twinWrap'), body = document.getElementById('twinBody');
+  if (!w || !body) return;
+  if (!groups.length){ toast('헷갈리는 짝 정보가 없어요.'); return; }
+  body.innerHTML =
+    '<div class="twin-top"><b>⚖️ 헷갈리는 한자 비교</b><button type="button" class="x" data-twinclose="1" aria-label="닫기">✕</button></div>' +
+    '<p class="twin-lead">닮아서 헷갈리는 글자를 나란히 놓았어요. 한 끗 차이를 눈으로 익히고, 카드로 넘어가 필순·활용까지 이어 보세요.</p>' +
+    groups.map((gi) => {
+      const t = TWINS[gi];
+      const kind = t.kind === '소리' ? 'snd' : 'shp';
+      const acts = [];
+      t.chars.forEach((c) => {
+        if (!HANJA.some((h) => h.trad === c.ch)) return;
+        acts.push('<button type="button" data-twinwrite="' + esc(c.ch) + '">✍️ ' + esc(c.ch) + ' 따라 쓰기</button>');
+        acts.push('<button type="button" data-twincard="' + esc(c.ch) + '">📖 ' + esc(c.ch) + ' 카드</button>');
+      });
+      return '<div class="twcard">' +
+        '<span class="tk ' + kind + '">' + (t.kind === '소리' ? '소리가 같은 짝' : '모양이 닮은 짝') + '</span>' +
+        '<div class="twrow">' + t.chars.map((c) => '<div class="twcell"><span class="ch">' + esc(c.ch) + '</span><span class="r">' + esc(c.hun + ' ' + c.eum) + '</span><span class="m">' + esc(c.mean) + '</span></div>').join('') + '</div>' +
+        '<p class="twtip">' + esc(t.tip) + '</p>' +
+        (acts.length ? '<div class="twacts">' + acts.slice(0, 6).join('') + '</div>' : '') +
+      '</div>';
+    }).join('') +
+    '<button type="button" class="twin-all" id="twinAllBtn">쌍둥이 한자 54쌍 전체 보기</button>';
+  w.classList.add('on'); w.setAttribute('aria-hidden', 'false');
+  body.scrollTop = 0;
+  body.querySelectorAll('[data-twinclose]').forEach((b) => b.addEventListener('click', closeTwinSheet));
+  body.querySelectorAll('[data-twincard]').forEach((b) => b.addEventListener('click', () => { const ch = b.dataset.twincard; closeTwinSheet(); openHanja(ch); }));
+  body.querySelectorAll('[data-twinwrite]').forEach((b) => b.addEventListener('click', () => { const ch = b.dataset.twinwrite; closeTwinSheet(); startWriteFor(ch); }));
+  const all = body.querySelector('#twinAllBtn');
+  if (all) all.addEventListener('click', () => { closeTwinSheet(); setTab('train'); trOpen('twins'); });
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-twinclose]')) closeTwinSheet(); });
+document.addEventListener('keydown', (e) => { const w = document.getElementById('twinWrap'); if (e.key === 'Escape' && w && w.classList.contains('on')) closeTwinSheet(); });
+
 const TR = {
   open: false, mode: '', grade: ALL,
   fc: null, mem: null, wr: null, bl: null, ex: null
@@ -7275,12 +7614,13 @@ function trOpen(mode){
   document.body.classList.add('train-open');
   if (mode === 'flash') startFlash();
   else if (mode === 'memory') startMemory();
-  else if (mode === 'write'){ const sd = TR.writeSeed || ''; TR.writeSeed = ''; startWrite(sd); }
+  else if (mode === 'write'){ const sd = TR.writeSeed || ''; const wd = TR.writeDeck || null; TR.writeSeed = ''; TR.writeDeck = null; startWrite(sd, wd); }
   else if (mode === 'blank') startBlank();
   else if (mode === 'radical') renderRadicals();
   else if (mode === 'twins') renderTwins();
   else if (mode === 'words') renderWords();
   else if (mode === 'picto') renderPictoGallery();
+  else if (mode === 'weak') renderWeakReview();
   else if (mode === 'exam') examSetup();
 }
 function trClose(){
@@ -7319,7 +7659,7 @@ function krWordMarkup(h){
 function startFlash(){
   const pool = trPool(TR.grade);
   const n = Math.min(12, pool.length);
-  TR.fc = { deck: shuffled(pool).slice(0, n), i: 0, flip: false, again: [], done: 0, round: 1, total: n };
+  TR.fc = { deck: shuffled(pool).slice(0, n), i: 0, flip: false, again: [], marked: [], done: 0, round: 1, total: n };
   renderFlash();
 }
 function renderFlash(){
@@ -7385,17 +7725,21 @@ function renderFlash(){
   });
   $('#fcAgain').addEventListener('click', () => {
     TR.fc.again.push(h);
+    if (TR.fc.marked.indexOf(h.trad) === -1) TR.fc.marked.push(h.trad);
+    addWeak('hanja', h.trad, 'flash');
     TR.fc.flip = false; TR.fc.i++;
     renderFlash();
   });
 }
 function flashDone(){
   const F = TR.fc;
+  const marked = (F.marked || []).slice();
   trShell('① 뒤집기 플래시카드', '완료');
   trBody(
     '<div class="memdone"><b>이번 판 ' + F.done + '자를 외웠어요</b>' +
       '<span>' + (F.round > 1 ? (F.round - 1) + '번 더 돌려 ' : '') + '끝까지 봤어요. ' +
       (F.done >= F.total ? '전부 외움으로 담았어요 🎉' : '다시 본 글자는 다음 판에 또 나와요.') + '</span></div>' +
+    (marked.length ? '<div class="wkacts" style="margin:2px 0 12px"><button class="pri" id="fcWeak" type="button">🔥 다시 본 글자 집중 복습<em>' + marked.length + '자를 약점 목록에 담았어요</em></button></div>' : '') +
     '<div class="fcbtns">' +
       '<button id="fcRestart">한 판 더</button>' +
       '<button class="ok" id="fcEnd">훈련장으로</button>' +
@@ -7403,6 +7747,8 @@ function flashDone(){
   );
   $('#fcRestart').addEventListener('click', startFlash);
   $('#fcEnd').addEventListener('click', trClose);
+  const fcW = $('#fcWeak');
+  if (fcW) fcW.addEventListener('click', () => trOpen('weak'));
 }
 
 /* ============================================================
@@ -7519,15 +7865,41 @@ function memFinish(){
 /* ============================================================
    ③ 손가락 따라 쓰기 + 기억해서 쓰기
    ============================================================ */
-function startWrite(seedTrad){
+function startWrite(seedTrad, deckTrads){
   const pool = trPool(TR.grade);
-  let deck;
-  if (seedTrad){
+  let deck, fromWeak = false;
+  if (Array.isArray(deckTrads) && deckTrads.length){
+    deck = deckTrads.map((t) => HANJA.find((x) => x.trad === t)).filter(Boolean);
+    fromWeak = true;
+  } else if (seedTrad){
     const h0 = HANJA.find((x) => x.trad === seedTrad);
     deck = h0 ? [h0].concat(shuffled(pool.filter((x) => x.trad !== seedTrad))) : shuffled(pool);
   } else deck = shuffled(pool);
-  TR.wr = { deck: deck, i: 0, marks: 0, hint: false, lang: 'kr', autoSo: true };
+  TR.wr = { deck: deck, i: 0, marks: 0, hint: false, lang: 'kr', autoSo: true, fromWeak: fromWeak };
   renderWrite();
+}
+function weakWriteDone(){
+  const W = TR.wr || {};
+  const n = (W.deck || []).length;
+  trShell('🔥 약점 한자 따라 쓰기', '완료');
+  trBody(
+    '<div class="memdone"><b>약점 한자 ' + n + '자를 모두 따라 썼어요</b>' +
+      '<span>헷갈렸던 글자를 손으로 직접 써 봤어요. 약점 목록에서 뜻·음 퀴즈로 다시 확인해 보세요.</span></div>' +
+    '<div class="wkacts"><button class="pri" id="wkDoneAgain" type="button">🔥 약점 목록으로 돌아가기</button>' +
+      '<button id="wkDoneClose" type="button">훈련장으로</button></div>'
+  );
+  $('#wkDoneAgain').addEventListener('click', () => trOpen('weak'));
+  $('#wkDoneClose').addEventListener('click', trClose);
+  renderWeakEntryPoints();
+}
+function startWeakWrite(list){
+  const trads = (list && list.length ? list : weakHanjaTrads()).filter((t, i, a) => a.indexOf(t) === i).slice(0, 30);
+  if (!trads.length){ toast('따라 쓸 약점 한자가 없어요.'); return; }
+  sheetClose(); closeTwinSheet();
+  TR.writeSeed = '';
+  TR.writeDeck = trads;
+  setTab('train');
+  trOpen('write');
 }
 /* v30 — 한자 상세 시트의 ✍️ 따라 쓰기: 그 글자를 첫 글자로, 획순 애니메이션을 연 상태로 시작 */
 function startWriteFor(trad){
@@ -7543,14 +7915,16 @@ function renderWrite(){
   wrStrokeDestroy();
   W.lang = 'kr';   /* v30 — 글자마다 한국 획순(한자 급수 기본) 자형으로 시작, 필순 보기 탭에서 중국 획순으로 전환 */
   const h = W.deck[W.i];
-  if (!h){ W.i = 0; return renderWrite(); }
+  if (!h){ if (W.fromWeak) return weakWriteDone(); W.i = 0; return renderWrite(); }
   const wcmp = strokeCmpOf(h.trad);
   const wcnt = strokeCountsOf(h.trad);
-  trShell('③ 따라 쓰기', (W.i + 1) + ' / ' + W.deck.length);
+  trShell(W.fromWeak ? '🔥 약점 한자 따라 쓰기' : '③ 따라 쓰기', (W.i + 1) + ' / ' + W.deck.length);
   trBody(
     '<div class="wrprompt"><div class="ask">' + esc(hunEum(h)) + '</div>' +
       '<p class="sub">' + esc(h.grade) + ' · 한국 ' + h.strokes + '획' + (wcnt.cn && wcnt.cn !== h.strokes ? ' · 중국 ' + wcnt.cn + '획' : '') +
-        ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + '</p></div>' +
+        ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + '</p>' +
+      (twinGroupsOfChar(h.trad).length ? '<button type="button" class="wtwin" id="wrTwinBtn">⚖️ 헷갈리는 짝 보기 · ' + esc(twinGroupsOfChar(h.trad)[0].chars.map((c) => c.ch).join('·')) + '</button>' : '') +
+    '</div>' +
     '<div class="wrbox" id="wrBox">' +
       '<div class="wrguide" id="wrGuideBox" aria-hidden="true">' + esc(h.trad) + '</div>' +
       '<div class="wrhint-svg" id="wrHintSvg" hidden></div>' +
@@ -7575,6 +7949,8 @@ function renderWrite(){
     '<p class="wrhint" id="wrHint">가이드 위를 손가락으로 따라 써 보세요. 가이드를 끄면 기억해서 쓸 수 있어요.</p>'
   );
   wrBind();
+  const wrTwin = $('#wrTwinBtn');
+  if (wrTwin) wrTwin.addEventListener('click', () => openTwinSheet(h.trad));
   /* R30-03 — 가이드 표시는 클래스·버튼 문구·aria-pressed·안내문을 한 함수로 함께 맞춘다 */
   const setGuide = (show) => {
     const box = $('#wrBox');
@@ -7611,6 +7987,7 @@ function renderWrite(){
       chosen: '스스로 헷갈림 표시', py: h.pinyin, tts: h.simp, at: Date.now(), review: 1
     };
     store.set(WRONG_KEY, [item].concat(wrongList().filter((x) => x.id !== item.id)).slice(0, 60));
+    addWeak('hanja', h.trad, 'write');
     renderWrongBadge();
     toast('🤔 복습 목록에 담았어요 — 다음 퀴즈에서 다시 나와요.');
     W.i++;
@@ -8781,6 +9158,7 @@ function examPendSet(opts){
       examMarkStale(st, 'newer'); return false;
     }
     st.rev = rec.rev;
+    st.noAuto = false;
     examMirrorLegacy(recStr);   /* 구 키는 최신본 미러(실패해도 새 키 저장에는 영향 없음) */
     return true;
   } catch (e) { return false; }
@@ -8858,6 +9236,7 @@ function examResume(rec, opts){
     i: Math.max(0, Math.min(rec.i || 0, rec.qs.length - 1)),
     endAt: Date.now() + Math.max(5000, rec.leftMs || 0),
     submitted: false, mode: rec.mode || 'pbt', practice: !!rec.practice,
+    noAuto: !!(opts && opts.noSave),   /* v35 — 전환만 한 탭은 실제로 바꿀 때까지 주기 저장을 쉰다 */
     plays: rec.plays || {}, autoSeen: rec.autoSeen || {}, typed: Object.assign({}, rec.typed || {}),
     draft: rec.draft ? Object.assign({}, rec.draft) : null, draw: rec.draw || {}
   };
@@ -9047,8 +9426,10 @@ function exTick() {
   if (t) t.textContent = exFmt(exLeft());
   const a = $('#exAnsN');
   if (a) a.textContent = st.ans.filter((x) => x && x.done).length + '/' + st.qs.length;
-  /* R30-02 — 남은 시간·상태를 5초마다 자동 저장한다 */
-  if (++__exSaveN % 5 === 0) examPendSet();
+  /* R30-02 — 남은 시간·상태를 5초마다 자동 저장한다
+     v35 — 다른 탭의 최신 답안으로 전환만 한 탭(noAuto)은 실제로 답을 바꿀 때까지 주기 저장을 쉰다.
+     바꿀 것 없이 rev만 올리면 최신본을 들고 있던 다른 탭이 곧바로 잠겨 버리기 때문이다. */
+  if (++__exSaveN % 5 === 0 && !st.noAuto) examPendSet();
 }
 function exAnswered(q, pick, extra) {
   const st = HJE.st;
@@ -9957,16 +10338,25 @@ function renderWrong(){
           ? '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 발음</button>'
           : '<button class="spk" data-tts="' + esc(ttsText) + '" data-py="' + esc(pyText) + '">🔊 <span class="py">' + esc(pyText) + '</span></button>') +
         '<button class="retry" data-retry="' + idx + '">다시 풀기</button>' +
+        (twinCharsOfWrong(it).length ? '<button class="wtwin" type="button" data-twinw="' + esc(twinCharsOfWrong(it).join(',')) + '">⚖️ 헷갈리는 짝</button>' : '') +
+        ((it.mode === 'hun' || it.mode === 'trans') && HANJA.some((h) => h.trad === it.src) ? '<button class="wwrite" type="button" data-writew="' + esc(it.src) + '">✍️ 따라 쓰기</button>' : '') +
       '</div>' +
     '</div>';
   }).join('');
+  renderWeakEntryPoints();
 }
 $('#wList').addEventListener('click', (e) => {
+  const tw = e.target.closest('[data-twinw]');
+  if (tw){ openTwinSheet(tw.dataset.twinw.split(',')); return; }
+  const wr = e.target.closest('[data-writew]');
+  if (wr){ startWriteFor(wr.dataset.writew); return; }
   const b = e.target.closest('[data-retry]');
   if (!b) return;
   const it = wrongList()[parseInt(b.dataset.retry, 10)];
   if (it) retryOne(it);
 });
+$('#wWeak').addEventListener('click', () => trOpen('weak'));
+$('#homeWeak').addEventListener('click', () => trOpen('weak'));
 function retryOne(it){
   let src = null;
   if (it.mode === 'hsk') src = it;
@@ -10003,8 +10393,94 @@ $('#wClear').addEventListener('click', () => {
   });
 });
 
+/* ================= v35 — 약점 집중 복습 허브 ================= */
+const WK = { filter: 'all' };
+function weakWhyChips(it){
+  return (it.why || []).map((w) => '<span class="' + (w === 'flash' ? 'flash' : '') + '">' + esc(WEAK_WHY_LABEL[w] || w) + '</span>').join('');
+}
+function renderWeakReview(){
+  const all = weakItems();
+  const han = all.filter((x) => x.kind === 'hanja'), idi = all.filter((x) => x.kind === 'idiom');
+  if (WK.filter === 'hanja' && !han.length) WK.filter = 'all';
+  if (WK.filter === 'idiom' && !idi.length) WK.filter = 'all';
+  const list = WK.filter === 'hanja' ? han : (WK.filter === 'idiom' ? idi : all);
+  trShell('🔥 약점 집중 복습', all.length ? all.length + '개' : '0개');
+  const cards = list.map((it) => {
+    if (it.kind === 'hanja'){
+      const h = HANJA.find((x) => x.trad === it.src);
+      if (!h) return '';
+      const gs = twinGroupsOfChar(h.trad);
+      return '<div class="wkitem" data-wk="' + esc(it.src) + '">' +
+        '<div class="wktop"><span class="wkch">' + esc(h.trad) + '</span>' +
+          '<div class="wkinfo"><b>' + esc(hunEum(h)) + ' · ' + esc(h.grade) + '</b>' +
+          '<i>' + esc(h.pinyin) + ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + ' · ' + h.strokes + '획</i>' +
+          '<div class="wkwhy">' + weakWhyChips(it) + '</div></div></div>' +
+        '<div class="wkbtns">' +
+          (gs.length ? '<button type="button" class="tw" data-wktwin="' + esc(h.trad) + '">⚖️ 짝 비교 · ' + esc(gs[0].chars.map((c) => c.ch).join('·')) + '</button>' : '') +
+          '<button type="button" class="go" data-wkwrite="' + esc(h.trad) + '">✍️ 따라 쓰기</button>' +
+          '<button type="button" data-wksheet="' + esc(h.trad) + '">📖 한자 카드</button>' +
+        '</div></div>';
+    }
+    const id = IDIOMS.find((x) => x.trad === it.src);
+    if (!id) return '';
+    const tchs = twinCharsIn(id.trad);
+    return '<div class="wkitem" data-wk="' + esc(it.src) + '">' +
+      '<div class="wktop"><span class="wkch idi">' + esc(id.trad) + '</span>' +
+        '<div class="wkinfo"><b>' + esc(id.reading) + ' · 사자성어</b>' +
+        '<i>' + esc(id.meaning) + '</i>' +
+        '<div class="wkwhy">' + weakWhyChips(it) + '</div></div></div>' +
+      '<div class="wkbtns">' +
+        (tchs.length ? '<button type="button" class="tw" data-wktwin="' + esc(tchs.join(',')) + '">⚖️ 짝 비교 · ' + esc(tchs.join('·')) + '</button>' : '') +
+        '<button type="button" class="go" data-wkidiom="' + esc(id.trad) + '">📖 사자성어에서 보기</button>' +
+      '</div></div>';
+  }).join('');
+  trBody(
+    '<div class="wkhub">' +
+      '<div class="wkhero"><b>' + (all.length ? '틀리거나 헷갈린 글자 ' + all.length + '개를 모았어요' : '아직 약점이 없어요') + '</b>' +
+        '<p>퀴즈에서 틀린 것 · 플래시카드에서 ‘다시 볼래요’ · 따라 쓰기에서 ‘조금 헷갈렸어요’로 표시한 한자와 사자성어가 여기에 모여요. <b>뜻·음 퀴즈</b>로 확인하고 <b>필순 따라 쓰기</b>로 손에 익히면, 맞힌 글자는 목록에서 사라져요.</p>' +
+        '<div class="wkacts">' +
+          '<button type="button" class="pri" id="wkQuiz"' + (list.length ? '' : ' disabled') + '>🔥 약점 퀴즈 풀기<em>' + (list.length ? '뜻·음 퀴즈 ' + Math.min(10, list.length) + '문제 · 맞히면 목록에서 지워져요' : '모은 약점이 없어요') + '</em></button>' +
+          '<button type="button" id="wkWrite"' + (han.length ? '' : ' disabled') + '>✍️ 약점 한자 따라 쓰기<em>' + (han.length ? '필순 연계 · 한자 ' + han.length + '자' : '따라 쓸 약점 한자가 없어요') + '</em></button>' +
+        '</div>' +
+      '</div>' +
+      (all.length
+        ? '<div class="wkchips" role="group" aria-label="약점 갈래">' +
+            '<button type="button" data-wkf="all" aria-pressed="' + (WK.filter === 'all') + '">전체 ' + all.length + '</button>' +
+            '<button type="button" data-wkf="hanja" aria-pressed="' + (WK.filter === 'hanja') + '">한자 ' + han.length + '</button>' +
+            '<button type="button" data-wkf="idiom" aria-pressed="' + (WK.filter === 'idiom') + '">사자성어 ' + idi.length + '</button>' +
+          '</div>' +
+          '<div id="wkList">' + cards + '</div>'
+        : '<div class="wkempty">퀴즈에서 문제를 틀리거나, 플래시카드에서 ‘다시 볼래요’를 누르면 여기에 모여요.<br>모인 약점은 뜻·음 퀴즈와 따라 쓰기로 바로 이어서 복습할 수 있어요.</div>') +
+    '</div>'
+  );
+  const quizBtn = $('#wkQuiz');
+  if (quizBtn) quizBtn.addEventListener('click', () => startWeakQuiz(list));
+  const writeBtn = $('#wkWrite');
+  if (writeBtn) writeBtn.addEventListener('click', () => startWeakWrite(han.map((x) => x.src)));
+  $$('#trBody [data-wkf]').forEach((b) => b.addEventListener('click', () => { WK.filter = b.dataset.wkf; renderWeakReview(); }));
+  $$('#trBody [data-wktwin]').forEach((b) => b.addEventListener('click', () => openTwinSheet(b.dataset.wktwin)));
+  $$('#trBody [data-wkwrite]').forEach((b) => b.addEventListener('click', () => startWeakWrite([b.dataset.wkwrite])));
+  $$('#trBody [data-wksheet]').forEach((b) => b.addEventListener('click', () => openHanja(b.dataset.wksheet)));
+  $$('#trBody [data-wkidiom]').forEach((b) => b.addEventListener('click', () => {
+    const trad = b.dataset.wkidiom;
+    trClose();
+    setTab('idiom');
+    St.iq = trad; const inp = $('#iSearch'); if (inp) inp.value = trad;
+    renderIdioms();
+    try { const c = document.querySelector('#iList .icard'); if (c) c.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }));
+}
+function startWeakQuiz(list){
+  const all = (list && list.length) ? list : weakItems();
+  if (!all.length){ toast('복습할 약점이 없어요. 퀴즈에서 틀리면 여기에 모여요.'); return; }
+  const picked = shuffled(all).slice(0, 10);
+  trClose(); sheetClose(); closeTwinSheet();
+  Q.grade = ALL;
+  startRound(picked.map(weakKeyOf), { weak: true });
+}
+
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v34 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v35 검수'; })();
 renderHome();
 renderHChips();
 renderSameBar();
@@ -10120,6 +10596,7 @@ var __hjBackQuit = false;
 function __navState() {
   var n = (St.tab === 'home') ? 0 : 1;
   if (St.tab === 'quiz' && !__hjHidden('qPlay')) { n++; }
+  if (__hjOn('twinWrap')) { n++; }
   if (__hjOn('sheetWrap')) { n++; }
   /* HS-05: 훈련·시험 무대도 뒤로가기 스택에 올린다 */
   if (__hjOn('train')) { n++; }
@@ -10141,6 +10618,7 @@ function __navBack() {
     Rt.paused = false; RC.last = 0;
     return;
   }
+  if (__hjOn('twinWrap')) { closeTwinSheet(); return; }
   if (__hjOn('sheetWrap')) { sheetClose(); return; }
   if (__hjOn('studyWrap')) { closeStudy(false); return; }
   if (__hjOn('tbWrap')) { closeTbPractice(); return; }
@@ -10164,7 +10642,7 @@ function __navBack() {
   /* 3) 탭 → 홈 */
   if (St.tab !== 'home') { setTab('home'); }
 }
-['sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race', 'train'].forEach(function (id) {
+['twinWrap', 'sheetWrap', 'studyWrap', 'tbWrap', 'hkWrap', 'race', 'train'].forEach(function (id) {
   __navWatch(document.getElementById(id), ['class']);
 });
 __navWatch(document.getElementById('raceQuitBox'), ['hidden']);
@@ -10202,6 +10680,9 @@ window.__hanjaApp = {
   /* 검증용 — 간체 획수 표와 임시 저장(이어 풀기) */
   simpStrokes: simpStrokes, wordStrokes: wordStrokes, examPendGet: examPendGet, examResume: examResume,
   wrongList: wrongList, saveWrongDirect: saveWrongDirect, mergeWrongForExam: mergeWrongForExam,
+  /* v35 — 약점 집중 복습 · 혼동 한자 연계 검증용 */
+  weakItems, weakSavedList, addWeak, dropWeak, weakKeyOf, startWeakQuiz, startWeakWrite, openWeak: () => trOpen('weak'), renderWeakReview,
+  openTwinSheet, closeTwinSheet, twinGroupsOfChar, twinCharsIn, twinsByChar: TWIN_BY_CHAR, WEAK_KEY,
   yakjaPairs: YAKJA_PAIRS, openSrc: openSrc, closeSrc: closeSrc,
   buildHanjaExam, buildHskExam, hjPool, hjWritePool, hjWriteInfo, hskPool,
   examLevels: HJ_LEVELS, hskLevels: HSK_LEVELS, examData: EXD, official: HJ_OFFICIAL,
