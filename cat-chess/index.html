@@ -1859,6 +1859,41 @@ main.acad > *{min-width:0}
   .clk{font-size:12px; min-width:46px; padding:4px 6px}
 }
 
+/* ============================================================
+   📐 v46 (L45-01): 배움 교실 플레이(레슨·퍼즐·📚 공부대전) 가로로 짧은 화면
+   · 740×360 등 가로 화면에서 판은 왼쪽 기둥의 실제 높이·폭 안에서만 커진다 (64칸 전부 한 화면)
+   · 교실 머리글 · 문제 머리 · 난이도 칩 · 훈수 안내 · 조작 버튼은 오른쪽 기둥에 차례로
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 500px){
+  main.acad.is-play{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(190px, 36vw, 300px);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    align-items:stretch; align-content:stretch;
+    gap:4px 10px; max-width:none;
+    height:calc(100dvh - 50px);
+    padding:calc(4px + env(safe-area-inset-top)) 8px calc(4px + env(safe-area-inset-bottom));
+  }
+  main.acad.is-play .acadhd{grid-column:2; grid-row:1; padding:0 1px; gap:5px}
+  main.acad.is-play .acadhd h1{font-size:12.5px}
+  main.acad.is-play .acadhd p{display:none}
+  main.acad.is-play .acadhd .backtitle{width:24px; height:24px; font-size:14px}
+  main.acad.is-play .acadhd .langbtn{font-size:10px}
+  main.acad.is-play .acadhd .langbtn b{padding:2px 4px}
+  main.acad.is-play .acadplay{display:contents}
+  main.acad.is-play .acadboxwrap{grid-column:1; grid-row:1 / span 5; align-self:center; justify-self:center; max-width:100%}
+  main.acad.is-play .acadbar{grid-column:2; grid-row:2; gap:5px; padding:0}
+  main.acad.is-play .acadbar .ttl b{font-size:11.5px}
+  main.acad.is-play .acadbar .ttl i{font-size:9px}
+  main.acad.is-play .acaddots{grid-column:2; grid-row:3; justify-content:flex-start; padding:0}
+  main.acad.is-play .acadlv{padding:4px 9px; font-size:9.5px}
+  main.acad.is-play .acadmsg{grid-column:2; grid-row:4; align-self:stretch; min-height:0; overflow-y:auto; padding:7px 9px; font-size:10.8px; line-height:1.42; border-radius:12px; -webkit-overflow-scrolling:touch}
+  main.acad.is-play .acadmsg.studyreview{max-height:none; gap:3px; font-size:10px; line-height:1.34}
+  main.acad.is-play .acadmsg.studyreview .rvrow{padding:3px 5px; font-size:9.6px; line-height:1.32}
+  main.acad.is-play .acadacts{grid-column:2; grid-row:5; margin-top:0; gap:4px}
+  main.acad.is-play .acbtn{padding:8px 3px; font-size:10.5px; border-radius:11px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3f5b45">
@@ -8981,7 +9016,7 @@ Object.assign(EN_UI, {
   '냥코치 무한 훈수 모드': 'Cat Coach Unlimited Hints'
 });
 /* ==============================================================
-   🎓 체스 배움 교실 (cat-chess v45)
+   🎓 체스 배움 교실 (cat-chess v46)
    · 코스 1: 기물·규칙·오프닝·엔드게임 실전 레슨 12단계 (55스텝)
    · 코스 2: 체계적 전술 퍼즐 200문제 (5갈래 × 40 · 초급→도전 4단계)
    · 공부대전: 냥코치 무한 훈수 모드 — 매 수마다 훈수·힌트·무르기
@@ -9140,9 +9175,34 @@ var ACAD = (function () {
     var box = el('acadBox'), wrap = el('acadBoxWrap');
     var bd = el('acadBoard');
     if (!box || !bd || !A.open) return;
+    var s;
+    /* v46 (L45-01): 가로로 짧은 화면 — 판(왼쪽 기둥)이 실제 사용 높이와 왼쪽 기둥 폭 안에서만 커진다.
+       오른쪽 기둥(교실 머리글·문제 머리·난이도 칩·훈수 안내·조작 버튼)과 함께 스크롤 없이 한 화면. */
+    var land = false;
+    try { land = !!(window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches); } catch (e) { land = false; }
+    if (land) {
+      var mainEl = el('academy');
+      var cs = mainEl ? getComputedStyle(mainEl) : null;
+      var isGrid = !!(cs && cs.display === 'grid');
+      var topEl = el('ad-title-slot');
+      var topH = topEl ? topEl.getBoundingClientRect().height : 50;
+      var padT = cs ? (parseFloat(cs.paddingTop) || 0) : 4;
+      var padB = cs ? (parseFloat(cs.paddingBottom) || 0) : 4;
+      var col1 = 0;
+      if (isGrid && cs.gridTemplateColumns) col1 = parseFloat(cs.gridTemplateColumns.split(' ')[0]) || 0;
+      if (!col1) col1 = window.innerWidth - 16 - 10 - Math.min(300, Math.max(190, window.innerWidth * 0.36));
+      var availW2 = col1 - 22;                       /* acadbox 좌우 여백·테두리 22px */
+      var availH2 = window.innerHeight - topH - padT - padB - 22;
+      s = Math.floor(Math.min(availW2, availH2));
+      if (!isFinite(s) || s < 150) s = Math.max(150, Math.floor(Math.min(availW2, availH2)));
+      bd.style.width = s + 'px';
+      bd.style.height = s + 'px';
+      box.style.width = (s + 22) + 'px';
+      return;
+    }
     var availW = Math.min(window.innerWidth, 560) - 24;
     var availH = window.innerHeight - 330;
-    var s = Math.floor(Math.min(availW - 26, availH));
+    s = Math.floor(Math.min(availW - 26, availH));
     if (!isFinite(s) || s < 190) s = Math.max(190, Math.min(availW - 26, 320));
     bd.style.width = s + 'px';
     bd.style.height = s + 'px';
@@ -10054,7 +10114,7 @@ function openCat(c) {
 
 
   /* ==============================================================
-     📚 공부대전 (냥코치 무한 훈수 모드) — cat-chess v45
+     📚 공부대전 (냥코치 무한 훈수 모드) — cat-chess v46
      · 일반 AI 대전·친구 대전·2인 대전과 완전히 분리된 연습 전용 모드.
      · 매 수마다 냥코치(COACH.studyEval)가
        좋은 수 칭찬 · 위험 경고 · 놓친 전술(메이트/공짜 말) · 더 좋은 수 힌트를 주고,
@@ -10346,6 +10406,7 @@ function openCat(c) {
   })();
 
   return {
+    ver: 'v46',
     open: open, close: close, depth: depth, back: back, refresh: refresh,
     verifyAll: verifyAll, total: function () { return TOTAL; },
     openCat: openCat, startLesson: startLesson, startPuzzle: startPuzzle, startStudy: startStudy,
