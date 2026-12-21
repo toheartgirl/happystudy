@@ -1,0 +1,77 @@
+[
+ {
+  "name": "A1 첫 로드: api 요청 0 · 콘솔 오류 0 · 404 0",
+  "ok": true,
+  "extra": "([], [], [])"
+ },
+ {
+  "name": "A2 친구 대전 화면: api/ping 을 아예 부르지 않음(요청 0)",
+  "ok": true,
+  "extra": "({'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '', 'msgErr': 'netmsg', 'startHidden': False, 'code': None}, [])"
+ },
+ {
+  "name": "A3 정적 배포: transport peer · 연결 가능 (#netStart 보임)",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '', 'msgErr': 'netmsg', 'startHidden': False, 'code': None}"
+ },
+ {
+  "name": "A4 친구 대전 화면 콘솔 오류 0 · 404 0 (api/ping 404 없음)",
+  "ok": true,
+  "extra": "([], [])"
+ },
+ {
+  "name": "B[ko] 스크립트 로드 실패 → 연결 서비스 불러오기 실패 안내",
+  "ok": true,
+  "extra": "({'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '연결 서비스를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}, [])"
+ },
+ {
+  "name": "B[en] 스크립트 로드 실패 → 연결 서비스 불러오기 실패 안내",
+  "ok": true,
+  "extra": "({'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': 'Could not load the connection service. Check your internet connection.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}, [])"
+ },
+ {
+  "name": "C1 방 만들기 중 network 오류 → 연결 서비스 안내",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '연결 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': True, 'code': '9025'}"
+ },
+ {
+  "name": "C2 같은 안내 영어로 전환",
+  "ok": true,
+  "extra": "Could not reach the connection service. Check your internet connection."
+ },
+ {
+  "name": "D1 참가 중 network 오류 → 연결 서비스 안내(기기 간 통신 안내 아님)",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '연결 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}"
+ },
+ {
+  "name": "E[ko] 참가 중 webrtc 오류 → 친구 폰과 직접 연결 실패 안내",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}"
+ },
+ {
+  "name": "E[en] 참가 중 webrtc 오류 → 친구 폰과 직접 연결 실패 안내",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': \"Could not connect directly to your friend's phone. Check both phones' internet (Wi-Fi or data).\", 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}"
+ },
+ {
+  "name": "F1 연결 대기 중에는 \"친구 방에 연결하는 중이에요...\"",
+  "ok": true,
+  "extra": "친구 방에 연결하는 중이에요..."
+ },
+ {
+  "name": "F2 12초 뒤 연결 열리지 않음 → 친구 폰과 직접 연결 실패 안내",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}"
+ },
+ {
+  "name": "G1 방 만들기 중 webrtc 오류 → 기기 간 실패(방 새로 만들기 포함)",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '친구 폰과 직접 연결하지 못했어요. 두 폰의 인터넷(와이파이·데이터)을 확인하거나 방을 새로 만들어 주세요.', 'msgErr': 'netmsg err', 'startHidden': True, 'code': '8818'}"
+ },
+ {
+  "name": "H1 peer-unavailable → \"그 코드의 방이 없어요\" 안내 유지",
+  "ok": true,
+  "extra": "{'screen': 'setup', 'mode': 'friend', 'checked': True, 'avail': True, 'transport': 'peer', 'apiSkipped': True, 'msg': '그 코드의 방이 없어요. 코드를 다시 확인해 주세요.', 'msgErr': 'netmsg err', 'startHidden': False, 'code': None}"
+ }
+]

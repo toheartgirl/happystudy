@@ -1,0 +1,122 @@
+[
+ {
+  "name": "A0 연결: 양쪽이 같은 판 식별자(gid1) 공유",
+  "ok": true,
+  "extra": "1797829367742-x2vckp"
+ },
+ {
+  "name": "A1 무착수 시간패: 양쪽 종료(timeout · 흑 승) · 손님 종료 패킷은 보류 중",
+  "ok": true,
+  "extra": "(True, True, 'b', 'b', 1)"
+ },
+ {
+  "name": "A2 방장 새 게임: 양쪽 새 판 시작(방장 흑·손님 백) · 0반수 · over False · 새 gid2 공유",
+  "ok": true,
+  "extra": "(False, False, 0, 0, 'b', 'w', '1797829367742-x2vckp', '1797829548395-o6gh86', '1797829548395-o6gh86')"
+ },
+ {
+  "name": "A3 이전 판 종료 패킷 도착: 방장 새 판이 즉시 종료되지 않는다 (over False · 0반수 · 결과창 닫힘 · gid2 유지)",
+  "ok": true,
+  "extra": "(1, False, 0, False, 'w')"
+ },
+ {
+  "name": "A4 손님도 새 판 유지(over False · 0반수)",
+  "ok": true,
+  "extra": "(False, 0)"
+ },
+ {
+  "name": "A5 새 판 정상 첫 수 e4: 양쪽 1반수 · e4 백 폰 · 흑(방장) 차례 · 대국 계속 · 보드 일치",
+  "ok": true,
+  "extra": "(1, 1, 'wp', 'b', False, 178.903, 178.903)"
+ },
+ {
+  "name": "D1 현재 판에서 중복된 수(같은 ply 0 e4 재전송)는 무시: 1반수 그대로 · 보드 불변",
+  "ok": true,
+  "extra": "(True, 1, 1, 'b')"
+ },
+ {
+  "name": "D2 지난 gid 의 흑 e5 도착: 버림 — 방장 새 판 1반수·e5 빔·e7 흑 폰·보드 불변·계속",
+  "ok": true,
+  "extra": "(1, '', 'bp', False)"
+ },
+ {
+  "name": "D3·D4 현재 gid 여도 차례(by) 또는 반수(ply)가 맞지 않는 수는 버림: 1반수·보드 불변·계속",
+  "ok": true,
+  "extra": "(1, 'b', False)"
+ },
+ {
+  "name": "D5 지난 gid 종료 패킷은 양쪽 모두 무시: 계속 대국(over False · 1반수)",
+  "ok": true,
+  "extra": "(False, False, 1, 1)"
+ },
+ {
+  "name": "D6 현재 gid·차례·반수가 맞는 정상 흑 e5 는 반영: 양쪽 2반수 · 보드 일치 · 계속",
+  "ok": true,
+  "extra": "(2, 2, 'bp', 'w', False)"
+ },
+ {
+  "name": "A-error 페이지 오류 0",
+  "ok": true,
+  "extra": "([], [])"
+ },
+ {
+  "name": "B0 손님 화면엔 e5(2반수) · 방장은 아직 1반수(e4)",
+  "ok": true,
+  "extra": "(2, 1)"
+ },
+ {
+  "name": "B1 방장 기권: 양쪽 종료(resign · 흑 승) · 확정 판 1반수(e4 만, e5 없음)",
+  "ok": true,
+  "extra": "(True, True, 1, 1, '')"
+ },
+ {
+  "name": "B2 방장 새 게임: 양쪽 새 판(방장 흑·손님 백) · 0반수 · 새 gid2",
+  "ok": true,
+  "extra": "('1797829382632-1synn76', '1797829382632-1synn76', '1797829380341-qguykq', 'b', 'w')"
+ },
+ {
+  "name": "B3 지난 판의 흑 e5 도착: 새 판에 적용되지 않는다 (방장 0반수 · e7 흑 폰 · e5 빔 · over False · 보드 그대로)",
+  "ok": true,
+  "extra": "(1, 0, 'bp', '', False, 'w')"
+ },
+ {
+  "name": "B4 손님 새 판도 0반수 · 계속",
+  "ok": true,
+  "extra": "(0, False)"
+ },
+ {
+  "name": "B5 새 판 정상 첫 수 e4: 양쪽 1반수 · 보드 일치 · 계속",
+  "ok": true,
+  "extra": "(1, 1, 'wp', False)"
+ },
+ {
+  "name": "B6 새 판 흑 e5 정상 반영: 양쪽 2반수 · e5 흑 폰 · 계속",
+  "ok": true,
+  "extra": "(2, 2, 'bp', False)"
+ },
+ {
+  "name": "B-error 페이지 오류 0",
+  "ok": true,
+  "extra": "([], [])"
+ },
+ {
+  "name": "C1 손님 새 게임 요청(rematchReq): 방장이 새 판 시작 · 방장 흑/손님 백 · 0반수 · 새 gid2 공유",
+  "ok": true,
+  "extra": "('1797829393280-zpwxm5', '1797829393280-zpwxm5', '1797829391092-lyt5ko', 'b', 'w', False, False)"
+ },
+ {
+  "name": "C2 지난 gid 종료 패킷 무시: 양쪽 0반수 · 계속",
+  "ok": true,
+  "extra": "(False, False, 0, 0)"
+ },
+ {
+  "name": "C3 새 판 e4 정상 반영: 양쪽 1반수 · 계속",
+  "ok": true,
+  "extra": "(1, 1, False)"
+ },
+ {
+  "name": "C-error 페이지 오류 0",
+  "ok": true,
+  "extra": "([], [])"
+ }
+]
