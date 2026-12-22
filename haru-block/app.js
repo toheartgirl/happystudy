@@ -548,8 +548,10 @@
           '<span class="tl-title">' + (log[b.id] ? '✓ ' : '') + esc(b.title) + '</span>' +
           '<span class="tl-line2">' + blockLine2(b) + '</span>' +
         '</div>' +
-        '<button type="button" class="tl-move-handle" aria-label="블록 위치 이동 손잡이 — 위아래로 끌어요"><span>⠿</span></button>' +
-        '<button type="button" class="len-handle" data-act="len" aria-label="블록 길이 조절 — 위아래로 끌어요"><span>⇕ 길이</span></button>' +
+        '<div class="tl-foot">' +
+          '<button type="button" class="len-handle" data-act="len" aria-label="블록 길이 조절 — 위아래로 끌어요"><span>⇕ 길이</span></button>' +
+          '<button type="button" class="tl-move-handle" aria-label="블록 위치 이동 손잡이 — 위아래로 끌어요"><span>⠿</span></button>' +
+        '</div>' +
       '</div>';
     });
     if (nm >= range.start && nm <= range.end) {
@@ -2912,7 +2914,7 @@
   }
 
   window.HB = {
-    version: '2.3', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.4', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
