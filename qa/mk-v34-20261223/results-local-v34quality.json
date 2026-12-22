@@ -1,0 +1,266 @@
+[
+ {
+  "group": "data",
+  "name": "data: 1050 questions",
+  "ok": true,
+  "extra": "1050"
+ },
+ {
+  "group": "data",
+  "name": "tip: every question has a one-line tip",
+  "ok": true,
+  "extra": "1050"
+ },
+ {
+  "group": "data",
+  "name": "tip: length 8~60 chars",
+  "ok": true,
+  "extra": "(13, 50)"
+ },
+ {
+  "group": "data",
+  "name": "tip: all 1,050 tips unique (no copy-paste)",
+  "ok": true,
+  "extra": "(1050,)"
+ },
+ {
+  "group": "data",
+  "name": "tip: no HTML or pipe chars",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "group": "data",
+  "name": "tip: no duplicate question-id mapping",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "group": "data",
+  "name": "dist: 4-choice answers balanced (max-min<=4)",
+  "ok": true,
+  "extra": "{1: 131, 3: 133, 2: 131, 0: 131}"
+ },
+ {
+  "group": "data",
+  "name": "dist: 5-choice answers balanced (max-min<=4)",
+  "ok": true,
+  "extra": "{4: 104, 0: 105, 3: 103, 2: 105, 1: 107}"
+ },
+ {
+  "group": "data",
+  "name": "note: names every wrong choice ①~⑤ (0 missing)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "data",
+  "name": "why: >=45 chars all",
+  "ok": true,
+  "extra": "45"
+ },
+ {
+  "group": "data",
+  "name": "note: >=45 chars all",
+  "ok": true,
+  "extra": "45"
+ },
+ {
+  "group": "data",
+  "name": "quality: avg why >= 68, avg tip >= 28",
+  "ok": true,
+  "extra": "(69.7, 30.2)"
+ },
+ {
+  "group": "data",
+  "name": "why: no duplicated sentence inside any explanation",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "data",
+  "name": "why: no filler \"그래서 정답은 X\" remain",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix g19: 밑줄 친 말 gets .ul markup in all 4 choices",
+  "ok": true,
+  "extra": "<span class=\"ul\">할아버지의 나이</span> → 연세"
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix v99: 의성어/의태어 underlined in all 5 choices",
+  "ok": true,
+  "extra": "종이 <span class=\"ul\">째깍째깍</span> 울린다"
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix v175: duplicated sentence removed",
+  "ok": true,
+  "extra": "며칠로 적는다. ‘몇일’은 ‘몇’과 ‘일’이 합쳐진 말이 아니므로 잘못된 표기다."
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix h1v14: no repeated \"금새는 틀린 표기\" sentence",
+  "ok": true,
+  "extra": "‘금시에’가 줄어든 말은 ‘금세’이므로, ‘금새’로 적은 ④가 틀린 표기다. ‘금세’는 지금 바로라는 뜻이다."
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix r26q4: awkward repeated particle fixed",
+  "ok": true,
+  "extra": "윗글을 바탕으로 할 때, 누가 시켜서 하는 놀이는 놀이가 아니라고 한 까닭으로 가장 적절한 것은?"
+ },
+ {
+  "group": "audit-fix",
+  "name": "fix: 36 rewritten explanations all changed & unique",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "group": "quiz-ui",
+  "name": "quiz: wrong feedback shows 한 줄 팁 row with question tip",
+  "ok": true,
+  "extra": "설명문 주제는 '화제 + 원리 + 그래서'를 한 문장으로 묶어 찾아요."
+ },
+ {
+  "group": "quiz-ui",
+  "name": "quiz: tip card sits between 오답 정리 and 배경지식",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "group": "quiz-ui",
+  "name": "quiz: visual order 정답 근거 → 오답 정리 → 한 줄 팁 → 배경지식",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "group": "quiz-ui",
+  "name": "quiz: tip card styling (card, 14.5px bold text, label 11px)",
+  "ok": true,
+  "extra": "{'border': '1px', 'radius': '11px', 'bg': 'linear-gradient(rgb(255, 249, 230), rgb(', 'fs': 14.5, 'fw': '600', 'lab': '11px'}"
+ },
+ {
+  "group": "quiz-ui",
+  "name": "quiz: correct answer also shows the tip",
+  "ok": true,
+  "extra": "'사회적'이라는 수식어를 실마리로 잡으면 여행 시차와 헷갈리지 않아요."
+ },
+ {
+  "group": "quiz-ui",
+  "name": "touch: qback/qsnd ≥44px",
+  "ok": true,
+  "extra": "({'w': 44, 'h': 44, 'fs': 16}, {'w': 44, 'h': 44, 'fs': 16})"
+ },
+ {
+  "group": "quiz-ui",
+  "name": "touch: choice & next button ≥44px",
+  "ok": true,
+  "extra": "({'w': 358, 'h': 75, 'fs': 15}, {'w': 358, 'h': 48, 'fs': 15.5})"
+ },
+ {
+  "group": "quiz-ui",
+  "name": "type: choice 15px, qtext 17.5px, verdict 15px, fb-tag 11px",
+  "ok": true,
+  "extra": "{'back': {'w': 44, 'h': 44, 'fs': 16}, 'snd': {'w': 44, 'h': 44, 'fs': 16}, 'choice': {'w': 358, 'h': 75, 'fs': 15}, 'next': {'w': 358, 'h': 48, 'fs': 15.5}, 'tag': {'w': 63, 'h': 26, 'fs': 11}, 'qtext': {'w': 358, 'h': 53, 'fs': 17.5}, 'verdict': {'w': 358, 'h': 24, 'fs': 15}}"
+ },
+ {
+  "group": "contrast",
+  "name": "contrast: quiz + feedback text ≥4.5:1 (no violations)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "board-ui",
+  "name": "nav: back to home, wrong list has the missed question",
+  "ok": true,
+  "extra": "{'home': True, 'wrong': 1}"
+ },
+ {
+  "group": "board-ui",
+  "name": "board: wb-tag uses data-wc tint (not white-on-color)",
+  "ok": true,
+  "extra": "{'tags': 1, 'wc': 'reading', 'tagFs': 10.5, 'btns': [53, 53, 44, 44]}"
+ },
+ {
+  "group": "board-ui",
+  "name": "board: weak buttons ≥44px height",
+  "ok": true,
+  "extra": "[53, 53, 44, 44]"
+ },
+ {
+  "group": "board-ui",
+  "name": "contrast: wrong board text ≥4.5:1 (no violations)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "picker-ui",
+  "name": "picker: unit card ≥56px and title 14px",
+  "ok": true,
+  "extra": "{'uH': 62, 'uFs': 14, 'seg': [44, 44, 44], 'tabs': [44, 44], 'x': [44, 44]}"
+ },
+ {
+  "group": "picker-ui",
+  "name": "picker: lvseg/tabs buttons ≥44px, sheet-x ≥44px",
+  "ok": true,
+  "extra": "{'uH': 62, 'uFs': 14, 'seg': [44, 44, 44], 'tabs': [44, 44], 'x': [44, 44]}"
+ },
+ {
+  "group": "picker-ui",
+  "name": "contrast: picker text ≥4.5:1 (no violations)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "layout",
+  "name": "layout 390x844: home/picker/quiz no horizontal overflow",
+  "ok": true,
+  "extra": "({'sw': 390, 'iw': 390}, {'sw': 390, 'iw': 390, 'sheet': 388, 'scw': 388}, {'sw': 390, 'iw': 390, 'tip': [16, 374, 93], 'overlap': False})"
+ },
+ {
+  "group": "layout",
+  "name": "layout 390x844: tip card inside viewport & no overlap with 오답 정리",
+  "ok": true,
+  "extra": "{'sw': 390, 'iw': 390, 'tip': [16, 374, 93], 'overlap': False}"
+ },
+ {
+  "group": "layout",
+  "name": "layout 320x568: home/picker/quiz no horizontal overflow",
+  "ok": true,
+  "extra": "({'sw': 320, 'iw': 320}, {'sw': 320, 'iw': 320, 'sheet': 318, 'scw': 318}, {'sw': 320, 'iw': 320, 'tip': [16, 304, 93], 'overlap': False})"
+ },
+ {
+  "group": "layout",
+  "name": "layout 320x568: tip card inside viewport & no overlap with 오답 정리",
+  "ok": true,
+  "extra": "{'sw': 320, 'iw': 320, 'tip': [16, 304, 93], 'overlap': False}"
+ },
+ {
+  "group": "layout",
+  "name": "layout 740x360: home/picker/quiz no horizontal overflow",
+  "ok": true,
+  "extra": "({'sw': 740, 'iw': 740}, {'sw': 740, 'iw': 740, 'sheet': 518, 'scw': 518}, {'sw': 740, 'iw': 740, 'tip': [16, 724, 69], 'overlap': False})"
+ },
+ {
+  "group": "layout",
+  "name": "layout 740x360: tip card inside viewport & no overlap with 오답 정리",
+  "ok": true,
+  "extra": "{'sw': 740, 'iw': 740, 'tip': [16, 724, 69], 'overlap': False}"
+ },
+ {
+  "group": "dark",
+  "name": "contrast dark: quiz + tip card ≥4.5:1 (no violations)",
+  "ok": true,
+  "extra": "[]"
+ },
+ {
+  "group": "console",
+  "name": "console: no page errors in main 390 flow",
+  "ok": true,
+  "extra": "[]"
+ }
+]

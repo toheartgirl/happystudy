@@ -1,4 +1,4 @@
-/* 중학 국어 · 언어영역 — service worker (v33)
+/* 중학 국어 · 언어영역 — service worker (v34)
    범위: /happystudy/middle-korean/
    · 페이지(index.html)는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 아이콘·매니페스트 등 정적 파일은 캐시 우선 + 뒤에서 갱신.
@@ -7,7 +7,7 @@
      index.html 또는 루트(BASE) HTML로 엽니다 (R28-04). */
 const BASE = '/happystudy/middle-korean/';
 const CORE = BASE + 'index.html';
-const CACHE = 'middle-korean-v33';
+const CACHE = 'middle-korean-v34';
 const PRECACHE = [
   BASE,
   CORE,
