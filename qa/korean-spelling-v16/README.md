@@ -1,83 +1,82 @@
-# 한글 맞춤법·받아쓰기 v15b — 선택 23종 글씨체 · 12칸 깍뚜기노트 교정 교실 + 동동 라이트 ‘룬’ 직접 합성 QA 기록 (2026-12-22)
+# 한글 맞춤법·받아쓰기 v16 — 문제·해설·UI 품질 고도화 QA 기록 (2026-12-23)
 
-**v15 신규 `v15_qa.py` 37/37 PASS · ‘룬’ 합성 `run_glyph_qa.py` 11/11 PASS · v13 회귀 `v13_regress.py` 78/78 · 기존 회귀 `main_qa.py` 42/42 · 전 문항 `allitems_qa.py` 3/3(퀴즈 304·받아쓰기 140·공식집 64) · 오프라인 `offline_qa.py` 14/14 · 라이브 `live_check.py` 24/24 — 합계 209/209 PASS · 콘솔 오류 0**
+**신규 `v16_qa.py` 29/29 PASS · 회귀 `main_qa.py` 42/42 · `allitems_qa.py` 3/3(퀴즈 304·받아쓰기 140·공식집 64) · `v13_regress.py` 78/78 · `v15_qa.py` 37/37 · `run_glyph_qa.py` 11/11 · `offline_qa.py` 14/14 · 라이브 `live_check.py` 24/24 — 합계 238/238 PASS · 콘솔 오류 0**
 
 ## 배포 산출물
 | 항목 | 값 |
 |---|---|
-| 공개 PWA `korean-spelling/index.html` | 295,968 B · sha256 `fafdb54100d792e00140c9dd0f49b55c9c55b6e5a6217784af5b95376391ef3f` |
-| `korean-spelling/data.js` | 119,590 B · sha256 `7bed8914…9ddf6e46` — v14와 **바이트 동일**(304문항·140문장·64장 보존) |
-| 서비스워커 `korean-spelling/sw.js` | 캐시 `korean-spelling-v15b` · 프리캐시 32종(글꼴 25종: UI 2 + 선택 23) · 3,602 B · sha256 `f9336bea…1f5d007` |
-| 매니페스트 `korean-spelling/manifest.webmanifest` | 1,311 B · sha256 `e6d0f140…6f6c` — 23종·12칸 안내 |
-| 글꼴 `korean-spelling/fonts/*.woff2` | 선택 23종 합계 **10,563,780 B**(89,536~607,568 B) + UI `pretendard-var.woff2`·`jua-400.woff2` · `fonts/README.md` 23종 매핑 · `fonts/licenses/` 7종(OFL·Cafe24 원문) · **카페24 동동 라이트 `dongdong.woff2` 310,740 B · sha256 `1d8e8275…cb7ecb` — 합성 ‘룬’(U+B8EC) 포함(기존 310,680 B → +60 B)** |
-| 허브 `index.html` · `sw.js` | 받아쓰기 카드 v15 문구(예쁜 글씨·캘리 교실 23종·12칸 깍뚜기노트) · 캐시 `hub-v22` (이번 변경 없음) |
-| git 본체 커밋 (`toheartgirl/happystudy` main) | `b248e36` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) — `korean-spelling/fonts/dongdong.woff2` · `fonts/README.md` · `sw.js` 3파일 |
-| 라이브 해시 확인 | `https://toheartgirl.github.io/happystudy/korean-spelling/` — index·data·sw·manifest + 글꼴 4종(dahaeng·somi·monggeul·**dongdong**) + 허브 index·sw **10파일 sha256 로컬=라이브 일치** · 라이브 화면에서 23종 로드·카드 탭 즉시 전환·12칸 캔버스·A4 PDF 3쪽·**동동 라이트 ‘룬’ 이 Jua 대체 글자와 다른 서명으로 렌더** 확인 · SW `korean-spelling-v15b` 캐시 확인 |
-| 피클 미니앱 `d60eb250-4dca-422e-bc55-240e793a5d3b` | `mini-app update` 완료(30파일: 페이지 + `fonts/*.woff` 24종(선택 23 + jua) + data·sw·아이콘·webp) · `pull` 재확인 sha256 `1ee43c10e6603979d29e29216455eae04b0e6511ffdd95bf44016fdd7833f785` = 로컬 `mini-apps/korean-spelling/index.html` 바이트 일치 · 새 seen `p1g6yUE3KQi68VSQOeTpdO3RwCu1DREYfqXzsZxVpqYo` · 공개본 🧪 0 · `dongdong.woff` 512,220 B(합성 ‘룬’ 포함) |
-| 수정 전 백업 | `work/backup/20261222-spelling-v15/` (pwa-korean-spelling · mini-korean-spelling · hub-index.html · hub-sw.js) + `work/backup/20261222-spelling-v15b/` (dongdong.woff2·woff·README·sw·index·manifest·hub · before-woff2.sha256) |
+| 공개 PWA `korean-spelling/index.html` | 300,999 B · sha256 `daafa166e2610f2d4135d510dae03ccbdb412d0fdd7d6655ff1501fdcffcbb8d` |
+| `korean-spelling/data.js` | 208,400 B · sha256 `e61fcefd2cdd6fb0cbe7e0c4f26c6ec842819d30725c057b30e9ecb4b282322e` — 304문항 전부 `conf/why/tip/ex` 추가 |
+| 서비스워커 `korean-spelling/sw.js` | 캐시 `korean-spelling-v16` · 프리캐시 32종 그대로(글꼴 25종) · 3,601 B · sha256 `f981e4fdc3a17e6765c82c17eb351dc920cc5f9750fc5c5210a6ebd761935581` |
+| 매니페스트 `korean-spelling/manifest.webmanifest` | 1,409 B · sha256 `64a38a34a50a638093f6637c381a364abedef487af66720b0ec1b5e5f80373de` — 원리 해설·한 줄 팁·혼동 쌍 예문 안내 추가 |
+| 허브 `index.html` · `sw.js` | **변경 없음**(카드 문구·`hub-v23` 그대로) |
+| git 본체 커밋 (`toheartgirl/happystudy` main) | `f1ee241` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) — `korean-spelling/{index.html,data.js,sw.js,manifest.webmanifest}` + `qa/korean-spelling-v16/` |
+| 라이브 해시 확인 | `https://toheartgirl.github.io/happystudy/korean-spelling/` — index·data·sw·manifest + 글꼴 4종 + 허브 index·sw **10파일 sha256 로컬=라이브 일치** · 라이브 SW 캐시 `korean-spelling-v16` · 라이브 화면에서 심화 해설 카드(`왜 이렇게 쓰나요?`·혼동 쌍·한 줄 팁·○/✕ 예문) 데이터와 일치 렌더 확인(`shots/v16-18-live-explain.png`, q269) |
+| 피클 미니앱 `d60eb250-4dca-422e-bc55-240e793a5d3b` | `mini-app update` 완료(30파일: 페이지 + `fonts/*.woff` 24종 + data·sw·아이콘·webp) · `pull` 재확인 sha256 `623f583f107e8ffe9ae457ca5db919a245f6b9381948572562e425b3904440df` = 로컬 `mini-apps/korean-spelling/index.html` 바이트 일치(311,004 B) · `data.js` 로컬=미니앱 동일 sha256 · 새 seen `p1g6yUE3KQi68VSQOeTpdO-tacqjEoUdnjJ2mUPOnbYg` · 🧪 5곳(리모컨 2블록) 유지 · 저장값 0개(기존과 동일) |
+| 수정 전 백업 | `work/backup/20261223-spelling-v16/` — `pwa-korean-spelling/`(index·data·sw·manifest·fonts·icons) · `mini-korean-spelling/` · `hub-index.html` · `hub-sw.js` |
 
-## v15 변경 요약 — 사용자가 고른 23종 글씨체 · 12칸 깍뚜기노트 교정 교실
+## 1) 304문항(7갈래) 전수 감사 — 발견·교정 12문항 + DICT 4팁
+국립국어원 어문 규정·표준국어대사전 기준으로 304문항(되·돼/안·않 36 · 로서·로써/던·든 36 · 띄어쓰기 44 · 헷갈리는 어휘 64 · 소리와 표기 44 · 사자성어·관용구 40 · 외래어 표기 40)을 전수 점검했다.
 
-### 1) 선택 23종 글씨체 (v14의 12종 전면 교체 · PoorStory·Cafe24 Moyamoya·Diphylleia 등 제거)
-그룹: **시험·노트 필기 교정 10종** · **감성 손편지·붓글씨 6종** · **귀엽고 몽글몽글 7종** = 23종. 모두 SIL OFL 1.1 원문을 `fonts/licenses/`에 동봉했고, 예약 이름(Nanum…·Gaegu)을 피해 서브셋 내부 글꼴 이름을 `KS…`로 바꿨습니다(저작권·라이선스 메타 유지). 서브셋 = KS X 1001 한글 2,350자 + 한글 자모 + ASCII + 앱 데이터·기호 글자 → 글꼴당 90~608 KB.
-| # | 앱 글씨체 | 파일(PWA `woff2` / 미니앱 `woff`) | 원본 글꼴 | woff2 |
-|---|---|---|---|---|
-| 1 | 나눔손글씨 다행체 | `dahaeng.woff2` / `dahaeng.woff` | Nanum DaHaengCe | 519,508 B |
-| 2 | 나눔손글씨 고딕 아니고 고딩 | `godik.woff2` / `godik.woff` | Nanum GoDigANiGoGoDing | 583,372 B |
-| 3 | 나눔손글씨 중학생 | `junghak.woff2` / `junghak.woff` | Nanum JungHagSaeng | 503,056 B |
-| 4 | 나눔손글씨 철필글씨 | `cheolpil.woff2` / `cheolpil.woff` | Nanum CeorPirGeurSsi | 565,940 B |
-| 5 | 나눔손글씨 바른정신 | `bareun.woff2` / `bareun.woff` | Nanum BaReunJeongSin | 607,568 B |
-| 6 | 나눔손글씨 다시 시작해 | `dasi.woff2` / `dasi.woff` | Nanum DaSiSiJagHae | 503,024 B |
-| 7 | 나눔손글씨 비상체 | `bisang.woff2` / `bisang.woff` | Nanum BiSangCe | 484,272 B |
-| 8 | 나눔손글씨 안쌍체 | `anssang.woff2` / `anssang.woff` | Nanum AnSsangCe | 556,380 B |
-| 9 | 나눔손글씨 또박또박 | `ttobak.woff2` / `ttobak.woff` | Nanum DdoBagDdoBag | 482,668 B |
-| 10 | Gaegu (개구) | `gaegu.woff2` / `gaegu.woff` | Gaegu | 283,748 B |
-| 11 | 나눔손글씨 아빠의 연애편지 | `yeonae.woff2` / `yeonae.woff` | Nanum ABbaEuiYeonAePyeonJi | 527,740 B |
-| 12 | 나눔손글씨 할아버지의나눔 | `harabeoji.woff2` / `harabeoji.woff` | Nanum HarABeoJiEuiNaNum | 561,016 B |
-| 13 | 나눔손글씨 소미체 | `somi.woff2` / `somi.woff` | Nanum SoMiCe | 546,664 B |
-| 14 | 나눔손글씨 장미체 | `jangmi.woff2` / `jangmi.woff` | Nanum JangMiCe | 478,948 B |
-| 15 | 카페24 고운밤 | `gounbam.woff2` / `gounbam.woff` | Cafe24 OnePrettyNight | 243,300 B |
-| 16 | 나눔손글씨 펜 | `pen.woff2` / `pen.woff` | Nanum Pen Script | 483,876 B |
-| 17 | 나눔손글씨 미니 손글씨 | `mini.woff2` / `mini.woff` | Nanum MiNiSonGeurSsi | 499,696 B |
-| 18 | 나눔손글씨 시우 귀여워 | `siu.woff2` / `siu.woff` | Nanum SiUGwiYeoWeo | 496,212 B |
-| 19 | Hi Melody (하이멜로디) | `himelody.woff2` / `himelody.woff` | Hi Melody | 221,224 B |
-| 20 | 나눔손글씨 범솜체 | `beomsom.woff2` / `beomsom.woff` | Nanum BeomSomCe | 534,220 B |
-| 21 | 카페24 동동 라이트 | `dongdong.woff2` / `dongdong.woff` | Cafe24 Dongdong Light (+ 합성 ‘룬’) | 310,740 B |
-| 22 | 학교안심 몽글몽글 | `monggeul.woff2` / `monggeul.woff` | Hakgyoansim Monggeulmonggeul R | 89,536 B |
-| 23 | 나눔손글씨 기쁨밝음 | `gippeum.woff2` / `gippeum.woff` | Nanum GiBbeumBarkEum | 481,072 B |
-- **v15b — 카페24 동동 라이트 ‘룬’(U+B8EC) 직접 합성**: 원본에 KS X 1001 중 유일하게 빠져 있던 1자를 **같은 글꼴 안의 동일 부품 그대로 조합**해 넣었습니다(`work/korean-spelling-expand/add_run_glyph.py` → `45_Cafe24DongdongLight-with-run.ttf` → 서브셋). 초성 ㄹ ← ‘를’ 의 ㄹ 윤곽(68점 · x 209..546 · y 414..762, ‘른’·‘률’·‘륜’ 의 ㄹ 과 정규화 차이 <2%) · 중성 ㅜ ← ‘둔’ 의 공통 ㅜ 윤곽(24점 · x 73..686 · y 100..322) · 받침 ㄴ ← ‘둔’ 의 공통 ㄴ 윤곽(32점 · x 224..595 · y -57..191). advance 751 · lsb 73 은 ‘둔’ 과 동일, bbox (73,-57,686,762), 윤곽 3개·124점. 그래서 **23종 전부 KS X 1001 한글 2,350자 100% 완성(누락 0)** — 이제 어느 글씨체에서도 다른 글꼴로 대체되는 글자가 없습니다. SIL OFL 1.1 이 수정·파생을 허용하며 저작권·라이선스 표기와 원문은 그대로 유지했습니다. 눈 검수 비교 시트: `run-dongdong-compare.png`.
-- 각 글씨체마다 실제 글꼴 생김새에 맞춘 **특징 4항목 · 쓰는 법 5줄 · 팁 · (붓펜 3종) 구도 잡는 법**을 넣었습니다(23종 전부).
-- 미니앱은 woff2를 받지 않아(허용 형식에 woff 포함) 같은 서브셋을 WOFF로 변환해 `mini-apps/korean-spelling/fonts/*.woff` 24종(선택 23 + `jua-400.woff`)으로 넣었고, 미니앱 `@font-face` 24종도 `.woff`를 가리킵니다.
+| id | 발견한 문제 | 교정 |
+|---|---|---|
+| q99 | **보기 오류** — ‘몸짓___ 의사를 표현했어요’에 보기 `로서/로써` → ‘몸짓’은 받침 ‘ㅅ’이 있어 `몸짓로써`가 비문 | 보기 `으로서/으로써`, 정답 `으로써`로 교정 |
+| q201 | **어원 오류** — “돼지의 ‘돼’는 ‘되어’가 줄어든 말” → ‘돼지’는 고유어 | “통째로 ‘돼’로 적는 고유어”로 교정(DICT e12-12 팁도 동일 수정) |
+| q162 | **비문** — ‘깨끗하데요’ 꼴의 선택지(‘깨끗하___요’+데/대) | ‘깨끗하**던데요**/깨끗하**던대요**’ 문항으로 교정(직접 봄 ‘-던데’, 전함 ‘-던대’) |
+| q65·q66 | **어색한 문장 끝** — ‘할머니께 부치다 편지를 썼어요’·‘봉투에 우표를 붙이다.’ | 활용형으로 교정 — q65 `할머니께 부쳐 드릴 편지를 썼어요`(부쳐/붙여), q66 `봉투에 우표를 붙여 놓았어요`(붙여/부쳐) |
+| q83 | **q06과 중복 문장** — ‘그 문제는 이렇게 풀면 ___요.’와 ‘이 문제는 이렇게 풀면 ___.’ | ‘숙제를 다 하면 놀아도 ___.’(돼요)로 문장 교체 |
+| q193 | **발음 오류** — ‘닭’은 [닥]으로 소리 난다 → ‘닭이’는 [달기] | “‘닭이’는 [달기]로 소리 나도 ‘닭’ 그대로 적어요”로 교정(DICT e12-10 팁도 동일 수정) |
+| q35 | 빈칸 앞 띄어쓰기 없음 `무엇이___` | `무엇이 ___`로 교정 |
+| q114 | 용어 오류 ‘단위 명사’ | ‘의존 명사’로 교정(DICT e34-29 팁 동일) |
+| q297 | 표기 — ‘가스 레인지’로 띄어 쓴 프롬프트(표준어는 한 단어 ‘가스레인지’) | `가스___` + 보기 `가스렌지/가스레인지`로 교정 |
+| q102 | 해설 “받침이 없으면 ‘로써’”만 있고 있으면이 빠짐 | “받침이 있으면 ‘으로써’, 없으면 ‘로써’”로 보충 |
+| q09 | 해설 “아니 돼요가 되니” 어색 | “ ‘안’은 ‘아니’의 준말… ‘돼요’ 앞에서 ‘아니’가 줄어든 자리” 로 다듬기 |
+| DICT e12-6 | “‘ㅔ’로 쓰면 ‘세해’가 되어 달라요” 어색 | “ ‘새’와 ‘해’를 그대로 적어요. ‘세해’로 쓰지 않아요.” |
 
-### 2) 사용자가 지적한 4가지 UX·교정용 개편 (모두 반영)
-1. **글씨체 선택 즉시 화면 전환** — `#sc-pen` 안에 목록(`#penListView`)과 전용 화면(`#penDetailView`)을 분리. `✍️ 예쁜 글씨·캘리 교실`에 들어가면 **먼저 23종 목록만** 나오고, 카드를 탭하면 같은 이벤트 루프에서 곧바로 그 글씨체 전용 화면 상단(← 다른 글씨체 고르기 · 번호/이름 · 미리보기 · 특징·쓰는 법 접기/펼치기 · 따라쓰기 캔버스 · A4 PDF 버튼)으로 전환하고 최상단으로 이동합니다. 폰 뒤로가기는 **상세 → 목록 → 홈** 순서(N28). 전용 화면 visited 후 다시 들어와도 목록부터(N29).
-2. **12칸 깍뚜기노트 칸 크기 기준 통일** — 화면 캔버스: 한 줄 4칸, 390px 화면에서 **77px 정사각**(72~84px 범위), 낱글자 **3×2=6칸 반복**, 단어 **4칸×2줄 반복**(봄날봄날…), 문장 **4칸씩 줄바꿈**(띄어쓰기 빈칸 점, 길면 3~5줄), 직접 쓰기 40자 제한. 세 모드 모두 같은 칸 크기(N20·N21). 320px에서는 59px로 화면에 맞춰 축소(넘침 0, N30). PDF는 **가로 12칸 × 117px(≈14.9mm) 정사각 칸**으로 낱글자·단어·문장 모두 통일.
-3. **격자선 vs 글자 가이드 색·선 완전 분리** — 격자 테두리 `#CBDCF0`, 내부 십자 보조선 `#E3EEF9`(옅은 하늘색 실선). 따라쓰기 글자 가이드는 점선(`setLineDash`) 없이 **슬레이트 실선 그림자**(화면 `rgba(138,150,168,.58)`, PDF `.6` solid fill). 화면·PDF 모두 동일 팔레트이고, `penDrawBg`·PDF `penRow` 안에 `setLineDash`가 한 줄도 없음을 정적으로 확인(N22·N52).
-4. **A4 PDF도 글씨체 교정용 반복 따라쓰기 그림자** — v14처럼 뒤를 비우지 않고 **3쪽**으로 재설계:
-   - 1쪽 **낱글자 반복 교정**: 기본 글자 12자 · 받침 글자 12자, 각 그룹 3줄 = `[12칸 그림자, 12칸 그림자, 앞 9칸 그림자 + 끝 3칸 혼자]` + 자유롭게 써 보기 빈칸 3줄.
-   - 2쪽 **단어 반복 교정**: 봄날·햇살·꽃잎·구름 × 3줄 = `[12칸 그림자(단어 반복), 12칸 그림자, 앞 10칸 그림자 + 끝 2칸 혼자]`.
-   - 3쪽 **문장 반복 교정**: ‘오늘도 빛나는 너에게’ · ‘천천히 가도 괜찮아’ · ‘꿈은 이루어지는 거야’ × 3줄 = `[문장 그림자, 문장 그림자, 앞 9칸 그림자 + 끝 3칸 혼자]` + 내가 좋아하는 문장 쓰기 빈칸 3줄.
-   - 픽셀 분석으로 확인(N51): 1쪽 `[12,12,9, 12,12,9, 0,0,0]` · 2쪽 `[12,12,10]×4` · 3쪽 문장별 `[9,9,7]/[8,8,7]/[9,9,7]`(공백 칸 제외) + 끝 3칸 비어 있음. 파일명 `예쁜글씨_교정_<글씨체>_YYYYMMDD.pdf` · 완성 창 3쪽 안내.
+- 그 밖에 **오탈자·조사·보기 중복·정답 텍스트 중복** 자동 검사 0건, **일반 문항 프롬프트 중복 0건**(‘바르게 쓴 것을 고르세요’ 공통 지시문 제외), **`why` 304개 고유**.
+- 공식집 64장(`RULES`)은 v12 백업과 **바이트 동일** 확인.
 
-## 검증 항목
-- **v15_qa.py (37)**: N01~N08 정적(공개본 🧪 0·sw v15b·프리캐시 32·manifest·허브 hub-v22 / @font-face 25종=Pretendard·Jua+KS 23, v14 글꼴 0 / 글꼴 폴더 25 / 23종 **KS 2,350자 100% 커버(동동 ‘룬’ 합성 글리프 존재·3윤곽·advance 751·lsb 73·bbox 확인 포함)**·자모·ASCII / 내부 이름 KS… / OFL 7종·README / 미니앱 woff 24·woff2 0·🧪 2블록 / 백업) · N10~N12 홈 버튼·목록 23종(10·6·7)·글꼴 23/23 로드·23종 렌더 서명 고유 23/23 · N13 즉시 동기 전환·최상단 · N14 전용 화면 상단 구성 · N15 가이드 펼치기(특징4·쓰는 법5·팁·구도) · N15b 접기 · N16 23종 전용 화면 전수 · N17 23종 PDF 전수(3쪽·items 9·해시 23/23 고유) · N20~N21 12칸 칸 크기·6칸/8칸/줄바꿈·17자 5줄 · N22 색 분리 픽셀+점선 0 · N23 획 긋기·색/굵기·되돌리기·지우기 · N24 연습 묶음(14/12/20, 받아쓰기 35문장, ‹›) · N25~N26 PDF 완성 창·다운로드 · N27~N29 뒤로가기·재진입 · N30 320px · N31 다크 · N40~N41 미니앱(목록 23·woff 23/23·12칸 캔버스·Gaegu PDF 3쪽) · N50~N52 PDF 3쪽·A4·1654×2339 JPEG·반복 그림자 픽셀·격자/가이드 색.
-- **run_glyph_qa.py (11)**: R01~R04 정적(합성 원본 = ‘를’ ㄹ + ‘둔’ ㅜ + ‘둔’ ㄴ 좌표 완전 일치 / PWA woff2·미니앱 woff 에 룬 글리프·advance 751·lsb 73·bbox·3윤곽·부품 좌표 동일 / 23종 woff2 KS 2,350자 누락 0 / fonts README 갱신) · R10~R12 Chromium 화면(KSDongdong 로드·‘룬’ 이 Jua·KSSomi·대체 글꼴과 다른 픽셀 서명 / 세 층(ㄹ·ㅜ·ㄴ) 잉크 분포·높이 루>·둔≈ / 앱 ‘직접 쓰기’ 캔버스에 ‘룬 루 둔 군 론 훈’ 을 그린 스크린샷) · R13 앱 A4 교정 연습장 PDF(동동 라이트) 3쪽·A4 · R14 비교 시트 PNG(`run-dongdong-compare.png`) · R15 ‘룬’ 문장 Chromium A4 PDF(1쪽·A4·텍스트 추출·KSDongdong 내장) · R16 피클 미니앱 woff 렌더.
-- **v13_regress.py (78)**: v12 회귀 V01~V41 + v13 신규 W00~W36(정복률 보드·외래어 40문항·오답 낱말 반복 쓰기 PDF·미니앱)을 v15b 기대값(버전·캐시)만 갱신해 통과.
-- **main_qa.py (42)** · **allitems_qa.py (3)** · **offline_qa.py (14)** — v15b 기대값(캐시 `korean-spelling-v15b`·프리캐시 32종·구 v13 캐시 정리·O9e 23종 오프라인 로드/12칸 캔버스/소미체 PDF 3쪽)으로 갱신·통과.
-- **live_check.py (24)**: **10파일 라이브 해시 일치(동동 woff2 포함)**·허브 카드·140/304/64·공개본 리모컨 0 + v12/v13 기능 + **라이브 예쁜 글씨 교실**(23종 이름·3묶음 10·6·7·목록→상세 전환·접기/펼치기·23/23 글꼴·12칸 캔버스·소미체 PDF 3쪽·**동동 ‘룬’ 합성 글리프가 Jua 대체와 다른 서명으로 렌더**) + SW `korean-spelling-v15b` 캐시.
-- **육안 검수(`read_file`)**: `shots/v15-01~12`, `shots/pen_{dahaeng,somi,monggeul}_p1~p3.png`, `compare-23-fonts.png` + **`run-dongdong-compare.png`(합성 ‘룬’ 비교 시트: 또래 글자·문장 속 쓰임·이전 Jua 대체 모습) · `run-dongdong-app.png`(앱 직접 쓰기 12칸 캔버스) · `shots/run-dongdong-a4-p1.png`(A4 PDF) · `shots/run-pen-dongdong-p1~p3.png`(앱 교정 연습장 PDF)**.
+## 2) 심화 해설 304문항 전부 — ‘왜 이렇게 쓰나요?’ + 한 줄 팁 + 혼동 쌍 예문
+모든 문항에 `conf`(혼동 쌍) · `why`(원리 해설 24~87자) · `tip`(한 줄 팁 8~29자) · `ex`(○/✕ 예문 각 1줄 이상, 608줄) 를 추가했다.
+- **퀴즈 피드백**: 기존 `.feed`(한 줄 규칙)와 오답 시 `.rxline`(🩺 처방)은 그대로 두고, 그 아래 **`.explain` 해설 카드** — `왜 이렇게 쓰나요?` 제목 + 혼동 쌍 pill(`되 ↔ 돼` 등) + 원리 문단 + `💡 한 줄 팁` + `○/✕` 예문 2줄. 정답일 때도 표시(처방 줄만 없음).
+- **오답노트 카드**: `.wrule`(규칙)·`.wrx`(처방) 아래 같은 해설 카드를 붙였다. 심화 필드가 없던 기존 저장값도 `quizById` 폴백으로 해설이 채워진다(V15).
+- 예문은 항상 ○(맞는 문장, 왜 맞는지 괄호 힌트 포함 예: `(안 해요 ✓)`)과 ✕(흔히 틀리는 꼴)를 짝지어 초등~성인 눈높이의 대조로 구성.
+
+## 3) 정답 위치 편중 교정
+- 기존: 정답이 **첫 번째 보기 221개(73%) vs 두 번째 83개** — 아이들이 ‘앞 보기 찍기’가 통했다.
+- 보기 순서를 갈래별로 **0,1,0,1… 교대**로 다시 배치(160문항 스왑, 정답 텍스트·보기 집합은 불변). 결과 **152:152**, 갈래마다 정확히 절반(dwa 18:18 · ro 18:18 · space 22:22 · vocab 32:32 · spell 22:22 · idiom 20:20 · loan 20:20), 같은 위치 연속 0(V04).
+
+## 4) UI 디테일 폴리시 (390×844 / 320×568 / 740×360)
+- **퀴즈 보기**: 번호 원형 배지는 CSS 카운터(`counter(opt)`, DOM 텍스트 불변)로 표시 · 높이 54px · 글자 16px(320px에서 15px) · 정답/오답 테두리·번호 색 반영.
+- **퀴즈 카드/피드백**: 카테고리 pill 11.5px, 문제 번호 12px, 문제 글자 22px, 피드백 13.5px/1.6, ‘다음 문제’ 버튼 48px.
+- **오답 해설 시트**(오답노트 카드): 해설 카드 신설, 본문 13~13.5px, 삭제 ✕ 44×44px, ‘다시 풀기’·‘전체 지우기’ 44px.
+- **정복률 보드**: 뒤로 44px(이전 34), 하위유형 행 48px, 복습/PDF 버튼 48px, 전체 PDF 버튼 48px · 타이포 위계 정돈(지표 28 > 제목 18.5 > 하위 13.5 > 값 11.5 > 보조 11~12.5px) · 복습 버튼 그라디언트를 더 진한 주황으로(흰 글씨 대비 4.68:1).
+- **글씨체 선택 목록**: 카드 64px(≥60) · 글자표시 타일 44px · 이름 12.8px · 설명 11px(ink-2) · 묶음 제목 12.5px · 뒤로 44px · 묶음 설명 11px(ink-2) · 안내 11.5px.
+- **대비 4.5:1+**: 라이트 토큰 조정 `--ink-3 #9C9485→#716A5C`, `--gold #AC7C2A→#85590F`, `--red #C4453A→#B93F34`, `--green #2E7A57→#2A7350`, `--blue #3B6B9C→#346293`; 다크 `--ink-3 #877F6F→#9E9686`, `--red #E5766A→#EA8376`. 퀴즈·해설(16요소)·오답노트(9요소)·보드(14요소+그라디언트)·글씨 목록(5요소)·다크(20요소) 전부 계산된 대비 ≥4.5(V17·V19·V19b·V20·V23).
+- **넘침·겹침 0**: 390×844 / 320×568 / 740×360의 퀴즈 오답·오답노트·보드·글씨체 목록에서 가로 넘침 0, 주요 블록 겹침 0(V21·V22), 다크 모드 동일(V23).
+- **유지 확인**: 선택 23종 OFL 글꼴·동동 라이트 합성 ‘룬’·카드 탭 즉시 전환·화면 77px(4칸)/PDF 12칸 117px 깍뚜기노트·하늘색 격자/슬레이트 실선 그림자 분리·3쪽 반복 따라쓰기 PDF 전부 v15_qa 37/37·run_glyph_qa 11/11 PASS.
+
+## 5) 검증 상세
+- **v16_qa.py (29)**: V01 해설 완비 · V02 고유 why/중복 0 · V03 감사 교정 12건 · V04 정답 위치 교대 균형 · V05 DICT 4팁+140/64 · V06 v16 버전·프리캐시 32·공개본 🧪 0 · V07 미니앱 · V08 백업 · V10 오답 해설 시트 · V11 정답 해설 · V12 보기 CSS 카운터·터치·글자 · V13 7갈래 대표 문항 렌더 일치 · V14 오답노트 해설/터치 · V15 레거시 오답 폴백 · V16 보드 위계/터치 · V17 보드 대비 · V18 글씨 목록 크기/터치 · V19·V19b·V20 대비 · V21 320 넘침/겹침 0 · V22 740×360 넘침/겹침 0 · V23 다크 · V24·V26 콘솔 오류 0 · V25/V25b/V25c 터치 44px+ · V30 미니앱.
+- **v13_regress.py (78)**: W01을 v16 감사 기준으로 갱신 — v12 원본과 비교해 **허용된 교정 12문항·보기 순서(집합·정답 텍스트 불변)·DICT 4팁 외 동일**, 없어진 문항/추가 문항 0. W18(오답 누적 개수)은 README에 적힌 대로 간헐 1회 흔들림이 있어 재실행 78/78 확인.
+- **v15_qa.py (37) · run_glyph_qa.py (11) · main_qa.py (42) · allitems_qa.py (3) · offline_qa.py (14)**: v16 값(캐시·백업 경로·허브 `hub-v23`)으로 갱신, 전부 PASS.
+- **live_check.py (24)**: 라이브 10파일 해시 일치·허브 카드·140/304/64·공개본 리모컨 0 + v12/v13/v15 기능 + SW `korean-spelling-v16` 캐시.
+- **육안 검수(`read_file`)**: `shots/v16-01-quiz-wrong.png` · `v16-03-quiz-correct.png` · `v16-04-wrong-note.png` · `v16-05-board.png` · `v16-06-board-bottom.png` · `v16-07-pen-list.png` · `v16-08~09`(320 퀴즈) · `v16-10`(740×360) · `v16-11~13`(320 오답노트·보드·글씨 목록) · `v16-14~16`(다크 해설·오답노트·보드) · `v16-17`(미니앱) · `v16-18-live-explain.png`(라이브 q269) + v15_qa/run_glyph_qa가 다시 만든 글꼴·PDF 렌더.
 
 ## 파일
-- 스크립트: `v15_qa.py` · `run_glyph_qa.py` · `v13_regress.py` · `main_qa.py` · `allitems_qa.py` · `offline_qa.py` · `live_check.py` (+ `results-*.json` 7종 — `results-run.json` 포함)
-- 23종 비교 시트: `compare-23-fonts.png` · `compare-23.html`
-- ‘룬’ 합성 검수: `run_glyph_qa.py` · `results-run.json` · `run-dongdong-compare.png` · `run-dongdong-app.png` · `run-dongdong-a4.pdf` · `shots/run-dongdong-a4-p1.png` · `run_pen_dongdong.pdf` · `shots/run-pen-dongdong-p1~p3.png`
-- 합성 원본·빌드 스크립트(작업 폴더): `work/korean-spelling-expand/add_run_glyph.py` · `45_Cafe24DongdongLight-with-run.ttf` · `build_fonts_v15.py`(‘룬’ 문자셋 포함·동동 라이트는 합성 사본 사용)
-- 스크린샷(`shots/`): `v15-01-home.png`, `v15-02-list-top.png`, `v15-02b-list-mid.png`, `v15-02c-list-bottom.png`, `v15-03-detail-collapsed.png`, `v15-04-detail-guide-open.png`, `v15-05-detail-canvas.png`, `v15-06-syl-canvas.png`, `v15-07-word-canvas.png`, `v15-08-sent-canvas.png`, `v15-09-pdf-done.png`, `v15-10-320.png`, `v15-11-dark.png`, `v15-12-mini-pen.png`, `19-live-pen.png`
-- 빌드된 PDF: `pen_dahaeng.pdf` · `pen_somi.pdf` · `pen_monggeul.pdf` · `pen_mini_gippeum.pdf` + 렌더 PNG `shots/pen_{dahaeng,somi,monggeul}_p{1,2,3}.png`
+- 스크립트: `v16_qa.py` · `v13_regress.py` · `v15_qa.py` · `run_glyph_qa.py` · `main_qa.py` · `allitems_qa.py` · `offline_qa.py` · `live_check.py`
+- 결과: `results-v16.json`(29) · `results-v13regress.json`(78) · `results-v15.json`(37) · `results-main.json`(42) · `results-allitems.json`(3) · `results-run.json`(11) · `results-offline.json`(14) · `results-live.json`(24) + 로그 `main_v16.log`·`allitems_v16.log`·`v13_v16.log`·`v15_v16.log`·`run_v16.log`·`offline_v16.log`·`live_v16.log`·`v16_qa_run.log`
+- 대표 스크린샷: `shots/v16-01-quiz-wrong.png`(퀴즈 오답 해설 시트) · `shots/v16-04-wrong-note.png`(오답노트 해설 시트) · `shots/v16-05-board.png`(정복률 보드) · `shots/v16-07-pen-list.png`(글씨체 목록) · `shots/v16-14-dark-explain.png`(다크) · `shots/v16-18-live-explain.png`(라이브)
+
+## 감사 요약(데이터)
+- 304문항: `why` 24~87자(평균 약 45자) · `tip` 8~29자 · `ex` 2줄(문장형 2줄, 필요 시 괄호 힌트) · ○/✕ 각각 1줄 이상.
+- 교정: 문항 12개(q09·q35·q65·q66·q83·q99·q102·q114·q162·q193·q201·q297) · DICT 팁 4개(e12-6·e12-10·e12-12·e34-29).
+- 보기 순서: 160문항 스왑 → 정답 위치 0:152 / 1:152 (기존 221:83).
+- 감사 데이터 파일: `work/korean-spelling-v16/current_data.json`(v15b 원본 덤프) · `v16_data.json` · `content_*.py`(갈래별 해설 원고) · `build_v16_data.py`(빌더·교정·균형·검증).
 
 ## 미검증·참고
-- 글씨체별 특징·쓰는 법·팁 문구는 글꼴 생김새를 눈으로 보고 정리한 앱용 지도 기준입니다(외부 전문가 감수 없음).
-- 글꼴은 KS X 1001 2,350자 서브셋이라 그 밖의 드문 음절(자유 입력)은 다음 글꼴(Jua→Pretendard)로 대체됩니다. 자유 입력은 40자 제한. 카페24 동동 라이트의 ‘룬’ 은 원본 글꼴 안 부품(‘를’ ㄹ·‘둔’ ㅜ·ㄴ)을 합성한 글자로, 외부 전문가 감수 없이 눈 검수(비교 시트·Chrome 화면·A4 PDF)와 좌표·픽셀 자동 검증으로 확인했습니다.
-- 실제 Android 기기의 공유 시트·다운로드 폴더 위치는 헤드리스 Chromium 다운로드 캡처와 `canShare` 분기로만 확인.
-- `offline_qa.py` 재실행에는 자체 서명 `cert.pem`/`key.pem`이 QA 폴더에 필요합니다(기록 커밋에는 개인 키를 넣지 않아 제외 — `work/korean-spelling-expand/qa/`에서 복사해 사용).
-- v13_regress W18(오답 누적 개수 기대값)은 퀴즈 오답 선택에 따라 1회 흔들림이 있어 재실행에서 78/78 통과했습니다.
+- `why`·`tip`·`ex` 문구는 어문 규정·표준국어대사전 기준으로 자체 감수한 것이며 외부 전문가(국어학 교수 등) 감수는 받지 않았다.
+- `ex` 예문 중 일부 ‘✕’ 문장은 ‘흔히 틀리는 꼴’을 보여 주기 위한 의도적 오표기 예시다(실제 앱은 오답 선택 시에만 표시).
+- `v13_regress.py` W18 오답 누적 개수 기대값은 무작위 출제(셔플) 영향으로 간헐 1회 흔들림이 있어 재실행으로 78/78을 확정했다(이전 버전 README에도 같은 주의가 있음).
+- v16 QA 서버는 이 환경의 스레드 제한에서도 안정적으로 돌도록 단일 스레드 `TCPServer`(queue 64)로 바꿔 실행했다(제품 코드 아님).
+- 오프라인 재실행에는 자체 서명 `cert.pem`/`key.pem`이 필요해 `work/korean-spelling-expand/qa/`에서 복사해 쓰고 기록 커밋에는 넣지 않았다.
