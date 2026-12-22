@@ -30,7 +30,7 @@
   --card-2:#F7EDD8;
   --ink:#231C12;
   --ink-2:#5B5040;
-  --ink-3:#8B7E68;
+  --ink-3:#6E6250;
   --line:#DCCDAE;
   --line-2:#EADFC6;
   --joo:#B23A2C;
@@ -38,7 +38,7 @@
   --joo-soft:rgba(178,58,44,.10);
   --jade:#3F6B57;
   --jade-soft:rgba(63,107,87,.12);
-  --gold:#9A7A2E;
+  --gold:#7A5F1E;
   --shadow:0 12px 24px -18px rgba(60,45,20,.55), 0 1px 2px rgba(60,45,20,.10);
   --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK SC','Noto Sans SC','HanjaZh',system-ui,sans-serif;
   --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK SC','HanjaZh',ui-serif,Georgia,serif;
@@ -55,7 +55,7 @@
     --card-2:#1B1711;
     --ink:#F3E9D6;
     --ink-2:#C2B69E;
-    --ink-3:#8B7F6A;
+    --ink-3:#A99C84;
     --line:#3A3125;
     --line-2:#2B241A;
     --joo:#E1705F;
@@ -168,9 +168,9 @@ input{font:inherit;color:inherit}
 }
 .chips::-webkit-scrollbar{display:none}
 .chip{
-  flex:none;padding:6px 11px;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 13px;border-radius:999px;
   border:1px solid var(--line);background:var(--card);
-  font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);
+  font-size:12.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink-2);
   white-space:nowrap;transition:background .14s,color .14s,border-color .14s;
 }
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -179,7 +179,7 @@ input{font:inherit;color:inherit}
 .searchwrap{position:relative;display:flex;align-items:center}
 .searchwrap svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
 .searchwrap input{
-  width:100%;height:40px;border-radius:11px;border:1px solid var(--line);
+  width:100%;height:44px;border-radius:11px;border:1px solid var(--line);
   background:var(--card);padding:0 36px 0 33px;
   font-size:13.5px;letter-spacing:-.01em;
 }
@@ -258,8 +258,8 @@ input{font:inherit;color:inherit}
 }
 .igas .s{font-family:var(--hanja);font-size:12.5px;line-height:1.2;letter-spacing:.08em;color:var(--ink-3)}
 .spk{
-  flex:none;display:inline-flex;align-items:center;gap:4px;
-  padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;
+  padding:6px 10px;border-radius:999px;border:1px solid var(--line);
   background:var(--card);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1;
 }
 .spk .py{font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink-3)}
@@ -319,7 +319,7 @@ input{font:inherit;color:inherit}
 .qprog{flex:1;height:5px;border-radius:99px;background:var(--line-2);overflow:hidden}
 .qprog i{display:block;height:100%;width:0;background:var(--joo);border-radius:99px;transition:width .3s ease}
 .qbar .sc{font-size:12px;font-weight:700;color:var(--jade);font-variant-numeric:tabular-nums;letter-spacing:0}
-.qbar .quit{flex:none;font-size:11.5px;color:var(--ink-3);padding:4px 6px}
+.qbar .quit{flex:none;min-height:44px;font-size:12px;color:var(--ink-2);padding:8px 10px}
 
 .qask{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;text-align:center}
 .qprompt{
@@ -365,6 +365,48 @@ input{font:inherit;color:inherit}
 .fbhead .spk{margin-left:auto}
 .expl{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
 .expl .hj{font-family:var(--hanja);font-weight:500}
+/* ---------- v38 — 오답 해설 카드: 기억 팁·부수 원리·활용 어휘 ---------- */
+.fb{padding:13px 13px 12px}
+.fbhead b{font-size:15px}
+.fbdeep{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
+.fbdeep.compact{gap:8px}
+.fd-top{display:flex;align-items:center;gap:10px;min-width:0}
+.fd-glyph{flex:none;width:56px;height:56px;border-radius:13px;display:grid;place-items:center;
+  font-family:var(--hanja);font-size:40px;line-height:1;color:var(--ink);font-weight:500;
+  background:var(--card-2);border:1px solid var(--line)}
+.fd-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fd-meta b{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.fd-meta span{font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-.01em;overflow-wrap:anywhere}
+.fd-meta span [lang="zh-CN"]{font-family:var(--hanja);color:var(--joo-ink);font-weight:600}
+.fd-yuk{flex:none;align-self:flex-start;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;color:var(--joo-ink);background:var(--joo-soft);border:1px solid rgba(178,58,44,.28);white-space:nowrap}
+.fd-sec p{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.fd-sec p b{color:var(--ink);font-weight:800}
+.fd-h{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.01em;color:var(--joo-ink)}
+.fd-tip{padding:9px 10px;border-radius:11px;background:rgba(154,122,46,.10);border:1px dashed rgba(154,122,46,.45)}
+.fd-tip p{margin:3px 0 0;font-size:13px;line-height:1.6;font-weight:650;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.fdwords{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fdwords li{padding:8px 10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2);min-width:0}
+.fdwtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.fdwtop b{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.fdwtop span{font-family:var(--hanja);font-size:12px;color:var(--ink-3);letter-spacing:.03em}
+.fdwtop em{font-style:normal;font-size:12px;font-weight:650;color:var(--ink-2);letter-spacing:-.01em}
+.fdwords p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.fdwords p span{display:inline-block;margin-right:4px;padding:0 4px;border-radius:4px;background:var(--jade-soft);color:var(--jade);font-size:9.5px;font-weight:800}
+.fdgl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.fdgp{display:inline-flex;align-items:baseline;gap:3px;font-size:11px;color:var(--ink-2);padding:2px 6px;border-radius:6px;background:var(--card);border:1px solid var(--line-2);white-space:nowrap}
+.fdgp b{font-family:var(--hanja);font-size:13px;font-weight:600;color:var(--joo-ink)}
+.fdplus{color:var(--ink-3);font-size:10px}
+.fd-chars{display:flex;flex-wrap:wrap;gap:4px}
+.fdch{display:inline-flex;align-items:baseline;gap:3px;padding:2px 6px;border-radius:6px;background:var(--card-2);border:1px solid var(--line-2);font-size:11px;color:var(--ink-2);white-space:nowrap}
+.fdch b{font-family:var(--hanja);font-size:16px;font-weight:600;color:var(--ink)}
+.fd-story p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.fd-src{margin-top:4px;font-size:10.5px;color:var(--ink-3)}
+.fd-rel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+.fd-rel b{flex:none;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px}
+.fd-rel.syn b{background:var(--jade-soft);color:var(--jade)}
+.fd-rel.ant b{background:var(--joo-soft);color:var(--joo-ink)}
+.fd-ex{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);padding-left:8px;border-left:2px solid var(--joo-soft);word-break:keep-all}
+.fd-ex b{font-size:10px;font-weight:800;color:var(--joo);margin-right:3px}
 .nextbtn{
   width:100%;height:45px;margin-top:11px;border-radius:11px;
   background:var(--ink);color:var(--paper);font-size:14px;font-weight:750;
@@ -411,7 +453,7 @@ input{font:inherit;color:inherit}
 /* ---------- 오답노트 ---------- */
 .wtools{display:flex;gap:7px;margin:0 2px 11px}
 .wtools button{
-  flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);
   font-size:12.5px;font-weight:700;color:var(--ink-2);
 }
 .wtools button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -435,7 +477,7 @@ input{font:inherit;color:inherit}
 .wbtns{display:flex;gap:7px;margin-top:8px;align-items:center}
 .wbtns .spk{margin-right:auto}
 .wbtns .retry{
-  padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  padding:8px 12px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);
   font-size:11.5px;font-weight:700;color:var(--ink-2);
 }
 
@@ -518,15 +560,15 @@ body.sheet-open #stage{overflow:hidden}
   font-size:10px;font-weight:700;color:var(--joo);padding:2px 7px;border-radius:999px;
   background:var(--joo-soft);border:1px solid rgba(178,58,44,.28);
 }
-.sheet-top .c{font-size:10px;color:var(--ink-3)}
+.sheet-top .c{font-size:10.5px;color:var(--ink-2);font-weight:600}
 .sheet-top .navbtn{
-  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
-  display:grid;place-items:center;color:var(--ink-2);font-size:16px;line-height:1;
+  width:44px;height:44px;border-radius:10px;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-2);font-size:18px;line-height:1;
 }
 .sheet-top .spacer{flex:1}
 .sheet-top .x{
-  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
-  display:grid;place-items:center;color:var(--ink-3);font-size:13px;
+  width:44px;height:44px;border-radius:10px;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-2);font-size:15px;
 }
 .glyphrow{display:flex;gap:10px;align-items:stretch;margin:4px 0 12px}
 .gbox{
@@ -540,7 +582,7 @@ body.sheet-open #stage{overflow:hidden}
 .gbox .lb{font-size:10px;color:var(--ink-3);margin-top:5px;letter-spacing:.02em}
 .gbox.side{background:linear-gradient(180deg,var(--joo-soft),var(--card))}
 .readrow{display:flex;align-items:center;gap:9px;margin:0 0 10px;flex-wrap:wrap}
-.readrow .hun{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em}
+.readrow .hun{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.02em}
 .readrow .py{font-size:13px;color:var(--jade);letter-spacing:0}
 .readrow .spk{margin-left:auto}
 .yaknote{margin:-6px 0 12px;font-size:11px;line-height:1.55;color:var(--ink-3)}
@@ -548,13 +590,13 @@ body.sheet-open #stage{overflow:hidden}
   display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
 }
 .metagrid span{
-  font-size:11px;color:var(--ink-2);letter-spacing:0;
-  padding:4px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line-2);
+  font-size:11.5px;color:var(--ink-2);letter-spacing:0;
+  padding:5px 9px;border-radius:7px;background:var(--card);border:1px solid var(--line-2);
 }
 .metagrid b{color:var(--ink);font-weight:700}
 .sech{display:flex;align-items:center;gap:6px;margin:14px 0 7px}
 .sech h3{
-  margin:0;font-size:11.5px;font-weight:750;letter-spacing:.02em;color:var(--ink-3);
+  margin:0;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink-2);
   text-transform:none;
 }
 .sech .line{flex:1;height:1px;background:var(--line-2)}
@@ -566,19 +608,19 @@ body.sheet-open #stage{overflow:hidden}
 }
 .words b{font-family:var(--hanja);font-weight:500;color:var(--ink)}
 /* ---------- v33 깊은 학습 콘텐츠: 자원 이야기·연상 팁·활용 어휘 · 사자성어 보강 · 쌍둥이 갈래 ---------- */
-.yukblk .ycomp{margin:6px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);letter-spacing:-.01em}
+.yukblk .ycomp{margin:7px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
 .yukblk .ycomp b{display:inline-block;margin-right:4px;padding:1px 5px;border-radius:5px;background:var(--card);border:1px solid var(--line-2);font-size:9.5px;font-weight:800;color:var(--ink-2)}
-.yukblk .yorigin{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+.yukblk .yorigin{margin:7px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
 .yukblk .yorigin b{display:inline-block;margin-right:4px;padding:1px 5px;border-radius:5px;background:var(--joo-soft);border:1px solid rgba(178,58,44,.25);font-size:9.5px;font-weight:800;color:var(--joo)}
-.yukblk .ytip{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:rgba(154,122,46,.10);border:1px dashed rgba(154,122,46,.35);font-size:11.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em}
+.yukblk .ytip{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:rgba(154,122,46,.10);border:1px dashed rgba(154,122,46,.45);font-size:12.5px;line-height:1.6;color:var(--ink);letter-spacing:-.01em;font-weight:600}
 .yukblk .ytip b{margin-right:3px;color:var(--gold);font-weight:800}
 .dwords{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .dwords li{padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line-2)}
 .dwords .dwtop{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .dwords .dwko{font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
 .dwords .dwhj{font-family:var(--hanja);font-size:12px;color:var(--ink-3);letter-spacing:.04em}
-.dwords .dwmean{flex:1 1 100%;font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em;font-weight:650}
-.dwords .dwex{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-3);letter-spacing:-.01em}
+.dwords .dwmean{flex:1 1 100%;font-size:12.5px;color:var(--ink);letter-spacing:-.01em;font-weight:700}
+.dwords .dwex{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
 .dwords .dwex span{display:inline-block;margin-right:4px;padding:0 4px;border-radius:4px;background:var(--jade-soft);color:var(--jade);font-size:9.5px;font-weight:800}
 .ichars{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
 .ichars .ipchar{display:inline-flex;align-items:baseline;gap:4px;padding:2px 6px;border-radius:6px;background:var(--card-2);border:1px solid var(--line-2);font-size:10px;color:var(--ink-3)}
@@ -602,7 +644,7 @@ body.sheet-open #stage{overflow:hidden}
 }
 .zwords .zw{font-family:var(--hanja);font-size:17px;line-height:1.2;color:var(--ink);letter-spacing:.02em}
 .zwords .zp{font-size:11px;color:var(--jade);letter-spacing:0;white-space:nowrap}
-.zwords .zm{flex:1;font-size:12px;color:var(--ink-2);min-width:0;letter-spacing:-.01em}
+.zwords .zm{flex:1;font-size:12.5px;color:var(--ink-2);min-width:0;letter-spacing:-.01em}
 .zwords .spk{padding:5px 7px;font-size:11px}
 .acts{display:flex;gap:8px;margin-top:16px}
 .acts button{
@@ -2129,12 +2171,12 @@ body.entered #app{animation:appIn .5s ease both}
   border:1px dashed var(--joo);color:var(--joo-ink);font-size:11.5px;font-weight:700;line-height:1.45;text-align:center}
 .qweakbar[hidden]{display:none}
 .fblinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.fblink{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 10px;border-radius:9px;
-  border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.fblink{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card-2);font-size:12px;font-weight:700;color:var(--ink-2)}
 .fblink.twin{color:#1F4E6B;background:rgba(60,140,190,.12);border-color:rgba(40,110,160,.35)}
 .rweak{display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .rweak[hidden]{display:none}
-.rweak button{width:100%;height:42px;border-radius:11px;font-size:13px;font-weight:700;
+.rweak button{width:100%;height:44px;border-radius:11px;font-size:13px;font-weight:700;
   border:1px solid rgba(178,58,44,.35);background:var(--joo-soft);color:var(--joo-ink)}
 .rweak button:first-child{background:linear-gradient(180deg,#FF9B62,#E14B25);color:#fff;border-color:#C13F1E}
 #twinWrap{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
@@ -2148,7 +2190,7 @@ body.entered #app{animation:appIn .5s ease both}
 #twinWrap.on #twinSheet{transform:translateY(0)}
 .twin-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .twin-top b{font-size:15px;font-weight:800;letter-spacing:-.02em}
-.twin-top .x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+.twin-top .x{margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2);font-size:15px}
 .twin-lead{margin:2px 2px 10px;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .twcard{margin-top:10px;padding:11px 11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 .twcard .tk{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
@@ -2162,7 +2204,7 @@ body.entered #app{animation:appIn .5s ease both}
 .twcell .m{font-size:10px;line-height:1.35;color:var(--ink-3);word-break:keep-all}
 .twtip{margin:9px 1px 0;font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .twacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.twacts button{min-height:36px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+.twacts button{min-height:44px;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);
   font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .twacts button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .twin-all{width:100%;height:42px;margin-top:12px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);
@@ -2190,7 +2232,7 @@ body.entered #app{animation:appIn .5s ease both}
 .wkacts button.pri em{color:#FFE9DC}
 .wkacts button:disabled{opacity:.45}
 .wkchips{display:flex;flex-wrap:wrap;gap:6px}
-.wkchips button{min-height:34px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.wkchips button{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;color:var(--ink-2)}
 .wkchips button[aria-pressed="true"]{border-color:var(--joo);background:var(--joo-soft);color:var(--joo-ink)}
 .wkitem{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 .wkitem + .wkitem{margin-top:8px}
@@ -2204,7 +2246,7 @@ body.entered #app{animation:appIn .5s ease both}
 .wkwhy span{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--joo-soft);color:var(--joo-ink);border:1px solid rgba(178,58,44,.25)}
 .wkwhy span.flash{background:rgba(60,140,190,.10);color:#1F4E6B;border-color:rgba(40,110,160,.3)}
 .wkbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.wkbtns button{min-height:34px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card-2);font-size:11px;font-weight:700;color:var(--ink-2)}
+.wkbtns button{min-height:44px;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .wkbtns button.tw{color:#1F4E6B;background:rgba(60,140,190,.10);border-color:rgba(40,110,160,.3)}
 .wkbtns button.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .wkempty{padding:18px 12px;border-radius:12px;border:1px dashed var(--line);text-align:center;font-size:12px;line-height:1.6;color:var(--ink-3)}
@@ -2235,15 +2277,15 @@ body.entered #app{animation:appIn .5s ease both}
 .bd-ring .bg{stroke:var(--line-2)}
 .bd-ring .fg{stroke:var(--jade);stroke-linecap:round}
 .bd-ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.bd-ring .num b{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
-.bd-ring .num i{font-style:normal;font-size:8.5px;font-weight:700;color:var(--ink-3);margin-top:4px}
+.bd-ring .num b{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.bd-ring .num i{font-style:normal;font-size:9px;font-weight:700;color:var(--ink-2);margin-top:4px}
 .bd-hx{flex:1;min-width:0}
-.bd-hx b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
-.bd-hx b em{font-style:normal;color:var(--jade);font-family:var(--serif);font-size:17px}
-.bd-hx p{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.bd-hx b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.bd-hx b em{font-style:normal;color:var(--jade);font-family:var(--serif);font-size:18px}
+.bd-hx p{margin:4px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .bd-hx p b{display:inline;font-size:inherit;font-weight:800;color:var(--joo-ink)}
 .bd-sums{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.bd-sums span{font-size:10px;font-weight:750;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);white-space:nowrap}
+.bd-sums span{font-size:10.5px;font-weight:750;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);white-space:nowrap}
 .bd-sums span.wk{color:var(--joo-ink);border-color:rgba(178,58,44,.3);background:var(--joo-soft)}
 .bd-sums span.st{color:var(--gold);border-color:rgba(154,122,46,.3);background:rgba(154,122,46,.08)}
 .bd-glist{display:flex;flex-direction:column;gap:8px}
@@ -2255,17 +2297,17 @@ body.entered #app{animation:appIn .5s ease both}
 .bd-gcard.weak .bd-gpct{color:var(--joo-ink)}
 .bd-gtag{flex:none;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;border:1px solid rgba(178,58,44,.3);background:var(--joo-soft);color:var(--joo-ink);white-space:nowrap}
 .bd-gtag.ok{color:var(--jade);border-color:rgba(63,107,87,.3);background:var(--jade-soft)}
-.bd-gcnt{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bd-gcnt{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .bd-bar{display:flex;height:9px;margin-top:8px;border-radius:999px;overflow:hidden;background:var(--line-2)}
 .bd-bar i{display:block;height:100%}
 .bd-bar .lr{background:linear-gradient(90deg,#63B98F,#3F8F6A)}
 .bd-bar .wk{background:linear-gradient(90deg,#E0705D,#C94A36)}
-.bd-gsub{display:flex;gap:9px;margin-top:6px;font-size:10px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bd-gsub{display:flex;gap:10px;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .bd-gsub .lr{color:var(--jade)}
 .bd-gsub .wk{color:var(--joo-ink)}
-.bd-gacts{display:flex;gap:6px;margin-top:8px}
-.bd-gacts button{flex:1 1 0;min-width:0;min-height:38px;padding:6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);
-  font-size:11.5px;font-weight:750;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
+.bd-gacts{display:flex;gap:6px;margin-top:9px}
+.bd-gacts button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);
+  font-size:12px;font-weight:750;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
 .bd-gacts button.q{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .bd-gacts button.p{color:var(--jade);border-color:rgba(63,107,87,.35);background:var(--jade-soft)}
 .bd-card{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
@@ -2274,17 +2316,17 @@ body.entered #app{animation:appIn .5s ease both}
 .bd-card > p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .bd-card > p b{font-weight:800;color:var(--ink)}
 .bd-wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.bd-wchips button{display:flex;align-items:center;gap:5px;min-height:42px;padding:4px 9px 4px 7px;border-radius:11px;border:1px solid var(--line);background:var(--paper);text-align:left}
-.bd-wchips button b{font-family:var(--hanja);font-size:21px;font-weight:500;color:var(--ink);line-height:1}
-.bd-wchips button i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--joo-ink);line-height:1.25;display:flex;flex-direction:column;white-space:nowrap}
-.bd-wchips button i em{font-style:normal;font-size:8.5px;font-weight:600;color:var(--ink-3)}
+.bd-wchips button{display:flex;align-items:center;gap:5px;min-height:44px;padding:4px 10px 4px 7px;border-radius:11px;border:1px solid var(--line);background:var(--paper);text-align:left}
+.bd-wchips button b{font-family:var(--hanja);font-size:22px;font-weight:500;color:var(--ink);line-height:1}
+.bd-wchips button i{font-style:normal;font-size:10px;font-weight:700;color:var(--joo-ink);line-height:1.25;display:flex;flex-direction:column;white-space:nowrap}
+.bd-wchips button i em{font-style:normal;font-size:9px;font-weight:600;color:var(--ink-2)}
 .bd-acts{display:flex;gap:6px;margin-top:10px}
-.bd-acts button{flex:1 1 0;min-width:0;min-height:42px;padding:6px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.bd-acts button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .bd-acts button.pri{background:linear-gradient(180deg,#FF9B62,#E14B25);border-color:#C13F1E;color:#fff}
 .bd-acts button.pdf{color:var(--jade);border-color:rgba(63,107,87,.35);background:var(--jade-soft)}
 .bd-acts button:disabled{opacity:.45}
 .bd-pdfsrc{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.bd-pdfsrc button{min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:11px;font-weight:750;color:var(--ink-2)}
+.bd-pdfsrc button{min-height:44px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:750;color:var(--ink-2)}
 .bd-pdfsrc button:disabled{opacity:.45}
 .bd-pdfsrc button.g{color:var(--jade);border-color:rgba(63,107,87,.3);background:var(--jade-soft)}
 /* ---------- A4 한자 쓰기 연습지 PDF 시트 ---------- */
@@ -2317,7 +2359,13 @@ body.entered #app{animation:appIn .5s ease both}
 .pdf-go{width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid var(--jade);background:linear-gradient(180deg,#4C9878,#2F7256);color:#F4FFF9;font-size:14px;font-weight:800}
 .pdf-go:disabled{opacity:.5}
 .pdf-note{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
-/* v36 — 홈에 정복률 보드 띠가 더해져도 390×844·짧은 화면에서 홈 로비가 한 화면에 들어오게 장면 높이를 줄인다 */
+/* v38 — 좁은 화면에서도 정복률 보드 히어로가 넘치지 않게 */
+@media (max-width:360px){
+  .bd-ring{width:76px;height:76px}
+  .bd-ring .num b{font-size:18px}
+  .bd-hero{gap:10px;padding:12px 12px}
+  .bd-gacts{gap:5px}
+}
 @media (min-height:741px){ .hv-stage{min-height:108px} }
 @media (max-height:740px) and (min-height:681px){ .hv-stage{min-height:62px} .hv-board{margin-top:6px;padding:7px 10px} }
 @media (max-height:680px){
@@ -3316,7 +3364,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v37';
+const APP_VERSION = 'v38';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -5155,7 +5203,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-22 v37 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-23 v38 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -6041,6 +6089,61 @@ function hanjaPool(){
 }
 function gradeOf(){ return Q.grade; }
 
+/* ===== v38 — 그럴듯한 오답 고르기: 같은 소리(동음) → 닮은 글자(쌍둥이) → 같은 부수 → 비슷한 획수 ===== */
+function twinMateSet(h){
+  const m = {};
+  (TWIN_BY_CHAR[h.trad] || []).forEach((i) => { const g = TWINS[i]; if (g) (g.chars || []).forEach((c) => { if (c.ch !== h.trad) m[c.ch] = 1; }); });
+  return m;
+}
+function pickSimilar(h, pool, n, labelOf){
+  labelOf = labelOf || hunEum;
+  const mates = twinMateSet(h);
+  const targetLabel = labelOf(h);
+  const out = [], used = {};
+  const add = (x) => {
+    if (!x || x.trad === h.trad || used[x.trad]) return false;
+    if (labelOf(x) === targetLabel) return false;
+    if (out.some((o) => labelOf(o) === labelOf(x))) return false;
+    used[x.trad] = 1; out.push(x); return true;
+  };
+  const group = (test, max) => {
+    let got = 0;
+    for (const x of shuffled(pool)) {
+      if (out.length >= n || got >= max) break;
+      if (test(x) && add(x)) got++;
+    }
+  };
+  group((x) => x.eum === h.eum, Math.min(2, n - 1));      /* 같은 소리 — 헷갈리기 좋은 오답 */
+  group((x) => !!mates[x.trad], 1);                        /* 닮은 글자 */
+  group((x) => x.radical === h.radical, 1);                /* 같은 부수 */
+  group((x) => Math.abs((x.strokes || 0) - (h.strokes || 0)) <= 2, n);
+  if (out.length < n) group(() => true, n);
+  return out.slice(0, n);
+}
+function pickIdiomOthers(it, n, wantMeaning){
+  const chars = {};
+  Array.from(it.trad).forEach((c) => { chars[c] = 1; });
+  const out = [], used = {};
+  const add = (x) => {
+    if (!x || x.trad === it.trad || used[x.trad]) return false;
+    if (wantMeaning){
+      if (x.meaning === it.meaning) return false;
+      if (out.some((o) => o.meaning === x.meaning)) return false;
+    }
+    used[x.trad] = 1; out.push(x); return true;
+  };
+  const group = (test, max) => {
+    let got = 0;
+    for (const x of shuffled(IDIOMS)) {
+      if (out.length >= n || got >= max) break;
+      if (test(x) && add(x)) got++;
+    }
+  };
+  group((x) => Array.from(x.trad).some((c) => chars[c]), Math.min(2, n - 1));   /* 한 글자라도 겹치는 성어 */
+  group((x) => x.category === it.category, 1);
+  if (out.length < n) group(() => true, n);
+  return out.slice(0, n);
+}
 /* 한 문제 만들기 */
 function makeQuestion(mode, src){
   if (mode === 'idiom') return makeIdiomQ(src);
@@ -6097,54 +6200,57 @@ function makeHunQ(h, mode){
   const pool = hanjaPool().filter((x) => x.trad !== h.trad);
   const glyphFirst = Math.random() < 0.6;
   if (glyphFirst) {
-    const others = sample(pool, 3, (x) => x.hun === h.hun);
-    const opts = shuffled([h].concat(others)).map((x) => ({ label: x.hun + ' ' + x.eum, glyph: false }));
-    const answer = h.hun + ' ' + h.eum;
+    /* v38 — 같은 소리·닮은 글자·같은 부수 순으로 그럴듯한 오답을 고른다(정답과 훈음이 겹치지 않게) */
+    const others = pickSimilar(h, pool, 3);
+    const opts = shuffled([h].concat(others)).map((x) => ({ label: hunEum(x), glyph: false }));
+    const answer = hunEum(h);
     return {
       id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
       ask: '이 한자의 훈음은?', promptKind: 'glyph', prompt: h.trad,
       options: opts, correct: opts.findIndex((o) => o.label === answer),
       tts: h.simp, py: h.pinyin,
-      expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 번체 ' + h.trad + ' / 간체 ' + h.simp + ' · ' + h.krWords[0]
+      expl: h.trad + ' = ' + hunEum(h) + (h.trad !== h.simp ? ' · 간체 ' + h.simp : '') + ' · ' + h.pinyin + ' · ' + h.krWords[0]
     };
   }
-  const others = sample(pool, 3);
+  const others = pickSimilar(h, pool, 3);
   const opts = shuffled([h].concat(others)).map((x) => ({ label: x.trad, glyph: true }));
   return {
     id: 'h:' + h.trad + ':hun', mode: mode, src: h.trad,
-    ask: '이 훈음의 한자는?', promptKind: 'text', prompt: h.hun + ' ' + h.eum,
+    ask: '이 훈음의 한자는?', promptKind: 'text', prompt: hunEum(h),
     options: opts, correct: opts.findIndex((o) => o.label === h.trad),
     tts: h.simp, py: h.pinyin,
-    expl: h.trad + ' = ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · 활용 ' + h.krWords[0]
+    expl: h.trad + ' = ' + hunEum(h) + ' · ' + h.pinyin + ' · 활용 ' + h.krWords[0]
   };
 }
 function makeIdiomQ(it){
   if (Math.random() < 0.5) {
-    const others = sample(IDIOMS, 3, (x) => x.trad === it.trad);
+    /* v38 — 한 글자라도 겹치는 성어·같은 갈래 성어를 오답으로 먼저 고른다 */
+    const others = pickIdiomOthers(it, 3, false);
     const opts = shuffled([it].concat(others)).map((x) => ({ label: x.trad, glyph: true, sub: x.reading }));
     return {
       id: 'i:' + it.trad, mode: 'idiom', src: it.trad,
       ask: '이 뜻에 맞는 사자성어는?', promptKind: 'text', prompt: it.meaning, longPrompt: true,
       options: opts, correct: opts.findIndex((o) => o.label === it.trad),
       tts: it.simp, py: it.pinyin,
-      expl: it.trad + ' (' + it.simp + ') · ' + it.reading + ' · ' + it.pinyin + ' — ' + it.meaning
+      expl: it.trad + (it.trad !== it.simp ? ' (' + it.simp + ')' : '') + ' · ' + it.reading + ' · ' + it.pinyin + ' — ' + it.meaning
     };
   }
-  const others = sample(IDIOMS, 3, (x) => x.trad === it.trad);
+  const others = pickIdiomOthers(it, 3, true);
   const opts = shuffled([it].concat(others)).map((x) => ({ label: x.meaning, glyph: false }));
   return {
     id: 'i:' + it.trad, mode: 'idiom', src: it.trad,
     ask: '이 사자성어의 뜻은?', promptKind: 'glyph', prompt: it.trad,
     options: opts, correct: opts.findIndex((o) => o.label === it.meaning),
     tts: it.simp, py: it.pinyin,
-    expl: it.trad + ' (' + it.simp + ') · ' + it.reading + ' · ' + it.pinyin + ' — 예) ' + it.example
+    expl: it.trad + (it.trad !== it.simp ? ' (' + it.simp + ')' : '') + ' · ' + it.reading + ' · ' + it.pinyin + ' — 예) ' + it.example
   };
 }
 function makeTransQ(h, mode, poolOverride){
   const pool = (poolOverride || transPool()).filter((x) => x.trad !== h.trad);
   const t2s = Math.random() < 0.5;
   if (t2s) {
-    const others = sample(pool, 3, (x) => x.simp === h.simp);
+    /* v38 — 간체 보기끼리 겹치지 않게, 같은 소리·닮은 글자부터 오답을 고른다 */
+    const others = pickSimilar(h, pool, 3, (x) => x.simp);
     const opts = shuffled([h].concat(others)).map((x) => ({ label: x.simp, glyph: true }));
     return {
       id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
@@ -6154,7 +6260,7 @@ function makeTransQ(h, mode, poolOverride){
       expl: h.trad + ' ↔ ' + h.simp + ' · ' + h.hun + ' ' + h.eum + ' · ' + h.pinyin + ' · ' + h.grade
     };
   }
-  const others = sample(pool, 3, (x) => x.trad === h.trad);
+  const others = pickSimilar(h, pool, 3);
   const opts = shuffled([h].concat(others)).map((x) => ({ label: x.trad, glyph: true }));
   return {
     id: 'h:' + h.trad + ':trans', mode: mode, src: h.trad,
@@ -6353,6 +6459,121 @@ function answerLabelOf(q){
   if (q.options && q.options[q.correct]) return q.options[q.correct].label;
   return '';
 }
+/* ===== v38 — 오답 해설 카드: 부수 원리 · 자원 이야기 · 기억 팁 · 활용 어휘 ===== */
+let __HJ_BY_SIMP = null;
+function hanjaOfChar(ch){
+  if (HANJA_BY_TRAD[ch]) return HANJA_BY_TRAD[ch];
+  if (!__HJ_BY_SIMP){
+    __HJ_BY_SIMP = {};
+    HANJA.forEach((h) => { if (h.simp && !__HJ_BY_SIMP[h.simp]) __HJ_BY_SIMP[h.simp] = h; });
+    (typeof HANJA_EXTRA !== 'undefined' && HANJA_EXTRA ? HANJA_EXTRA : []).forEach((h) => { if (h && h.simp && !__HJ_BY_SIMP[h.simp]) __HJ_BY_SIMP[h.simp] = h; });
+  }
+  return __HJ_BY_SIMP[ch] || null;
+}
+function wordGlossHtml(hj){
+  const out = [];
+  Array.from(String(hj || '')).forEach((ch) => {
+    const h = hanjaOfChar(ch);
+    if (!h){ out.push('<span class="fdgp"><b>' + esc(ch) + '</b></span>'); return; }
+    out.push('<span class="fdgp"><b>' + esc(ch) + '</b>' + esc(hunEum(h)) + '</span>');
+  });
+  return out.join('<span class="fdplus">+</span>');
+}
+function fbWordsHtml(h, dh){
+  /* 8~6급 300자: 사람이 쓴 활용 어휘(뜻·예문) / 그 밖: 활용 낱말을 글자 뜻으로 풀어 준다 */
+  if (dh && dh.wd && dh.wd.length){
+    return '<ul class="fdwords">' + dh.wd.map((w) =>
+      '<li><div class="fdwtop"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span><em>' + esc(w[2]) + '</em></div>' +
+      '<p><span>예</span>' + esc(w[3]) + '</p></li>').join('') + '</ul>';
+  }
+  const seen = {}, rows = [];
+  (h.krWords || []).forEach((w) => {
+    const p = kwPair(w);
+    if (!p || seen[p.ko]) return;
+    seen[p.ko] = 1;
+    rows.push('<li><div class="fdwtop"><b>' + esc(p.ko) + '</b><span>' + esc(p.hanja) + '</span></div>' +
+      '<div class="fdgl">' + wordGlossHtml(p.hanja) + '</div></li>');
+  });
+  return rows.length ? '<ul class="fdwords">' + rows.join('') + '</ul>' : '';
+}
+const RAD_VARIANT_KO = { '艸': '艹', '水': '氵', '人': '亻', '心': '忄', '手': '扌', '糸': '糹', '辵': '辶', '犬': '犭', '食': '飠', '网': '罒', '示': '礻', '衣': '衤', '刀': '刂', '火': '灬', '肉': '月', '玉': '王', '竹': '⺮', '言': '讠', '阜': '阝', '邑': '阝', '金': '钅' };
+/* v38 — 부수 표기와 뜻: 부수 도감(뜻이 정리된 45개) → 글자 구성의 부수 부품 → 한자 데이터 → radicalKo 순으로 찾는다.
+   '갓머리·책받침'처럼 부수 이름으로 통하는 것은 이름 그대로 두고, '물수'처럼 훈+음이면 '물 수'로 나눠 보여 준다. */
+function radicalInfoOf(h, dh){
+  const rad = h.radical, rk = String(h.radicalKo || '');
+  const parts = String(dh && dh.c || '').split(' + ');
+  const vg = RAD_VARIANT_KO[rad] || '';
+  let cHun = '', cEum = '', cGlyph = '';
+  for (const p of parts){
+    const m = p.match(/^(.+?)\((.+)\)$/);
+    if (!m) continue;
+    if (m[1] !== rad && (!vg || m[1] !== vg)) continue;
+    const toks = m[2].trim().split(' ');
+    cGlyph = m[1];
+    if (toks.length >= 2){ cHun = toks.slice(0, -1).join(' '); cEum = toks[toks.length - 1]; }
+    break;
+  }
+  const base = HANJA_BY_TRAD[rad];
+  const kEum = base ? base.eum : '';
+  const rg = (RADS || []).find((x) => x.r === rad);
+  if (rg){
+    const nm = String(rg.name || rk);
+    const meaning = String(rg.meaning || '').replace(/\s*\(.*?\)/g, '');
+    const eum = cEum || kEum || '';
+    if (nm.length > 1 && eum && nm.slice(-1) === eum) return { disp: rad + '(' + nm.slice(0, -1) + ' ' + eum + ')', meaning: meaning, eum: eum };
+    return { disp: rad + '(' + nm + ')', meaning: meaning, eum: eum || nm.slice(-1) };
+  }
+  if (cEum) return { disp: (cGlyph || rad) + '(' + (cHun ? cHun + ' ' : '') + cEum + ')', meaning: cHun, eum: cEum };
+  if (rk.length > 1 && kEum && rk.slice(-1) === kEum) return { disp: rad + '(' + rk.slice(0, -1) + ' ' + kEum + ')', meaning: rk.slice(0, -1), eum: kEum };
+  return { disp: rad + '(' + rk + ')', meaning: '', eum: rk.slice(-1) };
+}
+function hanjaDeepCardHtml(h, opts){
+  opts = opts || {};
+  const dh = DEEP_H[h.trad] || {};
+  const rinfo = radicalInfoOf(h, dh);
+  let html = '<div class="fbdeep' + (opts.compact ? ' compact' : '') + '" data-fbdeep="' + esc(h.trad) + '">';
+  html += '<div class="fd-top"><span class="fd-glyph" aria-hidden="true">' + esc(h.trad) + '</span>' +
+    '<div class="fd-meta"><b>' + esc(hunEum(h)) + '</b>' +
+      '<span>' + esc(h.pinyin) + (h.trad !== h.simp ? ' · 간체 <span lang="zh-CN">' + esc(h.simp) + '</span>' : '') + '</span>' +
+      '<span>' + esc(h.grade) + ' · ' + esc(h.radical) + '부 ' + esc(h.radicalKo) + ' · ' + esc(h.strokes) + '획</span></div>' +
+    (h.yuk ? '<span class="fd-yuk">' + esc(h.yuk.key) + '자</span>' : '') + '</div>';
+  if (dh.t) html += '<div class="fd-tip"><span class="fd-h">💡 기억 팁</span><p>' + esc(dh.t) + '</p></div>';
+  if (!opts.compact){
+    html += '<div class="fd-sec fd-rad"><span class="fd-h">🧩 부수 원리</span><p>부수 <b>' + esc(rinfo.disp) + '</b>' +
+      josaKo(rinfo.eum, '은', '는') +
+      (rinfo.meaning ? " '<b>" + esc(rinfo.meaning) + "</b>'" + josaKo(rinfo.meaning, '과', '와') + " 관련된 부수예요. 글자의 뜻을 짐작하는 실마리가 돼요." : ' 글자의 뜻을 짐작하는 실마리가 되는 부수예요.') +
+      ' 총 <b>' + esc(h.strokes) + '획</b>이에요.' +
+      (dh.c ? ' 글자 구성은 <b>' + esc(dh.c) + '</b>.' : '') + '</p></div>';
+    if (dh.o) html += '<div class="fd-sec"><span class="fd-h">📜 자원 이야기</span><p>' + esc(dh.o) + '</p></div>';
+    const wh = fbWordsHtml(h, dh);
+    if (wh) html += '<div class="fd-sec"><span class="fd-h">📚 활용 어휘' + (dh.wd ? ' — 뜻과 예문' : ' — 글자 뜻으로 낱말 풀이') + '</span>' + wh + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function idiomDeepCardHtml(it, opts){
+  opts = opts || {};
+  const ctx = IDIOM_HUN_CTX[it.trad] || null;
+  const chars = Array.from(it.trad).map((c) => {
+    const o = (ctx && ctx[c]) || IDIOM_HUN[c];
+    if (o) return '<span class="fdch"><b>' + esc(c) + '</b>' + esc(hunClean(o[0]) + ' ' + o[1]) + '</span>';
+    const h = hanjaOfChar(c);
+    return '<span class="fdch"><b>' + esc(c) + '</b>' + (h ? esc(hunEum(h)) : '훈음 미등록') + '</span>';
+  }).join('');
+  let html = '<div class="fbdeep' + (opts.compact ? ' compact' : '') + '" data-fbdeep="' + esc(it.trad) + '">';
+  html += '<div class="fd-chars">' + chars + '</div>';
+  if (it.meaning) html += '<div class="fd-sec"><span class="fd-h">📖 뜻풀이</span><p>' + esc(it.meaning) + '</p></div>';
+  if (it.tip) html += '<div class="fd-tip"><span class="fd-h">💡 구분 팁</span><p>' + esc(it.tip) + '</p></div>';
+  if (!opts.compact){
+    if (it.story) html += '<div class="fd-sec fd-story"><span class="fd-h">📜 유래 이야기</span><p>' + esc(it.story) + '</p>' + (it.src ? '<p class="fd-src">출처: ' + esc(it.src) + '</p>' : '') + '</div>';
+    if ((it.syn || []).length) html += '<div class="fd-rel syn"><b>비슷한 말</b><span>' + esc(it.syn.join(' · ')) + '</span></div>';
+    if ((it.ant || []).length) html += '<div class="fd-rel ant"><b>반대말</b><span>' + esc(it.ant.join(' · ')) + '</span></div>';
+    const exs = [it.example, it.ex2].filter(Boolean).map((e) => '<p class="fd-ex"><b>예</b>' + esc(e) + '</p>').join('');
+    if (exs) html += '<div class="fd-sec"><span class="fd-h">✏️ 예문</span>' + exs + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
 function showQFeedback(q, ok){
   /* HS-10: 복습에서 맞히면 그 항목을 오답노트에서 지운다 — '다시 풀면 지워져요' */
   if (ok){ dropWrongFor(q); dropWeakFor(q); }
@@ -6372,14 +6593,25 @@ function showQFeedback(q, ok){
   }
   if (isHanjaQ) linkHtml += '<button type="button" class="fblink" data-fbwrite="' + esc(q.src) + '">✍️ 이 글자 따라 쓰기</button>' +
     '<button type="button" class="fblink" data-fbcard="' + esc(q.src) + '">📖 한자 카드</button>';
+  /* v38 — 틀렸을 때는 부수 원리·자원 이야기·기억 팁·활용 어휘까지, 맞혔을 때는 기억 팁만 간단히 보여 준다 */
+  let deepHtml = '';
+  if (isHanjaQ){
+    const hj = HANJA_BY_TRAD[q.src];
+    if (hj) deepHtml = hanjaDeepCardHtml(hj, { compact: ok });
+  } else if (q.mode === 'idiom' && q.src){
+    const idm = IDIOMS.find((x) => x.trad === q.src);
+    if (idm) deepHtml = idiomDeepCardHtml(idm, { compact: ok });
+  }
   fb.innerHTML =
     '<div class="fbhead">' +
       '<span class="fbmark">' + (ok ? '✓' : '✕') + '</span>' +
       '<b>' + (ok ? '정답!' : '아쉬워요') + '</b>' +
       (q.tts ? '<button class="spk" data-tts="' + esc(q.tts) + '" data-py="' + esc(q.py) + '">🔊 <span class="py">' + esc(q.py) + '</span></button>' : '') +
     '</div>' +
-    '<p class="expl">' + esc(q.expl) + '</p>' +
-    (ok ? '' : '<p class="expl">정답은 <b>' + esc(answerLabelOf(q)) + '</b> 이에요.</p>') +
+    (deepHtml
+      ? ((ok || q.mode === 'idiom') ? '' : '<p class="expl">정답은 <b>' + esc(answerLabelOf(q)) + '</b> 이에요.</p>')
+      : '<p class="expl">' + esc(q.expl) + '</p>' + (ok ? '' : '<p class="expl">정답은 <b>' + esc(answerLabelOf(q)) + '</b> 이에요.</p>')) +
+    deepHtml +
     (linkHtml ? '<div class="fblinks">' + linkHtml + '</div>' : '') +
     '<button class="nextbtn" id="qNext">' + (Q.i + 1 >= Q.queue.length ? '결과 보기' : '다음 문제 →') + '</button>';
   $('#qNext').addEventListener('click', nextQuestion);
@@ -6389,12 +6621,12 @@ function showQFeedback(q, ok){
   if (wrb) wrb.addEventListener('click', () => startWriteFor(wrb.dataset.fbwrite));
   const crb = fb.querySelector('[data-fbcard]');
   if (crb) crb.addEventListener('click', () => openHanja(crb.dataset.fbcard));
-  // 피드백·다음 버튼이 화면 아래에 있으면 보이게 끌어 올린다
+  // 피드백 카드가 길어졌으니(v38) 시작 부분이 화면 위쪽에 오도록 끌어 올린다 — 다음 버튼은 아래로 스크롤해 누른다
   try {
     const r = fb.getBoundingClientRect();
     const stageR = $('#stage').getBoundingClientRect();
-    if (r.bottom > stageR.bottom - 6) {
-      $('#stage').scrollTo({ top: $('#stage').scrollTop + (r.bottom - stageR.bottom) + 14, behavior: 'smooth' });
+    if (r.top > stageR.top + 40 || r.top < stageR.top) {
+      $('#stage').scrollTo({ top: $('#stage').scrollTop + (r.top - stageR.top) - 8, behavior: 'smooth' });
     }
   } catch (e) {}
 }
@@ -7810,7 +8042,11 @@ function trHome(){
 }
 
 /* ---------- 공통: 훈음 표기 ---------- */
-function hunEum(h){ return h.hun + ' ' + h.eum; }
+/* v38 — 사전식 주석([總]·(相距) 등)을 떼어 아이가 읽기 쉬운 훈음으로 보여 준다 */
+function hunClean(hun){ return String(hun == null ? '' : hun).replace(/\[[^\]]*\]|\([^)]*\)/g, '').trim() || String(hun == null ? '' : hun).trim(); }
+function hunEum(h){ return hunClean(h.hun) + ' ' + h.eum; }
+function hasBatchimKo(s){ const c = String(s == null ? '' : s).slice(-1); const code = c.charCodeAt(0); return code >= 0xAC00 && code <= 0xD7A3 && (code - 0xAC00) % 28 !== 0; }
+function josaKo(s, a, b){ return hasBatchimKo(s) ? a : b; }
 function krWordMarkup(h){
   return h.krWords.map((w) => {
     const p = kwPair(w);
@@ -8661,7 +8897,7 @@ function qReading(pool, used) {
   return {
     type: '독음', ask: '다음 한자어의 읽기로 알맞은 것은?',
     prompt: w.hanja, promptKind: 'hanja',
-    options: opts, correct: opts.findIndex((o) => o.label === w.ko),
+    options: opts, correct: opts.findIndex((o) => o.label === w.ko), trad: h.trad,
     expl: w.hanja + ' = ' + w.ko + ' · ' + h.trad + '(' + hunEum(h) + ') ' + h.pinyin,
     tts: h.simp, py: h.pinyin
   };
@@ -8677,10 +8913,11 @@ function qHun(pool, used) {
   used['q:' + h.trad] = 1;
   used['qh:' + h.hun] = 1;
   if (Math.random() < 0.3) {
-    const opts = glyphOpts(h, pool, 4);
+    /* v38 — 같은 훈음(예: 係·繫 '맬 계')을 가진 글자가 보기에 섞여 정답이 둘이 되지 않게 뺀다 */
+    const opts = glyphOpts(h, pool.filter((x) => hunEum(x) !== hunEum(h)), 4);
     return {
       type: '훈음', ask: '다음 훈음에 맞는 한자는?', prompt: hunEum(h), promptKind: 'text',
-      options: opts, correct: opts.findIndex((o) => o.label === h.trad),
+      options: opts, correct: opts.findIndex((o) => o.label === h.trad), trad: h.trad,
       expl: h.trad + ' = ' + hunEum(h) + ' · ' + h.pinyin + ' · ' + (h.krWords[0] || ''),
       tts: h.simp, py: h.pinyin
     };
@@ -8688,7 +8925,7 @@ function qHun(pool, used) {
   const opts = meanOpts(h, pool.filter((x) => x.trad !== h.trad && x.hun !== h.hun), 4);
   return {
     type: '훈음', ask: '다음 한자의 훈음으로 알맞은 것은?', prompt: h.trad, promptKind: 'glyph',
-    options: opts, correct: opts.findIndex((o) => o.label === hunEum(h)),
+    options: opts, correct: opts.findIndex((o) => o.label === hunEum(h)), trad: h.trad,
     expl: h.trad + ' = ' + hunEum(h) + ' · ' + h.pinyin + ' · ' + (h.krWords[0] || ''),
     tts: h.simp, py: h.pinyin
   };
@@ -8754,7 +8991,7 @@ function qIdiom(pool, used) {
   const opts = glyphOpts({ trad: answer }, pool.filter((h) => h.trad !== answer), 4);
   return {
     type: '완성형', ask: '빈칸에 들어갈 한자는?', prompt: shown, promptKind: 'hanja',
-    options: opts, correct: opts.findIndex((o) => o.label === answer),
+    options: opts, correct: opts.findIndex((o) => o.label === answer), trad: answer, idiom: it.trad,
     expl: it.trad + ' (' + it.reading + ') — ' + it.meaning
   };
 }
@@ -8789,7 +9026,7 @@ function qHomo(pool, used) {
   return {
     type: '동음이의어', ask: '밑줄 친 글자와 음이 같으면서 뜻이 다른 한자는?',
     prompt: h.trad + ' (' + hunEum(h) + ')', promptKind: 'text',
-    options: opts, correct: opts.findIndex((o) => o.label === pick.trad),
+    options: opts, correct: opts.findIndex((o) => o.label === pick.trad), trad: h.trad,
     expl: h.trad + '(' + hunEum(h) + ') · ' + pick.trad + '(' + hunEum(pick) + ') — 음이 ' + h.eum + '로 같아요.'
   };
 }
@@ -8801,7 +9038,7 @@ function qRadical(pool, used) {
     shuffled(HANJA).filter((x) => x.radical !== rad).map((x) => ({ label: x.radical + ' (' + x.radicalKo + ')' })), 4);
   return {
     type: '부수', ask: '다음 한자의 부수로 알맞은 것은?', prompt: h.trad, promptKind: 'glyph',
-    options: opts, correct: opts.findIndex((o) => o.label === rad + ' (' + name + ')'),
+    options: opts, correct: opts.findIndex((o) => o.label === rad + ' (' + name + ')'), trad: h.trad,
     expl: h.trad + '의 부수는 ' + rad + ' (' + name + ') · 총 ' + h.strokes + '획'
   };
 }
@@ -8825,7 +9062,7 @@ function qYakja(pool, used) {
   return {
     type: '약자', ask: '다음 정자의 약자(略字)로 알맞은 것은?',
     prompt: h.trad, promptKind: 'glyph',
-    options: opts, correct: opts.findIndex((o) => o.label === answer),
+    options: opts, correct: opts.findIndex((o) => o.label === answer), trad: h.trad,
     expl: h.trad + '(' + hunEum(h) + ')의 약자는 ' + answer + ' · 중국 간체자는 ' + h.simp +
       (h.simp === answer ? ' (이 글자는 약자와 간체자가 같아요)' : ' (약자와 다름)')
   };
@@ -8841,7 +9078,7 @@ function qSimp(pool, used) {
   return {
     type: '간체자', ask: toS ? '다음 번체자의 중국 간체자는?' : '다음 간체자의 번체자는?',
     prompt: toS ? h.trad : h.simp, promptKind: 'glyph',
-    options: opts, correct: opts.findIndex((o) => o.label === (toS ? h.simp : h.trad)),
+    options: opts, correct: opts.findIndex((o) => o.label === (toS ? h.simp : h.trad)), trad: h.trad,
     expl: h.trad + ' ↔ ' + h.simp + ' · ' + hunEum(h)
   };
 }
@@ -8857,7 +9094,7 @@ function qLength(pool, used) {
   const opts = [{ label: '장음 (길게)' }, { label: '단음 (짧게)' }];
   return {
     type: '장단음', ask: '다음 한자의 음은 장음일까요, 단음일까요?', prompt: h.trad + ' (' + hunEum(h) + ')', promptKind: 'text',
-    options: opts, correct: isLong ? 0 : 1,
+    options: opts, correct: isLong ? 0 : 1, trad: h.trad,
     expl: h.trad + ' (' + hunEum(h) + ') — ' + h.length + '으로 읽어요.'
   };
 }
@@ -8878,7 +9115,7 @@ function qWrite(pool, used, isOrder) {
     ask: isOrder ? '제시된 한자를 첫 획부터 획순에 맞춰 써 보세요.' : '뜻과 음에 맞는 한자를 써 보세요.',
     prompt: isOrder ? h.trad + ' (' + hunEum(h) + ')' : hunEum(h), promptKind: 'text',
     write: { trad: h.trad, simp: h.simp, hun: h.hun, eum: h.eum, strokes: h.strokes, order: !!isOrder },
-    options: [], correct: 0, self: true,
+    options: [], correct: 0, self: true, trad: h.trad,
     expl: h.trad + ' (' + hunEum(h) + ') · ' + h.strokes + '획 · ' + h.pinyin +
       (isOrder ? ' — 획순: ' + '왼쪽에서 오른쪽, 위에서 아래' : '')
   };
@@ -10438,11 +10675,22 @@ function openExReview(i, fromBtn){
   if (!st) return;
   const q = st.qs[i], a = st.ans[i];
   const box = $('#exReview');
+  /* v38 — 모의고사 해설 시트에도 한자·사자성어 깊은 해설(기억 팁·부수 원리·활용 어휘)을 붙인다 */
+  let exDeep = '';
+  if (q.trad){
+    const hj = HANJA_BY_TRAD[q.trad];
+    if (hj) exDeep = hanjaDeepCardHtml(hj, {});
+  }
+  if (!exDeep && q.idiom){
+    const idm = IDIOMS.find((x) => x.trad === q.idiom);
+    if (idm) exDeep = idiomDeepCardHtml(idm, {});
+  }
   box.innerHTML = '<div class="exsheetbox"><b tabindex="-1" id="exRevTitle">' + (i + 1) + '. ' + esc(q.type) + '</b>' +
     '<p>' + esc(q.ask) + '</p><p class="exrev-q">' + esc(q.prompt) + '</p>' +
     '<p>내 답: <b>' + esc(exMyAnswer(q, a)) + '</b></p>' +
     '<p>정답: <b>' + esc(exAnswerText(q)) + '</b></p>' +
     '<p class="exrev-expl">' + esc(q.expl) + '</p>' +
+    exDeep +
     '<button id="exRevClose">닫기</button></div>';
   try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
   try { $('#exRevTitle').focus({ preventScroll: true }); } catch (e) {}
@@ -11290,7 +11538,7 @@ async function exportHanjaPdf(opts){
 }
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-22 v37 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-23 v38 검수'; })();
 renderHome();
 renderBoard();
 renderHChips();
