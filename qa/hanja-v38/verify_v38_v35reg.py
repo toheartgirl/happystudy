@@ -311,7 +311,8 @@ def main():
                    fb: document.getElementById('qFb').innerText.slice(0, 120), links: [...document.querySelectorAll('#qFb .fblink')].map(b => b.textContent) }; }""", first['src'])
         removed = first['src'] not in after1['weak'] and first['src'] not in after1['wrong'] and first['src'] not in after1['saved']
         chk('W6 약점 퀴즈 정답 → 약점 목록·오답노트·hj.weak.v1에서 제거', removed, {'first': first, 'after': after1})
-        chk('W6 약점 퀴즈 정답 피드백에도 짝 비교/따라 쓰기 링크(한자면)', ('헷갈리는 짝' in ''.join(after1['links'])) or first['mode'] == 'idiom', after1['links'])
+        has_twin = (first['mode'] == 'idiom') or bool(pg.evaluate('(t) => !!(window.__hanjaApp.twinsByChar && window.__hanjaApp.twinsByChar[t])', first['src']))
+        chk('W6 약점 퀴즈 정답 피드백에도 짝 비교/따라 쓰기 링크(한자면)', (('헷갈리는 짝' in ''.join(after1['links'])) or first['mode'] == 'idiom' or not has_twin) and any('따라 쓰기' in x for x in after1['links']), (after1['links'], first['src'], has_twin))
         pg.click('#qNext')
         pg.wait_for_timeout(350)
         q2 = pg.evaluate("() => { const Q = window.__hanjaApp.quiz; const q = Q.queue[Q.i]; return q ? { src: q.src, correct: q.correct } : null; }")

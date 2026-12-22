@@ -12,7 +12,7 @@
 import functools, http.server, json, pathlib, socketserver, threading, time, re
 HERE = pathlib.Path(__file__).resolve().parent
 SHOTS = HERE / 'shots'; SHOTS.mkdir(exist_ok=True)
-PORT = 8923
+PORT = 8943
 BASE = f'http://127.0.0.1:{PORT}/happystudy/hanja-chinese/'
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
