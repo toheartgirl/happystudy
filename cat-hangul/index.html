@@ -13,8 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cat Hangul">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 175 words in 8 topics, graded sentences, dictation, stories, a four-stage quiz, weak-letter review, a mastery board for basic jamo and words, pronunciation hints and offline A4 tracing worksheets (PDF).">
-<meta name="cat-hangul-version" content="v11">
+<meta name="description" content="Learn Korean Hangul with Kitty the cat — 19 consonants, 21 vowels, 28 finals, 175 words in 8 topics, graded sentences, dictation, stories, a four-stage quiz with sound-rule explanations, weak-letter review, a mastery board for basic jamo and words, pronunciation hints and offline A4 tracing worksheets (PDF).">
+<meta name="cat-hangul-version" content="v12">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -28,11 +28,15 @@
     --card:#FFFDF9;
     --ink:#2B2420;
     --ink-2:#6D6154;
-    --ink-3:#A0937F;
+    --ink-3:#756957;
     --line:#EADFCB;
     --line-2:#F3EAD9;
-    --persimmon:#D95B3F;
+    --persimmon:#BF4B2F;
     --persimmon-deep:#B8432C;
+    --persimmon-ink:#A83C25;
+    --on-primary:#FFF7EF;
+    --on-good:#FFFFFF;
+    --on-bad:#FFFFFF;
     --persimmon-soft:#FBE3DA;
     --mint:#5FB79C;
     --mint-soft:#E4F3EC;
@@ -61,11 +65,15 @@
       --card:#211B15;
       --ink:#F7EFE3;
       --ink-2:#C0B2A0;
-      --ink-3:#8D8071;
+      --ink-3:#9A8C7B;
       --line:#372D24;
       --line-2:#2C241D;
       --persimmon:#FF8A66;
       --persimmon-deep:#E4674A;
+      --persimmon-ink:#FF8A66;
+      --on-primary:#2B1409;
+      --on-good:#0E241C;
+      --on-bad:#2B1214;
       --persimmon-soft:#3A2620;
       --mint:#7FD2B6;
       --mint-soft:#1E2E28;
@@ -144,8 +152,8 @@
   .langtoggle{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line)}
   .langtoggle button{
     appearance:none;border:0;background:transparent;font-family:inherit;
-    font-size:11px;font-weight:800;color:var(--ink-3);
-    padding:5px 9px;border-radius:999px;cursor:pointer;line-height:1;
+    font-size:12px;font-weight:800;color:var(--ink-3);
+    padding:5px 11px;border-radius:999px;cursor:pointer;line-height:1;min-height:44px;min-width:44px;
   }
   .langtoggle button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(70,45,20,.16)}
 
@@ -193,7 +201,7 @@
   @keyframes pop{0%{transform:scale(.86);opacity:.35}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
 
   .romline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;min-width:0}
-  .rom{font-family:var(--mono);font-size:21px;font-weight:500;letter-spacing:.05em;color:var(--persimmon);line-height:1.2}
+  .rom{font-family:var(--mono);font-size:21px;font-weight:500;letter-spacing:.05em;color:var(--persimmon-ink);line-height:1.2}
   .speakbtn{
     appearance:none;border:1px solid var(--line);background:var(--card);
     display:inline-flex;align-items:center;gap:5px;
@@ -221,7 +229,7 @@
   .noword{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:11px;font-size:10.5px;line-height:1.45;color:var(--ink-3)}
   .soundline b{
     display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.1em;
-    color:var(--persimmon);background:var(--persimmon-soft);
+    color:var(--persimmon-ink);background:var(--persimmon-soft);
     padding:1.5px 5px;border-radius:5px;margin-right:5px;vertical-align:1px;
   }
 
@@ -232,7 +240,7 @@
   }
   .word .wtx{flex:1;min-width:0}
   .word .wtx b{display:block;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.01em}
-  .word .wtx b mark{background:transparent;color:var(--persimmon);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+  .word .wtx b mark{background:transparent;color:var(--persimmon-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
   .word .wtx em{display:block;font-style:normal;font-size:11px;color:var(--ink-2);margin-top:1px}
   .word .wtx em span{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.03em}
   .word .spk{
@@ -258,13 +266,13 @@
   .chip{
     appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    padding:5px 1px 4px;border-radius:10px;cursor:pointer;min-width:0;
+    min-height:44px;padding:6px 1px 5px;border-radius:10px;cursor:pointer;min-width:0;
     font-family:inherit;transition:transform .12s ease,background .12s ease,border-color .12s ease,color .12s ease;
   }
-  .chip b{font-size:16px;font-weight:700;line-height:1.16}
-  .chip i{font-style:normal;font-size:8px;line-height:1;color:var(--ink-3);letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .chip.on{background:var(--persimmon);border-color:var(--persimmon);color:#FFF7EF;box-shadow:0 7px 14px -10px rgba(217,91,63,.95)}
-  .chip.on i{color:rgba(255,247,239,.82)}
+  .chip b{font-size:17px;font-weight:700;line-height:1.16}
+  .chip i{font-style:normal;font-size:9.5px;line-height:1;color:var(--ink-3);letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip.on{background:var(--persimmon);border-color:var(--persimmon);color:var(--on-primary);box-shadow:0 7px 14px -10px rgba(217,91,63,.95)}
+  .chip.on i{color:inherit;opacity:.85}
   .chip:active{transform:scale(.93)}
   .chip:focus-visible{outline:2px solid var(--persimmon);outline-offset:2px}
 
@@ -272,19 +280,19 @@
   .segmented{display:flex;gap:4px;padding:3px;margin-bottom:10px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
   .segmented button{
     flex:1;appearance:none;border:0;background:transparent;font-family:inherit;
-    font-size:11.5px;font-weight:800;color:var(--ink-3);padding:7px 5px;border-radius:9px;cursor:pointer;
+    font-size:12px;font-weight:800;color:var(--ink-3);padding:7px 5px;border-radius:9px;cursor:pointer;min-height:44px;
   }
   .segmented button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(70,45,20,.14)}
 
   .wchips{display:flex;gap:5px;overflow-x:auto;margin:0 -14px 9px;padding:1px 14px 4px;scrollbar-width:none;min-width:0}
   .wchips::-webkit-scrollbar{display:none}
-  .wchips .chip{flex:0 0 auto;width:41px;padding:5px 2px 4px}
+  .wchips .chip{flex:0 0 auto;width:44px;min-height:44px;padding:6px 2px 5px}
 
   .wtarget{display:flex;align-items:center;gap:10px;margin:0 2px 9px}
   .wtarget .glyph{font-size:34px;font-weight:800;line-height:1}
   .wtarget .meta{min-width:0;flex:1}
-  .wtarget .meta b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--persimmon);line-height:1.3}
-  .wtarget .meta span{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.35}
+  .wtarget .meta b{display:block;font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:.08em;color:var(--persimmon-ink);line-height:1.3}
+  .wtarget .meta span{display:block;font-size:12px;color:var(--ink-2);line-height:1.4}
 
   .pad{
     position:relative;width:min(80vw,300px);aspect-ratio:1;margin:0 auto 10px;
@@ -304,19 +312,19 @@
   .padacts{display:flex;gap:7px}
   .btn{
     appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;
-    padding:11px 14px;border-radius:13px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:800;line-height:1.1;
+    padding:11px 14px;border-radius:13px;cursor:pointer;min-height:44px;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
   .btn:active{transform:scale(.97)}
-  .btn.primary{background:var(--persimmon);border-color:var(--persimmon);color:#FFF7EF;box-shadow:0 10px 20px -14px rgba(217,91,63,.9)}
+  .btn.primary{background:var(--persimmon);border-color:var(--persimmon);color:var(--on-primary);box-shadow:0 10px 20px -14px rgba(217,91,63,.9)}
   .btn.ghost{background:transparent}
   .btn.grow{flex:1}
   .btn:disabled{opacity:.5;cursor:default}
   .wreact{
     display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;
     border-radius:13px;background:var(--mint-soft);border:1px solid var(--mint-line);
-    font-size:11.5px;font-weight:700;color:var(--ink-2);min-height:40px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);min-height:44px;
   }
   .wreact .mcat{width:22px;height:22px;flex:none}
   .wreact.good{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
@@ -327,7 +335,8 @@
   .filters::-webkit-scrollbar{display:none}
   .filters button{
     flex:none;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-    font-family:inherit;font-size:11px;font-weight:800;line-height:1;padding:7px 11px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:800;line-height:1;padding:8px 12px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
   }
   .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
@@ -336,7 +345,7 @@
   .pcard .en{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
   .pcard .tag{
     flex:none;font-size:8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-    color:var(--persimmon);background:var(--persimmon-soft);
+    color:var(--persimmon-ink);background:var(--persimmon-soft);
     padding:2px 5px;border-radius:5px;
   }
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
@@ -345,7 +354,7 @@
   .pcell .lbl{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:7.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
   .pcell .lbl .spk{
     appearance:none;border:0;background:transparent;padding:0 1px;cursor:pointer;
-    font-size:12px;line-height:1;color:var(--persimmon);
+    font-size:12px;line-height:1;color:var(--persimmon-ink);
   }
   .pcell .ko{font-size:14px;font-weight:700;line-height:1.34;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
   .pcell .rr{font-family:var(--mono);font-size:9.5px;line-height:1.35;color:var(--ink-2);margin-top:2px;letter-spacing:-.01em}
@@ -356,51 +365,51 @@
   /* ---------------- quiz tab ---------------- */
   .qstart{padding:18px 16px 16px;text-align:center}
   .qstart .bigcat{width:88px;height:88px;margin:0 auto 6px;display:block}
-  .qstart h2{margin:0;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:-.01em}
-  .qstart p{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--ink-2)}
+  .qstart h2{margin:0;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:-.01em}
+  .qstart p{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
   .qmeta{display:flex;justify-content:center;gap:8px;margin:13px 0 15px;flex-wrap:wrap}
   .qmeta span{
-    font-size:10.5px;font-weight:800;color:var(--ink-2);
+    font-size:12px;font-weight:800;color:var(--ink-2);
     background:var(--paper-2);border:1px solid var(--line-2);padding:4px 9px;border-radius:999px;
   }
-  .qmeta b{color:var(--persimmon)}
+  .qmeta b{color:var(--persimmon-ink)}
 
   .qhead{display:flex;align-items:center;gap:9px;margin:0 2px 9px}
   .qbar{flex:1;height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);overflow:hidden;min-width:0}
   .qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--butter),var(--persimmon));border-radius:99px;transition:width .25s ease}
-  .qcount{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
-  .streak{flex:none;font-size:11px;font-weight:800;color:var(--persimmon);min-width:34px;text-align:right}
+  .qcount{flex:none;font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+  .streak{flex:none;font-size:13px;font-weight:800;color:var(--persimmon-ink);min-width:38px;text-align:right}
 
   .qcard{padding:14px 13px 13px}
-  .qtype{font-size:8.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+  .qtype{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
   .qprompt{margin:7px 0 0;display:flex;align-items:center;gap:10px}
   .qprompt .qword{flex:1;min-width:0;font-size:19px;font-weight:800;line-height:1.28;letter-spacing:-.01em;overflow-wrap:anywhere;word-break:keep-all}
   .qprompt .qword.syl{font-size:44px;line-height:1.1;font-weight:800}
-  .qprompt .qword.mono{font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:.06em;color:var(--persimmon)}
-  .qsub{margin:5px 0 0;font-size:11px;line-height:1.4;color:var(--ink-2)}
+  .qprompt .qword.mono{font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:.06em;color:var(--persimmon-ink)}
+  .qsub{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
   .opts{display:grid;gap:7px;margin-top:12px}
   .opt{
-    display:flex;align-items:center;gap:9px;text-align:left;
+    display:flex;align-items:center;gap:10px;text-align:left;
     appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    font-family:inherit;font-size:15px;font-weight:700;line-height:1.3;
-    padding:11px 12px;border-radius:13px;cursor:pointer;min-width:0;
+    font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;
+    padding:12px 13px;border-radius:13px;cursor:pointer;min-width:0;min-height:50px;
   }
   .opt .k{
-    flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
-    font-family:var(--mono);font-size:10px;font-weight:700;
-    background:var(--paper-2);color:var(--ink-3);border:1px solid var(--line-2);
+    flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--mono);font-size:11px;font-weight:700;
+    background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line-2);
   }
   .opt .ot{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
-  .opt .ot em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--ink-3);margin-top:1px}
+  .opt .ot em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink-3);margin-top:2px}
   .opt:active{transform:scale(.985)}
   .opt.ok{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
-  .opt.ok .k{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.ok .k{background:var(--good);border-color:var(--good);color:var(--on-good)}
   .opt.no{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
-  .opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+  .opt.no .k{background:var(--bad);border-color:var(--bad);color:var(--on-bad)}
   .opt[disabled]{cursor:default}
   .opt.dim{opacity:.55}
 
-  .fb{display:flex;align-items:flex-start;gap:7px;margin-top:11px;padding:9px 11px;border-radius:12px;font-size:11.5px;font-weight:700;line-height:1.42}
+  .fb{display:flex;align-items:flex-start;gap:8px;margin-top:11px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;line-height:1.45}
   .fb.ok{background:var(--good-bg);border:1px solid var(--good-line);color:var(--good)}
   .fb.no{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
   .fb b{font-weight:800}
@@ -419,13 +428,13 @@
   .qend h2{margin:0;font-family:var(--display);font-weight:400;font-size:20px}
   .qend p{margin:4px 0 0;font-size:12px;color:var(--ink-2);line-height:1.5}
   .review{margin-top:14px;text-align:left}
-  .review h3{margin:0 0 7px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
-  .rrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.4}
+  .review h3{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2)}
+  .rrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.4}
   .rrow:first-of-type{border-top:0}
   .rrow .rq{flex:1;min-width:0;color:var(--ink-2)}
-  .rrow .rq b{display:block;font-size:14px;color:var(--ink);font-weight:800;margin-top:1px}
-  .rrow .rq i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
-  .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px;cursor:pointer}
+  .rrow .rq b{display:block;font-size:15px;color:var(--ink);font-weight:800;margin-top:1px}
+  .rrow .rq i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .rrow .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:15px;cursor:pointer}
 
   /* ---------------- Tier 1: title screen + Tier 2 lobby ---------------- */
   body.splashing{overflow:hidden}
@@ -491,7 +500,7 @@
   .lh-kick{flex:1;min-width:0;font-size:8px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#B0723F;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lh-top .langtoggle{background:rgba(255,253,248,.78);border-color:rgba(150,110,70,.22);box-shadow:0 3px 8px -6px rgba(90,60,30,.7);backdrop-filter:blur(6px)}
-  .lh-top .langtoggle button{font-size:10px;padding:4px 9px;color:#8C7A64}
+  .lh-top .langtoggle button{font-size:11px;padding:4px 9px;color:#7C644D;min-height:44px;min-width:44px}
   .lh-top .langtoggle button.on{background:#2B2420;color:#FFF6EE}
   .lh-title{margin:9px 0 0;max-width:70%;font-family:var(--display);font-weight:400;font-size:27px;line-height:1.04;
     letter-spacing:-.025em;color:#3B2415;text-shadow:0 1px 0 rgba(255,255,255,.55)}
@@ -507,11 +516,11 @@
   .stat b{display:flex;align-items:baseline;gap:2px;font-family:var(--display);font-weight:400;font-size:16px;line-height:1;color:#43301F}
   .stat b .ic{width:13px;height:13px;fill:currentColor;flex:none;align-self:center;margin-right:2px}
   .stat b .syl{font-size:14px;line-height:1}
-  .stat b i{font-style:normal;font-family:var(--sans);font-size:9px;font-weight:800;color:#B09679}
-  .stat .s-lb{margin-top:4px;font-size:8.5px;font-weight:800;letter-spacing:.02em;color:#AC8E74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stat.hot b{color:#F0522F}
-  .stat.leaf b{color:#0C8A62}
-  .stat.gem b{color:#6A57E6}
+  .stat b i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:800;color:#7C644D}
+  .stat .s-lb{margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#7C644D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.hot b{color:#B83A1C}
+  .stat.leaf b{color:#0A7453}
+  .stat.gem b{color:#5140C4}
 
   /* bento */
   .bento{display:flex;flex-direction:column;gap:8px}
@@ -622,7 +631,7 @@
   }
   .minisyl.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   .minisyl b{font-size:22px;font-weight:800;line-height:1;letter-spacing:-.02em}
-  .minisyl span{font-family:var(--mono);font-size:12px;color:var(--persimmon);letter-spacing:.05em}
+  .minisyl span{font-family:var(--mono);font-size:12px;color:var(--persimmon-ink);letter-spacing:.05em}
   .minisyl .ms-ic{font-size:13px;line-height:1;margin-left:1px}
 
   /* ---------------- bottom tabs ---------------- */
@@ -643,7 +652,7 @@
   .tabbar button .ic .f{fill:currentColor;opacity:.13;transition:opacity .16s ease}
   .tabbar button.on .ic .f{opacity:.24}
   .tabbar button .tx{font-size:9px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
-  .tabbar button.on{color:var(--persimmon)}
+  .tabbar button.on{color:var(--persimmon-ink)}
   .tabbar button.on .ic{transform:translateY(-1px) scale(1.06)}
   .tabbar button.on::before{content:"";position:absolute;top:-6px;width:22px;height:2.5px;border-radius:99px;background:var(--persimmon)}
 
@@ -667,7 +676,7 @@
 
   /* ---------------- blocks: course sets ---------------- */
   .bset{margin-bottom:8px}
-  .bset button{font-size:10.5px;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bset button{font-size:11.5px;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px}
   .setguide{
     margin:0 0 11px;padding:9px 11px;border-radius:13px;
     background:var(--mint-soft);border:1px solid var(--mint-line);
@@ -679,12 +688,12 @@
 
   /* ---------------- learn tab (words / sentences / stories / phrases) ---------------- */
   .lseg{margin-bottom:12px}
-  .lseg button{font-size:10.5px;padding:8px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lseg button{font-size:11.5px;padding:8px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px}
   .wtools{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
-  .wtools .wcount{flex:1;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+  .wtools .wcount{flex:1;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
   .wtools button{
     appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-    font-family:inherit;font-size:10px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:44px;
   }
   .wtools button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
@@ -693,13 +702,13 @@
   .wemoji{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--paper-2);border:1px solid var(--line-2)}
   .wtx{flex:1;min-width:0}
   .wtx .wword{display:inline-block;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
-  .wtx .wrr{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10.5px;color:var(--persimmon);letter-spacing:.02em;vertical-align:2px}
-  .wtx .wtag{display:inline-block;margin-left:6px;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:5px;padding:1px 5px;vertical-align:2px}
-  .wtx .wmean{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.35;margin-top:2px}
-  .wcard .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:13px;cursor:pointer;color:var(--ink-2)}
-  .wcard .wex{margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;line-height:1.45;color:var(--ink)}
-  .wcard .wex .exspk{float:right;margin-left:6px;width:24px;height:24px;font-size:11px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--persimmon)}
-  .wcard .wexen{margin:2px 0 0;font-size:10.5px;line-height:1.42;color:var(--ink-2)}
+  .wtx .wrr{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:12px;color:var(--persimmon-ink);letter-spacing:.02em;vertical-align:2px}
+  .wtx .wtag{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:5px;padding:1px 5px;vertical-align:2px}
+  .wtx .wmean{display:block;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.35;margin-top:2px}
+  .wcard .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer;color:var(--ink-2)}
+  .wcard .wex{margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line);font-size:13px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .wcard .wex .exspk{float:right;margin-left:6px;width:44px;height:44px;font-size:15px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--persimmon-ink)}
+  .wcard .wexen{margin:2px 0 0;font-size:12px;line-height:1.42;color:var(--ink-2)}
   .wlist.hide .wmean, .wlist.hide .wexen{opacity:0}
   .wlist.hide .wmean{user-select:none}
 
@@ -710,10 +719,10 @@
   .dictcard .btn{width:100%}
   .scard{padding:11px 12px;margin-bottom:8px}
   .shead{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-  .lvlbadge{font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--persimmon);background:var(--persimmon-soft);border:1px solid var(--persimmon-soft);padding:2px 6px;border-radius:6px}
-  .shead .spk{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
+  .lvlbadge{font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--persimmon-ink);background:var(--persimmon-soft);border:1px solid var(--persimmon-soft);padding:2px 6px;border-radius:6px}
+  .shead .spk{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon-ink)}
   .scard .sko{margin:0;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
-  .scard .srr{margin:2px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.4;color:var(--persimmon);letter-spacing:-.01em}
+  .scard .srr{margin:2px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.4;color:var(--persimmon-ink);letter-spacing:-.01em}
   .scard .sen{margin:3px 0 0;font-size:11px;line-height:1.42;color:var(--ink-2)}
 
   /* dictation */
@@ -766,9 +775,9 @@
   .stline{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
   .stline .stx{flex:1;min-width:0}
   .stline .stx b{display:block;font-size:13.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .stline .stx i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--persimmon);margin-top:1px;letter-spacing:-.01em}
+  .stline .stx i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--persimmon-ink);margin-top:1px;letter-spacing:-.01em}
   .stline .stx span{display:block;font-size:10.5px;color:var(--ink-2);line-height:1.4;margin-top:2px}
-  .stline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
+  .stline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon-ink)}
 
   /* quiz stages */
   .stages{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 4px;text-align:left}
@@ -779,15 +788,17 @@
   .stagecard.on{border-color:var(--persimmon);background:var(--persimmon-soft);box-shadow:0 8px 16px -12px rgba(217,91,63,.9)}
   .stagecard .sc-top{display:flex;align-items:center;gap:6px;min-width:0}
   .stagecard .sc-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:12px;background:var(--paper-2);color:var(--ink-2)}
-  .stagecard.on .sc-n{background:var(--persimmon);color:#FFF7EF}
-  .stagecard b{display:block;font-size:12px;font-weight:800;line-height:1.2;min-width:0}
-  .stagecard em{display:block;font-style:normal;font-size:9px;line-height:1.35;color:var(--ink-3);margin-top:3px}
-  .stagecard .sc-best{display:block;font-size:8.5px;font-weight:800;color:var(--persimmon);margin-top:4px;letter-spacing:.02em}
-  .qtip{display:flex;gap:6px;margin-top:7px;padding:8px 10px;border-radius:11px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:10.5px;line-height:1.45;color:var(--ink-2)}
+  .stagecard.on .sc-n{background:var(--persimmon);color:var(--on-primary)}
+  .stagecard b{display:block;font-size:13px;font-weight:800;line-height:1.2;min-width:0}
+  .stagecard em{display:block;font-style:normal;font-size:10.5px;line-height:1.35;color:var(--ink-2);margin-top:3px}
+  .stagecard .sc-best{display:block;font-size:10px;font-weight:800;color:var(--persimmon-ink);margin-top:4px;letter-spacing:.02em}
+  .qtip{display:flex;align-items:flex-start;gap:7px;margin-top:8px;padding:10px 11px;border-radius:12px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
   .qtip .ti{flex:none}
+  .qtip .qtip-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .qtip .qwhy{display:block;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink-2);padding-top:5px;border-top:1px dashed var(--butter-line)}
   .qprompt .qword.wordbig{font-size:28px;line-height:1.15;font-weight:800}
-  .qprompt .qword.eqline{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:.02em;color:var(--persimmon)}
-  .qprompt .qword.sent{font-size:16px;line-height:1.45}
+  .qprompt .qword.eqline{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:.02em;color:var(--persimmon-ink)}
+  .qprompt .qword.sent{font-size:17px;line-height:1.45}
   .qprompt .qemoji{flex:1;text-align:center;font-size:64px;line-height:1.15}
 
   .stat.leaf b .syl{margin-right:2px}
@@ -849,11 +860,11 @@
   .home-mastery .hm-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .home-mastery .hm-top{display:flex;align-items:baseline;gap:8px;min-width:0}
   .home-mastery .hm-top b{flex:1;min-width:0;font-size:11.5px;font-weight:800;letter-spacing:.01em;color:#43301F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .home-mastery .hm-top em{flex:none;font-style:normal;font-family:var(--display);font-size:14px;line-height:1;color:#0C8A62}
+  .home-mastery .hm-top em{flex:none;font-style:normal;font-family:var(--display);font-size:14px;line-height:1;color:#0A7453}
   .home-mastery .hm-bar{display:block;height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);overflow:hidden}
   .home-mastery .hm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#35D3A0,#12A97C);transition:width .3s ease}
-  .home-mastery .hm-sub{display:block;font-size:9px;font-weight:700;color:#8E7459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .home-mastery .hm-go{flex:none;font-size:15px;font-weight:800;color:#B09679}
+  .home-mastery .hm-sub{display:block;font-size:10px;font-weight:700;color:#6F5A45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home-mastery .hm-go{flex:none;font-size:15px;font-weight:800;color:#82694F}
   @media (prefers-color-scheme: dark){
     .home-mastery{background:rgba(38,27,20,.92);border-color:#4A382A;box-shadow:0 12px 22px -14px #000, inset 0 1px 0 rgba(255,240,220,.12)}
     .home-mastery .hm-top b{color:#F7EFE3}
@@ -863,76 +874,76 @@
 
   /* mastery board */
   .bd-head{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
-  .bd-back{min-height:36px;padding:8px 12px;font-size:11.5px}
-  .bd-title{margin:2px 0 4px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
-  .bd-lead{margin:0 0 10px;font-size:10.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+  .bd-back{min-height:44px;padding:8px 14px;font-size:12.5px}
+  .bd-title{margin:2px 0 5px;font-family:var(--display);font-weight:400;font-size:27px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+  .bd-lead{margin:0 0 11px;font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
   .bd-overall{display:flex;align-items:center;gap:13px;padding:12px 13px;margin-bottom:8px}
-  .bd-ring{--p:0;position:relative;flex:none;width:72px;height:72px;border-radius:50%;
+  .bd-ring{--p:0;position:relative;flex:none;width:78px;height:78px;border-radius:50%;
     background:conic-gradient(var(--mint) calc(var(--p)*1%), var(--paper-2) 0);
     display:grid;place-items:center;text-align:center}
   .bd-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card);border:1px solid var(--line-2)}
   .bd-ring b,.bd-ring i{position:relative}
-  .bd-ring b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1;color:var(--ink)}
-  .bd-ring i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+  .bd-ring b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1;color:var(--ink)}
+  .bd-ring i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
   .bd-ovtx{flex:1;min-width:0}
-  .bd-ovtx>b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink)}
-  .bd-ovtx>p{margin:2px 0 0;font-size:10px;line-height:1.4;color:var(--ink-2)}
+  .bd-ovtx>b{display:block;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink)}
+  .bd-ovtx>p{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
   .bd-legend{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:6px}
-  .bd-legend span{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--ink-2)}
-  .bd-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .bd-legend span{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--ink-2)}
+  .bd-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
   .st-dot-weak{background:var(--persimmon)}
   .st-dot-learning{background:var(--butter)}
   .st-dot-mastered{background:var(--mint)}
   .st-dot-new{background:var(--line)}
   .bd-quick{display:flex;gap:7px;margin-bottom:10px}
-  .bd-quick .btn{font-size:11px;padding:10px 11px;min-height:40px}
-  .bd-extra{margin:0 2px 10px;font-size:10px;line-height:1.5;color:var(--ink-2);font-weight:700}
+  .bd-quick .btn{font-size:12.5px;padding:10px 11px;min-height:44px}
+  .bd-extra{margin:0 2px 10px;font-size:12px;line-height:1.5;color:var(--ink-2);font-weight:700}
   .bd-groups{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
-  .bdg{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:8px 10px 9px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+  .bdg{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:10px 11px 11px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0;min-height:64px}
   .bdg.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .bdg:active{transform:scale(.98)}
   .bdg .bdg-top{display:flex;align-items:baseline;gap:6px;min-width:0}
-  .bdg .bdg-top b{flex:1;min-width:0;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bdg .bdg-top em{flex:none;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-2)}
-  .bdg .bdg-bar{display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--paper-2);margin-top:6px}
+  .bdg .bdg-top b{flex:1;min-width:0;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdg .bdg-top em{flex:none;font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink)}
+  .bdg .bdg-bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--paper-2);margin-top:7px}
   .bdg .bdg-bar i{display:block;height:100%}
-  .bdg .bdg-sub{display:block;margin-top:4px;font-size:8.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bd-status{margin-bottom:8px}
+  .bdg .bdg-sub{display:block;margin-top:5px;font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .bd-status{margin:0 0 10px;flex-wrap:wrap;overflow:visible;padding:0}
   .bd-items{min-width:0}
   .bdsec{margin-bottom:12px}
   .bdsec-h{display:flex;align-items:baseline;gap:6px;margin:0 2px 6px}
-  .bdsec-h span{font-size:11.5px;font-weight:800;color:var(--ink)}
-  .bdsec-h i{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+  .bdsec-h span{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .bdsec-h i{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
   .bdgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
   .bditem{position:relative;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:11px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    min-height:50px;padding:5px 2px 4px;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+    min-height:54px;padding:6px 2px 5px;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
   .bditem:active{transform:scale(.95)}
-  .bditem .bdi-ch{font-size:18px;font-weight:800;line-height:1.1}
-  .bditem .bdi-rr{font-family:var(--mono);font-size:8px;line-height:1.1;color:var(--ink-3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bditem .bdi-st{position:absolute;top:3px;right:4px;font-style:normal;font-size:8.5px;font-weight:800;line-height:1}
+  .bditem .bdi-ch{font-size:21px;font-weight:800;line-height:1.1}
+  .bditem .bdi-rr{font-family:var(--mono);font-size:9.5px;line-height:1.15;color:var(--ink-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bditem .bdi-st{position:absolute;top:3px;right:4px;font-style:normal;font-size:10px;font-weight:800;line-height:1}
   .bditem.st-weak{border-color:var(--bad-line);background:var(--bad-bg)}
   .bditem.st-weak .bdi-st{color:var(--bad)}
   .bditem.st-learning{border-color:var(--butter-line);background:var(--butter-soft)}
-  .bditem.st-learning .bdi-st{color:#B07A12}
+  .bditem.st-learning .bdi-st{color:#8F6208}
   .bditem.st-mastered{border-color:var(--good-line);background:var(--good-bg)}
   .bditem.st-mastered .bdi-st{color:var(--good)}
   .bdwords{display:flex;flex-direction:column;gap:5px}
   .bdword{appearance:none;width:100%;display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;
-    border:1px solid var(--line);background:var(--card);border-radius:11px;padding:6px 9px;min-height:44px;color:var(--ink);cursor:pointer;min-width:0}
+    border:1px solid var(--line);background:var(--card);border-radius:11px;padding:7px 10px;min-height:48px;color:var(--ink);cursor:pointer;min-width:0}
   .bdword:active{transform:scale(.99)}
   .bdword .bdw-emo{flex:none;width:22px;text-align:center;font-size:16px}
   .bdword .bdw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-  .bdword .bdw-tx b{font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bdword .bdw-tx i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bdword .bdw-st{flex:none;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);background:var(--paper-2);white-space:nowrap}
+  .bdword .bdw-tx b{font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdword .bdw-tx i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdword .bdw-st{flex:none;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);background:var(--paper-2);white-space:nowrap}
   .bdword.st-weak{border-color:var(--bad-line);background:var(--bad-bg)}
   .bdword.st-weak .bdw-st{color:var(--bad);border-color:var(--bad-line);background:var(--card)}
   .bdword.st-learning{border-color:var(--butter-line);background:var(--butter-soft)}
   .bdword.st-learning .bdw-st{color:#8F6208;border-color:var(--butter-line);background:var(--card)}
   .bdword.st-mastered{border-color:var(--good-line);background:var(--good-bg)}
   .bdword.st-mastered .bdw-st{color:var(--good);border-color:var(--good-line);background:var(--card)}
-  .bdempty{margin:10px 2px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:11px;color:var(--ink-3);text-align:center}
+  .bdempty{margin:10px 2px;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--ink-2);text-align:center}
 
   /* mastery sheet */
   .bdsheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -941,31 +952,31 @@
     border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
     box-shadow:0 -18px 40px -18px rgba(20,10,0,.5);animation:sheetup .2s ease both}
   @keyframes sheetup{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
-  .bdsheet-x{position:absolute;top:10px;right:10px;appearance:none;border:1px solid var(--line);background:var(--card);
-    width:32px;height:32px;border-radius:50%;font-size:12px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
-  .bdsheet-top{display:flex;align-items:center;gap:11px;padding-right:34px}
-  .bdsheet-glyph{flex:none;min-width:64px;height:64px;padding:0 8px;border-radius:17px;display:grid;place-items:center;
-    background:var(--paper-2);border:1px solid var(--line);font-family:var(--display);font-size:32px;font-weight:400;color:var(--ink);line-height:1}
+  .bdsheet-x{position:absolute;top:8px;right:8px;appearance:none;border:1px solid var(--line);background:var(--card);
+    width:44px;height:44px;border-radius:50%;font-size:15px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+  .bdsheet-top{display:flex;align-items:center;gap:11px;padding-right:46px}
+  .bdsheet-glyph{flex:none;min-width:68px;height:68px;padding:4px 10px;border-radius:17px;display:grid;place-items:center;
+    background:var(--paper-2);border:1px solid var(--line);font-family:var(--display);font-size:36px;font-weight:400;color:var(--ink);line-height:1.1;overflow-wrap:anywhere;text-align:center}
   .bdsheet-meta{min-width:0;flex:1}
-  .bdsheet-meta b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--persimmon);letter-spacing:.02em;line-height:1.4;overflow-wrap:anywhere}
-  .bdbadge{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2)}
+  .bdsheet-meta b{display:block;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--persimmon-ink);letter-spacing:.02em;line-height:1.4;overflow-wrap:anywhere}
+  .bdbadge{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2)}
   .bdbadge.st-weak{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
   .bdbadge.st-learning{color:#8F6208;border-color:var(--butter-line);background:var(--butter-soft)}
   .bdbadge.st-mastered{color:var(--good);border-color:var(--good-line);background:var(--good-bg)}
-  .bdsheet-st{margin:8px 0 0;font-size:10px;font-weight:800;color:var(--ink-2);line-height:1.45}
-  .bdsheet-tip{margin:7px 0 0;padding:8px 10px;border-radius:11px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+  .bdsheet-st{margin:9px 0 0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.45}
+  .bdsheet-tip{margin:8px 0 0;padding:10px 12px;border-radius:11px;background:var(--butter-soft);border:1px solid var(--butter-line);font-size:13px;line-height:1.55;color:var(--ink)}
   .bdsheet-ex{margin:8px 0 0;padding:9px 10px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line-2)}
-  .bdsheet-ex .bds-ex-lb{display:block;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+  .bdsheet-ex .bds-ex-lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
   .bdsheet-exline{display:flex;align-items:center;gap:8px}
-  .bdsheet-exline span{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
-  .bdsheet-exline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;cursor:pointer;color:var(--persimmon)}
-  .bdsheet-ex i{display:block;font-style:normal;margin-top:3px;font-size:10px;line-height:1.4;color:var(--ink-2)}
+  .bdsheet-exline span{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .bdsheet-exline .spk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:15px;cursor:pointer;color:var(--persimmon-ink)}
+  .bdsheet-ex i{display:block;font-style:normal;margin-top:4px;font-size:12px;line-height:1.45;color:var(--ink-2)}
   .bdsheet-words{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-  .bdsheet-words .bds-lb{flex:0 0 100%;font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--ink-3)}
-  .bdsheet-words button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:30px}
-  .bdsheet-words button i{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--ink-3)}
+  .bdsheet-words .bds-lb{flex:0 0 100%;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--ink-2)}
+  .bdsheet-words button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:44px}
+  .bdsheet-words button i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
   .bdsheet-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
-  .bdsheet-acts .btn{font-size:11px;padding:10px 8px;min-height:42px}
+  .bdsheet-acts .btn{font-size:12.5px;padding:10px 8px;min-height:44px}
   .bdsheet-acts .btn.on{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
   body.bdlock{overflow:hidden}
 
@@ -974,18 +985,18 @@
             reading hints in quiz, "I know it" on word cards
      ========================================================= */
   .wlearn{margin:0 2px 9px}
-  .wlearn .wtip{margin:0;padding:7px 10px;border-radius:11px;background:var(--mint-soft);border:1px solid var(--mint-line);font-size:10.5px;line-height:1.5;color:var(--ink-2);font-weight:700}
+  .wlearn .wtip{margin:0;padding:9px 12px;border-radius:11px;background:var(--mint-soft);border:1px solid var(--mint-line);font-size:12.5px;line-height:1.55;color:var(--ink);font-weight:700}
   .wlearn .wlink{margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .wlearn .wlink-lb{flex:none;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .wlearn .wlink-lb{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
   .wlearn .wlink-chips{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
-  .wlearn .wlink-chips button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:30px}
+  .wlearn .wlink-chips button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:44px}
   .wlearn .wlink-chips button:active{transform:scale(.95)}
-  .wlearn .wlink-chips button i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--ink-3)}
-  .wcard .wk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:31px;height:31px;border-radius:50%;
-    display:grid;place-items:center;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink-3);font-family:inherit}
+  .wlearn .wlink-chips button i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+  .wcard .wk{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;font-size:16px;font-weight:800;cursor:pointer;color:var(--ink-3);font-family:inherit}
   .wcard .wk.on{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
-  .qtip #qTipText{flex:1;min-width:0}
-  .qtip .qtips{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;cursor:pointer;color:var(--persimmon)}
+  .qtip #qTipText{display:block;min-width:0;font-weight:600;color:var(--ink-2)}
+  .qtip .qtips{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:15px;cursor:pointer;color:var(--persimmon-ink)}
   @media (prefers-color-scheme: dark){
     .bditem.st-learning .bdi-st{color:var(--butter)}
     .bdword.st-learning .bdw-st{color:var(--butter)}
@@ -993,6 +1004,7 @@
   }
   @media (max-width:349px){
     .bdgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .bdg .bdg-sub{font-size:9.5px}
     .bdsheet-acts{grid-template-columns:1fr}
   }
 
@@ -1053,7 +1065,7 @@
     </div>
     <div class="sp-gap"></div>
     <div class="sp-bot">
-      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board and printable A4 worksheets.</p>
+      <p class="sp-sub" data-i18n="splashSub">Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board with sound tips and printable A4 worksheets.</p>
       <button type="button" class="sp-cta" id="spStart">
         <span data-i18n="splashStart">Start Learning</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1365,7 +1377,7 @@
           <p class="qsub" id="qSub"></p>
           <div class="opts" id="qOpts"></div>
           <div class="fb" id="qFb" hidden></div>
-          <div class="qtip" id="qTip" hidden><span class="ti" aria-hidden="true">💡</span><span id="qTipText"></span><button class="qtips" type="button" id="qTipSpk" hidden aria-label="Hear the example">🔊</button></div>
+          <div class="qtip" id="qTip" hidden><span class="ti" aria-hidden="true">💡</span><div class="qtip-b"><span id="qTipText"></span><span class="qwhy" id="qWhy" hidden></span></div><button class="qtips" type="button" id="qTipSpk" hidden aria-label="Hear the example">🔊</button></div>
           <div class="qnext">
             <button class="btn primary grow" type="button" id="qNextBtn" hidden data-i18n="next">Next</button>
           </div>
@@ -1499,7 +1511,7 @@
       homeBubble: ['Good to see you, meow!', 'Your window seat is ready.', 'One room a day — no rush.', 'Ready when you are!'],
       homeTip: 'Tap a room — Kitty pads along with you.',
       splashKick: '가 · 나 · 다 · First steps in Hangul',
-      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board and printable A4 worksheets.',
+      splashSub: 'Learn Hangul with Kitty the cat — 40 jamo, 175 words, sentences, dictation, a stage quiz, weak review, a mastery board with sound tips and printable A4 worksheets.',
       splashStart: 'Start Learning',
       splashNote: 'Blocks · Words · Sentences · Quiz',
       ctaStart: "Start today's Hangul",
@@ -1545,6 +1557,7 @@
       qSubBlank: 'Which word fits in the blank?',
       correct: 'Correct — nice ear, meow!',
       wrongIs: function (ans) { return 'Not quite. The answer is '; },
+      youPicked: function (x) { return ' (you picked ' + x + ')'; },
       drawFirst: 'Draw something first, meow — follow the numbers!',
       niceTrace: function (ch) { return 'Beautiful ' + ch + '! Your paw-writing is getting neat.'; },
       quizQ: 'Question', of: 'of',
@@ -1669,7 +1682,7 @@
       homeBubble: ['다시 만나 반가워요, 야옹!', '창가 자리, 야옹이가 맡아뒀어요.', '하루에 한 방씩이면 충분해요.', '준비되면 방을 골라요!'],
       homeTip: '방을 누르면 야옹이도 따라와요.',
       splashKick: '가 · 나 · 다 · 한글 첫걸음',
-      splashSub: '고양이 야옹이와 함께 — 40자, 175단어와 문장, 받아쓰기, 퀴즈, 약점 복습, 정복률 보드, A4 따라쓰기 연습지까지 하루 5분이면 충분해요.',
+      splashSub: '고양이 야옹이와 함께 — 40자, 175단어와 문장, 받아쓰기, 소리 원리 해설이 있는 퀴즈, 약점 복습, 정복률 보드, A4 따라쓰기 연습지까지 하루 5분이면 충분해요.',
       splashStart: '학습 시작하기',
       splashNote: '블록 · 단어 · 문장 · 퀴즈',
       ctaStart: '오늘의 한글 시작',
@@ -1715,6 +1728,7 @@
       qSubBlank: '빈칸에 들어갈 단어는?',
       correct: '정답! 야옹이가 기뻐해요 🐾',
       wrongIs: function (ans) { return '아쉬워요. 정답은 '; },
+      youPicked: function (x) { return ' (고른 답: ' + x + ')'; },
       drawFirst: '먼저 따라 써 보세요, 야옹 — 번호 순서대로!',
       niceTrace: function (ch) { return ch + ' 아주 예뻐요! 발글씨가 늘고 있어요.'; },
       quizQ: '문제', of: '/',
@@ -1902,7 +1916,7 @@
     { ch: 'ㄺ', rr: 'k',  s: 'k stop', io: 9,  grp: 'cluster', tip: 'double batchim ㄺ — usually sounds like k, as in 닭 (dak, chicken); before ㄱ it reads l: 닭과 (dal-gwa)', ex: { w: '닭', r: 'dak', m: 'chicken' } },
     { ch: 'ㄻ', rr: 'm',  s: 'm',      io: 10, grp: 'cluster', tip: 'double batchim ㄻ — sounds like m, as in 삶 (sam, life)', ex: { w: '삶', r: 'sam', m: 'life' } },
     { ch: 'ㄼ', rr: 'l',  s: 'l',      io: 11, grp: 'cluster', tip: 'double batchim ㄼ — sounds like l, as in 여덟 (yeodeol, eight)', ex: { w: '여덟', r: 'yeodeol', m: 'eight' } },
-    { ch: 'ㄽ', rr: 'l',  s: 'l',      io: 12, grp: 'cluster', tip: 'double batchim ㄽ — sounds like l, as in 외곽 (oegwak, outskirts)', ex: { w: '외곽', r: 'oegwak', m: 'outskirts' } },
+    { ch: 'ㄽ', rr: 'l',  s: 'l',      io: 12, grp: 'cluster', tip: 'double batchim ㄽ — the first sound stays: l, as in 외곬 (oegol, a one-way path)', ex: { w: '외곬', r: 'oegol', m: 'a one-way path' } },
     { ch: 'ㄾ', rr: 'l',  s: 'l',      io: 13, grp: 'cluster', tip: 'double batchim ㄾ — sounds like l, as in 핥다 (hal-da, to lick)', ex: { w: '핥다', r: 'hal-da', m: 'to lick' } },
     { ch: 'ㄿ', rr: 'p',  s: 'p stop', io: 14, grp: 'cluster', tip: 'double batchim ㄿ — sounds like p, as in 읊다 (eup-da, to recite)', ex: { w: '읊다', r: 'eup-da', m: 'to recite' } },
     { ch: 'ㅀ', rr: 'l',  s: 'l',      io: 15, grp: 'cluster', tip: 'double batchim ㅀ — sounds like l, as in 싫다 (sil-da, to dislike); the ㅎ makes the next sound breathy', ex: { w: '싫다', r: 'sil-da', m: 'to dislike' } },
@@ -2004,7 +2018,7 @@
     /* ── 동물 Animals ── */
     { w: '고양이', r: 'goyangi', m: 'cat', cat: 'animal', lvl: 1, emoji: '🐱', ex: '고양이가 창가에 앉아 있어요.', exEn: 'The cat is sitting by the window.' },
     { w: '강아지', r: 'gangaji', m: 'puppy', cat: 'animal', lvl: 1, emoji: '🐶', ex: '강아지가 공을 좋아해요.', exEn: 'The puppy likes balls.' },
-    { w: '새', r: 'sae', m: 'bird', cat: 'animal', lvl: 1, emoji: '🐦', ex: '새가 나무 위에서 노래해요.', exEn: 'The bird sings on the tree.' },
+    { w: '새', r: 'sae', m: 'bird', cat: 'animal', lvl: 1, emoji: '🐦', ex: '새가 나무 위에서 노래해요.', exEn: 'The bird sings in the tree.' },
     { w: '물고기', r: 'mulgogi', m: 'fish', cat: 'animal', lvl: 1, emoji: '🐟', ex: '물고기가 물속에서 헤엄쳐요.', exEn: 'The fish swims in the water.' },
     { w: '토끼', r: 'tokki', m: 'rabbit', cat: 'animal', lvl: 1, emoji: '🐰', ex: '토끼가 당근을 먹어요.', exEn: 'The rabbit eats a carrot.' },
     { w: '곰', r: 'gom', m: 'bear', cat: 'animal', lvl: 1, emoji: '🐻', ex: '곰은 겨울에 잠을 자요.', exEn: 'The bear sleeps in winter.' },
@@ -2038,7 +2052,7 @@
     { w: '커피', r: 'keopi', m: 'coffee', cat: 'food', lvl: 2, emoji: '☕', ex: '아침마다 커피를 마셔요.', exEn: 'I drink coffee every morning.' },
     { w: '차', r: 'cha', m: 'tea', cat: 'food', lvl: 2, emoji: '🍵', ex: '녹차를 한 잔 마실래요?', exEn: 'Would you like a cup of green tea?' },
     { w: '포도', r: 'podo', m: 'grapes', cat: 'food', lvl: 2, emoji: '🍇', ex: '포도가 아주 달아요.', exEn: 'The grapes are very sweet.' },
-    { w: '수박', r: 'subak', m: 'watermelon', cat: 'food', lvl: 2, emoji: '🍉', ex: '여름에는 시원한 수박이 좋아요.', exEn: 'In summer, cool watermelon is nice.' },
+    { w: '수박', r: 'subak', m: 'watermelon', cat: 'food', lvl: 2, emoji: '🍉', ex: '여름에는 시원한 수박이 좋아요.', exEn: 'In summer, cold watermelon is refreshing.' },
     { w: '딸기', r: 'ttalgi', m: 'strawberry', cat: 'food', lvl: 2, emoji: '🍓', ex: '딸기로 케이크를 만들었어요.', exEn: 'I made a cake with strawberries.' },
     { w: '케이크', r: 'keikeu', m: 'cake', cat: 'food', lvl: 2, emoji: '🎂', ex: '생일에 케이크를 먹어요.', exEn: 'We eat cake on birthdays.' },
     { w: '피자', r: 'pija', m: 'pizza', cat: 'food', lvl: 2, emoji: '🍕', ex: '친구와 피자를 나눠 먹었어요.', exEn: 'I shared a pizza with a friend.' },
@@ -2064,7 +2078,7 @@
     { w: '풀', r: 'pul', m: 'grass', cat: 'nature', lvl: 2, emoji: '🌿', ex: '봄이 되면 풀이 파래져요.', exEn: 'In spring, the grass turns green.' },
     { w: '잎', r: 'ip', m: 'leaf', cat: 'nature', lvl: 2, emoji: '🍃', ex: '가을에는 잎이 떨어져요.', exEn: 'In autumn, leaves fall.' },
     { w: '흙', r: 'heuk', m: 'soil', cat: 'nature', lvl: 2, emoji: '🟫', ex: '화분에 흙을 담아요.', exEn: 'I put soil in the flowerpot.' },
-    { w: '돌', r: 'dol', m: 'stone', cat: 'nature', lvl: 2, emoji: '🪨', ex: '바다에 예쁜 돌이 있어요.', exEn: 'There are pretty stones at the sea.' },
+    { w: '돌', r: 'dol', m: 'stone', cat: 'nature', lvl: 2, emoji: '🪨', ex: '바다에 예쁜 돌이 있어요.', exEn: 'There are pretty stones by the sea.' },
     { w: '불', r: 'bul', m: 'fire', cat: 'nature', lvl: 2, emoji: '🔥', ex: '불이 따뜻해요.', exEn: 'The fire is warm.' },
     { w: '무지개', r: 'mujigae', m: 'rainbow', cat: 'nature', lvl: 2, emoji: '🌈', ex: '비가 그친 뒤 무지개가 떴어요.', exEn: 'After the rain stopped, a rainbow appeared.' },
     { w: '계절', r: 'gyejeol', m: 'season', cat: 'nature', lvl: 2, emoji: '🍂', ex: '봄은 제가 제일 좋아하는 계절이에요.', exEn: 'Spring is my favorite season.' },
@@ -2088,15 +2102,15 @@
     { w: '수업', r: 'sueop', m: 'class / lesson', cat: 'school', lvl: 2, ex: '수업은 아홉 시에 시작해요.', exEn: 'Class starts at nine.' },
     { w: '도서관', r: 'doseogwan', m: 'library', cat: 'school', lvl: 2, emoji: '📖', ex: '도서관에서 조용히 공부해요.', exEn: 'I study quietly in the library.' },
     { w: '운동장', r: 'undongjang', m: 'sports field', cat: 'school', lvl: 2, emoji: '⚽', ex: '운동장에서 축구를 해요.', exEn: 'We play soccer on the sports field.' },
-    { w: '급식', r: 'geupsik', m: 'school lunch', cat: 'school', lvl: 2, emoji: '🍱', ex: '급식에 제일 좋아하는 반찬이 나왔어요.', exEn: 'My favorite side dish was served at school lunch.' },
+    { w: '급식', r: 'geupsik', m: 'school lunch', cat: 'school', lvl: 2, emoji: '🍱', ex: '급식에 제일 좋아하는 반찬이 나왔어요.', exEn: 'My favorite side dish came with school lunch today.' },
     { w: '방학', r: 'banghak', m: 'school vacation', cat: 'school', lvl: 2, emoji: '🏖️', ex: '여름 방학에는 할머니 댁에 가요.', exEn: 'I go to my grandmother’s house during summer vacation.' },
 
     /* ── 감정 Feelings ── */
     { w: '기쁘다', r: 'gippeuda', m: 'to be glad', cat: 'feel', lvl: 1, emoji: '😊', ex: '오늘 기분이 아주 기뻐요.', exEn: 'I feel very happy today.' },
     { w: '행복하다', r: 'haengbokhada', m: 'to be happy', cat: 'feel', lvl: 1, emoji: '😄', ex: '가족과 함께라서 행복해요.', exEn: 'I am happy because I am with my family.' },
     { w: '슬프다', r: 'seulpeuda', m: 'to be sad', cat: 'feel', lvl: 1, emoji: '😢', ex: '영화가 슬퍼서 울었어요.', exEn: 'The movie was sad, so I cried.' },
-    { w: '화나다', r: 'hwanada', m: 'to be angry', cat: 'feel', lvl: 1, emoji: '😠', ex: '친구가 늦어서 조금 화났어요.', exEn: 'I was a little upset because my friend was late.' },
-    { w: '무섭다', r: 'museopda', m: 'to be scary / scared', cat: 'feel', lvl: 1, emoji: '😨', ex: '어두운 밤길은 무서워요.', exEn: 'Dark night roads are scary.' },
+    { w: '화나다', r: 'hwanada', m: 'to be angry', cat: 'feel', lvl: 1, emoji: '😠', ex: '친구가 늦어서 조금 화났어요.', exEn: 'I was a little angry because my friend was late.' },
+    { w: '무섭다', r: 'museopda', m: 'to be scary / scared', cat: 'feel', lvl: 1, emoji: '😨', ex: '어두운 밤길은 무서워요.', exEn: 'A dark road at night is scary.' },
     { w: '피곤하다', r: 'pigonhada', m: 'to be tired', cat: 'feel', lvl: 1, emoji: '😩', ex: '일이 많아서 아주 피곤해요.', exEn: 'I am very tired because I had a lot of work.' },
     { w: '배고프다', r: 'baegopeuda', m: 'to be hungry', cat: 'feel', lvl: 1, emoji: '🍽️', ex: '아침을 안 먹어서 배고파요.', exEn: 'I am hungry because I skipped breakfast.' },
     { w: '졸리다', r: 'jollida', m: 'to be sleepy', cat: 'feel', lvl: 1, emoji: '😪', ex: '어제 늦게 자서 졸려요.', exEn: 'I am sleepy because I slept late yesterday.' },
@@ -2120,11 +2134,11 @@
     { w: '마시다', r: 'masida', m: 'to drink', cat: 'action', lvl: 1, emoji: '🥤', ex: '물을 자주 마시세요.', exEn: 'Drink water often.' },
     { w: '자다', r: 'jada', m: 'to sleep', cat: 'action', lvl: 1, emoji: '😴', ex: '밤에 여덟 시간쯤 자요.', exEn: 'I sleep about eight hours at night.' },
     { w: '일어나다', r: 'ireonada', m: 'to get up', cat: 'action', lvl: 1, emoji: '🌅', ex: '매일 아침 일곱 시에 일어나요.', exEn: 'I get up at seven every morning.' },
-    { w: '보다', r: 'boda', m: 'to see / look', cat: 'action', lvl: 1, emoji: '👀', ex: '저녁에 텔레비전을 봐요.', exEn: 'I watch TV in the evening.' },
+    { w: '보다', r: 'boda', m: 'to see / to watch', cat: 'action', lvl: 1, emoji: '👀', ex: '저녁에 텔레비전을 봐요.', exEn: 'I watch TV in the evening.' },
     { w: '듣다', r: 'deutda', m: 'to listen', cat: 'action', lvl: 1, emoji: '🎧', ex: '음악을 들으면서 공부해요.', exEn: 'I study while listening to music.' },
     { w: '말하다', r: 'malhada', m: 'to speak', cat: 'action', lvl: 1, emoji: '💬', ex: '친구와 한국어로 말해요.', exEn: 'I speak with my friend in Korean.' },
     { w: '걷다', r: 'geotda', m: 'to walk', cat: 'action', lvl: 1, emoji: '👣', ex: '공원을 천천히 걸어요.', exEn: 'I walk slowly in the park.' },
-    { w: '뛰다', r: 'ttwida', m: 'to run', cat: 'action', lvl: 2, emoji: '🏃', ex: '강아지가 운동장을 뛰어요.', exEn: 'The puppy runs in the field.' },
+    { w: '뛰다', r: 'ttwida', m: 'to run', cat: 'action', lvl: 2, emoji: '🏃', ex: '강아지가 운동장을 뛰어요.', exEn: 'The puppy runs around the playground.' },
     { w: '읽다', r: 'ikda', m: 'to read', cat: 'action', lvl: 2, emoji: '📕', ex: '도서관에서 책을 읽어요.', exEn: 'I read a book at the library.' },
     { w: '쓰다', r: 'sseuda', m: 'to write', cat: 'action', lvl: 2, emoji: '✍️', ex: '일기에 오늘 일을 써요.', exEn: 'I write about today in my diary.' },
     { w: '사다', r: 'sada', m: 'to buy', cat: 'action', lvl: 2, emoji: '🛒', ex: '시장에서 과일을 사요.', exEn: 'I buy fruit at the market.' },
@@ -2182,14 +2196,14 @@
     { w: '내일', r: 'naeil', m: 'tomorrow', cat: 'life', lvl: 2, emoji: '➡️', ex: '내일 친구를 만나요.', exEn: 'I am meeting a friend tomorrow.' },
     { w: '기차', r: 'gicha', m: 'train', cat: 'life', lvl: 2, emoji: '🚆', ex: '기차를 타고 부산에 갔어요.', exEn: 'I went to Busan by train.' },
     { w: '지갑', r: 'jigap', m: 'wallet', cat: 'life', lvl: 2, emoji: '👛', ex: '지갑 안에 돈이 조금 있어요.', exEn: 'There is a little money in the wallet.' },
-    { w: '드라마', r: 'deurama', m: 'TV drama', cat: 'life', lvl: 2, emoji: '📺', ex: '주말에 드라마를 두 시간이나 봤어요.', exEn: 'I watched drama for two whole hours on the weekend.' },
+    { w: '드라마', r: 'deurama', m: 'TV drama', cat: 'life', lvl: 2, emoji: '📺', ex: '주말에 드라마를 두 시간이나 봤어요.', exEn: 'I watched a drama for two whole hours on the weekend.' },
     { w: '유리', r: 'yuri', m: 'glass', cat: 'life', lvl: 2, ex: '창문이 유리로 되어 있어요.', exEn: 'The window is made of glass.' },
-    { w: '로봇', r: 'robot', m: 'robot', cat: 'life', lvl: 2, emoji: '🤖', ex: '로봇이 청소를 대신해요.', exEn: 'The robot cleans instead of me.' },
+    { w: '로봇', r: 'robot', m: 'robot', cat: 'life', lvl: 2, emoji: '🤖', ex: '로봇이 청소를 대신해요.', exEn: 'The robot does the cleaning for me.' },
     { w: '야구', r: 'yagu', m: 'baseball', cat: 'life', lvl: 2, emoji: '⚾', ex: '친구와 야구를 보러 갔어요.', exEn: 'I went to watch baseball with my friend.' },
     { w: '나라', r: 'nara', m: 'country', cat: 'life', lvl: 2, ex: '우리 나라는 사계절이 있어요.', exEn: 'Our country has four seasons.' },
     { w: '머리', r: 'meori', m: 'head / hair', cat: 'life', lvl: 2, emoji: '💇', ex: '머리를 짧게 잘랐어요.', exEn: 'I cut my hair short.' },
     { w: '다리', r: 'dari', m: 'leg / bridge', cat: 'life', lvl: 2, emoji: '🦵', ex: '다리가 조금 아파요.', exEn: 'My leg hurts a little.' },
-    { w: '마음', r: 'maeum', m: 'heart / mind', cat: 'life', lvl: 2, emoji: '💜', ex: '마음이 아주 따뜻한 사람이에요.', exEn: 'They are a very warm-hearted person.' },
+    { w: '마음', r: 'maeum', m: 'heart / mind', cat: 'life', lvl: 2, emoji: '💜', ex: '마음이 아주 따뜻한 사람이에요.', exEn: 'They have a very warm heart.' },
     { w: '여기', r: 'yeogi', m: 'here', cat: 'life', lvl: 2, emoji: '📍', ex: '여기에 앉아도 돼요?', exEn: 'May I sit here?' }
   ];
 
@@ -3545,8 +3559,7 @@
     else if (q.kind === 'final') { add(jamoWeakSpec(q.syl)); add(vocabWeakSpec(q.word)); }
     else if (q.kind === 'pic' || q.kind === 'w2m' || q.kind === 'm2w') add(vocabWeakSpec(q.item.w));
     else if (q.kind === 'blank') {
-      add(vocabWeakSpec(q.word));
-      add(weakSpec('word', q.word, q.s ? q.s.ko : '', q.word));
+      add(vocabWeakSpec(q.base || q.word));
     }
     else if (q.kind === 'e2p' || q.kind === 'p2e') add(weakSpec('sent', q.p.pol, q.p.rop, q.p.pol));
     return out;
@@ -4316,6 +4329,153 @@
     'ㅣ': '입술을 옆으로 펴고 “이”'
   };
 
+  /* =========================================================
+     v12 — explanation layer: word sound tips, batchim rules (KO),
+             particle notes for fill-the-blank explanations
+     ========================================================= */
+  var WORD_TIPS = {
+    '숙제': 'suk-je — the ㄱ meets ㅈ and tightens: say "suk-je".',
+    '거북이': 'geo-bu-gi — the ㄱ slides onto the next vowel: geo-bu-gi.',
+    '초콜릿': 'cho-kol-lit — the last ㅅ turns into a crisp t: cho-kol-lit.',
+    '졸리다': 'jol-li-da — the ㄹ is held twice: jol-li-da.',
+    '놀라다': 'nol-la-da — say "nol-la-da", holding the l.',
+    '일어나다': 'i-reo-na-da — the ㄹ moves over to the vowel: i-reo-na-da.',
+    '할아버지': 'ha-ra-beo-ji — the ㄹ moves over to the vowel: ha-ra-beo-ji.',
+    '학교': 'hak-gyo — say "hak-gyo" (not hak-kyo).',
+    '급식': 'geup-sik — the ㅅ snaps tight: geup-sik.',
+    '국': 'guk — stop the air at the back of your mouth; no extra "uh".',
+    '닭': 'dak — the ㄹ is silent! just say dak.',
+    '꽃': 'kkot — a tight first sound, then stop on t.',
+    '옷': 'ot — the final ㅅ is a stopped t.',
+    '잎': 'ip — the final ㅍ is a soft stopped p.',
+    '흙': 'heuk — the double batchim ㄺ sounds like k.',
+    '읽다': 'ik-da — ㄺ before a consonant sounds like k: ik-da.',
+    '듣다': 'deut-da — say "deut-da", the ㅅ of the stem turns to t.',
+    '걷다': 'geot-da — say "geot-da".',
+    '닫다': 'dat-da — say "dat-da".',
+    '씻다': 'ssit-da — the final ㅅ becomes t: ssit-da.',
+    '팔다': 'pal-da — say it smoothly: pal-da.',
+    '만나다': 'man-na-da — hold the n a little: man-na-da.',
+    '감': 'gam — close both lips at the end.',
+    '밥': 'bap — close your lips and stop the air: bap.',
+    '비': 'bi — a soft b with no puff of air.',
+    '기쁘다': 'gi-ppeu-da — the double ㅃ is a tight p.',
+    '아빠': 'a-ppa — the double ㅃ is a tight p: ap-pa.',
+    '엄마': 'eom-ma — hold the m: eom-ma.',
+    '언니': 'eon-ni — hold the n: eon-ni.',
+    '오빠': 'o-ppa — hold the p: op-pa.',
+    '할머니': 'hal-meo-ni — say the l then the m clearly.',
+    '뛰다': 'ttwi-da — a tense ㄸ and the vowel ㅟ ("wee").',
+    '쓰다': 'sseu-da — a strong, hissing ㅆ.',
+    '토끼': 'to-kki — hold the kk: tok-ki.',
+    '코끼리': 'ko-kki-ri — hold the kk: kok-ki-ri.',
+    '딸기': 'ttal-gi — a tense ㄸ: ttal-gi.',
+    '빵': 'ppang — a tight ㅃ, then ng at the end.',
+    '사과': 'sa-gwa — g and w glide together: sa-gwa.',
+    '돼지': 'dwae-ji — dwae sounds like "dwe" in dwell.',
+    '원숭이': 'won-sung-i — say won-sung-i; the ㅇ goes with the i.',
+    '다람쥐': 'da-ram-jwi — jwi is one quick sound.',
+    '계절': 'gye-jeol — ㅖ sounds like "ye": gye.',
+    '시계': 'si-gye — 계 is said "gye", one quick beat.',
+    '의자': 'ui-ja — say "oo-ee-ja" quickly.',
+    '우유': 'u-yu — two clear "oo" sounds.',
+    '주스': 'ju-seu — the final ㅡ is a relaxed "eu".',
+    '커피': 'keo-pi — ㅓ is "eo" (like uh), ㅣ is "ee".',
+    '케이크': 'ke-i-keu — three beats, one for each block.',
+    '김치': 'gim-chi — ㅊ has a puff of air: ch.',
+    '달걀': 'dal-gyal — ㅑ is "ya", so 걀 sounds like "gyal".',
+    '물고기': 'mul-go-gi — each block is one beat.',
+    '선생님': 'seon-saeng-nim — ㅅ sounds like a soft s here.',
+    '도서관': 'do-seo-gwan — ㅘ glides: gwan.',
+    '운동장': 'un-dong-jang — ㄴ+ㅇ closes 운: un.',
+    '지하철': 'ji-ha-cheol — ㅊ in 철 has a puff of air.',
+    '자동차': 'ja-dong-cha — ㅊ at the end has a puff of air.',
+    '전화기': 'jeon-hwa-gi — ㅘ glides: hwa.',
+    '컴퓨터': 'keom-pyu-teo — 컴 closes both lips on m.',
+    '버스': 'beo-seu — the ㅡ is a relaxed "eu".',
+    '열쇠': 'yeol-soe — ㅚ sounds like "we": soe.',
+    '생일': 'saeng-il — the ㅇ slides to the next vowel: saeng-il.',
+    '지갑': 'ji-gap — 지 has a soft j, 갑 stops on p.',
+    '드라마': 'deu-ra-ma — 드 is "deu" with relaxed lips.',
+    '여기': 'yeo-gi — ㅕ is "yeo" (yuh).',
+    '마음': 'ma-eum — two beats: ma + eum.',
+    '이름': 'i-reum — ㅡ is "eu": reum.',
+    '어른': 'eo-reun — ㅓ is "eo" (uh): eo-reun.'
+  };
+  var KO_FIN_TIPS = {
+    'ㄱ': '받침 ㄱ — 공기를 꼭 막고 멈추는 k: “국” [국]',
+    'ㄲ': '받침 ㄲ — 받침 ㄱ과 같은 k: “밖” [박]',
+    'ㄳ': '겹받침 ㄳ — 첫소리 k만 남겨요: “넋” [넉]',
+    'ㄴ': '받침 ㄴ — 혀끝을 윗잇몸에 대고 끝내는 n: “눈” [눈]',
+    'ㄵ': '겹받침 ㄵ — n 소리, ㅈ은 다음 글자로: “앉다” [안따]',
+    'ㄶ': '겹받침 ㄶ — n 소리, ㅎ은 다음 소리를 세게: “많다” [만타]',
+    'ㄷ': '받침 ㄷ — 혀를 떼지 않고 멈추는 t: “곧” [곧]',
+    'ㄹ': '받침 ㄹ — 혀끝을 윗잇몸에 붙인 l: “달” [달]',
+    'ㄺ': '겹받침 ㄺ — 보통 k: “닭” [닥], ㄱ 앞에서는 l: “닭과” [달과]',
+    'ㄻ': '겹받침 ㄻ — m 소리: “삶” [삼]',
+    'ㄼ': '겹받침 ㄼ — 보통 l 소리: “여덟” [여덜]',
+    'ㄽ': '겹받침 ㄽ — l 소리: “외곬” [외골]',
+    'ㄾ': '겹받침 ㄾ — l 소리: “핥다” [할따]',
+    'ㄿ': '겹받침 ㄿ — p 소리: “읊다” [읍따]',
+    'ㅀ': '겹받침 ㅀ — l 소리, ㅎ은 다음 소리를 세게: “싫다” [실타]',
+    'ㅁ': '받침 ㅁ — 두 입술을 닫고 울리는 m: “밤” [밤]',
+    'ㅂ': '받침 ㅂ — 두 입술을 닫고 멈추는 p: “밥” [밥]',
+    'ㅄ': '겹받침 ㅄ — p 소리: “값” [갑]',
+    'ㅅ': '받침 ㅅ — t 소리: “옷” [옫]',
+    'ㅆ': '받침 ㅆ — t 소리: “있다” [읻따]',
+    'ㅇ': '받침 ㅇ — 목 뒤에서 울리는 ng: “강” [강]',
+    'ㅈ': '받침 ㅈ — t 소리: “낮” [낟]',
+    'ㅊ': '받침 ㅊ — t 소리: “꽃” [꼳]',
+    'ㅋ': '받침 ㅋ — k 소리: “부엌” [부억]',
+    'ㅌ': '받침 ㅌ — t 소리: “밭” [받]',
+    'ㅍ': '받침 ㅍ — p 소리: “잎” [입]',
+    'ㅎ': '받침 ㅎ — t 소리: “좋다” [조타], 모음 앞에서는 소리가 사라져요: “좋아요” [조아요]'
+  };
+  var PART_EN = {
+    '이에요': 'is / am / are (polite, after a consonant)',
+    '예요': 'is / am / are (polite, after a vowel)',
+    '에서': 'at / from (where something happens)',
+    '에게': 'to (a person)',
+    '에는': 'in / on (topic)',
+    '으로': 'by / with (after a consonant except ㄹ)',
+    '은': 'topic marker after a consonant',
+    '는': 'topic marker after a vowel',
+    '이': 'subject marker after a consonant',
+    '가': 'subject marker after a vowel',
+    '을': 'object marker after a consonant',
+    '를': 'object marker after a vowel',
+    '에': 'to / at / in (place or time)',
+    '와': 'and / with (after a vowel)',
+    '과': 'and / with (after a consonant)',
+    '도': 'also / too',
+    '만': 'only',
+    '로': 'by / with (after ㄹ or a vowel)',
+    '의': 'of / ’s'
+  };
+  var PART_KO = {
+    '이에요': '받침 있는 말 뒤에 붙는 “이다”의 존댓말: 책 → 책이에요',
+    '예요': '받침 없는 말 뒤에 붙는 “이다”의 존댓말: 사과 → 사과예요',
+    '에서': '장소에서 행동함을 나타내는 조사: 집 → 집에서',
+    '에게': '사람에게 향함을 나타내는 조사: 친구 → 친구에게',
+    '에는': '장소·시간에 주제 조사를 더한 꼴: 주말 → 주말에는',
+    '으로': '수단·방향 (받침 있는 말 뒤): 지하철 → 지하철으로',
+    '은': '받침 있는 말 뒤의 주제 조사: 집 → 집은',
+    '는': '받침 없는 말 뒤의 주제 조사: 사과 → 사과는',
+    '이': '받침 있는 말 뒤의 주어 조사: 책 → 책이',
+    '가': '받침 없는 말 뒤의 주어 조사: 사과 → 사과가',
+    '을': '받침 있는 말 뒤의 목적어 조사: 밥 → 밥을',
+    '를': '받침 없는 말 뒤의 목적어 조사: 우유 → 우유를',
+    '에': '장소·시간을 나타내는 조사: 학교 → 학교에',
+    '와': '받침 없는 말 뒤의 “함께” 조사: 친구 → 친구와',
+    '과': '받침 있는 말 뒤의 “함께” 조사: 빵 → 빵과',
+    '도': '더함을 나타내는 조사',
+    '만': '한정을 나타내는 조사',
+    '로': '수단·방향 (ㄹ 받침이나 모음 뒤): 버스 → 버스로',
+    '의': '소유를 나타내는 조사'
+  };
+  var PART_VOWEL = { '가': 1, '는': 1, '를': 1, '와': 1, '예요': 1 };
+  var PART_CONS = { '이': 1, '은': 1, '을': 1, '과': 1, '이에요': 1 };
+
   function masteryAll() {
     try {
       var raw = localStorage.getItem(MASTERY_KEY);
@@ -4592,7 +4752,7 @@
     } else if (q.kind === 'pic' || q.kind === 'w2m' || q.kind === 'm2w') {
       addW(q.item.w);
     } else if (q.kind === 'blank') {
-      addW(q.word);
+      addW(q.base || q.word);
     }
     return out;
   }
@@ -5153,30 +5313,92 @@
     return true;
   }
 
+  /* ---------- v12: smarter distractors & explanation helpers ---------- */
+  var CONF_C = {
+    'ㄱ': ['ㄲ', 'ㅋ'], 'ㄲ': ['ㄱ', 'ㅋ'], 'ㅋ': ['ㄱ', 'ㄲ'],
+    'ㄷ': ['ㄸ', 'ㅌ'], 'ㄸ': ['ㄷ', 'ㅌ'], 'ㅌ': ['ㄷ', 'ㄸ'],
+    'ㅂ': ['ㅃ', 'ㅍ'], 'ㅃ': ['ㅂ', 'ㅍ'], 'ㅍ': ['ㅂ', 'ㅃ'],
+    'ㅅ': ['ㅆ'], 'ㅆ': ['ㅅ'],
+    'ㅈ': ['ㅉ', 'ㅊ'], 'ㅉ': ['ㅈ', 'ㅊ'], 'ㅊ': ['ㅈ', 'ㅉ'],
+    'ㄴ': ['ㄹ', 'ㅁ'], 'ㄹ': ['ㄴ'], 'ㅁ': ['ㄴ', 'ㅂ'], 'ㅇ': ['ㄴ', 'ㅎ'], 'ㅎ': ['ㅇ']
+  };
+  var CONF_V = {
+    'ㅏ': ['ㅗ', 'ㅓ'], 'ㅓ': ['ㅏ', 'ㅗ'], 'ㅗ': ['ㅜ', 'ㅏ'], 'ㅜ': ['ㅗ', 'ㅡ'], 'ㅡ': ['ㅜ', 'ㅣ'], 'ㅣ': ['ㅡ', 'ㅔ'],
+    'ㅐ': ['ㅔ', 'ㅒ', 'ㅖ'], 'ㅔ': ['ㅐ', 'ㅖ'], 'ㅒ': ['ㅐ', 'ㅖ'], 'ㅖ': ['ㅔ', 'ㅒ'],
+    'ㅑ': ['ㅏ', 'ㅕ'], 'ㅕ': ['ㅓ', 'ㅑ'], 'ㅛ': ['ㅗ', 'ㅠ'], 'ㅠ': ['ㅜ', 'ㅛ'],
+    'ㅘ': ['ㅙ', 'ㅚ', 'ㅝ'], 'ㅙ': ['ㅘ', 'ㅚ', 'ㅞ'], 'ㅚ': ['ㅙ', 'ㅘ', 'ㅞ'],
+    'ㅝ': ['ㅘ', 'ㅞ', 'ㅙ'], 'ㅞ': ['ㅙ', 'ㅚ', 'ㅝ'], 'ㅟ': ['ㅚ', 'ㅢ'], 'ㅢ': ['ㅚ', 'ㅟ', 'ㅣ']
+  };
+  var CONF_F = { k: ['t', 'p', 'l'], t: ['k', 'p', 'l'], p: ['k', 't', 'm'], n: ['m', 'ng', 't'], m: ['n', 'ng', 'p'], ng: ['n', 'm', 'k'], l: ['t', 'k', 'n'] };
+
+  function sylParts(s) { var c = codeOf(s); return { ci: Math.floor(c / 588), vi: Math.floor((c % 588) / 28), fi: c % 28 }; }
+  function jamoByCh(arr, ch) { for (var i = 0; i < arr.length; i++) if (arr[i].ch === ch) return arr[i]; return null; }
+  function sylBreak(syl) {
+    var c = codeOf(syl);
+    if (c < 0 || c > 11171) return '';
+    var ps = [CONS_BY_IO[Math.floor(c / 588)].ch, VOWEL_BY_IO[Math.floor((c % 588) / 28)].ch];
+    var fi = FIN_BY_IO[c % 28];
+    if (fi && fi.ch) ps.push(fi.ch);
+    return ps.join(' + ');
+  }
+  function wordBreak(w) {
+    var out = [];
+    for (var i = 0; i < w.length; i++) {
+      var ch = w.charAt(i), c = codeOf(ch);
+      if (c < 0 || c > 11171) { out.push(ch); continue; }
+      out.push(romanOf(ch) + '(' + sylBreak(ch).replace(/ \+ /g, '+') + ')');
+    }
+    return w + ' = ' + out.join(' + ');
+  }
+  function exampleForSyll(syl) {
+    for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].w.indexOf(syl) === 0) return VOCAB[i];
+    for (var j = 0; j < VOCAB.length; j++) if (VOCAB[j].w.indexOf(syl) >= 0) return VOCAB[j];
+    return null;
+  }
+  function jamoTipOfCh(ch, isFinal, ko) {
+    if (ko) {
+      if (isFinal && KO_FIN_TIPS[ch]) return KO_FIN_TIPS[ch];
+      if (KO_JAMO_TIPS[ch]) return KO_JAMO_TIPS[ch];
+    }
+    var o = jamoByCh(CONS, ch) || jamoByCh(VOWELS, ch) || jamoByCh(FINALS, ch);
+    return o ? o.tip : '';
+  }
+
+  function soundQueue(pool, target) {
+    var tp = sylParts(target);
+    var tC = CONS_BY_IO[tp.ci].ch, tV = VOWEL_BY_IO[tp.vi].ch;
+    var q1 = [], q2 = [], q3 = [], q4 = [], q5 = [];
+    pool.forEach(function (s) {
+      if (s === target) return;
+      var p = sylParts(s);
+      var c = CONS_BY_IO[p.ci].ch, v = VOWEL_BY_IO[p.vi].ch;
+      var sameF = p.fi === tp.fi;
+      var cNear = (CONF_C[tC] || []).indexOf(c) >= 0;
+      var vNear = (CONF_V[tV] || []).indexOf(v) >= 0;
+      if (sameF && c === tC && vNear) q1.push(s);
+      else if (sameF && v === tV && cNear) q1.push(s);
+      else if (c === tC && v === tV) q2.push(s);
+      else if (sameF && v === tV) q2.push(s);
+      else if (sameF && c === tC) q2.push(s);
+      else if (sameF && (vNear || cNear)) q3.push(s);
+      else if (v === tV || c === tC) q4.push(s);
+      else q5.push(s);
+    });
+    return shuffle(q1).concat(shuffle(q2), shuffle(q3), shuffle(q4), shuffle(q5));
+  }
+
   function buildSoundQuestion(pool, forcedTarget) {
     pool = pool || POOL_BASIC;
     if (forcedTarget && pool.indexOf(forcedTarget) < 0) pool = pool.concat([forcedTarget]);
     var target = forcedTarget || pick(pool);
     var opts = [target];
-    var sameIni = shuffle(pool.filter(function (s) { return s !== target && iniIdx(s) === iniIdx(target); }));
-    var sameMed = shuffle(pool.filter(function (s) { return s !== target && medIdx(s) === medIdx(target); }));
-    var rest = shuffle(pool);
-    var queue = sameIni.concat(sameMed).concat(rest);
+    var queue = soundQueue(pool, target);
     for (var i = 0; i < queue.length && opts.length < 4; i++) {
       if (opts.indexOf(queue[i]) >= 0) continue;
       if (romanIsNew(opts, queue[i])) opts.push(queue[i]);
     }
     opts = shuffle(opts);
-    var c = codeOf(target);
-    var ini = CONS_BY_IO[Math.floor(c / 588)];
-    var med = VOWEL_BY_IO[Math.floor((c % 588) / 28)];
-    var fin = FIN_BY_IO[c % 28];
-    var roman = romanOf(target);
-    var parts = [target + ' = ' + roman];
-    if (ini) parts.push(ini.ch + ': ' + ini.tip);
-    if (med) parts.push(med.ch + ': ' + med.tip);
-    if (fin && fin.ch) parts.push(fin.ch + ': ' + fin.tip);
-    return { kind: 'sound', target: target, roman: roman, opts: opts, ans: opts.indexOf(target), tip: parts.join(' · ') };
+    return { kind: 'sound', target: target, roman: romanOf(target), opts: opts, ans: opts.indexOf(target) };
   }
 
   function buildBuildQuestion(cs, vs, fs, forcedSyl) {
@@ -5193,11 +5415,19 @@
     var guard = 0;
     while (opts.length < 4 && guard < 400) {
       guard++;
-      var which = Math.floor(Math.random() * 3);
-      var alt;
-      if (which === 0) alt = mkSyl(pick(cs), v, f);
-      else if (which === 1) alt = mkSyl(c, pick(vs), f);
-      else alt = mkSyl(c, v, pick(fs));
+      var which = Math.floor(Math.random() * 3), alt = null, near = [];
+      if (which === 0) {
+        (CONF_C[c.ch] || []).forEach(function (x) { var o = jamoByCh(cs, x); if (o) near.push(mkSyl(o, v, f)); });
+        alt = (near.length && Math.random() < 0.6) ? pick(near) : mkSyl(pick(cs), v, f);
+      } else if (which === 1) {
+        (CONF_V[v.ch] || []).forEach(function (x) { var o = jamoByCh(vs, x); if (o) near.push(mkSyl(c, o, f)); });
+        alt = (near.length && Math.random() < 0.6) ? pick(near) : mkSyl(c, pick(vs), f);
+      } else {
+        (CONF_F[f.rr] || []).forEach(function (x) {
+          for (var i = 0; i < fs.length; i++) if (fs[i].rr === x && fs[i].ch) near.push(mkSyl(c, v, fs[i]));
+        });
+        alt = (near.length && Math.random() < 0.6) ? pick(near) : mkSyl(c, v, pick(fs));
+      }
       if (opts.indexOf(alt) >= 0) continue;
       if (!romanIsNew(opts, alt)) continue;
       opts.push(alt);
@@ -5210,26 +5440,22 @@
       }
     }
     opts = shuffle(opts);
-    var tipParts = [c.ch + ': ' + c.tip, v.ch + ': ' + v.tip];
-    if (f.ch) tipParts.push(f.ch + ': ' + f.tip);
     return {
       kind: 'build', a: c.ch, b: v.ch, c: f.ch, syl: target, roman: romanOf(target),
-      opts: opts, ans: opts.indexOf(target), speakTip: target,
-      tip: target + ' = ' + c.ch + ' + ' + v.ch + (f.ch ? ' + ' + f.ch : '') + ' (' + romanOf(target) + ') · ' + tipParts.join(' · ')
+      opts: opts, ans: opts.indexOf(target), speakTip: target
     };
   }
 
   function buildVFormQuestion(forcedCh) {
     var v = forcedCh ? (VOWELS.filter(function (x) { return x.ch === forcedCh; })[0] || pick(VOW_COMPOUND)) : pick(VOW_COMPOUND);
     var opts = [v.ch];
-    var rest = shuffle(VOWELS.filter(function (x) { return x.ch !== v.ch; }));
-    for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i].ch);
+    var near = VOW_COMPOUND.filter(function (x) { return x.ch !== v.ch && (x.form.indexOf(v.form[0]) >= 0 || x.form.indexOf(v.form[1]) >= 0); });
+    var restC = VOW_COMPOUND.filter(function (x) { return x.ch !== v.ch && near.indexOf(x) < 0; });
+    var restB = VOWELS.filter(function (x) { return x.grp !== 'compound'; });
+    var queue = shuffle(near).concat(shuffle(restC), shuffle(restB));
+    for (var i = 0; i < queue.length && opts.length < 4; i++) if (opts.indexOf(queue[i].ch) < 0) opts.push(queue[i].ch);
     opts = shuffle(opts);
-    return {
-      kind: 'vform', a: v.form[0], b: v.form[1], v: v.ch, rr: v.rr,
-      opts: opts, ans: opts.indexOf(v.ch),
-      tip: v.ch + ' = ' + v.form.join(' + ') + ' — ' + v.tip
-    };
+    return { kind: 'vform', a: v.form[0], b: v.form[1], v: v.ch, rr: v.rr, opts: opts, ans: opts.indexOf(v.ch) };
   }
 
   function buildFinalQuestion(forcedCh) {
@@ -5237,14 +5463,14 @@
     var f = forcedCh ? (pool.filter(function (x) { return x.ch === forcedCh; })[0] || pick(pool)) : pick(pool);
     var sounds = ['k', 'n', 't', 'l', 'm', 'p', 'ng'];
     var opts = [f.rr];
-    var rest = shuffle(sounds.filter(function (s) { return s !== f.rr; }));
-    for (var i = 0; i < rest.length && opts.length < 4; i++) opts.push(rest[i]);
+    var near = shuffle(CONF_F[f.rr] || []);
+    var rest = shuffle(sounds.filter(function (s) { return s !== f.rr && near.indexOf(s) < 0; }));
+    var queue = near.concat(rest);
+    for (var i = 0; i < queue.length && opts.length < 4; i++) if (opts.indexOf(queue[i]) < 0) opts.push(queue[i]);
     opts = shuffle(opts);
     return {
       kind: 'final', word: f.ex.w, syl: f.ch, rr: f.rr, say: f.ex.r,
-      opts: opts, ans: opts.indexOf(f.rr),
-      tip: f.tip + ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')',
-      speakTip: f.ex.w
+      opts: opts, ans: opts.indexOf(f.rr), speakTip: f.ex.w
     };
   }
 
@@ -5253,19 +5479,16 @@
     if (forcedItem && pool.indexOf(forcedItem) < 0) pool = pool.concat([forcedItem]);
     var item = forcedItem || pick(pool);
     var opts = [item];
-    var rest = shuffle(VOCAB);
-    for (var i = 0; i < rest.length && opts.length < 4; i++) {
-      var x = rest[i];
+    var queue = shuffle(VOCAB.filter(function (x) { return x !== item && x.cat === item.cat; })).concat(shuffle(VOCAB));
+    for (var i = 0; i < queue.length && opts.length < 4; i++) {
+      var x = queue[i];
       if (x === item) continue;
+      if (x.emoji && x.emoji === item.emoji) continue;
       if (opts.some(function (o) { return o.w === x.w || o.m === x.m; })) continue;
       opts.push(x);
     }
     opts = shuffle(opts);
-    return {
-      kind: 'pic', item: item, opts: opts, ans: opts.indexOf(item),
-      tip: item.w + ' (' + wordSay(item) + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')',
-      speakTip: item.ex
-    };
+    return { kind: 'pic', item: item, opts: opts, ans: opts.indexOf(item), speakTip: item.ex };
   }
 
   function buildWordQuestion(kind, pool, forcedItem) {
@@ -5274,63 +5497,178 @@
     var item = forcedItem || pick(pool);
     var key = kind === 'w2m' ? 'm' : 'w';
     var opts = [item];
+    var sameCat = shuffle(pool.filter(function (x) { return x !== item && x.cat === item.cat; }));
     var rest = shuffle(pool);
-    for (var i = 0; i < rest.length && opts.length < 4; i++) {
-      var x = rest[i];
+    var queue = sameCat.concat(rest);
+    for (var i = 0; i < queue.length && opts.length < 4; i++) {
+      var x = queue[i];
       if (x === item) continue;
       if (x[key] === item[key]) continue;
-      if (opts.some(function (o) { return o[key] === x[key]; })) continue;
+      if (x.r === item.r) continue;
+      if (opts.some(function (o) { return o[key] === x[key] || o.r === x.r; })) continue;
       opts.push(x);
     }
     opts = shuffle(opts);
-    return {
-      kind: kind, item: item, opts: opts, ans: opts.indexOf(item),
-      tip: item.w + ' (' + wordSay(item) + ') = ' + item.m + ' · ' + item.ex + ' (' + item.exEn + ')',
-      speakTip: item.ex
-    };
+    return { kind: kind, item: item, opts: opts, ans: opts.indexOf(item), speakTip: item.ex };
   }
 
-  function buildBlankQuestion(levels, forcedS) {
-    var pool = SENTENCES.filter(function (s) { return levels.indexOf(s.lvl) >= 0; });
-    var s = forcedS || pick(pool);
-    var parts = s.ko.split(' ');
-    var cand = [];
-    parts.forEach(function (p, idx) { if (p.replace(/[.?!]/g, '').length >= 2) cand.push(idx); });
-    if (!cand.length) cand = parts.map(function (_, i) { return i; });
-    var vocIdx = cand.filter(function (idx) {
-      var bare = parts[idx].replace(/[.?!]/g, '');
-      return VOCAB.some(function (v) { return bare.indexOf(v.w) >= 0; });
+  function splitBlankTok(bare) {
+    var best = null;
+    for (var i = 0; i < VOCAB.length; i++) {
+      var w = VOCAB[i].w;
+      if (bare.indexOf(w) !== 0) continue;
+      var rem = bare.slice(w.length);
+      if (rem === '' || Object.prototype.hasOwnProperty.call(PART_EN, rem)) {
+        if (!best || w.length > best.base.length) best = { base: w, suf: rem, item: VOCAB[i] };
+      }
+    }
+    return best;
+  }
+  var BLANK_POOL = null;
+  function buildBlankPool() {
+    if (BLANK_POOL) return BLANK_POOL;
+    var out = [];
+    SENTENCES.forEach(function (s) {
+      var toks = s.ko.split(' '), hs = [];
+      toks.forEach(function (t, i) {
+        var bare = t.replace(/[.?!]/g, '');
+        if (!bare) return;
+        var sp = splitBlankTok(bare);
+        if (sp) hs.push({ i: i, word: bare, base: sp.base, suf: sp.suf, item: sp.item });
+      });
+      if (hs.length) out.push({ s: s, hits: hs });
     });
-    var idx = pick(vocIdx.length ? vocIdx : cand);
-    var word = parts[idx].replace(/[.?!]/g, '');
-    var blanked = parts.map(function (p, i) { return i === idx ? '_____' : p; }).join(' ');
-    var opts = [word];
-    var rest = shuffle(VOCAB);
-    for (var i = 0; i < rest.length && opts.length < 4; i++) {
-      if (rest[i].w === word) continue;
-      if (opts.indexOf(rest[i].w) >= 0) continue;
-      opts.push(rest[i].w);
+    BLANK_POOL = out;
+    return out;
+  }
+  function buildBlankQuestion(levels, forcedS) {
+    var all = buildBlankPool();
+    var pool = all.filter(function (b) { return levels.indexOf(b.s.lvl) >= 0; });
+    if (!pool.length) pool = all;
+    var entry = (forcedS && pool.filter(function (b) { return b.s === forcedS; })[0]) || pick(pool);
+    var s = entry.s;
+    var hit = pick(entry.hits);
+    var parts = s.ko.split(' ');
+    var word = hit.word, base = hit.base, suf = hit.suf, item = hit.item;
+    var punct = (parts[hit.i].match(/[.?!]$/) || [''])[0];
+    var blanked = parts.map(function (p, i) { return i === hit.i ? '_____' + suf + punct : p; }).join(' ');
+    var needVowel = !!PART_VOWEL[suf], needCons = !!PART_CONS[suf];
+    function fits(x) {
+      if (x.w === base || x.m === item.m || x.r === item.r) return false;
+      var last = codeOf(x.w.charAt(x.w.length - 1)) % 28;
+      if (needVowel && last !== 0) return false;
+      if (needCons && last === 0) return false;
+      return true;
+    }
+    var sameCat = shuffle(VOCAB.filter(function (x) { return x.cat === item.cat && fits(x); }));
+    var anyCat = shuffle(VOCAB.filter(fits));
+    var opts = [word], seenOpt = {};
+    seenOpt[word] = 1;
+    var queue = sameCat.concat(anyCat);
+    for (var i = 0; i < queue.length && opts.length < 4; i++) {
+      var o = queue[i].w + suf;
+      if (seenOpt[o]) continue;
+      seenOpt[o] = 1;
+      opts.push(o);
     }
     opts = shuffle(opts);
     return {
-      kind: 'blank', s: s, blanked: blanked, word: word, opts: opts, ans: opts.indexOf(word),
-      tip: s.ko + ' (' + s.rr + ') — ' + s.en,
-      speakTip: s.ko
+      kind: 'blank', s: s, blanked: blanked, word: word, base: base, suf: suf, item: item,
+      opts: opts, ans: opts.indexOf(word), speakTip: s.ko
     };
   }
 
   function buildPhraseQuestion(kind, forcedP) {
     var answer = forcedP || pick(PHRASES);
     var opts = [answer];
-    var rest = shuffle(PHRASES.filter(function (p) { return p !== answer; }));
     var key = kind === 'p2e' ? 'en' : 'pol';
+    var rest = shuffle(PHRASES.filter(function (p) { return p !== answer && p.cat === answer.cat; }))
+      .concat(shuffle(PHRASES.filter(function (p) { return p !== answer && p.cat !== answer.cat; })));
     for (var i = 0; i < rest.length && opts.length < 4; i++) {
       var p = rest[i];
       if (opts.some(function (o) { return o[key] === p[key]; })) continue;
       opts.push(p);
     }
     opts = shuffle(opts);
-    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer), tip: answer.pol + ' (' + answer.rop + ') — ' + answer.note, speakTip: answer.pol };
+    return { kind: kind, p: answer, opts: opts, ans: opts.indexOf(answer), speakTip: answer.pol };
+  }
+
+  /* ---------- v12: explanation text (EN/KO) ---------- */
+  function qTipText(q) {
+    var ko = lang === 'ko';
+    if (!q) return '';
+    if (q.kind === 'sound') {
+      var c = codeOf(q.target), ini = CONS_BY_IO[Math.floor(c / 588)], med = VOWEL_BY_IO[Math.floor((c % 588) / 28)], fin = FIN_BY_IO[c % 28];
+      var parts = [q.target + ' = ' + q.roman + ' (' + ini.ch + ' + ' + med.ch + (fin && fin.ch ? ' + ' + fin.ch : '') + ')'];
+      parts.push(ini.ch + ': ' + jamoTipOfCh(ini.ch, false, ko));
+      parts.push(med.ch + ': ' + jamoTipOfCh(med.ch, false, ko));
+      if (fin && fin.ch) parts.push(fin.ch + ': ' + jamoTipOfCh(fin.ch, true, ko));
+      var ex = exampleForSyll(q.target);
+      if (ex) parts.push((ko ? '예: ' : 'e.g. ') + ex.w + ' (' + wordSay(ex) + ', ' + ex.m + ')');
+      return parts.join(' · ');
+    }
+    if (q.kind === 'build') {
+      var bp = [q.syl + ' = ' + q.a + ' + ' + q.b + (q.c ? ' + ' + q.c : '') + ' (' + q.roman + ')'];
+      bp.push(q.a + ': ' + jamoTipOfCh(q.a, false, ko));
+      bp.push(q.b + ': ' + jamoTipOfCh(q.b, false, ko));
+      if (q.c) bp.push(q.c + ': ' + jamoTipOfCh(q.c, true, ko));
+      var bex = null;
+      for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].w === q.syl) { bex = VOCAB[i]; break; }
+      if (!bex) bex = exampleForSyll(q.syl);
+      if (bex) bp.push((ko ? '예: ' : 'e.g. ') + bex.w + ' (' + wordSay(bex) + ', ' + bex.m + ')');
+      return bp.join(' · ');
+    }
+    if (q.kind === 'vform') {
+      var vv = VOWELS.filter(function (x) { return x.ch === q.v; })[0];
+      return q.v + ' = ' + q.a + ' + ' + q.b + ' — ' + (ko ? (KO_JAMO_TIPS[q.v] || '') : (vv ? vv.tip : ''));
+    }
+    if (q.kind === 'final') {
+      var f = FINALS.filter(function (x) { return x.ch === q.syl && x.grp !== 'none'; })[0];
+      if (!f) return '';
+      var ft = ko ? (KO_FIN_TIPS[q.syl] || f.tip) : f.tip;
+      return ft + ' — ' + f.ex.w + ' (' + f.ex.r + ', ' + f.ex.m + ')';
+    }
+    if (q.kind === 'pic' || q.kind === 'w2m' || q.kind === 'm2w') {
+      var it = q.item;
+      var wt = it.w + ' (' + wordSay(it) + ') = ' + it.m + ' · ' + wordBreak(it.w) + ' · ' + it.ex + ' (' + it.exEn + ')';
+      if (WORD_TIPS[it.w]) wt += ' · ' + WORD_TIPS[it.w];
+      return wt;
+    }
+    if (q.kind === 'blank') {
+      var bt = q.item.w + ' (' + wordSay(q.item) + ') = ' + q.item.m + ' · ' + q.s.ko + ' (' + q.s.rr + ') — ' + q.s.en;
+      if (q.suf) bt += ' · ' + q.suf + ': ' + (ko ? (PART_KO[q.suf] || '') : (PART_EN[q.suf] || ''));
+      return bt;
+    }
+    if (q.kind === 'e2p' || q.kind === 'p2e') {
+      return q.p.pol + ' (' + q.p.rop + ') — ' + q.p.note + ' · ' + t('casual') + ': ' + q.p.cas + ' (' + q.p.roc + ')';
+    }
+    return q.tip || '';
+  }
+  function qWhyText(q) {
+    var ko = lang === 'ko';
+    if (!q) return '';
+    if (q.kind === 'sound') {
+      var c = codeOf(q.target), ini = CONS_BY_IO[Math.floor(c / 588)], med = VOWEL_BY_IO[Math.floor((c % 588) / 28)];
+      return ko
+        ? '소리 원리: ' + ini.ch + ' 첫소리에 ' + med.ch + ' 모음을 이어 붙여 한 박자로 “' + q.roman + '” — ' + q.target
+        : 'Sound rule: start with ' + ini.ch + ' (' + ini.s + '), then glide into ' + med.ch + ' (' + med.s + ') — one beat: "' + q.roman + '".';
+    }
+    if (q.kind === 'build') {
+      return ko ? '읽는 순서: 첫소리 + 모음' + (q.c ? ' + 받침' : '') + ' — 왼쪽부터 차례대로 이어 읽어 한 박자로!' : 'Read the blocks left to right: first sound + vowel' + (q.c ? ' + final' : '') + ' — all in one beat.';
+    }
+    if (q.kind === 'vform') {
+      return ko ? '두 모음을 붙이지 말고, 첫 모음에서 둘째 모음으로 미끄러지듯 이어 발음해요.' : 'Two vowels glide: say the first vowel, then slide straight into the second.';
+    }
+    if (q.kind === 'final') {
+      return ko
+        ? '받침 규칙: 받침은 모두 일곱 소리(k · n · t · l · m · p · ng) 중 하나로 끝나요. 이 받침은 “' + q.rr + '”.'
+        : 'Batchim rule: every final is one of seven stops — k · n · t · l · m · p · ng. This one is "' + q.rr + '".';
+    }
+    if (q.kind === 'blank') {
+      if (q.suf) return ko ? '조사 힌트: ' + q.suf + ' — ' + (PART_KO[q.suf] || '') : 'Particle clue: ' + q.suf + ' — ' + (PART_EN[q.suf] || '');
+      return ko ? '문장 전체를 읽고 빈칸에 자연스럽게 들어가는 낱말을 골라요.' : 'Read the whole sentence — which word fits the blank?';
+    }
+    return '';
   }
 
   function addN(qs, seen, n, fn, keyFn) {
@@ -5483,6 +5821,7 @@
     $('#qFb').hidden = true;
     $('#qFb').className = 'fb';
     $('#qTip').hidden = true;
+    var qw = $('#qWhy'); if (qw) qw.hidden = true;
     $('#qTipSpk').hidden = true;
     $('#qNextBtn').hidden = true;
     $('#qNextBtn').textContent = t('next');
@@ -5509,12 +5848,15 @@
       fb.className = 'fb no';
       var sm = qSummary(q);
       fb.innerHTML = '<span class="fb-ic" aria-hidden="true">💭</span><span></span>';
-      fb.lastChild.textContent = t('wrongIs')(sm.answer) + sm.answer + (sm.sub ? ' · ' + sm.sub : '');
+      fb.lastChild.textContent = t('wrongIs')(sm.answer) + sm.answer + (sm.sub ? ' · ' + sm.sub : '') + (z.chosen >= 0 && q.opts[z.chosen] != null ? t('youPicked')(optView(q, q.opts[z.chosen]).text) : '');
     }
     var tip = $('#qTip');
-    if (tip && q.tip) {
+    var tipTxt = qTipText(q), whyTxt = qWhyText(q);
+    if (tip && (tipTxt || whyTxt)) {
       tip.hidden = false;
-      $('#qTipText').textContent = q.tip;
+      $('#qTipText').textContent = tipTxt;
+      var wy = $('#qWhy');
+      if (wy) { wy.hidden = !whyTxt; wy.textContent = whyTxt; }
       var tsp = $('#qTipSpk');
       if (tsp) { tsp.hidden = !q.speakTip; tsp.onclick = q.speakTip ? function () { speak(q.speakTip); } : null; }
     }
