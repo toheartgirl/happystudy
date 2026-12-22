@@ -1,6 +1,12 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-22 v37 (이슈 #3 Codex v36 재검수 R36-01 P3 — 저장 실패 오류 상자와 중복 하단 알림)
+   · 제출 저장 실패 안내 상자(#exSaveFailBox)가 이미 보이면 같은 내용을 되풀이하는 하단 토스트를 생략하고,
+     앞서 떠 있던 알림도 내려 320×568·390×844에서 [다시 제출]·[계속 풀기/모의고사로 돌아가기] 두 버튼 문구를
+     가림 없이 즉시 읽을 수 있게 한다. 오류 상자(차단 제출 안내 포함)를 못 띄웠을 때만 토스트로 알린다.
+   · 화면 동작·저장 키·캐시 목록(49건)은 v36과 같고, 캐시 이름만 hanja-chinese-v37로 올렸다.
+
    2026-12-21 v36 (급수별 정복률 보드 · 오프라인 A4 한자 쓰기·복습지 PDF)
    · 급수 정복률 보드(#page-board): 8~3급 1,800자의 익힘·약점·남음 글자를 급수별 막대로 한눈에 보고,
      약한 급수·약점 한자를 카드·약점 집중 복습·A4 연습지 PDF로 바로 연결한다(홈 배너·한자 탭 圖 버튼·약점 허브 PDF 버튼).
@@ -108,7 +114,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v36';
+const CACHE = 'hanja-chinese-v37';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다

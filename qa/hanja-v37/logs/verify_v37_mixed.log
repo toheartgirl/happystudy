@@ -1,0 +1,39 @@
+
+=== T1 v33->v37 single tab upgrade ===
+PASS T1 initial v33
+PASS T1 v37 notice bar on v33 tab, still v33
+PASS T1 after reload v37
+PASS T1 cache v37 49 entries only
+PASS T1 resume card shows 3/70
+PASS T1 resume restores i=60, answers, draft
+PASS T1 new key v3 + mirror old key
+PASS T1 offline reload served v37
+PASS T1 console errors 0
+
+=== T2 mixed v31->v37 ===
+PASS T2 initial v31 cache
+PASS T2 v31 A still old while v37 worker active
+PASS T2 B is v37
+PASS T2 B sees legacy resume 3/70
+PASS T2 B migrated into new key v3
+PASS T2 B has four answers i=2
+PASS T2 A periodic save overwrote legacy key (v1) but new key intact (4 answers, i=2)
+PASS T2 B state unchanged after A save
+PASS T2 A now v37
+PASS T2 A resume card 4/70 (B answer preserved)
+PASS T2 A resumed: 4 answers, i=2, same prompts as B
+PASS T2 A mirror old key current
+PASS T2 console errors 0
+
+=== T3 mixed v31->v37 duplicate submit ===
+PASS T3 B submit: hist 1, submitted, done 1
+PASS T3 A after reload: no resume, hist still 1
+PASS T3 console errors 0
+
+=== T4 mixed v33->v37 ===
+PASS T4 B v37 sees v33 pending
+PASS T4 B has 3 answers i=2
+PASS T4 v33 A save did not damage new key (3 answers, i=2)
+PASS T4 A v37 resume card 3/70
+PASS T4 A resumed: 3 answers i=2 picks [2,1,0]
+PASS T4 console errors 0

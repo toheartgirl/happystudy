@@ -3316,7 +3316,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v36';
+const APP_VERSION = 'v37';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -3725,6 +3725,18 @@ function toast(msg){
   el.classList.add('on');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
+}
+/* R36-01 — 오류 상자를 보여 줄 때 남아 있던 하단 알림을 즉시 내려 버튼을 가리지 않게 한다 */
+function hideToast(){
+  const el = $('#toast');
+  clearTimeout(toastTimer);
+  toastTimer = null;
+  if (!el) return;
+  /* 서서히 사라지는 0.2초 동안에도 버튼을 가리지 않게 전환 없이 바로 내린다 */
+  el.style.transition = 'none';
+  el.classList.remove('on');
+  void el.offsetWidth;
+  el.style.transition = '';
 }
 
 /* 발음 버튼 공통 처리 */
@@ -5143,7 +5155,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-21 v36 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-22 v37 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -10230,18 +10242,24 @@ function examBlockedSubmitNotice(st, why){
     : (why === 'replaced' ? '다른 탭에서 새 시험을 시작해 이 시험은 제출할 수 없어요.'
       : (why === 'busy' ? '저장소가 잠시 바빠요. 잠깐 뒤 다시 제출해 주세요.'
         : '다른 탭에서 이 시험의 답안을 고쳐 이 탭에서는 제출할 수 없어요. 새로고침해 최신 답안을 이어서 풀어 주세요.'));
-  try { toast(msg); } catch (e) {}
+  /* R36-01 — 오류 상자가 이미 보이면 같은 말을 하는 하단 알림(토스트)은 생략한다(버튼 가림 방지).
+     상자를 못 띄웠을 때만 토스트로 알린다. */
+  let shown = false;
   try {
-    if (why === 'busy') return;
-    if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
-    const box = $('#exSheet');
-    if (box){
-      box.innerHTML = '<div class="exsheetbox"><b>' + (already ? '이미 제출한 시험이에요' : '다른 탭에서 바뀐 시험이에요') + '</b>' +
-        '<p>' + esc(msg) + '</p><div class="btns"><button id="exStaleBack">모의고사로 돌아가기</button></div></div>';
-      const b = $('#exStaleBack');
-      if (b) b.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
+    if (why !== 'busy'){
+      if (HJE.timer) { clearInterval(HJE.timer); HJE.timer = null; }
+      const box = $('#exSheet');
+      if (box){
+        box.innerHTML = '<div class="exsheetbox"><b>' + (already ? '이미 제출한 시험이에요' : '다른 탭에서 바뀐 시험이에요') + '</b>' +
+          '<p>' + esc(msg) + '</p><div class="btns"><button id="exStaleBack">모의고사로 돌아가기</button></div></div>';
+        const b = $('#exStaleBack');
+        if (b) b.addEventListener('click', () => { HJE.st = null; try { examSetup(); } catch (e) {} });
+        shown = !!$('#exStaleBack');
+      }
     }
   } catch (e) {}
+  if (shown) hideToast();
+  else { try { toast(msg); } catch (e) {} }
 }
 /* R32-01 — 저장 공간 부족 등으로 제출 결과를 저장하지 못했을 때: 답안(원본)은 그대로 둔 채 다시 제출 안내를 보여 준다.
    제출 확정(submitted·done)을 하지 않았으므로 새로고침해도 이어 풀기가 남아 있다. */
@@ -10258,6 +10276,7 @@ function examSubmitFailed(st, auto, why){
   if (auto) st.autoBlocked = true;
   const msg = '기기 저장 공간이 부족하거나 저장이 막혀 시험 결과와 오답노트를 저장하지 못했어요. 지금까지 푼 답안은 그대로 남아 있어요. 저장 공간을 조금 비운 뒤 다시 제출해 주세요.';
   const box = $('#exSheet');
+  let shown = false;
   if (box){
     box.innerHTML = '<div class="exsheetbox exsavefail" id="exSaveFailBox"><b>결과를 저장하지 못했어요</b><p>' + esc(msg) + '</p>' +
       '<div class="btns"><button id="exRetrySubmit" class="primary">다시 제출</button>' +
@@ -10269,8 +10288,13 @@ function examSubmitFailed(st, auto, why){
     if (stay) stay.addEventListener('click', () => { box.innerHTML = ''; st.autoBlocked = false; exRender(); });
     const home = $('#exFailHome');
     if (home) home.addEventListener('click', () => { box.innerHTML = ''; HJE.st = null; try { examSetup(); } catch (e) {} });
+    shown = !!$('#exSaveFailBox');
   }
-  try { toast('저장 공간이 부족해 결과를 저장하지 못했어요. 답안은 그대로 남아 있어요.'); } catch (e) {}
+  /* R36-01 — 오류 상자가 이미 보이면 같은 내용을 되풀이하는 하단 알림(토스트)을 생략하고,
+     앞서 떠 있던 알림도 내려서 320×568·390×844에서 두 버튼 문구를 가림 없이 즉시 읽을 수 있게 한다.
+     상자를 못 띄웠을 때만 토스트로 알린다. */
+  if (shown) hideToast();
+  else { try { toast('저장 공간이 부족해 결과를 저장하지 못했어요. 답안은 그대로 남아 있어요.'); } catch (e) {} }
 }
 function exSubmit(auto) {
   const st = HJE.st;
@@ -11266,7 +11290,7 @@ async function exportHanjaPdf(opts){
 }
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-21 v36 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-22 v37 검수'; })();
 renderHome();
 renderBoard();
 renderHChips();
