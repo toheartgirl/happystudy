@@ -1,0 +1,37 @@
+PASS B.01 초기 루트 상태: depth 1(센티넬) · layers 0 · schedule/cards · 모달 0 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.02 루트 뒤로가기: 앱 유지 · URL 그대로 · 토스트 “한 번 더 누르면 종료돼요” — ('http://127.0.0.1:8990/happystudy/haru-block/', '한 번 더 누르면 종료돼요')
+PASS B.03 루트 뒤로가기 후에도 루트 보호 센티넬 재장착(depth 1) · 2초 유효시간 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 1797908930090, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.04 편집 시트 열림 → layers 1 · depth 2 — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 1, 'tab': 'schedule', 'view': 'cards'}
+PASS B.05 뒤로가기 → 편집 시트만 닫힘 · 앱 유지(일정·카드 목록·depth 1) · “한 번 더” 토스트 아님 — ({'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}, '')
+PASS B.06 편집 시트를 배경 탭으로 닫기 → depth 1 · skip 0 (히스토리 정리됨) — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.07 메뉴 시트 위에 보호자 잠금 게이트(중첩 모달 2) → layers 2 · depth 3 — ({'depth': 3, 'skip': 0, 'layers': 2, 'rootExitAt': 0, 'modals': 2, 'tab': 'schedule', 'view': 'cards'}, 'sheet center gate-sheet')
+PASS B.08 뒤로가기 1회 → 잠금 게이트만 닫히고 메뉴 시트는 유지 · 앱 유지 — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 1, 'tab': 'schedule', 'view': 'cards'}, 'sheet ')
+PASS B.09 뒤로가기 2회 → 메뉴 시트도 닫힘 · depth 1 · 앱 유지 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.10 추천 일과 시트 → 뒤로가기: 시트만 닫힘 · 프리셋 안 바뀜 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.11 완료 별점 시트 열림(depth 2) — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 1, 'tab': 'schedule', 'view': 'cards'}, 'sheet center rate-sheet')
+PASS B.12 별점 시트 → 뒤로가기: 시트만 닫힘 · 앱 유지 · depth 1 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.13 학습 링크 팝업 열림(depth 2)
+PASS B.14 링크 팝업 → 뒤로가기: 팝업만 닫힘 · depth 1 · 앱 유지 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.15-timer 타이머 탭 → 뒤로가기 = 일정 탭 복귀 (앱 유지) — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'timer', 'view': 'cards'}, {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'car
+PASS B.15-family 가족 탭 → 뒤로가기 = 일정 탭 복귀 (앱 유지) — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'family', 'view': 'cards'}, {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'ca
+PASS B.15-stand 대기화면 탭 → 뒤로가기 = 일정 탭 복귀 (앱 유지) — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'stand', 'view': 'cards'}, {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'car
+PASS B.16 대기화면 탭 뒤로가기 후 stand-black 해제 · 탭바 일정 활성
+PASS B.15-nag 잔소리 탭 → 뒤로가기 = 일정 탭 복귀 (앱 유지) — ({'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'nag', 'view': 'cards'}, {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards
+PASS B.17 잔소리 탭 + 부모 목소리 녹음 시트: layers 2(탭+모달) · depth 3 — {'depth': 3, 'skip': 0, 'layers': 2, 'rootExitAt': 0, 'modals': 1, 'tab': 'nag', 'view': 'cards'}
+PASS B.18 뒤로가기 1회 → 녹음 시트만 닫힘 · 잔소리 탭 유지 · depth 2 — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'nag', 'view': 'cards'}
+PASS B.19 잔소리 탭 + 보호자 잠금 게이트: layers 2 · depth 3 — {'depth': 3, 'skip': 0, 'layers': 2, 'rootExitAt': 0, 'modals': 1, 'tab': 'nag', 'view': 'cards'}
+PASS B.20 뒤로가기 1회 → 잠금 게이트만 닫힘 · 잔소리 탭 유지 — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'nag', 'view': 'cards'}
+PASS B.21 뒤로가기 2회 → 일정 탭 복귀 · depth 1 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.22 시간표 막대 보기 전환 → view bar · layers 1 · depth 2 — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'bar'}
+PASS B.23 막대 보기에서 뒤로가기 → 카드 목록 복귀 · 앱 유지 · depth 1 — ({'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}, '카드 목록으로 돌아왔어요')
+PASS B.24 막대 보기 + 편집 시트: layers 2 · depth 3 — {'depth': 3, 'skip': 0, 'layers': 2, 'rootExitAt': 0, 'modals': 1, 'tab': 'schedule', 'view': 'bar'}
+PASS B.25 뒤로가기 1회 → 편집 시트만 닫힘 · 시간표 막대 보기 유지 · depth 2 — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'bar'}
+PASS B.26 뒤로가기 2회 → 카드 목록 복귀 · depth 1 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.27 뒤로가기 3회(루트) → 종료되지 않고 “한 번 더 누르면 종료돼요” 토스트 · depth 1 재장착 — ({'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 1797908950779, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}, '한 번 더 누르면 종료돼요')
+PASS B.28 히스토리 depth 불변식(depth = layers + 1 · skip 0) · 콘솔 오류 0 — ({'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 1797908950779, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}, [])
+PASS B.29 2초 안 두 번째 뒤로가기 → 앱 밖으로 나감(이전 페이지/종료) — ('한 번 더 누르면 종료돼요', 'about:blank')
+PASS B.30 2초 지나면 종료 유효시간 해제(rootExitAt 0) · 여전히 앱 안 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS B.31 2초 뒤 다시 뒤로가기 → 또 “한 번 더 누르면 종료돼요” 안내(앱 유지) — ({'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 1797908957912, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}, '한 번 더 누르면 종료돼요')
+PASS B.32 콘솔 오류 0 (뒤로가기 그룹)
+
+== 35/35 PASS · console errors 0 ==
