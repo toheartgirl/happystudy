@@ -298,7 +298,7 @@
     if (!UNDO) return;
     var u = UNDO; UNDO = null;
     saveSched(u.mode, u.sched);
-    if (u.mode === S.mode) { renderTab(); }
+    if (u.mode === S.mode || S.tab === 'family') { renderTab(); }
     toast('되돌렸어요 · ' + u.label, null, null, 2600);
   }
   function undoToast(msg) { toast(msg, '되돌리기', doUndo, 6500); }
@@ -749,6 +749,23 @@
     next.start = newEnd;
     next.dur = nd;
     return moved;
+  }
+  /* ---------- 블록 삭제 후 뒤 일정 자동 당기기 ---------- */
+  // ripple 켜짐 + 삭제한 블록과 바로 뒷 블록이 맞닿아 있었으면(다음 블록이 뒤로 밀려 있던 상태 포함)
+  // 삭제한 길이(cur.dur)만큼 뒤 일정을 전부 위로 당겨 원래 시간대로 복구한다.
+  // 앞 블록 끝(없으면 00:00)보다 위로는 올리지 않아 겹침을 막고, 0 아래로는 내려가지 않는다.
+  function simulateDeletePull(sched, idx, ripple) {
+    var cur = sched[idx];
+    var out = sched.filter(function (b, i) { return i !== idx; }).map(function (b) { return Object.assign({}, b); });
+    if (!cur || !ripple) return { sched: out, pulled: 0 };
+    var next = sched[idx + 1];
+    if (!next) return { sched: out, pulled: 0 };
+    if (next.start - blockEnd(cur) > 0) return { sched: out, pulled: 0 };  // 원래 빈틈이 있으면 당기지 않음
+    var floor = idx > 0 ? blockEnd(sched[idx - 1]) : 0;
+    var pull = Math.min(cur.dur, Math.max(0, next.start - Math.max(0, floor)));
+    if (pull <= 0) return { sched: out, pulled: 0 };
+    for (var k = idx; k < out.length; k++) out[k].start = clamp(out[k].start - pull, 0, 1439);
+    return { sched: out, pulled: pull };
   }
   function simulateResize(sched, index, wantDur, ripple) {
     var out = sched.map(function (b) { return Object.assign({}, b); });
@@ -1210,6 +1227,8 @@
     if (ctx === 'parentRemote') srcSched = (FAM.mirror && FAM.mirror.scheds && FAM.mirror.scheds[mode]) ? FAM.mirror.scheds[mode].map(function (b) { return Object.assign({}, b); }) : [];
     else srcSched = getSched(mode);
     var isNew = !opts.blockId;
+    var isCopy = false;         // 편집 시트에서 [복사]를 누르면 이 시트가 '복사본 추가' 시트로 바뀐다
+    var copyRipple = false;     // 복사본 시트의 '뒤 일정 자동 밀기'는 항상 꺼진 상태로 시작
     var origIdx = -1;
     if (!isNew) { for (var i = 0; i < srcSched.length; i++) if (srcSched[i].id === opts.blockId) origIdx = i; }
     if (!isNew && origIdx < 0) { toast('블록을 찾지 못했어요'); return; }
@@ -1228,7 +1247,8 @@
     function render() {
       var tg = tagOf(form.tag);
       var html = '<div class="sheet-grip"></div>' +
-        '<h2 class="sheet-title">' + (isNew ? '＋ 블록 추가' : '일정 편집') + '</h2>' +
+        '<h2 class="sheet-title">' + (isCopy ? '복사본 추가' : (isNew ? '＋ 블록 추가' : '일정 편집')) + '</h2>' +
+        (isCopy ? '<p class="copy-note" id="copyNote">복사한 일정이에요 — 원하는 시간을 골라 저장하세요</p>' : '') +
         '<p class="sheet-sub">' + MODE_MAP[mode].emoji + ' ' + MODE_MAP[mode].name + ' 일과 · ' + (ctx === 'parentRemote' ? '바꾸면 아이 폰에 바로 반영돼요' : '카드를 탭해서 언제든 고칠 수 있어요') + '</p>' +
         '<label class="f-label" for="editTitle">무엇을 하나요?</label>' +
         '<input id="editTitle" class="f-input" type="text" maxlength="40" placeholder="예) 수학 개념·원리 탐구" value="' + esc(form.title) + '" autocomplete="off">' +
@@ -1251,15 +1271,14 @@
         '<input id="editLink" class="f-input f-sm" type="url" inputmode="url" placeholder="https://... (비워 두어도 돼요)" value="' + esc(form.link) + '">' +
         '<label class="f-label" for="editMemo">메모 (선택)</label>' +
         '<input id="editMemo" class="f-input" type="text" maxlength="90" placeholder="예) 3분 고민해도 막히면 별표만 치고 넘어가기" value="' + esc(form.memo) + '">' +
-        '<label class="ripple-row"><input type="checkbox" id="editRipple" ' + (settings.ripple ? 'checked' : '') + '><span class="ripple-txt"><b>뒤 일정 자동 밀기</b><small>시간이 늘어나 다음 블록과 겹치면 뒤 일정을 함께 밀어요</small></span></label>' +
+        '<label class="ripple-row"><input type="checkbox" id="editRipple" ' + ((isCopy ? copyRipple : settings.ripple) ? 'checked' : '') + '><span class="ripple-txt"><b>뒤 일정 자동 밀기</b><small>시간이 늘어나 다음 블록과 겹치면 뒤 일정을 함께 밀어요</small></span></label>' +
         '<div class="edit-err" id="editErr">' + esc(errMsg) + '</div>' +
         '<div class="sheet-actions">' +
           '<button type="button" class="btn btn-ghost" data-mclose="1">취소</button>' +
-          (isNew ? '' : '<button type="button" class="btn btn-soft" id="editCopy" aria-label="이 블록을 바로 뒤에 복사">복사</button>') +
-          (isNew ? '' : '<button type="button" class="btn btn-danger-soft" id="editDelete">삭제</button>') +
+          (isNew || isCopy ? '' : '<button type="button" class="btn btn-soft" id="editCopy" aria-label="복사본 추가 시트 열기">복사</button>') +
+          (isNew || isCopy ? '' : '<button type="button" class="btn btn-danger-soft" id="editDelete">삭제</button>') +
           '<button type="button" class="btn btn-primary" id="editSave">저장</button>' +
-        '</div>' +
-        (isNew ? '' : '');
+        '</div>';
       return html;
     }
     function paint() { refreshModal(); }
@@ -1298,7 +1317,10 @@
           form.link = linkInp.value; $$('#linkPicks .link-pick', root).forEach(function (b) { b.classList.toggle('active', b.dataset.linkpick === form.link); });
         });
         var memoInp = $('#editMemo', root); if (memoInp) memoInp.addEventListener('input', function () { form.memo = memoInp.value; });
-        var rip = $('#editRipple', root); if (rip) rip.addEventListener('change', function () { settings.ripple = rip.checked; saveSettings(); });
+        var rip = $('#editRipple', root); if (rip) rip.addEventListener('change', function () {
+          if (isCopy) { copyRipple = rip.checked; return; }  // 복사본 시트의 체크는 이번 저장에만 적용(전역 설정은 유지)
+          settings.ripple = rip.checked; saveSettings();
+        });
         var saveBtn = $('#editSave', root);
         if (saveBtn) saveBtn.addEventListener('click', function () {
           var t = ($('#editTitle', root).value || '').trim();
@@ -1310,13 +1332,17 @@
           form.title = t; form.start = st; form.link = link;
           form.memo = ($('#editMemo', root).value || '').trim();
           var newSched = srcSched.map(function (b) { return Object.assign({}, b); });
-          var ripple = $('#editRipple', root).checked; settings.ripple = ripple; saveSettings();
+          var ripple = $('#editRipple', root).checked;
+          if (!isCopy) { settings.ripple = ripple; saveSettings(); }
           var idx = isNew ? -1 : origIdx;
-          if (isNew) {
-            // 시작 시간 순서에 맞게 끼워 넣기
+          if (isNew || isCopy) {
+            // 시작 시간 순서에 맞게 끼워 넣기 (복사본은 같은 시각에 시작하는 블록보다 앞에 넣어 바로 뒤 삽입)
             var ins = newSched.length;
-            for (var k = 0; k < newSched.length; k++) { if (newSched[k].start > form.start) { ins = k; break; } }
+            for (var k = 0; k < newSched.length; k++) {
+              if (isCopy ? (newSched[k].start >= form.start) : (newSched[k].start > form.start)) { ins = k; break; }
+            }
             var nb = Object.assign({}, form);
+            if (isCopy) nb.id = uid('copy');
             newSched.splice(ins, 0, nb);
             idx = ins;
             var nxt = newSched[idx + 1];
@@ -1337,7 +1363,7 @@
             }
           }
           popModal();
-          commitSchedule(mode, newSched, isNew ? '블록을 추가했어요' : '일정을 고쳤어요', ctx);
+          commitSchedule(mode, newSched, isCopy ? '블록을 복사했어요' : (isNew ? '블록을 추가했어요' : '일정을 고쳤어요'), ctx);
         });
         var copyBtn = $('#editCopy', root);
         if (copyBtn) copyBtn.addEventListener('click', function () {
@@ -1349,35 +1375,24 @@
           if (link) { if (!/^https?:\/\//i.test(link)) link = 'https://' + link; if (!/^https?:\/\/[^\s]+$/i.test(link)) { $('#editErr', root).textContent = '링크 주소를 다시 확인해 주세요'; return; } }
           form.title = t; form.start = st; form.link = link;
           form.memo = ($('#editMemo', root).value || '').trim();
-          var ripple = $('#editRipple', root).checked; settings.ripple = ripple; saveSettings();
-          var newSched = srcSched.map(function (b) { return Object.assign({}, b); });
-          var cur = Object.assign({}, newSched[origIdx], form);
-          newSched[origIdx] = cur;
-          // 바로 뒤(blockEnd(cur)) 시각에 제목·길이·태그·링크·메모를 그대로 복제한다. 24:00을 넘으면 시작을 당겨 끝을 24:00에 맞춘다.
+          // 바로 꽂아 넣지 않고 원본은 그대로 둔 채, 지금 내용이 채워진 '복사본 추가' 시트를 연다.
+          var cur = Object.assign({}, srcSched[origIdx], form);
           var cstart = blockEnd(cur);
-          if (cstart + cur.dur > 1440) cstart = Math.max(0, 1440 - cur.dur);
+          if (cstart + cur.dur > 1440) cstart = Math.max(0, 1440 - cur.dur);  // 24:00을 넘으면 끝을 24:00에 맞춤
           cstart = clamp(cstart, 0, 1439);
-          var cp = { id: uid('copy'), start: cstart, dur: cur.dur, title: cur.title, tag: cur.tag, link: cur.link || '', memo: cur.memo || '' };
-          var ins = origIdx + 1;
-          if (cstart < cur.start) { ins = 0; while (ins < newSched.length && newSched[ins].start <= cstart) ins++; }
-          newSched.splice(ins, 0, cp);
-          if (ripple) {
-            for (var qc = ins + 1; qc < newSched.length; qc++) {
-              var prevE = blockEnd(newSched[qc - 1]);
-              if (newSched[qc].start < prevE) {
-                var ovc = prevE - newSched[qc].start;
-                for (var qc2 = qc; qc2 < newSched.length; qc2++) newSched[qc2].start = clamp(newSched[qc2].start + ovc, 0, 1439);
-              }
-            }
-          }
-          popModal();
-          commitSchedule(mode, newSched, '블록을 복사했어요', ctx);
+          isCopy = true;
+          copyRipple = false;
+          errMsg = '';
+          form = { id: uid('copy'), start: cstart, dur: cur.dur, title: cur.title, tag: cur.tag, link: cur.link || '', memo: cur.memo || '' };
+          refreshModal();
         });
         var delBtn = $('#editDelete', root);
         if (delBtn) delBtn.addEventListener('click', function () {
-          var newSched = srcSched.filter(function (b, i) { return i !== origIdx; });
+          var ripple = $('#editRipple', root).checked;
+          settings.ripple = ripple; saveSettings();
+          var res = simulateDeletePull(srcSched, origIdx, ripple);
           popModal();
-          commitSchedule(mode, newSched, '블록을 삭제했어요', ctx);
+          commitSchedule(mode, res.sched, res.pulled > 0 ? ('블록을 지우고 뒤 일정을 ' + res.pulled + '분 당겼어요') : '블록을 삭제했어요', ctx);
         });
         syncAll();
       }
@@ -1389,14 +1404,14 @@
       if (FAM.mirror && FAM.mirror.scheds) FAM.mirror.scheds[mode] = newSched;
       famSend({ t: 'edit', mode: mode, sched: newSched });
       renderTab();
-      toast('아이 폰에 바로 보냈어요 ✓', null, null, 2600);
+      toast(label + ' · 아이 폰에 바로 보냈어요 ✓', null, null, 2600);
       return;
     }
     pushUndo(label, mode, scheduleSnapshotForUndo(mode));
     saveSched(mode, newSched);
     if (ctx === 'parentLocal') {
       renderTab();
-      toast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요', null, null, 2800);
+      undoToast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요');
       return;
     }
     renderTab();
@@ -2783,7 +2798,7 @@
   }
 
   window.HB = {
-    version: '2.0', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.1', data: D, S: S, FAM: FAM, UI: UI,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
     buildSnap: buildSnap, currentInfo: currentInfo, computeTimer: computeTimer, timerCmd: timerCmd,
