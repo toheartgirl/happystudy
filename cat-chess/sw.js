@@ -1,5 +1,6 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/
+   v52: 매니페스트에 maskable 아이콘 추가(192·512, 안전 여백 70% 패딩으로 안드로이드 적응형 아이콘 잘림 방지) — 둥근 모서리·원형 마스크에서도 냥이 얼굴·왕관·기물 4개가 안전 영역 안에 들어온다. 앱 코드는 v51 그대로.
    v51: 배움 교실·명국 해설·공부대전 UI 고도화 — 타이포 위계·대비 4.5:1+·터치 44px+,
    틀렸을 때 '핵심 한 줄 원리'·정답 뒤 '왜 이 수가 정답일까요?' 해설 카드, 조사·해설 정정,
    중복이던 P302를 새 비숍 스큐어 문제로 교체, 공부대전 냥코치 문장 조사 정리.
@@ -22,7 +23,7 @@
    구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
    정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v51';
+const CACHE = 'cat-chess-v52';
 const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
@@ -31,6 +32,8 @@ const PRECACHE = [
   BASE + 'audio/bgm.mp3',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
+  BASE + 'icons/icon-maskable-192.png',
+  BASE + 'icons/icon-maskable-512.png',
   BASE + 'title/munji-face.webp',
   BASE + 'title/munji-royal.webp',
   BASE + 'title/title-heavy.ttf',
