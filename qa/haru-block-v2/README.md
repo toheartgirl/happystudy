@@ -99,3 +99,10 @@
 - `v2-20-back-root-toast.png` — 루트 뒤로가기 `한 번 더 누르면 종료돼요`
 - `v2-21-back-nested-gate.png` — 메뉴 시트 위 보호자 잠금(뒤로가기 1회=게이트만 닫힘)
 - `v2-22-back-bar-to-cards.png` — 막대 보기 뒤로가기 → 카드 목록
+
+## 배포 · 라이브 검증 (2026-12-22)
+- 커밋 **`d121e5f`** (`toheartgirl <367353236+toheartgirl@users.noreply.github.com>`, `toheartgirl/happystudy` `main` 푸시 완료).
+- **라이브 해시**: 배포 파일 11종 전부 로컬 = 라이브 일치 (index.html `57da145c…` · app.js `c9447399…` · sw.js `da925892…` · phrases.js `26380731…` · manifest `695950c5…` · peerjs `ad5d8870…` · 아이콘 3종 · 폰트 2종).
+- **`live_check.py` 26/26 PASS**: 라이브 페이지 HB.version 2.0 · 막대 손잡이 3종/힌트 · 편집 시트 복사 → 09:05 복제(새 id `copy…`, 개념 +40분) + Undo · 뒤로가기(막대→카드, 타이머→일정, 루트 토스트 “한 번 더 누르면 종료돼요”) · 타이머·잔소리 스모크 · **SW `haru-block-v2` 등록 & 옛 `haru-block-v1` 캐시 삭제** · 콘솔 오류 0. 스크린샷 `shots/live-01-schedule.png`, `live-02-bar-v2.png`, `live-03-copied.png`, `live-04-back-toast.png`.
+- **피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` 동기화**: `mini-apps/haru-block/`에 v2 파일 복사 후 `mini-app update` → `code: updated` (page + 9 files: app.js·phrases.js·sw.js·vendor/peerjs.min.js·fonts 2·icons 3; `manifest.webmanifest`는 형식 정책상 제외 — v1과 동일). 다시 `mini-app pull` 한 페이지 sha256 `57da145c…` = 원본과 일치 확인. 새 seen: `pjxZp41kyTWm98uUfIB6yD9eZRE-V3kcXge5iN2E2wIY`.
+
