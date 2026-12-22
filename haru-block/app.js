@@ -394,20 +394,38 @@
     var mathTotal = mathBlocks.reduce(function (s, b) { return s + b.dur; }, 0);
     var mathDone = mathBlocks.filter(function (b) { return !!log[b.id]; }).length;
     var studyTotal = sched.reduce(function (s, b) { return s + (isStudy(b) ? b.dur : 0); }, 0);
+    var restTotal = sched.reduce(function (s, b) { return s + ((!isStudy(b) && b.dur < 300) ? b.dur : 0); }, 0);
+    var awakeTotal = studyTotal + restTotal;
+    var studyPct = awakeTotal ? Math.round(studyTotal / awakeTotal * 100) : 0;
+    var restPct = awakeTotal ? 100 - studyPct : 0;
     var segs = mathBlocks.map(function (b) {
       var col = tagOf(b.tag).color;
-      return '<div class="math-seg' + (log[b.id] ? ' done' : '') + '" style="flex:' + b.dur + ' 1 0;background:' + (log[b.id] ? col : col + '3D') + '" title="' + esc(b.title) + '"></div>';
+      return '<div class="math-seg' + (log[b.id] ? ' done' : '') + '" style="flex:' + b.dur + ' 1 0;--sc:' + col + '" title="' + esc(b.title) + ' ' + b.dur + '분' + (log[b.id] ? ' 완료' : '') + '"></div>';
     }).join('');
+    var mixHTML = awakeTotal > 0 ? (
+      '<div class="day-mix" id="dayMix">' +
+        '<div class="day-mix-head"><span>오늘 일과 비율</span><span id="dayMixTotal">깨어 있는 시간 ' + fmtDur(awakeTotal) + '</span></div>' +
+        '<div class="day-mix-bar" id="dayMixBar" role="img" aria-label="공부 ' + studyPct + '%, 휴식·생활 ' + restPct + '%">' +
+          (studyTotal ? '<i class="dm-study" style="flex:' + studyTotal + ' 1 0"></i>' : '') +
+          (restTotal ? '<i class="dm-rest" style="flex:' + restTotal + ' 1 0"></i>' : '') +
+        '</div>' +
+        '<div class="day-mix-legend">' +
+          '<span><i class="dm-dot study"></i>공부 <b>' + fmtDur(studyTotal) + '</b><em>' + studyPct + '%</em></span>' +
+          '<span><i class="dm-dot rest"></i>휴식·생활 <b>' + fmtDur(restTotal) + '</b><em>' + restPct + '%</em></span>' +
+        '</div>' +
+      '</div>'
+    ) : '';
 
     panel.innerHTML =
       '<div class="sched-wrap">' +
         '<div class="hero" id="heroCard" role="button" tabindex="0" aria-label="지금 할 일 — 타이머 열기"></div>' +
         '<section class="card mathcard" id="mathCard">' +
           '<div class="math-top">' +
-            '<div class="math-title"><span class="math-ico">📐</span><div><div class="math-label">오늘 수학 집중</div><div class="math-total" id="mathTotal">' + (mathTotal ? fmtDur(mathTotal) : '0분') + '</div></div></div>' +
+            '<div class="math-title"><span class="math-ico">📐</span><div><div class="math-label">오늘 수학 집중</div><div class="math-total-line"><div class="math-total" id="mathTotal">' + (mathTotal ? fmtDur(mathTotal) : '0분') + '</div>' + (mathBlocks.length ? '<span class="math-count-pill" id="mathCountPill">' + mathDone + ' / ' + mathBlocks.length + ' 블록 완료</span>' : '') + '</div></div></div>' +
             '<div class="math-actions"><button class="btn btn-soft btn-sm" id="presetBtn">🔥 추천 일과</button><button class="btn btn-ghost btn-sm" id="menuBtn">⋯ 정리</button></div>' +
           '</div>' +
-          '<div class="math-bar" id="mathBar">' + (segs || '<div class="math-seg" style="flex:1;background:var(--line)"></div>') + '</div>' +
+          '<div class="math-bar" id="mathBar" role="img" aria-label="수학 블록 ' + mathBlocks.length + '개 진행">' + (segs || '<div class="math-seg" style="flex:1;--sc:var(--line)"></div>') + '</div>' +
+          mixHTML +
           '<div class="math-foot"><span id="mathFoot">수학 ' + mathBlocks.length + '블록 · ' + mathDone + '블록 완료</span><span>공부 블록 합계 ' + fmtDur(studyTotal) + '</span></div>' +
         '</section>' +
         '<div class="view-row">' +
@@ -432,6 +450,7 @@
     var html = '';
     for (var i = 0; i < sched.length; i++) {
       var b = sched[i], tg = tagOf(b.tag), done = log[b.id], active = coversNow(b, nm);
+      var prog = active ? Math.round(blockProgress(b, nm).elapsed / Math.max(1, b.dur) * 100) : 0;
       if (i > 0) {
         var gap = b.start - blockEnd(sched[i - 1]);
         if (gap >= 5) html += '<div class="gap-chip"><span>☕ 여유 ' + fmtDur(gap) + ' · ' + fmtEnd(blockEnd(sched[i - 1])) + '–' + fmtHM(b.start) + '</span></div>';
@@ -451,6 +470,7 @@
           '</div>' +
         '</div>' +
         '<button class="drag-handle" data-act="drag" aria-label="순서 바꾸기 손잡이 — 위아래로 끌어요"><span>⠿</span></button>' +
+        (active ? '<span class="card-prog" aria-hidden="true"><i style="width:' + prog + '%"></i></span>' : '') +
       '</article>';
     }
     return html;
@@ -519,8 +539,11 @@
     }).join('') + '</div>';
     sched.forEach(function (b) {
       var tg = tagOf(b.tag), pos = L.blocks[b.id]; if (!pos) return;
-      html += '<div class="tl-block' + (log[b.id] ? ' done' : '') + '" data-id="' + esc(b.id) + '" style="top:' + Math.round(pos.top) + 'px;height:' + Math.round(pos.height) + 'px;--tc:' + tg.color + '">' +
-        '<button type="button" class="tl-top-handle" aria-label="시작 시간 당기기 손잡이 — 위아래로 끌어요"><span>▲ 시작</span></button>' +
+      var active = coversNow(b, nm);
+      var prog = active ? Math.round(blockProgress(b, nm).elapsed / Math.max(1, b.dur) * 100) : 0;
+      var bcls = 'tl-block' + (log[b.id] ? ' done' : '') + (active ? ' now' : '') + (pos.height <= 100 ? ' short' : '') + (b.title.length >= 15 ? ' long-title' : '');
+      html += '<div class="' + bcls + '" data-id="' + esc(b.id) + '" style="top:' + Math.round(pos.top) + 'px;height:' + Math.round(pos.height) + 'px;--tc:' + tg.color + (active ? ';--prog:' + prog + '%' : '') + '">' +
+        '<button type="button" class="tl-top-handle" aria-label="시작 시간 당기기 손잡이 — 위아래로 끌어요"><span>▲ 시작</span>' + (active ? '<em class="tl-now-tag">지금 ' + prog + '%</em>' : '') + '</button>' +
         '<div class="tl-info" data-act="edit" role="button" tabindex="0">' +
           '<span class="tl-title">' + (log[b.id] ? '✓ ' : '') + esc(b.title) + '</span>' +
           '<span class="tl-line2">' + blockLine2(b) + '</span>' +
@@ -530,16 +553,16 @@
       '</div>';
     });
     if (nm >= range.start && nm <= range.end) {
-      html += '<div class="now-line" id="nowLine" style="top:' + Math.round(L.Y(nm)) + 'px"><span>지금 ' + fmtHM(nm) + '</span></div>';
+      html += '<div class="now-line" id="nowLine" title="현재 시각 ' + fmtHM(nm) + '" style="top:' + Math.round(L.Y(nm)) + 'px"><span>' + fmtHM(nm) + '</span></div>';
     } else {
-      html += '<div class="now-line" id="nowLine" hidden style="top:0"><span>지금 ' + fmtHM(nm) + '</span></div>';
+      html += '<div class="now-line" id="nowLine" hidden style="top:0"><span>' + fmtHM(nm) + '</span></div>';
     }
     html += '</div>';
     return html;
   }
   function blockLine2(b) {
     var tg = tagOf(b.tag), e = blockEnd(b);
-    return '<i class="tl-tag">' + tg.emoji + ' ' + esc(b.tag) + '</i> · ' + fmtHM(b.start) + '–' + fmtEnd(e) + (e > 1440 ? ' 다음 날' : '') + ' · ' + fmtDur(b.dur);
+    return '<i class="tl-tag">' + tg.emoji + ' ' + esc(b.tag) + '</i> · ' + fmtHM(b.start) + '–' + fmtEnd(e) + (e > 1440 ? '⁺¹' : '') + ' · ' + fmtDur(b.dur);
   }
   function initBarScroll() {
     var line = $('#nowLine');
@@ -1343,6 +1366,7 @@
       var dt = $('#editDurTxt'); if (dt) dt.textContent = fmtDur(form.dur);
       var ee = $('#editEnd'); if (ee) {
         var e = blockEnd(form);
+        ee.style.setProperty('--tc', tagOf(form.tag).color);
         ee.innerHTML = '<b>' + fmtHM(form.start) + ' – ' + fmtHM(e) + (e >= 1440 ? ' (다음 날)' : '') + '</b> · ' + fmtDur(form.dur) + ' 블록';
       }
       $$('#durChips [data-dur]').forEach(function (b) { b.classList.toggle('active', +b.dataset.dur === form.dur); });
@@ -1883,6 +1907,7 @@
             '<circle class="tt-track" cx="120" cy="120" r="104"/>' +
             '<path class="tt-wedge" id="ttWedge" d="' + ttWedgePath(f) + '"/>' +
             '<g class="tt-ticks">' + tickMarks() + '</g>' +
+            '<circle class="tt-inner" cx="120" cy="120" r="82"/>' +
             '<circle class="tt-rim" cx="120" cy="120" r="104" fill="none"/>' +
           '</svg>' +
           '<div class="tt-center"><div class="tt-time' + (fmtLeft(rem).length > 5 ? ' long' : '') + '" id="timerTime">' + fmtLeft(rem) + '</div><div class="tt-label" id="timerState">' + (t.running ? '집중하는 중…' : (rem <= 0 ? '시간 종료!' : '준비됐어요')) + '</div></div>' +
@@ -2887,7 +2912,7 @@
   }
 
   window.HB = {
-    version: '2.2', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.3', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
