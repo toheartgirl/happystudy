@@ -12,6 +12,9 @@
 | 매니페스트 `elementary/manifest.webmanifest` | 1,206 B (변경 없음) |
 | 미니앱 `mini-apps/grade2-study/index.html` | 8,303,924 B · sha256 `febb3ab4c963dab053028f3427d5a42849b1844cb4c2046bc55fda4da04c16be` |
 | 수정 전 백업 | `work/backup/20261223-elementary-v23/` (elementary-pwa · miniapp-source · src · build.py · README) / `work/elementary-study/backup-20261223-v23-pre/` |
+| git 커밋 (`toheartgirl/happystudy` main) | 버전 `4252f73` (build) · QA `aae6660` (author/committer `toheartgirl <367353236+toheartgirl@users.noreply.github.com>`) |
+| 라이브 확인 | `https://toheartgirl.github.io/happystudy/elementary/index.html` 8,304,761 B · sha256 `b977822d…` = 로컬 · 라이브 `sw.js` `elementary-v23` · 공개 페이지 `__EL_TEST__` 꺼짐 · SW 제어 on · 시작 카드 12개 · 콘솔 오류 0 · 라이브 브라우저에서 문제은행 10,187/x18 힌트 7,675/짧은 해설 0 · 수학 오답 피드백에서 `‘팔천이백육십구’예요` + 원리·한 줄 팁 표시 · 넘침 0 (`shots/v23-live-home.png` · `v23-live-board.png` · `v23-live-quiz-feedback.png`) |
+| 피클 미니앱 `caacbb9b-8e39-4f51-ba99-f82308e20eed` | `mini-app update` 완료 · `pull` 재확인 sha256 `febb3ab4…` = 로컬 · 저장값 14개 유지 · 새 seen `pyqy7m445T1G6mfgjCOIO7Vf4WyLlt0Zovu8nHHKABF8` |
 
 ## 1) 문제·정답·해설·그림 정합성 감사에서 찾아 고친 것
 
