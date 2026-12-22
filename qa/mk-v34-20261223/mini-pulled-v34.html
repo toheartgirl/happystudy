@@ -16172,7 +16172,12 @@ const STUDY = [
       c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
       c.beginPath(); c.moveTo(PDF_ML, PDF_H - 82); c.lineTo(PDF_W - PDF_MR, PDF_H - 82); c.stroke();
       c.fillStyle = '#7A849B'; c.font = '500 19px ' + PDF_FONT; c.textAlign = 'left';
-      c.fillText('중학 국어 · 언어영역 — 오답·핵심 개념 복습지', PDF_ML, PDF_H - 46);
+      if(st.closingMsg){
+        c.font = '600 19px ' + PDF_FONT; c.textAlign = 'center';
+        c.fillText(st.closingMsg, PDF_W / 2, PDF_H - 46);
+      } else {
+        c.fillText('중학 국어 · 언어영역 — 오답·핵심 개념 복습지', PDF_ML, PDF_H - 46);
+      }
       c.textAlign = 'right'; c.fillText('p. ' + st.pageNo, PDF_W - PDF_MR, PDF_H - 46);
       c.restore();
       var dataUrl = st.cv.toDataURL('image/jpeg', 0.84);
@@ -16429,11 +16434,13 @@ const STUDY = [
         drawPlainFlow(st, parts.join('   |   '), {x:cx, maxW:cw, size:21, lineH:34, weight:500, color:'#42598C'});
       }
       st.y += 10;
-      pdfNeed(st, 30);
-      c = st.ctx;
-      c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(PDF_ML, st.y); c.lineTo(PDF_W - PDF_MR, st.y); c.stroke();
-      st.y += 24;
+      /* v34: 쪽 아래에 자리가 없으면 구분선 하나 때문에 빈 쪽을 새로 열지 않는다 */
+      if(st.y + 30 <= PDF_BOTTOM){
+        c = st.ctx;
+        c.strokeStyle = '#E2E7F0'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(PDF_ML, st.y); c.lineTo(PDF_W - PDF_MR, st.y); c.stroke();
+        st.y += 24;
+      }
     }
     function buildReviewPages(opts){
       var st = pdfState();
@@ -16480,12 +16487,17 @@ const STUDY = [
       pdfNewPage(st);
       drawBand(st, 'PART 2 · 정답과 선지별 해설', items.length + '문항');
       items.forEach(function(q, idx){ drawSolutionPdf(st, q, idx + 1); });
-      pdfNeed(st, 60);
-      c = st.ctx;
-      c.font = '600 21px ' + PDF_FONT; c.fillStyle = '#7A849B'; c.textAlign = 'center';
-      c.fillText('— 복습지를 마칩니다. 틀린 문항을 다시 풀어 오답 노트를 비워 보세요. —', PDF_W / 2, st.y + 20);
-      c.textAlign = 'left';
-      st.y += 40;
+      /* v34: 마무리 문장 때문에 내용 없는 새 쪽이 생기지 않게, 자리가 없으면 마지막 쪽 꼬리말 자리에 넣는다 */
+      var closingMsg = '— 복습지를 마칩니다. 틀린 문항을 다시 풀어 오답 노트를 비워 보세요. —';
+      if(st.y + 60 <= PDF_BOTTOM){
+        c = st.ctx;
+        c.font = '600 21px ' + PDF_FONT; c.fillStyle = '#7A849B'; c.textAlign = 'center';
+        c.fillText(closingMsg, PDF_W / 2, st.y + 20);
+        c.textAlign = 'left';
+        st.y += 40;
+      } else {
+        st.closingMsg = closingMsg;
+      }
       pdfFinishPage(st);
       return st.pages;
     }
