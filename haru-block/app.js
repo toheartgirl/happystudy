@@ -193,12 +193,13 @@
   var modalStack = [];
   function paintModal() {
     var root = $('#modalRoot');
-    if (!modalStack.length) { root.classList.remove('open'); root.innerHTML = ''; document.body.classList.remove('modal-open'); return; }
+    if (!modalStack.length) { root.classList.remove('open'); root.innerHTML = ''; document.body.classList.remove('modal-open'); navSync(); return; }
     var top = modalStack[modalStack.length - 1];
     root.classList.add('open'); document.body.classList.add('modal-open');
     root.innerHTML = '<div class="sheet-backdrop" data-mclose="1"></div>' +
       '<div class="sheet ' + (top.cls || '') + '" role="dialog" aria-modal="true">' + top.html() + '</div>';
     if (top.bind) top.bind(root);
+    navSync();
   }
   function pushModal(obj) { modalStack.push(obj); paintModal(); }
   function popModal() { var m = modalStack.pop(); if (m && m.onClose) { try { m.onClose(); } catch (e) {} } paintModal(); }
@@ -208,6 +209,85 @@
   }
   function refreshModal() { paintModal(); }
   function isModalOpen(id) { return modalStack.some(function (m) { return m.id === id; }); }
+
+  /* ───────────────────────── 폰 뒤로가기 (안드로이드 시스템 back) ─────────────────────────
+     화면 겹마다(열린 모달·바텀시트 1개씩, 일정 외 탭 1, 시간표 막대 보기 1) history 항목을 하나씩 쌓고,
+     popstate(뒤로가기)가 오면 맨 위 겹 하나만 닫는다.
+       · 모달·시트가 여러 개 겹쳐 있으면 맨 위 것부터 하나씩 닫힘
+       · 모달이 없고 탭이 타이머·잔소리·가족·대기화면이면 → 일정 탭
+       · 일정 탭 + 시간표 막대 보기이면 → 카드 목록 보기
+       · 루트(일정 · 카드 목록): 한 번 누르면 “한 번 더 누르면 종료돼요” 안내 후 2초 안에 다시 누를 때만 앱을 벗어난다
+     프로그램으로 모달을 닫거나 탭을 바꿀 때는 navDrop → history.go(-n) + navSkip 으로 popstate 를 무시한다. */
+  var NAV_MAX = 12;
+  var navDepth = 0, navSkip = 0, navBusy = false, rootExitAt = 0, navRootTimer = 0;
+  try {
+    var navSt = history.state;
+    if (navSt && typeof navSt.hbNav === 'number' && navSt.hbNav > 0 && navSt.hbNav <= NAV_MAX) navDepth = navSt.hbNav;
+  } catch (e) {}
+  function navLayers() {
+    var n = modalStack.length;
+    if (S.tab !== 'schedule') n += 1;
+    else if (S.view === 'bar') n += 1;
+    return n;
+  }
+  function navPush() {
+    if (navDepth >= NAV_MAX) return;
+    navDepth += 1;
+    try { history.pushState({ hbNav: navDepth }, ''); } catch (e) {}
+  }
+  function navDrop(n) {
+    n = Math.min(n || 1, navDepth);
+    if (n <= 0) return;
+    navDepth -= n; navSkip += 1;
+    try { history.go(-n); } catch (e) { navSkip = Math.max(0, navSkip - 1); }
+  }
+  function navSyncNow() {
+    var want = Math.min(navLayers() + 1, NAV_MAX);  // +1 = 루트 보호 센티넬
+    if (want > navDepth) { while (navDepth < want) navPush(); }
+    else if (want < navDepth) navDrop(navDepth - want);
+  }
+  function navSync() {
+    if (navBusy) return; navBusy = true;
+    var run = function () { navBusy = false; try { navSyncNow(); } catch (e) {} };
+    if (window.Promise) Promise.resolve().then(run); else setTimeout(run, 0);
+  }
+  function navCloseTop() {
+    if (modalStack.length) { popModal(); return true; }
+    if (S.tab !== 'schedule') { switchTab('schedule'); return true; }
+    if (S.view === 'bar') {
+      S.view = 'cards'; saveUI(); renderSchedule(); navSync();
+      toast('카드 목록으로 돌아왔어요', null, null, 1600);
+      return true;
+    }
+    return false;
+  }
+  function navRootBack() {
+    var now = Date.now();
+    if (rootExitAt && now <= rootExitAt) {
+      rootExitAt = 0;
+      clearTimeout(navRootTimer);
+      // 두 번째 뒤로가기: 앱 밖으로. 브라우저 탭이면 이전 페이지로 나가고,
+      // 설치 PWA 에서 더 이전 항목이 없으면 history.back() 이 아무 일도 하지 않아 루트에 그대로 머문다.
+      try { history.back(); } catch (e) {}
+      return;
+    }
+    rootExitAt = now + 2000;
+    navPush();  // 루트 보호 센티넬을 다시 밀어 둔다
+    toast('한 번 더 누르면 종료돼요', null, null, 2000);
+    clearTimeout(navRootTimer);
+    navRootTimer = setTimeout(function () { rootExitAt = 0; }, 2100);
+  }
+  window.addEventListener('popstate', function () {
+    if (navSkip > 0) { navSkip -= 1; return; }
+    if (navDepth > 0) navDepth -= 1;
+    if (navLayers() > 0) {
+      navCloseTop();   // 겹 하나만 닫힘 (히스토리 조작 없음 → 남은 깊이 그대로)
+      navSyncNow();
+    } else {
+      navRootBack();
+    }
+  });
+  navSync();
 
   /* ───────────────────────── 실행 취소(Undo) ───────────────────────── */
   var UNDO = null;
@@ -265,6 +345,7 @@
     window.scrollTo(0, 0);
     if (tab === 'schedule' && S.view === 'bar') setTimeout(initBarScroll, 30);
     if (tab === 'stand') tryWakeLockIfWanted();
+    navSync();
   }
   function renderTab() {
     var map = { schedule: '#panel-schedule', timer: '#panel-timer', nag: '#panel-nag', family: '#panel-family', stand: '#panel-stand' };
@@ -355,9 +436,14 @@
   /* ---------- 시간표 막대 보기 ---------- */
   var BAR_PX = 1.5, BAR_MINH = 92;
   function computeRange(sched) {
-    var minStart = 1440;
-    sched.forEach(function (b) { if (b.start < minStart) minStart = b.start; });
-    return (minStart < 360) ? { start: 0, end: 1440 } : { start: 360, end: 1320 };
+    var minStart = 1440, maxStart = 0;
+    sched.forEach(function (b) {
+      if (b.start < minStart) minStart = b.start;
+      if (b.start > maxStart) maxStart = b.start;
+    });
+    if (minStart < 360) return { start: 0, end: 1440 };
+    if (maxStart > 1320) return { start: 360, end: 1440 };
+    return { start: 360, end: 1320 };
   }
   function computeLayout(sched, range) {
     var t = range.start, y = 0, pieces = [], blocks = {}, lastLabelY = -99, labels = [];
@@ -389,27 +475,28 @@
       var yy = Y(hh);
       if (yy - lastLabelY >= 20 || hh === range.start) { labels.push({ min: hh, y: yy }); lastLabelY = yy; }
     }
-    return { total: y, blocks: blocks, Y: Y, labels: labels };
+    return { total: y, blocks: blocks, Y: Y, labels: labels, pieces: pieces };
   }
   function barHTML(sched, log) {
     if (!sched.length) return '<div class="empty card"><div class="empty-emoji">🧩</div><b>아직 블록이 없어요</b><p>‘추천 일과’를 불러오면 시간표 막대가 그려져요.</p></div>';
     var range = computeRange(sched), L = computeLayout(sched, range), nm = nowMins(), done = null;
     var html = '<div class="bar-head"><span class="range-chip">' + fmtHM(range.start) + ' – ' + fmtEnd(range.end) + '</span>' +
       '<button class="ripple-chip' + (settings.ripple ? ' on' : '') + '" id="rippleToggle" aria-pressed="' + settings.ripple + '">뒤 일정 밀기 ' + (settings.ripple ? '켜짐' : '꺼짐') + '</button>' +
-      '<span class="bar-hint">⇕ 길이 손잡이를 위아래로!</span></div>' +
+      '<span class="bar-hint">▲ 시작 · ⠿ 이동 · ⇕ 길이</span></div>' +
       '<div class="tl" id="tl" style="height:' + Math.round(L.total) + 'px">';
     html += '<div class="tl-hours" id="tlHours">' + L.labels.map(function (l) {
       return '<span class="tl-hour" data-min="' + l.min + '" style="top:' + Math.round(l.y) + 'px">' + fmtEnd(l.min) + '</span>';
     }).join('') + '</div>';
     sched.forEach(function (b) {
       var tg = tagOf(b.tag), pos = L.blocks[b.id]; if (!pos) return;
-      var over = blockEnd(b) > 1440;
       html += '<div class="tl-block' + (log[b.id] ? ' done' : '') + '" data-id="' + esc(b.id) + '" style="top:' + Math.round(pos.top) + 'px;height:' + Math.round(pos.height) + 'px;--tc:' + tg.color + '">' +
+        '<button type="button" class="tl-top-handle" aria-label="시작 시간 당기기 손잡이 — 위아래로 끌어요"><span>▲ 시작</span></button>' +
         '<div class="tl-info" data-act="edit" role="button" tabindex="0">' +
           '<span class="tl-title">' + (log[b.id] ? '✓ ' : '') + esc(b.title) + '</span>' +
-          '<span class="tl-line2"><i class="tl-tag">' + tg.emoji + ' ' + esc(b.tag) + '</i> · ' + fmtHM(b.start) + '–' + fmtEnd(blockEnd(b)) + (over ? ' 다음 날' : '') + ' · ' + fmtDur(b.dur) + '</span>' +
+          '<span class="tl-line2">' + blockLine2(b) + '</span>' +
         '</div>' +
-        '<button class="len-handle" data-act="len" aria-label="블록 길이 조절 — 위아래로 끌어요"><span>⇕ 길이</span></button>' +
+        '<button type="button" class="tl-move-handle" aria-label="블록 위치 이동 손잡이 — 위아래로 끌어요"><span>⠿</span></button>' +
+        '<button type="button" class="len-handle" data-act="len" aria-label="블록 길이 조절 — 위아래로 끌어요"><span>⇕ 길이</span></button>' +
       '</div>';
     });
     if (nm >= range.start && nm <= range.end) {
@@ -419,6 +506,10 @@
     }
     html += '</div>';
     return html;
+  }
+  function blockLine2(b) {
+    var tg = tagOf(b.tag), e = blockEnd(b);
+    return '<i class="tl-tag">' + tg.emoji + ' ' + esc(b.tag) + '</i> · ' + fmtHM(b.start) + '–' + fmtEnd(e) + (e > 1440 ? ' 다음 날' : '') + ' · ' + fmtDur(b.dur);
   }
   function initBarScroll() {
     var line = $('#nowLine');
@@ -485,6 +576,7 @@
         S.view = btn.dataset.view; saveUI();
         renderSchedule();
         if (S.view === 'bar') setTimeout(initBarScroll, 20);
+        navSync();
       });
     });
     var body = $('#schedBody');
@@ -512,10 +604,14 @@
       rt.textContent = '뒤 일정 밀기 ' + (settings.ripple ? '켜짐' : '꺼짐');
       rt.setAttribute('aria-pressed', settings.ripple);
     });
-    // 드래그 손잡이(카드 순서) · 길이 손잡이(시간표 막대)
+    // 드래그 손잡이(카드 순서) · 시작/이동/길이 손잡이(시간표 막대)
     body.addEventListener('pointerdown', function (e) {
       var h = e.target.closest('.drag-handle');
       if (h) { var card = h.closest('.block-card'); if (card) startCardDrag(e, card, h); return; }
+      var th = e.target.closest('.tl-top-handle');
+      if (th) { var ttb = th.closest('.tl-block'); if (ttb) startTopResizeDrag(e, ttb, th); return; }
+      var mh = e.target.closest('.tl-move-handle');
+      if (mh) { var mtb = mh.closest('.tl-block'); if (mtb) startBarMoveDrag(e, mtb, mh); return; }
       var lh = e.target.closest('.len-handle');
       if (lh) { var tb = lh.closest('.tl-block'); if (tb) startLenDrag(e, tb, lh); return; }
     });
@@ -595,8 +691,7 @@
       for (var k = 0; k < sim.length; k++) if (sim[k].id === sched[from].id) mb = sim[k];
       if (mb) {
         ghost.innerHTML = (idx === from ? '제자리 · ' : '') + '<b>' + fmtHM(mb.start) + ' – ' + fmtEnd(blockEnd(mb)) + '</b> · ' + fmtDur(mb.dur);
-        ghost.style.left = clamp(lastX, 96, window.innerWidth - 96) + 'px';
-        ghost.style.top = (lastY - 18) + 'px';
+        placeGhost(ghost, lastX, lastY);
         ghost.classList.add('show');
       }
       // 가장자리 자동 스크롤
@@ -636,12 +731,32 @@
   function scheduleSnapshotForUndo(mode) { return getSched(mode).map(function (b) { return Object.assign({}, b); }); }
 
   /* ---------- 시간표 막대: 길이 조절 ---------- */
+  // 앞 블록의 끝이 앞당겨지면(newEnd < oldEnd) 원래 맞닿아 있던 바로 뒷 블록만
+  // 시작을 newEnd로 당기고 길이를 늘려 끝 시각을 지킨다(끝 고정). i+2 이후는 건드리지 않는다.
+  // 원래 빈틈이 있던 일정(gap > 0)은 사용자가 둔 빈 시간으로 보고 흡수하지 않는다.
+  function absorbShrinkIntoNext(out, index, oldEnd) {
+    var b = out[index], next = out[index + 1];
+    if (!next) return 0;
+    var newEnd = blockEnd(b);
+    if (newEnd >= oldEnd) return 0;
+    if (next.start - oldEnd > 0) return 0;
+    if (next.start <= newEnd) return 0;
+    var nextEnd = next.start + next.dur;
+    var nd = nextEnd - newEnd;
+    if (nd > 1440) nd = 1440;
+    if (nd < 5) nd = 5;
+    var moved = next.start - newEnd;
+    next.start = newEnd;
+    next.dur = nd;
+    return moved;
+  }
   function simulateResize(sched, index, wantDur, ripple) {
     var out = sched.map(function (b) { return Object.assign({}, b); });
     var b = out[index], next = out[index + 1];
+    var oldEnd = blockEnd(sched[index]);
     var dur = clamp(Math.round(wantDur / 5) * 5, 5, 1440);
     b.dur = dur;
-    var overflow = 0;
+    var overflow = 0, absorbed = 0;
     if (next) {
       overflow = blockEnd(b) - next.start;
       if (overflow > 0) {
@@ -652,9 +767,11 @@
           b.dur = clamp(dur, 5, maxDur);
           overflow = 0;
         }
+      } else if (overflow < 0 && ripple) {
+        absorbed = absorbShrinkIntoNext(out, index, oldEnd);
       }
     }
-    return { sched: out, dur: b.dur, overflow: overflow };
+    return { sched: out, dur: b.dur, overflow: overflow, absorbed: absorbed };
   }
   function startLenDrag(e, blockEl, handle) {
     if (e.button !== undefined && e.button !== 0) return;
@@ -678,22 +795,10 @@
       var deltaMin = Math.round(docDelta / BAR_PX / 5) * 5;
       var want = b0.dur + deltaMin;
       cand = simulateResize(sched0, idx, want, settings.ripple);
-      var L1 = computeLayout(cand.sched, range);
-      // 블록 위치·높이 갱신
-      cand.sched.forEach(function (b) {
-        var el = tl.querySelector('.tl-block[data-id="' + (window.CSS && CSS.escape ? CSS.escape(b.id) : b.id) + '"]');
-        var pos = L1.blocks[b.id];
-        if (el && pos) { el.style.top = Math.round(pos.top) + 'px'; el.style.height = Math.round(pos.height) + 'px'; }
-      });
-      // 시각 눈금 갱신
-      $$('.tl-hour', tl).forEach(function (h) { h.style.top = Math.round(L1.Y(+h.dataset.min)) + 'px'; });
-      var nl = $('#nowLine'); var nm = nowMins();
-      if (nl) { if (nm >= range.start && nm <= range.end) { nl.hidden = false; nl.style.top = Math.round(L1.Y(nm)) + 'px'; } else { nl.hidden = true; } }
-      tl.style.height = Math.round(L1.total) + 'px';
+      paintBarPreview(tl, cand.sched, computeRange(cand.sched));
       var nb = cand.sched[idx];
-      ghost.innerHTML = '<b>' + fmtHM(nb.start) + ' – ' + fmtEnd(blockEnd(nb)) + (blockEnd(nb) >= 1440 ? ' 다음 날' : '') + '</b> · ' + fmtDur(nb.dur) + (cand.overflow > 0 ? ' · 뒤 일정 +' + cand.overflow + '분' : '');
-      ghost.style.left = clamp(lastX, 110, window.innerWidth - 110) + 'px';
-      ghost.style.top = (lastY - 18) + 'px';
+      ghost.innerHTML = '<b>' + fmtHM(nb.start) + ' – ' + fmtEnd(blockEnd(nb)) + (blockEnd(nb) >= 1440 ? ' 다음 날' : '') + '</b> · ' + fmtDur(nb.dur) + (cand.overflow > 0 ? '<i class="gnote">뒤 일정 +' + cand.overflow + '분</i>' : '') + (cand.absorbed > 0 ? '<i class="gnote">뒤 일정 흡수 +' + cand.absorbed + '분</i>' : '');
+      placeGhost(ghost, lastX, lastY);
       ghost.classList.add('show');
       if (lastY < 150) window.scrollBy(0, -10);
       else if (lastY > window.innerHeight - 130) window.scrollBy(0, 10);
@@ -717,6 +822,257 @@
         renderSchedule();
         var nb = cand.sched[idx];
         undoToast('길이를 바꿨어요 · ' + nb.title.slice(0, 12) + ' ' + fmtDur(nb.dur));
+      } else {
+        renderSchedule();
+      }
+    }
+    function onMove(ev) { if (ev.pointerId === e.pointerId) { lastY = ev.clientY; lastX = ev.clientX; } }
+    function onUp(ev) { if (ev.pointerId === e.pointerId) finish(true); }
+    function onCancel(ev) { if (ev.pointerId === e.pointerId) finish(false); }
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
+  }
+
+  /* ---------- 시간표 막대: 블록 이동 · 시작시간 당기기 ---------- */
+  function copySched(arr) { return arr.map(function (b) { return Object.assign({}, b); }); }
+  function timeAtY(L, y) {
+    var ps = L.pieces || [];
+    if (!ps.length) return 0;
+    var last = ps[ps.length - 1];
+    if (y <= 0) return ps[0].t0 + y / BAR_PX;
+    if (y >= L.total) return last.t1 + (y - L.total) / BAR_PX;
+    for (var k = 0; k < ps.length; k++) {
+      var p = ps[k];
+      if (y <= p.y1 || k === ps.length - 1) {
+        var span = p.y1 - p.y0;
+        var f = span <= 0 ? 1 : clamp((y - p.y0) / span, 0, 1);
+        return p.t0 + (p.t1 - p.t0) * f;
+      }
+    }
+    return last.t1;
+  }
+  function placeGhost(ghost, x, y) {
+    var below = y < 84;
+    ghost.classList.toggle('below', below);
+    ghost.style.left = clamp(x, 110, window.innerWidth - 110) + 'px';
+    ghost.style.top = (below ? y + 46 : y - 18) + 'px';
+  }
+  function paintBarPreview(tl, sched, range) {
+    var L = computeLayout(sched, range);
+    sched.forEach(function (b) {
+      var el = tl.querySelector('.tl-block[data-id="' + (window.CSS && CSS.escape ? CSS.escape(b.id) : b.id) + '"]');
+      var pos = L.blocks[b.id];
+      if (el && pos) {
+        el.style.top = Math.round(pos.top) + 'px';
+        el.style.height = Math.round(pos.height) + 'px';
+        var l2 = el.querySelector('.tl-line2');
+        if (l2) l2.innerHTML = blockLine2(b);
+      }
+    });
+    var hoursEl = $('#tlHours', tl);
+    if (hoursEl) hoursEl.innerHTML = L.labels.map(function (l) {
+      return '<span class="tl-hour" data-min="' + l.min + '" style="top:' + Math.round(l.y) + 'px">' + fmtEnd(l.min) + '</span>';
+    }).join('');
+    var nl = $('#nowLine'); var nm = nowMins();
+    if (nl) {
+      if (nm >= range.start && nm <= range.end) { nl.hidden = false; nl.style.top = Math.round(L.Y(nm)) + 'px'; }
+      else { nl.hidden = true; }
+    }
+    tl.style.height = Math.round(L.total) + 'px';
+    return L;
+  }
+  // 블록 전체 이동: 시작 시각만 5분 단위로 바꾸고(길이 유지) 시작 순으로 다시 껴넣은 뒤 겹침을 정리한다.
+  //  · ripple 켜짐: 내가 놓은 자리가 우선. 그 자리에 걸린 블록들은 내 블록 뒤로 밀려나고, 뒤 블록도 겹친 만큼 함께 밀린다.
+  //  · ripple 꺼짐: 빈 자리에만 놓는다. 앞 블록과 겹치면 그 블록 끝에 붙고, 다음 블록과 겹치면 다음 블록 앞에서 멈춘다(자리가 없으면 제자리).
+  function simulateMove(sched, index, wantStart, ripple, maxStart) {
+    var hi = (maxStart == null ? 1435 : maxStart);
+    var want = clamp(Math.round(wantStart / 5) * 5, 0, hi);
+    var moved = Object.assign({}, sched[index]);
+    var rest = [];
+    for (var i = 0; i < sched.length; i++) if (i !== index) rest.push(Object.assign({}, sched[i]));
+    var before = [], after = [];
+    for (var j = 0; j < rest.length; j++) { if (rest[j].start < want) before.push(rest[j]); else after.push(rest[j]); }
+    var out, shifted = 0, snapped = false, blocked = false;
+    if (ripple) {
+      while (before.length && blockEnd(before[before.length - 1]) > want) after.unshift(before.pop());
+      moved.start = want;
+      out = before.concat([moved], after);
+      for (var k = before.length + 1; k < out.length; k++) {
+        var pe = blockEnd(out[k - 1]);
+        if (out[k].start < pe) {
+          var ov = pe - out[k].start;
+          for (var q = k; q < out.length; q++) out[q].start = clamp(out[q].start + ov, 0, 1439);
+          shifted += ov;
+        }
+      }
+    } else {
+      moved.start = want;
+      var prev = before.length ? before[before.length - 1] : null;
+      if (prev && blockEnd(prev) > moved.start) { moved.start = blockEnd(prev); snapped = true; }
+      var next = after.length ? after[0] : null;
+      if (next && blockEnd(moved) > next.start) {
+        var floor = prev ? blockEnd(prev) : 0;
+        var fit = Math.floor((next.start - moved.dur) / 5) * 5;
+        if (fit >= floor && fit >= 0) moved.start = fit;
+        else blocked = true;
+      }
+      out = before.concat([moved], after);
+    }
+    if (blocked) return { sched: copySched(sched), changed: false, blocked: true, snapped: false, shifted: 0, start: sched[index].start, dur: sched[index].dur, id: moved.id };
+    var changed = out.some(function (b, k) { return b.id !== sched[k].id || b.start !== sched[k].start || b.dur !== sched[k].dur; });
+    return { sched: out, changed: changed, blocked: false, snapped: snapped, shifted: shifted, start: moved.start, dur: moved.dur, id: moved.id };
+  }
+  // 상단 시작시간 당기기: 종료 시각은 고정하고 시작만 5분 단위로 옮긴다(최소 길이 5분).
+  //  · 앞 블록과 겹치면 ripple 켜짐 → 앞 블록들을 같은 만큼 함께 위로 당김(첫 블록이 00:00 에 닿으면 한계) / 꺼짐 → 앞 블록 끝에서 멈춤.
+  function simulateTopResize(sched, index, wantStart, ripple) {
+    var out = copySched(sched);
+    var b = out[index];
+    var end = blockEnd(b);
+    var want = Math.round(wantStart / 5) * 5;
+    var ns = clamp(want, 0, Math.max(0, end - 5));
+    var limit = '', pulled = 0;
+    if (want > end - 5) limit = 'min5';
+    if (want < 0) limit = 'top00';
+    if (ns < b.start) {
+      var prevEnd = index > 0 ? blockEnd(out[index - 1]) : 0;
+      if (ns < prevEnd) {
+        if (ripple) {
+          var pull = prevEnd - ns;
+          var maxPull = out[0].start;
+          if (pull > maxPull) { pull = maxPull; ns = prevEnd - maxPull; limit = 'top00'; }
+          if (pull > 0) { for (var k = 0; k < index; k++) out[k].start = out[k].start - pull; pulled = pull; }
+        } else {
+          ns = prevEnd; limit = 'blocked';
+        }
+      }
+    }
+    b.start = ns;
+    b.dur = end - ns;
+    var changed = out.some(function (x, k) { return x.start !== sched[k].start || x.dur !== sched[k].dur; });
+    return { sched: out, changed: changed, limit: limit, pulled: pulled, start: ns, dur: b.dur, id: b.id };
+  }
+  function startBarMoveDrag(e, blockEl, handle) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    var id = blockEl.dataset.id, mode = S.mode;
+    var sched0 = getSched(mode);
+    var idx = -1; for (var i = 0; i < sched0.length; i++) if (sched0[i].id === id) idx = i;
+    if (idx < 0) return;
+    var b0 = sched0[idx];
+    var range0 = computeRange(sched0);
+    var L0 = computeLayout(sched0, range0);
+    var tl = $('#tl'); if (!tl) return;
+    var tlTopDoc = tl.getBoundingClientRect().top + window.scrollY;
+    var startY = e.clientY, lastY = e.clientY, lastX = e.clientX, scroll0 = window.scrollY, raf = 0, done = false;
+    var ghost = $('#dragGhost');
+    var t0 = timeAtY(L0, startY + scroll0 - tlTopDoc);
+    var cand = null;
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    blockEl.classList.add('moving'); document.body.classList.add('dragging-active');
+
+    function preview() {
+      var docY = lastY + window.scrollY - tlTopDoc;
+      var delta = timeAtY(L0, docY) - t0;
+      cand = simulateMove(sched0, idx, b0.start + delta, settings.ripple, range0.end - 5);
+      var range1 = computeRange(cand.sched);
+      paintBarPreview(tl, cand.sched, range1);
+      var ce = cand.start + cand.dur;
+      var gtxt = '<b>' + fmtHM(cand.start) + ' – ' + fmtEnd(ce) + (ce > 1440 ? ' 다음 날' : '') + '</b> · ' + fmtDur(cand.dur);
+      if (cand.shifted > 0) gtxt += '<i class="gnote">뒤 일정 +' + cand.shifted + '분</i>';
+      if (cand.snapped) gtxt += '<i class="gnote">앞 블록 뒤에 붙음</i>';
+      if (cand.blocked) gtxt += '<i class="gnote">⛔ 자리가 좁아 멈춤</i>';
+      ghost.innerHTML = gtxt;
+      placeGhost(ghost, lastX, lastY);
+      ghost.classList.add('show');
+      if (lastY < 150) window.scrollBy(0, -10);
+      else if (lastY > window.innerHeight - 130) window.scrollBy(0, 10);
+      raf = requestAnimationFrame(preview);
+    }
+    raf = requestAnimationFrame(preview);
+
+    function finish(commit) {
+      if (done) return; done = true;
+      cancelAnimationFrame(raf);
+      ghost.classList.remove('show');
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onCancel);
+      document.body.classList.remove('dragging-active');
+      blockEl.classList.remove('moving');
+      if (commit && cand && cand.changed) {
+        var nb = null; for (var k = 0; k < cand.sched.length; k++) if (cand.sched[k].id === id) nb = cand.sched[k];
+        pushUndo('블록 위치를 옮겼어요', mode, scheduleSnapshotForUndo(mode));
+        saveSched(mode, cand.sched);
+        renderSchedule();
+        undoToast('블록을 옮겼어요 · ' + nb.title.slice(0, 12) + ' ' + fmtHM(nb.start) + '–' + fmtEnd(blockEnd(nb)));
+      } else {
+        renderSchedule();
+      }
+    }
+    function onMove(ev) { if (ev.pointerId === e.pointerId) { lastY = ev.clientY; lastX = ev.clientX; } }
+    function onUp(ev) { if (ev.pointerId === e.pointerId) finish(true); }
+    function onCancel(ev) { if (ev.pointerId === e.pointerId) finish(false); }
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
+  }
+  function startTopResizeDrag(e, blockEl, handle) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    var id = blockEl.dataset.id, mode = S.mode;
+    var sched0 = getSched(mode);
+    var idx = -1; for (var i = 0; i < sched0.length; i++) if (sched0[i].id === id) idx = i;
+    if (idx < 0) return;
+    var b0 = sched0[idx];
+    var range0 = computeRange(sched0);
+    var L0 = computeLayout(sched0, range0);
+    var tl = $('#tl'); if (!tl) return;
+    var tlTopDoc = tl.getBoundingClientRect().top + window.scrollY;
+    var startY = e.clientY, lastY = e.clientY, lastX = e.clientX, scroll0 = window.scrollY, raf = 0, done = false;
+    var ghost = $('#dragGhost');
+    var t0 = timeAtY(L0, startY + scroll0 - tlTopDoc);
+    var cand = null;
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    blockEl.classList.add('resizing'); document.body.classList.add('dragging-active');
+
+    function preview() {
+      var docY = lastY + window.scrollY - tlTopDoc;
+      var delta = timeAtY(L0, docY) - t0;
+      cand = simulateTopResize(sched0, idx, b0.start + delta, settings.ripple);
+      var range1 = computeRange(cand.sched);
+      paintBarPreview(tl, cand.sched, range1);
+      var ce = cand.start + cand.dur;
+      var gtxt = '<b>' + fmtHM(cand.start) + ' – ' + fmtEnd(ce) + (ce > 1440 ? ' 다음 날' : '') + '</b> · ' + fmtDur(cand.dur);
+      if (cand.pulled > 0) gtxt += '<i class="gnote">앞 일정 함께 -' + cand.pulled + '분</i>';
+      if (cand.limit === 'top00') gtxt += '<i class="gnote">⛔ 00:00 한계</i>';
+      else if (cand.limit === 'blocked') gtxt += '<i class="gnote">⛔ 앞 일정에 막혀 멈춤</i>';
+      else if (cand.limit === 'min5') gtxt += '<i class="gnote">최소 5분</i>';
+      ghost.innerHTML = gtxt;
+      placeGhost(ghost, lastX, lastY);
+      ghost.classList.add('show');
+      if (lastY < 150) window.scrollBy(0, -10);
+      else if (lastY > window.innerHeight - 130) window.scrollBy(0, 10);
+      raf = requestAnimationFrame(preview);
+    }
+    raf = requestAnimationFrame(preview);
+
+    function finish(commit) {
+      if (done) return; done = true;
+      cancelAnimationFrame(raf);
+      ghost.classList.remove('show');
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onCancel);
+      document.body.classList.remove('dragging-active');
+      blockEl.classList.remove('resizing');
+      if (commit && cand && cand.changed) {
+        pushUndo('시작 시간을 바꿨어요', mode, scheduleSnapshotForUndo(mode));
+        saveSched(mode, cand.sched);
+        renderSchedule();
+        undoToast('시작 시간을 바꿨어요 · ' + b0.title.slice(0, 12) + ' ' + fmtHM(cand.start) + '–' + fmtEnd(cand.start + cand.dur));
       } else {
         renderSchedule();
       }
@@ -899,6 +1255,7 @@
         '<div class="edit-err" id="editErr">' + esc(errMsg) + '</div>' +
         '<div class="sheet-actions">' +
           '<button type="button" class="btn btn-ghost" data-mclose="1">취소</button>' +
+          (isNew ? '' : '<button type="button" class="btn btn-soft" id="editCopy" aria-label="이 블록을 바로 뒤에 복사">복사</button>') +
           (isNew ? '' : '<button type="button" class="btn btn-danger-soft" id="editDelete">삭제</button>') +
           '<button type="button" class="btn btn-primary" id="editSave">저장</button>' +
         '</div>' +
@@ -965,13 +1322,56 @@
             var nxt = newSched[idx + 1];
             if (nxt) { var ov = blockEnd(nb) - nxt.start; if (ov > 0 && ripple) for (var q = idx + 1; q < newSched.length; q++) newSched[q].start = clamp(newSched[q].start + ov, 0, 1439); }
           } else {
+            var oldEnd = blockEnd(newSched[idx]);
             var cur = Object.assign({}, newSched[idx], form);
             newSched[idx] = cur;
             var next2 = newSched[idx + 1];
-            if (next2) { var ov2 = blockEnd(cur) - next2.start; if (ov2 > 0 && ripple) for (var q2 = idx + 1; q2 < newSched.length; q2++) newSched[q2].start = clamp(newSched[q2].start + ov2, 0, 1439); }
+            if (next2) {
+              var ov2 = blockEnd(cur) - next2.start;
+              if (ov2 > 0) {
+                if (ripple) for (var q2 = idx + 1; q2 < newSched.length; q2++) newSched[q2].start = clamp(newSched[q2].start + ov2, 0, 1439);
+              } else if (ov2 < 0 && ripple) {
+                // 끝이 앞당겨짐 → 바로 뒷 블록만 시작을 당기고 길이로 흡수(끝 고정), 그 뒤 일정은 그대로
+                absorbShrinkIntoNext(newSched, idx, oldEnd);
+              }
+            }
           }
           popModal();
           commitSchedule(mode, newSched, isNew ? '블록을 추가했어요' : '일정을 고쳤어요', ctx);
+        });
+        var copyBtn = $('#editCopy', root);
+        if (copyBtn) copyBtn.addEventListener('click', function () {
+          var t = ($('#editTitle', root).value || '').trim();
+          if (!t) { $('#editErr', root).textContent = '무엇을 하는지 이름을 적어 주세요'; $('#editTitle', root).focus(); return; }
+          var st = parseHM($('#editStart', root).value);
+          if (st == null) { $('#editErr', root).textContent = '시작 시간을 다시 확인해 주세요'; return; }
+          var link = ($('#editLink', root).value || '').trim();
+          if (link) { if (!/^https?:\/\//i.test(link)) link = 'https://' + link; if (!/^https?:\/\/[^\s]+$/i.test(link)) { $('#editErr', root).textContent = '링크 주소를 다시 확인해 주세요'; return; } }
+          form.title = t; form.start = st; form.link = link;
+          form.memo = ($('#editMemo', root).value || '').trim();
+          var ripple = $('#editRipple', root).checked; settings.ripple = ripple; saveSettings();
+          var newSched = srcSched.map(function (b) { return Object.assign({}, b); });
+          var cur = Object.assign({}, newSched[origIdx], form);
+          newSched[origIdx] = cur;
+          // 바로 뒤(blockEnd(cur)) 시각에 제목·길이·태그·링크·메모를 그대로 복제한다. 24:00을 넘으면 시작을 당겨 끝을 24:00에 맞춘다.
+          var cstart = blockEnd(cur);
+          if (cstart + cur.dur > 1440) cstart = Math.max(0, 1440 - cur.dur);
+          cstart = clamp(cstart, 0, 1439);
+          var cp = { id: uid('copy'), start: cstart, dur: cur.dur, title: cur.title, tag: cur.tag, link: cur.link || '', memo: cur.memo || '' };
+          var ins = origIdx + 1;
+          if (cstart < cur.start) { ins = 0; while (ins < newSched.length && newSched[ins].start <= cstart) ins++; }
+          newSched.splice(ins, 0, cp);
+          if (ripple) {
+            for (var qc = ins + 1; qc < newSched.length; qc++) {
+              var prevE = blockEnd(newSched[qc - 1]);
+              if (newSched[qc].start < prevE) {
+                var ovc = prevE - newSched[qc].start;
+                for (var qc2 = qc; qc2 < newSched.length; qc2++) newSched[qc2].start = clamp(newSched[qc2].start + ovc, 0, 1439);
+              }
+            }
+          }
+          popModal();
+          commitSchedule(mode, newSched, '블록을 복사했어요', ctx);
         });
         var delBtn = $('#editDelete', root);
         if (delBtn) delBtn.addEventListener('click', function () {
@@ -2378,11 +2778,12 @@
     setInterval(function () { if (FAM.role === 'kid' && FAM.connected) famSendSnap(); }, 3000);
     var boot = $('#boot'); if (boot) boot.style.display = 'none';
     if (S.tab === 'schedule' && S.view === 'bar') setTimeout(initBarScroll, 60);
+    navSync();
     window.__hbReady = true;
   }
 
   window.HB = {
-    version: '1.0', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.0', data: D, S: S, FAM: FAM, UI: UI,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
     buildSnap: buildSnap, currentInfo: currentInfo, computeTimer: computeTimer, timerCmd: timerCmd,
@@ -2390,6 +2791,7 @@
     checkAlarms: checkAlarms, fireAlarm: fireAlarm, speak: speak,
     switchTab: switchTab, switchMode: switchMode, openGate: openGate, openEditSheet: openEditSheet,
     standShiftNow: function () { applyStandShift(false); },
+    navState: function () { return { depth: navDepth, skip: navSkip, layers: navLayers(), rootExitAt: rootExitAt, modals: modalStack.length, tab: S.tab, view: S.view }; },
     get wake() { return wakeLockObj; }
   };
 
