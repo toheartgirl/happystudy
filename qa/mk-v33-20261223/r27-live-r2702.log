@@ -1,0 +1,34 @@
+PASS setup: clock at 79:58 (< 80 min) | 4798043
+PASS R27-02 confirm open with ~00:02 left | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:02이 사라집니다. 저장된 답안을 지울까요?
+PASS clock past 80:01.1 while dialog open | 4801143
+PASS R27-02(1) expired exam auto-graded 1/45 (auto) on drop approval | {'key': 'exmxz1240cjkapov', 'auto': True, 'correct': 1, 'total': 45}
+PASS R27-02(1) ledger has 1 entry for examId | {'exmxz1240cjkapov': 1797968322661}
+PASS R27-02(1) notice saved 1/45 | {'key': 'exmxz1240cjkapov', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797968322661}
+PASS R27-02(1) stats once: attempts 1 / solved 1 / correct 1 | (1, 1, 1)
+PASS R27-02(1) stats.exam 1/1 · wrong 0 | ({'s': 1, 'c': 1}, [])
+PASS R27-02(1) saved exam cleared only after grading | None
+PASS R27-02(1) sheet resume panel hidden after graded
+PASS R27-02(1) home notice visible 1/45 | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS R27-02(1) reload1: same result, ledger 1, attempts 1, notice still | (1, 1, 1, True)
+PASS R27-02(1) reload2: still 1 result / 1 ledger / 1 attempt | (1, 1, 1)
+PASS R27-02(1) home 1/1050 & 100% & 1일 | ('1\n/1050', '100\n%')
+PASS R27-02(1) no errors | ([], [])
+PASS boundary: confirm open just before 80:00 | 4799549
+PASS boundary: clock at 80:00 (within 150ms of exact limit) | 4800043
+PASS boundary 80:00: graded first, ledger 1, result 1/45, saved cleared | ('exmxz12at7cd5iho', 1, None)
+PASS boundary 80:00 reload x2: still 1 result / 1 attempt | (1, 1, 1)
+PASS boundary no errors | ([], [])
+PASS 79:59 approval before expiry: normal delete, no grading | (None, None, None)
+PASS 79:59 normal delete toast | 저장된 답안을 삭제했습니다. 새 모의고사를 시작할 수 있어요.
+PASS 79:59 no errors | ([], [])
+PASS cancel-expired setup: confirm open
+PASS cancel after expiry: auto-graded once (1/45, ledger 1, saved cleared) | (1, 1, True)
+PASS cancel after expiry reload x2: still 1 result / 1 attempt | (1, 1, 1)
+PASS cancel-expired no errors | ([], [])
+PASS start-modal setup: confirm open before expiry | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:02이 사라집니다. 지우고 처음부터 
+PASS start-modal expired: old graded first (1/45 auto, ledger 1) | ('exmxz12qohujed3d', 1)
+PASS start-modal expired: new exam started (m2 9월, new examId, empty) | ('exmxz6sgtwa22i5g', 1, '9월')
+PASS start-modal expired: banner shows old 1/45 | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS start-modal expired no errors | ([], [])
+
+TOTAL 32/32 passed

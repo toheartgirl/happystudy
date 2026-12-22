@@ -1,0 +1,37 @@
+PASS setup: 중1 6월 1답 저장
+PASS B sees resume panel 1/45 | 중1 · 6월 · 1/45 · 남은 79:58
+PASS B drop confirm open (중1 6월 · 1문항) | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS A swap confirm appears
+PASS A new exam 고1 11월 with new examId | ('exmxz11b7p2ba78k', 3, '11월')
+PASS A saved new exam 2 answers
+PASS B stale confirm still open before click | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지
+PASS R27-01(1) B approval discarded: new exam id/startedAt/ids/answers intact | ('exmxz11b7p2ba78k', 1797963484165, [2, 3, None])
+PASS R27-01(1) B sees notice that previous approval was cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(1) B exam sheet now reflects new exam (고1 · 11월 2/45) | 고1 · 11월 · 2/45 · 남은 79:59
+PASS R27-01(1) no grading/ledger from discarded approval | (None, None)
+PASS A reload: CTA resumes new exam 2/45 | ('모의고사 이어서 풀기', '2/45')
+PASS A reload: resume meta 고1 · 11월 2/45 | 고1 · 11월 · 2/45 · 남은 79:57
+PASS A resume keeps examId/startedAt/ids/answers at Q3 | ('3 / 45', 'exmxz11b7p2ba78k')
+PASS A no page errors in (1) | ([], [])
+PASS B no page errors in (1) | ([], [])
+PASS R27-01(2) B start confirm open with 삭제하고 새로 시작 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS R27-01(2) A new exam starts with 2 answers
+PASS R27-01(2) B stale start approval discarded: new exam intact (not empty 중1) | ('exmxz11jte30lsa5', 3, [1, 0, None])
+PASS R27-01(2) B informed approval cancelled | 확인창을 연 뒤 다른 탭에서 모의고사가 바뀌어 이전 확인을 취소했어요. 새 모의고사는 그대로예요.
+PASS R27-01(2) B reload x2: new exam preserved (id/startedAt/ids/answers) | ('exmxz11jte30lsa5', [1, 0, None])
+PASS R27-01(2) B home CTA shows 2/45 resume | ('모의고사 이어서 풀기', '2/45')
+PASS R27-01(2) no errors | ([], [])
+PASS R27-01(3) B drop confirm shows 1문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS setup: A same exam now 3 answers
+PASS B stale dialog still says 1문항 before clicking | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:58이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) after first OK: dialog re-asks with latest count 3문항 | 중1 · 6월 모의고사를 풀던 중이에요. 답한 3문항과 남은 시간 79:56이 사라집니다. 저장된 답안을 지울까요?
+PASS R27-01(3) saved 3-answer exam NOT deleted on first OK | exmxz11plv2mcl5q
+PASS R27-01(3) second OK deletes saved exam | None
+PASS R27-01(3) no ledger/result from delete | (None, None)
+PASS R27-01(3) no errors | ([], [])
+PASS control: B drop confirm open
+PASS control: cancel keeps new exam fully intact | ('exmxz11zfwvwwbd0', [3, None])
+PASS control: confirm closed after cancel
+PASS control: no errors | ([], [])
+
+TOTAL 35/35 passed

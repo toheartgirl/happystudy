@@ -1,0 +1,230 @@
+PASS bank 1000 questions | 1050
+PASS bank answer positions spread (① no longer dominant) | {0: 236, 1: 238, 2: 236, 3: 236, 4: 104}
+PASS per-grade spread | {'h1': {0: 57, 1: 51, 2: 56, 3: 57, 4: 19}, 'm1': {0: 39, 1: 42, 2: 41, 3: 41, 4: 18}, 'm2': {0: 93, 1: 96, 2: 94, 3: 93, 4: 46}, 'm3': {0: 47, 1: 49, 2: 45, 3: 45, 4: 21}}
+PASS 4-choice answers no longer all ① | 131
+PASS exam draws: ① share never dominant (max <= 40%) | max ① 13/45 (29%) avg=[9.4, 10.6, 10.2, 9.6, 5.2] n=32
+PASS exam draws: all positions appear on average | [9.4, 10.6, 10.2, 9.6, 5.2]
+PASS all-① answers stored 45 | [0, 0, 0, 0, 0]
+PASS all-① score == static answer key count (not 37/45) | score=12 expect=12
+PASS all-① share < 40% (v25 was 82%) | 27%
+PASS result score message shows auto? | 고1 · 11월 · 정답률 27% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 
+PASS review: 45/45 choice order·correct index·정답 번호·해설 일치 | []
+PASS review returns to result
+PASS no page/console errors in MK-01 flow | ([], [])
+PASS quit mid-exam → home CTA shows 이어서 풀기 | 모의고사 이어서 풀기
+PASS resume panel visible after reload | 중2 · 6월 · 1/45 · 남은 79:58
+PASS after resume, first unanswered (Q2) is shown | 2 / 45
+PASS resume keeps choice order | ['일거양득', '설상가상']
+PASS resume keeps stored answer at same choice meaning | (1, 1)
+PASS resume keeps ids/startedAt/answers/ts | (26, 1)
+PASS resumed exam grades by same meaning (score 1) | 1
+PASS no errors in resume flow | ([], [])
+PASS setup: 2 answers saved | [0, 2, None]
+PASS sheet shows saved exam | 중1 · 6월 · 2/45 · 남은 79:59
+PASS MK-02 start button opens delete confirm (not silent overwrite) | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS confirm text shows answer count & remaining time | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS before confirm stored exam unchanged | [0, 2, None]
+PASS cancel closes confirm
+PASS cancel keeps exam sheet open
+PASS cancel keeps answers·ids·startedAt·ts | [0, 2, None]
+PASS after cancel, resume continues at 3rd question | 3 / 45
+PASS after cancel, saved exam still the same
+PASS resume-drop opens confirm | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:57이 사라집니다. 저장된 답안을 지울까요?
+PASS resume-drop cancel keeps saved exam
+PASS resume-drop confirm removes saved exam | None
+PASS resume panel hidden after drop
+PASS different exam start also confirms | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 79:59이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS cancel keeps previous saved exam
+PASS confirm OK starts new exam (m2 3월, fresh answers) | (1, '3월', [None, None])
+PASS confirm dialog closed
+PASS no errors in MK-02 flow | ([], [])
+PASS MK-03 clock passed 80 minutes | 4803386
+PASS expired exam auto-graded: saved exam cleared | None
+PASS auto-graded result preserved (1/45, auto) | {'auto': True, 'correct': 1, 'total': 45, 'label': '중3 · 9월'}
+PASS graded ledger records fingerprint (1회 집계 장부) | {'exmxz0y2cl87wp2r': 1797968136310}
+PASS stats applied once: 1 answered (attempts 1, solved 1, correct 1) | (1, 1, 1)
+PASS stats.exam = 1 / 1 (unanswered not counted, MK-06) | {'s': 1, 'c': 1}
+PASS wrong list NOT filled for unanswered (MK-06: 0) | 0
+PASS result record keeps 45 total / 1 correct / 44 missed | (45, 1, 44)
+PASS home notice visible with score | 중3 · 9월 · 1/45 · 저장된 답안으로 채점
+PASS reload after auto-grade does NOT double count | (1, 1)
+PASS notice still shown after reload | 중3 · 9월 · 1/45 · 저장된 답안으로 채점
+PASS 결과 보기 opens preserved result (1/45) | 시간이 끝나 자동으로 채점했습니다. 중3 · 9월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어 보세요.
+PASS review of auto-graded exam shows first answer 정답 | 정답입니다
+내 답 ② · 정답 ②
+PASS home notice cleared after viewing result
+PASS focus/visibility return auto-grades expired exam once | (2, 2, 2, 1)
+PASS repeated focus does NOT double count | (2, 2, 2)
+PASS no errors in MK-03 flow | ([], [])
+PASS tab B sees resume panel | 중2 · 9월 · 1/45 · 남은 79:59
+PASS tab B resumes same test at Q2 | 2 / 45
+PASS tab B saved Q2 | [0, 1, None]
+PASS tab A at Q3 | 3 / 45
+PASS MK-04 A save merges B's Q2: [1,2,3] all kept | [0, 1, 2]
+PASS tab A OMR shows 3 answered | 3
+PASS tab B syncs A's Q3 (storage event) → 3 answered | 3
+PASS reload B keeps all 3 answers | [0, 1, 2]
+PASS reload B resumes at Q4 | 4 / 45
+PASS reloaded B has no picked choice on new Q4 | -1
+PASS reverse order merge keeps Q1(B) & Q3(A) | [1, None, 2]
+PASS same-question conflict: latest edit (B ①) wins | [0, None, 2]
+PASS stale tab A does not overwrite newer Q1 (① kept) | [0, 3, 2]
+PASS no errors in MK-04 flow | ([], [])
+PASS r2601-same setup: examId issued at start | exmxz0yo833rcatx
+PASS r2601-same setup: 1 answer saved
+PASS r2601-same sheet shows resume before expiry | 중1 · 6월 · 1/45 · 남은 79:59
+PASS r2601-same sheet still open before expiry
+PASS r2601-same clock past 80 min while sheet open | 4802567
+PASS r2601-same old exam auto-graded first (ledger 1) | {'exmxz0yo833rcatx': 1797968163708}
+PASS r2601-same old result saved 1/45 auto (missed 44) | {'key': 'exmxz0yo833rcatx', 'auto': True, 'correct': 1, 'total': 45, 'label': '중1 · 6월'}
+PASS r2601-same new exam started with new examId, empty answers | ('exmxz3tlz16exyve', 0, '6월')
+PASS r2601-same stats: 1 answered counted once (attempts/solved/correct = 1) | (1, 1, 1)
+PASS r2601-same stats.exam 1/1 · wrong list 0 | ({'s': 1, 'c': 1}, [])
+PASS r2601-same notice saved (1/45) | {'key': 'exmxz0yo833rcatx', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797968163708}
+PASS r2601-same exam view banner explains expiry & 1/45 | ('시간이 끝난 이전 모의고사는 자동으로 채점했어요', '중1 · 6월 · 1/45 · 저장된 답안으로 채점')
+PASS r2601-same reload1: home notice visible (1/45) | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS r2601-same reload1: last result not overwritten | exmxz0yo833rcatx
+PASS r2601-same reload1: CTA resumes new exam 0/45 | ('모의고사 이어서 풀기', '0/45')
+PASS r2601-same reload1: stats & ledger unchanged | (1, 1)
+PASS r2601-same reload2: still 1 result / 1 ledger / 1 attempt | (1, 1)
+PASS r2601-same reload2: notice visible & new exam kept | exmxz3tlz16exyve
+PASS r2601-same sheet reopens with new exam resume meta | 중1 · 6월 · 0/45 · 남은 79:56
+PASS r2601-same home notice 결과 보기 opens 1/45 auto result | 시간이 끝나 자동으로 채점했습니다. 중1 · 6월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어
+PASS r2601-same no page/console errors | ([], [])
+PASS r2601-cross setup: examId issued at start | exmxz0yvlurkldix
+PASS r2601-cross setup: 1 answer saved
+PASS r2601-cross sheet shows resume before expiry | 중1 · 6월 · 1/45 · 남은 80:00
+PASS r2601-cross sheet still open before expiry
+PASS r2601-cross clock past 80 min while sheet open | 4802520
+PASS r2601-cross old exam auto-graded first (ledger 1) | {'exmxz0yvlurkldix': 1797968173259}
+PASS r2601-cross old result saved 1/45 auto (missed 44) | {'key': 'exmxz0yvlurkldix', 'auto': True, 'correct': 1, 'total': 45, 'label': '중1 · 6월'}
+PASS r2601-cross new exam started with new examId, empty answers | ('exmxz3ttcc1bjj9q', 3, '11월')
+PASS r2601-cross stats: 1 answered counted once (attempts/solved/correct = 1) | (1, 1, 1)
+PASS r2601-cross stats.exam 1/1 · wrong list 0 | ({'s': 1, 'c': 1}, [])
+PASS r2601-cross notice saved (1/45) | {'key': 'exmxz0yvlurkldix', 'label': '중1 · 6월', 'correct': 1, 'total': 45, 'auto': True, 'gradedAt': 1797968173258}
+PASS r2601-cross exam view banner explains expiry & 1/45 | ('시간이 끝난 이전 모의고사는 자동으로 채점했어요', '중1 · 6월 · 1/45 · 저장된 답안으로 채점')
+PASS r2601-cross reload1: home notice visible (1/45) | 중1 · 6월 · 1/45 · 저장된 답안으로 채점
+PASS r2601-cross reload1: last result not overwritten | exmxz0yvlurkldix
+PASS r2601-cross reload1: CTA resumes new exam 0/45 | ('모의고사 이어서 풀기', '0/45')
+PASS r2601-cross reload1: stats & ledger unchanged | (1, 1)
+PASS r2601-cross reload2: still 1 result / 1 ledger / 1 attempt | (1, 1)
+PASS r2601-cross reload2: notice visible & new exam kept | exmxz3ttcc1bjj9q
+PASS r2601-cross sheet reopens with new exam resume meta | 고1 · 11월 · 0/45 · 남은 79:56
+PASS r2601-cross home notice 결과 보기 opens 1/45 auto result | 시간이 끝나 자동으로 채점했습니다. 중1 · 6월 · 정답률 2% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역을 다시 풀어
+PASS r2601-cross no page/console errors | ([], [])
+PASS boundary 79:59 not expired yet | 4799033
+PASS just-before limit: normal confirm modal, not graded yet | 중1 · 6월 모의고사를 풀던 중이에요. 답한 1문항과 남은 시간 00:01이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS cancel keeps saved exam & no ledger
+PASS boundary exactly at 80:00 (>= EXAM_MS) | 4800033
+PASS exactly-at-limit: old graded first, new started | ('exmxz0z2uftbmnez', 'exmxz3tylngbgzl5')
+PASS exactly-at-limit reload x2: still 1 result, 1 attempt | (1, 1, 1)
+PASS boundary no errors | ([], [])
+PASS tab B sees resume panel | 중1 · 6월 · 2/45 · 남은 79:58
+PASS B resumed same examId at Q3 | 3 / 45
+PASS MK-04 merge: 4 answers saved | [2, 2, 0, 3]
+PASS A first submit result 4/45 | 4
+PASS ledger 1 entry keyed by examId | {'exmxz0z9qk9ir146': 1797963392903}
+PASS stats: attempts 4 / solved 4 / correct 4 (not 45, not 90) | (4, 4, 4)
+PASS stats.exam 4 / 4 · wrong list 0 | ({'s': 4, 'c': 4}, [])
+PASS saved exam cleared after submit
+PASS B locked to read-only confirmed result 4/45 | 다른 탭에서 먼저 제출했어요. 중1 · 6월 · 정답률 9% · 지금은 개념을 다시 볼 때입니다. 해설을 먼저 읽고 같은 영역
+PASS B late change/submit ignored: still 4/45, ledger 1, attempts 4 | (4, 1, 4)
+PASS B reload: no resume, 4/45 kept, no double count | (4, 4, 4)
+PASS A reload: result 4/45, 45 not 90 | (4, 4)
+PASS no errors in R26-02 A/B | ([], ([], []))
+PASS scenario2: B on Q3 of same exam
+PASS scenario2: A submitted 2/45 | 2
+PASS scenario2: B sees locked 2/45 result | 2
+PASS scenario2: B late pick ignored; no second result (not 3/45) | (2, 2, None)
+PASS scenario2: A reload has no resume (already submitted)
+PASS scenario2: attempts 2, stats.exam 2 (not 90) | (2, {'s': 2, 'c': 2})
+PASS scenario2: no errors | ([], [])
+PASS simultaneous submit: single ledger entry | {'exmxz0zp3q3x93uq': 1797963411875}
+PASS simultaneous submit: one score 2/45, attempts 2 (no double count) | (2, 45, 2, {'s': 2, 'c': 2})
+PASS simultaneous submit: saved exam cleared
+PASS simultaneous submit: both tabs show confirmed 2/45 (or read-only lock) | ('2', '2')
+PASS simultaneous submit: no errors | ([], [], [], [])
+PASS B on old exam Q3
+PASS swap confirm shows old exam | 중1 · 6월 모의고사를 풀던 중이에요. 답한 2문항과 남은 시간 79:57이 사라집니다. 지우고 처음부터 새로 시작할까요?
+PASS A new exam: different examId, 고1 11월, empty | ('exmxz0zy476zh8ml', 3, '11월')
+PASS A new exam Q1 answer saved | [0, None]
+PASS B detects replace → stale banner | 다른 탭에서 모의고사가 바뀌었어요
+PASS B choices locked (read-only)
+PASS B late pick rejected: new exam id/startedAt/ids/answers intact | ('exmxz0zy476zh8ml', 1797963420535, [0, None, None, None])
+PASS B late pick: no grading/stats from old exam | (None, None, None)
+PASS B stale tab hides grade submit button
+PASS B reload: home CTA resumes new exam 1/45 | ('모의고사 이어서 풀기', '1/45')
+PASS B reload: resume panel shows 고1 · 11월 1/45 | 고1 · 11월 · 1/45 · 남은 79:57
+PASS B resumes new exam at Q2; ids/startedAt/order/answers intact | ('2 / 45', 'exmxz0zy476zh8ml', [0, None])
+PASS A reload: new exam preserved (examId/startedAt/answers)
+PASS no errors in R26-03 | ([], ([], []))
+PASS empty exam warns before grading | 아직 45문항이 비어 있습니다. 비운 채로 채점하면 그 문항은 틀린 문항으로 채점됩니다. 한 번 더 누르면 
+PASS empty exam result 0/45 shown
+PASS empty exam: attempts 0 / solved 0 / correct 0 | (0, 0, 0)
+PASS empty exam: stats.exam absent or 0 | None
+PASS empty exam: wrong list 0 | []
+PASS empty exam: no streak / no learning day | (0, '')
+PASS empty exam: result record still 0/45 | 0
+PASS home after empty exam: 푼 문항 0/1050 | 0
+/1050
+PASS home after empty exam: wrong 0 · streak 0 | ('0\n개', '0일')
+PASS reload after empty exam: still 0/1050 | 0
+/1050
+PASS partial exam: attempts 2 / solved 2 / correct 1 | (2, 2, 1)
+PASS partial exam: stats.exam 2/1 | {'s': 2, 'c': 1}
+PASS partial exam: wrong list has only answered wrong (1) | ['v20']
+PASS partial exam: streak 1 day | (1, '2026-12-23')
+PASS expired empty exam auto-graded 0/45, no learning amount | (0, 0, 0, [], 0)
+PASS no errors in MK-06 | ([], [])
+PASS 45-answered exam scored 43/45 | 43
+PASS progress 45 distinct / attempts 45 / correct 43 | (45, 45, 43)
+PASS wrong list = 2 answered wrong | ['r45q2', 'l24q5']
+PASS home progress 45/1050 | 45
+/1050
+PASS wrong-note retry reaches result
+PASS repeat same 2 questions: progress stays 45 (not 47) | 45
+PASS repeat: attempts increased to 47 | 47
+PASS repeat: wrong list cleared | []
+PASS home progress still 45/1050 | 45
+/1050
+PASS all 1050 unique solved → 1050/1050 | 1050
+/1050
+PASS answering again at cap stays 1050/1050 (no 1051) | 1050
+/1050
+PASS legacy 1,200 capped to 1050/1050 | 1050
+/1050
+PASS legacy accuracy uses attempts (800/1200 = 67%) | 67
+%
+PASS no errors in MK-07 | ([], [])
+PASS OMR closes after picking 24
+PASS now at Q24 with Q1 answer kept | 24 / 45
+PASS one exit tap after OMR jump returns home | home
+PASS answer preserved after exit
+PASS resume meta shows 1/45 | 중1 · 6월 · 1/45 · 남은 79:59
+PASS resume starts at Q2 | 2 / 45
+PASS at Q24 again
+PASS one browser back after OMR jump returns home | home
+PASS answer preserved after back
+PASS resume still at Q2 after back | 2 / 45
+PASS no errors in MK-09 | ([], [])
+PASS title screen shown first
+PASS home visible after start
+PASS quiz feedback appears after choice
+PASS quick 10 result shown
+PASS browser back from exam returns home with saved exam | 모의고사를 잠시 내려놓았습니다. 이어서 풀 수 있어요.
+PASS resume available after back | 중2 · 6월 · 1/45 · 남은 80:00
+PASS resume goes to Q2 | 2 / 45
+PASS OMR from last question warns before grading | 아직 43문항이 비어 있습니다. 비운 채로 채점하면 그 문항은 틀린 문항으로 채점됩니다. 
+PASS manual submit result shown & saved exam cleared | 2
+PASS manual score matches answers | (2, 2)
+PASS manual result record stored
+PASS review mode renders
+PASS no errors in regression flow | ([], [])
+PASS service worker registered & controlling | (True, True)
+PASS cache is middle-korean-v32 (old v27 removed) | ['middle-korean-v33']
+PASS precache has index/sw files | ['https://toheartgirl.github.io/happystudy/middle-korean/munji-library.webp', 'https://toheartgirl.github.io/happystudy/middle-korean/manifest.webmanifest', 'https://toheartgirl.github.io/happystudy/middle-korean/icons/icon-192.png']
+PASS offline reload opens app from cache | 중학 국어 · 언어영역
+PASS offline home visible & question count | 4개 영역 · 1050문항
+PASS no errors in offline flow | ([], [])
+
+TOTAL 219/219 passed
