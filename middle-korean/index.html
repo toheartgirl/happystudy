@@ -12857,6 +12857,9 @@ const STUDY = [
   var termSheet = $('termSheet'), unitSheet = $('unitSheet'), pickBody = $('pickBody');
 
   function matchLevel(q){ return level === 'all' || q.level === level; }
+  /* R32-01: 단원 카드의 문항 수·단계 합계·전체 풀기 안내·실제 출제 분모가 모두 같은 문항 배열을 쓰도록 한 곳에서 뽑는다 */
+  function unitQuestions(g){ return g.questions.filter(matchLevel); }
+  function areaQuestions(id){ return (LIST_BY_AREA[id] || []).filter(matchLevel); }
   function shuffle(a){
     for(var i = a.length - 1; i > 0; i--){
       var j = Math.floor(Math.random() * (i + 1));
@@ -13121,12 +13124,11 @@ const STUDY = [
     var view = pickerView(area);
     var gi = gradeInfo(myGrade);
     var units = area.groups.map(function(g, i){
-      var n = g.questions.filter(function(q){ return matchLevel(q) && inGrade(q, gradeBand()); }).length;
-      var all = g.questions.filter(matchLevel).length;
-      return {gi:i, label:g.unitLabel, type: g.passage ? (g.passage.type || '지문') : '단원', n:n, all:all,
+      var n = unitQuestions(g).length;
+      return {gi:i, label:g.unitLabel, type: g.passage ? (g.passage.type || '지문') : '단원', n:n,
               grade:g.grade || 'm2', step:g.step || null, own: g.grade === myGrade};
     });
-    var total = LIST_BY_AREA[area.id].filter(matchLevel).length;
+    var total = areaQuestions(area.id).length;
     var html = '<h2 class="pick-h" id="pickTitle">' + area.name + '</h2>';
     html += '<p class="pick-sub">' + area.sub + ' · ' + (level === 'all' ? '전체' : level) + ' ' + total + '문항';
     if(area.id === 'grammar' || area.id === 'literature'){
@@ -13143,7 +13145,7 @@ const STUDY = [
       stairHTML += '<div class="stairs">';
       defs.forEach(function(d){
         var pool = units.filter(function(u){ return u.step === d.step; });
-        var qn = pool.reduce(function(k, u){ return k + u.all; }, 0);
+        var qn = pool.reduce(function(k, u){ return k + u.n; }, 0);
         stairHTML += '<button type="button" class="stair' + (pickStep === d.step ? ' on' : '') + '" data-step="' + d.step + '">' +
           '<span class="sn">' + d.step + '</span>' +
           '<span class="sb"><b>' + d.name + '<em>' + d.tag + '</em></b><i>' + d.desc + '</i></span>' +
@@ -13166,7 +13168,7 @@ const STUDY = [
       html += '<p class="empty-note">이 난이도의 문항이 없습니다. 난이도를 바꿔 보세요.</p>';
     } else {
       show.forEach(function(u){
-        var cnt = u.n || u.all;
+        var cnt = u.n;
         html += '<button type="button" class="pick-u' + (u.own ? ' on-grade' : '') + '" data-gi="' + u.gi + '">' +
           '<span><b>' + u.label + '<span class="gbadge">' + gradeInfo(u.grade).short + '</span></b>' +
           '<em>' + u.type + ' · ' + cnt + '문항</em></span>' +
@@ -13247,7 +13249,7 @@ const STUDY = [
     if(!area) return;
     var g = area.groups[gi];
     if(!g) return;
-    var list = g.questions.filter(matchLevel);
+    var list = unitQuestions(g);
     if(!list.length){ toast('이 난이도의 문항이 없습니다.'); return; }
     startSession({kind:'unit', areaId:areaId, gi:gi, label:g.unitLabel, list:list});
   }
@@ -13264,7 +13266,7 @@ const STUDY = [
     var area = AREA_BY_ID[areaId];
     if(!area) return;
     var band = gradeBand();
-    var all = LIST_BY_AREA[areaId].filter(matchLevel);
+    var all = areaQuestions(areaId);
     var own = shuffle(all.filter(ownGrade));
     var rest = shuffle(all.filter(function(q){ return !ownGrade(q) && inGrade(q, band); }));
     var list = own.concat(rest).slice(0, n);
@@ -13660,7 +13662,7 @@ const STUDY = [
   function startArea(areaId){
     var area = AREA_BY_ID[areaId];
     if(!area) return;
-    var list = LIST_BY_AREA[areaId].filter(matchLevel);
+    var list = areaQuestions(areaId);
     if(!list.length){ toast('이 난이도의 문항이 없습니다.'); return; }
     startSession({kind:'area', areaId:areaId, label:area.name, list:list});
   }
