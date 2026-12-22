@@ -1,5 +1,9 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/
+   v50: 이슈 #4 Codex v49 재검수(R49-01~05) 명국 해설 수정 — 오페라 게임 2...d6(f8 비숍이 막힘,
+   c8 대각선 열림)·6...Nf6(f3 퀸 경로를 막아 f7 간접 방어)·13.Rxd7(룩·퀸·나이트 모두 되잡기 가능)·
+   14...Qe6(d7 룩을 대각선으로 수비), 사베드라 6.c8=R(퀸이면 ...Rc4+ 7.Qxc4 스테일메이트 명시),
+   4수 체크메이트 함정 3...Nf6(퀸 공격일 뿐 f7 수비 아님)·레갈의 함정 4.Nc3(레갈) 해설 보정.
    v49: 배움 교실에 🏆 명국 따라 두기(세계 체스 명국 5선 — 한 수씩 ◀ 이전 / ▶ 다음 수,
    핵심 수는 판 위에서 직접 찾아 두기·승급 말 고르기, 냥코치 해설) +
    결과/복기 화면 📋 기보 복사(PGN·SAN 수순, 로컬 클립보드 전용).
@@ -15,7 +19,7 @@
    구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
    정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v49';
+const CACHE = 'cat-chess-v50';
 const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
