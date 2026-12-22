@@ -75,3 +75,10 @@
 - `v3-09-parentlocal-copied.png` / `v3-10-parentlocal-delete-pull.png` — 엄마·아빠 폰 같은 폰 미리보기
 - `v3-11-parentremote-copied.png` / `v3-12-parentremote-kid-deleted.png` — 연결된 엄마 폰 → 아이 폰 반영
 - `v3-13-bar-handles.png` / `v3-14-move-preview.png` / `v3-15-top-pull.png` — v2 막대 회귀
+- `live-01-schedule.png` · `live-02-bar.png` · `live-03-edit-sticky.png` · `live-04-copy-sheet.png` · `live-05-copy-saved.png` · `live-06-delete-pulled.png` · `live-07-back-toast.png` — 라이브 배포 화면
+
+## 배포 · 라이브 검증 (2026-12-22)
+- 커밋 **`d77afa8`** (`toheartgirl <367353236+toheartgirl@users.noreply.github.com>`, `toheartgirl/happystudy` `main` 푸시 완료).
+- **라이브 해시**: 배포 파일 11종 전부 로컬 = 라이브 일치 (index.html `9d7ccf4d…` · app.js `8a4772dc…` · sw.js `50af7127…` · phrases.js `26380731…` · manifest `695950c5…` · peerjs `ad5d8870…` · 아이콘 3종 · 폰트 2종).
+- **`live_check.py` 29/29 PASS**: 라이브 HB.version 2.1 · 수학 5시간 10분/21블록 · 막대 손잡이 3종(v2 회귀) · 편집 시트 하단 액션 바 sticky(스크롤 0에서 4버튼 뷰포트 안·히트 정상) · 복사 → 복사본 추가 시트(안내 1줄·내용 그대로·시작 09:05·ripple 기본 꺼짐·취소|저장·21블록 유지) · 취소 무변화 · ripple 체크 복사 저장(09:05 복사본·개념 09:45·취침 21:40·`블록을 복사했어요 [되돌리기]`) · 복사본 삭제(`블록을 지우고 뒤 일정을 40분 당겼어요 [되돌리기]`·개념 09:05 복귀) · 되돌리기 22블록 복원 · 뒤로가기(막대→카드, 타이머→일정, 루트 토스트) · 타이머·잔소리 스모크 · **SW `haru-block-v3` 등록 & 옛 `haru-block-v1/v2` 캐시 없음** · 콘솔 오류 0.
+- **피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` 동기화**: `mini-apps/haru-block/`에 v3 파일 복사 후 `mini-app update` → `code: updated` (page + 9 files: app.js·phrases.js·sw.js·vendor/peerjs.min.js·fonts 2·icons 3; `manifest.webmanifest`는 형식 정책상 제외 — v1·v2와 동일). 다시 `mini-app pull` 한 페이지 sha256 `9d7ccf4d…` = 원본과 일치 확인. 새 seen: `pjxZp41kyTWm98uUfIB6yDySE6csxPUgHjiSqV2J23W8`.
