@@ -1,0 +1,67 @@
+[
+ {
+  "name": "A1 방 생성 timer 3 · clk 없음(대기 중)",
+  "ok": true,
+  "extra": "None"
+ },
+ {
+  "name": "A2 참가: clk={tm 3, w 180, b 180, ply 0, t0(ms)} · t0 양수 13자리",
+  "ok": true,
+  "extra": "{'b': 180, 'ply': 0, 't0': 1797937983470, 'tm': '3', 'w': 180}"
+ },
+ {
+  "name": "A3 백 e2e4(ply 0): 서버가 새 스냅샷 확정 — ply 1 · w 만 감소 · b 180 그대로 · t0 증가",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1797937983471, 'tm': '3', 'w': 179.999}"
+ },
+ {
+  "name": "A4 흑 e7e5(ply 1): ply 2 · b 만 감소(약 0.4초) · w 는 clk1 그대로",
+  "ok": true,
+  "extra": "{'b': 179.598, 'ply': 2, 't0': 1797937983873, 'tm': '3', 'w': 179.999}"
+ },
+ {
+  "name": "A5 public 에 기존 timer·t0 도 유지(하위 호환)",
+  "ok": true,
+  "extra": "('3', 1797937983470)"
+ },
+ {
+  "name": "A6 폴링: 방장·손님 응답의 clk 가 같음",
+  "ok": true,
+  "extra": "({'b': 179.598, 'ply': 2, 't0': 1797937983873, 'tm': '3', 'w': 179.999}, {'b': 179.598, 'ply': 2, 't0': 1797937983873, 'tm': '3', 'w': 179.999})"
+ },
+ {
+  "name": "A7 응답 side: 방장 w · 손님 b",
+  "ok": true,
+  "extra": "('w', 'b')"
+ },
+ {
+  "name": "A8 서버 시각 기준 백 시간 소진 → status over · result timeout · winner b",
+  "ok": true,
+  "extra": "{'kind': 'timeout', 'winner': 'b'}"
+ },
+ {
+  "name": "A9 시간패 확정은 방장 응답에서도 동일(status over · winner b)",
+  "ok": true,
+  "extra": "{'kind': 'timeout', 'winner': 'b'}"
+ },
+ {
+  "name": "A10 재대국: hostSide b · timer 5 · clk {w 300, b 300, ply 0, t0 새 값}",
+  "ok": true,
+  "extra": "{'b': 300, 'ply': 0, 't0': 1797937983878, 'tm': '5', 'w': 300}"
+ },
+ {
+  "name": "A11 재대국 뒤 흰(손님) 첫 수: clk.ply 1 · w 감소 · b 300",
+  "ok": true,
+  "extra": "{'b': 300.0, 'ply': 1, 't0': 1797937983879, 'tm': '5', 'w': 299.999}"
+ },
+ {
+  "name": "A12 제한시간 없음: clk tm none · w/b 0 · 서버 시간패 없음",
+  "ok": true,
+  "extra": "{'b': 0, 'ply': 0, 't0': 1797937983881, 'tm': 'none', 'w': 0}"
+ },
+ {
+  "name": "A13 제한시간 없음 착수: clk tm none 유지(0)",
+  "ok": true,
+  "extra": "{'b': 0, 'ply': 0, 't0': 1797937983881, 'tm': 'none', 'w': 0}"
+ }
+]
