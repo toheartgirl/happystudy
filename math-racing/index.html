@@ -3672,11 +3672,11 @@ var PG=(function(){
       form=ri(1,3);
       if(form===1){
         a=ri(2,9); x=ri(2,12); c=ri(2,15); d=a*x+c;
-        return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'c를 빼지 않고 더했어요','Added c instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1>0?x-1:x+2,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
+        return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'빼야 할 '+c+'를 더했어요','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1>0?x-1:x+2,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
       }
       if(form===2){
         a=ri(2,9); x=ri(3,12); c=ri(2,15); d=a*x-c; if(d<1){ c=1; d=a*x-1; }
-        return R([T(a),O('×'),O('□'),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'+'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'c를 더하지 않고 뺐어요','Subtracted c instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+        return R([T(a),O('×'),O('□'),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'+'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'더해야 할 '+c+'를 빼고 계산했어요','Subtracted '+c+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
       }
       x=ri(3,15); a=ri(2,10); b=ri(2,6); d=(x+a)*b;
       return R([O('('),O('□'),O('+'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x+a)+', '+(x+a)+'−'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x+a)+', then −'+a+'='+x+'.'), [X(d/b,'괄호 안 '+a+'를 빼지 않았어요','Forgot to subtract '+a+' from the bracket'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
@@ -3685,15 +3685,15 @@ var PG=(function(){
     form=ri(1,3);
     if(form===1){
       a=ri(3,9); x=ri(11,30); c=ri(10,40); d=a*x+c;
-      return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'c를 빼지 않고 더했어요','Added c instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+      return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'빼야 할 '+c+'를 더했어요','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
     }
     if(form===2){
       a=ri(3,12); x=ri(5,20); if(x<=a) x=a+ri(2,8); b=ri(3,9); d=(x-a)*b;
-      return R([O('('),O('□'),O('−'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x-a)+', '+(x-a)+'+'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x-a)+', then +'+a+'='+x+'.'), [X(d/b,'괄호 안 '+a+'를 더하지 않았어요','Forgot to add '+a+' to the bracket'), X(d/b>a?d/b-a:d/b+1,'더해야 할 a를 뺐어요','Subtracted a instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+      return R([O('('),O('□'),O('−'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x-a)+', '+(x-a)+'+'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x-a)+', then +'+a+'='+x+'.'), [X(d/b,'괄호 안 '+a+'를 더하지 않았어요','Forgot to add '+a+' to the bracket'), X(d/b>a?d/b-a:d/b+1,'더해야 할 '+a+'를 빼고 계산했어요','Subtracted '+a+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
     }
     a=pick([2,3,4,5]); x=a*ri(3,10); c=ri(2,9); b=x/a-c; if(b<1){ a=2; x=12; c=2; b=4; }
     d=b;
-    return R([O('□'),O('÷'),T(a),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(x/a)+', '+(x/a)+'×'+a+'='+x+'.', 'First '+d+'+'+c+'='+(x/a)+', then ×'+a+'='+x+'.'), [X(d+c,'×'+a+'를 빠뜨렸어요','Forgot ×'+a), X(d*a+c,'c를 빼지 않고 더했어요 (□÷'+a+'='+(d+c)+'일 때)','Added c instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+    return R([O('□'),O('÷'),T(a),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(x/a)+', '+(x/a)+'×'+a+'='+x+'.', 'First '+d+'+'+c+'='+(x/a)+', then ×'+a+'='+x+'.'), [X(d+c,'×'+a+'를 빠뜨렸어요','Forgot ×'+a), X(d*a+c,'빼야 할 '+c+'를 더했어요 (□÷'+a+'='+(d+c)+'일 때)','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
   }
 
   /* ---------- 생활 응용(문장제) ---------- */
@@ -3748,7 +3748,7 @@ var PG=(function(){
     }
     a=ri(2,5); x=ri(4,12); c=ri(3,15); d=a*x-c; if(d<1){ a=2; x=6; c=3; d=9; }
     why=W('거꾸로: '+d+'+'+c+'='+(a*x)+', '+(a*x)+'÷'+a+'='+x+'.', 'Work backwards: '+d+'+'+c+'='+(a*x)+', ÷'+a+'='+x+'.');
-    return R([WT('어떤 수의 '+a+'배에서 '+c+'를 빼니 '+d+', 어떤 수는','A number × '+a+' minus '+c+' equals '+d+'. What is the number')],x,[a,c,d],why,[X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'c를 더하지 않고 뺐어요','Subtracted '+c+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+    return R([WT('어떤 수의 '+a+'배에서 '+c+'를 빼니 '+d+', 어떤 수는','A number × '+a+' minus '+c+' equals '+d+'. What is the number')],x,[a,c,d],why,[X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'더해야 할 '+c+'를 빼고 계산했어요','Subtracted '+c+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
   }
 
 
