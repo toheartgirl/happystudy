@@ -5,7 +5,7 @@
    · 그 밖의 같은 출처 파일(폰트·아이콘·peerjs)은 캐시를 먼저 주고 뒤에서 갱신합니다.
    · 파일을 고쳐 올리면 CACHE 이름의 번호를 올려 주세요. */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/haru-block/)·로컬 모두 대응
-const CACHE = 'haru-block-v3';
+const CACHE = 'haru-block-v4';
 const NET_TIMEOUT = 2000;
 const PRECACHE = [
   BASE,

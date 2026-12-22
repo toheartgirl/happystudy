@@ -128,7 +128,11 @@ a{color:inherit}
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px);transform:translate(-50%,18px);z-index:85;background:#2A2520;color:#FFF8EF;border-radius:16px;padding:9px 10px 9px 16px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:650;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;max-width:calc(100vw - 28px);width:max-content}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{background:rgba(255,255,255,.16);color:#FFD9A8;border-radius:10px;padding:8px 11px;font-weight:800;font-size:13px;min-height:38px;white-space:nowrap}
+.toast #toastMsg{min-width:0;flex:1 1 auto;line-height:1.35;word-break:keep-all}
+.toast button{background:rgba(255,255,255,.16);color:#FFD9A8;border-radius:10px;padding:8px 11px;font-weight:800;font-size:13px;min-height:38px;white-space:nowrap;flex:none}
+.toast.two-act{max-width:calc(100vw - 16px);gap:6px;padding:8px 8px 8px 14px;font-size:13px}
+.toast.two-act button{padding:8px 10px;font-size:12.5px}
+.toast.two-act #toastAct2{background:rgba(255,255,255,.28);color:#FFF2DE}
 
 /* 모달 · 시트 */
 body.modal-open{overflow:hidden}
@@ -213,7 +217,13 @@ textarea.f-input{padding:12px 14px;min-height:92px;resize:vertical;line-height:1
 .math-seg{flex:0 0 auto;border-radius:6px;min-width:5px}
 .math-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);font-weight:650}
 
-.view-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.view-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;flex-wrap:wrap}
+.view-tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:nowrap}
+.view-tools .btn{min-height:44px}
+.undo-btn{min-height:44px;font-weight:800}
+.undo-btn.has-undo{background:color-mix(in srgb,var(--brand) 11%,var(--card));color:color-mix(in srgb,var(--brand) 82%,var(--ink));border-color:color-mix(in srgb,var(--brand) 30%,transparent)}
+.undo-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;line-height:1}
+.undo-count[hidden]{display:none}
 .seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line-2);padding:3px;border-radius:14px}
 .seg button{height:38px;padding:0 13px;border-radius:11px;font-size:13px;font-weight:750;color:var(--ink-2);white-space:nowrap}
 .seg button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
@@ -616,7 +626,7 @@ body.stand-black .tab-btn.active{color:#FF8A58}
 </div>
 
 <div class="drag-ghost" id="dragGhost" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" hidden></button><button id="toastAct2" hidden></button></div>
 <div class="alarm-banner" id="alarmBanner" role="alert" aria-live="assertive"></div>
 <div class="modal-root" id="modalRoot"></div>
 <div class="confetti-layer" id="confettiLayer"></div>

@@ -177,13 +177,21 @@
 
   /* ───────────────────────── 토스트 · 모달 ───────────────────────── */
   var toastTimer = 0;
-  function toast(msg, actLabel, actFn, ms) {
-    var el = $('#toast'), btn = $('#toastAct');
+  // act2는 두 번째 버튼(선택): { label, fn }
+  function toast(msg, actLabel, actFn, ms, act2) {
+    var el = $('#toast'), btn = $('#toastAct'), btn2 = $('#toastAct2');
     $('#toastMsg').textContent = msg;
     if (actLabel && actFn) {
       btn.hidden = false; btn.textContent = actLabel;
       btn.onclick = function () { hideToast(); try { actFn(); } catch (e) {} };
     } else { btn.hidden = true; btn.onclick = null; }
+    if (btn2) {
+      if (act2 && act2.label && act2.fn) {
+        btn2.hidden = false; btn2.textContent = act2.label;
+        btn2.onclick = function () { hideToast(); try { act2.fn(); } catch (e) {} };
+      } else { btn2.hidden = true; btn2.onclick = null; }
+    }
+    el.classList.toggle('two-act', !!(act2 && act2.label && act2.fn && actLabel && actFn));
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, ms || 5200);
@@ -289,19 +297,37 @@
   });
   navSync();
 
-  /* ───────────────────────── 실행 취소(Undo) ───────────────────────── */
-  var UNDO = null;
+  /* ───────────────────────── 실행 취소(Undo) — 여러 단계 스택 ───────────────────────── */
+  // 바뀌기 전 일정 스냅샷을 최대 20단계까지 쌓아 두고, 일정 화면의 상시 ‘↩️ 되돌리기’ 버튼과
+  // 토스트의 [되돌리기]로 최근 것부터 하나씩 되돌린다.
+  var UNDO_MAX = 20;
+  var undoStack = [];
   function pushUndo(label, mode, schedBefore) {
-    UNDO = { label: label, mode: mode, sched: schedBefore };
+    undoStack.push({ label: label, mode: mode, sched: schedBefore });
+    while (undoStack.length > UNDO_MAX) undoStack.shift();
+    updateUndoBtn();
   }
+  function undoCount() { return undoStack.length; }
   function doUndo() {
-    if (!UNDO) return;
-    var u = UNDO; UNDO = null;
-    saveSched(u.mode, u.sched);
+    if (!undoStack.length) return;
+    var u = undoStack.pop();
+    var restored = u.sched.map(function (b) { return Object.assign({}, b); });
+    saveSched(u.mode, restored);
     if (u.mode === S.mode || S.tab === 'family') { renderTab(); }
-    toast('되돌렸어요 · ' + u.label, null, null, 2600);
+    updateUndoBtn();
+    toast('되돌렸어요 · ' + u.label, null, null, 2800);
   }
-  function undoToast(msg) { toast(msg, '되돌리기', doUndo, 6500); }
+  function updateUndoBtn() {
+    var b = document.getElementById('undoBtn');
+    if (!b) return;
+    var n = undoStack.length;
+    b.disabled = n === 0;
+    b.classList.toggle('has-undo', n > 0);
+    b.setAttribute('aria-label', n ? ('되돌리기 — ' + n + '단계 남음') : '되돌리기 — 되돌릴 내용 없음');
+    var c = b.querySelector('.undo-count');
+    if (c) { c.hidden = n < 2; c.textContent = n > 1 ? String(n) : ''; }
+  }
+  function undoToast(msg, act2) { toast(msg, '되돌리기', doUndo, 7000, act2 || null); }
 
   /* ───────────────────────── 헤더 · 탭바 ───────────────────────── */
   function renderHeader() {
@@ -386,13 +412,17 @@
         '</section>' +
         '<div class="view-row">' +
           '<div class="seg" id="viewSeg" role="tablist" aria-label="보기 방식"><button data-view="cards" class="' + (S.view === 'cards' ? 'active' : '') + '">카드 목록</button><button data-view="bar" class="' + (S.view === 'bar' ? 'active' : '') + '">시간표 막대</button></div>' +
-          '<button class="btn btn-soft btn-sm" id="addBtn">＋ 블록 추가</button>' +
+          '<div class="view-tools">' +
+            '<button type="button" class="btn btn-ghost btn-sm undo-btn" id="undoBtn" disabled>↩️ 되돌리기<span class="undo-count" hidden></span></button>' +
+            '<button class="btn btn-soft btn-sm" id="addBtn">＋ 블록 추가</button>' +
+          '</div>' +
         '</div>' +
         '<div id="schedBody" class="' + (S.view === 'bar' ? 'bar-body' : 'cards-body') + '">' + (S.view === 'bar' ? barHTML(sched, log) : cardsHTML(sched, log)) + '</div>' +
       '</div>';
 
     bindSchedule();
     updateHero();
+    updateUndoBtn();
     if (S.view === 'bar') setTimeout(initBarScroll, 20);
   }
 
@@ -570,6 +600,7 @@
     var pb = $('#presetBtn'); if (pb) pb.addEventListener('click', function () { openPresetSheet('kid'); });
     var mb = $('#menuBtn'); if (mb) mb.addEventListener('click', openMenuSheet);
     var ab = $('#addBtn'); if (ab) ab.addEventListener('click', function () { openEditSheet({ mode: S.mode, blockId: null, ctx: 'kid' }); });
+    var ub = $('#undoBtn'); if (ub) ub.addEventListener('click', function () { if (!ub.disabled) doUndo(); });
     $$('#viewSeg button').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (S.view === btn.dataset.view) return;
@@ -750,6 +781,29 @@
     next.dur = nd;
     return moved;
   }
+  /* ---------- 줄임 흡수 직후 ‘뒤 전체 당기기’ ---------- */
+  // 바로 뒷 블록이 흡수해 늘어난 길이(min)를 원래 길이(origNextDur)로 되돌리고,
+  // 그 뒤 모든 블록을 min만큼 앞으로(위로) 당겨 처음 수정 의도대로의 시간표로 복구한다.
+  function pullAllAfterAbsorb(mode, nextId, min, origNextDur) {
+    var sched = getSched(mode);
+    var i = -1; for (var k = 0; k < sched.length; k++) if (sched[k].id === nextId) i = k;
+    if (i < 0 || !(min > 0)) return;
+    var before = scheduleSnapshotForUndo(mode);
+    var b = sched[i];
+    b.dur = (origNextDur != null) ? Math.max(5, origNextDur) : Math.max(5, b.dur - min);
+    for (var j = i + 1; j < sched.length; j++) {
+      var prevEnd = blockEnd(sched[j - 1]);
+      sched[j].start = clamp(Math.max(sched[j].start - min, prevEnd), 0, 1439);
+    }
+    pushUndo('뒤 일정을 ' + min + '분 당겼어요', mode, before);
+    saveSched(mode, sched);
+    if (mode === S.mode || S.tab === 'family') renderTab(); else updateUndoBtn();
+    undoToast('뒤 일정을 ' + min + '분 당겼어요 · 바로 뒤 블록도 원래 길이로');
+  }
+  function makePullAction(mode, nextId, min, origNextDur) {
+    if (!(min > 0) || !nextId) return null;
+    return { label: '뒤 전체 당기기', fn: function () { pullAllAfterAbsorb(mode, nextId, min, origNextDur); } };
+  }
   /* ---------- 블록 삭제 후 뒤 일정 자동 당기기 ---------- */
   // ripple 켜짐 + 삭제한 블록과 바로 뒷 블록이 맞닿아 있었으면(다음 블록이 뒤로 밀려 있던 상태 포함)
   // 삭제한 길이(cur.dur)만큼 뒤 일정을 전부 위로 당겨 원래 시간대로 복구한다.
@@ -838,7 +892,9 @@
         saveSched(mode, cand.sched);
         renderSchedule();
         var nb = cand.sched[idx];
-        undoToast('길이를 바꿨어요 · ' + nb.title.slice(0, 12) + ' ' + fmtDur(nb.dur));
+        var nxtB = cand.sched[idx + 1], origNext = sched0[idx + 1];
+        var pullAct = (cand.absorbed > 0 && nxtB) ? makePullAction(mode, nxtB.id, cand.absorbed, origNext ? origNext.dur : null) : null;
+        undoToast('길이를 바꿨어요 · ' + nb.title.slice(0, 12) + ' ' + fmtDur(nb.dur), pullAct);
       } else {
         renderSchedule();
       }
@@ -1352,18 +1408,21 @@
             var cur = Object.assign({}, newSched[idx], form);
             newSched[idx] = cur;
             var next2 = newSched[idx + 1];
+            var pullInfo = null;
             if (next2) {
               var ov2 = blockEnd(cur) - next2.start;
               if (ov2 > 0) {
                 if (ripple) for (var q2 = idx + 1; q2 < newSched.length; q2++) newSched[q2].start = clamp(newSched[q2].start + ov2, 0, 1439);
               } else if (ov2 < 0 && ripple) {
                 // 끝이 앞당겨짐 → 바로 뒷 블록만 시작을 당기고 길이로 흡수(끝 고정), 그 뒤 일정은 그대로
-                absorbShrinkIntoNext(newSched, idx, oldEnd);
+                var origNextDur = next2.dur;
+                var absorbedMin = absorbShrinkIntoNext(newSched, idx, oldEnd);
+                if (absorbedMin > 0 && newSched[idx + 1]) pullInfo = { nextId: newSched[idx + 1].id, min: absorbedMin, origNextDur: origNextDur };
               }
             }
           }
           popModal();
-          commitSchedule(mode, newSched, isCopy ? '블록을 복사했어요' : (isNew ? '블록을 추가했어요' : '일정을 고쳤어요'), ctx);
+          commitSchedule(mode, newSched, isCopy ? '블록을 복사했어요' : (isNew ? '블록을 추가했어요' : '일정을 고쳤어요'), ctx, pullInfo);
         });
         var copyBtn = $('#editCopy', root);
         if (copyBtn) copyBtn.addEventListener('click', function () {
@@ -1399,7 +1458,7 @@
     });
   }
 
-  function commitSchedule(mode, newSched, label, ctx) {
+  function commitSchedule(mode, newSched, label, ctx, pullInfo) {
     if (ctx === 'parentRemote') {
       if (FAM.mirror && FAM.mirror.scheds) FAM.mirror.scheds[mode] = newSched;
       famSend({ t: 'edit', mode: mode, sched: newSched });
@@ -1409,13 +1468,14 @@
     }
     pushUndo(label, mode, scheduleSnapshotForUndo(mode));
     saveSched(mode, newSched);
+    var pullAct = pullInfo ? makePullAction(mode, pullInfo.nextId, pullInfo.min, pullInfo.origNextDur) : null;
     if (ctx === 'parentLocal') {
       renderTab();
-      undoToast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요');
+      undoToast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요', pullAct);
       return;
     }
     renderTab();
-    if (mode === S.mode) undoToast(label);
+    if (mode === S.mode) undoToast(label, pullAct);
   }
 
   /* ---------- 추천 일과 시트 ---------- */
@@ -1437,7 +1497,7 @@
           '<p class="preset-desc">' + esc(p.desc) + '</p>' +
           '</button>';
       }).join('') + '</div>' +
-      '<p class="privacy-note" style="margin-top:10px">불러오면 지금 일과는 새 일과로 바뀌고, 아래에 ‘되돌리기’가 잠깐 나타나요.</p>';
+      '<p class="privacy-note" style="margin-top:10px">불러오면 지금 일과는 새 일과로 바뀌고, 일정 화면 위의 ‘↩️ 되돌리기’ 버튼으로 언제든 되돌릴 수 있어요.</p>';
     pushModal({
       id: 'preset',
       html: function () { return html; },
@@ -1456,6 +1516,27 @@
   }
 
   /* ---------- 정리 ⋯ 메뉴 ---------- */
+  function gapTotalOf(sched) {
+    var g = 0;
+    for (var i = 1; i < sched.length; i++) { var gg = sched[i].start - blockEnd(sched[i - 1]); if (gg > 0) g += gg; }
+    return g;
+  }
+  // 첫 블록의 시작 시각은 그대로 두고, 시작 시각 순서대로 모든 블록을 앞 블록 끝에 빈틈 없이 붙인다.
+  function packBlocksTight(mode) {
+    var sched = getSched(mode);
+    if (sched.length < 2) { toast('블록이 2개 이상 있어야 빈틈을 정리할 수 있어요', null, null, 2400); return; }
+    var gaps = gapTotalOf(sched);
+    if (gaps <= 0) { toast('이미 빈틈 없이 붙어 있어요', null, null, 2400); return; }
+    var before = scheduleSnapshotForUndo(mode);
+    var ordered = sched.map(function (b, i) { return { b: b, i: i }; })
+      .sort(function (x, y) { return (x.b.start - y.b.start) || (x.i - y.i); })
+      .map(function (x) { return Object.assign({}, x.b); });
+    for (var k = 1; k < ordered.length; k++) ordered[k].start = clamp(blockEnd(ordered[k - 1]), 0, 1439);
+    pushUndo('빈틈 없이 위로 당겼어요', mode, before);
+    saveSched(mode, ordered);
+    if (mode === S.mode || S.tab === 'family') renderTab(); else updateUndoBtn();
+    undoToast('빈틈 없이 위로 당겼어요 · ' + gaps + '분 메움');
+  }
   function shiftAllBlocks(mode, delta) {
     var sched = getSched(mode);
     if (!sched.length) { toast('블록이 없어요'); return; }
@@ -1471,6 +1552,7 @@
     function html() {
       var sched = getSched(mode);
       var first = sched.length ? sched[0].start : 450;
+      var gaps = gapTotalOf(sched);
       return '<div class="sheet-grip"></div>' +
         '<h2 class="sheet-title">⋯ 정리</h2>' +
         '<p class="sheet-sub">' + MODE_MAP[mode].emoji + ' ' + MODE_MAP[mode].name + ' 일과 · ' + sched.length + '블록</p>' +
@@ -1483,6 +1565,11 @@
             '<button class="btn btn-soft" data-shift="10">＋10분</button>' +
             '<button class="btn btn-soft" data-shift="30">＋30분</button>' +
           '</div>' +
+        '</div>' +
+        '<div class="menu-block">' +
+          '<div class="menu-title">🪄 빈틈 없이 위로 당기기</div>' +
+          '<div class="menu-sub">첫 블록 <b>' + fmtHM(first) + '</b> 시작은 그대로 두고, 사이 빈틈 <b>' + gaps + '분</b>을 모두 메워 차례로 붙여요</div>' +
+          '<button class="btn btn-soft btn-block" id="menuTighten" style="min-height:46px">빈틈 없이 위로 당기기</button>' +
         '</div>' +
         '<div class="menu-list">' +
           '<button class="menu-item" id="menuPreset"><span>🔥</span><div><b>추천 일과 불러오기</b><small>올인원 · 표준 집중 · 여유형</small></div><em>›</em></button>' +
@@ -1498,6 +1585,8 @@
         $$('[data-shift]', root).forEach(function (b) {
           b.addEventListener('click', function () { shiftAllBlocks(mode, +b.dataset.shift); refreshModal(); });
         });
+        var mt = $('#menuTighten', root);
+        if (mt) mt.addEventListener('click', function () { popModal(); packBlocksTight(mode); });
         var mp = $('#menuPreset', root); if (mp) mp.addEventListener('click', function () { popModal(); openPresetSheet('kid', mode); });
         var mr = $('#menuReset', root);
         if (mr) mr.addEventListener('click', function () {
@@ -2798,7 +2887,8 @@
   }
 
   window.HB = {
-    version: '2.1', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.2', data: D, S: S, FAM: FAM, UI: UI,
+    undoCount: undoCount,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
     buildSnap: buildSnap, currentInfo: currentInfo, computeTimer: computeTimer, timerCmd: timerCmd,
