@@ -1,5 +1,8 @@
 /* 고양이 체스 — service worker (cache-first, network fallback)
    범위: /happystudy/cat-chess/
+   v51: 배움 교실·명국 해설·공부대전 UI 고도화 — 타이포 위계·대비 4.5:1+·터치 44px+,
+   틀렸을 때 '핵심 한 줄 원리'·정답 뒤 '왜 이 수가 정답일까요?' 해설 카드, 조사·해설 정정,
+   중복이던 P302를 새 비숍 스큐어 문제로 교체, 공부대전 냥코치 문장 조사 정리.
    v50: 이슈 #4 Codex v49 재검수(R49-01~05) 명국 해설 수정 — 오페라 게임 2...d6(f8 비숍이 막힘,
    c8 대각선 열림)·6...Nf6(f3 퀸 경로를 막아 f7 간접 방어)·13.Rxd7(룩·퀸·나이트 모두 되잡기 가능)·
    14...Qe6(d7 룩을 대각선으로 수비), 사베드라 6.c8=R(퀸이면 ...Rc4+ 7.Qxc4 스테일메이트 명시),
@@ -19,7 +22,7 @@
    구 캐시를 삭제한다. 설치 중 503 등으로 필수 HTML 을 못 받으면 설치를 실패시켜
    정상 동작하던 구 캐시·구 워커를 그대로 둔다. 정상 연결이면 빠진 프리캐시 항목을 보충한다. */
 const BASE = '/happystudy/cat-chess/';
-const CACHE = 'cat-chess-v50';
+const CACHE = 'cat-chess-v51';
 const ESSENTIAL = [BASE, BASE + 'index.html'];
 const PRECACHE = [
   BASE,
