@@ -2106,6 +2106,14 @@ main.acad{--ink-3:#5F6184; --acad-good:#0F7A49; --acad-bad:#B02A42}
   main.acad:not(.is-play) .acadhd .backtitle{width:44px; height:44px}
   main.acad:not(.is-play) .acadscnbtn{min-height:38px; padding:6px 10px; font-size:10.5px}
 }
+/* ============================================================
+   ✨ v53 (R52-01): 피드백 카드 자리 예약 — 안내가 길어져도 판이 줄거나 튀지 않게
+   · 판 크기와 안내 카드 높이는 fitBoard()가 문제를 열 때 한 번 정해 그대로 유지
+   · 예약한 높이를 넘는 글자는 카드 안에서만 스크롤(문서 스크롤 0)
+   ============================================================ */
+@media (orientation: portrait){
+  main.acad.is-play .acadmsg{overflow-y:auto; -webkit-overflow-scrolling:touch}
+}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -9645,6 +9653,182 @@ var ACAD = (function () {
     A.built = true;
   }
 
+  /* ---------- v53 (R52-01): 안내 카드 공간 예약 ----------
+     오답(핵심 원리)·정답 해설·힌트가 나타났다 사라질 때 안내 카드 높이가 변해
+     체스판이 눌리거나 튀지 않도록, 이 문제에서 나올 수 있는 가장 긴 안내 카드 높이를
+     미리 재고 판 크기와 카드 높이를 고정한다. */
+  var _msgProbe = null;
+  function msgProbeEl() {
+    if (_msgProbe && _msgProbe.parentNode) return _msgProbe;
+    var host = el('acadPlayView'); if (!host) return null;
+    var p = document.createElement('div');
+    p.id = 'acadMsgProbe'; p.className = 'acadmsg'; p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = 'position:absolute; left:-9999px; top:0; visibility:hidden; pointer-events:none; flex:none; min-height:0; max-height:none; height:auto; overflow:visible;';
+    host.appendChild(p);
+    _msgProbe = p;
+    return p;
+  }
+  function msgParts(head, label, body, extra, princ) {
+    var a = [];
+    if (head) a.push(['b', '', head]);
+    if (label) a.push(['span', 'whylb', label]);
+    if (body) a.push(['span', 'whybody', body]);
+    if (extra) a.push(['span', 'hintline', extra]);
+    if (princ) a.push(['span', 'princip', princ]);
+    return a;
+  }
+  function msgProbeHeight(parts, width) {
+    var p = msgProbeEl(); if (!p) return 0;
+    p.style.width = width + 'px';
+    p.innerHTML = '';
+    for (var i = 0; i < parts.length; i++) {
+      var q = parts[i]; if (!q) continue;
+      if (q.node) { p.appendChild(q.node); continue; }
+      var n = document.createElement(q[0]);
+      if (q[1]) n.className = q[1];
+      n.textContent = q[2] || '';
+      p.appendChild(n);
+    }
+    var h = Math.ceil(p.getBoundingClientRect().height);
+    p.innerHTML = '';
+    return h;
+  }
+  function failWhyList() {
+    return [
+      T('그 칸이 목표는 아니에요. 다시 해 봐요!', 'That is not the goal square. Try again!'),
+      T('아직 메이트가 아니에요. 킹의 도망 칸을 모두 막아 보세요.', 'That is not mate yet. Cover every escape square.'),
+      T('좋은 수지만 정답은 아니에요. 다시 해 봐요!', 'A decent move, but not the answer. Try again!')
+    ];
+  }
+  function lessonPrincip(g0) {
+    if (!g0) return '';
+    if (g0.t === 'goto') return T('⭐ 반짝이는 별 칸이 목표예요. 그 칸을 눌러 보세요.', '⭐ The glowing star square is the goal — tap it.');
+    if (g0.t === 'capture') return T('⭕ 빨간 테두리 친 적을 잡으면 돼요.', '⭕ Capture the enemy piece inside the dashed ring.');
+    if (g0.t === 'castle') return T('🏰 킹을 두 칸 옆으로 옮기면 캐슬링이에요.', '🏰 Move the king two squares sideways to castle.');
+    if (g0.t === 'promo') return T('👑 폰을 끝줄까지 보내면 승급해요.', '👑 Send the pawn to the last rank to promote.');
+    if (g0.t === 'mate1') return T('🎯 킹의 도망 칸을 모두 막고 체크하면 체크메이트예요.', '🎯 Check the king and cover every escape square for mate.');
+    return '';
+  }
+  function promoProbeNode() {
+    var wrap = document.createElement('div'); wrap.className = 'acadmpromo';
+    for (var i = 0; i < 4; i++) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'acadmpbtn';
+      var s1 = document.createElement('b'); s1.textContent = '♕';
+      var s2 = document.createElement('span'); s2.textContent = 'Queen';
+      b.appendChild(s1); b.appendChild(s2); wrap.appendChild(b);
+    }
+    return { node: wrap };
+  }
+  function msgReserve() {
+    var msg = el('acadMsg'); if (!msg) return 0;
+    var w = Math.round(msg.getBoundingClientRect().width);
+    if (!w) w = Math.round(Math.min(window.innerWidth, 560) - 24);
+    var mode = A.study ? 'S' : (A.master ? 'M' : (A.isLesson ? 'L' : 'P'));
+    var id = '';
+    try {
+      if (A.study) id = (A.study.scen || 'free') + ':' + (A.study.level || '');
+      else if (A.master) { var mg0 = masterGame(); id = mg0 ? mg0.id : ''; }
+      else if (A.item) id = A.item.id || '';
+    } catch (e0) { id = ''; }
+    var key = [isEn() ? 'en' : 'ko', w, mode, id, A.cat].join('|');
+    if (A._msgRes && A._msgRes.key === key) return A._msgRes.h;
+    var cands = [], z;
+    var badHead = T('조금 달라요.', 'Not quite.');
+    var badExtra = T('💡 힌트를 눌러도 좋아요.', '💡 Tap Hint if you want a nudge.');
+    var whys = failWhyList();
+    try {
+      if (mode === 'P' && A.item) {
+        var pz = A.item;
+        cands.push(msgParts(T(pz.ko, pz.en), '', T('흰색(내 냥이) 차례예요. 가장 좋은 수를 찾아보세요.', 'White (your cats) to move. Find the best move.'), '', ''));
+        var prin = (A.cat >= 0 && DATA.prins && DATA.prins[A.cat]) ? T('📐 핵심 원리 — ' + DATA.prins[A.cat].ko, '📐 Key idea — ' + DATA.prins[A.cat].en) : '';
+        for (z = 0; z < whys.length; z++) cands.push(msgParts(badHead, '', whys[z], badExtra, prin));
+        cands.push(msgParts(T('정답이에요! 🎉', 'Correct! 🎉'), T('왜 이 수가 정답일까요?', 'Why is this the answer?'), T(pz.whyKo, pz.whyEn), '', ''));
+        var hKo = T(pz.hintKo || '', pz.hintEn || '');
+        cands.push([['b', '', T('💡 힌트 1단계 · 방향', '💡 Hint 1 · Direction')], ['span', '', T(pz.ko, pz.en)], ['span', 'hintline', '💡 ' + hKo], ['span', 'hintline', T('한 번 더 누르면 움직일 칸을 보여 줄게요.', 'Tap again to light up the squares.')]]);
+        var fromN = String(pz.sol || '').substring(0, 2), toN = String(pz.sol || '').substring(2, 4);
+        var PCN = { p: T('폰', 'pawn'), n: T('나이트', 'knight'), b: T('비숍', 'bishop'), r: T('룩', 'rook'), q: T('퀸', 'queen'), k: T('킹', 'king') };
+        var fromPc = '';
+        try { var pp = A.start && A.start.b ? A.start.b[sqFromName(fromN)] : null; if (pp) fromPc = PCN[pp.t] || ''; } catch (e1) {}
+        var h2 = isEn() ? ('Move the piece on ' + fromN + ' to ' + toN + ' — dashed ring → ★ square.') : (fromPc ? (fromPc + ' — ' + fromN + '에 테두리, ' + toN + '에 별이에요. 별 칸으로 옮겨 보세요.') : (fromN + ' → ' + toN + ', 별 칸으로 옮겨 보세요.'));
+        cands.push([['b', '', T('💡 힌트 2단계 · 칸', '💡 Hint 2 · Squares')], ['span', '', T(pz.ko, pz.en)], ['span', 'hintline', '💡 ' + hKo], ['span', 'hintline', h2]]);
+        cands.push(msgParts(T('좋아요! 상대의 응수를 봐요.', 'Good! Now watch the reply.'), '', T('상대는 막는 수밖에 없어요. 이어서 마무리해요!', 'The only reply is forced — finish it off!'), '', ''));
+        cands.push(msgParts(T('이제 메이트로 끝내요!', 'Now finish with mate!'), '', T('킹을 체크메이트로 몰아넣어요.', 'Deliver checkmate.'), '', ''));
+      } else if (mode === 'L' && A.item) {
+        var steps = A.item.steps || [];
+        for (z = 0; z < steps.length; z++) {
+          var stp = steps[z];
+          var sk = T(stp.ko, stp.en), sok = T(stp.okKo, stp.okEn), shk = T(stp.hintKo || '', stp.hintEn || '');
+          cands.push([['b', '', sk]]);
+          if (shk) cands.push([['b', '', sk], ['span', 'hintline', '💡 ' + shk]]);
+          var spr = lessonPrincip(stp.goal || {});
+          for (var q = 0; q < whys.length; q++) {
+            var fp = msgParts(badHead, '', whys[q], badExtra, spr);
+            cands.push(fp);
+            if (shk) cands.push(fp.concat([['span', 'hintline', '💡 ' + shk]]));
+          }
+          cands.push(msgParts(T('정답이에요! 🎉', 'Correct! 🎉'), T('💡 기억할 점', '💡 Remember'), sok, '', ''));
+        }
+      } else if (mode === 'M') {
+        var g = masterGame();
+        if (g && g.moves) {
+          cands.push(msgParts(g.icon + ' ' + T(g.ko, g.en), '', T(g.introKo, g.introEn), T('첫 수부터 핵심 수! 직접 찾아 두어 보세요.', 'The very first move is a key move — find it on the board!'), ''));
+          cands.push(msgParts(g.icon + ' ' + T(g.ko, g.en), '', T(g.introKo, g.introEn), T('▶ 다음 수를 눌러 한 수씩 따라가요.', 'Press ▶ Next to follow move by move.'), ''));
+          cands.push(msgParts(T('🏆 명국 완주!', '🏆 Masterpiece complete!'), '', T(g.endKo, g.endEn), T('다른 명국을 골라 보세요.', 'Pick another game to follow.'), ''));
+          var exK = T('🎯 다음은 핵심 수! 직접 찾아 두어 보세요.', '🎯 Next is a key move — find it on the board!');
+          var exN = T('▶ 다음 수를 눌러 계속해요.', 'Press ▶ Next to continue.');
+          var badM = T('조금 달라요. 다시 해 봐요! 💡 힌트를 눌러도 좋아요.', 'Not quite — try again! 💡 Tap Hint if you want a nudge.');
+          var sideL = [T('흰 차례', 'White to move'), T('흑 차례', 'Black to move')];
+          for (z = 0; z < g.moves.length; z++) {
+            var mv = g.moves[z];
+            var label = masterMoveLabel(z, mv.san);
+            var mk = T(mv.ko, mv.en);
+            cands.push(msgParts(label, '', mk, exK, ''));
+            cands.push(msgParts(label, '', mk, exN, ''));
+            cands.push(msgParts(T('✨ 정답이에요! ', '✨ Correct! ') + label, '', mk, exK, ''));
+            if (mv.hintKo) cands.push(msgParts(T('💡 힌트', '💡 Hint'), '', T('다음 수: ' + mv.san + ' — ' + mv.hintKo, 'Next move: ' + mv.san + ' — ' + mv.hintEn), T('반짝이는 칸으로 말을 옮기면 돼요. ▶ 다음 수로 따라가도 좋아요.', 'Move to the glowing squares, or press ▶ Next to follow.'), ''));
+            if (mv.key) {
+              var task = T(mv.taskKo || '', mv.taskEn || '');
+              var pk = T(mv.hintKo || '', mv.hintEn || '');
+              for (var sIdx = 0; sIdx < 2; sIdx++) {
+                var p1 = [['b', '', T('🎯 핵심 수를 찾아 보세요!', '🎯 Find the key move!') + ' · ' + sideL[sIdx]], ['span', 'whybody', task]];
+                if (z > 0) p1.push(['span', 'hintline prevline', '↩ ' + masterMoveLabel(z - 1, g.moves[z - 1].san) + ' — ' + T(g.moves[z - 1].ko, g.moves[z - 1].en)]);
+                p1.push(['span', 'hintline', badM]);
+                cands.push(p1);
+                if (pk) cands.push(p1.concat([['span', 'hintline', '💡 ' + pk]]));
+                if (String(mv.u || '').length > 4) {
+                  var p2 = msgParts(T('♟️ 어떤 말로 승급할까요?', '♟️ Which piece will it become?'), '', task, T('힌트: ' + pk, 'Hint: ' + pk), '');
+                  p2.push(promoProbeNode());
+                  cands.push(p2);
+                  var p3 = msgParts(badHead, '', T('그 말로는 이길 수 없어요. 다시 골라 보세요!', 'That piece does not win here — try again!'), T('다시 골라 보세요.', 'Pick again.'), '');
+                  p3.push(promoProbeNode());
+                  cands.push(p3);
+                }
+              }
+            }
+          }
+        }
+      } else if (mode === 'S') {
+        var scens = (typeof STUDY_SCEN !== 'undefined') ? STUDY_SCEN : [];
+        for (z = 0; z < scens.length; z++) {
+          var s0 = scens[z];
+          cands.push(msgParts(s0.icon + ' ' + T(s0.startKo, s0.startEn), '', T(s0.exKo, s0.exEn), '', ''));
+        }
+        cands.push(msgParts('😿 ' + T('아차! f6의 나이트가 공격받고 있는데 지켜 주는 말이 없어요. 상대가 그냥 잡을 수 있어요.', 'Uh-oh! Your knight on f6 is attacked and undefended. Black can simply take it.'), '', T('💡 더 좋은 수: Qh5 — 힌트 버튼으로 칸을 확인해요.', '💡 Better move: Qh5 — tap Hint to see the squares.'), '', ''));
+        cands.push(msgParts('🎯 ' + T('바로 체크메이트가 있었어요! Qxf7#를 두면 끝났어요.', 'There was checkmate in one! Qxf7# finishes it.'), '', T('🎯 바로 체크메이트가 있었어요! Qxf7#를 두면 끝났어요.', 'There was checkmate in one! Qxf7# finishes it.'), '', ''));
+        cands.push(msgParts(T('💡 최선의 수: Qh5 — d1 퀸을 h5로 보내요. h5에서 f7을 대각선으로 노려요.', '💡 Best move: Qh5 — send the d1 queen to h5, aiming down the diagonal at f7.'), '', T('반짝이는 칸으로 그 말을 옮겨 보세요.', 'Move the piece to the glowing square.'), '', ''));
+        cands.push(msgParts('👑 ' + T('승급 성공! 퀸이 되었어요!', 'Promotion complete — you made a queen!'), '', T('폰을 끝줄까지 데려갔어요! 이제 퀸과 킹으로 체크메이트를 노려 볼 수 있어요.', 'You escorted your pawn all the way home. Now try checkmate with your queen and king!'), '', ''));
+        cands.push(msgParts('😿 ' + T('체크메이트로 졌어요', 'Checkmated'), '', T('괜찮아요! 아래 복기에서 아쉬웠던 수를 확인하고 “새로 두기”로 다시 도전해요.', 'That is okay — check the review below and hit “New game” to try again.'), '', ''));
+      }
+    } catch (e2) {}
+    var best = 64;
+    for (z = 0; z < cands.length; z++) {
+      var h = msgProbeHeight(cands[z], w);
+      if (h > best) best = h;
+    }
+    A._msgRes = { key: key, h: best };
+    return best;
+  }
+
   function fitBoard() {
     var box = el('acadBox'), wrap = el('acadBoxWrap');
     var bd = el('acadBoard');
@@ -9672,28 +9856,58 @@ var ACAD = (function () {
       bd.style.width = s + 'px';
       bd.style.height = s + 'px';
       box.style.width = (s + 22) + 'px';
+      var msgL = el('acadMsg');
+      if (msgL) { msgL.style.height = ''; msgL.style.minHeight = ''; msgL.style.maxHeight = ''; msgL.style.flex = ''; }
       return;
     }
     var availW = Math.min(window.innerWidth, 560) - 24;
+    var playEl = el('acadPlayView'), wrapEl = playEl ? playEl.querySelector('.acadboxwrap') : null, actsEl = playEl ? playEl.querySelector('.acadacts') : null;
+    var msgEl = el('acadMsg');
+    var space = 0, reserve = 0, okSp = false;
+    /* v53 (R52-01): 판과 안내 카드가 쓸 수 있는 세로 공간을 실제 배치에서 잰다
+       (판 감싼 상자(.acadboxwrap) 위쪽 = 머리글·문제 머리·단계점 등 이미 자리 잡은 높이,
+        아래쪽 = 조작 버튼 높이 + 간격 + 아래 여백) */
+    try {
+      if (wrapEl && playEl && actsEl && msgEl && !playEl.hidden && playEl.getBoundingClientRect().height > 0) {
+        var acEl = el('academy');
+        var csAc = acEl ? getComputedStyle(acEl) : null;
+        var padB0 = csAc ? (parseFloat(csAc.paddingBottom) || 0) : 12;
+        var csPl = getComputedStyle(playEl);
+        var gap0 = parseFloat(csPl.rowGap || csPl.gap) || 0;
+        var top0 = wrapEl.getBoundingClientRect().top + (window.pageYOffset || 0);
+        space = Math.floor(window.innerHeight - top0 - gap0 * 2 - actsEl.getBoundingClientRect().height - padB0);
+        reserve = msgReserve();
+        okSp = isFinite(space) && space > 0 && reserve > 0;
+      }
+    } catch (e3) { okSp = false; }
+    if (okSp) {
+      /* 미리 잡아 둔 안내 카드 높이(reserve)만큼 빼고 판 크기를 정해 고정한다.
+         이후 오답·정답·힌트로 카드 내용이 바뀌어도 판 크기와 카드 높이는 그대로다.
+         space = 판 상자(s+22) + 안내 카드(msgH) 가 쓸 수 있는 높이 */
+      var maxS = availW - 26;
+      s = Math.floor(Math.min(maxS, space - 22 - reserve));
+      if (!isFinite(s) || s < 170) s = Math.min(maxS, 170);
+      if (!isFinite(s)) s = 150;
+      var msgH = Math.max(64, Math.floor(space - 22 - s));
+      bd.style.width = s + 'px';
+      bd.style.height = s + 'px';
+      box.style.width = (s + 22) + 'px';
+      if (msgEl) {
+        msgEl.style.height = msgH + 'px';
+        msgEl.style.minHeight = msgH + 'px';
+        msgEl.style.maxHeight = msgH + 'px';
+        msgEl.style.flex = '0 0 auto';
+      }
+      return;
+    }
+    /* 예약 측정에 실패한 경우의 예전 계산 */
     var availH = window.innerHeight - 330;
     s = Math.floor(Math.min(availW - 26, availH));
     if (!isFinite(s) || s < 190) s = Math.max(190, Math.min(availW - 26, 320));
     bd.style.width = s + 'px';
     bd.style.height = s + 'px';
     box.style.width = (s + 22) + 'px';
-    /* v51: 작은 세로 화면(320×568 등)에서 안내 카드가 길어져도 한 화면에 들어오게 판을 조금 줄인다 */
-    try {
-      for (var fitIt = 0; fitIt < 4; fitIt++) {
-        var overH = document.documentElement.scrollHeight - window.innerHeight;
-        if (overH <= 0) break;
-        var ns = Math.max(170, s - overH - 2);
-        if (ns >= s) break;
-        s = ns;
-        bd.style.width = s + 'px';
-        bd.style.height = s + 'px';
-        box.style.width = (s + 22) + 'px';
-      }
-    } catch (e) {}
+    if (msgEl) { msgEl.style.height = ''; msgEl.style.minHeight = ''; msgEl.style.maxHeight = ''; msgEl.style.flex = ''; }
   }
 
   function render() {
@@ -11492,7 +11706,7 @@ function openCat(c) {
   })();
 
   return {
-    ver: 'v51',
+    ver: 'v53',
     open: open, close: close, depth: depth, back: back, refresh: refresh,
     verifyAll: verifyAll, verifyMasters: verifyMasters, total: function () { return TOTAL; },
     parseFen: parseFen, sqFromName: sqFromName, sqName: sqName,   /* v48: 코치 단위 검증용 */
