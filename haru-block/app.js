@@ -2722,7 +2722,7 @@
     try { obj = JSON.parse(raw); } catch (e) { return { ok: false, err: '백업 내용을 읽지 못했어요 — JSON 형식이 깨져 있어요.' }; }
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, err: '잔소리 스케줄러 백업 파일이 아니에요.' };
     if (obj.app !== 'jansori-scheduler') return { ok: false, err: '잔소리 스케줄러의 백업 파일이 아니에요 — 다른 앱 파일이에요.' };
-    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11)의 백업(v2)을 넣어 주세요.' };
+    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11.1)의 백업(v2)을 넣어 주세요.' };
     if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, err: '백업에 저장값(data)이 없어요.' };
     var data = {}, keys = [];
     Object.keys(obj.data).forEach(function (k) {
@@ -6600,7 +6600,7 @@
   }
 
   window.HB = {
-    version: '2.11', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.11.1', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     /* v12: 커스텀 시간 선택기(hbTimePicker) · 백업 내보내기/불러오기 */
