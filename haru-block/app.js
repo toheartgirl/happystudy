@@ -1,4 +1,4 @@
-/* ⏰ 하루 블록 (Haru Block) — 앱 로직
+/* ⏰ 잔소리 스케줄러 — 앱 로직 (구 하루 블록, 주소·저장 키 haru-block/hb:* 유지)
    회원가입·로그인 없음 · 개인정보 수집 0 · 외부 서버 저장 0
    저장: localStorage(일정·설정·기록) + IndexedDB(부모 목소리 녹음, 기기 안에만)
    가족 연결: 6자리 코드 · WebRTC P2P(PeerJS 신호 교환만, 내용은 기기 사이 직접) */
@@ -573,7 +573,7 @@
     }).join('');
     return '<div class="sched-head"><div class="sched-brand">' +
       '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="4" width="17.6" height="16" rx="4.4" fill="#FFF7EC"/><rect x="6.4" y="7.2" width="11.2" height="2.8" rx="1.4" fill="#F0643C"/><rect x="6.4" y="11.1" width="8" height="2.8" rx="1.4" fill="#16957F"/><rect x="6.4" y="15" width="9.4" height="2.8" rx="1.4" fill="#7B61D6"/></svg></span>' +
-      '<b>하루 블록</b><small>초3 수학집중 홈스쿨링</small></div>' +
+      '<b>잔소리 스케줄러</b><small>초3 수학집중 홈스쿨링</small></div>' +
       '<button type="button" class="rule-chip ' + chip.cls + '" id="ruleChip" title="' + esc(chip.title) + '" aria-label="' + esc(chip.title) + '">' + esc(chip.text) + '</button></div>' +
       '<div class="set-scroll"><div class="mode-row" id="modeRow" role="tablist" aria-label="일과 세트">' + chips +
       '<button type="button" class="set-gear" id="setManageBtn">⚙️ 세트 관리</button></div></div>';

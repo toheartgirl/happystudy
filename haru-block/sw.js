@@ -1,4 +1,4 @@
-/* ⏰ 하루 블록 (Haru Block) — service worker
+/* ⏰ 잔소리 스케줄러 (구 하루 블록) — service worker
    범위: /happystudy/haru-block/
    · 페이지 이동과 앱 코드(index.html·app.js·phrases.js)는 네트워크 우선(2초 제한) —
      온라인이면 앱을 열기만 해도 항상 최신 버전을 바로 받고, 실패하면 캐시로 엽니다.
@@ -7,7 +7,7 @@
      하나라도 실패하면 새 설치는 실패로 끝나고 이전 정상 캐시·워커를 그대로 둡니다.
    · 파일을 고쳐 올리면 CACHE 이름의 번호를 올려 주세요. */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/haru-block/)·로컬 모두 대응
-const CACHE = 'haru-block-v9';
+const CACHE = 'haru-block-v10';
 const NET_TIMEOUT = 2000;
 const PRECACHE = [
   BASE,
