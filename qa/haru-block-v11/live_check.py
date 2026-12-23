@@ -75,6 +75,7 @@ with sync_playwright() as pw:
     sp = pg.evaluate('window.__hbLastSpoken')
     R.ok('L.04 라이브 미리 듣기: 일본어 팩 → lang ja-JP · 算数 치환 · pack:lang-jp', sp and sp['lang'] == 'ja-JP' and sp['tone'] == 'pack:lang-jp' and '算数' in sp['text'], sp)
     pg.evaluate("sessionStorage.setItem('hb:unlockedUntil', JSON.stringify(Date.now() + 20*60*1000))")
+    pg.click('.vp-tab[data-g="all"]'); pg.wait_for_timeout(250)
     pg.click('.vp-card[data-pack="fam-gyeongsang-mom"] .vp-pick'); pg.wait_for_timeout(500)
     pk = pg.evaluate("""() => ({ stored: localStorage.getItem('hb:nagPack'), tone: HB.activeTone().id, badge: (document.querySelector('#nagPackBadge') || {}).innerText || '', texts: [...document.querySelectorAll('.stage-text')].map(e => e.textContent), sw: document.documentElement.scrollWidth })""")
     R.ok('L.05 라이브 팩 선택(경상 엄마): hb:nagPack 저장 · 상단 배지 · 4단계 경상 사투리 문구 · 넘침 0',
