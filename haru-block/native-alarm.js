@@ -1,0 +1,564 @@
+/* ⏰ 하루 블록 — 네이티브(안드로이드 앱) 전용 알람 브리지
+   · window.Capacitor.isNativePlatform() 이 참이고 HaruAlarm 플러그인이 있을 때만 동작한다.
+   · 일반 브라우저(PWA)에서는 아무 것도 하지 않는다(버튼 숨김 그대로, 오류 0).
+   · 일정·설정이 바뀌면 오늘/내일 블록의 [5분 전 · 정시 · 끝] 알람을 계산해
+     Capacitor 플러그인 HaruAlarm.syncScheduleAlarms 로 네이티브 AlarmManager에 등록한다.
+   · 부모 목소리 녹음(IndexedDB)은 base64로 HaruAlarm.saveVoiceClip 에 미러링해
+     WebView가 꺼져 있어도 AlarmReceiver가 직접 재생할 수 있게 한다. */
+(function () {
+  'use strict';
+
+  var C = window.Capacitor;
+  var NATIVE = !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform());
+  if (!NATIVE) return;
+
+  var plugin = null;
+  try {
+    if (C.Plugins && C.Plugins.HaruAlarm) plugin = C.Plugins.HaruAlarm;
+    else if (typeof C.registerPlugin === 'function') plugin = C.registerPlugin('HaruAlarm');
+  } catch (e) { plugin = null; }
+  if (!plugin) return;
+
+  var MAX_NATIVE_ALARMS = 64;
+  var K_RECS = 'hb:recs:v1';
+  var K_CUSTOM = 'hb:customphrases:v1';
+  var K_MIRROR = 'hb:native:mirror:v1';
+  var STAGE_IDX = { before: 0, start: 1, late: 2, done: 3 };
+  var WK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ───────────── 작은 도우미 ───────────── */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKeyOf(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function hb() { return window.HB || null; }
+  function hbData() { var H = hb(); return (H && H.data) ? H.data : (window.HB_DATA || null); }
+  function readJSON(key, dflt) {
+    try { var v = localStorage.getItem(key); return v == null ? dflt : JSON.parse(v); }
+    catch (e) { return dflt; }
+  }
+  function recsMap() { var r = readJSON(K_RECS, {}); return (r && typeof r === 'object') ? r : {}; }
+  function recFingerprint(info) { return (info && info.sec ? info.sec : 0) + ':' + (info && info.at ? info.at : 0); }
+
+  /* ───────────── 문구 고르기 (app.js 와 같은 규칙) ───────────── */
+  function catForBlock(b) {
+    if (!b) return 'math';
+    var t = (b.title || '') + ' ' + (b.memo || '');
+    if (/기상|아침/.test(t)) return 'wake';
+    if (/등교|학교|수업/.test(t)) return 'school';
+    if (/물|간식|스트레칭/.test(t)) return 'water';
+    if (/숙제/.test(t)) return 'homework';
+    if (/독서|책/.test(t)) return 'reading';
+    if (/게임|유튜브|화면|자유놀이|가족 시간/.test(t)) return 'screenoff';
+    if (/정리|청소/.test(t)) return 'tidy';
+    if (/양치|씻기|취침 준비/.test(t)) return 'teeth';
+    if (/취침|잠자리/.test(t)) return 'sleep';
+    if (/운동|산책|나들이/.test(t)) return 'exercise';
+    if (b.tag === '수학' || /수학|연산|개념|오답|사고력|심화|도형/.test(t)) return 'math';
+    if (b.tag === '국어' || b.tag === '독서') return 'reading';
+    if (b.tag === '운동') return 'exercise';
+    if (b.tag === '영어' || b.tag === '한문' || b.tag === '다개국어') return 'homework';
+    if (b.tag === '음악') return 'homework';
+    return 'homework';
+  }
+  function phraseFor(tone, cat, stage) {
+    var D = hbData(); if (!D) return '';
+    var cm = readJSON(K_CUSTOM, {});
+    var k = tone + '|' + cat + '|' + stage;
+    if (cm && cm[k]) return cm[k];
+    var p = D.PHRASES && D.PHRASES[tone] && D.PHRASES[tone][cat];
+    var idx = STAGE_IDX[stage];
+    return (p && p[idx]) || '';
+  }
+  function finishLine(tone) {
+    var D = hbData(); if (!D) return '';
+    return (D.FINISH_LINES && D.FINISH_LINES[tone]) || '시간이 다 됐어요! 스스로 완료 체크해 볼까요?';
+  }
+
+  /* ───────────── 알람 목록 계산 (오늘 + 내일, 최대 64개) ───────────── */
+  function buildSchedule() {
+    var H = hb(); if (!H || typeof H.getSched !== 'function' || !H.S) return [];
+    var mode = H.S.mode || 'homeschool';
+    var sched = [];
+    try { sched = H.getSched(mode) || []; } catch (e) { sched = []; }
+    if (!sched.length) return [];
+    var st = H.settings || {};
+    var tone = st.tone || 'coach';
+    var recs = recsMap();
+    var now = Date.now();
+    var out = [];
+    for (var day = 0; day < 2; day++) {
+      var base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + day);
+      var baseMs = base.getTime();
+      var dk = dateKeyOf(base);
+      for (var i = 0; i < sched.length; i++) {
+        var b = sched[i];
+        if (!b || typeof b.start !== 'number' || typeof b.dur !== 'number') continue;
+        var cat = catForBlock(b);
+        var startMs = baseMs + b.start * 60000;
+        var phases = [];
+        if (st.autoAlarm !== false) {
+          phases.push({
+            phase: 'before', recStage: 'before', at: startMs - 5 * 60000,
+            title: '⏰ 5분 뒤 ' + b.title + ' 시작!',
+            body: phraseFor(tone, cat, 'before')
+          });
+        }
+        phases.push({
+          phase: 'start', recStage: 'start', at: startMs,
+          title: '⏰ 지금 ' + b.title + ' 할 시간!',
+          body: phraseFor(tone, cat, 'start')
+        });
+        if (b.dur >= 10) {
+          phases.push({
+            phase: 'end', recStage: 'done', at: startMs + b.dur * 60000,
+            title: '🎉 ' + b.title + ' 끝!',
+            body: finishLine(tone)
+          });
+        }
+        for (var j = 0; j < phases.length; j++) {
+          var ph = phases[j];
+          if (ph.at <= now + 4000) continue;
+          var vk = tone + '|' + cat + '|' + ph.recStage;
+          out.push({
+            id: mode + '|' + b.id + '|' + ph.phase + '|' + dk,
+            slotKey: mode + '|' + b.id + '|' + ph.phase,
+            triggerAtMs: ph.at,
+            title: ph.title,
+            body: ph.body || ph.title,
+            voiceKey: recs[vk] ? vk : '',
+            nagText: ph.body || ph.title
+          });
+        }
+      }
+    }
+    out.sort(function (a, b) { return a.triggerAtMs - b.triggerAtMs; });
+    return out.slice(0, MAX_NATIVE_ALARMS);
+  }
+
+  function scheduleSignature(items) {
+    var s = items.length + '';
+    for (var i = 0; i < items.length; i++) s += '|' + items[i].id + '@' + items[i].triggerAtMs + ':' + items[i].voiceKey;
+    return s;
+  }
+
+  var lastSig = '';
+  var lastResult = null;
+  var lastSyncAt = 0;
+  var syncPromise = null;
+
+  function syncNow(force) {
+    var items = buildSchedule();
+    var sig = scheduleSignature(items);
+    if (!force && sig === lastSig) return Promise.resolve(lastResult);
+    lastSig = sig;
+    if (syncPromise) {
+      // 진행 중이면 끝난 뒤 최신 목록으로 한 번 더 맞춘다
+      return syncPromise.then(function () { return syncNow(true); });
+    }
+    syncPromise = plugin.syncScheduleAlarms({ items: items }).then(function (res) {
+      lastResult = res || null; lastSyncAt = Date.now(); syncPromise = null;
+      renderIfOpen();
+      return res;
+    }).catch(function () {
+      lastSig = ''; syncPromise = null; return null;
+    });
+    return syncPromise;
+  }
+
+  /* ───────────── 부모 목소리 녹음 미러링 (IndexedDB → filesDir/voices) ───────────── */
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      try {
+        var req = indexedDB.open('haru-block-media', 1);
+        req.onupgradeneeded = function () { try { req.result.createObjectStore('rec'); } catch (e) {} };
+        req.onsuccess = function () { res(req.result); };
+        req.onerror = function () { rej(req.error); };
+      } catch (e) { rej(e); }
+    });
+  }
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction('rec', 'readonly');
+        var rq = tx.objectStore('rec').get(key);
+        rq.onsuccess = function () { db.close(); res(rq.result || null); };
+        rq.onerror = function () { db.close(); rej(rq.error); };
+      });
+    });
+  }
+  function blobToBase64(blob) {
+    return new Promise(function (res, rej) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var s = String(fr.result || '');
+          var c = s.indexOf(',');
+          res(c >= 0 ? s.slice(c + 1) : s);
+        };
+        fr.onerror = function () { rej(fr.error); };
+        fr.readAsDataURL(blob);
+      } catch (e) { rej(e); }
+    });
+  }
+
+  var mirrorBusy = false;
+  function syncVoices() {
+    if (mirrorBusy) return;
+    mirrorBusy = true;
+    var recs = recsMap();
+    var mir = readJSON(K_MIRROR, {});
+    if (!mir || typeof mir !== 'object') mir = {};
+    function saveMirror() { try { localStorage.setItem(K_MIRROR, JSON.stringify(mir)); } catch (e) {} }
+    var keys = Object.keys(recs);
+    // 삭제된 녹음은 네이티브에서도 지운다
+    Object.keys(mir).forEach(function (k) {
+      if (!recs[k]) {
+        delete mir[k];
+        try { plugin.deleteVoiceClip({ key: k }).catch(function () {}); } catch (e) {}
+      }
+    });
+    var todo = keys.filter(function (k) { return mir[k] !== recFingerprint(recs[k]); });
+    step();
+    function step() {
+      if (!todo.length) { saveMirror(); mirrorBusy = false; renderIfOpen(); return; }
+      var k = todo.shift();
+      idbGet(k).then(function (blob) {
+        if (!blob) return step();
+        return blobToBase64(blob).then(function (b64) {
+          return plugin.saveVoiceClip({ key: k, base64: b64, mimeType: blob.type || 'audio/webm' }).then(function () {
+            mir[k] = recFingerprint(recs[k]);
+            saveMirror();
+            step();
+          });
+        });
+      }).catch(function () { step(); });
+    }
+  }
+
+  /* ───────────── 시트 UI ───────────── */
+  var status = { notifications: false, exactAlarm: false, batteryExempt: false, sdkInt: 0 };
+  var sheetOpen = false;
+  var root = null;
+  var testMsg = '';
+  var testMsgTimer = 0;
+
+  function injectCss() {
+    if (document.getElementById('hnStyle')) return;
+    var css = '' +
+      '.brand-tools{display:flex;align-items:center;gap:6px;flex:none}'+
+      '.hn-head-btn{display:inline-flex;align-items:center;gap:4px;flex:none;font-family:var(--sans);font-size:12px;font-weight:700;line-height:1;' +
+        'color:var(--brand-ink);background:var(--brand-soft);border:1px solid transparent;padding:8px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;position:relative}' +
+      '.hn-head-btn[hidden]{display:none}' +
+      '.hn-head-btn:active{transform:scale(.97)}' +
+      '.hn-head-btn.hn-warn::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 2px var(--brand-soft)}' +
+      '.hn-root{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center}' +
+      '.hn-root[hidden]{display:none}' +
+      '.hn-backdrop{position:absolute;inset:0;background:rgba(24,14,6,.5);backdrop-filter:blur(2px);animation:hnFade .18s ease}' +
+      '@keyframes hnFade{from{opacity:0}to{opacity:1}}' +
+      '.hn-sheet{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;' +
+        'background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));' +
+        'box-shadow:0 -18px 50px -20px rgba(0,0,0,.5);animation:hnUp .26s cubic-bezier(.2,.9,.3,1)}' +
+      '@keyframes hnUp{from{transform:translateY(44px);opacity:.6}to{transform:none;opacity:1}}' +
+      '.hn-sub{font-size:13px;color:var(--ink-2);margin:4px 0 12px;line-height:1.55}' +
+      '.hn-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card-2);margin-top:8px}' +
+      '.hn-row-ico{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--brand-soft)}' +
+      '.hn-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}' +
+      '.hn-row-main b{font-size:14px;font-weight:750;line-height:1.25}' +
+      '.hn-row-main small{font-size:11.5px;color:var(--ink-3);line-height:1.35;overflow-wrap:anywhere}' +
+      '.hn-badge{flex:none;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}' +
+      '.hn-badge.ok{color:var(--green);background:var(--green-soft)}' +
+      '.hn-badge.no{color:var(--danger);background:var(--danger-soft)}' +
+      '.hn-act{flex:none}' +
+      '.hn-sum{margin-top:12px;padding:13px 14px;border-radius:18px;background:var(--brand-soft);color:var(--ink)}' +
+      '.hn-sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
+      '.hn-sum-top b{font-size:15px;font-weight:800}' +
+      '.hn-sync-at{font-size:11px;color:var(--ink-3)}' +
+      '.hn-next{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}' +
+      '.hn-next b{color:var(--ink)}' +
+      '.hn-note{margin-top:6px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}' +
+      '.hn-test{margin-top:14px}' +
+      '.hn-testmsg{min-height:18px;margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--brand-ink);font-weight:650;text-align:center;overflow-wrap:anywhere}' +
+      '.hn-voice{margin-top:10px;font-size:12px;color:var(--ink-2);line-height:1.45}' +
+      '.hn-foot{display:flex;gap:8px;margin-top:12px}' +
+      '.hn-foot .btn{flex:1}' +
+      '.hn-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:96;background:var(--ink);color:var(--card);font-size:13px;font-weight:650;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow-lg);max-width:88vw;text-align:center;line-height:1.4}' +
+      '@media (max-width:360px){.hn-head-btn{font-size:11px;padding:7px 8px}}';
+    var st = document.createElement('style');
+    st.id = 'hnStyle';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function fmtNext(ms) {
+    if (!ms || ms <= 0) return '';
+    var d = new Date(ms);
+    var now = new Date();
+    var dayTxt = dateKeyOf(d) === dateKeyOf(now) ? '오늘' : '내일';
+    return dayTxt + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function badgeHtml(ok) { return ok ? '<span class="hn-badge ok">✓ 켜짐</span>' : '<span class="hn-badge no">꺼짐</span>'; }
+
+  function renderSheet() {
+    if (!root) return;
+    var body = root.querySelector('#hnBody');
+    if (!body) return;
+    var r = lastResult || {};
+    var count = typeof r.scheduled === 'number' ? r.scheduled : 0;
+    var nextTxt = fmtNext(r.nextAt);
+    var nextTitle = r.nextTitle ? String(r.nextTitle).replace(/^[^\w가-힣]+/, '') : '';
+    var hasRec = !!document.querySelector('.hn-voice');
+    var recCount = Object.keys(recsMap()).length;
+    var mir = readJSON(K_MIRROR, {});
+    var mirCount = 0; var recs = recsMap();
+    Object.keys(recs).forEach(function (k) { if (mir && mir[k] === recFingerprint(recs[k])) mirCount++; });
+    var voiceHtml = recCount
+      ? '<div class="hn-voice">🎙 부모 목소리 녹음 <b>' + recCount + '개</b> 중 <b>' + mirCount + '개</b>를 앱에 저장해 두었어요' + (mirCount < recCount ? ' (저장 중…)' : '') + '</div>'
+      : '<div class="hn-voice">🎙 부모 목소리 녹음이 아직 없어요. 「잔소리」 탭에서 녹음하면 정시 알람 때 그 목소리로 읽어 줘요.</div>';
+
+    var html = '' +
+      '<div class="hn-row">' +
+        '<div class="hn-row-ico">🔔</div>' +
+        '<div class="hn-row-main"><b>알림 허용</b><small>알람 카드를 화면에 띄워요</small></div>' +
+        badgeHtml(!!status.notifications) +
+        (status.notifications ? '' : '<button class="btn btn-soft btn-sm hn-act" data-hn-act="notif">켜기</button>') +
+      '</div>' +
+      '<div class="hn-row">' +
+        '<div class="hn-row-ico">⏱</div>' +
+        '<div class="hn-row-main"><b>정확한 알람</b><small>정각에 딱 맞춰 울려요</small></div>' +
+        badgeHtml(!!status.exactAlarm) +
+        (status.exactAlarm ? '' : '<button class="btn btn-soft btn-sm hn-act" data-hn-act="exact">켜기</button>') +
+      '</div>' +
+      '<div class="hn-row">' +
+        '<div class="hn-row-ico">🔋</div>' +
+        '<div class="hn-row-main"><b>배터리 최적화 예외</b><small>앱이 잠들어도 알람이 멈추지 않아요</small></div>' +
+        badgeHtml(!!status.batteryExempt) +
+        (status.batteryExempt ? '' : '<button class="btn btn-soft btn-sm hn-act" data-hn-act="battery">켜기</button>') +
+      '</div>' +
+      '<div class="hn-sum">' +
+        '<div class="hn-sum-top"><b>📅 예약된 앱 알람 ' + count + '개</b>' +
+          (lastSyncAt ? '<span class="hn-sync-at">방금 맞춤</span>' : '') + '</div>' +
+        '<div class="hn-next">' + (nextTxt ? ('다음 알람 · <b>' + esc(nextTxt) + ' ' + esc(nextTitle) + '</b>') : '앞으로 2일 안에 예약할 블록이 없어요') + '</div>' +
+        '<div class="hn-note">' + (status.exactAlarm
+          ? '화면이 잠겨 있거나 앱이 꺼져 있어도 정시에 알람과 부모 목소리가 울려요.'
+          : '정확한 알람이 꺼져 있으면 몇 분 늦게 울릴 수 있어요. 「정확한 알람」을 켜 주세요.') + '</div>' +
+      '</div>' +
+      voiceHtml +
+      '<button class="btn btn-primary btn-big btn-block hn-test" id="hnTestBtn">🔔 5초 뒤 테스트 알람</button>' +
+      '<p class="hn-testmsg" id="hnTestMsg" aria-live="polite">' + esc(testMsg) + '</p>' +
+      '<div class="hn-foot">' +
+        '<button class="btn btn-ghost btn-sm" id="hnSyncBtn">🔄 알람 다시 맞추기</button>' +
+        '<button class="btn btn-ghost btn-sm" id="hnCloseBtn">닫기</button>' +
+      '</div>';
+    body.innerHTML = html;
+
+    body.querySelectorAll('[data-hn-act]').forEach(function (b) {
+      b.addEventListener('click', function () { onPermAction(b.getAttribute('data-hn-act')); });
+    });
+    var tb = body.querySelector('#hnTestBtn');
+    if (tb) tb.addEventListener('click', onTestAlarm);
+    var sb = body.querySelector('#hnSyncBtn');
+    if (sb) sb.addEventListener('click', function () { syncNow(true).then(function () { toast('앱 알람을 다시 맞췄어요'); }); });
+    var cb = body.querySelector('#hnCloseBtn');
+    if (cb) cb.addEventListener('click', closeSheet);
+  }
+  function renderIfOpen() { if (sheetOpen) renderSheet(); }
+
+  function refreshStatus() {
+    return plugin.getPermissionStatus().then(function (s) {
+      if (s) {
+        status.notifications = !!s.notifications;
+        status.exactAlarm = !!s.exactAlarm;
+        status.batteryExempt = !!s.batteryExempt;
+        status.sdkInt = s.sdkInt || 0;
+      }
+      updateHeaderBadge();
+      renderIfOpen();
+      return status;
+    }).catch(function () { return status; });
+  }
+
+  function updateHeaderBadge() {
+    var btn = document.getElementById('hbNativeAlarmBtn');
+    if (!btn) return;
+    var missing = !status.notifications || !status.exactAlarm || !status.batteryExempt;
+    btn.classList.toggle('hn-warn', missing);
+  }
+
+  function onPermAction(act) {
+    var p = null;
+    if (act === 'notif') p = plugin.requestNotificationPermission();
+    else if (act === 'exact') p = plugin.openExactAlarmSettings();
+    else if (act === 'battery') p = plugin.openBatteryOptimizationSettings();
+    if (!p || !p.then) return;
+    p.then(function (s) {
+      if (s) {
+        if (typeof s.notifications === 'boolean') status.notifications = s.notifications;
+        if (typeof s.exactAlarm === 'boolean') status.exactAlarm = s.exactAlarm;
+        if (typeof s.batteryExempt === 'boolean') status.batteryExempt = s.batteryExempt;
+      }
+      updateHeaderBadge();
+      renderIfOpen();
+      if (act === 'exact' || act === 'battery') toast('설정 화면에서 켠 뒤 돌아오면 상태가 바뀌어요');
+    }).catch(function () {});
+  }
+
+  function pickVoiceKey() {
+    var recs = recsMap();
+    var keys = Object.keys(recs);
+    if (!keys.length) return '';
+    // 시작 알람 녹음을 우선으로
+    for (var i = 0; i < keys.length; i++) if (/\|start$/.test(keys[i])) return keys[i];
+    return keys[0];
+  }
+
+  function onTestAlarm() {
+    var vk = pickVoiceKey();
+    var payload = {
+      title: '⏰ 하루 블록 테스트 알람',
+      body: vk ? '부모 목소리 녹음으로 테스트 알람을 울렸어요!' : '알림 소리와 진동으로 테스트 알람을 울렸어요!',
+      voiceKey: vk
+    };
+    plugin.testAlarmNow(payload).then(function () {
+      testMsg = vk
+        ? '5초 뒤 알람이 울려요! 홈 버튼을 눌러 화면을 잠가 보세요. (부모 목소리 녹음 재생)'
+        : '5초 뒤 알람이 울려요! 홈 버튼을 눌러 화면을 잠가 보세요.';
+      renderSheet();
+      clearTimeout(testMsgTimer);
+      testMsgTimer = setTimeout(function () { testMsg = ''; renderIfOpen(); }, 12000);
+    }).catch(function () {
+      testMsg = '테스트 알람을 걸지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      renderSheet();
+    });
+  }
+
+  function openSheet() {
+    if (!root) return;
+    sheetOpen = true;
+    testMsg = '';
+    root.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    refreshStatus();
+    syncNow(true);
+    renderSheet();
+    var closeBtn = root.querySelector('#hnCloseBtn');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+  }
+  function closeSheet() {
+    sheetOpen = false;
+    if (root) root.hidden = true;
+    document.documentElement.style.overflow = '';
+    refreshStatus();
+  }
+
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = document.getElementById('hnToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'hnToast';
+      el.className = 'hn-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  function buildDom() {
+    injectCss();
+    root = document.createElement('div');
+    root.id = 'hbNativeRoot';
+    root.className = 'hn-root';
+    root.hidden = true;
+    root.innerHTML = '<div class="hn-backdrop" data-hn-close></div>' +
+      '<div class="hn-sheet" role="dialog" aria-modal="true" aria-labelledby="hnTitle">' +
+        '<div class="sheet-grip"></div>' +
+        '<h2 class="sheet-title" id="hnTitle">📱 앱 알람 설정</h2>' +
+        '<p class="hn-sub">앱을 꺼 두거나 화면이 잠겨 있어도 정시에 알람과 부모 목소리가 울려요. 아래 3가지를 모두 켜 주세요.</p>' +
+        '<div id="hnBody"></div>' +
+      '</div>';
+    document.body.appendChild(root);
+    root.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-hn-close]')) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheetOpen) closeSheet();
+    });
+  }
+
+  function bindHeaderButton() {
+    var btn = document.getElementById('hbNativeAlarmBtn');
+    if (!btn) {
+      try {
+        var chip = document.getElementById('dateChip');
+        if (chip && chip.parentNode) {
+          btn = document.createElement('button');
+          btn.id = 'hbNativeAlarmBtn';
+          btn.type = 'button';
+          btn.className = 'hn-head-btn';
+          btn.setAttribute('aria-label', '앱 알람 설정');
+          btn.textContent = '📱 앱 알람';
+          chip.parentNode.insertBefore(btn, chip);
+        }
+      } catch (e) { btn = null; }
+    }
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', openSheet);
+  }
+
+  /* ───────────── 시작 · 주기 점검 ───────────── */
+  var booted = false;
+  function boot() {
+    if (booted) return; booted = true;
+    buildDom();
+    bindHeaderButton();
+    refreshStatus();
+    syncVoices();
+    syncNow(true);
+    setInterval(function () {
+      // 일정·설정·녹음이 바뀌면 자동으로 다시 맞춘다
+      var items = buildSchedule();
+      if (scheduleSignature(items) !== lastSig) syncNow(false);
+      syncVoices();
+    }, 2500);
+    setInterval(function () { syncNow(true); }, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { refreshStatus(); syncVoices(); syncNow(true); }
+    });
+    window.addEventListener('focus', function () { refreshStatus(); });
+  }
+
+  function whenReady() {
+    var tries = 0;
+    (function check() {
+      if (window.HB && window.__hbReady) return boot();
+      if (tries++ > 200) return boot();
+      setTimeout(check, 100);
+    })();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenReady);
+  else whenReady();
+
+  // 시험·디버그용 (앱 내부에서만)
+  window.HaruNativeAlarm = {
+    available: true,
+    plugin: plugin,
+    buildSchedule: buildSchedule,
+    syncNow: syncNow,
+    syncVoices: syncVoices,
+    refreshStatus: refreshStatus,
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    getStatus: function () { return status; },
+    getLastResult: function () { return lastResult; }
+  };
+})();

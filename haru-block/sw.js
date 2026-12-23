@@ -7,13 +7,14 @@
      하나라도 실패하면 새 설치는 실패로 끝나고 이전 정상 캐시·워커를 그대로 둡니다.
    · 파일을 고쳐 올리면 CACHE 이름의 번호를 올려 주세요. */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/haru-block/)·로컬 모두 대응
-const CACHE = 'haru-block-v8';
+const CACHE = 'haru-block-v9';
 const NET_TIMEOUT = 2000;
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
   BASE + 'phrases.js',
   BASE + 'app.js',
+  BASE + 'native-alarm.js',
   BASE + 'vendor/peerjs.min.js',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-180.png',
@@ -23,7 +24,7 @@ const PRECACHE = [
   BASE + 'fonts/jua.woff'
 ];
 // 앱 코드 파일: 네트워크 우선(2초 타임아웃 → 실패 시 캐시 폴백)
-const CODE_KEYS = [BASE, BASE + 'index.html', BASE + 'app.js', BASE + 'phrases.js'];
+const CODE_KEYS = [BASE, BASE + 'index.html', BASE + 'app.js', BASE + 'phrases.js', BASE + 'native-alarm.js'];
 
 async function cacheComplete(cache) {
   for (let i = 0; i < PRECACHE.length; i++) {

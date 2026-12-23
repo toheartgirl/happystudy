@@ -832,6 +832,202 @@ body.stand-black .tab-btn.active{color:#FF8A58}
   .st-btn{min-height:48px;font-size:15px;border-radius:16px}
   .st-footnote{margin-top:3px;font-size:10px}
 }
+
+/* ───────────── v9: 공부 통계 · 커스텀 과목 · 목표 자동 채우기 · 디데이 · 오늘 할 일 ───────────── */
+/* 일정 화면 맨 위 디데이 칩 줄 */
+.dday-row{min-width:0}
+.dday-scroll{display:flex;gap:6px;overflow-x:auto;padding:1px 2px 3px;scrollbar-width:none;margin:0 -2px;min-width:0}
+.dday-scroll::-webkit-scrollbar{display:none}
+.dday-chip{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:750;color:var(--ink-2);white-space:nowrap}
+.dday-chip .dd-emoji{font-size:14px;line-height:1}
+.dday-chip .dd-label{font-size:11.5px;font-weight:850;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:2px 7px;margin-left:1px;font-variant-numeric:tabular-nums}
+.dday-chip.pinned{border-color:color-mix(in srgb,var(--brand) 44%,var(--line));background:color-mix(in srgb,var(--brand) 7%,var(--card));color:var(--ink)}
+.dday-chip.today{border-color:var(--brand);background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 20%,var(--card)),var(--card));color:var(--ink)}
+.dday-chip.today .dd-label{background:var(--brand);color:#241006}
+.dday-chip.past{opacity:.82}
+.dday-chip.past .dd-label{background:var(--bg-2);color:var(--ink-2)}
+.dday-chip.add{border-style:dashed;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 7%,var(--card));border-color:color-mix(in srgb,var(--brand) 36%,transparent);font-weight:800}
+/* 도구 버튼 두 개 (공부 통계 · 목표·채우기) */
+.v9-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v9-tool{display:flex;align-items:center;gap:7px;min-height:54px;padding:7px 10px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);text-align:left;min-width:0;transition:transform .12s,border-color .15s}
+.v9-tool:active{transform:scale(.975)}
+.v9-tool .v9-tool-ico{width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--tc,var(--brand)) 14%,var(--card));display:grid;place-items:center;font-size:16px;flex:none}
+.v9-tool .v9-tool-txt{flex:1;min-width:0;line-height:1.18;display:flex;flex-direction:column}
+.v9-tool b{font-size:13.5px;font-weight:850;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v9-tool small{font-size:10.5px;font-weight:650;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v9-tool em{font-style:normal;font-size:17px;color:var(--ink-3);flex:none}
+/* 오늘 잊지 않을 일 (접이식 카드) */
+.todo-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.todo-card.open{border-color:color-mix(in srgb,var(--brand) 26%,var(--line))}
+.todo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:6px 12px;text-align:left}
+.todo-head-l{display:flex;align-items:center;gap:6px;min-width:0}
+.todo-ico{font-size:15px;line-height:1}
+.todo-head b{font-size:13.5px;font-weight:850;letter-spacing:-.02em;white-space:nowrap}
+.todo-count{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.todo-caret{font-size:13px;color:var(--ink-3);flex:none}
+.todo-body{padding:0 12px 10px;display:flex;flex-direction:column;gap:7px}
+.todo-carry{align-self:flex-start;min-height:40px;white-space:normal;text-align:left}
+.todo-input-row{display:flex;gap:6px}
+.todo-input{flex:1;min-width:0}
+.todo-add{flex:none;min-height:46px;min-width:46px;padding:0 14px;border-radius:13px;font-size:18px;font-weight:800}
+.todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.todo-item{display:flex;align-items:center;gap:6px;min-height:50px;padding:3px 4px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2)}
+.todo-check{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,var(--green) 45%,var(--line));background:var(--card);display:grid;place-items:center;flex:none}
+.todo-check svg{width:20px;height:20px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .15s,transform .2s}
+.todo-item.done .todo-check{background:var(--green);border-color:var(--green)}
+.todo-item.done .todo-check svg{opacity:1;transform:scale(1)}
+.todo-text{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.todo-item.done .todo-text{color:var(--ink-3);text-decoration:line-through;font-weight:600}
+.todo-del{width:40px;height:44px;border-radius:10px;flex:none;color:var(--ink-3);font-size:14px;font-weight:800;background:transparent}
+.todo-del:active{background:var(--danger-soft);color:var(--danger)}
+.todo-empty{font-size:12.5px;color:var(--ink-3);font-weight:650;padding:2px 2px 0;line-height:1.45}
+.todo-remain{font-size:11.5px;color:var(--ink-3);font-weight:650;padding:0 2px}
+/* 고정 일정 배지 */
+.fixed-pill{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:99px;padding:2px 7px;white-space:nowrap}
+/* 공부 통계 시트 */
+.stats-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg-2);padding:4px;border-radius:14px;margin:8px 0 10px}
+.stats-tabs button{height:42px;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.stats-tabs button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stats-hero{border-radius:22px;padding:14px 16px 13px;background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 17%,var(--card)),var(--card) 72%);border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.stats-hero-label{font-size:12px;font-weight:750;color:var(--ink-2)}
+.stats-total{font-size:38px;font-weight:850;letter-spacing:-.035em;line-height:1.08;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stats-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.stats-chip{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:750;color:var(--ink-2);white-space:nowrap}
+.stats-chip b{color:var(--ink);font-weight:850;font-variant-numeric:tabular-nums}
+.stats-feedback{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 26%,var(--line));display:flex;flex-direction:column;gap:3px}
+.stats-feedback .fb-title{font-size:15px;font-weight:850;color:var(--ink);letter-spacing:-.02em}
+.stats-feedback .fb-sub{font-size:12.5px;font-weight:650;color:var(--ink-2);line-height:1.45}
+.fb-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.fb-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--green);background:var(--card);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);padding:4px 9px;border-radius:999px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.fb-badge.streak{color:var(--brand-ink);background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 26%,transparent)}
+.stats-sec{margin-top:14px}
+.stats-sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:850;margin:0 2px 7px}
+.stats-sec-title em{font-style:normal;font-size:11.5px;font-weight:650;color:var(--ink-3);text-align:right}
+.stats-subjects{display:flex;flex-direction:column;gap:9px}
+.stats-subj-row{display:flex;flex-direction:column;gap:4px}
+.stats-subj-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.stats-subj-name{font-size:13px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.stats-subj-emoji{font-style:normal;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--sc) 16%,var(--card));display:inline-grid;place-items:center;font-size:13px;flex:none}
+.stats-subj-val{font-size:12px;font-weight:750;color:var(--ink-2);white-space:nowrap}
+.stats-subj-val b{color:var(--ink);font-weight:850;font-variant-numeric:tabular-nums;margin-right:5px}
+.stats-subj-val em{font-style:normal;color:var(--ink-3);font-weight:750}
+.stats-subj-track{height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.stats-subj-track i{display:block;height:100%;border-radius:999px;min-width:6px}
+.stats-empty{font-size:12.5px;color:var(--ink-3);font-weight:650;line-height:1.5;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px dashed var(--line);margin:0}
+.stats-chart{margin-top:2px}
+.sc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end;padding:10px 8px 6px;border-radius:16px;background:var(--bg);border:1px solid var(--line-2)}
+.sc-week.sc-year{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:10px 4px 6px}
+.sc-col{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.sc-val{font-size:9.5px;font-weight:750;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;min-height:12px}
+.sc-bar{display:block;width:100%;max-width:26px;border-radius:7px 7px 4px 4px;background:color-mix(in srgb,var(--brand) 55%,var(--card));border:1px solid color-mix(in srgb,var(--brand) 40%,transparent)}
+.sc-col.today .sc-bar{background:linear-gradient(180deg,var(--brand-2),var(--brand));box-shadow:0 4px 10px -6px color-mix(in srgb,var(--brand) 65%,transparent)}
+.sc-col.today .sc-lab{color:var(--brand-ink);font-weight:850}
+.sc-lab{font-size:11px;font-weight:750;color:var(--ink-2);white-space:nowrap}
+.grass-wrap{margin-top:2px}
+.grass-grid{gap:3px}
+.grass-cell{position:relative;height:38px;border-radius:10px;background:var(--bg);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:750;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:0}
+.grass-cell.empty{background:transparent;border-color:transparent}
+.grass-cell.out{opacity:.45}
+.grass-cell.today{border-color:var(--brand);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brand)}
+.grass-cell.g1{background:color-mix(in srgb,var(--brand) 16%,var(--card));color:var(--ink)}
+.grass-cell.g2{background:color-mix(in srgb,var(--brand) 34%,var(--card));color:var(--ink)}
+.grass-cell.g3{background:color-mix(in srgb,var(--brand) 56%,var(--card));color:var(--ink)}
+.grass-cell.g4{background:var(--brand);color:#241006}
+.grass-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-2)}
+.grass-legend b{color:var(--ink)}
+.grass-key{display:inline-flex;align-items:center;gap:3px}
+.grass-key i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2)}
+.stats-today{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stats-today-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:13px;background:var(--bg);border:1px solid var(--line-2);font-size:12.5px;font-weight:700;min-width:0}
+.stats-today-item .stj-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.stats-today-item .stj-title{flex:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all;color:var(--ink)}
+.stats-today-item.no-study{opacity:.72}
+.stats-today-item .stj-dur{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+/* 커스텀 과목 시트 */
+.cat-list,.dday-list,.goal-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.cat-card,.dday-item,.goal-card{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:8px 10px}
+.cat-row{display:flex;align-items:center;gap:9px;min-width:0}
+.cat-swatch{width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--sc) 16%,var(--card));border:1.5px solid color-mix(in srgb,var(--sc) 36%,var(--line));display:grid;place-items:center;flex:none;font-size:18px}
+.cat-swatch i{font-style:normal;line-height:1}
+.cat-name{flex:1;min-width:0}
+.cat-name b{display:block;font-size:14px;font-weight:850;overflow-wrap:anywhere}
+.cat-name small{display:block;font-size:11px;color:var(--ink-3);font-weight:650;overflow-wrap:anywhere}
+.cat-btns{display:flex;gap:5px;flex:none}
+.cat-btns .btn{min-height:40px;min-width:42px;padding:0 9px;font-size:12px}
+.cat-confirm{margin-top:7px;padding:9px 10px;border-radius:12px;background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 28%,transparent)}
+.cat-confirm p{font-size:12.5px;font-weight:650;color:var(--ink);line-height:1.45;margin-bottom:6px;overflow-wrap:anywhere}
+.cat-confirm .set-btns .btn{min-height:40px}
+.cat-form,.dday-form,.goal-form{margin-top:12px;padding:12px;border-radius:18px;background:var(--bg);border:1.5px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.cat-form > b,.dday-form > b,.goal-form > b{font-size:13.5px;font-weight:850}
+.cat-form-row,.dday-form-row{display:flex;gap:6px}
+.cat-emoji-in{width:58px;flex:none;text-align:center;padding:0 4px;font-size:18px}
+.cat-colors{display:flex;gap:7px;flex-wrap:wrap;padding:2px 0}
+.cat-color{width:34px;height:34px;border-radius:50%;background:var(--sc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);position:relative;flex:none}
+.cat-color.active{box-shadow:0 0 0 2.5px var(--ink)}
+.cat-color.active::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cat-study-row{margin-top:0}
+.tag-manage-btn{margin-top:8px}
+/* 디데이 시트 */
+.dday-item{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dday-item .dday-emoji{font-size:20px;flex:none;line-height:1}
+.dday-item .dday-main{flex:1;min-width:110px}
+.dday-item .dday-main b{display:block;font-size:14px;font-weight:850;overflow-wrap:anywhere}
+.dday-item .dday-main small{display:block;font-size:11px;color:var(--ink-3);font-weight:650}
+.dday-item .dday-label{font-size:12px;font-weight:850;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.dday-item.is-today{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--card))}
+.dday-item.is-today .dday-label{background:var(--brand);color:#241006}
+.dday-item.is-past .dday-label{background:var(--bg-2);color:var(--ink-2)}
+.dday-item.pinned{box-shadow:inset 3px 0 0 var(--brand)}
+.dday-icon{width:40px;height:40px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);font-size:14px;flex:none;display:grid;place-items:center}
+.dday-icon:active{transform:scale(.94)}
+.dday-icon.dday-del{color:var(--ink-3)}
+.dday-pin.on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+.dday-form .f-input{margin:0}
+/* 목표·자동 채우기 시트 */
+.goal-row2{display:grid;grid-template-columns:1.4fr 1fr;gap:6px}
+.goal-row3{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.goal-mini{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:750;color:var(--ink-2);min-width:0}
+.goal-mini .f-input{min-height:44px;font-size:14px;padding:0 8px;width:100%;min-width:0}
+.goal-days-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.goal-days-label{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.goal-days{display:flex;gap:4px;flex-wrap:wrap}
+.goal-day{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:800;color:var(--ink-3)}
+.goal-day.on{background:color-mix(in srgb,var(--brand) 12%,var(--card));border-color:color-mix(in srgb,var(--brand) 44%,transparent);color:var(--brand-ink)}
+.goal-quick{display:flex;gap:5px}
+.goal-quick .btn{min-height:40px;padding:0 9px;font-size:12px}
+.goal-calc-live{padding:10px 12px;border-radius:14px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);font-size:13px;font-weight:800;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.goal-card{padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.goal-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.goal-title{font-size:14.5px;font-weight:850;letter-spacing:-.02em;overflow-wrap:anywhere;min-width:0}
+.goal-meta{font-size:11.5px;color:var(--ink-3);font-weight:650;overflow-wrap:anywhere}
+.goal-calc{font-size:12.5px;font-weight:800;color:var(--ink);background:var(--bg);border-radius:10px;padding:6px 9px;line-height:1.4;overflow-wrap:anywhere}
+.goal-note{font-size:11.5px;color:var(--ink-3);font-weight:650;line-height:1.5;margin:2px 2px 8px}
+.gf-wrap{display:flex;flex-direction:column;gap:6px}
+.gf-sum{font-size:12px;font-weight:750;color:var(--ink-2);padding:0 2px}
+.gf-sum b{color:var(--ink)}
+.gf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.gf-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2);font-size:12px;font-weight:700;min-width:0;flex-wrap:wrap}
+.gf-item .gf-time{font-size:11px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gf-item .gf-badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--brand)) 15%,var(--card));color:color-mix(in srgb,var(--tc,var(--brand)) 56%,var(--ink));white-space:nowrap}
+.gf-item .gf-title{flex:1;min-width:100px;overflow-wrap:anywhere;word-break:keep-all;color:var(--ink)}
+.gf-item .gf-dur{font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gf-item.fixed{border-style:dashed;background:var(--bg-2)}
+.gf-item.brk{background:transparent;border-style:dotted;color:var(--ink-3)}
+.gf-item.brk .gf-title{color:var(--ink-3);font-weight:650}
+.gf-item.goal{background:color-mix(in srgb,var(--tc,var(--brand)) 6%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--brand)) 28%,var(--line))}
+.goals-sheet #goalApply{margin-top:8px}
+@media (max-width: 370px){
+  .v9-tool{padding:6px 8px;gap:5px}
+  .v9-tool .v9-tool-ico{width:26px;height:26px;font-size:14px}
+  .v9-tool b{font-size:12.5px}
+  .v9-tool small{display:none}
+  .v9-tool em{font-size:15px}
+  .stats-total{font-size:32px}
+  .sc-week.sc-year .sc-val{display:none}
+  .goal-row2{grid-template-columns:1fr 1fr}
+  .dday-icon{width:38px;height:38px}
+  .todo-add{padding:0 11px}
+}
 </style>
 </head>
 <body>
@@ -843,6 +1039,7 @@ body.stand-black .tab-btn.active{color:#FF8A58}
         <span class="topbar-date" id="dateChip"></span>
         <span class="now-clock" id="nowClock">--:--</span>
       </div>
+      <button type="button" class="hn-head-btn" id="hbNativeAlarmBtn" hidden aria-label="앱 알람 설정">📱 앱 알람</button>
       <button type="button" class="top-timer" id="topTimerBtn" aria-label="타이머 크게 보기">
         <span class="top-timer-ring" aria-hidden="true">
           <svg viewBox="0 0 36 36"><circle class="ttr-track" cx="18" cy="18" r="15"/><circle class="ttr-fill" id="topTimerRing" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg>
@@ -875,10 +1072,16 @@ body.stand-black .tab-btn.active{color:#FF8A58}
 
 <script src="phrases.js"></script>
 <script src="app.js"></script>
+<script src="native-alarm.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      try {
+        // 안드로이드 네이티브 앱 WebView 안에서는 서비스워커를 등록하지 않는다(캐시 충돌 방지)
+        var isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        if (isNative) return;
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      } catch (e) {}
     });
   }
 </script>
