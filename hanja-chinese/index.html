@@ -3364,7 +3364,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v38';
+const APP_VERSION = 'v39';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -4690,15 +4690,15 @@ function koAutoNoteFor(ko, cn, cnN, cnt){
   return note;
 }
 /* R32-04 — 밥식변(食 부수) 글자의 획수 안내
-   한국 정자는 밥식변(𩙿)을 9획으로 세고, 중국 번체의 부수는 飠 8획, 중국 간체의 부수는 饣 3획이다.
+   한국 정자는 밥식변(飠)을 9획으로 세고, 중국 번체의 부수는 飠 8획, 중국 간체의 부수는 饣 3획이다.
    화면 제목이 비교하는 한국 정자·중국 간체·중국 번체의 부수 자형과 획수를 모두 구분해 적는다. */
 function isFood9Info(info){ return !!(info && info.notes && info.notes.indexOf('food9') !== -1); }
 function food9Note(t, cn, hShow, cnN, cnt){
   const tradN = (cnt && cnt.cn) || 0;
   const hN = hShow || (cnt && (cnt.h || cnt.kr)) || 0;
   const rightN = hN > 9 ? hN - 9 : 0;
-  let s = '한국 정자 ' + t + (hN ? ' ' + hN + '획' : '') + '은 밥식변(𩙿)을 9획으로 세요';
-  if (rightN > 0) s += ' (𩙿 9획 + 오른쪽 ' + rightN + '획)';
+  let s = '한국 정자 ' + t + (hN ? ' ' + hN + '획' : '') + '은 밥식변(飠)을 9획으로 세요';
+  if (rightN > 0) s += ' (飠 9획 + 오른쪽 ' + rightN + '획)';
   s += '. 중국 간체 ' + cn + (cnN ? ' ' + cnN + '획' : '') + '의 왼쪽은 饣 3획';
   if (cnN > 3 && rightN > 0) s += ' + 오른쪽 ' + (cnN - 3) + '획';
   s += '이고, 중국 번체 ' + t + (tradN ? ' ' + tradN + '획' : '') + '에 쓰는 飠는 8획이에요';
@@ -5203,7 +5203,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-23 v38 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-23 v39 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -11538,7 +11538,7 @@ async function exportHanjaPdf(opts){
 }
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-23 v38 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-23 v39 검수'; })();
 renderHome();
 renderBoard();
 renderHChips();
