@@ -8,16 +8,19 @@
 (function () {
   'use strict';
 
-  var C = window.Capacitor;
-  var NATIVE = !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform());
-  if (!NATIVE) return;
-
   var plugin = null;
-  try {
-    if (C.Plugins && C.Plugins.HaruAlarm) plugin = C.Plugins.HaruAlarm;
-    else if (typeof C.registerPlugin === 'function') plugin = C.registerPlugin('HaruAlarm');
-  } catch (e) { plugin = null; }
-  if (!plugin) return;
+  /* v12: 원격 URL(server.url)로 여는 Capacitor WebView 에서는 window.Capacitor(native-bridge)가
+     페이지 스크립트보다 늦게 주입될 수 있다. 즉시 return 하지 않고 250ms 간격 최대 5초 + 이벤트로 재확인한다. */
+  function findNativePlugin() {
+    var C = window.Capacitor;
+    var native = !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform());
+    if (!native) return null;
+    try {
+      if (C.Plugins && C.Plugins.HaruAlarm) return C.Plugins.HaruAlarm;
+      if (typeof C.registerPlugin === 'function') return C.registerPlugin('HaruAlarm') || null;
+    } catch (e) {}
+    return null;
+  }
 
   var MAX_NATIVE_ALARMS = 64;
   var K_RECS = 'hb:recs:v1';
@@ -424,7 +427,31 @@
     var btn = document.getElementById('hbNativeAlarmBtn');
     if (!btn) return;
     var missing = !status.notifications || !status.exactAlarm || !status.batteryExempt;
+    var H = window.HB; var tab = (H && H.S) ? H.S.tab : 'schedule';
+    // v12: 헤더 버튼은 기본 숨김(5개 탭 헤더에서 공간 0). 3개 권한 중 하나라도 꺼져 있을 때만
+    //      '일정' 탭 헤더에 작은 안내 배지로 노출하고, 3개 모두 켜지면 완전히 숨긴다.
+    var show = booted && missing && tab === 'schedule' && !sheetOpen;
+    btn.hidden = !show;
     btn.classList.toggle('hn-warn', missing);
+    btn.setAttribute('aria-label', missing ? '앱 알람 권한을 켜야 해요 — 앱 알람 설정' : '앱 알람 설정');
+  }
+  /* v12: 앱 안 깔끔한 진입점 — ⋯ 정리 메뉴 1줄 + 잔소리 탭 작은 설정 링크 (네이티브에서만 노출) */
+  function showEntries() {
+    if (!booted) return;
+    var els = document.querySelectorAll('[data-hn-entry]');
+    for (var i = 0; i < els.length; i++) {
+      var b = els[i];
+      if (b.hidden) b.hidden = false;
+      if (!b.__hnBound) {
+        b.__hnBound = true;
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          // 메뉴 모달 안에서 눌렀으면 모달을 닫고 알람 설정 시트를 연다
+          try { if (this.closest('#modalRoot')) { var mc = document.querySelector('#modalRoot [data-mclose]'); if (mc) mc.click(); } } catch (er) {}
+          openSheet();
+        });
+      }
+    }
   }
 
   function onPermAction(act) {
@@ -480,6 +507,7 @@
     testMsg = '';
     root.hidden = false;
     document.documentElement.style.overflow = 'hidden';
+    updateHeaderBadge();
     refreshStatus();
     syncNow(true);
     renderSheet();
@@ -490,6 +518,7 @@
     sheetOpen = false;
     if (root) root.hidden = true;
     document.documentElement.style.overflow = '';
+    updateHeaderBadge();
     refreshStatus();
   }
 
@@ -548,8 +577,8 @@
       } catch (e) { btn = null; }
     }
     if (!btn) return;
-    btn.hidden = false;
-    btn.addEventListener('click', openSheet);
+    if (!btn.__hnBound) { btn.__hnBound = true; btn.addEventListener('click', openSheet); }
+    updateHeaderBadge();
   }
 
   /* ───────────── 시작 · 주기 점검 ───────────── */
@@ -561,42 +590,78 @@
     refreshStatus();
     syncVoices();
     syncNow(true);
+    showEntries();
+    updateHeaderBadge();
     setInterval(function () {
       // 일정·설정·녹음이 바뀌면 자동으로 다시 맞춘다
       var items = buildSchedule();
       if (scheduleSignature(items) !== lastSig) syncNow(false);
       syncVoices();
+      showEntries();
+      updateHeaderBadge();
     }, 2500);
+    setInterval(function () { showEntries(); updateHeaderBadge(); }, 700);
     setInterval(function () { syncNow(true); }, 15 * 60 * 1000);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') { refreshStatus(); syncVoices(); syncNow(true); }
+      if (document.visibilityState === 'visible') { refreshStatus(); syncVoices(); syncNow(true); showEntries(); updateHeaderBadge(); }
     });
-    window.addEventListener('focus', function () { refreshStatus(); });
+    window.addEventListener('focus', function () { refreshStatus(); updateHeaderBadge(); });
+    try { var tb = document.getElementById('tabbarInner'); if (tb) tb.addEventListener('click', function () { setTimeout(updateHeaderBadge, 30); }, true); } catch (e) {}
+    // 탭 전환·모달 열기처럼 화면이 다시 그려지는 클릭 직후 진입점과 헤더 배지를 바로 맞춘다
+    document.addEventListener('click', function () { setTimeout(function () { showEntries(); updateHeaderBadge(); }, 50); }, true);
   }
 
+  var waitingReady = false;
   function whenReady() {
+    if (waitingReady || booted) return; waitingReady = true;
     var tries = 0;
     (function check() {
+      if (booted) return;
       if (window.HB && window.__hbReady) return boot();
       if (tries++ > 200) return boot();
       setTimeout(check, 100);
     })();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenReady);
-  else whenReady();
+  function exposeApi() {
+    if (window.HaruNativeAlarm) return;
+    // 시험·디버그용 (앱 내부에서만 — 네이티브로 감지된 뒤에만 노출)
+    window.HaruNativeAlarm = {
+      available: true,
+      plugin: plugin,
+      buildSchedule: buildSchedule,
+      syncNow: syncNow,
+      syncVoices: syncVoices,
+      refreshStatus: refreshStatus,
+      openSheet: openSheet,
+      closeSheet: closeSheet,
+      getStatus: function () { return status; },
+      getLastResult: function () { return lastResult; }
+    };
+  }
 
-  // 시험·디버그용 (앱 내부에서만)
-  window.HaruNativeAlarm = {
-    available: true,
-    plugin: plugin,
-    buildSchedule: buildSchedule,
-    syncNow: syncNow,
-    syncVoices: syncVoices,
-    refreshStatus: refreshStatus,
-    openSheet: openSheet,
-    closeSheet: closeSheet,
-    getStatus: function () { return status; },
-    getLastResult: function () { return lastResult; }
-  };
+  var watchTimer = 0, watchTries = 0;
+  function tryBoot() {
+    if (booted) return true;
+    var pl = findNativePlugin();
+    if (!pl) return false;
+    plugin = pl;
+    exposeApi();
+    whenReady();
+    return true;
+  }
+  function startWatch() {
+    if (tryBoot()) return;
+    // Capacitor 브리지가 늦게 주입되는 원격 URL(server.url) 환경 대비: DOMContentLoaded · load · 가시화 + 250ms×20(최대 5초)
+    watchTimer = setInterval(function () {
+      if (booted) { clearInterval(watchTimer); watchTimer = 0; return; }
+      watchTries++;
+      if (findNativePlugin()) { clearInterval(watchTimer); watchTimer = 0; tryBoot(); return; }
+      if (watchTries >= 20) { clearInterval(watchTimer); watchTimer = 0; }
+    }, 250);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tryBoot);
+    window.addEventListener('load', tryBoot);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') tryBoot(); });
+  }
+  startWatch();
 })();

@@ -293,6 +293,7 @@
   if (UI.view !== 'bar') UI.view = 'cards';
   if (UI.standTheme !== 'day') UI.standTheme = 'black';
   if (UI.timeFmt !== '12') UI.timeFmt = '24';  // 대기화면·상단 헤더 현재 시각: '24'(기본) 또는 '12'(오전·오후)
+  if (UI.timerMode !== 'manual') UI.timerMode = 'real';  // v12: 타이머 기본 = 'real'(원래 시간 · 실제 시계 동기화) / 'manual'(내 타이머)
   var S = { tab: sget('hb:tab', 'schedule'), mode: UI.mode, view: UI.view, nagCat: 'auto', wakeWanted: false, modeSource: 'manual' };
   // 앱을 열 때: 특정 날짜 예약 > 요일별 배정 > 수동 선택 세트 순으로 오늘 세트를 정한다
   (function ruleModeOnLoad() {
@@ -698,7 +699,7 @@
             '<button class="btn btn-soft btn-sm" id="addBtn">＋ 블록 추가</button>' +
           '</div>' +
         '</div>' +
-        '<div id="schedBody" class="' + (S.view === 'bar' ? 'bar-body' : 'cards-body') + '">' + (S.view === 'bar' ? barHTML(sched, log) : cardsHTML(sched, log)) + '</div>' +
+        '<div id="schedBody" class="' + (S.view === 'bar' ? 'bar-body' : ('cards-body' + (sched.length ? ' pad-end' : ''))) + '">' + (S.view === 'bar' ? barHTML(sched, log) : cardsHTML(sched, log)) + '</div>' +
       '</div>';
 
     bindSchedule();
@@ -747,8 +748,34 @@
     var centerY = hh + Math.max(0, window.innerHeight - th - hh) / 2;
     var r = card.getBoundingClientRect();
     var dist = Math.abs((r.top + r.height / 2) - centerY);
-    btn.classList.toggle('show', dist > Math.max(120, window.innerHeight * 0.2));
+    btn.classList.toggle('show', dist > Math.max(110, window.innerHeight * 0.16));
   }
+  /* v12: 실제 폰 WebView 에서도 첫 프레임에 반드시 스포트라이트가 중앙으로 오도록
+     rAF + 짧은 지연 + 폰트 준비 + load 시점까지 여러 번 맞춘다.
+     사용자가 직접 스크롤·터치하면(centerSeq 증가) 남은 예약은 취소된다. */
+  var centerSeq = 0;
+  function scheduleCenter(behavior) {
+    var seq = ++centerSeq;
+    var run = function () {
+      if (seq !== centerSeq) return;
+      if (S.tab !== 'schedule' || S.view !== 'cards') return;
+      centerSpotlight(behavior || 'auto');
+      updateJumpBtn();
+    };
+    requestAnimationFrame(run);
+    setTimeout(run, 90);
+    setTimeout(run, 250);
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { setTimeout(run, 40); });
+      }
+    } catch (e) {}
+    var onLoad = function () { setTimeout(run, 90); };
+    if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad, { once: true });
+  }
+  ['wheel', 'touchstart', 'pointerdown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (centerSeq) centerSeq += 1; }, { passive: true, capture: true });
+  });
   function afterScheduleRender() {
     if (S.view !== 'cards') { lastSpotKey = null; updateJumpBtn(); return; }
     var sched = getSched(S.mode);
@@ -757,7 +784,7 @@
     var prevY = window.scrollY;
     if (pref) {
       lastSpotKey = key;
-      requestAnimationFrame(function () { centerSpotlight(pref); updateJumpBtn(); });
+      scheduleCenter(pref);
     } else if (key !== lastSpotKey) {
       lastSpotKey = key;
       requestAnimationFrame(function () { centerSpotlight('smooth'); updateJumpBtn(); });
@@ -793,6 +820,12 @@
       var cls = 'block-card' + (done ? ' done' : '') + (active ? ' now' : '') + (isFocus ? ' is-spotlight' : '') + (isFocus && !active ? ' is-upcoming' : '');
       if (firstActive >= 0 && i === firstActive - 1) cls += ' is-prev';
       if (firstActive >= 0 && i === firstActive + 1 && !active) cls += ' is-next';
+      // v12: 얕은 세로 원근감 — 바로 위/아래(1단계)는 .is-adj, 그 밖(2단계+)은 .is-far
+      if (!isFocus && focusIdx >= 0) {
+        var distF = Math.abs(i - focusIdx);
+        if (distF === 1) cls += ' is-adj';
+        else if (distF >= 2) cls += ' is-far';
+      }
       var spotMeta = '';
       if (isFocus && active) {
         spotMeta = '<div class="spot-meta"><b class="spot-remain">' + fmtDur(Math.max(1, Math.ceil(bp.remaining))) + ' 남음</b><span class="spot-pct">' + prog + '% 진행</span></div>';
@@ -813,7 +846,7 @@
           '</div>' +
           spotMeta +
         '</div>' +
-        '<button class="drag-handle card-move-grip" data-act="drag" aria-label="순서 바꾸기 손잡이 — 위아래로 끌어요"><i class="dots" aria-hidden="true">···</i><span class="grip-txt">이동</span></button>' +
+        '<button type="button" class="drag-handle card-move-grip" data-act="drag" aria-label="순서 이동"><i class="grip-bar" aria-hidden="true"></i></button>' +
         (active ? '<span class="card-prog" aria-hidden="true"><i style="width:' + prog + '%"></i></span>' : '') +
       '</article>';
     }
@@ -1003,21 +1036,17 @@
   }
   function topTimerState() {
     var sched = getSched(S.mode);
-    if (!sched.length) return { cls: 'ready', label: '세트 비어 있음', time: '--:--', frac: 0, color: '#6C7B8A' };
-    var ct = computeTimer();
-    if (!ct || !ct.block) return { cls: 'ready', label: '대기', time: '--:--', frac: 0, color: '#6C7B8A' };
-    var t = ct.t, rem = timerRemainSec(t), total = Math.max(1, t.total);
-    var info = currentInfo(sched, nowMins());
-    var tg = tagOf(ct.block.tag);
+    if (!sched.length) return { cls: 'ready', label: '세트 비어 있음', time: '--:--', frac: 0, color: '#6C7B8A', badge: false };
+    var v = timerView();
+    if (!v || !v.block) return { cls: 'ready', label: '대기', time: '--:--', frac: 0, color: '#6C7B8A', badge: false };
+    var tg = tagOf(v.block.tag);
     var col = tg ? tg.color : '#EE6A3A';
-    if (t.running) return { cls: 'running', label: '진행 중', time: fmtLeft(rem), frac: clamp(rem / total, 0, 1), color: col };
-    if (rem <= 0.5) return { cls: 'ended', label: '종료', time: '00:00', frac: 0, color: col };
-    if (rem < total - 0.5) return { cls: 'paused', label: '일시정지', time: fmtLeft(rem), frac: clamp(rem / total, 0, 1), color: col };
-    if (info.state === 'active' && ct.block.id === info.block.id) {
-      var mins = Math.max(1, Math.ceil(info.remaining));
-      return { cls: 'ready', label: '대기', time: fmtDur(mins) + ' 남음', frac: clamp(info.remaining / Math.max(1, ct.block.dur), 0, 1), color: col };
-    }
-    return { cls: 'ready', label: '대기', time: fmtLeft(rem), frac: 1, color: col };
+    var badge = v.mode === 'manual';
+    var f = clamp(v.remain / Math.max(1, v.total), 0, 1);
+    if (v.running) return { cls: 'running', label: '진행 중', time: fmtLeft(v.remain), frac: f, color: col, badge: badge };
+    if (v.ended) return { cls: 'ended', label: '종료', time: '00:00', frac: 0, color: col, badge: badge };
+    if (v.paused) return { cls: 'paused', label: '일시정지', time: fmtLeft(v.remain), frac: f, color: col, badge: badge };
+    return { cls: 'ready', label: '대기', time: fmtLeft(v.remain), frac: 1, color: col, badge: badge };
   }
   function updateTopTimer() {
     var btn = $('#topTimerBtn'); if (!btn) return;
@@ -1027,9 +1056,10 @@
     btn.style.setProperty('--tc', st.color);
     var tt = $('#topTimerTime'); if (tt) tt.textContent = st.time;
     var tl = $('#topTimerLabel'); if (tl) tl.textContent = st.label;
+    var bd = $('#topTimerBadge'); if (bd) bd.hidden = !st.badge;
     var ring = $('#topTimerRing');
     if (ring) { ring.setAttribute('stroke-dasharray', TOP_RING_C.toFixed(1)); ring.setAttribute('stroke-dashoffset', (TOP_RING_C * (1 - clamp(st.frac, 0, 1))).toFixed(1)); }
-    btn.setAttribute('aria-label', '타이머 크게 보기 — ' + st.label + ' ' + st.time);
+    btn.setAttribute('aria-label', '타이머 크게 보기 — ' + (st.badge ? '보정 타이머 ' : '') + st.label + ' ' + st.time);
   }
   function updateSpotlightLive() {
     var el = document.querySelector('#schedBody .block-card.is-spotlight.now'); if (!el) return;
@@ -1911,6 +1941,129 @@
     return null;
   }
 
+  /* ---------- v12: 커스텀 시간 선택기 (hbTimePicker) ----------
+     안드로이드 기본 시간 입력(time) 팝업(작은 삭제·취소·설정 · 청록색) 대신
+     앱과 같은 따뜻한 오렌지 톤의 크고 누르기 편한 자체 시간 선택기를 모달로 띄운다. */
+  function fmtKoHM(m) {
+    m = ((Math.round(m) % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), mi = m % 60;
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return (h < 12 ? '오전' : '오후') + ' ' + h12 + ':' + pad(mi);
+  }
+  function tpParts(total) {
+    var h = Math.floor(total / 60), mi = total % 60;
+    return { ap: h < 12 ? 'am' : 'pm', h12: (h % 12) || 12, mm: mi };
+  }
+  function tpParseDirect(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/\s+/g, '');
+    if (!s) return null;
+    var h = -1, mi = -1, m;
+    if ((m = /^(\d{1,2}):(\d{1,2})$/.exec(s))) { h = +m[1]; mi = +m[2]; }
+    else if ((m = /^(\d{3,4})$/.exec(s))) { h = +s.slice(0, s.length - 2); mi = +s.slice(-2); }
+    else if ((m = /^(\d{1,2})$/.exec(s))) { h = +m[1]; mi = 0; }
+    else return null;
+    if (h > 23 || mi > 59) return null;
+    return h * 60 + mi;
+  }
+  function openTimePicker(initialMins, onPick) {
+    var st = { total: clamp(Math.round(initialMins == null ? 420 : initialMins), 0, 1439), direct: false, err: '' };
+    var hourBtns = '', minBtns = '';
+    for (var hi = 1; hi <= 12; hi++) {
+      hourBtns += '<button type="button" class="tp-h" data-tph="' + hi + '" aria-label="' + hi + '시" aria-pressed="false">' + hi + '</button>';
+    }
+    for (var mj = 0; mj < 60; mj += 5) {
+      var mmStr = pad(mj);
+      minBtns += '<button type="button" class="tp-m" data-tpm="' + mmStr + '" aria-label="' + mj + '분" aria-pressed="false">' + mmStr + '</button>';
+    }
+    function html() {
+      return '<div class="sheet-grip"></div>' +
+        '<div class="tp-head">' +
+          '<div class="tp-head-txt"><div class="tp-kicker">🕐 시작 시간 고르기</div>' +
+            '<div class="tp-preview" aria-live="polite"><b id="tpBig">' + fmtKoHM(st.total) + '</b><span class="tp-preview-24" id="tpSmall">' + fmtHM(st.total) + '</span></div></div>' +
+          '<span class="tp-clock" aria-hidden="true">⏰</span>' +
+        '</div>' +
+        '<div class="tp-sec-label">오전 · 오후</div>' +
+        '<div class="tp-ap-row" role="group" aria-label="오전 오후 선택">' +
+          '<button type="button" class="tp-ap" data-tpap="am" aria-pressed="false">🌅 오전</button>' +
+          '<button type="button" class="tp-ap" data-tpap="pm" aria-pressed="false">🌙 오후</button>' +
+        '</div>' +
+        '<div class="tp-sec-label">시 <small>1~12</small></div>' +
+        '<div class="tp-grid" id="tpHours" role="group" aria-label="시 선택">' + hourBtns + '</div>' +
+        '<div class="tp-sec-label">분 <small>5분 단위 · −1분/+1분으로 1분까지</small></div>' +
+        '<div class="tp-grid" id="tpMins" role="group" aria-label="분 선택">' + minBtns + '</div>' +
+        '<div class="tp-adj">' +
+          '<button type="button" id="tpMinus1" aria-label="1분 앞당기기">−1분</button>' +
+          '<button type="button" id="tpPlus1" aria-label="1분 늦추기">+1분</button>' +
+        '</div>' +
+        '<button type="button" class="tp-direct-toggle" id="tpDirectToggle" aria-expanded="false">⌨️ 직접 입력 (24시간 HH:MM)</button>' +
+        '<div class="tp-direct-row" id="tpDirectRow" hidden>' +
+          '<input type="text" id="tpDirectInput" class="f-input tp-direct-input" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="예) 19:30" aria-label="24시간 형식으로 직접 입력">' +
+          '<button type="button" class="btn btn-soft tp-direct-apply" id="tpDirectApply">적용</button>' +
+        '</div>' +
+        '<div class="tp-direct-err" id="tpDirectErr" aria-live="polite"></div>' +
+        '<div class="tp-actions">' +
+          '<button type="button" class="btn tp-cancel" data-mclose="1" id="tpCancel">취소</button>' +
+          '<button type="button" class="btn btn-primary tp-confirm" id="tpSet">설정</button>' +
+        '</div>';
+    }
+    function paint(root) {
+      var p = tpParts(st.total);
+      var big = $('#tpBig', root), small = $('#tpSmall', root);
+      if (big) big.textContent = fmtKoHM(st.total);
+      if (small) small.textContent = fmtHM(st.total);
+      $$('[data-tpap]', root).forEach(function (b) { var on = b.dataset.tpap === p.ap; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      $$('.tp-h', root).forEach(function (b) { var on = +b.dataset.tph === p.h12; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      $$('.tp-m', root).forEach(function (b) { var on = +b.dataset.tpm === p.mm; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var err = $('#tpDirectErr', root); if (err) err.textContent = st.err;
+    }
+    pushModal({
+      id: 'hbTimePicker',
+      cls: 'time-sheet',
+      html: html,
+      bind: function (root) {
+        function cur() { return tpParts(st.total); }
+        function setHM(h24, mm) { st.total = clamp(h24 * 60 + mm, 0, 1439); st.err = ''; paint(root); }
+        $$('[data-tpap]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var p = cur(); var h = (p.h12 === 12 ? 0 : p.h12) + (b.dataset.tpap === 'pm' ? 12 : 0); setHM(h, p.mm);
+          });
+        });
+        $$('.tp-h', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var p = cur(); var h12 = +b.dataset.tph; var h = (h12 === 12 ? 0 : h12) + (p.ap === 'pm' ? 12 : 0); setHM(h, p.mm);
+          });
+        });
+        $$('.tp-m', root).forEach(function (b) {
+          b.addEventListener('click', function () { var h = Math.floor(st.total / 60); setHM(h, +b.dataset.tpm); });
+        });
+        var m1 = $('#tpMinus1', root); if (m1) m1.addEventListener('click', function () { st.total = (st.total + 1439) % 1440; st.err = ''; paint(root); });
+        var p1 = $('#tpPlus1', root); if (p1) p1.addEventListener('click', function () { st.total = (st.total + 1) % 1440; st.err = ''; paint(root); });
+        var dt = $('#tpDirectToggle', root), dr = $('#tpDirectRow', root), di = $('#tpDirectInput', root);
+        function applyDirect(silent) {
+          var v = tpParseDirect(di ? di.value : '');
+          if (v == null) {
+            if (!silent) {
+              st.err = '시간을 19:30 처럼 적어 주세요 (24시간)'; var e = $('#tpDirectErr', root); if (e) e.textContent = st.err;
+              if (di) { try { di.focus(); } catch (er) {} }
+            }
+            return false;
+          }
+          st.total = v; st.err = ''; paint(root); return true;
+        }
+        if (dt && dr) dt.addEventListener('click', function () {
+          st.direct = !st.direct; dr.hidden = !st.direct; dt.setAttribute('aria-expanded', st.direct ? 'true' : 'false');
+          if (st.direct && di) { di.value = fmtHM(st.total); st.err = ''; var e = $('#tpDirectErr', root); if (e) e.textContent = ''; try { di.focus(); di.select(); } catch (er) {} }
+        });
+        if (di) di.addEventListener('input', function () { if (tpParseDirect(di.value) != null) applyDirect(true); });
+        if (di) di.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyDirect(false); } });
+        var da = $('#tpDirectApply', root); if (da) da.addEventListener('click', function () { applyDirect(false); });
+        var setBtn = $('#tpSet', root);
+        if (setBtn) setBtn.addEventListener('click', function () { var v = st.total, cb = onPick; popModal(); if (cb) { try { cb(v); } catch (e) {} } });
+        paint(root);
+      }
+    });
+  }
+
   /* ---------- 빠른 편집 시트 ---------- */
   function openEditSheet(opts) {
     var mode = opts.mode || S.mode;
@@ -1977,7 +2130,13 @@
         '<label class="f-label" for="editTitle">무엇을 하나요?</label>' +
         '<input id="editTitle" class="f-input" type="text" maxlength="40" placeholder="예) 수학 개념·원리 탐구" value="' + esc(form.title) + '" autocomplete="off">' +
         '<div class="f-row">' +
-          '<div><label class="f-label" for="editStart">시작 시간</label><input id="editStart" class="f-input" type="time" step="300" value="' + fmtHM(form.start) + '"></div>' +
+          '<div><label class="f-label" for="editStart">시작 시간</label>' +
+            '<button type="button" id="editStart" class="f-input time-btn" value="' + fmtHM(form.start) + '" data-hm="' + fmtHM(form.start) + '" aria-haspopup="dialog" aria-label="시작 시간 고르기 — ' + esc(fmtKoHM(form.start)) + '">' +
+              '<span class="time-btn-ico" aria-hidden="true">🕐</span>' +
+              '<span class="time-btn-txt"><b class="time-btn-big">' + fmtKoHM(form.start) + '</b><small class="time-btn-24">' + fmtHM(form.start) + '</small></span>' +
+              '<span class="time-btn-caret" aria-hidden="true">▾</span>' +
+            '</button>' +
+            '<input type="hidden" id="editStartVal" value="' + fmtHM(form.start) + '"></div>' +
           '<div><label class="f-label">길이</label><div class="dur-stepper"><button type="button" id="durMinus" aria-label="5분 줄이기">−</button><span id="editDurTxt">' + fmtDur(form.dur) + '</span><button type="button" id="durPlus" aria-label="5분 늘리기">＋</button></div></div>' +
         '</div>' +
         '<div class="dur-chips" id="durChips">' + [15, 20, 25, 30, 40, 50, 60, 70, 90].map(function (n) {
@@ -2165,7 +2324,32 @@
       html: render,
       bind: function (root) {
         var titleInp = $('#editTitle', root); if (titleInp) titleInp.addEventListener('input', function () { form.title = titleInp.value; });
-        var startInp = $('#editStart', root); if (startInp) startInp.addEventListener('input', syncAll);
+        var startBtn = $('#editStart', root);
+        if (startBtn) {
+          var applyStartBtn = function () {
+            var p = parseHM(startBtn.value); if (p == null) return;
+            form.start = p;
+            var hm = fmtHM(p), hv = $('#editStartVal', root); if (hv) hv.value = hm;
+            startBtn.dataset.hm = hm;
+            var bEl = $('.time-btn-big', startBtn), sEl = $('.time-btn-24', startBtn);
+            if (bEl) bEl.textContent = fmtKoHM(p);
+            if (sEl) sEl.textContent = hm;
+            startBtn.setAttribute('aria-label', '시작 시간 고르기 — ' + fmtKoHM(p));
+            syncAll();
+          };
+          startBtn.addEventListener('input', applyStartBtn);
+          startBtn.addEventListener('change', applyStartBtn);
+          startBtn.addEventListener('click', function () {
+            openTimePicker(form.start, function (mins) {
+              form.start = mins;
+              var b2 = $('#editStart');
+              if (b2) {
+                b2.value = fmtHM(mins); b2.dataset.hm = fmtHM(mins);
+                try { b2.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+              } else { syncAll(); }
+            });
+          });
+        }
         var minus = $('#durMinus', root), plus = $('#durPlus', root);
         if (minus) minus.addEventListener('click', function () { form.dur = clamp(form.dur - 5, 5, 1440); syncAll(); });
         if (plus) plus.addEventListener('click', function () { form.dur = clamp(form.dur + 5, 5, 1440); syncAll(); });
@@ -2353,6 +2537,8 @@
           '<button class="btn btn-soft btn-block" id="menuTighten" style="min-height:46px">빈틈 없이 위로 당기기</button>' +
         '</div>' +
         '<div class="menu-list">' +
+          '<button class="menu-item" id="menuAlarm" data-hn-entry hidden><span>📱</span><div><b>앱 알람 설정</b><small>알림 허용 · 정확한 알람 · 배터리 최적화 예외</small></div><em>›</em></button>' +
+          '<button class="menu-item" id="menuBackup"><span>📦</span><div><b>백업 내보내기 · 불러오기</b><small>일정·세트·과목·목표·기록을 코드·파일로 보관하고 되돌리기</small></div><em>›</em></button>' +
           '<button class="menu-item" id="menuPreset"><span>🔥</span><div><b>추천 일과 불러오기</b><small>올인원 · 표준 집중 · 여유형</small></div><em>›</em></button>' +
           '<button class="menu-item" id="menuReset"><span>🔒</span><div><b>이 모드 일과 처음 상태로 초기화</b><small>보호자 확인이 필요해요</small></div><em>›</em></button>' +
           '<button class="menu-item" id="menuClearLog"><span>🔒</span><div><b>오늘 완료·별점 기록 지우기</b><small>보호자 확인이 필요해요</small></div><em>›</em></button>' +
@@ -2369,6 +2555,7 @@
         var mt = $('#menuTighten', root);
         if (mt) mt.addEventListener('click', function () { popModal(); packBlocksTight(mode); });
         var mp = $('#menuPreset', root); if (mp) mp.addEventListener('click', function () { popModal(); openPresetSheet('kid', mode); });
+        var mbk = $('#menuBackup', root); if (mbk) mbk.addEventListener('click', function () { popModal(); openBackupSheet(); });
         var mr = $('#menuReset', root);
         if (mr) mr.addEventListener('click', function () {
           requireGuardian('일과 초기화는 보호자 확인이 필요해요', function () {
@@ -2389,6 +2576,189 @@
             toast('오늘 완료·별점 기록을 지웠어요');
           });
         });
+      }
+    });
+  }
+
+  /* ---------- v12: 📦 백업 내보내기 · 불러오기 시트 ----------
+     hb:* 로 시작하는 localStorage 키를 통째로 { app:'jansori-scheduler', version:2, exportedAt, data } JSON으로
+     내보내고, 검증·확인을 거쳐 되돌린다. 부모 목소리 녹음(IndexedDB)은 용량이 커서 백업 JSON에 넣지 않고 안내만 한다. */
+  function hbKeysInStorage() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('hb:') === 0) keys.push(k);
+      }
+    } catch (e) {}
+    return keys;
+  }
+  function collectHbStorage() {
+    var data = {};
+    hbKeysInStorage().forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v != null) data[k] = v; } catch (e) {}
+    });
+    return data;
+  }
+  function buildBackupObj() {
+    return { app: 'jansori-scheduler', version: 2, exportedAt: new Date().toISOString(), data: collectHbStorage() };
+  }
+  function parseBackupText(text) {
+    var raw = String(text == null ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!raw) return { ok: false, err: '백업 코드나 파일 내용이 비어 있어요.' };
+    var obj;
+    try { obj = JSON.parse(raw); } catch (e) { return { ok: false, err: '백업 내용을 읽지 못했어요 — JSON 형식이 깨져 있어요.' }; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, err: '잔소리 스케줄러 백업 파일이 아니에요.' };
+    if (obj.app !== 'jansori-scheduler') return { ok: false, err: '잔소리 스케줄러의 백업 파일이 아니에요 — 다른 앱 파일이에요.' };
+    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.10)의 백업(v2)을 넣어 주세요.' };
+    if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, err: '백업에 저장값(data)이 없어요.' };
+    var data = {}, keys = [];
+    Object.keys(obj.data).forEach(function (k) {
+      if (k.indexOf('hb:') !== 0) return;
+      var v = obj.data[k];
+      if (typeof v !== 'string') { try { v = (v != null && typeof v === 'object') ? JSON.stringify(v) : String(v == null ? '' : v); } catch (e) { v = ''; } }
+      data[k] = v; keys.push(k);
+    });
+    if (!keys.length) return { ok: false, err: '백업에 hb:* 저장값이 하나도 없어요.' };
+    return { ok: true, keys: keys, data: data, exportedAt: obj.exportedAt || '', exportedAtMs: Date.parse(obj.exportedAt || '') || 0 };
+  }
+  function applyBackupData(parsed) {
+    if (!parsed || !parsed.ok) return { ok: false, err: (parsed && parsed.err) || '백업 내용이 올바르지 않아요.' };
+    var curKeys = hbKeysInStorage(), old = collectHbStorage();
+    try {
+      curKeys.forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(parsed.data).forEach(function (k) { localStorage.setItem(k, parsed.data[k]); });
+    } catch (e) {
+      // 실패하면 원래 저장값을 그대로 되돌린다(기존 데이터 100% 보존)
+      try { hbKeysInStorage().forEach(function (k) { localStorage.removeItem(k); }); } catch (e2) {}
+      try { Object.keys(old).forEach(function (k) { localStorage.setItem(k, old[k]); }); } catch (e3) {}
+      return { ok: false, err: (e && /quota/i.test(e.name || '')) ? '저장 공간이 부족해 불러오지 못했어요. 기존 데이터는 그대로예요.' : '저장소에 쓰지 못해 불러오지 못했어요. 기존 데이터는 그대로예요.' };
+    }
+    Object.keys(memStore).forEach(function (k) { if (k.indexOf('hb:') === 0) delete memStore[k]; });
+    try { if (window.HaruNativeAlarm && typeof window.HaruNativeAlarm.syncNow === 'function') window.HaruNativeAlarm.syncNow(true); } catch (e) {}
+    try { sessionStorage.setItem('hb:restored', JSON.stringify({ keys: parsed.keys.length, at: Date.now() })); } catch (e) {}
+    try { location.reload(); } catch (e) {}
+    return { ok: true, keys: parsed.keys.length };
+  }
+  function openBackupSheet() {
+    var bk = { pending: null, pasted: '', msg: '', msgType: '', err: '' };
+    function fmtBackupDate(iso, ms) {
+      var d = ms ? new Date(ms) : null;
+      if (!d || isNaN(d.getTime())) return iso ? String(iso) : '알 수 없음';
+      return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + (d.getHours() < 12 ? '오전' : '오후') + ' ' + ((d.getHours() % 12) || 12) + ':' + pad(d.getMinutes());
+    }
+    function html() {
+      var count = hbKeysInStorage().length;
+      var p = bk.pending;
+      return '<div class="sheet-grip"></div>' +
+        '<h2 class="sheet-title">📦 백업 내보내기 · 불러오기</h2>' +
+        '<p class="sheet-sub">일정·세트·과목·목표·디데이·할 일·공부 통계·설정·말투 팩을 한 번에 보관하고 되돌려요.</p>' +
+        '<div class="bk-block">' +
+          '<div class="bk-title">📤 내보내기</div>' +
+          '<div class="bk-sub">이 기기의 <b>hb:*</b> 저장값 <b id="bkKeyCount">' + count + '개</b>를 백업 코드와 .json 파일로 만들어요.</div>' +
+          '<div class="bk-btns">' +
+            '<button type="button" class="btn btn-primary bk-btn" id="bkCopy">📋 백업 코드 복사</button>' +
+            '<button type="button" class="btn btn-soft bk-btn" id="bkDownload">💾 파일로 저장 (.json)</button>' +
+          '</div>' +
+          '<div class="bk-note">🎙️ 부모 목소리 녹음 음성은 기기에 따로 보관됩니다 — 백업 코드·파일에는 들어가지 않아요.</div>' +
+          '<div class="bk-msg" id="bkMsg" role="status">' + esc(bk.msg) + '</div>' +
+          '<div id="bkCodeFallback"></div>' +
+        '</div>' +
+        '<div class="bk-block">' +
+          '<div class="bk-title">📥 불러오기</div>' +
+          '<div class="bk-sub">내보낸 백업 코드를 붙여넣거나 .json 파일을 고르면, 확인을 거친 뒤 이 기기의 저장값을 그 백업으로 되돌려요.</div>' +
+          '<label class="btn btn-soft bk-btn bk-file-btn" for="bkFile">📂 백업 파일 선택 (.json)</label>' +
+          '<input type="file" id="bkFile" accept=".json,application/json" hidden>' +
+          '<textarea id="bkPaste" class="f-input bk-paste" rows="3" placeholder="여기에 백업 코드(JSON)를 붙여넣으세요" aria-label="백업 코드 붙여넣기">' + esc(bk.pasted) + '</textarea>' +
+          '<button type="button" class="btn btn-primary bk-btn" id="bkImportBtn">📥 불러오기</button>' +
+          '<div class="bk-err" id="bkErr" role="alert">' + esc(bk.err) + '</div>' +
+        '</div>' +
+        (p ? '<div class="bk-confirm" id="bkConfirm" role="alert">' +
+          '<b>이 백업으로 되돌릴까요?</b>' +
+          '<p>백업 날짜: <b>' + esc(fmtBackupDate(p.exportedAt, p.exportedAtMs)) + '</b></p>' +
+          '<p>지금 이 기기의 저장값 <b>' + count + '개</b> → 백업의 <b>' + p.keys.length + '개</b>로 덮어써요.</p>' +
+          '<p class="bk-warn">지금 기기에만 있는 저장값(백업에 없는 키 포함)은 지워져요. 되돌릴 수 없으니 필요하면 먼저 내보내 두세요.</p>' +
+          '<div class="bk-btns">' +
+            '<button type="button" class="btn btn-ghost bk-btn" id="bkCancelImport">취소</button>' +
+            '<button type="button" class="btn btn-primary bk-btn" id="bkConfirmImport">덮어쓰기 · 불러오기</button>' +
+          '</div></div>' : '') +
+        '<button type="button" class="btn btn-ghost btn-block bk-close" data-mclose="1">닫기</button>';
+    }
+    pushModal({
+      id: 'backup',
+      cls: 'backup-sheet',
+      html: html,
+      bind: function (root) {
+        var msgEl = $('#bkMsg', root);
+        function setMsg(t, isErr) {
+          bk.msg = t || ''; bk.msgType = isErr ? 'err' : '';
+          if (msgEl) { msgEl.textContent = bk.msg; msgEl.classList.toggle('err', !!isErr); }
+        }
+        function showFallback(json) {
+          var box = $('#bkCodeFallback', root); if (!box) return;
+          box.innerHTML = '<div class="bk-fallback-note">아래 코드를 길게 눌러 전체 선택 → 복사해 주세요.</div>' +
+            '<textarea id="bkCodeOut" class="f-input bk-paste" rows="4" readonly aria-label="백업 코드 직접 복사용">' + esc(json) + '</textarea>';
+          var ta = $('#bkCodeOut', root); if (ta) { try { ta.focus(); ta.select(); } catch (e) {} }
+        }
+        var bc = $('#bkCopy', root);
+        if (bc) bc.addEventListener('click', function () {
+          var obj = buildBackupObj(), json = JSON.stringify(obj), n = Object.keys(obj.data).length;
+          function ok() { setMsg('📋 백업 코드를 복사했어요 · 저장값 ' + n + '개 · 다른 기기에서 붙여넣어 불러올 수 있어요.'); var box = $('#bkCodeFallback', root); if (box) box.innerHTML = ''; }
+          function fail() { setMsg('클립보드를 쓸 수 없어 아래 코드 상자에 표시했어요 — 길게 눌러 복사해 주세요.', true); showFallback(json); }
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(ok).catch(fail);
+            else fail();
+          } catch (e) { fail(); }
+        });
+        var bd = $('#bkDownload', root);
+        if (bd) bd.addEventListener('click', function () {
+          var obj = buildBackupObj(), json = JSON.stringify(obj, null, 1);
+          var d = new Date();
+          var name = 'jansori-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+          try {
+            var blob = new Blob([json], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+            setMsg('💾 ' + name + ' 파일로 저장했어요 · 저장값 ' + Object.keys(obj.data).length + '개');
+          } catch (e) { setMsg('파일로 저장하지 못했어요 — 대신 [백업 코드 복사]를 써 보세요.', true); }
+        });
+        var fi = $('#bkFile', root);
+        if (fi) fi.addEventListener('change', function () {
+          var f = fi.files && fi.files[0]; if (!f) return;
+          if (f.size > 5 * 1024 * 1024) { bk.err = '파일이 너무 커요 (5MB 이하 .json 파일)'; bk.pending = null; refreshModal(); return; }
+          var rdr = new FileReader();
+          rdr.onload = function () {
+            var txt = String(rdr.result || '');
+            bk.pasted = txt; bk.err = '';
+            var p = parseBackupText(txt);
+            if (!p.ok) { bk.pending = null; bk.err = p.err; refreshModal(); return; }
+            bk.pending = p; refreshModal();
+          };
+          rdr.onerror = function () { bk.err = '파일을 읽지 못했어요.'; bk.pending = null; refreshModal(); };
+          try { rdr.readAsText(f); } catch (e) { bk.err = '파일을 읽지 못했어요.'; refreshModal(); }
+        });
+        var paste = $('#bkPaste', root);
+        if (paste) paste.addEventListener('input', function () { bk.pasted = paste.value; });
+        var ib = $('#bkImportBtn', root);
+        if (ib) ib.addEventListener('click', function () {
+          var txt = paste ? paste.value : bk.pasted;
+          bk.pasted = txt;
+          var p = parseBackupText(txt);
+          if (!p.ok) { bk.pending = null; bk.err = p.err; refreshModal(); return; }
+          bk.err = ''; bk.pending = p; refreshModal();
+        });
+        var ci = $('#bkCancelImport', root);
+        if (ci) ci.addEventListener('click', function () { bk.pending = null; bk.err = ''; refreshModal(); });
+        var cf = $('#bkConfirmImport', root);
+        if (cf) cf.addEventListener('click', function () {
+          var p = bk.pending; if (!p) return;
+          var rr = applyBackupData(p);
+          if (!rr.ok) { bk.err = rr.err; bk.pending = null; refreshModal(); }
+        });
+        // 확인 단계가 열리면 바로 보이도록 시트를 내려 준다
+        if ($('#bkConfirm', root)) { try { $('#bkConfirm', root).scrollIntoView({ block: 'nearest' }); } catch (e) {} }
       }
     });
   }
@@ -2619,7 +2989,7 @@
     var base = Math.max(1, Math.round(block.dur * 60));
     return { mode: S.mode, blockId: block.id, base: base, extra: 0, total: base, remaining: base, endAt: 0, running: false };
   }
-  function computeTimer() {
+  function computeManualTimer() {
     var sched = getSched(S.mode); if (!sched.length) return null;
     var t = getTimer();
     if (t && t.mode === S.mode) {
@@ -2638,38 +3008,113 @@
         return { t: t, block: b };
       }
     }
-    var b2 = pickDefaultBlock(sched);
+    var nm = nowMins();
+    var ai = activeIndex(sched, nm);
+    var b2 = ai >= 0 ? sched[ai] : pickDefaultBlock(sched, nm);
     return { t: newTimerOf(b2), block: b2, ephemeral: true };
+  }
+  /* ---------- v12: 타이머 두 가지 기준 ----------
+     'real'(원래 시간 · 기본): 남은 시간 = 실제 블록 종료 시각 − 지금, 진행률 = 경과 / 전체 길이.
+        아무것도 안 눌러도 실제 시계와 1초 단위로 같이 줄고, 블록이 바뀌면 자동으로 새 블록을 따라간다.
+     'manual'(내 타이머): 일시정지·＋5분·처음부터 다시·블록 선택으로 사용자가 보정한 타이머.
+        두 값은 따로 저장되어 토글로 언제든 비교할 수 있다. */
+  function timerMode() { return UI.timerMode === 'manual' ? 'manual' : 'real'; }
+  function setTimerMode(m) {
+    m = m === 'manual' ? 'manual' : 'real';
+    if (UI.timerMode === m) return;
+    UI.timerMode = m;
+    store.set(K.ui, UI);
+  }
+  function realRemainSecOf(b, nowS) {
+    var endS = (blockEnd(b) % 1440) * 60;
+    if (endS === nowS) return 0;
+    return endS > nowS ? (endS - nowS) : (endS + 86400 - nowS);
+  }
+  function realRemainForBlock(block) {
+    var now = new Date();
+    if (!coversNow(block, nowMins(now))) return null;
+    var totalSec = Math.max(1, Math.round(block.dur * 60));
+    return clamp(realRemainSecOf(block, nowSecs(now)), 0, totalSec);
+  }
+  function timerView() {
+    var sched = getSched(S.mode); if (!sched.length) return null;
+    var vm = timerMode();
+    if (vm === 'manual') {
+      var ct = computeManualTimer(); if (!ct) return null;
+      var t = ct.t, total = Math.max(1, t.total), rem = timerRemainSec(t);
+      return { mode: 'manual', block: ct.block, t: t, total: total, remain: rem, frac: clamp(rem / total, 0, 1),
+        running: !!t.running, idle: !t.running && rem >= total - 0.5, paused: !t.running && rem > 0.5 && rem < total - 0.5, ended: rem <= 0.5,
+        active: false, virtual: !!ct.ephemeral };
+    }
+    var now = new Date(), nm = nowMins(now), nowS = nowSecs(now);
+    var idx = activeIndex(sched, nm);
+    if (idx >= 0) {
+      var b = sched[idx], totalR = Math.max(1, Math.round(b.dur * 60));
+      var remR = clamp(realRemainSecOf(b, nowS), 0, totalR);
+      return { mode: 'real', block: b,
+        t: { mode: S.mode, blockId: b.id, base: totalR, extra: 0, total: totalR, remaining: remR, endAt: Date.now() + remR * 1000, running: remR > 0, virtual: true, real: true },
+        total: totalR, remain: remR, frac: clamp(remR / totalR, 0, 1), running: remR > 0, idle: false, paused: false, ended: remR <= 0, active: true, virtual: true };
+    }
+    var b2 = pickDefaultBlock(sched, nm), tot2 = Math.max(1, Math.round(b2.dur * 60));
+    return { mode: 'real', block: b2,
+      t: { mode: S.mode, blockId: b2.id, base: tot2, extra: 0, total: tot2, remaining: tot2, endAt: 0, running: false, virtual: true, real: true },
+      total: tot2, remain: tot2, frac: 1, running: false, idle: true, paused: false, ended: false, active: false, virtual: true };
+  }
+  // 공개 API: 지금 선택된 기준(원래 시간/내 타이머)의 타이머를 돌려준다
+  function computeTimer() {
+    var v = timerView(); if (!v) return null;
+    return { t: v.t, block: v.block, viewMode: v.mode, view: v };
   }
   function timerRemainSec(t) { return t.running ? Math.max(0, (t.endAt - Date.now()) / 1000) : Math.max(0, t.remaining); }
   function timerCmd(cmd, blockId) {
     var sched = getSched(S.mode); if (!sched.length) return null;
-    var cur = computeTimer();
+    var vm = timerMode();
     var block = null;
     if (blockId) { for (var i = 0; i < sched.length; i++) if (sched[i].id === blockId) block = sched[i]; }
-    if (!block) block = cur.block;
-    var t = Object.assign({}, cur.t);
-    var base = Math.max(1, Math.round(block.dur * 60));
-    if (t.blockId !== block.id) t = newTimerOf(block);
-    if (t.base == null) { t.base = base; t.extra = Math.max(0, Math.round((t.total || base) - base)); }
+    var base = 0, t, realLive = false;
+    if (vm === 'manual') {
+      var cur = computeManualTimer();
+      if (!block) block = cur ? cur.block : null;
+      if (!block) return null;
+      base = Math.max(1, Math.round(block.dur * 60));
+      t = Object.assign({}, cur.t);
+      if (t.blockId !== block.id) t = newTimerOf(block);
+      if (t.base == null) { t.base = base; t.extra = Math.max(0, Math.round((t.total || base) - base)); }
+    } else {
+      if (!block) { var v0 = timerView(); block = v0 ? v0.block : null; }
+      if (!block) return null;
+      base = Math.max(1, Math.round(block.dur * 60));
+      var rr = realRemainForBlock(block);
+      realLive = rr != null && rr > 0.5;
+      // 원래 시간 상태에서 조작하면, 지금 실제 남은 시간을 출발점으로 내 타이머가 된다
+      t = { mode: S.mode, blockId: block.id, base: base, extra: 0, total: base, remaining: rr != null ? rr : base, endAt: 0, running: false };
+    }
     if (cmd === 'start' || cmd === 'toggle') {
       if (t.running) { t.remaining = timerRemainSec(t); t.running = false; t.endAt = 0; }
       else {
         if (t.remaining <= 0.5) { t.base = base; t.extra = 0; t.total = base; t.remaining = base; }
         t.endAt = Date.now() + t.remaining * 1000; t.running = true; ensureAudio();
       }
-      saveTimer(t);
+      saveTimer(t); setTimerMode('manual');
     } else if (cmd === 'pause') {
-      if (t.running) { t.remaining = timerRemainSec(t); t.running = false; t.endAt = 0; saveTimer(t); }
+      if (t.running) { t.remaining = timerRemainSec(t); t.endAt = 0; }
+      t.running = false;
+      saveTimer(t); setTimerMode('manual');
     } else if (cmd === 'plus5') {
       t.extra = Math.round(t.extra || 0) + 300;
       t.total = t.base + t.extra;
-      if (t.running) t.endAt += 300000; else t.remaining += 300;
-      saveTimer(t); ensureAudio();
+      if (t.running) t.endAt += 300000;
+      else {
+        t.remaining += 300;
+        // 원래 시간(실제 시계로 진행 중)에서 ＋5분을 눌렀으면 멈추지 않고 그대로 이어서 흐른다
+        if (realLive) { t.running = true; t.endAt = Date.now() + t.remaining * 1000; }
+      }
+      saveTimer(t); setTimerMode('manual'); ensureAudio();
     } else if (cmd === 'reset') {
-      t.base = base; t.extra = 0; t.total = base; t.remaining = base; t.running = false; t.endAt = 0; saveTimer(t);
+      t.base = base; t.extra = 0; t.total = base; t.remaining = base; t.running = false; t.endAt = 0;
+      saveTimer(t); setTimerMode('manual');
     } else if (cmd === 'select') {
-      t = newTimerOf(block); saveTimer(t);
+      t = newTimerOf(block); saveTimer(t); setTimerMode('manual');
     }
     return { t: t, block: block };
   }
@@ -2711,6 +3156,7 @@
   }
   function openTimerForCurrent() {
     var sched = getSched(S.mode); if (!sched.length) { switchTab('timer'); return; }
+    if (timerMode() === 'real') { openTimerPopup(); return; }
     var b = pickDefaultBlock(sched);
     var ct = computeTimer();
     if (ct && ct.block.id !== b.id && !ct.t.running) timerCmd('select', b.id);
@@ -2733,17 +3179,46 @@
     }
     return s;
   }
+  function timerStateText(v) {
+    if (!v) return '';
+    if (v.mode === 'real') {
+      if (v.active) return v.ended ? '시간 종료!' : '집중하는 중…';
+      return '준비됐어요';
+    }
+    return v.running ? '집중하는 중…' : (v.ended ? '시간 종료!' : (v.idle ? '준비됐어요' : '일시정지됨'));
+  }
+  function timerMainBtnLabel(v) {
+    var runningLike = !!v && ((v.mode === 'real' && v.active && !v.ended) || (v.mode === 'manual' && v.running));
+    return runningLike ? '⏸ 일시정지' : '▶ 시작';
+  }
+  function timerHintText(v) {
+    if (!v) return '';
+    if (v.mode === 'real') {
+      return v.active ? '실제 시계와 1초 단위로 같아요 — 아무것도 안 눌러도 줄어들어요' : '아직 블록 전이에요 — 실제 시각이 되면 자동으로 시작돼요';
+    }
+    return '내가 조작한 보정 타이머 — 원래 시간과 따로 유지돼요';
+  }
   function timerWidgetHTML(ct) {
+    var v = timerView();
+    if (!v) return '';
     var sched = getSched(S.mode);
-    var t = ct.t, b = ct.block, tg = tagOf(b.tag);
-    var rem = timerRemainSec(t), total = Math.max(1, t.total), f = rem / total;
-    return '<div class="timer-wrap">' +
+    var b = v.block, tg = tagOf(b.tag);
+    var f = v.frac, rem = v.remain;
+    return '<div class="timer-wrap" data-block-id="' + esc(b.id) + '" data-tmode="' + v.mode + '">' +
+      '<div class="tm-modebar">' +
+        '<div class="tm-toggle" id="timerModeSeg" role="tablist" aria-label="타이머 기준 선택">' +
+          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'real' ? ' active' : '') + '" data-tmode="real" aria-selected="' + (v.mode === 'real') + '">🕒 원래 시간</button>' +
+          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'manual' ? ' active' : '') + '" data-tmode="manual" aria-selected="' + (v.mode === 'manual') + '">✋ 내 타이머</button>' +
+        '</div>' +
+        '<div class="tm-hint" id="timerHint">' + timerHintText(v) + '</div>' +
+      '</div>' +
       '<div class="pick-row" id="pickRow" aria-label="타이머로 할 블록 고르기">' + sched.map(function (x) {
         var g = tagOf(x.tag);
         return '<button class="pick-chip' + (x.id === b.id ? ' active' : '') + '" data-pick="' + esc(x.id) + '"><i style="background:' + g.color + '"></i>' + esc(x.title) + '</button>';
       }).join('') + '</div>' +
       '<div class="timer-card" style="--tc:' + tg.color + '">' +
-        '<span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' +
+        '<div class="timer-topline"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' +
+          '<span class="tm-badge" id="timerBadge"' + (v.mode === 'manual' ? '' : ' hidden') + '>🛠 보정</span></div>' +
         '<h2 class="timer-title">' + esc(b.title) + '</h2>' +
         '<div class="timer-sub">' + fmtHM(b.start) + ' – ' + fmtEnd(blockEnd(b)) + (blockEnd(b) >= 1440 ? ' (다음 날)' : '') + ' · ' + fmtDur(b.dur) + '</div>' +
         '<div class="tt" id="ttBox">' +
@@ -2754,11 +3229,11 @@
             '<circle class="tt-inner" cx="120" cy="120" r="82"/>' +
             '<circle class="tt-rim" cx="120" cy="120" r="104" fill="none"/>' +
           '</svg>' +
-          '<div class="tt-center"><div class="tt-time' + (fmtLeft(rem).length > 5 ? ' long' : '') + '" id="timerTime">' + fmtLeft(rem) + '</div><div class="tt-label" id="timerState">' + (t.running ? '집중하는 중…' : (rem <= 0 ? '시간 종료!' : '준비됐어요')) + '</div></div>' +
+          '<div class="tt-center"><div class="tt-time' + (fmtLeft(rem).length > 5 ? ' long' : '') + '" id="timerTime">' + fmtLeft(rem) + '</div><div class="tt-label" id="timerState">' + timerStateText(v) + '</div></div>' +
         '</div>' +
         '<div class="timer-ctrl">' +
           '<button class="btn btn-ghost t-ic" id="timerReset" aria-label="처음부터 다시">↺</button>' +
-          '<button class="btn btn-primary btn-big" id="timerStart">' + (t.running ? '⏸ 일시정지' : '▶ 시작') + '</button>' +
+          '<button class="btn btn-primary btn-big" id="timerStart">' + timerMainBtnLabel(v) + '</button>' +
           '<button class="btn btn-soft btn-big" id="timerPlus">＋5분</button>' +
         '</div>' +
         '<button class="btn btn-done btn-block" id="timerDone" style="margin-top:10px">✓ 완료 체크하고 별점 남기기</button>' +
@@ -2766,9 +3241,22 @@
       '<div class="card next-guide" id="nextGuide" role="button" tabindex="0"></div>' +
     '</div>';
   }
+  function timerMainCmd(v) {
+    if (!v) return '';
+    if (v.mode === 'real') return (v.active && !v.ended) ? 'pause' : 'start';
+    return v.running ? 'pause' : 'start';
+  }
   function bindTimerWidget(root) {
     root = root || document;
     var sched = getSched(S.mode);
+    $$('.tm-seg', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (timerMode() === btn.dataset.tmode) return;
+        setTimerMode(btn.dataset.tmode);
+        refreshTimerViews();
+        toast(btn.dataset.tmode === 'manual' ? '✋ 내 타이머로 봐요 — 보정한 시간 기준' : '🕒 원래 시간으로 봐요 — 실제 시계 기준', null, null, 1800);
+      });
+    });
     $$('.pick-chip', root).forEach(function (btn) {
       btn.addEventListener('click', function () {
         var ct = computeTimer(); if (!ct || btn.dataset.pick === ct.block.id) return;
@@ -2779,15 +3267,18 @@
       });
     });
     var sb = root.querySelector('#timerStart');
-    if (sb) sb.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd(ct.t.running ? 'pause' : 'start', ct.block.id); refreshTimerViews(); });
+    if (sb) sb.addEventListener('click', function () {
+      var v = timerView(); if (!v) return;
+      timerCmd(timerMainCmd(v), v.block.id); refreshTimerViews();
+    });
     var pl = root.querySelector('#timerPlus');
-    if (pl) pl.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd('plus5', ct.block.id); refreshTimerViews(); toast('＋5분! 시간을 늘렸어요', null, null, 1800); });
+    if (pl) pl.addEventListener('click', function () { var v = timerView(); if (!v) return; timerCmd('plus5', v.block.id); refreshTimerViews(); toast('＋5분! 시간을 늘렸어요', null, null, 1800); });
     var rs = root.querySelector('#timerReset');
-    if (rs) rs.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd('reset', ct.block.id); refreshTimerViews(); toast('타이머를 처음부터 다시 시작해요', null, null, 1800); });
+    if (rs) rs.addEventListener('click', function () { var v = timerView(); if (!v) return; timerCmd('reset', v.block.id); refreshTimerViews(); toast('타이머를 처음부터 다시 시작해요', null, null, 1800); });
     var dn = root.querySelector('#timerDone');
     if (dn) dn.addEventListener('click', function () {
-      var ct = computeTimer(); if (!ct) return;
-      var b = ct.block, log = getLog(S.mode);
+      var v = timerView(); if (!v) return;
+      var b = v.block, log = getLog(S.mode);
       if (!log[b.id]) {
         log[b.id] = { stars: 0, at: Date.now() };
         if (!saveLog(S.mode, null, log)) { notifySaveFail('완료 기록을 저장하지'); return; }
@@ -2804,25 +3295,36 @@
   }
   function renderTimer() {
     var panel = $('#panel-timer'); if (!panel) return;
-    var ct = computeTimer();
-    if (!ct) {
+    var v = timerView();
+    if (!v) {
       panel.innerHTML = '<div class="empty card"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 탭에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
       updateTopTimer();
       return;
     }
-    panel.innerHTML = timerWidgetHTML(ct);
+    panel.innerHTML = timerWidgetHTML(v);
     bindTimerWidget(panel);
-    updateTimerWidget(panel, ct);
+    updateTimerWidget(panel, v);
     updateTopTimer();
   }
   function updateTimerWidget(root, ct) {
-    if (!root || !ct) return;
-    var t = ct.t, b = ct.block;
-    var rem = timerRemainSec(t), total = Math.max(1, t.total);
-    var tt = root.querySelector('#timerTime'); if (tt) { var ft = fmtLeft(rem); tt.textContent = ft; tt.classList.toggle('long', ft.length > 5); }
-    var wedge = root.querySelector('#ttWedge'); if (wedge) wedge.setAttribute('d', ttWedgePath(rem / total));
-    var st = root.querySelector('#timerState'); if (st) st.textContent = t.running ? '집중하는 중…' : (rem <= 0 ? '시간 종료!' : (rem < total - 0.5 ? '일시정지됨' : '준비됐어요'));
-    var sb = root.querySelector('#timerStart'); if (sb) sb.innerHTML = t.running ? '⏸ 일시정지' : '▶ 시작';
+    if (!root) return;
+    var v = timerView();
+    if (!v) return;
+    var b = v.block;
+    // 블록이 바뀌었으면(원래 시간은 시간이 지나면 자동으로 바뀜) 위젯을 새 블록으로 다시 그린다
+    var wrap = root.querySelector ? root.querySelector('.timer-wrap') : null;
+    if (wrap && wrap.dataset.blockId && wrap.dataset.blockId !== b.id) {
+      if (root.id === 'panel-timer') { renderTimer(); return; }
+      var topM = modalStack[modalStack.length - 1];
+      if (topM && topM.id === 'timerpop') { refreshModal(); return; }
+    }
+    var tt = root.querySelector('#timerTime'); if (tt) { var ft = fmtLeft(v.remain); tt.textContent = ft; tt.classList.toggle('long', ft.length > 5); }
+    var wedge = root.querySelector('#ttWedge'); if (wedge) wedge.setAttribute('d', ttWedgePath(clamp(v.frac, 0, 1)));
+    var st = root.querySelector('#timerState'); if (st) st.textContent = timerStateText(v);
+    var sb = root.querySelector('#timerStart'); if (sb) sb.innerHTML = timerMainBtnLabel(v);
+    var bd = root.querySelector('#timerBadge'); if (bd) bd.hidden = v.mode !== 'manual';
+    var hint = root.querySelector('#timerHint'); if (hint) hint.textContent = timerHintText(v);
+    $$('.tm-seg', root).forEach(function (btn) { var on = btn.dataset.tmode === v.mode; btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on ? 'true' : 'false'); });
     var ng = root.querySelector('#nextGuide');
     if (ng) {
       var sched = getSched(S.mode), idx = -1;
@@ -2841,9 +3343,9 @@
     }
   }
   function updateTimerUI() {
-    var ct = computeTimer(); if (!ct) return;
-    if (S.tab === 'timer') { var p = $('#panel-timer'); if (p) updateTimerWidget(p, ct); }
-    var pop = document.querySelector('#modalRoot .timer-pop'); if (pop) updateTimerWidget(pop, ct);
+    var v = timerView(); if (!v) return;
+    if (S.tab === 'timer') { var p = $('#panel-timer'); if (p && p.querySelector('.timer-wrap')) updateTimerWidget(p, v); }
+    var pop = document.querySelector('#modalRoot .timer-pop'); if (pop && pop.querySelector('.timer-wrap')) updateTimerWidget(pop, v);
   }
   /* v8: 고정 헤더 타이머 버튼 → 큰 타이머 팝업(하단 타이머 탭과 상태를 그대로 공유) */
   function openTimerPopup() {
@@ -2852,12 +3354,12 @@
       id: 'timerpop',
       cls: 'timer-pop',
       html: function () {
-        var ct = computeTimer();
+        var v = timerView();
         var head = '<div class="timer-pop-head"><span class="timer-pop-title">⏱ 타이머</span><button type="button" class="timer-pop-close" data-mclose="1" aria-label="타이머 닫기">✕</button></div>';
-        if (!ct) return head + '<div class="empty"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 화면에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
-        return head + timerWidgetHTML(ct);
+        if (!v) return head + '<div class="empty"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 화면에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
+        return head + timerWidgetHTML(v);
       },
-      bind: function (root) { bindTimerWidget(root); var ct = computeTimer(); if (ct) updateTimerWidget(root, ct); }
+      bind: function (root) { bindTimerWidget(root); var v = timerView(); if (v) updateTimerWidget(root, v); }
     });
     updateTopTimer();
   }
@@ -2916,6 +3418,7 @@
       '<div class="stage-list">' + STAGES.map(function (s, i) { return nagStageHTML(s, i, tone, cat, recs, unlocked, task); }).join('') + '</div>' +
       '<div class="card auto-row"><div><b>🔔 시간 맞춰 자동으로 말해 줘요</b><small>5분 전 예고 · 정각 출동 · 지연 재알림 · 완료 칭찬</small></div>' +
         '<button class="switch' + (settings.autoAlarm ? ' on' : '') + '" id="autoAlarmToggle" role="switch" aria-checked="' + settings.autoAlarm + '" aria-label="자동 잔소리"><span></span></button></div>' +
+      '<button type="button" class="nag-alarm-link" id="nagAlarmLink" data-hn-entry hidden>📱 앱 알람 설정 · 정확한 알람 켜기</button>' +
       '<div class="card fam-note"><div><b>👩 여보세요, 엄마·아빠 폰에서도 잔소리를 보낼 수 있어요</b><small>계정 없이 6자리 가족 코드로 연결</small></div><button class="btn btn-soft btn-sm" id="goFamily">가족 연결 보기 ›</button></div>';
 
     $('#lockChip').addEventListener('click', function () {
@@ -3833,7 +4336,7 @@
         '<div class="stand-clockrow"><div class="stand-clock" id="standClock">--:--</div>' +
           '<button type="button" class="stand-tt" id="standTimerBtn" aria-label="타이머 크게 보기"><svg viewBox="0 0 120 120" aria-hidden="true">' +
             '<circle class="st-tt-track" cx="60" cy="60" r="50"/><circle class="st-tt-fill" id="standTtRing" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="0"/>' +
-          '</svg><span class="st-tt-txt"><b id="standTtTime">--:--</b><small id="standTtLbl">남음</small></span></button></div>' +
+          '</svg><span class="st-tt-txt"><b id="standTtTime">--:--</b><small id="standTtLbl">남음</small><em class="st-tt-badge" id="standTtBadge" hidden>보정</em></span></button></div>' +
         '<div class="stand-subrow"><div class="stand-ampm" id="standAmpm"></div><button type="button" class="st-fmt" id="standTimeFmtBtn" aria-label="시간 표시 방식 바꾸기">' + (UI.timeFmt === '12' ? '오전·오후' : '24시') + '</button></div>' +
         '<div class="stand-prev" id="standPrev"></div>' +
         '<div class="stand-now" id="standNow"></div>' +
@@ -3855,8 +4358,14 @@
       toast(UI.timeFmt === '12' ? '🕐 시간 표시: 오전·오후 (12시간)' : '🕐 시간 표시: 24시간', null, null, 1800);
     });
     var tmb = $('#standTimerBtn'); if (tmb) tmb.addEventListener('click', function () { openTimerPopup(); });
-    $('#stStart').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('toggle', b.id); updateStandUI(); updateTopTimer(); });
-    $('#stPlus').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('plus5', b.id); updateStandUI(); updateTopTimer(); });
+    $('#stStart').addEventListener('click', function () {
+      var v = timerView(); if (!v) return;
+      timerCmd(timerMainCmd(v), v.block.id); updateStandUI(); updateTopTimer();
+    });
+    $('#stPlus').addEventListener('click', function () {
+      var v = timerView(); if (!v) return;
+      timerCmd('plus5', v.block.id); updateStandUI(); updateTopTimer();
+    });
     $('#stDone').addEventListener('click', function () {
       var sched = getSched(S.mode), nm = nowMins(), i = activeIndex(sched, nm);
       if (i < 0) { toast('지금 진행 중인 블록이 없어요', null, null, 1800); return; }
@@ -3874,21 +4383,26 @@
   }
   var STAND_TT_C = 2 * Math.PI * 50;
   function updateStandTimer(sched, info, ct) {
-    var ring = $('#standTtRing'), tt = $('#standTtTime'), lb = $('#standTtLbl'), btn = $('#standTimerBtn');
+    var ring = $('#standTtRing'), tt = $('#standTtTime'), lb = $('#standTtLbl'), btn = $('#standTimerBtn'), bd = $('#standTtBadge');
     if (!ring || !tt) return;
-    var timeTxt = '--:--', lblTxt = '타이머', frac = 0, col = '';
-    if (sched.length && ct && ct.block) {
-      var t = ct.t, rem = timerRemainSec(t), total = Math.max(1, t.total);
-      col = tagOf(ct.block.tag).color;
-      if (t.running) { timeTxt = fmtLeft(rem); lblTxt = '남음'; frac = clamp(rem / total, 0, 1); }
-      else if (rem <= 0.5) { timeTxt = '00:00'; lblTxt = '종료'; frac = 0; }
-      else if (rem < total - 0.5) { timeTxt = fmtLeft(rem); lblTxt = '일시정지'; frac = clamp(rem / total, 0, 1); }
-      else if (info.state === 'active' && ct.block.id === info.block.id && !(t.extra > 0)) {
-        timeTxt = Math.max(1, Math.ceil(info.remaining)) + '분'; lblTxt = '남음'; frac = clamp(info.remaining / Math.max(1, ct.block.dur), 0, 1);
-      } else { timeTxt = fmtLeft(rem); lblTxt = '대기'; frac = 1; }
+    var timeTxt = '--:--', lblTxt = '타이머', frac = 0, col = '', badge = false;
+    var v = timerView();
+    if (sched.length && v && v.block) {
+      col = tagOf(v.block.tag).color;
+      badge = v.mode === 'manual';
+      if (v.mode === 'real') {
+        if (v.active) { timeTxt = fmtLeft(v.remain); lblTxt = v.ended ? '종료' : '남음'; frac = clamp(v.frac, 0, 1); }
+        else { timeTxt = fmtLeft(v.remain); lblTxt = '대기'; frac = 1; }
+      } else {
+        if (v.running) { timeTxt = fmtLeft(v.remain); lblTxt = '남음'; frac = clamp(v.frac, 0, 1); }
+        else if (v.ended) { timeTxt = '00:00'; lblTxt = '종료'; frac = 0; }
+        else if (v.idle) { timeTxt = fmtLeft(v.remain); lblTxt = '대기'; frac = 1; }
+        else { timeTxt = fmtLeft(v.remain); lblTxt = '일시정지'; frac = clamp(v.frac, 0, 1); }
+      }
     }
     tt.textContent = timeTxt; if (lb) lb.textContent = lblTxt;
-    if (btn) { btn.style.setProperty('--tc', col || 'var(--st-accent)'); btn.setAttribute('aria-label', '타이머 크게 보기 — ' + timeTxt + ' ' + lblTxt); }
+    if (bd) bd.hidden = !badge;
+    if (btn) { btn.style.setProperty('--tc', col || 'var(--st-accent)'); btn.setAttribute('aria-label', '타이머 크게 보기 — ' + (badge ? '보정 타이머 ' : '') + timeTxt + ' ' + lblTxt); }
     ring.setAttribute('stroke-dasharray', STAND_TT_C.toFixed(1));
     ring.setAttribute('stroke-dashoffset', (STAND_TT_C * (1 - clamp(frac, 0, 1))).toFixed(1));
   }
@@ -3915,7 +4429,7 @@
     var sched = getSched(S.mode);
     var box = $('#standNow'); if (!box) return;
     var prevEl = $('#standPrev'), nextEl = $('#standNext');
-    var ct = computeTimer();
+    var v = timerView();
     var info = currentInfo(sched, nm);
     var tActive = false, remSec = 0, totalSec = 1, pct = 0, label = '', title = '', tline = '';
     var prevBlock = null, nextBlock = null, nextWhen = '', alsoTxt = '';
@@ -3923,7 +4437,7 @@
       box.innerHTML = '<div class="stand-empty">아직 블록이 없어요<br><small>일정 탭에서 추천 일과를 불러와 주세요</small></div>';
       if (prevEl) prevEl.innerHTML = ''; if (nextEl) nextEl.innerHTML = '';
       var sb0 = $('#stStart'); if (sb0) sb0.textContent = '▶ 시작';
-      updateStandTimer(sched, info, ct);
+      updateStandTimer(sched, info, v);
       updateWakeBtn();
       return;
     }
@@ -3931,8 +4445,9 @@
       var tg = tagOf(info.block.tag);
       title = info.block.title; tline = fmtHM(info.block.start) + ' – ' + fmtEnd(blockEnd(info.block)) + ' · ' + fmtDur(info.block.dur);
       label = '지금 · ' + tg.emoji + ' ' + tg.name;
-      var usedTimer = ct && ct.t.blockId === info.block.id && (ct.t.running || ct.t.remaining < ct.t.total - 0.5 || (ct.t.total > info.block.dur * 60));
-      if (usedTimer) { tActive = true; remSec = timerRemainSec(ct.t); totalSec = Math.max(1, ct.t.total); pct = Math.round((1 - remSec / totalSec) * 100); label = '⏱ 타이머 · ' + tg.emoji + ' ' + tg.name; }
+      // 원래 시간: 일정의 실제 남은 시간/경과 비율. 내 타이머: 보정한 타이머 기준.
+      var usedTimer = v && v.mode === 'manual' && v.block.id === info.block.id;
+      if (usedTimer) { tActive = true; remSec = v.remain; totalSec = Math.max(1, v.total); pct = Math.round((1 - clamp(v.remain / totalSec, 0, 1)) * 100); label = '⏱ 보정 타이머 · ' + tg.emoji + ' ' + tg.name; }
       else { remSec = info.remaining * 60; totalSec = Math.max(1, info.block.dur * 60); pct = Math.round(info.elapsed / info.block.dur * 100); }
       box.style.setProperty('--tc', tg.color);
       if (info.index > 0) prevBlock = sched[info.index - 1];
@@ -3974,11 +4489,8 @@
       } else nextEl.innerHTML = '<span class="st-line">다음 · 오늘 일과는 여기까지예요</span>';
     }
     var sb = $('#stStart');
-    if (sb) {
-      var running = ct && ct.t.running && info.block && ct.t.blockId === info.block.id;
-      sb.textContent = running ? '⏸ 일시정지' : '▶ 시작';
-    }
-    updateStandTimer(sched, info, ct);
+    if (sb) sb.textContent = timerMainBtnLabel(v);
+    updateStandTimer(sched, info, v);
     updateWakeBtn();
   }
 
@@ -4123,6 +4635,14 @@
     setInterval(tickUI, 1000);
     setInterval(function () { if (FAM.role === 'kid' && FAM.connected) famSendSnap(); }, 3000);
     var boot = $('#boot'); if (boot) boot.style.display = 'none';
+    // v12: 백업 불러오기로 새로고침된 경우 복원 안내를 띄운다
+    try {
+      var rst = sget('hb:restored', null);
+      if (rst) {
+        try { sessionStorage.removeItem('hb:restored'); } catch (e0) {}
+        setTimeout(function () { toast('📥 백업을 불러왔어요 · 저장값 ' + (rst.keys || 0) + '개 복원', null, null, 3600); }, 80);
+      }
+    } catch (e1) {}
     if (S.tab === 'schedule' && S.view === 'bar') setTimeout(initBarScroll, 60);
     navSync();
     window.__hbReady = true;
@@ -5450,9 +5970,20 @@
   }
 
   window.HB = {
-    version: '2.9', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.10', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
+    /* v12: 커스텀 시간 선택기(hbTimePicker) · 백업 내보내기/불러오기 */
+    openTimePicker: openTimePicker, fmtKoHM: fmtKoHM,
+    setEditStart: function (hm) {
+      var p = parseHM(hm); if (p == null) return false;
+      var b = document.getElementById('editStart'); if (!b) return false;
+      b.value = fmtHM(p); b.dataset.hm = fmtHM(p);
+      try { b.dispatchEvent(new Event('input', { bubbles: true })); b.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      return true;
+    },
+    collectHbStorage: collectHbStorage, buildBackup: buildBackupObj, parseBackupText: parseBackupText,
+    applyBackupData: applyBackupData, openBackupSheet: openBackupSheet,
     /* v11: 52종 말투 팩 */
     getVoicePacks: function () { return VP; },
     selectedPackId: selectedPackId, selectedPack: selectedPack, activeTone: activeTone,
