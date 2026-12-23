@@ -159,8 +159,10 @@ with sync_playwright() as pw:
     goto_retry(pg, LIVE)
     pg.wait_for_function('window.__hbReady === true', timeout=20000)
     pg.wait_for_timeout(600)
+    spot_ok = pg.evaluate("() => { const c = document.querySelector('.block-card.is-spotlight').getBoundingClientRect(); const h = document.querySelector('#appHeader').getBoundingClientRect().height; const tb = document.querySelector('#tabbar').getBoundingClientRect().height; return Math.abs((c.top + c.height / 2) - (h + (innerHeight - tb - h) / 2)) <= innerHeight * 0.15; }")
     pg.evaluate('window.scrollTo(0, 0)'); pg.wait_for_timeout(200)
-    t320 = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return Math.round(b.right); }; const c = document.querySelector('.block-card.is-spotlight').getBoundingClientRect(); const h = document.querySelector('#appHeader').getBoundingClientRect().height; const tb = document.querySelector('#tabbar').getBoundingClientRect().height; return { sw: document.documentElement.scrollWidth, sbtn: r('#statsBtn'), gbtn: r('#goalsBtn'), todo: r('#todoCard'), dday: r('#ddayRow'), spot: Math.abs((c.top + c.height / 2) - (h + (innerHeight - tb - h) / 2)) <= innerHeight * 0.15 }; }""")
+    t320 = pg.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return Math.round(b.right); }; return { sw: document.documentElement.scrollWidth, sbtn: r('#statsBtn'), gbtn: r('#goalsBtn'), todo: r('#todoCard'), dday: r('#ddayRow') }; }""")
+    t320['spot'] = spot_ok
     R.ok('L.16 320×568 라이브: 가로 넘침 0 · v9 툴바·할 일·디데이 화면 안 · 스포트라이트 중앙 · 콘솔 오류 0',
          t320['sw'] == 320 and t320['sbtn'] <= 320 and t320['gbtn'] <= 320 and t320['todo'] <= 320 and t320['dday'] <= 320 and t320['spot'] and len(errs_clean(errs)) == 0, t320)
     pg.screenshot(path=str(SHOTS / 'live-v9-07-320.png'))

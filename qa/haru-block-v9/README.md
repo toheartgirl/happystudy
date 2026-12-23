@@ -4,7 +4,7 @@
 **로컬 검증 `v9_features_qa` 85/85 + `v8_spotlight_qa` 79/79 + `main_qa` 150/150 + `v3_regress` 88/88 + `v4_qa` 72/72 + `v5_ui_qa` 64/64 + `v6_scroll_gutter_qa` 42/42 + `back_qa` 35/35 + `family_qa` 34/34 + `visual_qa` 12/12 + `v7_codex_hb_qa` 102/102 = 763/763 PASS · 콘솔 오류 0**
 **라이브 검증 `live_check` 29/29 PASS · 배포 파일 12종 로컬=라이브 sha256 일치 · SW `haru-block-v9` 등록(옛 haru-block 캐시 없음) · 피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` 동기화 완료**
 
-배포 커밋 `(아래 '배포' 절 참조)` (toheartgirl, `happystudy` main).
+배포 커밋 `50a7174da121910be88921ae9a5871cdaf9390e8` (toheartgirl, `happystudy` main) · 라이브 Pages 빌드 확인(2026-12-23 KST) · 피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` 업데이트 완료(page + 10파일: app.js·native-alarm.js·sw.js·phrases.js·fonts·icons·vendor · manifest.webmanifest는 형식 제외 · 저장값 5개 보존).
 
 수정 전 백업: `work/backup/20261223-haru-block-v9/` (v2.6 / `haru-block-v8` 원본 + `20261223-haru-block-v9.sha256.txt`).
 
