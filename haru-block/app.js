@@ -457,6 +457,8 @@
      프로그램으로 모달을 닫거나 탭을 바꿀 때는 navDrop → history.go(-n) + navSkip 으로 popstate 를 무시한다. */
   var NAV_MAX = 12;
   var navDepth = 0, navSkip = 0, navBusy = false, rootExitAt = 0, navRootTimer = 0;
+  // v13.2: 탭 전환 시 history.go(-n) 가 예전 스크롤 위치를 되살려 스포트라이트 정중앙을 망가뜨리지 않게 수동 관리
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   try {
     var navSt = history.state;
     if (navSt && typeof navSt.hbNav === 'number' && navSt.hbNav > 0 && navSt.hbNav <= NAV_MAX) navDepth = navSt.hbNav;
@@ -635,7 +637,8 @@
     if (tab === 'schedule') pendingCenter = 'auto';
     document.body.classList.toggle('stand-black', tab === 'stand' && UI.standTheme === 'black');
     renderTab();
-    window.scrollTo(0, 0);
+    // v13.2: 오늘 탭은 renderTab 안에서 예약된 스포트라이트 정중앙 스크롤이 위치를 잡는다(scrollTo(0,0)이 이를 취소하지 않게 생략)
+    if (tab !== 'schedule') window.scrollTo(0, 0);
     if (tab === 'stand') tryWakeLockIfWanted();
     updateJumpBtn();
     navSync();
@@ -644,6 +647,7 @@
     var map = { schedule: '#panel-schedule', timer: '#panel-timer', edit: '#panel-edit', nag: '#panel-nag', family: '#panel-family', stand: '#panel-stand' };
     Object.keys(map).forEach(function (k) { var el = $(map[k]); if (el) el.hidden = k !== S.tab; });
     document.body.classList.toggle('stand-black', S.tab === 'stand' && UI.standTheme === 'black');
+    document.body.classList.toggle('tab-timer', S.tab === 'timer');
     if (S.tab === 'schedule') renderSchedule();
     else if (S.tab === 'timer') renderTimer();
     else if (S.tab === 'edit') renderEdit();
@@ -709,57 +713,88 @@
     }
     return S.mode + '|' + ids.join(',');
   }
-  function centerSpotlight(behavior) {
-    if (S.tab !== 'schedule' || S.view !== 'cards') return false;
-    var card = document.querySelector('#schedBody .block-card.is-spotlight');
-    if (!card) return false;
+  /* v13.2: 고정 헤더 아래~하단 5탭 바 위 사이 ‘실제 보이는 영역’의 세로 정중앙 */
+  function visibleMidY() {
     var head = $('#appHeader'), tabbar = $('#tabbar');
+    var hb = head ? head.getBoundingClientRect().bottom : 0;
+    var tt = tabbar ? tabbar.getBoundingClientRect().top : 0;
+    if (tt > hb) return (hb + tt) / 2;
     var hh = head ? head.getBoundingClientRect().height : 0;
     var th = tabbar ? tabbar.getBoundingClientRect().height : 64;
+    return hh + Math.max(0, window.innerHeight - th - hh) / 2;
+  }
+  function centerSpotlight(behavior) {
+    if (S.tab !== 'schedule' || S.view !== 'cards') return -1;
+    var card = document.querySelector('#schedBody .block-card.is-spotlight');
+    if (!card) return -1;
     var r = card.getBoundingClientRect();
-    var centerY = hh + Math.max(0, window.innerHeight - th - hh) / 2;
-    var targetY = window.scrollY + r.top + r.height / 2 - centerY;
-    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var midY = visibleMidY();
+    var targetY = window.scrollY + r.top + r.height / 2 - midY;
+    var viewH = document.documentElement.clientHeight || window.innerHeight;
+    var maxY = Math.max(0, document.documentElement.scrollHeight - viewH);
     targetY = Math.max(0, Math.min(maxY, targetY));
     window.scrollTo({ top: Math.round(targetY), behavior: behavior || 'auto' });
-    return true;
+    return Math.round(targetY);
   }
   function updateJumpBtn() {
     var btn = $('#nowJump'); if (!btn) return;
     if (S.tab !== 'schedule' || S.view !== 'cards') { btn.classList.remove('show'); return; }
     var card = document.querySelector('#schedBody .block-card.is-spotlight');
     if (!card) { btn.classList.remove('show'); return; }
-    var head = $('#appHeader'), tabbar = $('#tabbar');
-    var hh = head ? head.getBoundingClientRect().height : 0;
-    var th = tabbar ? tabbar.getBoundingClientRect().height : 64;
-    var centerY = hh + Math.max(0, window.innerHeight - th - hh) / 2;
     var r = card.getBoundingClientRect();
-    var dist = Math.abs((r.top + r.height / 2) - centerY);
+    var dist = Math.abs((r.top + r.height / 2) - visibleMidY());
     btn.classList.toggle('show', dist > Math.max(110, window.innerHeight * 0.16));
   }
   /* v12: 실제 폰 WebView 에서도 첫 프레임에 반드시 스포트라이트가 중앙으로 오도록
      rAF + 짧은 지연 + 폰트 준비 + load 시점까지 여러 번 맞춘다.
      사용자가 직접 스크롤·터치하면(centerSeq 증가) 남은 예약은 취소된다. */
-  var centerSeq = 0;
+  var centerSeq = 0, centerTargetY = -1, centerSmoothUntil = 0;
   function scheduleCenter(behavior) {
     var seq = ++centerSeq;
-    var run = function () {
+    var lastH = -1;
+    var run = function (force) {
       if (seq !== centerSeq) return;
       if (S.tab !== 'schedule' || S.view !== 'cards') return;
-      centerSpotlight(behavior || 'auto');
+      var h = document.documentElement.scrollHeight;
+      // ResizeObserver 재보정은 문서 높이가 실제로 바뀐 경우에만(사용자가 스크롤한 것은 건드리지 않는다)
+      if (!force && h === lastH) return;
+      // 보정을 한 번이라도 했으면: 그 뒤 다른 코드/사용자가 다른 위치로 스크롤했으면 남은 예약 보정은 양보한다
+      if (lastH !== -1 && Date.now() >= centerSmoothUntil && centerTargetY >= 0 && Math.abs(window.scrollY - centerTargetY) > 2) { centerSeq += 1; return; }
+      var ty = centerSpotlight(behavior || 'auto');
+      centerTargetY = (ty >= 0) ? ty : window.scrollY;
+      centerSmoothUntil = (behavior === 'smooth') ? Date.now() + 900 : 0;
+      lastH = document.documentElement.scrollHeight;
       updateJumpBtn();
     };
-    requestAnimationFrame(run);
-    setTimeout(run, 90);
-    setTimeout(run, 250);
+    var go = function () { run(true); };
+    requestAnimationFrame(go);
+    [90, 250].forEach(function (ms) { setTimeout(go, ms); });
     try {
       if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-        document.fonts.ready.then(function () { setTimeout(run, 40); });
+        document.fonts.ready.then(function () { setTimeout(go, 40); });
       }
     } catch (e) {}
-    var onLoad = function () { setTimeout(run, 90); };
+    var onLoad = function () { setTimeout(go, 90); };
     if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad, { once: true });
+    // v13.2: 폰트·카드 높이 등 레이아웃이 늦게 바뀌어도(Safari/WebView) 정중앙을 다시 맞춘다 — 사용자가 직접 만질 때까지만
+    try {
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () {
+          if (seq !== centerSeq) { ro.disconnect(); return; }
+          run(false);
+        });
+        var sb = $('#schedBody'); if (sb) ro.observe(sb);
+        setTimeout(function () { ro.disconnect(); }, 1500);
+      }
+    } catch (e) {}
   }
+  // 사용자가(또는 다른 코드가) 우리 보정 위치에서 벗어나 스크롤하면 남은 예약 보정은 취소한다
+  window.addEventListener('scroll', function () {
+    if (!centerSeq) return;
+    if (Date.now() < centerSmoothUntil) return;
+    if (centerTargetY >= 0 && Math.abs(window.scrollY - centerTargetY) <= 2) return;
+    centerSeq += 1;
+  }, { passive: true });
   ['wheel', 'touchstart', 'pointerdown'].forEach(function (ev) {
     window.addEventListener(ev, function () { if (centerSeq) centerSeq += 1; }, { passive: true, capture: true });
   });
@@ -774,7 +809,7 @@
       scheduleCenter(pref);
     } else if (key !== lastSpotKey) {
       lastSpotKey = key;
-      requestAnimationFrame(function () { centerSpotlight('smooth'); updateJumpBtn(); });
+      scheduleCenter('smooth');
     } else {
       // 같은 현재 블록이면 보던 스크롤 위치를 유지한다(편집·체크 직후 방해 금지)
       requestAnimationFrame(function () { window.scrollTo(0, prevY); updateJumpBtn(); });
@@ -2722,7 +2757,7 @@
     try { obj = JSON.parse(raw); } catch (e) { return { ok: false, err: '백업 내용을 읽지 못했어요 — JSON 형식이 깨져 있어요.' }; }
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, err: '잔소리 스케줄러 백업 파일이 아니에요.' };
     if (obj.app !== 'jansori-scheduler') return { ok: false, err: '잔소리 스케줄러의 백업 파일이 아니에요 — 다른 앱 파일이에요.' };
-    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11.1)의 백업(v2)을 넣어 주세요.' };
+    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11.2)의 백업(v2)을 넣어 주세요.' };
     if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, err: '백업에 저장값(data)이 없어요.' };
     var data = {}, keys = [];
     Object.keys(obj.data).forEach(function (k) {
@@ -3433,7 +3468,7 @@
           '<button class="btn btn-primary btn-big" id="timerStart">' + timerMainBtnLabel(v) + '</button>' +
           '<button class="btn btn-soft btn-big" id="timerPlus">＋5분</button>' +
         '</div>' +
-        '<button class="btn btn-done btn-block" id="timerDone" style="margin-top:10px">✓ 완료 체크하고 별점 남기기</button>' +
+        '<button class="btn btn-done btn-block" id="timerDone">✓ 완료 체크하고 별점 남기기</button>' +
       '</div>' +
       '<div class="card next-guide" id="nextGuide" role="button" tabindex="0"></div>' +
     '</div>';
@@ -4836,7 +4871,7 @@
     var ttBtn = $('#topTimerBtn'); if (ttBtn) ttBtn.addEventListener('click', function () { openTimerPopup(); });
     var cb = $('#calBtn'); if (cb) cb.addEventListener('click', openCalendarSheet);
     var sob = $('#standOpenBtn'); if (sob) sob.addEventListener('click', function () { switchTab('stand'); });
-    var nj = $('#nowJump'); if (nj) nj.addEventListener('click', function () { centerSpotlight('smooth'); setTimeout(updateJumpBtn, 420); });
+    var nj = $('#nowJump'); if (nj) nj.addEventListener('click', function () { scheduleCenter('smooth'); setTimeout(updateJumpBtn, 420); });
     var scrollRaf = 0;
     window.addEventListener('scroll', function () {
       var h = $('#appHeader'); if (h) h.classList.toggle('scrolled', window.scrollY > 6);
@@ -6600,7 +6635,7 @@
   }
 
   window.HB = {
-    version: '2.11.1', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.11.2', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     /* v12: 커스텀 시간 선택기(hbTimePicker) · 백업 내보내기/불러오기 */
