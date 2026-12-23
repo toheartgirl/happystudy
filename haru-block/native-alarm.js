@@ -27,6 +27,8 @@
   var K_CUSTOM = 'hb:customphrases:v1';
   var K_MIRROR = 'hb:native:mirror:v1';
   var K_PACK = 'hb:nagPack';  // v11: 52종 말투 팩 선택 id
+  var K_CUSTOM_VOICE = 'hb:nagCustomVoice';      // v13.3: 선택한 내 목소리 id
+  var K_CUSTOM_VOICES = 'hb:customVoices:v1';    // v13.3: 내 목소리 슬롯 목록
   var STAGE_IDX = { before: 0, start: 1, late: 2, done: 3 };
   var WK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -85,7 +87,14 @@
     }
     var p = D.PHRASES && D.PHRASES[tone] && D.PHRASES[tone][cat];
     var idx = STAGE_IDX[stage];
-    return (p && p[idx]) || '';
+    if (p && p[idx]) return p[idx];
+    // v13.3: 내 목소리(custom:<id>) — 고친 문구가 없으면 지금 기본 말투의 문장을 그대로 빌려 쓴다
+    if (typeof tone === 'string' && tone.indexOf('custom:') === 0) {
+      var H = hb(); var base = (H && H.settings && H.settings.tone) || 'coach';
+      var bp = D.PHRASES && D.PHRASES[base] && D.PHRASES[base][cat];
+      return (bp && bp[idx]) || '';
+    }
+    return '';
   }
   function finishLine(tone, block, cat) {
     var D = hbData(); if (!D) return '';
@@ -98,6 +107,10 @@
         return VP.line(pack, 3, { task: block ? block.title : '', catId: cat || '', label: catName }, pack.id + '|' + (cat || '') + '|done|' + dateKeyOf(new Date()));
       }
     }
+    if (typeof tone === 'string' && tone.indexOf('custom:') === 0) {
+      var H = hb(); var base = (H && H.settings && H.settings.tone) || 'coach';
+      return (D.FINISH_LINES && (D.FINISH_LINES[base] || D.FINISH_LINES.coach)) || '시간이 다 됐어요! 스스로 완료 체크해 볼까요?';
+    }
     return (D.FINISH_LINES && D.FINISH_LINES[tone]) || '시간이 다 됐어요! 스스로 완료 체크해 볼까요?';
   }
   function selectedPack() {
@@ -105,6 +118,16 @@
     var v = readJSON(K_PACK, null);
     if (v && typeof v === 'object') v = v.id || null;
     return (v && VP.get(v)) ? VP.get(v) : null;
+  }
+  /* v13.3: 내 목소리(직접 녹음) 슬롯 선택 id — hb:customVoices:v1 에 실제로 있는 것만 */
+  function selectedCustomVoice() {
+    var v = readJSON(K_CUSTOM_VOICE, null);
+    if (v && typeof v === 'object') v = v.id || null;
+    if (!v) return null;
+    var list = readJSON(K_CUSTOM_VOICES, []);
+    if (!Array.isArray(list)) return null;
+    for (var i = 0; i < list.length; i++) if (list[i] && String(list[i].id) === String(v)) return list[i];
+    return null;
   }
 
   /* ───────────── 알람 목록 계산 (오늘 + 내일, 최대 64개) ───────────── */
@@ -117,7 +140,8 @@
     var st = H.settings || {};
     var tone = st.tone || 'coach';
     var pack = selectedPack();
-    var voiceId = pack ? ('pack:' + pack.id) : tone;
+    var custom = pack ? null : selectedCustomVoice();
+    var voiceId = pack ? ('pack:' + pack.id) : (custom ? ('custom:' + custom.id) : tone);
     var recs = recsMap();
     var now = Date.now();
     // v13: 알람마다 말투의 언어·속도·높낮이를 실어 보낸다(네이티브 TTS 가 그대로 사용)
@@ -178,9 +202,9 @@
             nagText: ph.body || ph.title,
             voice: voiceId,
             packId: pack ? pack.id : '',
-            packName: pack ? pack.name : '',
-            packEmoji: pack ? pack.emoji : '',
-            voiceChip: pack ? (pack.voiceChip || '') : '',
+            packName: pack ? pack.name : (custom ? (custom.name || '') : ''),
+            packEmoji: pack ? pack.emoji : (custom ? (custom.emoji || '') : ''),
+            voiceChip: pack ? (pack.voiceChip || '') : (custom ? '내 목소리' : ''),
             lang: alarmLang,
             rate: alarmRate,
             pitch: alarmPitch,

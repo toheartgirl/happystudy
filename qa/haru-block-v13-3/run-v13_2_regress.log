@@ -1,0 +1,117 @@
+PASS A.01 app.js: HB.version 2.11.3 · 백업 안내 문구 v2.11.3
+PASS A.02 sw.js: CACHE haru-block-v13-3 · PRECACHE 그대로
+PASS A.03 manifest: id·start_url 유지
+PASS A.04 index.html: .pad-end padding-bottom calc(50dvh - 40px) + fallback 50vh
+PASS A.05 app.js: centerSpotlight 가 (headerBottom + tabBarTop)/2 기준 · visibleMidY · ResizeObserver 재보정
+PASS A.06 index.html: 대기화면 버튼 아이콘+글자 라벨(.hn-stand-btn · .hn-lbl) · hn-ico
+PASS A.07 index.html: body.stand-black 가 --bg 를 바꾸지 않음(캘린더 변조 원인 제거) · background:#04070C 만
+PASS A.08 index.html: 타이머 탭 슬림 CSS — #panel-timer .tt min(250px, 33dvh) · body.tab-timer #main · 800/620 이하 미디어쿼리
+PASS A.09 app.js: renderTab 가 body.tab-timer 클래스 토글 · #timerDone 인라인 margin-top 제거
+PASS A.10 index.html: .stage-when 글자색 ink-2(대비 4.5+ 확보)
+PASS B.390x844.01 첫 진입: 취침(마지막 카드) 스포트라이트 · cardMidY 424.3 vs visibleMidY 424.0 → |오차| 0.27px ≤ 4px — {'title': '취침', 'vw': 390, 'vh': 844, 'scrollY': 2898, 'maxY': 3061, 'headBottom': 69, 'tabTop': 779, 'visibleMidY': 424, 'cardMidY': 424.27, 'off': 0.27, 'signed': 0.27, 'cardTop': 310.54, 'cardBotto
+PASS B.390x844.02 .pad-end padding-bottom 382.0px ≥ calc(50dvh-40px)=382.0px · 스크롤 상한에 걸리지 않음(scrollY 2898 < maxY 3061) — ('382px', 382, 2898, 3061)
+PASS B.390x844.03 카드가 보이는 영역 안 · 가로 넘침 0 · v13.1 회귀(스포트라이트 padding 36px · 그립 정중앙 ≤1px · 겹침 0px · scale 1.025) — (True, 390, '36px', 2.288818359375e-05, {'meta_grip': 0, 'meta_prog': 0, 'gripBar_prog': 0, 'grip_prog': 0}, 'matrix(1.025, 0, 0, 1.025, 0, 0)')
+PASS B.390x844.04 📍 지금으로(스크롤 위로 → 버튼 표시 True → 클릭) 후 |오차| 0.27px ≤ 4px · 📍 숨김 — {'title': '취침', 'vw': 390, 'vh': 844, 'scrollY': 2898, 'maxY': 3061, 'headBottom': 69, 'tabTop': 779, 'visibleMidY': 424, 'cardMidY': 424.27, 'off': 0.27, 'signed': 0.27, 'cardTop': 310.54, 'cardBotto
+PASS B.390x844.05 탭 복귀(타이머→오늘): |오차| 0.27px ≤ 4px — {'title': '취침', 'vw': 390, 'vh': 844, 'scrollY': 2898, 'maxY': 3061, 'headBottom': 69, 'tabTop': 779, 'visibleMidY': 424, 'cardMidY': 424.27, 'off': 0.27, 'signed': 0.27, 'cardTop': 310.54, 'cardBotto
+PASS B.390x844.06 콘솔·페이지 오류 0
+PASS B.320x568.01 첫 진입: 취침(마지막 카드) 스포트라이트 · cardMidY 286.5 vs visibleMidY 286.0 → |오차| 0.46px ≤ 4px — {'title': '취침', 'vw': 320, 'vh': 568, 'scrollY': 3228, 'maxY': 3389, 'headBottom': 69, 'tabTop': 503, 'visibleMidY': 286, 'cardMidY': 286.46, 'off': 0.46, 'signed': 0.46, 'cardTop': 175.06, 'cardBotto
+PASS B.320x568.02 .pad-end padding-bottom 244.0px ≥ calc(50dvh-40px)=244.0px · 스크롤 상한에 걸리지 않음(scrollY 3228 < maxY 3389) — ('244px', 244, 3228, 3389)
+PASS B.320x568.03 카드가 보이는 영역 안 · 가로 넘침 0 · v13.1 회귀(스포트라이트 padding 36px · 그립 정중앙 ≤1px · 겹침 0px · scale 1.025) — (True, 320, '36px', 2.288818359375e-05, {'meta_grip': 0, 'meta_prog': 0, 'gripBar_prog': 0, 'grip_prog': 0}, 'matrix(1.025, 0, 0, 1.025, 0, 0)')
+PASS B.320x568.04 📍 지금으로(스크롤 위로 → 버튼 표시 True → 클릭) 후 |오차| 0.46px ≤ 4px · 📍 숨김 — {'title': '취침', 'vw': 320, 'vh': 568, 'scrollY': 3228, 'maxY': 3389, 'headBottom': 69, 'tabTop': 503, 'visibleMidY': 286, 'cardMidY': 286.46, 'off': 0.46, 'signed': 0.46, 'cardTop': 175.06, 'cardBotto
+PASS B.320x568.05 탭 복귀(타이머→오늘): |오차| 0.46px ≤ 4px — {'title': '취침', 'vw': 320, 'vh': 568, 'scrollY': 3228, 'maxY': 3389, 'headBottom': 69, 'tabTop': 503, 'visibleMidY': 286, 'cardMidY': 286.46, 'off': 0.46, 'signed': 0.46, 'cardTop': 175.06, 'cardBotto
+PASS B.320x568.06 콘솔·페이지 오류 0
+PASS B.412x915.01 첫 진입: 취침(마지막 카드) 스포트라이트 · cardMidY 459.3 vs visibleMidY 459.5 → |오차| 0.23px ≤ 4px — {'title': '취침', 'vw': 412, 'vh': 915, 'scrollY': 2863, 'maxY': 3026, 'headBottom': 69, 'tabTop': 850, 'visibleMidY': 459.5, 'cardMidY': 459.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 345.54, 'cardBo
+PASS B.412x915.02 .pad-end padding-bottom 417.5px ≥ calc(50dvh-40px)=417.5px · 스크롤 상한에 걸리지 않음(scrollY 2863 < maxY 3026) — ('417.5px', 417.5, 2863, 3026)
+PASS B.412x915.03 카드가 보이는 영역 안 · 가로 넘침 0 · v13.1 회귀(스포트라이트 padding 36px · 그립 정중앙 ≤1px · 겹침 0px · scale 1.025) — (True, 412, '36px', 7.62939453125e-06, {'meta_grip': 0, 'meta_prog': 0, 'gripBar_prog': 0, 'grip_prog': 0}, 'matrix(1.025, 0, 0, 1.025, 0, 0)')
+PASS B.412x915.04 📍 지금으로(스크롤 위로 → 버튼 표시 True → 클릭) 후 |오차| 0.23px ≤ 4px · 📍 숨김 — {'title': '취침', 'vw': 412, 'vh': 915, 'scrollY': 2863, 'maxY': 3026, 'headBottom': 69, 'tabTop': 850, 'visibleMidY': 459.5, 'cardMidY': 459.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 345.54, 'cardBo
+PASS B.412x915.05 탭 복귀(타이머→오늘): |오차| 0.23px ≤ 4px — {'title': '취침', 'vw': 412, 'vh': 915, 'scrollY': 2863, 'maxY': 3026, 'headBottom': 69, 'tabTop': 850, 'visibleMidY': 459.5, 'cardMidY': 459.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 345.54, 'cardBo
+PASS B.412x915.06 콘솔·페이지 오류 0
+PASS B.412x809.01 첫 진입: 취침(마지막 카드) 스포트라이트 · cardMidY 406.3 vs visibleMidY 406.5 → |오차| 0.23px ≤ 4px — {'title': '취침', 'vw': 412, 'vh': 809, 'scrollY': 2916, 'maxY': 3079, 'headBottom': 69, 'tabTop': 744, 'visibleMidY': 406.5, 'cardMidY': 406.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 292.54, 'cardBo
+PASS B.412x809.02 .pad-end padding-bottom 364.5px ≥ calc(50dvh-40px)=364.5px · 스크롤 상한에 걸리지 않음(scrollY 2916 < maxY 3079) — ('364.5px', 364.5, 2916, 3079)
+PASS B.412x809.03 카드가 보이는 영역 안 · 가로 넘침 0 · v13.1 회귀(스포트라이트 padding 36px · 그립 정중앙 ≤1px · 겹침 0px · scale 1.025) — (True, 412, '36px', 7.62939453125e-06, {'meta_grip': 0, 'meta_prog': 0, 'gripBar_prog': 0, 'grip_prog': 0}, 'matrix(1.025, 0, 0, 1.025, 0, 0)')
+PASS B.412x809.04 📍 지금으로(스크롤 위로 → 버튼 표시 True → 클릭) 후 |오차| 0.23px ≤ 4px · 📍 숨김 — {'title': '취침', 'vw': 412, 'vh': 809, 'scrollY': 2916, 'maxY': 3079, 'headBottom': 69, 'tabTop': 744, 'visibleMidY': 406.5, 'cardMidY': 406.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 292.54, 'cardBo
+PASS B.412x809.05 탭 복귀(타이머→오늘): |오차| 0.23px ≤ 4px — {'title': '취침', 'vw': 412, 'vh': 809, 'scrollY': 2916, 'maxY': 3079, 'headBottom': 69, 'tabTop': 744, 'visibleMidY': 406.5, 'cardMidY': 406.27, 'off': 0.23, 'signed': -0.23, 'cardTop': 292.54, 'cardBo
+PASS B.412x809.06 콘솔·페이지 오류 0
+PASS B.360x740.01 첫 진입: 취침(마지막 카드) 스포트라이트 · cardMidY 372.2 vs visibleMidY 372.0 → |오차| 0.24px ≤ 4px — {'title': '취침', 'vw': 360, 'vh': 740, 'scrollY': 2971, 'maxY': 3132, 'headBottom': 69, 'tabTop': 675, 'visibleMidY': 372, 'cardMidY': 372.24, 'off': 0.24, 'signed': 0.24, 'cardTop': 260.85, 'cardBotto
+PASS B.360x740.02 .pad-end padding-bottom 330.0px ≥ calc(50dvh-40px)=330.0px · 스크롤 상한에 걸리지 않음(scrollY 2971 < maxY 3132) — ('330px', 330, 2971, 3132)
+PASS B.360x740.03 카드가 보이는 영역 안 · 가로 넘침 0 · v13.1 회귀(스포트라이트 padding 36px · 그립 정중앙 ≤1px · 겹침 0px · scale 1.025) — (True, 360, '36px', 2.288818359375e-05, {'meta_grip': 0, 'meta_prog': 0, 'gripBar_prog': 0, 'grip_prog': 0}, 'matrix(1.025, 0, 0, 1.025, 0, 0)')
+PASS B.360x740.04 📍 지금으로(스크롤 위로 → 버튼 표시 True → 클릭) 후 |오차| 0.24px ≤ 4px · 📍 숨김 — {'title': '취침', 'vw': 360, 'vh': 740, 'scrollY': 2971, 'maxY': 3132, 'headBottom': 69, 'tabTop': 675, 'visibleMidY': 372, 'cardMidY': 372.24, 'off': 0.24, 'signed': 0.24, 'cardTop': 260.85, 'cardBotto
+PASS B.360x740.05 탭 복귀(타이머→오늘): |오차| 0.24px ≤ 4px — {'title': '취침', 'vw': 360, 'vh': 740, 'scrollY': 2971, 'maxY': 3132, 'headBottom': 69, 'tabTop': 675, 'visibleMidY': 372, 'cardMidY': 372.24, 'off': 0.24, 'signed': 0.24, 'cardTop': 260.85, 'cardBotto
+PASS B.360x740.06 콘솔·페이지 오류 0
+PASS C.390x844.01 초록 완료 버튼 하단 666.2 ≤ 탭 바 상단 779.0 - 8 → 여유 112.8px (≥8) — {'vw': 390, 'vh': 844, 'tabTop': 779, 'scrollH': 844, 'clientH': 844, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 357, 'w': 324, 'h': 46}, 'doneGap': 112.8, 'start': {'t': 566.2, 'b':
+PASS C.390x844.02 세로 스크롤 불필요: scrollHeight 844 ≤ clientHeight 844 · 스크롤 시도 후 scrollY 0 — (844, 844, 0)
+PASS C.390x844.03 토글·다이얼·일시정지/＋5분/↺·완료 버튼 모두 화면 안 · 다이얼 250.0px · 시간 글자 28.1px · 가로 넘침 0 — {'vw': 390, 'vh': 844, 'tabTop': 779, 'scrollH': 844, 'clientH': 844, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 357, 'w': 324, 'h': 46}, 'doneGap': 112.8, 'start': {'t': 566.2, 'b':
+PASS C.390x844.04 안내 문구 1줄(줄 수 1) · “실제 시계” 문구 유지 · 완료 버튼 “✓ 완료 체크하고 별점 남기기” — {'t': 139, 'b': 152.6, 'l': 16, 'r': 374, 'w': 358, 'h': 13.6}
+PASS C.390x844.05 세그먼트 높이 [46, 46] ≥ 44 · 다음 블록 카드 표시(flex) — ([46, 46], {'t': 685.2, 'b': 751.8, 'l': 16, 'r': 374, 'w': 358, 'h': 66.6})
+PASS C.390x844.06 “내 타이머” 전환 후에도 한 화면: 완료 버튼 여유 112.8px · scrollHeight 844 ≤ 844 · 보정 배지 표시 — {'vw': 390, 'vh': 844, 'tabTop': 779, 'scrollH': 844, 'clientH': 844, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 357, 'w': 324, 'h': 46}, 'doneGap': 112.8, 'start': {'t': 566.2, 'b':
+PASS C.390x844.07 콘솔·페이지 오류 0
+PASS C.412x915.01 초록 완료 버튼 하단 666.2 ≤ 탭 바 상단 850.0 - 8 → 여유 183.8px (≥8) — {'vw': 412, 'vh': 915, 'tabTop': 850, 'scrollH': 915, 'clientH': 915, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 379, 'w': 346, 'h': 46}, 'doneGap': 183.8, 'start': {'t': 566.2, 'b':
+PASS C.412x915.02 세로 스크롤 불필요: scrollHeight 915 ≤ clientHeight 915 · 스크롤 시도 후 scrollY 0 — (915, 915, 0)
+PASS C.412x915.03 토글·다이얼·일시정지/＋5분/↺·완료 버튼 모두 화면 안 · 다이얼 250.0px · 시간 글자 29.7px · 가로 넘침 0 — {'vw': 412, 'vh': 915, 'tabTop': 850, 'scrollH': 915, 'clientH': 915, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 379, 'w': 346, 'h': 46}, 'doneGap': 183.8, 'start': {'t': 566.2, 'b':
+PASS C.412x915.04 안내 문구 1줄(줄 수 1) · “실제 시계” 문구 유지 · 완료 버튼 “✓ 완료 체크하고 별점 남기기” — {'t': 139, 'b': 152.6, 'l': 16, 'r': 396, 'w': 380, 'h': 13.6}
+PASS C.412x915.05 세그먼트 높이 [46, 46] ≥ 44 · 다음 블록 카드 표시(flex) — ([46, 46], {'t': 685.2, 'b': 751.8, 'l': 16, 'r': 396, 'w': 380, 'h': 66.6})
+PASS C.412x915.06 “내 타이머” 전환 후에도 한 화면: 완료 버튼 여유 183.8px · scrollHeight 915 ≤ 915 · 보정 배지 표시 — {'vw': 412, 'vh': 915, 'tabTop': 850, 'scrollH': 915, 'clientH': 915, 'scrollY': 0, 'done': {'t': 620.2, 'b': 666.2, 'l': 33, 'r': 379, 'w': 346, 'h': 46}, 'doneGap': 183.8, 'start': {'t': 566.2, 'b':
+PASS C.412x915.07 콘솔·페이지 오류 0
+PASS C.360x740.01 초록 완료 버튼 하단 573.9 ≤ 탭 바 상단 675.0 - 8 → 여유 101.1px (≥8) — {'vw': 360, 'vh': 740, 'tabTop': 675, 'scrollH': 740, 'clientH': 740, 'scrollY': 0, 'done': {'t': 529.9, 'b': 573.9, 'l': 31, 'r': 329, 'w': 298, 'h': 44}, 'doneGap': 101.1, 'start': {'t': 477.9, 'b':
+PASS C.360x740.02 세로 스크롤 불필요: scrollHeight 740 ≤ clientHeight 740 · 스크롤 시도 후 scrollY 0 — (740, 740, 0)
+PASS C.360x740.03 토글·다이얼·일시정지/＋5분/↺·완료 버튼 모두 화면 안 · 다이얼 177.6px · 시간 글자 25.9px · 가로 넘침 0 — {'vw': 360, 'vh': 740, 'tabTop': 675, 'scrollH': 740, 'clientH': 740, 'scrollY': 0, 'done': {'t': 529.9, 'b': 573.9, 'l': 31, 'r': 329, 'w': 298, 'h': 44}, 'doneGap': 101.1, 'start': {'t': 477.9, 'b':
+PASS C.360x740.04 안내 문구 1줄(줄 수 1) · “실제 시계” 문구 유지 · 완료 버튼 “✓ 완료 체크하고 별점 남기기” — {'t': 137, 'b': 150, 'l': 16, 'r': 344, 'w': 328, 'h': 13}
+PASS C.360x740.05 세그먼트 높이 [44, 44] ≥ 44 · 다음 블록 카드 표시(flex) — ([44, 44], {'t': 588.9, 'b': 647.7, 'l': 16, 'r': 344, 'w': 328, 'h': 58.8})
+PASS C.360x740.06 “내 타이머” 전환 후에도 한 화면: 완료 버튼 여유 101.1px · scrollHeight 740 ≤ 740 · 보정 배지 표시 — {'vw': 360, 'vh': 740, 'tabTop': 675, 'scrollH': 740, 'clientH': 740, 'scrollY': 0, 'done': {'t': 529.9, 'b': 573.9, 'l': 31, 'r': 329, 'w': 298, 'h': 44}, 'doneGap': 101.1, 'start': {'t': 477.9, 'b':
+PASS C.360x740.07 콘솔·페이지 오류 0
+PASS C.320x568.01 초록 완료 버튼 하단 474.6 ≤ 탭 바 상단 503.0 - 8 → 여유 28.4px (≥8) — {'vw': 320, 'vh': 568, 'tabTop': 503, 'scrollH': 568, 'clientH': 568, 'scrollY': 0, 'done': {'t': 436.6, 'b': 474.6, 'l': 29, 'r': 291, 'w': 262, 'h': 38}, 'doneGap': 28.4, 'start': {'t': 390.6, 'b': 
+PASS C.320x568.02 세로 스크롤 불필요: scrollHeight 568 ≤ clientHeight 568 · 스크롤 시도 후 scrollY 0 — (568, 568, 0)
+PASS C.320x568.03 토글·다이얼·일시정지/＋5분/↺·완료 버튼 모두 화면 안 · 다이얼 125.0px · 시간 글자 19.0px · 가로 넘침 0 — {'vw': 320, 'vh': 568, 'tabTop': 503, 'scrollH': 568, 'clientH': 568, 'scrollY': 0, 'done': {'t': 436.6, 'b': 474.6, 'l': 29, 'r': 291, 'w': 262, 'h': 38}, 'doneGap': 28.4, 'start': {'t': 390.6, 'b': 
+PASS C.320x568.04 안내 문구 1줄(줄 수 1) · “실제 시계” 문구 유지 · 완료 버튼 “✓ 완료 체크하고 별점 남기기” — {'t': 125, 'b': 137.5, 'l': 16, 'r': 304, 'w': 288, 'h': 12.5}
+PASS C.320x568.05 단축 화면: 세그먼트 34px 슬림 · 다음 블록 카드는 접힘(display none) — [34, 34]
+PASS C.320x568.06 “내 타이머” 전환 후에도 한 화면: 완료 버튼 여유 28.4px · scrollHeight 568 ≤ 568 · 보정 배지 표시 — {'vw': 320, 'vh': 568, 'tabTop': 503, 'scrollH': 568, 'clientH': 568, 'scrollY': 0, 'done': {'t': 436.6, 'b': 474.6, 'l': 29, 'r': 291, 'w': 262, 'h': 38}, 'doneGap': 28.4, 'start': {'t': 390.6, 'b': 
+PASS C.320x568.07 콘솔·페이지 오류 0
+PASS D.390x844.01 대기화면 버튼 = 아이콘(🖥️)+글자 라벨 “대기화면” · 46.5×44 (≥44×44) · aria 유지 — {'l': 191.5, 'r': 238, 't': 12, 'b': 56, 'w': 46.5, 'h': 44, 'lbl': '대기화면', 'ico': '🖥️', 'lblRect': {'l': 199.5, 'r': 230, 't': 36.8, 'b': 47.2, 'w': 30.5, 'h': 10.4}, 'lblWrap': 'nowrap', 'aria': '대기
+PASS D.390x844.02 헤더 겹침 0: 날짜/시각 ↔ 📅 ↔ 대기화면 ↔ 타이머 (시각·버튼 간격 39.0px · 버튼끼리 [0, 0]) · 가로 넘침 0 — {'vw': 390, 'vh': 844, 'sw': 390, 'hdrH': 69, 'clockRight': 102.5, 'actsLeft': 141.5, 'gap': 39, 'kids': [{'id': 'calBtn', 'l': 141.5, 'r': 185.5, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'text': '📅'}, {'i
+PASS D.390x844.03 시계 한 줄(큰 시각 높이 33.0px) · 날짜/시각 텍스트 유지(12월 24일 (목) / 04:21) — (33, '12월 24일 (목)', '04:21')
+PASS D.390x844.04 대기화면 버튼 클릭 → 대기화면 진입(stand-black) → ✕ 닫기 → 오늘 복귀 · stand-black 해제 — ({'tab': 'stand', 'stand': True, 'root': True}, {'tab': 'schedule', 'stand': False})
+PASS D.390x844.05 콘솔·페이지 오류 0
+PASS D.412x915.01 대기화면 버튼 = 아이콘(🖥️)+글자 라벨 “대기화면” · 46.5×44 (≥44×44) · aria 유지 — {'l': 213.5, 'r': 260, 't': 12, 'b': 56, 'w': 46.5, 'h': 44, 'lbl': '대기화면', 'ico': '🖥️', 'lblRect': {'l': 221.5, 'r': 252, 't': 36.8, 'b': 47.2, 'w': 30.5, 'h': 10.4}, 'lblWrap': 'nowrap', 'aria': '대기
+PASS D.412x915.02 헤더 겹침 0: 날짜/시각 ↔ 📅 ↔ 대기화면 ↔ 타이머 (시각·버튼 간격 61.0px · 버튼끼리 [0, 0]) · 가로 넘침 0 — {'vw': 412, 'vh': 915, 'sw': 412, 'hdrH': 69, 'clockRight': 102.5, 'actsLeft': 163.5, 'gap': 61, 'kids': [{'id': 'calBtn', 'l': 163.5, 'r': 207.5, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'text': '📅'}, {'i
+PASS D.412x915.03 시계 한 줄(큰 시각 높이 33.0px) · 날짜/시각 텍스트 유지(12월 24일 (목) / 04:21) — (33, '12월 24일 (목)', '04:21')
+PASS D.412x915.04 대기화면 버튼 클릭 → 대기화면 진입(stand-black) → ✕ 닫기 → 오늘 복귀 · stand-black 해제 — ({'tab': 'stand', 'stand': True, 'root': True}, {'tab': 'schedule', 'stand': False})
+PASS D.412x915.05 콘솔·페이지 오류 0
+PASS D.320x568.01 대기화면 버튼 = 아이콘(🖥️)+글자 라벨 “대기화면” · 42.6×44 (≥42×44) · aria 유지 — {'l': 158.3, 'r': 200.8, 't': 12, 'b': 56, 'w': 42.6, 'h': 44, 'lbl': '대기화면', 'ico': '🖥️', 'lblRect': {'l': 164.3, 'r': 194.8, 't': 37, 'b': 46.9, 'w': 30.6, 'h': 9.9}, 'lblWrap': 'nowrap', 'aria': '대
+PASS D.320x568.02 헤더 겹침 0: 날짜/시각 ↔ 📅 ↔ 대기화면 ↔ 타이머 (시각·버튼 간격 16.3px · 버튼끼리 [0, 0]) · 가로 넘침 0 — {'vw': 320, 'vh': 568, 'sw': 320, 'hdrH': 69, 'clockRight': 94, 'actsLeft': 110.3, 'gap': 16.3, 'kids': [{'id': 'calBtn', 'l': 110.3, 'r': 154.3, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'text': '📅'}, {'id
+PASS D.320x568.03 시계 한 줄(큰 시각 높이 28.6px) · 날짜/시각 텍스트 유지(12월 24일 (목) / 04:21) — (28.6, '12월 24일 (목)', '04:21')
+PASS D.320x568.04 대기화면 버튼 클릭 → 대기화면 진입(stand-black) → ✕ 닫기 → 오늘 복귀 · stand-black 해제 — ({'tab': 'stand', 'stand': True, 'root': True}, {'tab': 'schedule', 'stand': False})
+PASS D.320x568.05 콘솔·페이지 오류 0
+PASS E.light.01 달력 31칸 모두 대비 ≥ 4.5:1 (최소 4.64 · 2026-12-24) · 오늘 칸 대비 4.64 · 가로 넘침 0 — {'d': '2026-12-24', 'today': True, 'bg': 'rgb(253, 233, 223)', 'color': 'rgb(184, 67, 27)', 'cr': 4.64, 'l': 0.8448818669631675, 'sw': 0}
+PASS E.light.02 상세 박스(📅 12월 24일 (목) · 오늘) 배경/글자 대비 ≥ 4.5:1 (제목 14.39 · 보조 4.64) — {'bg': 'rgb(247, 244, 238)', 'color': 'rgb(38, 34, 29)', 'cr': 14.39, 'lum': 0.9064857067217349, 'title': '📅 12월 24일 (목) · 오늘', 'titleColor': 'rgb(38, 34, 29)', 'subText': '예약·요일 규칙 없음 — 직접 고른 세트로 열려요
+PASS E.light.03 시트 전체 텍스트 49개 대비 감사 실패 0
+PASS E.light.04 라이트 모드: 날짜 칸 배경이 밝음(최대 휘도 0.91 > 0.5) · 오늘 칸 따뜻한 크림+오렌지 테두리 — 0.9064857067217349
+PASS E.light.07 콘솔·페이지 오류 0
+PASS E.dark.01 달력 31칸 모두 대비 ≥ 4.5:1 (최소 7.11 · 2026-12-24) · 오늘 칸 대비 7.11 · 가로 넘침 0 — {'d': '2026-12-24', 'today': True, 'bg': 'rgb(59, 36, 24)', 'color': 'rgb(255, 157, 114)', 'cr': 7.11, 'l': 0.022575072108425187, 'sw': 0}
+PASS E.dark.02 상세 박스(📅 12월 24일 (목) · 오늘) 배경/글자 대비 ≥ 4.5:1 (제목 16.19 · 보조 5.95) — {'bg': 'rgb(20, 18, 15)', 'color': 'rgb(243, 238, 230)', 'cr': 16.19, 'lum': 0.006158245625066072, 'title': '📅 12월 24일 (목) · 오늘', 'titleColor': 'rgb(243, 238, 230)', 'subText': '예약·요일 규칙 없음 — 직접 고른 세트
+PASS E.dark.03 시트 전체 텍스트 49개 대비 감사 실패 0
+PASS E.dark.05 다크 모드: 시트·칸·상세 모두 어두운 톤으로 일관(최대 칸 휘도 0.02 < 0.06) — 0.022575072108425187
+PASS E.dark.07 콘솔·페이지 오류 0
+PASS E.standblack_light.01 달력 31칸 모두 대비 ≥ 4.5:1 (최소 4.64 · 2026-12-24) · 오늘 칸 대비 4.64 · 가로 넘침 0 — {'d': '2026-12-24', 'today': True, 'bg': 'rgb(253, 233, 223)', 'color': 'rgb(184, 67, 27)', 'cr': 4.64, 'l': 0.8448818669631675, 'sw': 0}
+PASS E.standblack_light.02 상세 박스(📅 12월 24일 (목) · 오늘) 배경/글자 대비 ≥ 4.5:1 (제목 14.39 · 보조 4.64) — {'bg': 'rgb(247, 244, 238)', 'color': 'rgb(38, 34, 29)', 'cr': 14.39, 'lum': 0.9064857067217349, 'title': '📅 12월 24일 (목) · 오늘', 'titleColor': 'rgb(38, 34, 29)', 'subText': '예약·요일 규칙 없음 — 직접 고른 세트로 열려요
+PASS E.standblack_light.03 시트 전체 텍스트 49개 대비 감사 실패 0
+PASS E.standblack_light.06 대기화면(저전력 검정) 위에서도 라이트 OS 시트는 라이트 톤 그대로 — 날짜 칸 밝기(최대 휘도 0.91 > 0.5) · 24일 칸 rgb(253, 233, 223) / rgb(184, 67, 27) — {'n': 31, 'min': 4.64, 'minCell': {'d': '2026-12-24', 'today': True, 'bg': 'rgb(253, 233, 223)', 'color': 'rgb(184, 67, 27)', 'cr': 4.64, 'l': 0.8448818669631675, 'sw': 0}, 'maxCellLum': 0.90648570672
+PASS E.standblack_light.07 콘솔·페이지 오류 0
+PASS E.standblack_dark.01 달력 31칸 모두 대비 ≥ 4.5:1 (최소 7.11 · 2026-12-24) · 오늘 칸 대비 7.11 · 가로 넘침 0 — {'d': '2026-12-24', 'today': True, 'bg': 'rgb(59, 36, 24)', 'color': 'rgb(255, 157, 114)', 'cr': 7.11, 'l': 0.022575072108425187, 'sw': 0}
+PASS E.standblack_dark.02 상세 박스(📅 12월 24일 (목) · 오늘) 배경/글자 대비 ≥ 4.5:1 (제목 16.19 · 보조 5.95) — {'bg': 'rgb(20, 18, 15)', 'color': 'rgb(243, 238, 230)', 'cr': 16.19, 'lum': 0.006158245625066072, 'title': '📅 12월 24일 (목) · 오늘', 'titleColor': 'rgb(243, 238, 230)', 'subText': '예약·요일 규칙 없음 — 직접 고른 세트
+PASS E.standblack_dark.03 시트 전체 텍스트 49개 대비 감사 실패 0
+PASS E.standblack_dark.06 대기화면(저전력 검정) + 다크 OS: 시트는 다크 톤으로 일관(최대 칸 휘도 0.02 < 0.06) · 대비 최소 7.11 — {'d': '2026-12-24', 'today': True, 'bg': 'rgb(59, 36, 24)', 'color': 'rgb(255, 157, 114)', 'cr': 7.11, 'l': 0.022575072108425187, 'sw': 0}
+PASS E.standblack_dark.07 콘솔·페이지 오류 0
+PASS E.light/schedule 탭: 보이는 텍스트 27개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.light/timer 탭: 보이는 텍스트 50개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.light/edit 탭: 보이는 텍스트 64개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.light/nag 탭: 보이는 텍스트 47개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.light/family 탭: 보이는 텍스트 32개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.light 전 탭 감사 오류 0
+PASS E.dark/schedule 탭: 보이는 텍스트 27개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.dark/timer 탭: 보이는 텍스트 50개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.dark/edit 탭: 보이는 텍스트 64개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.dark/nag 탭: 보이는 텍스트 47개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.dark/family 탭: 보이는 텍스트 32개 WCAG 대비 ≥ 4.5:1(큰 글씨 3.0) 실패 0
+PASS E.dark 전 탭 감사 오류 0
+
+== 115/115 PASS · console errors 0 ==

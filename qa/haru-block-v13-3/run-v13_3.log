@@ -1,0 +1,66 @@
+PASS A.01 sw.js: CACHE haru-block-v13-3 · 이전 캐시명 없음 · PRECACHE voice-packs/native-alarm 유지
+PASS A.02 app.js: HB.version 2.11.3 · 백업 안내 v2.11.3 · 2.11.2 없음
+PASS A.03 저장 키: hb:customVoices:v1 · hb:nagCustomVoice · 기존 4말투/팩 키(hb:nagPack) 유지
+PASS A.04 UI 코드: 내 목소리 섹션·새 목소리 만들기·빈 슬롯 안내·12종 이모지·미녹음 안내 문구
+PASS A.05 함수: openCustomVoiceSheet · deleteCustomVoice · getCustomVoices · customVoiceRecCount · voiceConfig custom 분기
+PASS A.06 삭제 정리: recs prefix custom:<id>| + IndexedDB idbDel + customphrases + 선택 해제
+PASS A.07 보호자 확인: openGate 안에 refreshModal() 0건 · press() 는 sync() 만 호출 (DOM 제자리 갱신)
+PASS A.08 native-alarm.js: K_CUSTOM_VOICE/K_CUSTOM_VOICES · selectedCustomVoice · custom: 문구·마무리 폴백
+PASS A.09 index.html: v13.3 CSS(cv-grid·cv-card·cv-emoji-grid·cv-add-btn·rec-btn.norec) · 기존 tone/vp CSS 유지
+PASS A.10 백업 대상: hb:* 전체 수집(collectHbStorage) → hb:customVoices:v1 자동 포함 구조 유지
+PASS B.01 보호자 확인 열림: 문제 5 × 5 = · 정답 칸 ? · 키 12개 · 키 높이 54px — {'expr': '5 × 5 =', 'ans': '?', 'open': True, 'keys': 12, 'keyH': 54}
+PASS B.02 연속 2 → 5: 모달 루트·정답 칸 노드 동일(===) · 정답 25 · filled · 재마운트(childList 변이) 0 — ({'sameSheet': True, 'sameAns': True, 'ans': '25', 'filled': True, 'expr': '5 × 5 ='}, 0)
+PASS B.03 실제 클릭: ← ← 2 5 → 정답 25 · 노드 동일 · 재마운트 0 — {'sameSheet': True, 'sameAns': True, 'ans': '25', 'mut': 0}
+PASS B.04 확인 즉시 통과: 모달 닫힘 · 콜백 1회 · 잠금 해제 저장 · 해제 토스트 — {'open': False, 'cb': 1, 'unlocked': True, 'toast': '보호자 잠금 해제 ✓', 'sheetSame': False}
+PASS B.05 빈 정답에서 ← 눌러도 모달 유지 · 정답 ? 유지 — {'same': True, 'ans': '?'}
+PASS B.06 오답 확인: “앗, 다시 계산해 볼까요?” · 정답 ? 초기화 · 노드 동일 · 재마운트 0 — {'same': True, 'ans': '?', 'err': '앗, 다시 계산해 볼까요?', 'mut': 0}
+PASS B.07 두 번째 오답 → 문제 재생성(3~9 × 3~9) · 같은 노드 유지 · 재마운트 0 — {'same': True, 'expr': '7 × 4 =', 'ans': '?', 'mut': 0}
+PASS B.08 키보드 숫자·Enter 입력 → 정답 반영 후 통과 · 노드 동일 — ({'ans': '28', 'same': True}, {'open': False, 'unlocked': True})
+PASS B.09 잔소리 탭 🔒 보호자 잠금 → 게이트 열림 · 취소로 닫힘 — ({'open': True, 'gate': True}, {'open': False})
+PASS B.10 보호자 확인 흐름 콘솔/페이지 오류 0 · 가로 넘침 0
+PASS C.01 잔소리 탭: “내 목소리 (직접 녹음)” 섹션 · 빈 안내 · ➕ 새 목소리 만들기 · 기본 4말투·52종 팩 그대로 — {'title': ['말투 고르기 4가지 + 52종 팩 · 바꾸려면 보호자 확인', '내 목소리 (직접 녹음) 무제한 · 이름 붙인 빈 슬롯', '어떤 상황인가요? 지금 일정 → 📘 수학 집중'], 'empty': True, 'add': True, 'addTxt': '➕ 새 목소리 만들기 엄마·아빠·할머니… 이름과 이모지를 붙여 빈 슬롯을 만들어요 ›', 
+PASS C.02 새 목소리 시트: 제목·이름(16자)·설명(30자)·이모지 12칩(1개 선택)·삭제 없음·만들기 버튼 — {'title': '➕ 새 목소리 만들기', 'nameMax': 16, 'descMax': 30, 'chips': 12, 'activeChip': 1, 'deleteBtn': False, 'saveTxt': '만들기', 'labels': ['이름 필수 · 1~16자', '이모지', '한 줄 설명 선택']}
+PASS C.03 빈 이름 저장 거부: 오류 안내 · 시트 유지 · 저장 0 — {'err': '목소리 이름을 적어 주세요', 'open': True, 'stored': 0}
+PASS C.04 이름 16자 초과 저장 거부 — 이름은 16자 이하로 적어 주세요
+PASS C.05 첫 목소리 생성: hb:customVoices:v1 [{id,name,emoji,desc,createdAt}] · 카드 표시 · 빈 안내 사라짐 — ([{'id': 'cvmy0uu3fmldp', 'name': '엄마 목소리', 'emoji': '👵', 'desc': '부드럽게 깨워 주는 진짜 엄마 목소리', 'createdAt': 1798074002146}], {'open': False, 'cards': 1, 'name': '엄마 목소리', 'desc': '부드럽게 깨워 주는 진짜 엄마 목소리', 'e
+PASS C.06 같은 이름 중복 생성 거부 — {'err': '같은 이름의 목소리가 이미 있어요', 'open': True}
+PASS C.07 5개 이상 연속 생성(무제한): 배열 5개 · id 전부 고유 · 카드 5장 · 넘침 0 · ✏️ 44×44 · 추가 버튼 64px+ — ({'cards': 5, 'names': ['엄마 목소리', '아빠 목소리', '할머니', '이모', '담임쌤'], 'sw': 390, 'iw': 390, 'addH': 65.265625, 'edit': [[44, 44], [44, 44], [44, 44], [44, 44], [44, 44]]}, [{'id': 'cvmy0uu3fmldp', 'name': 
+PASS C.08 새로고침 후 내 목소리 5장·이름 그대로 보존 — {'cards': 5, 'names': ['엄마 목소리', '아빠 목소리', '할머니', '이모', '담임쌤'], 'stored': 5}
+PASS C.09 잠금 상태에서 내 목소리 카드 선택 → 보호자 확인 게이트 (아직 선택 안 됨) — ({'gate': True, 'active': 'coach'}, None)
+PASS C.10 게이트 통과 후 선택: hb:nagCustomVoice=id · activeTone=custom:<id> · 기본 4말투/팩 비활성 · 내 목소리 배지·카드 active — ('cvmy0uu3fmldp', {'active': 'custom:cvmy0uu3fmldp', 'customId': 'cvmy0uu3fmldp', 'activeCards': 0, 'packOn': False, 'pack': None, 'badge': '🎙\n엄마 목소리\n내 목소리', 'heroName': '엄마 목소리', 'cardActive': 1})
+PASS C.11 내 목소리 4단계: 전부 “아직 녹음 없음 · 눌러서 녹음” 표시 · norec 4 · hero도 동일 · 문구 4개 폴백 · 듣기 4 · 해제 중이라 문구 수정 4 — {'stages': 4, 'recBtns': ['🎙 아직 녹음 없음 · 눌러서 녹음', '🎙 아직 녹음 없음 · 눌러서 녹음', '🎙 아직 녹음 없음 · 눌러서 녹음', '🎙 아직 녹음 없음 · 눌러서 녹음'], 'heroRec': '🎙 아직 녹음 없음 · 눌러서 녹음', 'norec': 4, 'texts': ['5분 뒤 수학 시간이에요. 연필 깎고 공책 
+PASS C.12 녹음 없이 🔊 듣기 → 기본 말투 문구를 custom:<id> 목소리로 TTS 폴백(ko-KR) — {'text': '수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요.', 'tone': 'custom:cvmy0uu3fmldp', 'btn': 'start', 'at': 1798074008608, 'lang': 'ko-KR', 'packId': None, 'voiceTag': '', 'via': 'tts'}
+PASS C.13 상황별(기상) 전환: 4단계 문구 모두 바뀌고 비어 있지 않음 · 단계 칩 유지 — {'texts': ['좋은 아침이에요. 5분 뒤에 일어날 시간이에요. 스트레칭 한번 해 볼까요?', '좋은 아침! 오늘 하루의 첫 블록, 기상 시간이에요. 이불 정리하고 씻으러 가요.', '아직 잠자리에서 못 나왔나요? 괜찮아요, 지금 일어나서 세수부터 해 봐요.', '기상 완료! 스스로 일어났어요, 정말 멋져요. 오늘 하루도 잘 될 거예요.'], 'whe
+PASS C.14 녹음 시트(내 목소리): 제목 “엄마 목소리 녹음” · 단계 안내 · 녹음 시작 · 미리듣기/삭제 비활성 — {'title': '🎙 엄마 목소리 녹음', 'sub': '👵 엄마 목소리 · 📘 수학 집중 · ② 정각', 'toggle': '● 녹음 시작', 'playDis': True, 'delDis': True, 'status': '아래 버튼을 누르면 이 문장을 ‘엄마 목소리’ 목소리로 녹음할 수 있어요.'}
+PASS C.15 녹음 시작: 버튼 “녹음 중지” · 녹음 중 상태 · MediaRecorder 시작 — {'toggle': '■ 녹음 중지 (0초)', 'status': '녹음 중… 최대 30초', 'recording': True, 'log': ['gum', 'start']}
+PASS C.16 녹음 저장: IDB + hb:recs:v1 “custom:<id>|math|start” · 상태 “저장 완료” · 단계 버튼 ▶·다시 녹음·카드 녹음 1개 — ('custom:cvmy0uu3fmldp|math|start', {'recs': {'custom:cvmy0uu3fmldp|math|start': {'sec': 1, 'at': 1798074011357}}, 'status': '저장 완료! 미리듣기로 확인해 보세요. (이 기기에만 저장)', 'hasBtn': 'btn btn-soft btn-sm rec-btn
+PASS C.17 녹음된 단계 버튼 → 재생(시트 안 열림) · 재생 키 custom:<id>|math|start — {'played': 'custom:cvmy0uu3fmldp|math|start', 'open': False}
+PASS C.18 내 목소리 문구 수정: 해제 후 4단계 ✏️ 표시 · 저장 → custom:<id>|math|start 문구 반영 — (4, {'sub': '👵 엄마 목소리 · 📘 수학 집중 · ② 정각', 'val': '수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요.'}, {'cm': {'custom:cvmy0uu3fmldp|math|start': '엄마가 직접 쓴 수학 시작 잔소리!'}, 'text': '엄마가 직접 쓴 수학 시작 잔소리!'})
+PASS C.19 기본 문구 되돌리기: customphrases 키 제거 · 기본 문구 복귀 — {'cm': None, 'text': '수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요.'}
+PASS C.20 다시 녹음 시트: 기존 녹음 표시(미리듣기·삭제 활성 · 저장된 녹음 안내) · 🗑 삭제 → 보호자 확인 → IDB·recs 제거 · “아직 녹음 없음” 복귀 — ({'title': '🎙 엄마 목소리 녹음', 'toggle': '● 녹음 시작', 'playDis': False}, '저장된 녹음이 있어요. 미리듣기로 확인해 보세요.', {'gate': True}, {'recs': {}, 'status': '녹음을 삭제했어요.', 'reopened': True, 'label': '🎙 아직 녹음 없음 · 눌러서 녹음'},
+PASS C.21 ✏️ 수정: 보호자 확인 후 시트에 기존 값(이름·이모지·설명) · 삭제 버튼 · 저장 버튼 — ({'gate': True, 'cvOpen': '보호자 확인'}, {'title': '✏️ 목소리 수정', 'name': '엄마 목소리', 'desc': '부드럽게 깨워 주는 진짜 엄마 목소리', 'del': True, 'save': '저장', 'activeChip': '👵'})
+PASS C.22 수정 저장: 이름 “우리 엄마” · 이모지 👩 · 설명 갱신 · 사용 중 헤더에도 반영 · id/createdAt 유지 — {'item': {'id': 'cvmy0uu3fmldp', 'name': '우리 엄마', 'emoji': '👩', 'desc': '다정하게 깨워 주는 우리 엄마', 'createdAt': 1798074002146}, 'cardName': '우리 엄마', 'hero': '우리 엄마'}
+PASS C.23 52종 팩 선택 → 팩이 우선 · 내 목소리 선택 해제(hb:nagCustomVoice 제거) · activeTone pack:char-king — ({'pack': 'char-king', 'active': 'pack:char-king'}, None)
+PASS C.24 기본 4말투(다정 코치) 선택 → 팩 해제 · coach · 내 목소리 아님 · 기본 카드 active — ({'pack': None, 'active': 'coach', 'activeCards': 1}, None)
+PASS C.25 해제 상태에서 내 목소리 재선택 → 즉시 선택(custom:<id>) — ({'active': 'custom:cvmy0uu3fmldp', 'gateOpen': False}, 'cvmy0uu3fmldp')
+PASS C.26 두 번째 슬롯 선택 상태 유지 + 녹음 1개 메타 표시 — {'active': 'custom:cvmy0uu4pkmu', 'meta2': '🎙 녹음 1개 · 사용 중'}
+PASS C.27 슬롯 삭제(보호자 확인): 슬롯 2 제거 · 그 슬롯 recs/customphrases/IDB 키 정리 · 다른 슬롯 녹음 유지 · 선택 해제 → 기본 말투 복귀 — ({'gate': True}, {'voices': ['cvmy0uu3fmldp', 'cvmy0uu5c1465', 'cvmy0uu5xvh2q', 'cvmy0uu6kiqji'], 'recs': {'custom:cvmy0uu3fmldp|wake|before': {'sec': 1, 'at': 1798074021821}}, 'cm': {}, 'pick': None,
+PASS C.28 내 목소리 흐름 콘솔/페이지 오류 0
+PASS C.29 백업 내보내기: hb:* 수집에 hb:customVoices:v1·hb:nagCustomVoice 자동 포함 · JSON 파싱 ok — (['hb:customVoices:v1', 'hb:nagCustomVoice', 'hb:sched:v1:homeschool'], True, 3)
+PASS C.30 빈 기기에 백업 복원 → 내 목소리 2개·선택 상태 복원 · 카드 2장 · activeTone custom:<id> — ('cvmy0uu33zfdk', {'stored': 2, 'cards': 2, 'names': ['첫째 목소리', '둘째 목소리'], 'active': 'custom:cvmy0uu33zfdk', 'same': True})
+PASS C.31 복원 후 콘솔/페이지 오류 0
+PASS C2.01 네이티브 APK: 녹음 없는 내 목소리 🔊 듣기 → HaruAlarm.speak({lang:ko-KR, rate:1, pitch:1}) 폴백 — {'speak': [{'text': '수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요.', 'lang': 'ko-KR', 'rate': 1, 'pitch': 1, 'flush': True}], 'last': {'text': '수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요.', 'tone': 'custom:cva', 'btn': '
+PASS C2.02 네이티브 알람 목록: voice=custom:cva · voiceKey=custom:cva|math|start · body 문구 · packName/voiceChip 내 목소리 · 클립 미러링 — {'n': 64, 'item': {'id': 'homeschool|homeschool-def-6|start|2026-12-24', 'slotKey': 'homeschool|homeschool-def-6|start', 'triggerAtMs': 1798075800000, 'title': '⏰ 지금 수학 유형·응용 문제 풀이 할 시간!', 'body': '수학
+PASS C2.03 알람 배너: 🎙 내 목소리 배지 · 이름 kicker · __hbLastAlarm.voice=custom:cva — {'show': True, 'badge': '🎙 내 목소리', 'kicker': '👩\n엄마 목소리 · ② 정각 · 기상 & 씻기, 아침 식사 🎙 내 목소리\n좋은 아침! 오늘 하루의 첫 블록, 기상 시간이에요. 이불 정리하고 씻으러 가요.\n✕', 'last': {'stage': 'start', 'blockId': 'homeschool-def-1', 't
+PASS C2.04 네이티브 연동 콘솔/페이지 오류 0
+PASS D.light 390x844 v133-01-custom-voices-390.png: 내 목소리 카드 2장·선택 1 · 가로 넘침 0 · 이름↔✏️ 겹침 0 · ✏️ 44px · 추가 버튼 60px+ · 탭 5개 — {'sw': 390, 'bsw': 390, 'iw': 390, 'cards': [{'l': 16, 'r': 191, 'w': 175, 'nameR': 92, 'editL': 143, 'editW': 44, 'editH': 44}, {'l': 199, 'r': 374, 'w': 175, 'nameR': 275, 'editL': 326, 'editW': 44,
+PASS D.light 390x844: 콘솔/페이지 오류 0
+PASS D.light 412x915 v133-06-custom-voices-412x915.png: 내 목소리 카드 2장·선택 1 · 가로 넘침 0 · 이름↔✏️ 겹침 0 · ✏️ 44px · 추가 버튼 60px+ · 탭 5개 — {'sw': 412, 'bsw': 412, 'iw': 412, 'cards': [{'l': 16, 'r': 202, 'w': 186, 'nameR': 92, 'editL': 154, 'editW': 44, 'editH': 44}, {'l': 210, 'r': 396, 'w': 186, 'nameR': 286, 'editL': 348, 'editW': 44,
+PASS D.light 412x915: 콘솔/페이지 오류 0
+PASS D.light 320x568 v133-07-custom-voices-320.png: 내 목소리 카드 2장·선택 1 · 가로 넘침 0 · 이름↔✏️ 겹침 0 · ✏️ 44px · 추가 버튼 60px+ · 탭 5개 — {'sw': 320, 'bsw': 320, 'iw': 320, 'cards': [{'l': 16, 'r': 157, 'w': 141, 'nameR': 90, 'editL': 109, 'editW': 44, 'editH': 44}, {'l': 163, 'r': 304, 'w': 141, 'nameR': 237, 'editL': 256, 'editW': 44,
+PASS D.light 320x568: 콘솔/페이지 오류 0
+PASS D.dark 390x844 v133-03-custom-voices-dark-390.png: 내 목소리 카드 2장·선택 1 · 가로 넘침 0 · 이름↔✏️ 겹침 0 · ✏️ 44px · 추가 버튼 60px+ · 탭 5개 — {'sw': 390, 'bsw': 390, 'iw': 390, 'cards': [{'l': 16, 'r': 191, 'w': 175, 'nameR': 92, 'editL': 143, 'editW': 44, 'editH': 44}, {'l': 199, 'r': 374, 'w': 175, 'nameR': 275, 'editL': 326, 'editW': 44,
+PASS D.dark 390x844: 콘솔/페이지 오류 0
+
+
+== 63/63 PASS · console errors 0 ==
