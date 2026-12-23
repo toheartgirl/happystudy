@@ -107,17 +107,75 @@
 
   var K = {
     ui: 'hb:ui:v1', settings: 'hb:settings:v1', timer: 'hb:timer:v1', custom: 'hb:customphrases:v1',
-    recs: 'hb:recs:v1', fam: 'hb:fam:v1',
+    recs: 'hb:recs:v1', fam: 'hb:fam:v1', sets: 'hb:sets:v1', weekday: 'hb:rules:weekday:v1', dateRules: 'hb:rules:date:v1',
     sched: function (mode) { return 'hb:sched:v1:' + mode; },
     log: function (mode, date) { return 'hb:log:v1:' + mode + ':' + date; },
     fired: function (mode, date) { return 'hb:fired:v1:' + mode + ':' + date; }
   };
 
+  /* ═════════ v8: 일과 세트 목록(기본 4 + 사용자 세트) · 요일/날짜 규칙 ═════════
+     기존 기본 세트(homeschool·vacation·semester·weekend)의 id·저장 키(hb:sched:v1:<id>)·일과는 그대로다.
+     커스텀 세트도 같은 저장 키를 쓰고, 목록은 hb:sets:v1 에 둔다. */
+  function cloneSet(s) { return { id: s.id, name: s.name, emoji: s.emoji, builtin: !!s.builtin }; }
+  function builtinSets() { return MODES.map(function (m) { return { id: m.id, name: m.name, emoji: m.emoji, builtin: true }; }); }
+  function sanitizeSets(arr) {
+    var out = [], seen = {};
+    (arr || []).forEach(function (s) {
+      if (!s || typeof s !== 'object') return;
+      var id = String(s.id || '').trim();
+      if (!id || seen[id]) return;
+      var name = String(s.name || '').trim().slice(0, 24) || '이름 없는 세트';
+      var emoji = String(s.emoji || '🗂️').trim().slice(0, 4) || '🗂️';
+      seen[id] = 1;
+      out.push({ id: id, name: name, emoji: emoji, builtin: !!s.builtin });
+    });
+    return out;
+  }
+  function loadSets() {
+    var saved = store.get(K.sets, null);
+    if (saved && Array.isArray(saved.sets)) {
+      var ss = sanitizeSets(saved.sets);
+      if (ss.length) return ss;
+    }
+    return builtinSets();
+  }
+  var SETS = loadSets();
+  function syncModes() {
+    MODES.length = 0;
+    Object.keys(MODE_MAP).forEach(function (k) { delete MODE_MAP[k]; });
+    SETS.forEach(function (s) {
+      var m = { id: s.id, name: s.name, emoji: s.emoji, builtin: !!s.builtin };
+      MODES.push(m);
+      MODE_MAP[s.id] = m;
+    });
+  }
+  syncModes();
+  function getSets() { return SETS.map(cloneSet); }
+  function setById(id) { for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i]; return null; }
+  function newSetId() { var id; do { id = 'set-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); } while (MODE_MAP[id]); return id; }
+  function getWeekdayRules() { var r = store.get(K.weekday, {}); return (r && typeof r === 'object' && !Array.isArray(r)) ? r : {}; }
+  function getDateRules() { var r = store.get(K.dateRules, {}); return (r && typeof r === 'object' && !Array.isArray(r)) ? r : {}; }
+  function ruleForDate(d) {
+    d = d || new Date();
+    var dr = getDateRules(), wr = getWeekdayRules();
+    var dk = dateKey(d), dw = String(d.getDay());
+    if (dr[dk] && setById(dr[dk])) return { setId: dr[dk], source: 'date', key: dk };
+    if (wr[dw] && setById(wr[dw])) return { setId: wr[dw], source: 'weekday', dow: d.getDay() };
+    return { setId: null, source: 'none' };
+  }
+  var WK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
+
   var UI = store.get(K.ui, { mode: 'homeschool', view: 'cards', standTheme: 'black' });
-  if (!MODE_MAP[UI.mode]) UI.mode = 'homeschool';
+  if (!MODE_MAP[UI.mode]) UI.mode = SETS.length ? SETS[0].id : 'homeschool';
   if (UI.view !== 'bar') UI.view = 'cards';
   if (UI.standTheme !== 'day') UI.standTheme = 'black';
-  var S = { tab: sget('hb:tab', 'schedule'), mode: UI.mode, view: UI.view, nagCat: 'auto', wakeWanted: false };
+  if (UI.timeFmt !== '12') UI.timeFmt = '24';  // 대기화면·상단 헤더 현재 시각: '24'(기본) 또는 '12'(오전·오후)
+  var S = { tab: sget('hb:tab', 'schedule'), mode: UI.mode, view: UI.view, nagCat: 'auto', wakeWanted: false, modeSource: 'manual' };
+  // 앱을 열 때: 특정 날짜 예약 > 요일별 배정 > 수동 선택 세트 순으로 오늘 세트를 정한다
+  (function ruleModeOnLoad() {
+    var rr = ruleForDate(new Date());
+    if (rr.setId) { S.mode = rr.setId; UI.mode = rr.setId; S.modeSource = rr.source; }
+  })();
   var settings = Object.assign({ tone: 'coach', ripple: true, autoAlarm: true }, store.get(K.settings, {}));
   if (!TONE_MAP[settings.tone]) settings.tone = 'coach';
   function saveSettings() { store.set(K.settings, settings); famSnapSoon(); }
@@ -130,7 +188,8 @@
     });
   }
   function defaultSched(mode) {
-    var d = MODE_DEFAULT[mode] || MODE_DEFAULT.homeschool;
+    var d = MODE_DEFAULT[mode];
+    if (!d) return [];  // 커스텀 세트: 새 세트는 빈 일과에서 시작한다
     return blocksFrom(d.blocks, (mode || 'homeschool') + '-def');
   }
   function getSched(mode) {
@@ -371,19 +430,57 @@
 
   /* ───────────────────────── 헤더 · 탭바 ───────────────────────── */
   function renderHeader() {
-    $('#dateChip').textContent = dateKo(new Date(), true);
-    $('#modeRow').innerHTML = MODES.map(function (m) {
-      var on = m.id === S.mode;
-      return '<button class="mode-btn' + (on ? ' active' : '') + '" data-mode="' + m.id + '" role="tab" aria-selected="' + on + '"><span class="me">' + m.emoji + '</span>' + m.name + '</button>';
+    var now = new Date();
+    var dc = $('#dateChip'); if (dc) dc.textContent = dateKo(now, true);
+    updateTopClock(now); updateTopTimer();
+  }
+  function ruleChipInfo(rr) {
+    var today = new Date();
+    var rset = rr.setId ? setById(rr.setId) : null;
+    // 규칙이 있는데 사용자가 다른 세트를 직접 골라 보고 있는 경우
+    if (rset && S.modeSource === 'manual' && S.mode !== rr.setId) return { cls: 'manual', text: '✋ 직접 선택', title: '오늘 규칙: ' + rset.emoji + ' ' + rset.name + ' — 눌러서 규칙으로 돌아가기' };
+    if (rr.source === 'date') return { cls: 'date', text: '📅 ' + (today.getMonth() + 1) + '/' + today.getDate() + ' 지정', title: '이 날짜 전용 예약 세트로 열었어요' };
+    if (rr.source === 'weekday') return { cls: '', text: '🗓 ' + WK_SHORT[today.getDay()] + '요일 자동', title: WK_SHORT[today.getDay()] + '요일에 배정한 세트로 열었어요' };
+    return { cls: 'manual', text: '✋ 직접 선택', title: rset ? ('오늘 규칙: ' + rset.emoji + ' ' + rset.name) : '요일·날짜 규칙 없음 — 세트를 직접 골라요' };
+  }
+  function setBarHTML() {
+    var rr = ruleForDate(new Date());
+    var chip = ruleChipInfo(rr);
+    var chips = SETS.map(function (s) {
+      var on = s.id === S.mode;
+      return '<button type="button" class="mode-btn' + (on ? ' active' : '') + '" data-mode="' + esc(s.id) + '" role="tab" aria-selected="' + on + '"><span class="me">' + esc(s.emoji) + '</span>' + esc(s.name) + '</button>';
     }).join('');
+    return '<div class="sched-head"><div class="sched-brand">' +
+      '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="4" width="17.6" height="16" rx="4.4" fill="#FFF7EC"/><rect x="6.4" y="7.2" width="11.2" height="2.8" rx="1.4" fill="#F0643C"/><rect x="6.4" y="11.1" width="8" height="2.8" rx="1.4" fill="#16957F"/><rect x="6.4" y="15" width="9.4" height="2.8" rx="1.4" fill="#7B61D6"/></svg></span>' +
+      '<b>하루 블록</b><small>초3 수학집중 홈스쿨링</small></div>' +
+      '<button type="button" class="rule-chip ' + chip.cls + '" id="ruleChip" title="' + esc(chip.title) + '" aria-label="' + esc(chip.title) + '">' + esc(chip.text) + '</button></div>' +
+      '<div class="set-scroll"><div class="mode-row" id="modeRow" role="tablist" aria-label="일과 세트">' + chips +
+      '<button type="button" class="set-gear" id="setManageBtn">⚙️ 세트 관리</button></div></div>';
+  }
+  function bindSetBar() {
     $$('#modeRow .mode-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { if (S.mode !== btn.dataset.mode) switchMode(btn.dataset.mode); });
     });
+    var gear = $('#setManageBtn'); if (gear) gear.addEventListener('click', function () { openSetsSheet('sets'); });
+    var rc = $('#ruleChip');
+    if (rc) rc.addEventListener('click', function () {
+      var rr = ruleForDate(new Date());
+      if (rr.setId && S.modeSource === 'manual' && S.mode !== rr.setId) { switchMode(rr.setId); return; }
+      openSetsSheet(rr.source === 'date' ? 'date' : (rr.source === 'weekday' ? 'weekday' : 'sets'));
+    });
   }
   function switchMode(mode) {
+    if (!MODE_MAP[mode]) return;
+    var rr = ruleForDate(new Date());
     S.mode = mode; saveUI();
+    S.modeSource = (rr.setId && rr.setId === mode) ? rr.source : 'manual';
+    pendingCenter = 'auto';
     renderHeader(); renderTab();
-    toast(MODE_MAP[mode].emoji + ' ' + MODE_MAP[mode].name + ' 일과로 바꿨어요', null, null, 2400);
+    var base = MODE_MAP[mode].emoji + ' ' + MODE_MAP[mode].name + ' 일과로 바꿨어요';
+    if (S.modeSource === 'manual' && rr.setId && rr.setId !== mode) {
+      var rs = setById(rr.setId);
+      toast(base + ' · 직접 선택(오늘 규칙은 ' + rs.emoji + ' ' + rs.name + ')', null, null, 2800);
+    } else toast(base, null, null, 2400);
     famSnapSoon();
   }
   var TABS = [
@@ -406,11 +503,13 @@
   }
   function switchTab(tab) {
     S.tab = tab; sset('hb:tab', tab);
+    if (tab === 'schedule' && S.view === 'cards') pendingCenter = 'auto';
     document.body.classList.toggle('stand-black', tab === 'stand' && UI.standTheme === 'black');
     renderTab();
     window.scrollTo(0, 0);
     if (tab === 'schedule' && S.view === 'bar') setTimeout(initBarScroll, 30);
     if (tab === 'stand') tryWakeLockIfWanted();
+    updateJumpBtn();
     navSync();
   }
   function renderTab() {
@@ -458,7 +557,7 @@
 
     panel.innerHTML =
       '<div class="sched-wrap">' +
-        '<div class="hero" id="heroCard" role="button" tabindex="0" aria-label="지금 할 일 — 타이머 열기"></div>' +
+        setBarHTML() +
         '<section class="card mathcard" id="mathCard">' +
           '<div class="math-top">' +
             '<div class="math-title"><span class="math-ico">📐</span><div><div class="math-label">오늘 수학 집중</div><div class="math-total-line"><div class="math-total" id="mathTotal">' + (mathTotal ? fmtDur(mathTotal) : '0분') + '</div>' + (mathBlocks.length ? '<span class="math-count-pill" id="mathCountPill">' + mathDone + ' / ' + mathBlocks.length + ' 블록 완료</span>' : '') + '</div></div></div>' +
@@ -479,18 +578,86 @@
       '</div>';
 
     bindSchedule();
-    updateHero();
+    bindSetBar();
     updateUndoBtn();
     if (S.view === 'bar') setTimeout(initBarScroll, 20);
+    afterScheduleRender();
+  }
+
+  /* ---------- v8: 중앙 스포트라이트동 스크롤 ---------- */
+  var pendingCenter = '';
+  var lastSpotKey = null;
+  function spotKeyOf(sched, nm) {
+    var ids = [];
+    for (var i = 0; i < sched.length; i++) if (coversNow(sched[i], nm)) ids.push(sched[i].id);
+    if (!ids.length) {
+      var info = currentInfo(sched, nm);
+      if (info.block && info.index != null && (info.state === 'gap' || info.state === 'before')) ids.push('next:' + sched[info.index].id);
+    }
+    return S.mode + '|' + ids.join(',');
+  }
+  function centerSpotlight(behavior) {
+    if (S.tab !== 'schedule' || S.view !== 'cards') return false;
+    var card = document.querySelector('#schedBody .block-card.is-spotlight');
+    if (!card) return false;
+    var head = $('#appHeader'), tabbar = $('#tabbar');
+    var hh = head ? head.getBoundingClientRect().height : 0;
+    var th = tabbar ? tabbar.getBoundingClientRect().height : 64;
+    var r = card.getBoundingClientRect();
+    var centerY = hh + Math.max(0, window.innerHeight - th - hh) / 2;
+    var targetY = window.scrollY + r.top + r.height / 2 - centerY;
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.max(0, Math.min(maxY, targetY));
+    window.scrollTo({ top: Math.round(targetY), behavior: behavior || 'auto' });
+    return true;
+  }
+  function updateJumpBtn() {
+    var btn = $('#nowJump'); if (!btn) return;
+    if (S.tab !== 'schedule' || S.view !== 'cards') { btn.classList.remove('show'); return; }
+    var card = document.querySelector('#schedBody .block-card.is-spotlight');
+    if (!card) { btn.classList.remove('show'); return; }
+    var head = $('#appHeader'), tabbar = $('#tabbar');
+    var hh = head ? head.getBoundingClientRect().height : 0;
+    var th = tabbar ? tabbar.getBoundingClientRect().height : 64;
+    var centerY = hh + Math.max(0, window.innerHeight - th - hh) / 2;
+    var r = card.getBoundingClientRect();
+    var dist = Math.abs((r.top + r.height / 2) - centerY);
+    btn.classList.toggle('show', dist > Math.max(120, window.innerHeight * 0.2));
+  }
+  function afterScheduleRender() {
+    if (S.view !== 'cards') { lastSpotKey = null; updateJumpBtn(); return; }
+    var sched = getSched(S.mode);
+    var key = spotKeyOf(sched, nowMins());
+    var pref = pendingCenter; pendingCenter = '';
+    var prevY = window.scrollY;
+    if (pref) {
+      lastSpotKey = key;
+      requestAnimationFrame(function () { centerSpotlight(pref); updateJumpBtn(); });
+    } else if (key !== lastSpotKey) {
+      lastSpotKey = key;
+      requestAnimationFrame(function () { centerSpotlight('smooth'); updateJumpBtn(); });
+    } else {
+      // 같은 현재 블록이면 보던 스크롤 위치를 유지한다(편집·체크 직후 방해 금지)
+      requestAnimationFrame(function () { window.scrollTo(0, prevY); updateJumpBtn(); });
+    }
   }
 
   function cardsHTML(sched, log) {
     if (!sched.length) return '<div class="empty card"><div class="empty-emoji">🧩</div><b>아직 블록이 없어요</b><p>‘추천 일과’를 불러오거나 ‘＋ 블록 추가’로 시작해 보세요.</p></div>';
     var nm = nowMins();
+    var info = currentInfo(sched, nm);
+    var activeIds = {}, firstActive = -1;
+    for (var a = 0; a < sched.length; a++) {
+      if (coversNow(sched[a], nm)) { activeIds[sched[a].id] = 1; if (firstActive < 0) firstActive = a; }
+    }
+    var focusIdx = firstActive, upcoming = false;
+    if (focusIdx < 0 && info.block && info.index != null && (info.state === 'gap' || info.state === 'before')) { focusIdx = info.index; upcoming = true; }
     var html = '', runEnd = 0;
     for (var i = 0; i < sched.length; i++) {
-      var b = sched[i], tg = tagOf(b.tag), done = log[b.id], active = coversNow(b, nm);
-      var prog = active ? Math.round(blockProgress(b, nm).elapsed / Math.max(1, b.dur) * 100) : 0;
+      var b = sched[i], tg = tagOf(b.tag), done = log[b.id], active = !!activeIds[b.id];
+      var isFocus = (i === focusIdx);
+      var bp = active ? blockProgress(b, nm) : null;
+      var prog = active ? Math.round(bp.elapsed / Math.max(1, b.dur) * 100) : 0;
       if (i > 0) {
         // 겹쳐 진행하는 블록이 있으면 앞선 블록들 중 가장 늦게 끝나는 시각을 기준으로 빈 구간을 잰다
         var gap = b.start - runEnd;
@@ -498,11 +665,20 @@
       }
       if (blockEnd(b) > runEnd) runEnd = blockEnd(b);
       var linkObj = b.link ? linkInfo(b.link) : null;
-      html += '<article class="block-card' + (done ? ' done' : '') + (active ? ' now' : '') + '" data-id="' + esc(b.id) + '" style="--tc:' + tg.color + '">' +
+      var cls = 'block-card' + (done ? ' done' : '') + (active ? ' now' : '') + (isFocus ? ' is-spotlight' : '') + (isFocus && !active ? ' is-upcoming' : '');
+      if (firstActive >= 0 && i === firstActive - 1) cls += ' is-prev';
+      if (firstActive >= 0 && i === firstActive + 1 && !active) cls += ' is-next';
+      var spotMeta = '';
+      if (isFocus && active) {
+        spotMeta = '<div class="spot-meta"><b class="spot-remain">' + fmtDur(Math.max(1, Math.ceil(bp.remaining))) + ' 남음</b><span class="spot-pct">' + prog + '% 진행</span></div>';
+      } else if (isFocus && upcoming) {
+        spotMeta = '<div class="spot-meta"><b>' + (info.until != null ? fmtDur(info.until) + ' 뒤 시작' : '다음 일정') + '</b><span class="spot-pct">' + fmtHM(b.start) + ' 시작</span></div>';
+      }
+      html += '<article class="' + cls + '" data-id="' + esc(b.id) + '" style="--tc:' + tg.color + '">' +
         '<button class="check-btn" data-act="check" aria-label="' + (done ? '완료 취소' : '완료 체크') + '" aria-pressed="' + (!!done) + '">' + ICO.check + '</button>' +
         '<div class="card-main" data-act="edit" role="button" tabindex="0">' +
           '<div class="card-top"><span class="card-time">' + fmtHM(b.start) + ' – ' + fmtEnd(blockEnd(b)) + (blockEnd(b) >= 1440 ? '⁺¹' : '') + ' <em>' + fmtDur(b.dur) + '</em></span>' +
-            '<span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' + (active ? '<span class="now-pill">지금</span>' : '') + '</div>' +
+            '<span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' + (active ? '<span class="now-pill">지금</span>' : (isFocus && upcoming ? '<span class="now-pill">다음</span>' : '')) + '</div>' +
           '<h3 class="card-title">' + esc(b.title) + '</h3>' +
           (b.memo ? '<p class="card-memo">' + esc(b.memo) + '</p>' : '') +
           '<div class="card-foot">' +
@@ -510,8 +686,9 @@
             (done ? '<button class="rate-chip" data-act="rate" aria-label="별점 바꾸기">' + (done.stars ? '<span class="st">' + starsTxt(done.stars) + '</span> ' + STICKERS[done.stars - 1] : '⭐ 별점 남기기 ›') + '</button>'
                   : '') +
           '</div>' +
+          spotMeta +
         '</div>' +
-        '<button class="drag-handle" data-act="drag" aria-label="순서 바꾸기 손잡이 — 위아래로 끌어요"><span>⠿</span></button>' +
+        '<button class="drag-handle card-move-grip" data-act="drag" aria-label="순서 바꾸기 손잡이 — 위아래로 끌어요"><i class="dots" aria-hidden="true">···</i><span class="grip-txt">이동</span></button>' +
         (active ? '<span class="card-prog" aria-hidden="true"><i style="width:' + prog + '%"></i></span>' : '') +
       '</article>';
     }
@@ -682,54 +859,68 @@
     window.scrollTo(0, Math.max(0, top));
   }
 
-  /* ---------- 히어로(지금 할 일) 갱신 ---------- */
-  function updateHero() {
-    var el = $('#heroCard'); if (!el) return;
-    var sched = getSched(S.mode); var now = new Date(); var nm = nowMins(now);
-    var info = currentInfo(sched, nm);
-    if (info.state === 'empty') {
-      el.style.setProperty('--tc', '#6C7B8A');
-      el.innerHTML = '<div class="hero-top"><span class="hero-kicker">오늘의 일정</span><span class="hero-clock">' + clockKo(now) + '</span></div><h2 class="hero-title">아직 블록이 없어요</h2><div class="hero-next"><span>‘🔥 추천 일과’로 오늘의 블록을 채워 볼까요?</span><span class="hero-go">타이머 열기 ›</span></div>';
-      return;
+  /* ---------- v8: 고정 헤더 시계·미니 타이머 · 스포트라이트 실시간 갱신 ---------- */
+  var TOP_RING_C = 2 * Math.PI * 15;
+  function clock12Parts(d) {
+    var h = d.getHours(), ap = h < 12 ? '오전' : '오후', hh = h % 12;
+    if (hh === 0) hh = 12;
+    return { ap: ap, hm: hh + ':' + pad(d.getMinutes()) };
+  }
+  function nowClockText(d) {
+    if (UI.timeFmt === '12') { var p = clock12Parts(d); return p.ap + ' ' + p.hm; }
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function updateTopClock(d) {
+    d = d || new Date();
+    var el = $('#nowClock'); if (!el) return;
+    el.textContent = nowClockText(d);
+    el.classList.toggle('fmt12', UI.timeFmt === '12');
+  }
+  function topTimerState() {
+    var sched = getSched(S.mode);
+    if (!sched.length) return { cls: 'ready', label: '세트 비어 있음', time: '--:--', frac: 0, color: '#6C7B8A' };
+    var ct = computeTimer();
+    if (!ct || !ct.block) return { cls: 'ready', label: '대기', time: '--:--', frac: 0, color: '#6C7B8A' };
+    var t = ct.t, rem = timerRemainSec(t), total = Math.max(1, t.total);
+    var info = currentInfo(sched, nowMins());
+    var tg = tagOf(ct.block.tag);
+    var col = tg ? tg.color : '#EE6A3A';
+    if (t.running) return { cls: 'running', label: '진행 중', time: fmtLeft(rem), frac: clamp(rem / total, 0, 1), color: col };
+    if (rem <= 0.5) return { cls: 'ended', label: '종료', time: '00:00', frac: 0, color: col };
+    if (rem < total - 0.5) return { cls: 'paused', label: '일시정지', time: fmtLeft(rem), frac: clamp(rem / total, 0, 1), color: col };
+    if (info.state === 'active' && ct.block.id === info.block.id) {
+      var mins = Math.max(1, Math.ceil(info.remaining));
+      return { cls: 'ready', label: '대기', time: fmtDur(mins) + ' 남음', frac: clamp(info.remaining / Math.max(1, ct.block.dur), 0, 1), color: col };
     }
-    var tc = '#EE6A3A', html = '', ringC = (2 * Math.PI * 26).toFixed(1);
-    if (info.state === 'active') {
-      var b = info.block, tg = tagOf(b.tag); tc = tg.color;
-      var pct = Math.round(info.elapsed / b.dur * 100);
-      var alsoTxt = (info.actives && info.actives.length > 1) ? ('함께 진행 → <b>' + info.actives.slice(1).map(function (x) { return esc(x.title); }).join(', ') + '</b> · ') : '';
-      var nextTxt = info.next ? ('다음 → <b>' + fmtHM(info.next.block.start) + ' ' + esc(info.next.block.title) + '</b>' + nextWhenTxt(info.next)) : '오늘의 마지막 블록이에요';
-      html = '<div class="hero-top"><span class="hero-kicker"><i class="pulse-dot"></i>지금 할 일</span><span class="hero-clock">' + clockKo(now) + '</span></div>' +
-        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span><span class="hero-title-txt">' + esc(b.title) + '</span></h2>' +
-        '<div class="hero-row"><div><div class="hero-time">' + fmtHM(b.start) + ' – ' + fmtEnd(blockEnd(b)) + (blockEnd(b) >= 1440 ? ' (다음 날)' : '') + ' · ' + fmtDur(b.dur) + '</div>' +
-        '<div class="hero-left">' + fmtDur(info.remaining) + ' <small>남았어요</small></div></div>' +
-        '<div class="hero-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="' + tg.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + ringC + '" stroke-dashoffset="' + (ringC * (1 - pct / 100)).toFixed(1) + '"/></svg><div class="ring-txt">' + pct + '%</div></div></div>' +
-        '<div class="hero-next"><span>' + alsoTxt + nextTxt + '</span><span class="hero-go">타이머 열기 ›</span></div>';
-    } else if (info.state === 'gap' || info.state === 'before') {
-      var nb = info.block, ntg = tagOf(nb.tag); tc = ntg.color;
-      html = '<div class="hero-top"><span class="hero-kicker"><i class="pulse-dot"></i>' + (info.state === 'gap' ? '☕ 여유 시간' : '🌅 오늘 일과 전') + '</span><span class="hero-clock">' + clockKo(now) + '</span></div>' +
-        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + ntg.color + '">' + ntg.emoji + ' ' + esc(nb.tag) + '</span><span class="hero-title-txt">' + esc(nb.title) + '</span></h2>' +
-        '<div class="hero-row"><div><div class="hero-time">' + fmtHM(nb.start) + ' – ' + fmtEnd(blockEnd(nb)) + ' · ' + fmtDur(nb.dur) + '</div>' +
-        '<div class="hero-left">' + fmtDur(info.until) + ' <small>' + (info.state === 'gap' ? '뒤에 시작해요' : '뒤에 시작해요') + '</small></div></div>' +
-        '<div class="hero-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="' + ntg.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + ringC + '" stroke-dashoffset="' + (ringC * 0.72).toFixed(1) + '"/></svg><div class="ring-txt">' + info.until + '분</div></div></div>' +
-        '<div class="hero-next"><span>' + esc(nb.memo || '잠깐 숨 고르고, 곧 시작해요!') + '</span><span class="hero-go">타이머 열기 ›</span></div>';
-    } else {
-      tc = '#6C7B8A';
-      var dw = (info.next && info.next.tomorrow) ? '내일' : '오늘';
-      html = '<div class="hero-top"><span class="hero-kicker">🌙 오늘 일과 끝</span><span class="hero-clock">' + clockKo(now) + '</span></div><h2 class="hero-title">오늘 하루 수고했어요!</h2>' +
-        '<div class="hero-next"><span>' + dw + ' <b>' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</b>으로 다시 만나요</span><span class="hero-go">타이머 열기 ›</span></div>';
-    }
-    el.style.setProperty('--tc', tc);
-    el.innerHTML = html;
+    return { cls: 'ready', label: '대기', time: fmtLeft(rem), frac: 1, color: col };
+  }
+  function updateTopTimer() {
+    var btn = $('#topTimerBtn'); if (!btn) return;
+    var st = topTimerState();
+    btn.classList.toggle('running', st.cls === 'running');
+    btn.classList.toggle('paused', st.cls === 'paused');
+    btn.style.setProperty('--tc', st.color);
+    var tt = $('#topTimerTime'); if (tt) tt.textContent = st.time;
+    var tl = $('#topTimerLabel'); if (tl) tl.textContent = st.label;
+    var ring = $('#topTimerRing');
+    if (ring) { ring.setAttribute('stroke-dasharray', TOP_RING_C.toFixed(1)); ring.setAttribute('stroke-dashoffset', (TOP_RING_C * (1 - clamp(st.frac, 0, 1))).toFixed(1)); }
+    btn.setAttribute('aria-label', '타이머 크게 보기 — ' + st.label + ' ' + st.time);
+  }
+  function updateSpotlightLive() {
+    var el = document.querySelector('#schedBody .block-card.is-spotlight.now'); if (!el) return;
+    var sched = getSched(S.mode), b = null;
+    for (var i = 0; i < sched.length; i++) if (sched[i].id === el.dataset.id) b = sched[i];
+    if (!b) return;
+    var nm = nowMins(); if (!coversNow(b, nm)) return;
+    var p = blockProgress(b, nm), pct = Math.round(p.elapsed / Math.max(1, b.dur) * 100);
+    var fill = el.querySelector('.card-prog i'); if (fill) fill.style.width = pct + '%';
+    var rt = el.querySelector('.spot-remain'); if (rt) rt.textContent = fmtDur(Math.max(1, Math.ceil(p.remaining))) + ' 남음';
+    var sp = el.querySelector('.spot-pct'); if (sp) sp.textContent = pct + '% 진행';
   }
 
   /* ---------- 일정 탭 이벤트 연결 ---------- */
   function bindSchedule() {
     var panel = $('#panel-schedule');
-    var hero = $('#heroCard');
-    if (hero) {
-      hero.addEventListener('click', function () { openTimerForCurrent(); });
-      hero.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTimerForCurrent(); } });
-    }
     var pb = $('#presetBtn'); if (pb) pb.addEventListener('click', function () { openPresetSheet('kid'); });
     var mb = $('#menuBtn'); if (mb) mb.addEventListener('click', openMenuSheet);
     var ab = $('#addBtn'); if (ab) ab.addEventListener('click', function () { openEditSheet({ mode: S.mode, blockId: null, ctx: 'kid' }); });
@@ -738,6 +929,7 @@
       btn.addEventListener('click', function () {
         if (S.view === btn.dataset.view) return;
         S.view = btn.dataset.view; saveUI();
+        if (S.view === 'cards') pendingCenter = 'auto';
         renderSchedule();
         if (S.view === 'bar') setTimeout(initBarScroll, 20);
         navSync();
@@ -2259,6 +2451,9 @@
     speak(line, toneId, null);
     showAlarmBanner({ emoji: '⏰', kicker: '타이머 종료 · ' + b.title, text: line });
     if (S.tab === 'timer' || S.tab === 'stand') renderTab();
+    var top = modalStack[modalStack.length - 1];
+    if (top && top.id === 'timerpop') refreshModal();
+    updateTopTimer();
   }
   function finishTimerAfterDone(b) {
     var t = getTimer();
@@ -2271,13 +2466,16 @@
       if (nx) saveTimer(newTimerOf(nx.block));
     }
     if (S.tab === 'timer') renderTimer();
+    var top = modalStack[modalStack.length - 1];
+    if (top && top.id === 'timerpop') refreshModal();
+    updateTopTimer();
   }
   function openTimerForCurrent() {
     var sched = getSched(S.mode); if (!sched.length) { switchTab('timer'); return; }
     var b = pickDefaultBlock(sched);
     var ct = computeTimer();
     if (ct && ct.block.id !== b.id && !ct.t.running) timerCmd('select', b.id);
-    switchTab('timer');
+    openTimerPopup();
   }
   function ttWedgePath(f) {
     var cx = 120, cy = 120, r = 104;
@@ -2296,17 +2494,11 @@
     }
     return s;
   }
-  function renderTimer() {
-    var panel = $('#panel-timer'); if (!panel) return;
+  function timerWidgetHTML(ct) {
     var sched = getSched(S.mode);
-    var ct = computeTimer();
-    if (!ct) {
-      panel.innerHTML = '<div class="empty card"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 탭에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
-      return;
-    }
     var t = ct.t, b = ct.block, tg = tagOf(b.tag);
     var rem = timerRemainSec(t), total = Math.max(1, t.total), f = rem / total;
-    panel.innerHTML = '<div class="timer-wrap">' +
+    return '<div class="timer-wrap">' +
       '<div class="pick-row" id="pickRow" aria-label="타이머로 할 블록 고르기">' + sched.map(function (x) {
         var g = tagOf(x.tag);
         return '<button class="pick-chip' + (x.id === b.id ? ' active' : '') + '" data-pick="' + esc(x.id) + '"><i style="background:' + g.color + '"></i>' + esc(x.title) + '</button>';
@@ -2334,37 +2526,64 @@
       '</div>' +
       '<div class="card next-guide" id="nextGuide" role="button" tabindex="0"></div>' +
     '</div>';
-    $$('#pickRow .pick-chip').forEach(function (btn) {
+  }
+  function bindTimerWidget(root) {
+    root = root || document;
+    var sched = getSched(S.mode);
+    $$('.pick-chip', root).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (btn.dataset.pick === b.id) return;
+        var ct = computeTimer(); if (!ct || btn.dataset.pick === ct.block.id) return;
         var nb = null; sched.forEach(function (x) { if (x.id === btn.dataset.pick) nb = x; });
-        timerCmd('select', btn.dataset.pick); renderTimer();
+        timerCmd('select', btn.dataset.pick);
+        refreshTimerViews();
         if (nb) toast('타이머를 옮겼어요 · ' + nb.title, null, null, 1800);
       });
     });
-    $('#timerStart').addEventListener('click', function () { timerCmd(t.running ? 'pause' : 'start', b.id); renderTimer(); });
-    $('#timerPlus').addEventListener('click', function () { timerCmd('plus5', b.id); renderTimer(); toast('＋5분! 시간을 늘렸어요', null, null, 1800); });
-    $('#timerReset').addEventListener('click', function () { timerCmd('reset', b.id); renderTimer(); toast('타이머를 처음부터 다시 시작해요', null, null, 1800); });
-    $('#timerDone').addEventListener('click', function () {
-      var log = getLog(S.mode);
+    var sb = root.querySelector('#timerStart');
+    if (sb) sb.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd(ct.t.running ? 'pause' : 'start', ct.block.id); refreshTimerViews(); });
+    var pl = root.querySelector('#timerPlus');
+    if (pl) pl.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd('plus5', ct.block.id); refreshTimerViews(); toast('＋5분! 시간을 늘렸어요', null, null, 1800); });
+    var rs = root.querySelector('#timerReset');
+    if (rs) rs.addEventListener('click', function () { var ct = computeTimer(); if (!ct) return; timerCmd('reset', ct.block.id); refreshTimerViews(); toast('타이머를 처음부터 다시 시작해요', null, null, 1800); });
+    var dn = root.querySelector('#timerDone');
+    if (dn) dn.addEventListener('click', function () {
+      var ct = computeTimer(); if (!ct) return;
+      var b = ct.block, log = getLog(S.mode);
       if (!log[b.id]) {
         log[b.id] = { stars: 0, at: Date.now() };
         if (!saveLog(S.mode, null, log)) { notifySaveFail('완료 기록을 저장하지'); return; }
       }
       openRatingSheet(b, true);
     });
-    updateTimerUI();
   }
-  function updateTimerUI() {
-    if (S.tab !== 'timer') return;
-    var ct = computeTimer(); if (!ct) return;
+  function refreshTimerViews() {
+    if (S.tab === 'timer') renderTimer();
+    var top = modalStack[modalStack.length - 1];
+    if (top && top.id === 'timerpop') refreshModal();
+    updateTopTimer();
+  }
+  function renderTimer() {
+    var panel = $('#panel-timer'); if (!panel) return;
+    var ct = computeTimer();
+    if (!ct) {
+      panel.innerHTML = '<div class="empty card"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 탭에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
+      updateTopTimer();
+      return;
+    }
+    panel.innerHTML = timerWidgetHTML(ct);
+    bindTimerWidget(panel);
+    updateTimerWidget(panel, ct);
+    updateTopTimer();
+  }
+  function updateTimerWidget(root, ct) {
+    if (!root || !ct) return;
     var t = ct.t, b = ct.block;
     var rem = timerRemainSec(t), total = Math.max(1, t.total);
-    var tt = $('#timerTime'); if (tt) { var ft = fmtLeft(rem); tt.textContent = ft; tt.classList.toggle('long', ft.length > 5); }
-    var wedge = $('#ttWedge'); if (wedge) wedge.setAttribute('d', ttWedgePath(rem / total));
-    var st = $('#timerState'); if (st) st.textContent = t.running ? '집중하는 중…' : (rem <= 0 ? '시간 종료!' : (rem < total - 0.5 ? '일시정지됨' : '준비됐어요'));
-    var sb = $('#timerStart'); if (sb) sb.innerHTML = t.running ? '⏸ 일시정지' : '▶ 시작';
-    var ng = $('#nextGuide');
+    var tt = root.querySelector('#timerTime'); if (tt) { var ft = fmtLeft(rem); tt.textContent = ft; tt.classList.toggle('long', ft.length > 5); }
+    var wedge = root.querySelector('#ttWedge'); if (wedge) wedge.setAttribute('d', ttWedgePath(rem / total));
+    var st = root.querySelector('#timerState'); if (st) st.textContent = t.running ? '집중하는 중…' : (rem <= 0 ? '시간 종료!' : (rem < total - 0.5 ? '일시정지됨' : '준비됐어요'));
+    var sb = root.querySelector('#timerStart'); if (sb) sb.innerHTML = t.running ? '⏸ 일시정지' : '▶ 시작';
+    var ng = root.querySelector('#nextGuide');
     if (ng) {
       var sched = getSched(S.mode), idx = -1;
       for (var i = 0; i < sched.length; i++) if (sched[i].id === b.id) idx = i;
@@ -2377,9 +2596,30 @@
         var rel = nxInfo.tomorrow ? ('내일 ' + fmtHM(nx.start) + '에 시작해요')
           : (nx.start > nm ? (fmtDur(nx.start - nm) + ' 뒤 시작해요') : '이 블록 다음 일정이에요');
         ng.innerHTML = '<div class="ng-ico" style="--tc:' + ntg.color + '">' + ntg.emoji + '</div><div class="ng-main"><small>다음 블록</small><b>' + fmtHM(nx.start) + ' ' + esc(nx.title) + '</b><span>' + fmtDur(nx.dur) + ' · ' + rel + '</span></div><span class="ng-arrow">›</span>';
-        ng.onclick = function () { timerCmd('select', nx.id); renderTimer(); toast('타이머를 옮겼어요 · ' + nx.title, null, null, 1800); };
+        ng.onclick = function () { timerCmd('select', nx.id); refreshTimerViews(); toast('타이머를 옮겼어요 · ' + nx.title, null, null, 1800); };
       } else { ng.innerHTML = '<div class="ng-main"><small>다음 블록</small><b>오늘 일정은 여기까지예요</b></div>'; ng.onclick = null; }
     }
+  }
+  function updateTimerUI() {
+    var ct = computeTimer(); if (!ct) return;
+    if (S.tab === 'timer') { var p = $('#panel-timer'); if (p) updateTimerWidget(p, ct); }
+    var pop = document.querySelector('#modalRoot .timer-pop'); if (pop) updateTimerWidget(pop, ct);
+  }
+  /* v8: 고정 헤더 타이머 버튼 → 큰 타이머 팝업(하단 타이머 탭과 상태를 그대로 공유) */
+  function openTimerPopup() {
+    if (isModalOpen('timerpop')) return;
+    pushModal({
+      id: 'timerpop',
+      cls: 'timer-pop',
+      html: function () {
+        var ct = computeTimer();
+        var head = '<div class="timer-pop-head"><span class="timer-pop-title">⏱ 타이머</span><button type="button" class="timer-pop-close" data-mclose="1" aria-label="타이머 닫기">✕</button></div>';
+        if (!ct) return head + '<div class="empty"><div class="empty-emoji">⏱️</div><b>타이머로 집중할 블록이 없어요</b><p>일정 화면에서 ‘추천 일과’를 불러오거나 블록을 먼저 만들어 주세요.</p></div>';
+        return head + timerWidgetHTML(ct);
+      },
+      bind: function (root) { bindTimerWidget(root); var ct = computeTimer(); if (ct) updateTimerWidget(root, ct); }
+    });
+    updateTopTimer();
   }
 
   /* ══════════════════════════ 엄마 대신 잔소리 ══════════════════════════ */
@@ -2724,9 +2964,16 @@
     if (sv.viewMode && MODE_MAP[sv.viewMode]) FAM.viewMode = sv.viewMode;
   })();
   function saveFam() { store.set(K.fam, { role: FAM.role, preview: FAM.preview, viewMode: FAM.viewMode }); }
+  function adoptRemoteSets(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function (s) {
+      if (!s || !s.id) return;
+      if (!MODE_MAP[s.id]) MODE_MAP[s.id] = { id: String(s.id), name: String(s.name || '세트'), emoji: String(s.emoji || '🗂️') };
+    });
+  }
   function buildSnap() {
     var scheds = {}; MODES.forEach(function (m) { scheds[m.id] = getSched(m.id); });
-    return { t: 'snap', v: 1, now: Date.now(), today: dateKey(), activeMode: S.mode, scheds: scheds, log: getLog(S.mode), timer: getTimer(), settings: { tone: settings.tone } };
+    return { t: 'snap', v: 1, now: Date.now(), today: dateKey(), activeMode: S.mode, scheds: scheds, log: getLog(S.mode), timer: getTimer(), settings: { tone: settings.tone }, sets: SETS.map(cloneSet) };
   }
   function famResetPeer() {
     clearTimeout(FAM.joinTimer);
@@ -2900,6 +3147,7 @@
       return;
     }
     if (msg.t === 'snap' && msg.scheds) {
+      adoptRemoteSets(msg.sets);
       FAM.mirror = msg;
       FAM.clockOffset = (msg.now || Date.now()) - Date.now();
       if (!FAM.viewMode || !MODE_MAP[FAM.viewMode]) FAM.viewMode = msg.activeMode || 'homeschool';
@@ -2909,7 +3157,7 @@
   }
   function snapSig(s) {
     var t = s.timer || {};
-    return JSON.stringify([s.activeMode, s.scheds, s.log, t.blockId, t.running, t.endAt, t.total, t.remaining, s.settings]);
+    return JSON.stringify([s.activeMode, s.scheds, s.log, t.blockId, t.running, t.endAt, t.total, t.remaining, s.settings, s.sets]);
   }
   function parentMirrorSig(s) { return s ? snapSig(s) : ''; }
 
@@ -3150,16 +3398,25 @@
   function wakeSupported() { return ('wakeLock' in navigator) && navigator.wakeLock && typeof navigator.wakeLock.request === 'function'; }
   function updateWakeBtn() {
     var btn = $('#standWakeBtn');
-    if (!wakeSupported()) { if (btn) btn.textContent = '🔆 화면 유지 미지원'; }
-    else if (wakeLockObj) { if (btn) btn.textContent = '🔆 화면 켜짐 유지 중 ✓'; }
-    else if (S.wakeWanted === 'denied') { if (btn) btn.textContent = '🔆 권한 거부됨 · 다시 시도'; }
-    else { if (btn) btn.textContent = '🔆 화면 켜짐 유지'; }
-    if (btn) btn.classList.toggle('on', !!wakeLockObj);
+    var sup = wakeSupported();
+    if (btn) {
+      if (!sup) {
+        // v8: 화면 유지(Screen Wake Lock)를 지원하지 않는 환경(피클 미니앱 WebView 등)에서는 버튼·안내를 모두 숨긴다
+        btn.style.display = 'none';
+        btn.textContent = '';
+      } else {
+        btn.style.display = '';
+        if (wakeLockObj) btn.textContent = '🔆 화면 켜짐 유지 중 ✓';
+        else if (S.wakeWanted === 'denied') btn.textContent = '🔆 권한 거부됨 · 다시 시도';
+        else btn.textContent = '🔆 화면 켜짐 유지';
+        btn.classList.toggle('on', !!wakeLockObj);
+      }
+    }
     var f = $('#standFoot');
     if (f) {
       var base = UI.standTheme === 'black' ? '저전력 검정' : '밝은 낮';
-      var msg = wakeLockObj ? '화면 켜짐 유지 중' : (wakeSupported() ? '화면 유지 버튼으로 꺼짐 방지' : '화면 유지 미지원');
-      f.textContent = base + ' · ' + msg + ' · 1분마다 1~3px 번인 방지';
+      var msg = sup ? (wakeLockObj ? '화면 켜짐 유지 중' : '화면 유지 버튼으로 꺼짐 방지') : '';
+      f.textContent = base + (msg ? ' · ' + msg : '') + ' · 1분마다 1~3px 번인 방지';
     }
   }
   function toggleWakeLock() {
@@ -3195,14 +3452,21 @@
   function renderStand() {
     var panel = $('#panel-stand'); if (!panel) return;
     var theme = UI.standTheme;
+    var sup = wakeSupported();
     panel.innerHTML = '<div class="stand-wrap"><div class="stand" data-theme="' + theme + '" id="standRoot">' +
       '<div class="stand-shift" id="standShift">' +
-        '<div class="stand-top"><span class="stand-date" id="standDate"></span>' +
+        '<div class="stand-top"><span class="st-setb" id="standSetBadge"></span>' +
           '<div class="stand-topbtns"><button class="st-chip" id="standThemeBtn">' + (theme === 'black' ? '☀️ 밝은 낮' : '🌙 저전력 검정') + '</button>' +
-          '<button class="st-chip" id="standWakeBtn">🔆 화면 켜짐 유지</button></div></div>' +
-        '<div class="stand-clock" id="standClock">--:--</div>' +
-        '<div class="stand-ampm" id="standAmpm"></div>' +
+          (sup ? '<button class="st-chip" id="standWakeBtn">🔆 화면 켜짐 유지</button>' : '') + '</div></div>' +
+        '<div class="stand-date" id="standDate"></div>' +
+        '<div class="stand-clockrow"><div class="stand-clock" id="standClock">--:--</div>' +
+          '<button type="button" class="stand-tt" id="standTimerBtn" aria-label="타이머 크게 보기"><svg viewBox="0 0 120 120" aria-hidden="true">' +
+            '<circle class="st-tt-track" cx="60" cy="60" r="50"/><circle class="st-tt-fill" id="standTtRing" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="0"/>' +
+          '</svg><span class="st-tt-txt"><b id="standTtTime">--:--</b><small id="standTtLbl">남음</small></span></button></div>' +
+        '<div class="stand-subrow"><div class="stand-ampm" id="standAmpm"></div><button type="button" class="st-fmt" id="standTimeFmtBtn" aria-label="시간 표시 방식 바꾸기">' + (UI.timeFmt === '12' ? '오전·오후' : '24시') + '</button></div>' +
+        '<div class="stand-prev" id="standPrev"></div>' +
         '<div class="stand-now" id="standNow"></div>' +
+        '<div class="stand-nextrow stand-next" id="standNext"></div>' +
         '<div class="stand-ctrl"><button class="st-btn st-primary" id="stStart">▶ 시작</button><button class="st-btn" id="stPlus">＋5분</button><button class="st-btn st-done" id="stDone">✓ 완료!</button></div>' +
         '<div class="st-footnote" id="standFoot"></div>' +
       '</div></div></div>';
@@ -3211,9 +3475,17 @@
       document.body.classList.toggle('stand-black', S.tab === 'stand' && UI.standTheme === 'black');
       renderStand(); toast(UI.standTheme === 'black' ? '🌙 저전력 검정 테마' : '☀️ 밝은 낮 테마', null, null, 1600);
     });
-    $('#standWakeBtn').addEventListener('click', toggleWakeLock);
-    $('#stStart').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('toggle', b.id); updateStandUI(); });
-    $('#stPlus').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('plus5', b.id); updateStandUI(); });
+    var wb = $('#standWakeBtn'); if (wb) wb.addEventListener('click', toggleWakeLock);
+    var tfb = $('#standTimeFmtBtn');
+    if (tfb) tfb.addEventListener('click', function () {
+      UI.timeFmt = UI.timeFmt === '12' ? '24' : '12';
+      if (!store.set(K.ui, UI)) notifySaveFail('시간 표시 설정을 저장하지');
+      updateTopClock(); updateStandUI();
+      toast(UI.timeFmt === '12' ? '🕐 시간 표시: 오전·오후 (12시간)' : '🕐 시간 표시: 24시간', null, null, 1800);
+    });
+    var tmb = $('#standTimerBtn'); if (tmb) tmb.addEventListener('click', function () { openTimerPopup(); });
+    $('#stStart').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('toggle', b.id); updateStandUI(); updateTopTimer(); });
+    $('#stPlus').addEventListener('click', function () { var b = activeOrNextBlock(); if (!b) return; timerCmd('plus5', b.id); updateStandUI(); updateTopTimer(); });
     $('#stDone').addEventListener('click', function () {
       var sched = getSched(S.mode), nm = nowMins(), i = activeIndex(sched, nm);
       if (i < 0) { toast('지금 진행 중인 블록이 없어요', null, null, 1800); return; }
@@ -3229,21 +3501,60 @@
     if (i >= 0) return sched[i];
     return pickDefaultBlock(sched, nm);
   }
+  var STAND_TT_C = 2 * Math.PI * 50;
+  function updateStandTimer(sched, info, ct) {
+    var ring = $('#standTtRing'), tt = $('#standTtTime'), lb = $('#standTtLbl'), btn = $('#standTimerBtn');
+    if (!ring || !tt) return;
+    var timeTxt = '--:--', lblTxt = '타이머', frac = 0, col = '';
+    if (sched.length && ct && ct.block) {
+      var t = ct.t, rem = timerRemainSec(t), total = Math.max(1, t.total);
+      col = tagOf(ct.block.tag).color;
+      if (t.running) { timeTxt = fmtLeft(rem); lblTxt = '남음'; frac = clamp(rem / total, 0, 1); }
+      else if (rem <= 0.5) { timeTxt = '00:00'; lblTxt = '종료'; frac = 0; }
+      else if (rem < total - 0.5) { timeTxt = fmtLeft(rem); lblTxt = '일시정지'; frac = clamp(rem / total, 0, 1); }
+      else if (info.state === 'active' && ct.block.id === info.block.id && !(t.extra > 0)) {
+        timeTxt = Math.max(1, Math.ceil(info.remaining)) + '분'; lblTxt = '남음'; frac = clamp(info.remaining / Math.max(1, ct.block.dur), 0, 1);
+      } else { timeTxt = fmtLeft(rem); lblTxt = '대기'; frac = 1; }
+    }
+    tt.textContent = timeTxt; if (lb) lb.textContent = lblTxt;
+    if (btn) { btn.style.setProperty('--tc', col || 'var(--st-accent)'); btn.setAttribute('aria-label', '타이머 크게 보기 — ' + timeTxt + ' ' + lblTxt); }
+    ring.setAttribute('stroke-dasharray', STAND_TT_C.toFixed(1));
+    ring.setAttribute('stroke-dashoffset', (STAND_TT_C * (1 - clamp(frac, 0, 1))).toFixed(1));
+  }
   function updateStandUI() {
     if (S.tab !== 'stand') return;
     var now = new Date(), nm = nowMins(now), hh = now.getHours();
     var dc = $('#standDate'); if (dc) dc.textContent = dateKo(now);
-    var ck = $('#standClock'); if (ck) ck.innerHTML = pad(hh) + ':' + pad(now.getMinutes()) + '<span class="sec">:' + pad(now.getSeconds()) + '</span>';
-    var ap = $('#standAmpm'); if (ap) ap.textContent = (hh < 12 ? '오전' : '오후') + ' · ' + (now.getHours() % 12 || 12) + '시 ' + now.getMinutes() + '분';
+    var ck = $('#standClock'); var amp = $('#standAmpm');
+    if (ck) {
+      if (UI.timeFmt === '12') {
+        var cp = clock12Parts(now);
+        ck.className = 'stand-clock fmt12';
+        ck.innerHTML = '<span class="ampm">' + cp.ap + '</span>' + cp.hm + '<span class="sec">:' + pad(now.getSeconds()) + '</span>';
+        if (amp) amp.textContent = pad(hh) + ':' + pad(now.getMinutes());
+      } else {
+        ck.className = 'stand-clock';
+        ck.innerHTML = pad(hh) + ':' + pad(now.getMinutes()) + '<span class="sec">:' + pad(now.getSeconds()) + '</span>';
+        if (amp) amp.textContent = (hh < 12 ? '오전' : '오후') + ' ' + (hh % 12 || 12) + '시 ' + now.getMinutes() + '분';
+      }
+    }
+    var tfb = $('#standTimeFmtBtn'); if (tfb) { tfb.textContent = UI.timeFmt === '12' ? '오전·오후' : '24시'; tfb.setAttribute('aria-label', '시간 표시 방식 바꾸기 — 지금 ' + (UI.timeFmt === '12' ? '오전·오후 12시간' : '24시간')); }
+    var sbSet = $('#standSetBadge');
+    if (sbSet) { var curSet = setById(S.mode); sbSet.textContent = curSet ? (curSet.emoji + ' ' + curSet.name) : ''; }
     var sched = getSched(S.mode);
     var box = $('#standNow'); if (!box) return;
+    var prevEl = $('#standPrev'), nextEl = $('#standNext');
     var ct = computeTimer();
     var info = currentInfo(sched, nm);
-    var b = info.state === 'active' ? info.block : (info.block || null);
-    var tActive = false, remSec = 0, totalSec = 1, pct = 0, label = '', title = '', tline = '', nextLine = '';
+    var tActive = false, remSec = 0, totalSec = 1, pct = 0, label = '', title = '', tline = '';
+    var prevBlock = null, nextBlock = null, nextWhen = '', alsoTxt = '';
     if (!sched.length) {
       box.innerHTML = '<div class="stand-empty">아직 블록이 없어요<br><small>일정 탭에서 추천 일과를 불러와 주세요</small></div>';
-      var sb0 = $('#stStart'); if (sb0) sb0.textContent = '▶ 시작'; return;
+      if (prevEl) prevEl.innerHTML = ''; if (nextEl) nextEl.innerHTML = '';
+      var sb0 = $('#stStart'); if (sb0) sb0.textContent = '▶ 시작';
+      updateStandTimer(sched, info, ct);
+      updateWakeBtn();
+      return;
     }
     if (info.state === 'active') {
       var tg = tagOf(info.block.tag);
@@ -3252,69 +3563,130 @@
       var usedTimer = ct && ct.t.blockId === info.block.id && (ct.t.running || ct.t.remaining < ct.t.total - 0.5 || (ct.t.total > info.block.dur * 60));
       if (usedTimer) { tActive = true; remSec = timerRemainSec(ct.t); totalSec = Math.max(1, ct.t.total); pct = Math.round((1 - remSec / totalSec) * 100); label = '⏱ 타이머 · ' + tg.emoji + ' ' + tg.name; }
       else { remSec = info.remaining * 60; totalSec = Math.max(1, info.block.dur * 60); pct = Math.round(info.elapsed / info.block.dur * 100); }
-      var tc = tg.color; box.style.setProperty('--tc', tc);
-      var nx = info.next;
-      var standAlso = (info.actives && info.actives.length > 1) ? ('함께 진행 → <b>' + info.actives.slice(1).map(function (x) { return esc(x.title); }).join(', ') + '</b> · ') : '';
-      nextLine = standAlso + (nx ? ('다음 → <b>' + fmtHM(nx.block.start) + ' ' + esc(nx.block.title) + '</b>' + nextWhenTxt(nx)) : '오늘의 마지막 블록이에요');
+      box.style.setProperty('--tc', tg.color);
+      if (info.index > 0) prevBlock = sched[info.index - 1];
+      if (info.next) { nextBlock = info.next.block; nextWhen = nextWhenTxt(info.next); }
+      if (info.actives && info.actives.length > 1) alsoTxt = info.actives.slice(1).map(function (x) { return esc(x.title); }).join(', ');
       box.innerHTML = '<div class="stand-nowtag"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + esc(label) + '</span></div>' +
         '<h2 class="stand-title">' + esc(title) + '</h2>' +
         '<div class="stand-time">' + tline + '</div>' +
         '<div class="stand-prog"><div class="stand-bar"><i id="standBarFill" style="width:' + pct + '%"></i></div>' +
-        '<div class="stand-remainrow"><div class="stand-remain" id="standRemain">' + fmtLeftKo(remSec) + '<small>남았어요</small></div><div class="stand-pct">' + pct + '%</div></div></div>' +
-        '<div class="stand-next">' + nextLine + '</div>';
+        '<div class="stand-remainrow"><div class="stand-remain" id="standRemain">' + fmtLeftKo(remSec) + '<small>남았어요</small></div><div class="stand-pct">' + pct + '%</div></div></div>';
     } else if (info.state === 'gap' || info.state === 'before') {
       var ntb = info.block, ntg = tagOf(ntb.tag);
       box.style.setProperty('--tc', ntg.color);
       var untilSec = info.until * 60;
       var p2 = Math.round((1 - clamp(info.until / 30, 0, 1)) * 100);
+      if (info.index > 0) prevBlock = sched[info.index - 1];
+      var nx2 = nextOf(sched, info.index, nm);
+      if (nx2) { nextBlock = nx2.block; nextWhen = nextWhenTxt(nx2); }
       box.innerHTML = '<div class="stand-nowtag"><span class="chip tag-chip" style="--tc:' + ntg.color + '">' + (info.state === 'gap' ? '☕ 여유 시간' : '🌅 오늘 일과 전') + ' · 다음 블록</span></div>' +
         '<h2 class="stand-title">' + esc(ntb.title) + '</h2>' +
         '<div class="stand-time">' + fmtHM(ntb.start) + ' – ' + fmtEnd(blockEnd(ntb)) + ' · ' + fmtDur(ntb.dur) + '</div>' +
         '<div class="stand-prog"><div class="stand-bar"><i id="standBarFill" style="width:' + p2 + '%"></i></div>' +
-        '<div class="stand-remainrow"><div class="stand-remain" id="standRemain">' + fmtLeftKo(untilSec) + '<small>뒤 시작해요</small></div><div class="stand-pct">' + info.until + '분</div></div></div>' +
-        '<div class="stand-next">' + esc(ntb.memo || '곧 시작해요!') + '</div>';
+        '<div class="stand-remainrow"><div class="stand-remain" id="standRemain">' + fmtLeftKo(untilSec) + '<small>뒤 시작해요</small></div><div class="stand-pct">' + info.until + '분</div></div></div>';
     } else {
       box.style.removeProperty('--tc');
       var dws = (info.next && info.next.tomorrow) ? '내일' : '오늘';
+      prevBlock = sched[sched.length - 1];
+      nextBlock = sched[0]; nextWhen = ' ' + dws;
       box.innerHTML = '<div class="stand-nowtag"><span class="chip">🌙 오늘 일과 끝</span></div><h2 class="stand-title">오늘 하루 수고했어요!</h2>' +
         '<div class="stand-time">' + dws + ' ' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</div>' +
-        '<div class="stand-next">' + (dws === '내일' ? '푹 쉬고 내일 다시 만나요' : '곧 다시 시작해요') + '</div>';
+        '<div class="stand-subnote">' + (dws === '내일' ? '푹 쉬고 내일 다시 만나요' : '곧 다시 시작해요') + '</div>';
+    }
+    if (prevEl) prevEl.innerHTML = prevBlock ? ('<span class="st-line">이전 · <b>' + fmtHM(prevBlock.start) + '–' + fmtEnd(blockEnd(prevBlock)) + '</b> ' + esc(prevBlock.title) + '</span>') : '';
+    if (nextEl) {
+      if (info.state === 'done' && nextBlock) {
+        nextEl.innerHTML = '<span class="st-line">다음 · <b>' + esc(nextWhen.trim()) + ' ' + fmtHM(nextBlock.start) + '</b> ' + esc(nextBlock.title) + '</span>';
+      } else if (nextBlock) {
+        nextEl.innerHTML = '<span class="st-line">다음 · <b>' + fmtHM(nextBlock.start) + '</b> ' + esc(nextBlock.title) + esc(nextWhen) + '</span>' + (alsoTxt ? '<span class="st-also">함께 · ' + alsoTxt + '</span>' : '');
+      } else nextEl.innerHTML = '<span class="st-line">다음 · 오늘 일과는 여기까지예요</span>';
     }
     var sb = $('#stStart');
     if (sb) {
-      var running = ct && ct.t.running && b && ct.t.blockId === b.id;
+      var running = ct && ct.t.running && info.block && ct.t.blockId === info.block.id;
       sb.textContent = running ? '⏸ 일시정지' : '▶ 시작';
     }
+    updateStandTimer(sched, info, ct);
     updateWakeBtn();
   }
 
   /* ══════════════════════════ 전역 틱 · 초기화 ══════════════════════════ */
-  var lastMinute = -1, lastActiveKey = '';
+  var lastMinute = -1, lastActiveKey = '', lastDateKey = '';
+  function activeKeyOf(sched, nm) {
+    var ids = [];
+    for (var i = 0; i < sched.length; i++) if (coversNow(sched[i], nm)) ids.push(sched[i].id);
+    if (!ids.length) {
+      var info = currentInfo(sched, nm);
+      if (info.block && info.index != null && (info.state === 'gap' || info.state === 'before')) ids.push('next:' + sched[info.index].id);
+    }
+    return ids.join(',');
+  }
+  function applyRuleMode(now, force) {
+    var rr = ruleForDate(now || new Date());
+    if (!rr.setId) return false;
+    if (!force && S.modeSource === 'manual' && S.mode !== rr.setId) return false;  // 사용자가 직접 고른 세트는 존중
+    if (S.mode === rr.setId && S.modeSource === rr.source) return false;
+    S.mode = rr.setId; UI.mode = rr.setId; S.modeSource = rr.source; saveUI();
+    pendingCenter = 'auto';
+    renderHeader();
+    if (S.tab === 'schedule') renderSchedule();
+    else if (S.tab === 'timer') renderTimer();
+    famSnapSoon();
+    return true;
+  }
   function tickUI() {
     var now = new Date(), nm = nowMins(now);
-    if (S.tab === 'schedule') { updateHero(); }
+    updateTopClock(now);
+    updateTopTimer();
+    if (S.tab === 'schedule') { updateSpotlightLive(); }
     else if (S.tab === 'timer') { updateTimerUI(); }
     else if (S.tab === 'stand') { updateStandUI(); }
     else if (S.tab === 'family') { updateParentLive(); }
+    if (isModalOpen('timerpop') && S.tab !== 'timer') updateTimerUI();
+    var dk = dateKey(now);
+    if (dk !== lastDateKey) {
+      lastDateKey = dk;
+      var dcEl = $('#dateChip'); if (dcEl) dcEl.textContent = dateKo(now, true);
+      // 자정이 지나 날짜가 바뀌면 새 날짜의 규칙(날짜 예약 > 요일 배정)을 다시 적용한다
+      applyRuleMode(now, true);
+    }
     if (nm !== lastMinute) {
       lastMinute = nm;
-      var sched = getSched(S.mode), idx = activeIndex(sched, nm);
-      var key = S.mode + ':' + idx + ':' + dateKey(now);
+      var sched = getSched(S.mode);
+      var key = S.mode + ':' + activeKeyOf(sched, nm) + ':' + dk;
       if (key !== lastActiveKey) {
         lastActiveKey = key;
-        if (S.tab === 'schedule') renderSchedule();
+        if (S.tab === 'schedule') {
+          if (S.view === 'cards') pendingCenter = 'smooth';  // 현재 일정이 바뀔 때만 새 카드로 부드럽게 이동
+          renderSchedule();
+        }
         else if (S.tab === 'stand') updateStandUI();
       }
-      var dcEl = $('#dateChip'); if (dcEl) dcEl.textContent = dateKo(now, true);
     }
     checkTimerDone();
     checkAlarms();
+  }
+  function reloadLocalSets() {
+    SETS = loadSets(); syncModes();
+    if (!MODE_MAP[S.mode]) { S.mode = SETS.length ? SETS[0].id : 'homeschool'; S.modeSource = 'manual'; }
+    renderHeader();
+    if (S.tab === 'schedule') renderSchedule(); else renderTab();
   }
   // 다른 탭(또는 다른 창)이 저장소를 바꾸면 이 탭 화면도 바로 맞춘다(HB-01)
   function onStorageSync(e) {
     if (!e || !e.key) return;
     if (e.key === K.timer) {
-      if (S.tab === 'timer') renderTimer(); else if (S.tab === 'stand') updateStandUI(); else if (S.tab === 'schedule') updateHero();
+      updateTopTimer();
+      if (S.tab === 'timer') renderTimer(); else if (S.tab === 'stand') updateStandUI();
+      var topM = modalStack[modalStack.length - 1];
+      if (topM && topM.id === 'timerpop') refreshModal();
+      return;
+    }
+    if (e.key === K.sets || e.key === K.weekday || e.key === K.dateRules) {
+      reloadLocalSets();
+      var topS = modalStack[modalStack.length - 1];
+      if (topS && topS.id === 'sets') refreshModal();
       return;
     }
     if (e.key === K.settings) {
@@ -3346,24 +3718,35 @@
   function init() {
     renderHeader();
     document.body.classList.toggle('stand-black', S.tab === 'stand' && UI.standTheme === 'black');
+    if (S.tab === 'schedule' && S.view === 'cards') pendingCenter = 'auto';
     renderTab();
     window.addEventListener('storage', onStorageSync);
     document.addEventListener('pointerdown', function once() { userGestured = true; ensureAudio(); document.removeEventListener('pointerdown', once); }, { passive: true, capture: true });
     document.addEventListener('keydown', function () { userGestured = true; }, { passive: true, capture: true });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalStack.length) popModal(); });
     $('#modalRoot').addEventListener('click', function (e) { if (e.target.closest('[data-mclose]')) popModal(); });
-    window.addEventListener('scroll', function () { var h = $('#appHeader'); if (h) h.classList.toggle('scrolled', window.scrollY > 6); }, { passive: true });
+    var ttBtn = $('#topTimerBtn'); if (ttBtn) ttBtn.addEventListener('click', function () { openTimerPopup(); });
+    var nj = $('#nowJump'); if (nj) nj.addEventListener('click', function () { centerSpotlight('smooth'); setTimeout(updateJumpBtn, 420); });
+    var scrollRaf = 0;
+    window.addEventListener('scroll', function () {
+      var h = $('#appHeader'); if (h) h.classList.toggle('scrolled', window.scrollY > 6);
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () { scrollRaf = 0; updateJumpBtn(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { updateJumpBtn(); });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') {
         tryWakeLockIfWanted();
         lastMinute = -1;
+        applyRuleMode(new Date(), false);
       }
     });
     // 첫 화면을 이미 그렸으니, 첫 틱에서 불필요하게 다시 그려(막대 스크롤이 NOW로 튀지 않게) 기준값을 맞춰 둔다
     try {
       var n0 = new Date();
       lastMinute = nowMins(n0);
-      lastActiveKey = S.mode + ':' + activeIndex(getSched(S.mode), lastMinute) + ':' + dateKey(n0);
+      lastDateKey = dateKey(n0);
+      lastActiveKey = S.mode + ':' + activeKeyOf(getSched(S.mode), lastMinute) + ':' + lastDateKey;
     } catch (e) {}
     setInterval(tickUI, 1000);
     setInterval(function () { if (FAM.role === 'kid' && FAM.connected) famSendSnap(); }, 3000);
@@ -3373,8 +3756,316 @@
     window.__hbReady = true;
   }
 
+  /* ══════════════════════════ v8: 세트 · 요일 · 날짜 관리 시트 ══════════════════════════ */
+  function saveSetsList(newSets) {
+    if (!store.set(K.sets, { version: 1, sets: newSets })) { notifySaveFail('세트를 저장하지'); return false; }
+    SETS = newSets.map(cloneSet); syncModes();
+    return true;
+  }
+  function setsSummaryText(s) {
+    var sched = getSched(s.id), tot = 0;
+    sched.forEach(function (b) { tot += b.dur; });
+    return sched.length + '블록 · ' + (tot ? fmtDur(tot) : '비어 있음');
+  }
+  function setUsageText(id) {
+    var wr = getWeekdayRules(), dr = getDateRules();
+    var days = [];
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) { if (wr[String(d)] === id) days.push(WK_SHORT[d]); });
+    var dates = Object.keys(dr).filter(function (k) { return dr[k] === id; }).sort();
+    var parts = [];
+    if (days.length) parts.push(days.join('·') + '요일');
+    if (dates.length) parts.push(dates.length + '개 날짜(' + dates.slice(0, 2).map(function (k) { return k.slice(5).replace('-', '/'); }).join(', ') + (dates.length > 2 ? '…' : '') + ')');
+    return parts.join(' · ');
+  }
+  function createCustomSet(name, emoji, blocks) {
+    var ns = { id: newSetId(), name: String(name || '').trim().slice(0, 24) || '새 세트', emoji: String(emoji || '🗂️').trim().slice(0, 4) || '🗂️', builtin: false };
+    var nextSets = SETS.map(cloneSet).concat([ns]);
+    if (!store.set(K.sets, { version: 1, sets: nextSets })) { notifySaveFail('세트를 저장하지'); return null; }
+    SETS = nextSets.map(cloneSet); syncModes();
+    if (!saveSched(ns.id, blocks ? blocks.map(function (b) { return Object.assign({}, b); }) : [])) {
+      var back = nextSets.slice(0, -1);
+      store.set(K.sets, { version: 1, sets: back });
+      SETS = loadSets(); syncModes();
+      notifySaveFail('세트를 저장하지');
+      return null;
+    }
+    return ns;
+  }
+  function useSetAfterCreate(ns) {
+    S.mode = ns.id; S.modeSource = 'manual'; UI.mode = ns.id; saveUI();
+    pendingCenter = 'auto';
+    renderHeader();
+    if (S.tab === 'schedule') renderSchedule(); else renderTab();
+    famSnapSoon();
+  }
+  function openSetsSheet(initialTab) {
+    var st = {
+      tab: initialTab || 'sets', editId: '', confirmDelId: '', err: '',
+      newName: '', newEmoji: '🗂️', newFrom: '',
+      calY: new Date().getFullYear(), calM: new Date().getMonth(),
+      selDate: dateKey(new Date())
+    };
+    function setErr(m) { st.err = m || ''; }
+
+    function tabSetsHTML() {
+      var h = '';
+      SETS.forEach(function (s) {
+        var isCur = s.id === S.mode;
+        var usage = setUsageText(s.id);
+        h += '<div class="set-card' + (isCur ? ' active' : '') + '" data-setcard="' + esc(s.id) + '">' +
+          '<div class="set-row"><span class="set-emoji">' + esc(s.emoji) + '</span><div class="set-name"><b>' + esc(s.name) + '</b><small>' + setsSummaryText(s) + (s.builtin ? ' · 기본 세트' : ' · 내가 만든 세트') + '</small>' + (usage ? '<small>📌 ' + esc(usage) + '</small>' : '') + '</div>' +
+          (isCur ? '<span class="chip" style="background:var(--brand-soft);color:var(--brand-ink)">보는 중</span>' : '') + '</div>' +
+          '<div class="set-btns">' +
+            (isCur ? '' : '<button type="button" class="btn btn-ghost btn-sm" data-setview="' + esc(s.id) + '">이 세트 보기</button>') +
+            '<button type="button" class="btn btn-ghost btn-sm" data-setedit="' + esc(s.id) + '">✏️ 이름·이모지</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" data-setdup="' + esc(s.id) + '">📋 복제</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-sm" data-setdel="' + esc(s.id) + '">🗑 삭제</button>' +
+          '</div>';
+        if (st.editId === s.id) {
+          h += '<div class="set-edit"><input class="se-emoji" id="setEditEmoji" type="text" maxlength="4" value="' + esc(s.emoji) + '" aria-label="세트 이모지">' +
+            '<input class="se-name" id="setEditName" type="text" maxlength="24" value="' + esc(s.name) + '" aria-label="세트 이름">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-seteditok="' + esc(s.id) + '">저장</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-seteditcancel="1">취소</button></div>';
+        }
+        if (st.confirmDelId === s.id) {
+          h += '<p class="p-note">정말 삭제할까요? <b>' + esc(s.name) + '</b> 세트에 연결된 요일·날짜 규칙도 함께 풀려요.</p>' +
+            '<div class="set-btns"><button type="button" class="btn btn-danger-soft btn-sm" data-setdelok="' + esc(s.id) + '">정말 삭제</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-setdelcancel="1">취소</button></div>';
+        }
+        h += '</div>';
+      });
+      h += '<div class="set-add-box"><b>＋ 새 세트 만들기</b>' +
+        '<div class="set-add-row"><input class="se-emoji" id="newSetEmoji" type="text" maxlength="4" value="' + esc(st.newEmoji) + '" aria-label="새 세트 이모지">' +
+        '<input id="newSetName" type="text" maxlength="24" placeholder="새 세트 이름 (예: 수요일 특별반)" value="' + esc(st.newName) + '" aria-label="새 세트 이름"></div>' +
+        '<select id="newSetFrom" aria-label="새 세트 시작 방식"><option value="">빈 일과로 시작</option>' +
+        SETS.map(function (s) { return '<option value="' + esc(s.id) + '"' + (st.newFrom === s.id ? ' selected' : '') + '>' + esc(s.emoji + ' ' + s.name) + ' 복사해서 시작</option>'; }).join('') + '</select>' +
+        '<button type="button" class="btn btn-primary btn-block" id="newSetCreate" style="min-height:46px">새 세트 만들기</button></div>';
+      return h;
+    }
+    function tabWeekdayHTML() {
+      var wr = getWeekdayRules(); var today = new Date().getDay();
+      function opts(cur, firstLabel) {
+        return '<option value="">' + esc(firstLabel || '설정 안 함') + '</option>' + SETS.map(function (s) {
+          return '<option value="' + esc(s.id) + '"' + (cur === s.id ? ' selected' : '') + '>' + esc(s.emoji + ' ' + s.name) + '</option>';
+        }).join('');
+      }
+      var h = '<p class="sheet-sub">요일마다 열 세트를 정해 두면 그 요일에 앱을 열 때 자동으로 그 세트가 열려요. 날짜 예약이 있으면 날짜 예약이 먼저예요.</p><div class="weekday-list">';
+      [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+        h += '<div class="wd-row' + (d === today ? ' today' : '') + '"><label for="wdSel' + d + '">' + WK_SHORT[d] + '요일' + (d === today ? ' · 오늘' : '') + '</label>' +
+          '<select id="wdSel' + d + '" data-wd="' + d + '">' + opts(wr[String(d)] || '') + '</select></div>';
+      });
+      h += '</div><div class="bulk-title">한꺼번에 정하기</div><div class="weekday-list">' +
+        '<div class="wd-row"><label for="wdBulkWeek">평일 일괄</label><select id="wdBulkWeek" data-wdbulk="week">' + opts('', '평일(월~금) 고르기…') + '</select></div>' +
+        '<div class="wd-row"><label for="wdBulkEnd">주말 일괄</label><select id="wdBulkEnd" data-wdbulk="end">' + opts('', '주말(토·일) 고르기…') + '</select></div></div>';
+      return h;
+    }
+    function tabDateHTML() {
+      var dr = getDateRules();
+      var y = st.calY, m = st.calM;
+      var first = new Date(y, m, 1), startDow = first.getDay(), days = new Date(y, m + 1, 0).getDate();
+      var todayK = dateKey(new Date());
+      var h = '<div class="cal-box"><div class="cal-head"><b>' + y + '년 ' + (m + 1) + '월</b><div class="cal-nav"><button type="button" id="calPrev" aria-label="이전 달">‹</button><button type="button" id="calNext" aria-label="다음 달">›</button></div></div><div class="cal-grid">';
+      ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { h += '<span class="cal-dow">' + d + '</span>'; });
+      for (var i = 0; i < startDow; i++) h += '<span class="cal-cell empty"></span>';
+      for (var d = 1; d <= days; d++) {
+        var k = y + '-' + pad(m + 1) + '-' + pad(d);
+        var rs = dr[k] && setById(dr[k]) ? setById(dr[k]) : null;
+        var cls = 'cal-cell' + (k === todayK ? ' today' : '') + (k === st.selDate ? ' sel' : '') + (rs ? ' reserved' : '');
+        h += '<button type="button" class="' + cls + '" data-caldate="' + k + '" aria-label="' + (m + 1) + '월 ' + d + '일' + (rs ? ' · ' + esc(rs.name) + ' 예약' : '') + '"><span>' + d + '</span>' + (rs ? '<span class="cal-dot">' + esc(rs.emoji) + '</span>' : '') + '</button>';
+      }
+      h += '</div></div>';
+      h += '<div class="date-pick-row"><label for="datePickInput">다른 날짜</label><input type="date" id="datePickInput" value="' + esc(st.selDate) + '"></div>';
+      var sel = st.selDate, curRule = (dr[sel] && setById(dr[sel])) ? dr[sel] : '';
+      var selDate = new Date(sel + 'T12:00:00');
+      var wd = WK_SHORT[selDate.getDay()];
+      h += '<div class="date-detail"><b>📅 ' + (selDate.getMonth() + 1) + '월 ' + selDate.getDate() + '일 (' + wd + ')' + (sel === todayK ? ' · 오늘' : '') + '</b>' +
+        '<select id="dateSetSel" aria-label="이 날짜에 열 세트">' +
+          '<option value="">예약 없음 (요일 규칙·직접 선택대로)</option>' +
+          SETS.map(function (s) { return '<option value="' + esc(s.id) + '"' + (curRule === s.id ? ' selected' : '') + '>' + esc(s.emoji + ' ' + s.name) + ' 로 예약</option>'; }).join('') +
+        '</select>' +
+        '<div class="set-btns">' +
+          '<button type="button" class="btn btn-soft btn-sm" id="dateMakeCopy">📋 이 날짜 전용 세트 만들기</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="dateClear"' + (curRule ? '' : ' disabled') + '>예약 해제</button>' +
+        '</div></div>';
+      var keys = Object.keys(dr).filter(function (k) { return setById(dr[k]); }).sort();
+      h += '<div class="bulk-title">예약된 날짜 ' + keys.length + '개</div>';
+      if (!keys.length) h += '<p class="privacy-note">아직 날짜 예약이 없어요. 달력에서 날짜를 고르고 세트를 정해 보세요.</p>';
+      keys.forEach(function (k) {
+        var s = setById(dr[k]);
+        h += '<div class="date-rule-item"><span>📅 ' + k.slice(5).replace('-', '월 ') + '일 · ' + esc(s.emoji + ' ' + s.name) + '</span><button type="button" class="btn btn-ghost btn-sm" data-datedel="' + k + '">해제</button></div>';
+      });
+      return h;
+    }
+    function doCreateFromForm(root) {
+      var name = ($('#newSetName', root).value || '').trim();
+      var emoji = ($('#newSetEmoji', root).value || '').trim() || '🗂️';
+      var fromSel = $('#newSetFrom', root); var fromId = fromSel ? fromSel.value : '';
+      if (!name) { setErr('새 세트 이름을 적어 주세요'); refreshModal(); return; }
+      var blocks = (fromId && setById(fromId)) ? getSched(fromId) : [];
+      var ns = createCustomSet(name, emoji, blocks);
+      if (!ns) { setErr('저장 공간이 부족해 세트를 만들지 못했어요'); refreshModal(); return; }
+      st.err = ''; st.newName = ''; st.newEmoji = '🗂️'; st.newFrom = '';
+      popModal();
+      useSetAfterCreate(ns);
+      toast(ns.emoji + ' ' + ns.name + ' 세트를 만들었어요' + (fromId ? ' · ' + (setById(fromId) ? setById(fromId).name + ' 복사' : '복사') : ' · 빈 일과'), null, null, 2800);
+    }
+    function doDuplicateSet(id, root) {
+      var base = setById(id); if (!base) return;
+      var ns = createCustomSet(base.name + ' 복사', base.emoji, getSched(id));
+      if (!ns) { setErr('저장 공간이 부족해 복제하지 못했어요'); refreshModal(); return; }
+      popModal();
+      useSetAfterCreate(ns);
+      toast('📋 ' + base.name + ' 세트를 복제했어요 · ' + ns.emoji + ' ' + ns.name, null, null, 2600);
+    }
+    function doRenameSet(id, name, emoji) {
+      name = String(name || '').trim().slice(0, 24);
+      emoji = String(emoji || '').trim().slice(0, 4) || '🗂️';
+      if (!name) { setErr('세트 이름을 적어 주세요'); refreshModal(); return; }
+      var nextSets = SETS.map(function (s) { var c = cloneSet(s); if (c.id === id) { c.name = name; c.emoji = emoji; } return c; });
+      if (!saveSetsList(nextSets)) { setErr('저장 공간이 부족해 이름을 바꾸지 못했어요'); refreshModal(); return; }
+      st.editId = ''; setErr('');
+      refreshModal(); renderHeader();
+      if (S.tab === 'schedule') renderSchedule(); else renderTab();
+      toast('세트 이름을 바꿨어요 · ' + emoji + ' ' + name, null, null, 2200);
+      famSnapSoon();
+    }
+    function doDeleteSet(id) {
+      if (SETS.length <= 1) { setErr('세트가 하나뿐이라 더 지울 수 없어요. 마지막 세트는 남겨 둬요'); refreshModal(); return; }
+      var s = setById(id); if (!s) return;
+      var nextSets = SETS.filter(function (x) { return x.id !== id; }).map(cloneSet);
+      if (!saveSetsList(nextSets)) { setErr('저장 공간이 부족해 삭제하지 못했어요'); refreshModal(); return; }
+      var wr = getWeekdayRules(), dr = getDateRules(), cleared = 0;
+      Object.keys(wr).forEach(function (k) { if (wr[k] === id) { delete wr[k]; cleared++; } });
+      Object.keys(dr).forEach(function (k) { if (dr[k] === id) { delete dr[k]; cleared++; } });
+      if (cleared) { store.set(K.weekday, wr); store.set(K.dateRules, dr); }
+      var t = getTimer(); if (t && t.mode === id) saveTimer(null);
+      if (S.mode === id) {
+        var rr = ruleForDate(new Date());
+        S.mode = (rr.setId && setById(rr.setId)) ? rr.setId : SETS[0].id;
+        S.modeSource = (rr.setId && S.mode === rr.setId) ? rr.source : 'manual';
+        UI.mode = S.mode; saveUI();
+      }
+      pendingCenter = 'auto';
+      st.confirmDelId = ''; st.editId = ''; setErr('');
+      refreshModal(); renderHeader();
+      if (S.tab === 'schedule') renderSchedule(); else renderTab();
+      toast(s.emoji + ' ' + s.name + ' 세트를 삭제했어요' + (cleared ? (' · 연결됐던 규칙 ' + cleared + '개도 풀었어요') : ''), null, null, 2800);
+      famSnapSoon();
+    }
+    function onWeekdayChange(d, val) {
+      var wr = getWeekdayRules();
+      if (val && setById(val)) wr[String(d)] = val; else delete wr[String(d)];
+      if (!store.set(K.weekday, wr)) { notifySaveFail('요일 배정을 저장하지'); refreshModal(); return; }
+      applyRuleMode(new Date(), true);
+      setErr('');
+      refreshModal();
+      var s = val && setById(val) ? setById(val) : null;
+      toast(WK_SHORT[d] + '요일 세트를 ' + (s ? (s.emoji + ' ' + s.name) : '설정 안 함') + '(으)로 정했어요', null, null, 2000);
+      famSnapSoon();
+    }
+    function onBulk(which, val) {
+      if (!val || !setById(val)) return;
+      var wr = getWeekdayRules();
+      (which === 'week' ? [1, 2, 3, 4, 5] : [6, 0]).forEach(function (d) { wr[String(d)] = val; });
+      if (!store.set(K.weekday, wr)) { notifySaveFail('요일 배정을 저장하지'); refreshModal(); return; }
+      applyRuleMode(new Date(), true);
+      refreshModal();
+      var s = setById(val);
+      toast((which === 'week' ? '평일(월~금)' : '주말(토·일)') + ' 세트를 ' + s.emoji + ' ' + s.name + '(으)로 정했어요', null, null, 2200);
+      famSnapSoon();
+    }
+    function onDateRuleChange(val) {
+      var dr = getDateRules();
+      if (val && setById(val)) dr[st.selDate] = val; else delete dr[st.selDate];
+      if (!store.set(K.dateRules, dr)) { notifySaveFail('날짜 예약을 저장하지'); refreshModal(); return; }
+      applyRuleMode(new Date(), true);
+      setErr('');
+      refreshModal();
+      var s = val && setById(val) ? setById(val) : null;
+      toast(s ? (st.selDate.slice(5).replace('-', '/') + ' → ' + s.emoji + ' ' + s.name + ' 예약했어요') : '날짜 예약을 해제했어요', null, null, 2200);
+      famSnapSoon();
+    }
+    function onDateMakeCopy() {
+      var dr = getDateRules();
+      var baseId = (dr[st.selDate] && setById(dr[st.selDate])) ? dr[st.selDate] : S.mode;
+      var base = setById(baseId);
+      var sd = new Date(st.selDate + 'T12:00:00');
+      var nm = (sd.getMonth() + 1) + '/' + sd.getDate() + ' 전용';
+      var ns = createCustomSet(nm, '📅', getSched(baseId));
+      if (!ns) { setErr('저장 공간이 부족해 만들지 못했어요'); refreshModal(); return; }
+      dr = getDateRules(); dr[st.selDate] = ns.id;
+      if (!store.set(K.dateRules, dr)) { notifySaveFail('날짜 예약을 저장하지'); refreshModal(); return; }
+      applyRuleMode(new Date(), true);
+      setErr('');
+      refreshModal();
+      toast('📅 ' + nm + ' 세트를 만들어 이 날짜에 예약했어요 · ' + (base ? base.emoji + ' ' + base.name : '') + ' 복사', null, null, 2800);
+      famSnapSoon();
+    }
+    function render() {
+      var rr = ruleForDate(new Date());
+      var curSet = setById(S.mode);
+      return '<div class="sheet-grip"></div><h2 class="sheet-title">⚙️ 세트·요일·날짜 관리</h2>' +
+        '<p class="sheet-sub">지금 보는 세트 <b>' + esc(curSet ? curSet.emoji + ' ' + curSet.name : '') + '</b> · 규칙 <b>' + esc(ruleChipInfo(rr).text) + '</b></p>' +
+        '<div class="set-tabs" role="tablist">' +
+          '<button type="button" data-settab="sets" class="' + (st.tab === 'sets' ? 'active' : '') + '">🗂 세트 목록</button>' +
+          '<button type="button" data-settab="weekday" class="' + (st.tab === 'weekday' ? 'active' : '') + '">📆 요일별</button>' +
+          '<button type="button" data-settab="date" class="' + (st.tab === 'date' ? 'active' : '') + '">📌 날짜별</button>' +
+        '</div>' +
+        (st.tab === 'sets' ? tabSetsHTML() : (st.tab === 'weekday' ? tabWeekdayHTML() : tabDateHTML())) +
+        '<div class="set-err" id="setErr" role="alert">' + esc(st.err) + '</div>' +
+        '<button type="button" class="btn btn-ghost btn-block" data-mclose="1" style="margin-top:8px">닫기</button>';
+    }
+    function bind(root) {
+      $$('[data-settab]', root).forEach(function (b) { b.addEventListener('click', function () { st.tab = b.dataset.settab; setErr(''); refreshModal(); }); });
+      // 세트 목록
+      $$('[data-setview]', root).forEach(function (b) { b.addEventListener('click', function () { var id = b.dataset.setview; popModal(); switchMode(id); }); });
+      $$('[data-setedit]', root).forEach(function (b) { b.addEventListener('click', function () { st.editId = b.dataset.setedit; st.confirmDelId = ''; setErr(''); refreshModal(); }); });
+      $$('[data-seteditcancel]', root).forEach(function (b) { b.addEventListener('click', function () { st.editId = ''; setErr(''); refreshModal(); }); });
+      $$('[data-seteditok]', root).forEach(function (b) { b.addEventListener('click', function () { doRenameSet(b.dataset.seteditok, $('#setEditName', root).value, $('#setEditEmoji', root).value); }); });
+      $$('[data-setdup]', root).forEach(function (b) { b.addEventListener('click', function () { doDuplicateSet(b.dataset.setdup, root); }); });
+      $$('[data-setdel]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (SETS.length <= 1) { setErr('세트가 하나뿐이라 더 지울 수 없어요. 마지막 세트는 남겨 둬요'); refreshModal(); return; }
+          st.confirmDelId = b.dataset.setdel; st.editId = ''; setErr(''); refreshModal();
+        });
+      });
+      $$('[data-setdelok]', root).forEach(function (b) { b.addEventListener('click', function () { doDeleteSet(b.dataset.setdelok); }); });
+      $$('[data-setdelcancel]', root).forEach(function (b) { b.addEventListener('click', function () { st.confirmDelId = ''; setErr(''); refreshModal(); }); });
+      var nsn = $('#newSetName', root); if (nsn) nsn.addEventListener('input', function () { st.newName = nsn.value; });
+      var nse = $('#newSetEmoji', root); if (nse) nse.addEventListener('input', function () { st.newEmoji = nse.value; });
+      var nsf = $('#newSetFrom', root); if (nsf) nsf.addEventListener('change', function () { st.newFrom = nsf.value; });
+      var nsc = $('#newSetCreate', root); if (nsc) nsc.addEventListener('click', function () { doCreateFromForm(root); });
+      // 요일별
+      $$('[data-wd]', root).forEach(function (sel) { sel.addEventListener('change', function () { onWeekdayChange(+sel.dataset.wd, sel.value); }); });
+      $$('[data-wdbulk]', root).forEach(function (sel) { sel.addEventListener('change', function () { onBulk(sel.dataset.wdbulk, sel.value); }); });
+      // 날짜별
+      $$('[data-caldate]', root).forEach(function (b) { b.addEventListener('click', function () { st.selDate = b.dataset.caldate; setErr(''); refreshModal(); }); });
+      var cp = $('#calPrev', root); if (cp) cp.addEventListener('click', function () { st.calM--; if (st.calM < 0) { st.calM = 11; st.calY--; } refreshModal(); });
+      var cn = $('#calNext', root); if (cn) cn.addEventListener('click', function () { st.calM++; if (st.calM > 11) { st.calM = 0; st.calY++; } refreshModal(); });
+      var dpi = $('#datePickInput', root);
+      if (dpi) dpi.addEventListener('change', function () {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dpi.value)) return;
+        st.selDate = dpi.value; st.calY = +dpi.value.slice(0, 4); st.calM = +dpi.value.slice(5, 7) - 1; setErr(''); refreshModal();
+      });
+      var dss = $('#dateSetSel', root); if (dss) dss.addEventListener('change', function () { onDateRuleChange(dss.value); });
+      var dmc = $('#dateMakeCopy', root); if (dmc) dmc.addEventListener('click', onDateMakeCopy);
+      var dcl = $('#dateClear', root); if (dcl) dcl.addEventListener('click', function () { if (!dcl.disabled) onDateRuleChange(''); });
+      $$('[data-datedel]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var dr = getDateRules(); var k = b.dataset.datedel; delete dr[k];
+          if (!store.set(K.dateRules, dr)) { notifySaveFail('날짜 예약을 저장하지'); refreshModal(); return; }
+          applyRuleMode(new Date(), true);
+          setErr(''); refreshModal();
+          toast(k.slice(5).replace('-', '/') + ' 예약을 해제했어요', null, null, 2000);
+          famSnapSoon();
+        });
+      });
+    }
+    pushModal({ id: 'sets', cls: 'sets-sheet', html: render, bind: bind });
+  }
+
   window.HB = {
-    version: '2.5', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.6', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
@@ -3382,6 +4073,9 @@
     famHostStart: famHostStart, famJoin: famJoin, famHostStop: famHostStop, famSend: famSend,
     checkAlarms: checkAlarms, fireAlarm: fireAlarm, speak: speak,
     switchTab: switchTab, switchMode: switchMode, openGate: openGate, openEditSheet: openEditSheet,
+    openTimerPopup: openTimerPopup, openSetsSheet: openSetsSheet, centerSpotlight: centerSpotlight,
+    getSets: getSets, getWeekdayRules: getWeekdayRules, getDateRules: getDateRules, ruleForDate: ruleForDate,
+    topTimerState: topTimerState, modeSource: function () { return S.modeSource; },
     standShiftNow: function () { applyStandShift(false); },
     navState: function () { return { depth: navDepth, skip: navSkip, layers: navLayers(), rootExitAt: rootExitAt, modals: modalStack.length, tab: S.tab, view: S.view }; },
     get wake() { return wakeLockObj; }
