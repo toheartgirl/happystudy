@@ -120,6 +120,17 @@
     var voiceId = pack ? ('pack:' + pack.id) : tone;
     var recs = recsMap();
     var now = Date.now();
+    // v13: 알람마다 말투의 언어·속도·높낮이를 실어 보낸다(네이티브 TTS 가 그대로 사용)
+    var alarmLang = pack ? (pack.lang || 'ko-KR') : 'ko-KR';
+    var alarmRate = 1.0, alarmPitch = 1.0;
+    try {
+      var vc0 = (typeof H.voiceConfig === 'function') ? H.voiceConfig(voiceId) : null;
+      if (vc0) {
+        if (vc0.lang) alarmLang = vc0.lang;
+        if (typeof vc0.rate === 'number' && isFinite(vc0.rate)) alarmRate = vc0.rate;
+        if (typeof vc0.pitch === 'number' && isFinite(vc0.pitch)) alarmPitch = vc0.pitch;
+      }
+    } catch (eVC) {}
     var out = [];
     for (var day = 0; day < 2; day++) {
       var base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + day);
@@ -170,7 +181,9 @@
             packName: pack ? pack.name : '',
             packEmoji: pack ? pack.emoji : '',
             voiceChip: pack ? (pack.voiceChip || '') : '',
-            lang: pack ? (pack.lang || 'ko-KR') : 'ko-KR',
+            lang: alarmLang,
+            rate: alarmRate,
+            pitch: alarmPitch,
             label: ph.label || ''
           });
         }
@@ -182,7 +195,7 @@
 
   function scheduleSignature(items) {
     var s = items.length + '';
-    for (var i = 0; i < items.length; i++) s += '|' + items[i].id + '@' + items[i].triggerAtMs + ':' + items[i].voiceKey + ':' + (items[i].packId || '') + ':' + (items[i].body || '');
+    for (var i = 0; i < items.length; i++) s += '|' + items[i].id + '@' + items[i].triggerAtMs + ':' + items[i].voiceKey + ':' + (items[i].packId || '') + ':' + (items[i].body || '') + ':' + (items[i].lang || '');
     return s;
   }
 
@@ -434,6 +447,7 @@
     btn.hidden = !show;
     btn.classList.toggle('hn-warn', missing);
     btn.setAttribute('aria-label', missing ? '앱 알람 권한을 켜야 해요 — 앱 알람 설정' : '앱 알람 설정');
+    try { document.body.classList.toggle('hn-warn-on', show); } catch (e) {}
   }
   /* v12: 앱 안 깔끔한 진입점 — ⋯ 정리 메뉴 1줄 + 잔소리 탭 작은 설정 링크 (네이티브에서만 노출) */
   function showEntries() {
@@ -483,10 +497,28 @@
 
   function onTestAlarm() {
     var vk = pickVoiceKey();
+    var tLang = 'ko-KR', tRate = 1.0, tPitch = 1.0;
+    try {
+      var H = hb();
+      if (H && typeof H.activeTone === 'function' && typeof H.voiceConfig === 'function') {
+        var at = H.activeTone();
+        if (at && at.id) {
+          var vc = H.voiceConfig(at.id);
+          if (vc) {
+            if (vc.lang) tLang = vc.lang;
+            if (typeof vc.rate === 'number' && isFinite(vc.rate)) tRate = vc.rate;
+            if (typeof vc.pitch === 'number' && isFinite(vc.pitch)) tPitch = vc.pitch;
+          }
+        }
+      }
+    } catch (e) {}
     var payload = {
       title: '⏰ 잔소리 스케줄러 테스트 알람',
       body: vk ? '부모 목소리 녹음으로 테스트 알람을 울렸어요!' : '알림 소리와 진동으로 테스트 알람을 울렸어요!',
-      voiceKey: vk
+      voiceKey: vk,
+      lang: tLang,
+      rate: tRate,
+      pitch: tPitch
     };
     plugin.testAlarmNow(payload).then(function () {
       testMsg = vk
