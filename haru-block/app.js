@@ -84,16 +84,24 @@
   /* ───────────────────────── 저장소 ───────────────────────── */
   var memStore = {};
   var store = {
+    lastErr: '',
     get: function (k, d) {
       try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }
       catch (e) { return memStore.hasOwnProperty(k) ? memStore[k] : d; }
     },
+    // 실제 localStorage 저장 성공 여부를 돌려준다(HB-02: 실패를 호출부가 받아야 함)
     set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); return true; }
-      catch (e) { memStore[k] = v; return false; }
+      try { localStorage.setItem(k, JSON.stringify(v)); store.lastErr = ''; return true; }
+      catch (e) { memStore[k] = v; store.lastErr = (e && (e.name || e.message)) || 'error'; return false; }
     },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} delete memStore[k]; }
   };
+  function isQuotaErr() { return /quota/i.test(store.lastErr || ''); }
+  // 저장 실패를 사용자에게 분명히 알린다(용량 부족이면 원인과 다음 행동까지)
+  function notifySaveFail(tail) {
+    var q = isQuotaErr();
+    toast('⚠️ ' + (q ? '저장 공간이 부족해 ' : '') + (tail || '저장하지') + ' 못했어요' + (q ? ' · 공간을 비우고 다시 시도해 주세요' : ''), null, null, 4200);
+  }
   function sget(k, d) { try { var v = sessionStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function sset(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -129,13 +137,29 @@
     mode = mode || S.mode;
     var arr = store.get(K.sched(mode), null);
     if (!Array.isArray(arr)) { arr = defaultSched(mode); store.set(K.sched(mode), arr); }
-    return arr.map(function (b) { return Object.assign({}, b); });
+    // 항상 시작 시각 순으로 돌려준다(같은 시작 시각은 원래 차례 유지) — HB-06 시간순·빈 구간 계산의 기준
+    return arr.map(function (b, i) { return { b: Object.assign({}, b), i: i }; })
+      .sort(function (x, y) { return (x.b.start - y.b.start) || (x.i - y.i); })
+      .map(function (x) { return x.b; });
   }
-  function saveSched(mode, arr) { store.set(K.sched(mode || S.mode), arr); famSnapSoon(); }
+  function saveSched(mode, arr) {
+    var ok = store.set(K.sched(mode || S.mode), arr);
+    if (ok) famSnapSoon();
+    return ok;
+  }
   function getLog(mode, date) { return store.get(K.log(mode || S.mode, date || dateKey()), {}); }
-  function saveLog(mode, date, obj) { store.set(K.log(mode || S.mode, date || dateKey()), obj); famSnapSoon(); }
+  function saveLog(mode, date, obj) {
+    var ok = store.set(K.log(mode || S.mode, date || dateKey()), obj);
+    if (ok) famSnapSoon();
+    return ok;
+  }
   function getTimer() { return store.get(K.timer, null); }
-  function saveTimer(t) { if (t) store.set(K.timer, t); else store.del(K.timer); famSnapSoon(); }
+  function saveTimer(t) {
+    var ok;
+    if (t) ok = store.set(K.timer, t); else { store.del(K.timer); ok = true; }
+    if (ok) famSnapSoon();
+    return ok;
+  }
 
   /* ───────────────────────── 시간 계산 ───────────────────────── */
   function coversNow(b, nm) {
@@ -154,25 +178,40 @@
     el = clamp(el, 0, b.dur);
     return { elapsed: el, remaining: b.dur - el };
   }
-  function nextOf(sched, idx) {
+  // 다음 블록 안내. 같은 시각에 함께 진행 중인(지금) 블록은 '다음'에서 건너뛰고(HB-05),
+  // '내일/오늘'은 목록을 한 바퀴 돌았는지가 아니라 실제 날짜로 판단한다(HB-03).
+  function nextOf(sched, idx, nm) {
     if (!sched.length || idx < 0) return null;
-    if (idx + 1 < sched.length) return { block: sched[idx + 1], tomorrow: false };
-    return { block: sched[0], tomorrow: true };
+    nm = (nm == null) ? nowMins() : nm;
+    var n = sched.length;
+    for (var step = 1; step <= n; step++) {
+      var j = (idx + step) % n;
+      var b = sched[j];
+      var wrapped = (idx + step) >= n;
+      if (j === idx) return { block: b, tomorrow: b.start <= nm, wrapped: true };
+      if (coversNow(b, nm)) continue;  // 지금 함께 진행 중인 병렬 블록은 다음이 아님
+      if (wrapped) return { block: b, tomorrow: b.start <= nm, wrapped: true };
+      return { block: b, tomorrow: false, wrapped: false };
+    }
+    return null;
   }
+  function nextWhenTxt(nx) { return nx ? (nx.tomorrow ? ' (내일)' : (nx.wrapped ? ' (오늘)' : '')) : ''; }
   function currentInfo(sched, nm) {
     if (!sched.length) return { state: 'empty' };
     var idx = activeIndex(sched, nm);
     if (idx >= 0) {
       var b = sched[idx], p = blockProgress(b, nm);
-      return { state: 'active', block: b, index: idx, elapsed: p.elapsed, remaining: p.remaining, next: nextOf(sched, idx) };
+      var actives = [];
+      for (var a = 0; a < sched.length; a++) if (coversNow(sched[a], nm)) actives.push(sched[a]);
+      return { state: 'active', block: b, index: idx, elapsed: p.elapsed, remaining: p.remaining, actives: actives, next: nextOf(sched, idx, nm) };
     }
     var ni = -1;
     for (var i = 0; i < sched.length; i++) { if (sched[i].start > nm) { ni = i; break; } }
     if (ni >= 0) {
       var ended = sched.some(function (x) { return blockEnd(x) <= nm; });
-      return { state: ended ? 'gap' : 'before', block: sched[ni], index: ni, until: sched[ni].start - nm, next: nextOf(sched, ni) };
+      return { state: ended ? 'gap' : 'before', block: sched[ni], index: ni, until: sched[ni].start - nm, next: nextOf(sched, ni, nm) };
     }
-    return { state: 'done', next: { block: sched[0], tomorrow: true } };
+    return { state: 'done', next: nextOf(sched, sched.length - 1, nm) };
   }
 
   /* ───────────────────────── 토스트 · 모달 ───────────────────────── */
@@ -310,9 +349,10 @@
   function undoCount() { return undoStack.length; }
   function doUndo() {
     if (!undoStack.length) return;
-    var u = undoStack.pop();
+    var u = undoStack[undoStack.length - 1];
     var restored = u.sched.map(function (b) { return Object.assign({}, b); });
-    saveSched(u.mode, restored);
+    if (!saveSched(u.mode, restored)) { notifySaveFail('되돌리지'); return; }  // 저장 실패 시 되돌리기 단계 유지
+    undoStack.pop();
     if (u.mode === S.mode || S.tab === 'family') { renderTab(); }
     updateUndoBtn();
     toast('되돌렸어요 · ' + u.label, null, null, 2800);
@@ -447,14 +487,16 @@
   function cardsHTML(sched, log) {
     if (!sched.length) return '<div class="empty card"><div class="empty-emoji">🧩</div><b>아직 블록이 없어요</b><p>‘추천 일과’를 불러오거나 ‘＋ 블록 추가’로 시작해 보세요.</p></div>';
     var nm = nowMins();
-    var html = '';
+    var html = '', runEnd = 0;
     for (var i = 0; i < sched.length; i++) {
       var b = sched[i], tg = tagOf(b.tag), done = log[b.id], active = coversNow(b, nm);
       var prog = active ? Math.round(blockProgress(b, nm).elapsed / Math.max(1, b.dur) * 100) : 0;
       if (i > 0) {
-        var gap = b.start - blockEnd(sched[i - 1]);
-        if (gap >= 5) html += '<div class="gap-chip"><span>☕ 여유 ' + fmtDur(gap) + ' · ' + fmtEnd(blockEnd(sched[i - 1])) + '–' + fmtHM(b.start) + '</span></div>';
+        // 겹쳐 진행하는 블록이 있으면 앞선 블록들 중 가장 늦게 끝나는 시각을 기준으로 빈 구간을 잰다
+        var gap = b.start - runEnd;
+        if (gap >= 5) html += '<div class="gap-chip"><span>☕ 여유 ' + fmtDur(gap) + ' · ' + fmtEnd(runEnd) + '–' + fmtHM(b.start) + '</span></div>';
       }
+      if (blockEnd(b) > runEnd) runEnd = blockEnd(b);
       var linkObj = b.link ? linkInfo(b.link) : null;
       html += '<article class="block-card' + (done ? ' done' : '') + (active ? ' now' : '') + '" data-id="' + esc(b.id) + '" style="--tc:' + tg.color + '">' +
         '<button class="check-btn" data-act="check" aria-label="' + (done ? '완료 취소' : '완료 체크') + '" aria-pressed="' + (!!done) + '">' + ICO.check + '</button>' +
@@ -495,21 +537,81 @@
     if (maxStart > 1320) return { start: 360, end: 1440 };
     return { start: 360, end: 1320 };
   }
-  function computeLayout(sched, range) {
-    var t = range.start, y = 0, pieces = [], blocks = {}, lastLabelY = -99, labels = [];
-    for (var i = 0; i < sched.length; i++) {
-      var b = sched[i];
-      var be = Math.min(blockEnd(b), range.end);
-      if (be <= t) continue;
-      var s2 = Math.max(b.start, t);
-      if (s2 > t) { var gh = (s2 - t) * BAR_PX; pieces.push({ t0: t, t1: s2, y0: y, y1: y + gh }); y += gh; }
-      var durMin = be - s2;
-      var h = Math.max(durMin * BAR_PX, BAR_MINH);
-      pieces.push({ t0: s2, t1: be, y0: y, y1: y + h });
-      blocks[b.id] = { top: y, height: h, s: s2, e: be };
-      y += h; t = be;
+  // 앞 블록(들)과 겹치는 뒤 블록을 겹친 만큼 뒤로 밀어 올린다(연쇄) — ‘뒤 일정 밀기’ 공용
+  function pushForwardFrom(out, from) {
+    var maxEnd = 0, big = 0;
+    for (var k = 0; k < from; k++) if (blockEnd(out[k]) > maxEnd) maxEnd = blockEnd(out[k]);
+    for (var j = from; j < out.length; j++) {
+      if (out[j].start < maxEnd) {
+        var ov = maxEnd - out[j].start;
+        out[j].start = clamp(out[j].start + ov, 0, 1439);
+        if (ov > big) big = ov;
+      }
+      if (blockEnd(out[j]) > maxEnd) maxEnd = blockEnd(out[j]);
     }
-    if (t < range.end) { var tail = (range.end - t) * BAR_PX; pieces.push({ t0: t, t1: range.end, y0: y, y1: y + tail }); y += tail; }
+    return big;
+  }
+  // idx 블록과 시간이 겹치는 다른 블록들(겹친 분·시각) — HB-05·HB-06 충돌 안내용
+  function overlapsAt(out, idx) {
+    var b = out[idx]; if (!b) return [];
+    var bs = b.start, be = blockEnd(b), list = [];
+    for (var i = 0; i < out.length; i++) {
+      if (i === idx) continue;
+      var x = out[i];
+      var s = Math.max(bs, x.start), e = Math.min(be, blockEnd(x));
+      if (e > s) list.push({ id: x.id, title: x.title, min: e - s, start: x.start, end: blockEnd(x) });
+    }
+    return list;
+  }
+  function computeLayout(sched, range) {
+    // 시작 시각 순(안정 정렬)으로 겹치는 블록을 한 클러스터로 묶고, 클러스터 안에서
+    // 겹치지 않는 가장 낮은 레인(열)을 배정해 같은 시각·겹침 블록을 나란히(병렬) 그린다(HB-05).
+    var items = sched.map(function (b, i) { return { b: b, i: i }; })
+      .sort(function (x, y) { return (x.b.start - y.b.start) || (x.i - y.i); });
+    var clusters = [], cur = null;
+    items.forEach(function (it) {
+      var b = it.b;
+      var bs = Math.max(b.start, range.start), be = Math.min(blockEnd(b), range.end);
+      if (be <= range.start || bs >= range.end) return;
+      if (!cur || bs >= cur.end) { cur = { start: bs, end: be, items: [] }; clusters.push(cur); }
+      cur.items.push({ b: b, s: bs, e: be });
+      if (be > cur.end) cur.end = be;
+    });
+    clusters.forEach(function (c) {
+      c.items.sort(function (x, y) { return (x.s - y.s) || (x.b.start - y.b.start); });
+      var laneEnds = [];
+      c.items.forEach(function (it) {
+        var placed = false;
+        for (var l = 0; l < laneEnds.length; l++) {
+          if (laneEnds[l] <= it.s) { it.lane = l; laneEnds[l] = it.e; placed = true; break; }
+        }
+        if (!placed) { it.lane = laneEnds.length; laneEnds.push(it.e); }
+      });
+      c.lanes = Math.max(1, laneEnds.length);
+      if (c.lanes === 1) {
+        c.height = Math.max((c.end - c.start) * BAR_PX, BAR_MINH);
+        c.items[0].top = 0; c.items[0].height = c.height;
+      } else {
+        var h = BAR_MINH;
+        c.items.forEach(function (it) {
+          it.top = (it.s - c.start) * BAR_PX;
+          it.height = Math.max((it.e - it.s) * BAR_PX, BAR_MINH);
+          if (it.top + it.height > h) h = it.top + it.height;
+        });
+        c.height = h;
+      }
+    });
+    var pieces = [], blocks = {}, y = 0, t = range.start, lastLabelY = -99, labels = [];
+    function addGap(t0, t1) { if (t1 > t0) { var gh = (t1 - t0) * BAR_PX; pieces.push({ t0: t0, t1: t1, y0: y, y1: y + gh }); y += gh; } }
+    clusters.forEach(function (c) {
+      addGap(t, c.start);
+      pieces.push({ t0: c.start, t1: c.end, y0: y, y1: y + c.height });
+      c.items.forEach(function (it) {
+        blocks[it.b.id] = { top: y + it.top, height: it.height, s: it.s, e: it.e, lane: it.lane, lanes: c.lanes };
+      });
+      y += c.height; t = c.end;
+    });
+    addGap(t, range.end);
     function Y(time) {
       time = clamp(time, range.start, range.end);
       for (var k = 0; k < pieces.length; k++) {
@@ -541,8 +643,11 @@
       var tg = tagOf(b.tag), pos = L.blocks[b.id]; if (!pos) return;
       var active = coversNow(b, nm);
       var prog = active ? Math.round(blockProgress(b, nm).elapsed / Math.max(1, b.dur) * 100) : 0;
-      var bcls = 'tl-block' + (log[b.id] ? ' done' : '') + (active ? ' now' : '') + (pos.height <= 100 ? ' short' : '') + (b.title.length >= 15 ? ' long-title' : '');
-      html += '<div class="' + bcls + '" data-id="' + esc(b.id) + '" style="top:' + Math.round(pos.top) + 'px;height:' + Math.round(pos.height) + 'px;--tc:' + tg.color + (active ? ';--prog:' + prog + '%' : '') + '">' +
+      var par = (pos.lanes || 1) > 1, ln = pos.lane || 0, lns = pos.lanes || 1;
+      var bcls = 'tl-block' + (par ? ' parallel' : '') + (log[b.id] ? ' done' : '') + (active ? ' now' : '') + (pos.height <= 100 ? ' short' : '') + (b.title.length >= 15 ? ' long-title' : '');
+      var laneCss = par ? (';left:calc(48px + (100% - 48px) * ' + (ln / lns).toFixed(4) + ');right:calc((100% - 48px) * ' + ((lns - 1 - ln) / lns).toFixed(4) + ')' +
+        ';margin-left:' + (ln > 0 ? 2 : 0) + 'px;margin-right:' + (ln < lns - 1 ? 2 : 0) + 'px') : '';
+      html += '<div class="' + bcls + '" data-id="' + esc(b.id) + '" data-lane="' + ln + '" data-lanes="' + lns + '" style="top:' + Math.round(pos.top) + 'px;height:' + Math.round(pos.height) + 'px;--tc:' + tg.color + (active ? ';--prog:' + prog + '%' : '') + laneCss + '">' +
         '<button type="button" class="tl-top-handle" aria-label="시작 시간 당기기 손잡이 — 위아래로 끌어요"><span>▲ 시작</span>' + (active ? '<em class="tl-now-tag">지금 ' + prog + '%</em>' : '') + '</button>' +
         '<div class="tl-info" data-act="edit" role="button" tabindex="0">' +
           '<span class="tl-title">' + (log[b.id] ? '✓ ' : '') + esc(b.title) + '</span>' +
@@ -591,24 +696,27 @@
     if (info.state === 'active') {
       var b = info.block, tg = tagOf(b.tag); tc = tg.color;
       var pct = Math.round(info.elapsed / b.dur * 100);
+      var alsoTxt = (info.actives && info.actives.length > 1) ? ('함께 진행 → <b>' + info.actives.slice(1).map(function (x) { return esc(x.title); }).join(', ') + '</b> · ') : '';
+      var nextTxt = info.next ? ('다음 → <b>' + fmtHM(info.next.block.start) + ' ' + esc(info.next.block.title) + '</b>' + nextWhenTxt(info.next)) : '오늘의 마지막 블록이에요';
       html = '<div class="hero-top"><span class="hero-kicker"><i class="pulse-dot"></i>지금 할 일</span><span class="hero-clock">' + clockKo(now) + '</span></div>' +
-        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' + esc(b.title) + '</h2>' +
+        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span><span class="hero-title-txt">' + esc(b.title) + '</span></h2>' +
         '<div class="hero-row"><div><div class="hero-time">' + fmtHM(b.start) + ' – ' + fmtEnd(blockEnd(b)) + (blockEnd(b) >= 1440 ? ' (다음 날)' : '') + ' · ' + fmtDur(b.dur) + '</div>' +
         '<div class="hero-left">' + fmtDur(info.remaining) + ' <small>남았어요</small></div></div>' +
         '<div class="hero-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="' + tg.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + ringC + '" stroke-dashoffset="' + (ringC * (1 - pct / 100)).toFixed(1) + '"/></svg><div class="ring-txt">' + pct + '%</div></div></div>' +
-        '<div class="hero-next"><span>' + (info.next ? '다음 → <b>' + fmtHM(info.next.block.start) + ' ' + esc(info.next.block.title) + '</b>' + (info.next.tomorrow ? ' (내일)' : '') : '오늘의 마지막 블록이에요') + '</span><span class="hero-go">타이머 열기 ›</span></div>';
+        '<div class="hero-next"><span>' + alsoTxt + nextTxt + '</span><span class="hero-go">타이머 열기 ›</span></div>';
     } else if (info.state === 'gap' || info.state === 'before') {
       var nb = info.block, ntg = tagOf(nb.tag); tc = ntg.color;
       html = '<div class="hero-top"><span class="hero-kicker"><i class="pulse-dot"></i>' + (info.state === 'gap' ? '☕ 여유 시간' : '🌅 오늘 일과 전') + '</span><span class="hero-clock">' + clockKo(now) + '</span></div>' +
-        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + ntg.color + '">' + ntg.emoji + ' ' + esc(nb.tag) + '</span>' + esc(nb.title) + '</h2>' +
+        '<h2 class="hero-title"><span class="chip tag-chip" style="--tc:' + ntg.color + '">' + ntg.emoji + ' ' + esc(nb.tag) + '</span><span class="hero-title-txt">' + esc(nb.title) + '</span></h2>' +
         '<div class="hero-row"><div><div class="hero-time">' + fmtHM(nb.start) + ' – ' + fmtEnd(blockEnd(nb)) + ' · ' + fmtDur(nb.dur) + '</div>' +
         '<div class="hero-left">' + fmtDur(info.until) + ' <small>' + (info.state === 'gap' ? '뒤에 시작해요' : '뒤에 시작해요') + '</small></div></div>' +
         '<div class="hero-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="' + ntg.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + ringC + '" stroke-dashoffset="' + (ringC * 0.72).toFixed(1) + '"/></svg><div class="ring-txt">' + info.until + '분</div></div></div>' +
         '<div class="hero-next"><span>' + esc(nb.memo || '잠깐 숨 고르고, 곧 시작해요!') + '</span><span class="hero-go">타이머 열기 ›</span></div>';
     } else {
       tc = '#6C7B8A';
+      var dw = (info.next && info.next.tomorrow) ? '내일' : '오늘';
       html = '<div class="hero-top"><span class="hero-kicker">🌙 오늘 일과 끝</span><span class="hero-clock">' + clockKo(now) + '</span></div><h2 class="hero-title">오늘 하루 수고했어요!</h2>' +
-        '<div class="hero-next"><span>내일 <b>' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</b>으로 다시 만나요</span><span class="hero-go">타이머 열기 ›</span></div>';
+        '<div class="hero-next"><span>' + dw + ' <b>' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</b>으로 다시 만나요</span><span class="hero-go">타이머 열기 ›</span></div>';
     }
     el.style.setProperty('--tc', tc);
     el.innerHTML = html;
@@ -684,13 +792,15 @@
     if (!b) return;
     if (log[id]) {
       if (fromTimer) { openRatingSheet(b, true); return; }
-      delete log[id]; saveLog(S.mode, null, log);
+      var prevLog = log[id];
+      delete log[id];
+      if (!saveLog(S.mode, null, log)) { log[id] = prevLog; notifySaveFail('완료 취소를 저장하지'); return; }
       toast('완료를 취소했어요', null, null, 2400);
       renderSchedule();
       return;
     }
     log[id] = { stars: 0, at: Date.now() };
-    saveLog(S.mode, null, log);
+    if (!saveLog(S.mode, null, log)) { delete log[id]; notifySaveFail('완료 기록을 저장하지'); return; }
     if (fromTimer) updateStandUI(); else renderSchedule();
     openRatingSheet(b, !!fromTimer);
   }
@@ -768,9 +878,11 @@
       card.classList.remove('dragging'); document.body.classList.remove('dragging-active');
       cards.forEach(function (c) { c.style.transform = ''; });
       if (!commit || curIdx === from) { renderSchedule(); return; }
+      if (!schedEquals(getSched(mode), sched)) { renderSchedule(); toast('다른 탭에서 일정이 바뀌어서 저장하지 않았어요. 다시 해 주세요', null, null, 3000); return; }
       var sim = simFor(curIdx);
-      pushUndo('순서를 바꿨어요', mode, scheduleSnapshotForUndo(mode));
-      saveSched(mode, sim);
+      var beforeU = scheduleSnapshotForUndo(mode);
+      if (!saveSched(mode, sim)) { renderSchedule(); notifySaveFail('저장하지'); return; }
+      pushUndo('순서를 바꿨어요', mode, beforeU);
       renderSchedule();
       undoToast('순서를 바꿨어요 · ' + sim[curIdx].title.slice(0, 12));
     }
@@ -821,7 +933,7 @@
       sched[j].start = clamp(Math.max(sched[j].start - min, prevEnd), 0, 1439);
     }
     pushUndo('뒤 일정을 ' + min + '분 당겼어요', mode, before);
-    saveSched(mode, sched);
+    if (!saveSched(mode, sched)) { undoStack.pop(); updateUndoBtn(); notifySaveFail('저장하지'); return; }
     if (mode === S.mode || S.tab === 'family') renderTab(); else updateUndoBtn();
     undoToast('뒤 일정을 ' + min + '분 당겼어요 · 바로 뒤 블록도 원래 길이로');
   }
@@ -913,8 +1025,10 @@
       document.body.classList.remove('dragging-active');
       var changed = cand && cand.sched.some(function (b, k) { return b.dur !== sched0[k].dur || b.start !== sched0[k].start; });
       if (commit && changed) {
-        pushUndo('길이를 바꿨어요', mode, scheduleSnapshotForUndo(mode));
-        saveSched(mode, cand.sched);
+        if (!schedEquals(getSched(mode), sched0)) { renderSchedule(); toast('다른 탭에서 일정이 바뀌어서 저장하지 않았어요. 다시 해 주세요', null, null, 3000); return; }
+        var beforeL = scheduleSnapshotForUndo(mode);
+        if (!saveSched(mode, cand.sched)) { renderSchedule(); notifySaveFail('저장하지'); return; }
+        pushUndo('길이를 바꿨어요', mode, beforeL);
         renderSchedule();
         var nb = cand.sched[idx];
         var nxtB = cand.sched[idx + 1], origNext = sched0[idx + 1];
@@ -964,6 +1078,16 @@
       if (el && pos) {
         el.style.top = Math.round(pos.top) + 'px';
         el.style.height = Math.round(pos.height) + 'px';
+        var par = (pos.lanes || 1) > 1, ln = pos.lane || 0, lns = pos.lanes || 1;
+        el.classList.toggle('parallel', par);
+        el.setAttribute('data-lane', ln); el.setAttribute('data-lanes', lns);
+        if (par) {
+          el.style.left = 'calc(48px + (100% - 48px) * ' + (ln / lns).toFixed(4) + ')';
+          el.style.right = 'calc((100% - 48px) * ' + ((lns - 1 - ln) / lns).toFixed(4) + ')';
+          el.style.marginLeft = (ln > 0 ? 2 : 0) + 'px'; el.style.marginRight = (ln < lns - 1 ? 2 : 0) + 'px';
+        } else {
+          el.style.left = ''; el.style.right = ''; el.style.marginLeft = ''; el.style.marginRight = '';
+        }
         var l2 = el.querySelector('.tl-line2');
         if (l2) l2.innerHTML = blockLine2(b);
       }
@@ -1101,8 +1225,10 @@
       blockEl.classList.remove('moving');
       if (commit && cand && cand.changed) {
         var nb = null; for (var k = 0; k < cand.sched.length; k++) if (cand.sched[k].id === id) nb = cand.sched[k];
-        pushUndo('블록 위치를 옮겼어요', mode, scheduleSnapshotForUndo(mode));
-        saveSched(mode, cand.sched);
+        if (!schedEquals(getSched(mode), sched0)) { renderSchedule(); toast('다른 탭에서 일정이 바뀌어서 저장하지 않았어요. 다시 해 주세요', null, null, 3000); return; }
+        var beforeM = scheduleSnapshotForUndo(mode);
+        if (!saveSched(mode, cand.sched)) { renderSchedule(); notifySaveFail('저장하지'); return; }
+        pushUndo('블록 위치를 옮겼어요', mode, beforeM);
         renderSchedule();
         undoToast('블록을 옮겼어요 · ' + nb.title.slice(0, 12) + ' ' + fmtHM(nb.start) + '–' + fmtEnd(blockEnd(nb)));
       } else {
@@ -1167,8 +1293,10 @@
       document.body.classList.remove('dragging-active');
       blockEl.classList.remove('resizing');
       if (commit && cand && cand.changed) {
-        pushUndo('시작 시간을 바꿨어요', mode, scheduleSnapshotForUndo(mode));
-        saveSched(mode, cand.sched);
+        if (!schedEquals(getSched(mode), sched0)) { renderSchedule(); toast('다른 탭에서 일정이 바뀌어서 저장하지 않았어요. 다시 해 주세요', null, null, 3000); return; }
+        var beforeT = scheduleSnapshotForUndo(mode);
+        if (!saveSched(mode, cand.sched)) { renderSchedule(); notifySaveFail('저장하지'); return; }
+        pushUndo('시작 시간을 바꿨어요', mode, beforeT);
         renderSchedule();
         undoToast('시작 시간을 바꿨어요 · ' + b0.title.slice(0, 12) + ' ' + fmtHM(cand.start) + '–' + fmtEnd(cand.start + cand.dur));
       } else {
@@ -1263,7 +1391,10 @@
             var log = getLog(S.mode);
             if (log[b.id]) { log[b.id].stars = n; log[b.id].sticker = STICKERS[n - 1]; log[b.id].at = log[b.id].at || Date.now(); }
             else log[b.id] = { stars: n, at: Date.now() };
-            saveLog(S.mode, null, log);
+            if (!saveLog(S.mode, null, log)) {
+              notifySaveFail('별점을 저장하지');
+              return;  // 저장 실패: 별점 시트를 닫지 않고 입력을 지킨다
+            }
             popModal();
             confetti();
             speak(praise, tone.id, null, true);
@@ -1300,6 +1431,121 @@
     }
   }
 
+  /* ---------- 일정 편집 연산 · 두 탭 충돌 방지(HB-01 · HB-05 · HB-06) ---------- */
+  function findInSched(arr, id) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function sameBlock(a, b) {
+    return !!(a && b) && a.id === b.id && a.start === b.start && a.dur === b.dur &&
+      a.title === b.title && a.tag === b.tag && (a.link || '') === (b.link || '') && (a.memo || '') === (b.memo || '');
+  }
+  function schedEquals(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (!sameBlock(a[i], b[i])) return false;
+    return true;
+  }
+  // 편집(제목·시각·길이·추가·삭제) 하나를 일정 배열에 적용한다.
+  //  · 밀기 켜짐: 내가 놓은 새 자리를 우선하고, 겹치는 앞 블록은 뒤로 넘기며 뒤 블록을 연쇄로 민다(끌어 옮기기와 같은 규칙)
+  //  · 밀기 꺼짐: 겹쳐도 자리는 그대로 두고 병렬로 표시한다(HB-05) — 남은 겹침은 overlaps로 알려 준다
+  //  · 줄여서 바로 뒤 블록과 틈이 생기면 그 블록만 흡수(끝 고정)하고 [뒤 전체 당기기] 정보를 돌려준다
+  function applyEditOp(sched, blockId, fm, ripple) {
+    var rest = [], old = null, oldIdx = -1;
+    for (var i = 0; i < sched.length; i++) {
+      if (sched[i].id === blockId) { old = sched[i]; oldIdx = i; }
+      else rest.push({ b: Object.assign({}, sched[i]), oi: i });
+    }
+    if (!old) return null;
+    var oldEnd = blockEnd(old);
+    var nextOrig = (oldIdx + 1 < sched.length) ? sched[oldIdx + 1] : null;
+    var origNextDur = nextOrig ? nextOrig.dur : 0;
+    var cur = Object.assign({}, old, fm);
+    // 최신 일정이 정렬돼 있지 않아도 시작 시각 순으로 다시 세운다(같은 시각은 원래 순서 유지)
+    rest.sort(function (x, y) { return (x.b.start - y.b.start) || (x.oi - y.oi); });
+    var before = [], after = [];
+    for (var r = 0; r < rest.length; r++) {
+      var rb = rest[r].b;
+      // 같은 시작 시각이면 원래 나보다 앞에 있던 블록 뒤, 뒤에 있던 블록 앞에 놓는다
+      if (rb.start < cur.start || (rb.start === cur.start && rest[r].oi < oldIdx)) before.push(rb); else after.push(rb);
+    }
+    if (ripple) {
+      while (before.length && blockEnd(before[before.length - 1]) > cur.start) after.unshift(before.pop());
+    }
+    var out = before.concat([cur], after);
+    var ins = before.length;
+    var absorbed = 0, pushed = 0, pullInfo = null;
+    if (ripple && nextOrig && out[ins + 1] && out[ins + 1].id === nextOrig.id) {
+      var newEnd = blockEnd(cur);
+      if (newEnd < oldEnd && nextOrig.start <= oldEnd && nextOrig.start > newEnd) {
+        var moved = nextOrig.start - newEnd;
+        var target = out[ins + 1];
+        target.start = newEnd;
+        target.dur = Math.max(5, Math.min(1440, (nextOrig.start + nextOrig.dur) - newEnd));
+        absorbed = moved;
+        pullInfo = { nextId: target.id, min: moved, origNextDur: origNextDur };
+      }
+    }
+    if (ripple) pushed = pushForwardFrom(out, ins + 1);
+    return { sched: out, idx: ins, absorbed: absorbed, pushed: pushed, pullInfo: pullInfo, overlaps: overlapsAt(out, ins) };
+  }
+  function applyOpToSched(sched, op) {
+    if (!op) return null;
+    if (op.kind === 'add') {
+      var out = copySched(sched);
+      var nb = Object.assign({}, op.block);
+      var ins = out.length;
+      for (var k = 0; k < out.length; k++) {
+        if (op.isCopy ? (out[k].start >= nb.start) : (out[k].start > nb.start)) { ins = k; break; }
+      }
+      out.splice(ins, 0, nb);
+      var pushed = 0;
+      if (op.ripple) pushed = pushForwardFrom(out, ins + 1);
+      return { sched: out, idx: ins, pushed: pushed, absorbed: 0, pullInfo: null, overlaps: overlapsAt(out, ins) };
+    }
+    if (op.kind === 'edit') return applyEditOp(sched, op.blockId, op.form, op.ripple);
+    if (op.kind === 'delete') {
+      var di = -1; for (var i = 0; i < sched.length; i++) if (sched[i].id === op.blockId) { di = i; break; }
+      if (di < 0) return null;
+      var res = simulateDeletePull(sched, di, op.ripple);
+      return { sched: res.sched, idx: di, pulled: res.pulled, pushed: 0, absorbed: 0, pullInfo: null, overlaps: [] };
+    }
+    return null;
+  }
+  // op 적용으로 (대상·새 블록을 빼고) 내용·시각이 달라진 다른 블록 id 목록
+  function affectedIds(before, after, op) {
+    var skip = {};
+    if (op.kind === 'edit' || op.kind === 'delete') skip[op.blockId] = 1;
+    if (op.kind === 'add' && op.block) skip[op.block.id] = 1;
+    var bm = {}; before.forEach(function (b) { bm[b.id] = b; });
+    var am = {}; after.forEach(function (b) { am[b.id] = b; });
+    var ids = [];
+    Object.keys(am).forEach(function (id) {
+      if (skip[id]) return;
+      if (!bm[id] || !sameBlock(bm[id], am[id])) ids.push(id);
+    });
+    return ids;
+  }
+  // 편집을 시작한 뒤 다른 탭이 같은 블록(또는 밀기에 영향을 받는 범위)을 바꿨는지 확인
+  function detectConflict(base, latest, op, rb, rn) {
+    if (!rb || !rn) return { kind: 'gone' };
+    if (op.kind === 'edit' || op.kind === 'delete') {
+      var bb = findInSched(base, op.blockId), lb = findInSched(latest, op.blockId);
+      if (bb && !lb) return { kind: 'gone', title: bb.title };
+      if (bb && lb && !sameBlock(bb, lb)) {
+        return { kind: 'same', title: lb.title, latest: Object.assign({}, lb), mine: Object.assign({}, rb.sched[rb.idx] || bb) };
+      }
+    }
+    var ids = affectedIds(base, rb.sched, op), hit = [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var lb2 = findInSched(latest, id), bb2 = findInSched(base, id);
+      if (!lb2) { hit.push({ id: id, title: bb2 ? bb2.title : id, gone: true }); continue; }
+      if (!bb2 || !sameBlock(bb2, lb2)) hit.push({ id: id, title: lb2.title, gone: false });
+    }
+    if (hit.length) return { kind: 'range', items: hit };
+    return null;
+  }
+
   /* ---------- 빠른 편집 시트 ---------- */
   function openEditSheet(opts) {
     var mode = opts.mode || S.mode;
@@ -1324,6 +1570,38 @@
       form = Object.assign({}, srcSched[origIdx]);
     }
     var errMsg = '';
+    var conflict = null;
+    var conflictFor = 'save';  // 충돌 뒤 [내 내용으로 저장]이 어느 동작(저장/삭제)을 다시 시도할지
+
+    function conflictHTML() {
+      if (!conflict) return '';
+      if (conflict.kind === 'same') {
+        var m = conflict.mine || {}, l = conflict.latest || {};
+        return '<div class="edit-conflict" id="editConflict" role="alert">' +
+          '<b>⚠️ 다른 탭에서 이 블록을 먼저 바꿨어요</b>' +
+          '<p>다른 탭: “' + esc(l.title) + '” · ' + fmtHM(l.start) + '–' + fmtEnd(blockEnd(l)) + ' · ' + fmtDur(l.dur) + '</p>' +
+          '<p>내 입력: “' + esc(m.title) + '” · ' + fmtHM(m.start) + '–' + fmtEnd(blockEnd(m)) + ' · ' + fmtDur(m.dur) + '</p>' +
+          '<div class="conflict-btns"><button type="button" class="btn btn-soft btn-sm" id="conflictReload">다른 탭 내용 불러오기</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="conflictForce">내 내용으로 덮어쓰기</button></div></div>';
+      }
+      if (conflict.kind === 'range') {
+        var names = (conflict.items || []).map(function (x) { return '‘' + esc(x.title) + '’'; }).join(', ');
+        return '<div class="edit-conflict" id="editConflict" role="alert">' +
+          '<b>⚠️ 다른 탭에서 바뀐 일정이 있어요</b>' +
+          '<p>밀려나는 범위와 겹쳐요: ' + names + '</p>' +
+          '<p>저장하면 최신 일정에 내 변경을 다시 계산해 반영해요.</p>' +
+          '<div class="conflict-btns"><button type="button" class="btn btn-soft btn-sm" id="conflictReload">다른 탭 내용 불러오기</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="conflictForce">최신 일정에 내 변경 저장</button></div></div>';
+      }
+      if (conflict.kind === 'gone') {
+        return '<div class="edit-conflict" id="editConflict" role="alert">' +
+          '<b>⚠️ 다른 탭에서 이 블록을 지웠어요</b>' +
+          '<p>“' + esc(conflict.title || '') + '” 블록을 다른 탭에서 먼저 삭제했어요.</p>' +
+          '<div class="conflict-btns"><button type="button" class="btn btn-soft btn-sm" data-mclose="1">닫기</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="conflictForce">새 블록으로 저장</button></div></div>';
+      }
+      return '';
+    }
 
     function render() {
       var tg = tagOf(form.tag);
@@ -1341,6 +1619,7 @@
           return '<button type="button" data-dur="' + n + '" class="' + (form.dur === n ? 'active' : '') + '">' + n + '분</button>';
         }).join('') + '</div>' +
         '<div class="f-endnote" id="editEnd"></div>' +
+        '<div class="edit-overlap" id="editOverlap" aria-live="polite"></div>' +
         '<label class="f-label">과목 · 활동</label>' +
         '<div class="tag-grid" id="tagGrid">' + TAGS.map(function (t) {
           return '<button type="button" class="tag-pick' + (form.tag === t.name ? ' active' : '') + '" data-tagpick="' + t.name + '" style="--tc:' + t.color + '"><i>' + t.emoji + '</i>' + t.name + '</button>';
@@ -1354,6 +1633,7 @@
         '<input id="editMemo" class="f-input" type="text" maxlength="90" placeholder="예) 3분 고민해도 막히면 별표만 치고 넘어가기" value="' + esc(form.memo) + '">' +
         '<label class="ripple-row"><input type="checkbox" id="editRipple" ' + ((isCopy ? copyRipple : settings.ripple) ? 'checked' : '') + '><span class="ripple-txt"><b>뒤 일정 자동 밀기</b><small>시간이 늘어나 다음 블록과 겹치면 뒤 일정을 함께 밀어요</small></span></label>' +
         '<div class="edit-err" id="editErr">' + esc(errMsg) + '</div>' +
+        conflictHTML() +
         '<div class="sheet-actions">' +
           '<button type="button" class="btn btn-ghost" data-mclose="1">취소</button>' +
           (isNew || isCopy ? '' : '<button type="button" class="btn btn-soft" id="editCopy" aria-label="복사본 추가 시트 열기">복사</button>') +
@@ -1363,6 +1643,18 @@
       return html;
     }
     function paint() { refreshModal(); }
+    function showErr(msg) { errMsg = msg || ''; var e = $('#editErr'); if (e) e.textContent = errMsg; }
+    function readForm(root) {
+      var t = ($('#editTitle', root).value || '').trim();
+      if (!t) { showErr('무엇을 하는지 이름을 적어 주세요'); $('#editTitle', root).focus(); return null; }
+      var st = parseHM($('#editStart', root).value);
+      if (st == null) { showErr('시작 시간을 다시 확인해 주세요'); return null; }
+      var link = ($('#editLink', root).value || '').trim();
+      if (link) { if (!/^https?:\/\//i.test(link)) link = 'https://' + link; if (!/^https?:\/\/[^\s]+$/i.test(link)) { showErr('링크 주소를 다시 확인해 주세요'); return null; } }
+      form.title = t; form.start = st; form.link = link;
+      form.memo = ($('#editMemo', root).value || '').trim();
+      return { title: t, start: st, link: link, memo: form.memo };
+    }
     function syncAll() {
       var startInp = $('#editStart'); if (startInp) { var p = parseHM(startInp.value); if (p != null) form.start = p; }
       var dt = $('#editDurTxt'); if (dt) dt.textContent = fmtDur(form.dur);
@@ -1374,6 +1666,128 @@
       $$('#durChips [data-dur]').forEach(function (b) { b.classList.toggle('active', +b.dataset.dur === form.dur); });
       $$('#tagGrid .tag-pick').forEach(function (b) { b.classList.toggle('active', b.dataset.tagpick === form.tag); });
       $$('#linkPicks .link-pick').forEach(function (b) { b.classList.toggle('active', b.dataset.linkpick === form.link); });
+      // 저장 전 양옆 구간과의 겹침·밀림을 미리 알려 준다(HB-05·HB-06)
+      var oh = $('#editOverlap');
+      if (oh) {
+        var hint = '';
+        if (form.title) {
+          var ripOn = $('#editRipple') ? $('#editRipple').checked : settings.ripple;
+          var opSim = (isNew || isCopy) ? { kind: 'add', block: Object.assign({}, form), ripple: ripOn, isCopy: isCopy }
+            : { kind: 'edit', blockId: opts.blockId, form: Object.assign({}, form), ripple: ripOn };
+          var sim = applyOpToSched(getSched(mode), opSim);
+          if (sim) {
+            if (sim.pushed > 0) hint += '⏩ 뒤 일정이 ' + sim.pushed + '분 밀려요. ';
+            if (sim.overlaps && sim.overlaps.length) hint += '⚠️ ' + sim.overlaps.map(function (x) { return '‘' + x.title + '’와 ' + x.min + '분'; }).join(', ') + ' 겹쳐요 — 저장하면 시간표에 나란히 보여요.';
+          }
+        }
+        oh.textContent = hint;
+        oh.classList.toggle('show', !!hint);
+      }
+    }
+    function reloadLatestForm() {
+      srcSched = getSched(mode);
+      origIdx = -1;
+      for (var k = 0; k < srcSched.length; k++) if (srcSched[k].id === opts.blockId) origIdx = k;
+      conflict = null; conflictFor = 'save';
+      if (!isNew && !isCopy && origIdx >= 0) form = Object.assign({}, srcSched[origIdx]);
+      errMsg = '';
+      refreshModal();
+    }
+    function saveLabel() { return isCopy ? '블록을 복사했어요' : (isNew ? '블록을 추가했어요' : '일정을 고쳤어요'); }
+
+    function trySave(force) {
+      var root = $('#modalRoot');
+      if (!readForm(root)) return;
+      var ripple = $('#editRipple', root).checked;
+      if (!isCopy) { settings.ripple = ripple; saveSettings(); }
+      var op;
+      if (isNew || isCopy) {
+        var nb = Object.assign({}, form);
+        if (isCopy) nb.id = uid('copy');
+        op = { kind: 'add', block: nb, ripple: ripple, isCopy: isCopy };
+      } else {
+        op = { kind: 'edit', blockId: opts.blockId, form: Object.assign({}, form), ripple: ripple };
+      }
+      var label = saveLabel();
+      if (ctx === 'parentRemote') {
+        var rr = applyOpToSched(srcSched, op);
+        if (!rr) { showErr('블록을 찾지 못했어요'); return; }
+        if (FAM.mirror && FAM.mirror.scheds) FAM.mirror.scheds[mode] = rr.sched;
+        if (!famSend({ t: 'edit', mode: mode, sched: rr.sched })) { showErr('아이 폰과 연결이 끊겨 보내지 못했어요. 다시 연결한 뒤 시도해 주세요.'); return; }
+        popModal();
+        renderTab();
+        toast(label + ' · 아이 폰에 바로 보냈어요 ✓', null, null, 2600);
+        return;
+      }
+      // HB-01: 저장 직전에 최신 일정을 다시 읽어, 최신 일정에 내 변경을 적용한다(다른 탭의 변경 보존)
+      var latest = getSched(mode);
+      var rb = applyOpToSched(srcSched, op), rn = applyOpToSched(latest, op);
+      if (!rn || !rb) { conflict = { kind: 'gone', title: form.title }; conflictFor = 'save'; errMsg = ''; refreshModal(); return; }
+      if (!force) {
+        var cf = detectConflict(srcSched, latest, op, rb, rn);
+        if (cf) { conflict = cf; conflictFor = 'save'; errMsg = ''; refreshModal(); return; }
+      }
+      conflict = null; errMsg = '';
+      var before = scheduleSnapshotForUndo(mode);
+      // HB-02: 실제로 저장에 성공했을 때만 창을 닫고 성공 안내를 띄운다
+      if (!saveSched(mode, rn.sched)) {
+        errMsg = (isQuotaErr() ? '저장 공간이 부족해 저장하지 못했어요.' : '저장하지 못했어요.') + ' 기기 공간을 조금 비운 뒤 다시 [저장]을 눌러 주세요. 입력한 내용은 이 창에 그대로 보관돼 있어요.';
+        var ee = $('#editErr'); if (ee) ee.textContent = errMsg;
+        notifySaveFail('저장하지');
+        return;
+      }
+      pushUndo(label, mode, before);
+      popModal();
+      var pullAct = rn.pullInfo ? makePullAction(mode, rn.pullInfo.nextId, rn.pullInfo.min, rn.pullInfo.origNextDur) : null;
+      renderTab();
+      if (ctx === 'parentLocal') {
+        undoToast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요', pullAct);
+        return;
+      }
+      if (mode !== S.mode) return;
+      if (rn.overlaps && rn.overlaps.length) {
+        toast(label + ' · ‘' + rn.overlaps[0].title.slice(0, 12) + '’와 ' + rn.overlaps[0].min + '분 겹쳐 나란히 표시돼요', pullAct ? null : '되돌리기', pullAct ? null : doUndo, 7000, pullAct);
+      } else {
+        undoToast(label, pullAct);
+      }
+    }
+
+    function tryDelete(force) {
+      var root = $('#modalRoot');
+      var ripple = $('#editRipple', root).checked;
+      settings.ripple = ripple; saveSettings();
+      var op = { kind: 'delete', blockId: opts.blockId, ripple: ripple };
+      if (ctx === 'parentRemote') {
+        var rr = applyOpToSched(srcSched, op);
+        if (!rr) { showErr('블록을 찾지 못했어요'); return; }
+        if (FAM.mirror && FAM.mirror.scheds) FAM.mirror.scheds[mode] = rr.sched;
+        if (!famSend({ t: 'edit', mode: mode, sched: rr.sched })) { showErr('아이 폰과 연결이 끊겨 보내지 못했어요.'); return; }
+        popModal(); renderTab();
+        toast((rr.pulled > 0 ? ('블록을 지우고 뒤 일정을 ' + rr.pulled + '분 당겼어요') : '블록을 삭제했어요') + ' · 아이 폰에 바로 보냈어요 ✓', null, null, 2600);
+        return;
+      }
+      var latest = getSched(mode);
+      var rb = applyOpToSched(srcSched, op), rn = applyOpToSched(latest, op);
+      if (!rn) { popModal(); renderTab(); toast('이미 다른 탭에서 지운 블록이에요', null, null, 2600); return; }
+      if (!rb) { conflict = { kind: 'gone', title: form.title }; conflictFor = 'delete'; errMsg = ''; refreshModal(); return; }
+      if (!force) {
+        var cf = detectConflict(srcSched, latest, op, rb, rn);
+        if (cf) { conflict = cf; conflictFor = 'delete'; errMsg = ''; refreshModal(); return; }
+      }
+      conflict = null; errMsg = '';
+      var before = scheduleSnapshotForUndo(mode);
+      if (!saveSched(mode, rn.sched)) {
+        errMsg = (isQuotaErr() ? '저장 공간이 부족해 삭제하지 못했어요.' : '삭제하지 못했어요.') + ' 기기 공간을 조금 비운 뒤 다시 시도해 주세요.';
+        var ee = $('#editErr'); if (ee) ee.textContent = errMsg;
+        notifySaveFail('삭제하지');
+        return;
+      }
+      var dl = rn.pulled > 0 ? ('블록을 지우고 뒤 일정을 ' + rn.pulled + '분 당겼어요') : '블록을 삭제했어요';
+      pushUndo(dl, mode, before);
+      popModal();
+      renderTab();
+      if (ctx === 'parentLocal') { undoToast(dl + ' · ‘아이 폰’으로 바꾸면 그대로 보여요'); return; }
+      if (mode === S.mode) undoToast(dl);
     }
 
     pushModal({
@@ -1400,84 +1814,37 @@
         });
         var memoInp = $('#editMemo', root); if (memoInp) memoInp.addEventListener('input', function () { form.memo = memoInp.value; });
         var rip = $('#editRipple', root); if (rip) rip.addEventListener('change', function () {
-          if (isCopy) { copyRipple = rip.checked; return; }  // 복사본 시트의 체크는 이번 저장에만 적용(전역 설정은 유지)
-          settings.ripple = rip.checked; saveSettings();
+          if (isCopy) { copyRipple = rip.checked; syncAll(); return; }  // 복사본 시트의 체크는 이번 저장에만 적용(전역 설정은 유지)
+          settings.ripple = rip.checked; saveSettings(); syncAll();
         });
         var saveBtn = $('#editSave', root);
-        if (saveBtn) saveBtn.addEventListener('click', function () {
-          var t = ($('#editTitle', root).value || '').trim();
-          if (!t) { errMsg = '무엇을 하는지 이름을 적어 주세요'; $('#editErr', root).textContent = errMsg; $('#editTitle', root).focus(); return; }
-          var st = parseHM($('#editStart', root).value);
-          if (st == null) { $('#editErr', root).textContent = '시작 시간을 다시 확인해 주세요'; return; }
-          var link = ($('#editLink', root).value || '').trim();
-          if (link) { if (!/^https?:\/\//i.test(link)) link = 'https://' + link; if (!/^https?:\/\/[^\s]+$/i.test(link)) { $('#editErr', root).textContent = '링크 주소를 다시 확인해 주세요'; return; } }
-          form.title = t; form.start = st; form.link = link;
-          form.memo = ($('#editMemo', root).value || '').trim();
-          var newSched = srcSched.map(function (b) { return Object.assign({}, b); });
-          var ripple = $('#editRipple', root).checked;
-          if (!isCopy) { settings.ripple = ripple; saveSettings(); }
-          var idx = isNew ? -1 : origIdx;
-          if (isNew || isCopy) {
-            // 시작 시간 순서에 맞게 끼워 넣기 (복사본은 같은 시각에 시작하는 블록보다 앞에 넣어 바로 뒤 삽입)
-            var ins = newSched.length;
-            for (var k = 0; k < newSched.length; k++) {
-              if (isCopy ? (newSched[k].start >= form.start) : (newSched[k].start > form.start)) { ins = k; break; }
-            }
-            var nb = Object.assign({}, form);
-            if (isCopy) nb.id = uid('copy');
-            newSched.splice(ins, 0, nb);
-            idx = ins;
-            var nxt = newSched[idx + 1];
-            if (nxt) { var ov = blockEnd(nb) - nxt.start; if (ov > 0 && ripple) for (var q = idx + 1; q < newSched.length; q++) newSched[q].start = clamp(newSched[q].start + ov, 0, 1439); }
-          } else {
-            var oldEnd = blockEnd(newSched[idx]);
-            var cur = Object.assign({}, newSched[idx], form);
-            newSched[idx] = cur;
-            var next2 = newSched[idx + 1];
-            var pullInfo = null;
-            if (next2) {
-              var ov2 = blockEnd(cur) - next2.start;
-              if (ov2 > 0) {
-                if (ripple) for (var q2 = idx + 1; q2 < newSched.length; q2++) newSched[q2].start = clamp(newSched[q2].start + ov2, 0, 1439);
-              } else if (ov2 < 0 && ripple) {
-                // 끝이 앞당겨짐 → 바로 뒷 블록만 시작을 당기고 길이로 흡수(끝 고정), 그 뒤 일정은 그대로
-                var origNextDur = next2.dur;
-                var absorbedMin = absorbShrinkIntoNext(newSched, idx, oldEnd);
-                if (absorbedMin > 0 && newSched[idx + 1]) pullInfo = { nextId: newSched[idx + 1].id, min: absorbedMin, origNextDur: origNextDur };
-              }
-            }
-          }
-          popModal();
-          commitSchedule(mode, newSched, isCopy ? '블록을 복사했어요' : (isNew ? '블록을 추가했어요' : '일정을 고쳤어요'), ctx, pullInfo);
-        });
+        if (saveBtn) saveBtn.addEventListener('click', function () { trySave(false); });
         var copyBtn = $('#editCopy', root);
         if (copyBtn) copyBtn.addEventListener('click', function () {
-          var t = ($('#editTitle', root).value || '').trim();
-          if (!t) { $('#editErr', root).textContent = '무엇을 하는지 이름을 적어 주세요'; $('#editTitle', root).focus(); return; }
-          var st = parseHM($('#editStart', root).value);
-          if (st == null) { $('#editErr', root).textContent = '시작 시간을 다시 확인해 주세요'; return; }
-          var link = ($('#editLink', root).value || '').trim();
-          if (link) { if (!/^https?:\/\//i.test(link)) link = 'https://' + link; if (!/^https?:\/\/[^\s]+$/i.test(link)) { $('#editErr', root).textContent = '링크 주소를 다시 확인해 주세요'; return; } }
-          form.title = t; form.start = st; form.link = link;
-          form.memo = ($('#editMemo', root).value || '').trim();
+          if (!readForm(root)) return;
           // 바로 꽂아 넣지 않고 원본은 그대로 둔 채, 지금 내용이 채워진 '복사본 추가' 시트를 연다.
-          var cur = Object.assign({}, srcSched[origIdx], form);
+          var baseOrig = findInSched(srcSched, opts.blockId) || srcSched[origIdx] || form;
+          var cur = Object.assign({}, baseOrig, form);
           var cstart = blockEnd(cur);
           if (cstart + cur.dur > 1440) cstart = Math.max(0, 1440 - cur.dur);  // 24:00을 넘으면 끝을 24:00에 맞춤
           cstart = clamp(cstart, 0, 1439);
           isCopy = true;
           copyRipple = false;
-          errMsg = '';
+          conflict = null; errMsg = '';
           form = { id: uid('copy'), start: cstart, dur: cur.dur, title: cur.title, tag: cur.tag, link: cur.link || '', memo: cur.memo || '' };
           refreshModal();
         });
         var delBtn = $('#editDelete', root);
-        if (delBtn) delBtn.addEventListener('click', function () {
-          var ripple = $('#editRipple', root).checked;
-          settings.ripple = ripple; saveSettings();
-          var res = simulateDeletePull(srcSched, origIdx, ripple);
-          popModal();
-          commitSchedule(mode, res.sched, res.pulled > 0 ? ('블록을 지우고 뒤 일정을 ' + res.pulled + '분 당겼어요') : '블록을 삭제했어요', ctx);
+        if (delBtn) delBtn.addEventListener('click', function () { tryDelete(false); });
+        var cfReload = $('#conflictReload', root);
+        if (cfReload) cfReload.addEventListener('click', function () { reloadLatestForm(); });
+        var cfForce = $('#conflictForce', root);
+        if (cfForce) cfForce.addEventListener('click', function () {
+          if (conflict && conflict.kind === 'gone') {
+            srcSched = getSched(mode); isCopy = false; isNew = true; form.id = uid('n');
+            conflict = null; errMsg = ''; refreshModal(); return;
+          }
+          if (conflictFor === 'delete') tryDelete(true); else trySave(true);
         });
         syncAll();
       }
@@ -1487,21 +1854,28 @@
   function commitSchedule(mode, newSched, label, ctx, pullInfo) {
     if (ctx === 'parentRemote') {
       if (FAM.mirror && FAM.mirror.scheds) FAM.mirror.scheds[mode] = newSched;
-      famSend({ t: 'edit', mode: mode, sched: newSched });
+      if (!famSend({ t: 'edit', mode: mode, sched: newSched })) { toast('아이 폰과 연결이 끊겨 보내지 못했어요', null, null, 3000); return false; }
       renderTab();
       toast(label + ' · 아이 폰에 바로 보냈어요 ✓', null, null, 2600);
-      return;
+      return true;
     }
-    pushUndo(label, mode, scheduleSnapshotForUndo(mode));
-    saveSched(mode, newSched);
+    var before = scheduleSnapshotForUndo(mode);
+    // HB-02: 저장에 성공했을 때만 되돌리기·성공 안내·화면 갱신
+    if (!saveSched(mode, newSched)) {
+      notifySaveFail('저장하지');
+      if (mode === S.mode || S.tab === 'family') renderTab();
+      return false;
+    }
+    pushUndo(label, mode, before);
     var pullAct = pullInfo ? makePullAction(mode, pullInfo.nextId, pullInfo.min, pullInfo.origNextDur) : null;
     if (ctx === 'parentLocal') {
       renderTab();
       undoToast(label + ' · ‘아이 폰’으로 바꾸면 그대로 보여요', pullAct);
-      return;
+      return true;
     }
     renderTab();
     if (mode === S.mode) undoToast(label, pullAct);
+    return true;
   }
 
   /* ---------- 추천 일과 시트 ---------- */
@@ -1543,8 +1917,11 @@
 
   /* ---------- 정리 ⋯ 메뉴 ---------- */
   function gapTotalOf(sched) {
-    var g = 0;
-    for (var i = 1; i < sched.length; i++) { var gg = sched[i].start - blockEnd(sched[i - 1]); if (gg > 0) g += gg; }
+    var g = 0, runEnd = 0;
+    for (var i = 0; i < sched.length; i++) {
+      if (i > 0) { var gg = sched[i].start - runEnd; if (gg > 0) g += gg; }
+      if (blockEnd(sched[i]) > runEnd) runEnd = blockEnd(sched[i]);
+    }
     return g;
   }
   // 첫 블록의 시작 시각은 그대로 두고, 시작 시각 순서대로 모든 블록을 앞 블록 끝에 빈틈 없이 붙인다.
@@ -1557,9 +1934,13 @@
     var ordered = sched.map(function (b, i) { return { b: b, i: i }; })
       .sort(function (x, y) { return (x.b.start - y.b.start) || (x.i - y.i); })
       .map(function (x) { return Object.assign({}, x.b); });
-    for (var k = 1; k < ordered.length; k++) ordered[k].start = clamp(blockEnd(ordered[k - 1]), 0, 1439);
+    var runEnd = ordered[0].start + ordered[0].dur;
+    for (var k = 1; k < ordered.length; k++) {
+      ordered[k].start = clamp(runEnd, 0, 1439);
+      if (ordered[k].start + ordered[k].dur > runEnd) runEnd = ordered[k].start + ordered[k].dur;
+    }
+    if (!saveSched(mode, ordered)) { notifySaveFail('저장하지'); return; }
     pushUndo('빈틈 없이 위로 당겼어요', mode, before);
-    saveSched(mode, ordered);
     if (mode === S.mode || S.tab === 'family') renderTab(); else updateUndoBtn();
     undoToast('빈틈 없이 위로 당겼어요 · ' + gaps + '분 메움');
   }
@@ -1568,8 +1949,8 @@
     if (!sched.length) { toast('블록이 없어요'); return; }
     var before = scheduleSnapshotForUndo(mode);
     var out = sched.map(function (b) { return Object.assign({}, b, { start: clamp(b.start + delta, 0, 1439) }); });
+    if (!saveSched(mode, out)) { notifySaveFail('저장하지'); return; }
     pushUndo('하루 시작 시간을 ' + (delta < 0 ? Math.abs(delta) + '분 앞당겼어요' : delta + '분 미뤘어요'), mode, before);
-    saveSched(mode, out);
     renderTab();
     undoToast((delta < 0 ? '⏪ ' + Math.abs(delta) + '분 앞당겼어요' : '⏩ ' + delta + '분 미뤘어요') + ' · 첫 블록 ' + fmtHM(out[0].start));
   }
@@ -1617,9 +1998,10 @@
         var mr = $('#menuReset', root);
         if (mr) mr.addEventListener('click', function () {
           requireGuardian('일과 초기화는 보호자 확인이 필요해요', function () {
+            var beforeR = scheduleSnapshotForUndo(mode);
+            if (!saveSched(mode, defaultSched(mode))) { popModal(); notifySaveFail('저장하지'); return; }
             popModal();
-            pushUndo('일과를 처음 상태로 되돌렸어요', mode, scheduleSnapshotForUndo(mode));
-            saveSched(mode, defaultSched(mode));
+            pushUndo('일과를 처음 상태로 되돌렸어요', mode, beforeR);
             renderTab();
             undoToast('일과를 처음 상태로 되돌렸어요');
           });
@@ -1627,7 +2009,7 @@
         var mc = $('#menuClearLog', root);
         if (mc) mc.addEventListener('click', function () {
           requireGuardian('오늘 기록을 지우려면 보호자 확인이 필요해요', function () {
-            saveLog(mode, null, {});
+            if (!saveLog(mode, null, {})) { notifySaveFail('기록을 지우지'); return; }
             popModal(); renderTab();
             toast('오늘 완료·별점 기록을 지웠어요');
           });
@@ -1793,18 +2175,40 @@
     for (var k2 = 0; k2 < sched.length; k2++) if (sched[k2].start > nm) return sched[k2];
     return sched[0];
   }
+  // HB-04: 타이머는 ‘일정 기본 길이(base)’와 ‘사용자가 ＋5분으로 더한 시간(extra)’을 나눠 저장한다.
+  //  · 일정 길이가 바뀌면 기본 길이 차이만 반영하고 더한 시간은 그대로 남긴다
+  //  · 시작 전에 누른 ＋5분도 그대로 남아 시작·새로고침·재개 뒤에도 유지된다
+  function timerBaseOf(t, b) {
+    var base = Math.max(1, Math.round(b.dur * 60));
+    var extra = Math.round(t.extra || 0);
+    if (t.base == null) extra = Math.max(0, Math.round((t.total || base) - base));  // 예전 저장값 이전
+    return { base: base, extra: extra };
+  }
+  function newTimerOf(block) {
+    var base = Math.max(1, Math.round(block.dur * 60));
+    return { mode: S.mode, blockId: block.id, base: base, extra: 0, total: base, remaining: base, endAt: 0, running: false };
+  }
   function computeTimer() {
     var sched = getSched(S.mode); if (!sched.length) return null;
     var t = getTimer();
     if (t && t.mode === S.mode) {
       var b = null; for (var i = 0; i < sched.length; i++) if (sched[i].id === t.blockId) b = sched[i];
       if (b) {
-        if (!t.running && t.total !== b.dur * 60 && t.remaining >= t.total - 1) { t.total = b.dur * 60; t.remaining = t.total; }
+        var bx = timerBaseOf(t, b);
+        var baseChanged = false;
+        if (t.base != null && t.base !== bx.base) {
+          var delta = bx.base - t.base;
+          if (t.running) t.endAt += delta * 1000; else t.remaining = Math.max(0, (t.remaining || 0) + delta);
+          baseChanged = true;
+        }
+        t.base = bx.base; t.extra = bx.extra; t.total = Math.max(1, bx.base + bx.extra);
+        if (!t.running && t.remaining > t.total) t.remaining = t.total;
+        if (baseChanged) saveTimer(t);
         return { t: t, block: b };
       }
     }
     var b2 = pickDefaultBlock(sched);
-    return { t: { mode: S.mode, blockId: b2.id, total: b2.dur * 60, remaining: b2.dur * 60, endAt: 0, running: false }, block: b2, ephemeral: true };
+    return { t: newTimerOf(b2), block: b2, ephemeral: true };
   }
   function timerRemainSec(t) { return t.running ? Math.max(0, (t.endAt - Date.now()) / 1000) : Math.max(0, t.remaining); }
   function timerCmd(cmd, blockId) {
@@ -1814,21 +2218,27 @@
     if (blockId) { for (var i = 0; i < sched.length; i++) if (sched[i].id === blockId) block = sched[i]; }
     if (!block) block = cur.block;
     var t = Object.assign({}, cur.t);
-    if (t.blockId !== block.id) t = { mode: S.mode, blockId: block.id, total: block.dur * 60, remaining: block.dur * 60, endAt: 0, running: false };
+    var base = Math.max(1, Math.round(block.dur * 60));
+    if (t.blockId !== block.id) t = newTimerOf(block);
+    if (t.base == null) { t.base = base; t.extra = Math.max(0, Math.round((t.total || base) - base)); }
     if (cmd === 'start' || cmd === 'toggle') {
       if (t.running) { t.remaining = timerRemainSec(t); t.running = false; t.endAt = 0; }
-      else { if (t.remaining <= 0.5) { t.total = block.dur * 60; t.remaining = t.total; } t.endAt = Date.now() + t.remaining * 1000; t.running = true; ensureAudio(); }
+      else {
+        if (t.remaining <= 0.5) { t.base = base; t.extra = 0; t.total = base; t.remaining = base; }
+        t.endAt = Date.now() + t.remaining * 1000; t.running = true; ensureAudio();
+      }
       saveTimer(t);
     } else if (cmd === 'pause') {
       if (t.running) { t.remaining = timerRemainSec(t); t.running = false; t.endAt = 0; saveTimer(t); }
     } else if (cmd === 'plus5') {
-      t.total += 300;
+      t.extra = Math.round(t.extra || 0) + 300;
+      t.total = t.base + t.extra;
       if (t.running) t.endAt += 300000; else t.remaining += 300;
       saveTimer(t); ensureAudio();
     } else if (cmd === 'reset') {
-      t.total = block.dur * 60; t.remaining = t.total; t.running = false; t.endAt = 0; saveTimer(t);
+      t.base = base; t.extra = 0; t.total = base; t.remaining = base; t.running = false; t.endAt = 0; saveTimer(t);
     } else if (cmd === 'select') {
-      t = { mode: S.mode, blockId: block.id, total: block.dur * 60, remaining: block.dur * 60, endAt: 0, running: false }; saveTimer(t);
+      t = newTimerOf(block); saveTimer(t);
     }
     return { t: t, block: block };
   }
@@ -1856,8 +2266,9 @@
     var sched = getSched(S.mode), idx = -1;
     for (var i = 0; i < sched.length; i++) if (sched[i].id === b.id) idx = i;
     if (idx >= 0 && sched.length > 1) {
-      var nx = sched[(idx + 1) % sched.length];
-      saveTimer({ mode: S.mode, blockId: nx.id, total: nx.dur * 60, remaining: nx.dur * 60, endAt: 0, running: false });
+      var nx = nextOf(sched, idx, nowMins());
+      if (nx && nx.block.id === b.id) nx = null;
+      if (nx) saveTimer(newTimerOf(nx.block));
     }
     if (S.tab === 'timer') renderTimer();
   }
@@ -1936,7 +2347,10 @@
     $('#timerReset').addEventListener('click', function () { timerCmd('reset', b.id); renderTimer(); toast('타이머를 처음부터 다시 시작해요', null, null, 1800); });
     $('#timerDone').addEventListener('click', function () {
       var log = getLog(S.mode);
-      if (!log[b.id]) { log[b.id] = { stars: 0, at: Date.now() }; saveLog(S.mode, null, log); }
+      if (!log[b.id]) {
+        log[b.id] = { stars: 0, at: Date.now() };
+        if (!saveLog(S.mode, null, log)) { notifySaveFail('완료 기록을 저장하지'); return; }
+      }
       openRatingSheet(b, true);
     });
     updateTimerUI();
@@ -1954,11 +2368,14 @@
     if (ng) {
       var sched = getSched(S.mode), idx = -1;
       for (var i = 0; i < sched.length; i++) if (sched[i].id === b.id) idx = i;
-      var nx = (idx >= 0 && sched.length > 1) ? sched[(idx + 1) % sched.length] : null;
       var nm = nowMins();
+      var nxInfo = (idx >= 0 && sched.length > 1) ? nextOf(sched, idx, nm) : null;
+      if (nxInfo && nxInfo.block.id === b.id) nxInfo = null;
+      var nx = nxInfo ? nxInfo.block : null;
       if (nx) {
         var ntg = tagOf(nx.tag);
-        var rel = nx.start > nm ? (fmtDur(nx.start - nm) + ' 뒤 시작해요') : (blockEnd(b) <= nm ? '이미 지난 일정이에요' : '이 블록 다음 일정이에요');
+        var rel = nxInfo.tomorrow ? ('내일 ' + fmtHM(nx.start) + '에 시작해요')
+          : (nx.start > nm ? (fmtDur(nx.start - nm) + ' 뒤 시작해요') : '이 블록 다음 일정이에요');
         ng.innerHTML = '<div class="ng-ico" style="--tc:' + ntg.color + '">' + ntg.emoji + '</div><div class="ng-main"><small>다음 블록</small><b>' + fmtHM(nx.start) + ' ' + esc(nx.title) + '</b><span>' + fmtDur(nx.dur) + ' · ' + rel + '</span></div><span class="ng-arrow">›</span>';
         ng.onclick = function () { timerCmd('select', nx.id); renderTimer(); toast('타이머를 옮겼어요 · ' + nx.title, null, null, 1800); };
       } else { ng.innerHTML = '<div class="ng-main"><small>다음 블록</small><b>오늘 일정은 여기까지예요</b></div>'; ng.onclick = null; }
@@ -2464,8 +2881,9 @@
       if (msg.t === 'hello' || msg.t === 'req') { famSendSnap(); return; }
       if (msg.t === 'edit' && msg.mode && Array.isArray(msg.sched) && MODE_MAP[msg.mode]) {
         var clean = sanitizeSched(msg.sched);
-        pushUndo('엄마가 시간표를 바꿨어요', msg.mode, scheduleSnapshotForUndo(msg.mode));
-        saveSched(msg.mode, clean);
+        var beforeFam = scheduleSnapshotForUndo(msg.mode);
+        if (!saveSched(msg.mode, clean)) { notifySaveFail('엄마·아빠가 보낸 시간표를 저장하지'); famSendSnap(); return; }
+        pushUndo('엄마가 시간표를 바꿨어요', msg.mode, beforeFam);
         if (msg.mode === S.mode) renderTab();
         undoToast('👩 엄마·아빠가 시간표를 바꿨어요');
         famSendSnap();
@@ -2618,7 +3036,7 @@
       '<div class="p-now-time" id="pSubline">' + subline + '</div>' +
       '<div class="p-prog"><i id="pProgFill" style="width:' + pct + '%"></i></div>' +
       '<div class="p-now-foot"><span id="pRemain">' + esc(remainTxt) + '</span><span id="pTimerLine">⏱ ' + esc(timerLine) + '</span></div>' +
-      '<div class="p-now-foot"><span>다음 → <b>' + (info.next ? fmtHM(info.next.block.start) + ' ' + esc(info.next.block.title) : '없음') + '</b>' + (info.next && info.next.tomorrow ? ' (내일)' : '') + '</span></div>' +
+      '<div class="p-now-foot"><span>다음 → <b>' + (info.next ? fmtHM(info.next.block.start) + ' ' + esc(info.next.block.title) : '없음') + '</b>' + nextWhenTxt(info.next) + '</span></div>' +
     '</div>';
     h += '<div class="p-stats">' +
       '<div class="p-stat"><b>' + doneN + ' / ' + actSched.length + '</b><small>오늘 완료</small></div>' +
@@ -2836,7 +3254,8 @@
       else { remSec = info.remaining * 60; totalSec = Math.max(1, info.block.dur * 60); pct = Math.round(info.elapsed / info.block.dur * 100); }
       var tc = tg.color; box.style.setProperty('--tc', tc);
       var nx = info.next;
-      nextLine = nx ? ('다음 → <b>' + fmtHM(nx.block.start) + ' ' + esc(nx.block.title) + '</b>' + (nx.tomorrow ? ' (내일)' : '')) : '오늘의 마지막 블록이에요';
+      var standAlso = (info.actives && info.actives.length > 1) ? ('함께 진행 → <b>' + info.actives.slice(1).map(function (x) { return esc(x.title); }).join(', ') + '</b> · ') : '';
+      nextLine = standAlso + (nx ? ('다음 → <b>' + fmtHM(nx.block.start) + ' ' + esc(nx.block.title) + '</b>' + nextWhenTxt(nx)) : '오늘의 마지막 블록이에요');
       box.innerHTML = '<div class="stand-nowtag"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + esc(label) + '</span></div>' +
         '<h2 class="stand-title">' + esc(title) + '</h2>' +
         '<div class="stand-time">' + tline + '</div>' +
@@ -2856,9 +3275,10 @@
         '<div class="stand-next">' + esc(ntb.memo || '곧 시작해요!') + '</div>';
     } else {
       box.style.removeProperty('--tc');
+      var dws = (info.next && info.next.tomorrow) ? '내일' : '오늘';
       box.innerHTML = '<div class="stand-nowtag"><span class="chip">🌙 오늘 일과 끝</span></div><h2 class="stand-title">오늘 하루 수고했어요!</h2>' +
-        '<div class="stand-time">내일 ' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</div>' +
-        '<div class="stand-next">푹 쉬고 내일 다시 만나요</div>';
+        '<div class="stand-time">' + dws + ' ' + fmtHM(sched[0].start) + ' ' + esc(sched[0].title) + '</div>' +
+        '<div class="stand-next">' + (dws === '내일' ? '푹 쉬고 내일 다시 만나요' : '곧 다시 시작해요') + '</div>';
     }
     var sb = $('#stStart');
     if (sb) {
@@ -2890,10 +3310,44 @@
     checkTimerDone();
     checkAlarms();
   }
+  // 다른 탭(또는 다른 창)이 저장소를 바꾸면 이 탭 화면도 바로 맞춘다(HB-01)
+  function onStorageSync(e) {
+    if (!e || !e.key) return;
+    if (e.key === K.timer) {
+      if (S.tab === 'timer') renderTimer(); else if (S.tab === 'stand') updateStandUI(); else if (S.tab === 'schedule') updateHero();
+      return;
+    }
+    if (e.key === K.settings) {
+      try {
+        var ns = JSON.parse(e.newValue || '{}');
+        settings = Object.assign({ tone: 'coach', ripple: true, autoAlarm: true }, ns);
+        if (!TONE_MAP[settings.tone]) settings.tone = 'coach';
+        renderTab();
+      } catch (err) {}
+      return;
+    }
+    if (e.key.indexOf('hb:sched:v1:') === 0) {
+      var m = e.key.slice('hb:sched:v1:'.length);
+      if (S.tab === 'schedule' && m === S.mode) renderSchedule();
+      else if (S.tab === 'timer' && m === S.mode) renderTimer();
+      else if (S.tab === 'stand' && m === S.mode) updateStandUI();
+      else if (S.tab === 'family') renderFamily();
+      return;
+    }
+    if (e.key.indexOf('hb:log:v1:') === 0) {
+      var rest = e.key.slice('hb:log:v1:'.length);
+      var lm = rest.slice(0, rest.lastIndexOf(':'));
+      if (lm !== S.mode) return;
+      if (S.tab === 'schedule') renderSchedule();
+      else if (S.tab === 'stand') updateStandUI();
+      else if (S.tab === 'family') renderFamily();
+    }
+  }
   function init() {
     renderHeader();
     document.body.classList.toggle('stand-black', S.tab === 'stand' && UI.standTheme === 'black');
     renderTab();
+    window.addEventListener('storage', onStorageSync);
     document.addEventListener('pointerdown', function once() { userGestured = true; ensureAudio(); document.removeEventListener('pointerdown', once); }, { passive: true, capture: true });
     document.addEventListener('keydown', function () { userGestured = true; }, { passive: true, capture: true });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalStack.length) popModal(); });
@@ -2905,6 +3359,12 @@
         lastMinute = -1;
       }
     });
+    // 첫 화면을 이미 그렸으니, 첫 틱에서 불필요하게 다시 그려(막대 스크롤이 NOW로 튀지 않게) 기준값을 맞춰 둔다
+    try {
+      var n0 = new Date();
+      lastMinute = nowMins(n0);
+      lastActiveKey = S.mode + ':' + activeIndex(getSched(S.mode), lastMinute) + ':' + dateKey(n0);
+    } catch (e) {}
     setInterval(tickUI, 1000);
     setInterval(function () { if (FAM.role === 'kid' && FAM.connected) famSendSnap(); }, 3000);
     var boot = $('#boot'); if (boot) boot.style.display = 'none';
@@ -2914,7 +3374,7 @@
   }
 
   window.HB = {
-    version: '2.4', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.5', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,

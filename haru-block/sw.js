@@ -3,9 +3,11 @@
    · 페이지 이동과 앱 코드(index.html·app.js·phrases.js)는 네트워크 우선(2초 제한) —
      온라인이면 앱을 열기만 해도 항상 최신 버전을 바로 받고, 실패하면 캐시로 엽니다.
    · 그 밖의 같은 출처 파일(폰트·아이콘·peerjs)은 캐시를 먼저 주고 뒤에서 갱신합니다.
+   · 업데이트는 필수 파일(PRECACHE)을 모두 받은 뒤에만 활성화합니다(HB-07).
+     하나라도 실패하면 새 설치는 실패로 끝나고 이전 정상 캐시·워커를 그대로 둡니다.
    · 파일을 고쳐 올리면 CACHE 이름의 번호를 올려 주세요. */
 const BASE = new URL('./', self.location.href).pathname;  // 배포(/happystudy/haru-block/)·로컬 모두 대응
-const CACHE = 'haru-block-v6';
+const CACHE = 'haru-block-v7';
 const NET_TIMEOUT = 2000;
 const PRECACHE = [
   BASE,
@@ -23,22 +25,53 @@ const PRECACHE = [
 // 앱 코드 파일: 네트워크 우선(2초 타임아웃 → 실패 시 캐시 폴백)
 const CODE_KEYS = [BASE, BASE + 'index.html', BASE + 'app.js', BASE + 'phrases.js'];
 
+async function cacheComplete(cache) {
+  for (let i = 0; i < PRECACHE.length; i++) {
+    const hit = await cache.match(PRECACHE[i]);
+    if (!hit) return false;
+  }
+  return true;
+}
+// 필수 파일을 모두 받아 캐시에 넣는다. 하나라도 실패하면 새 캐시를 지우고 실패를 던진다.
 async function precache() {
   const cache = await caches.open(CACHE);
-  await Promise.all(
-    PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
-  );
-  return !!(await cache.match(BASE + 'index.html'));
+  try {
+    if (!(await cacheComplete(cache))) {
+      let failed = '';
+      await Promise.all(PRECACHE.map(async (url) => {
+        try {
+          const res = await fetch(new Request(url, { cache: 'reload' }));
+          if (!res || !res.ok) throw new Error('status ' + (res ? res.status : 'network'));
+          await cache.put(url, res.clone());
+        } catch (err) { failed = failed || (url + ' ' + (err && err.message)); }
+      }));
+      if (failed) throw new Error('precache failed: ' + failed);
+    }
+    if (!(await cacheComplete(cache))) throw new Error('precache incomplete');
+    return true;
+  } catch (e) {
+    // 부분 실패: 반쪽짜리 새 캐시를 지우고 이전 정상 캐시·워커를 그대로 둔다
+    try { await caches.delete(CACHE); } catch (e2) {}
+    throw e;
+  }
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(precache().then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    await precache();          // 실패하면 install 자체가 실패 → 이전 워커·이전 캐시 유지
+    await self.skipWaiting();  // 모든 필수 파일이 준비된 뒤에만 새 버전으로 전환
+  })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    // 새 캐시를 먼저 채운 뒤에만 옛 haru-block 캐시를 지운다
-    const ready = await precache();
+    // 새 캐시가 필수 파일까지 갖췄고 완전할 때만 옛 haru-block 캐시를 지운다
+    let ready = false;
+    try {
+      const cache = await caches.open(CACHE);
+      ready = await cacheComplete(cache);
+      if (!ready) ready = await precache();
+    } catch (e) { ready = false; }
     if (ready) {
       const keys = await caches.keys();
       await Promise.all(keys
@@ -62,7 +95,11 @@ function networkFirst(req, cacheKey) {
     };
     const fallback = () => {
       if (settled) return;
-      caches.match(cacheKey).then((hit) => finish(hit || Response.error())).catch(() => finish(Response.error()));
+      // 현재 CACHE를 먼저 보고, 없으면 남아 있는 haru-block 캐시를 찾는다
+      caches.open(CACHE).then((c) => c.match(cacheKey)).then((hit) => {
+        if (hit) return hit;
+        return caches.match(cacheKey);
+      }).then((hit) => finish(hit || Response.error())).catch(() => finish(Response.error()));
     };
     timer = setTimeout(fallback, NET_TIMEOUT);
     // 브라우저 HTTP 캐시(예: GitHub Pages max-age)를 건너뛰고 진짜 네트워크에서 최신 파일을 받는다

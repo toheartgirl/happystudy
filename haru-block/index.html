@@ -199,7 +199,7 @@ textarea.f-input{padding:12px 14px;min-height:92px;resize:vertical;line-height:1
 .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tc, var(--brand));animation:pulse 1.8s infinite;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc,var(--brand)) 55%, transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .hero-clock{color:var(--ink-3);font-weight:650}
-.hero-title{font-family:var(--title);font-size:25px;font-weight:400;line-height:1.25;margin:7px 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:keep-all}
+.hero-title{font-family:var(--title);font-size:25px;font-weight:400;line-height:1.25;margin:7px 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
 .hero-title .chip{font-family:var(--sans);font-size:12px}
 .hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hero-time{font-size:14px;font-weight:750;color:var(--ink-2)}
@@ -273,8 +273,8 @@ textarea.f-input{padding:12px 14px;min-height:92px;resize:vertical;line-height:1
 .now-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:color-mix(in srgb,var(--tc) 52%,var(--ink));background:color-mix(in srgb,var(--tc) 15%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 34%, transparent);padding:2px 8px;border-radius:99px}
 .now-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--tc);animation:nowBlink 1.8s infinite}
 @keyframes nowBlink{0%,100%{opacity:1}50%{opacity:.7}}
-.card-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:3px;word-break:keep-all}
-.card-memo{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45;word-break:keep-all}
+.card-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.card-memo{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .link-btn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:750;background:color-mix(in srgb,var(--tc) 13%, var(--card));color:color-mix(in srgb,var(--tc) 52%, var(--ink));border:1px solid color-mix(in srgb,var(--tc) 28%, transparent);white-space:nowrap;max-width:100%}
 .rate-chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:11px;background:var(--gold-soft);color:#8A6006;font-size:13px;font-weight:750;border:1px solid color-mix(in srgb,#E6A317 30%, transparent)}
@@ -323,7 +323,13 @@ body.dragging-active{user-select:none;-webkit-user-select:none}
 .tl-info{position:relative;z-index:8;grid-column:1;grid-row:2;min-width:0;min-height:0;padding:0 4px 0 11px;cursor:pointer;touch-action:pan-y;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1px}
 .tl-title{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.28}
 .tl-block.short .tl-title{font-size:13.5px;line-height:1.25}
-.tl-block.long-title .tl-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;font-size:13px;line-height:1.22}
+.tl-block.long-title .tl-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;font-size:13px;line-height:1.22}
+.tl-block.parallel{border-radius:12px}
+.tl-block.parallel .tl-move-handle{width:32px;margin-right:2px}
+.tl-block.parallel .len-handle{font-size:10px;gap:2px}
+.tl-block.parallel .tl-top-handle{padding:0 3px 0 6px;font-size:9.5px}
+.tl-block.parallel .tl-info{padding-left:8px}
+.tl-block.parallel .tl-now-tag{font-size:8px;padding:1px 3px;right:2px}
 .tl-block.short.long-title .tl-title{font-size:12.5px;line-height:1.18}
 .tl-line2{display:block;font-size:11px;font-weight:700;color:var(--ink-2);margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .tl-tag{display:inline-block;font-style:normal;font-weight:800;font-size:10px;line-height:1.4;color:color-mix(in srgb,var(--tc) 52%, var(--ink));background:color-mix(in srgb,var(--tc) 14%, var(--card));border:1px solid color-mix(in srgb,var(--tc) 28%, transparent);border-radius:6px;padding:0 4px;margin-right:1px}
@@ -615,6 +621,22 @@ body.stand-black .tab-btn.active{color:#FF8A58}
 .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:97;overflow:hidden}
 .confetti-piece{position:absolute;font-size:21px;animation:confettiFall 1.3s ease-out forwards}
 @keyframes confettiFall{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}100%{transform:translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.15);opacity:0}}
+
+.edit-overlap{display:none;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:var(--gold-soft);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.45;border:1px solid color-mix(in srgb,#E6A317 34%, transparent);overflow-wrap:anywhere}
+.edit-overlap.show{display:block}
+.edit-conflict{margin:8px 0 2px;padding:10px 12px;border-radius:14px;background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 34%, transparent);color:var(--ink);font-size:13px;line-height:1.5}
+.edit-conflict b{display:block;font-size:13.5px;margin-bottom:4px;color:var(--danger)}
+.edit-conflict p{font-size:12.5px;color:var(--ink-2);font-weight:650;overflow-wrap:anywhere}
+.edit-conflict .conflict-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.edit-conflict .conflict-btns .btn{flex:1;min-height:44px}
+
+/* HB-08: 공백 없이 긴 제목(40자)도 화면 폭 안에서 줄바꿈되도록 */
+.hero-title,.card-title,.card-memo,.p-now-title,.p-main b,.stand-title,.stand-time,.stand-next,.timer-title,.ng-main b,.rate-title,.sheet-title,.sheet-sub,.nag-msg,.rec-phrase,.alarm-text,.preset-desc,.fam-desc,.tl-line2,.tl-tag,.chip,.edit-conflict,.rate-praise,.f-endnote{overflow-wrap:anywhere;word-break:keep-all}
+.hero-next span:first-child{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.hero-title-txt{min-width:0;flex:1 1 0;overflow-wrap:anywhere;word-break:keep-all}
+.hero-next{min-width:0}
+.p-now-title,.p-main,.ng-main,.preset-name{min-width:0}
+.toast #toastMsg{overflow-wrap:anywhere}
 
 @media (max-width: 370px){
   .brand p{display:none}
