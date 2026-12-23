@@ -23,6 +23,7 @@
   var K_RECS = 'hb:recs:v1';
   var K_CUSTOM = 'hb:customphrases:v1';
   var K_MIRROR = 'hb:native:mirror:v1';
+  var K_PACK = 'hb:nagPack';  // v11: 52종 말투 팩 선택 id
   var STAGE_IDX = { before: 0, start: 1, late: 2, done: 3 };
   var WK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -64,18 +65,43 @@
     if (b.tag === '음악') return 'homework';
     return 'homework';
   }
-  function phraseFor(tone, cat, stage) {
+  function phraseFor(tone, cat, stage, task) {
     var D = hbData(); if (!D) return '';
     var cm = readJSON(K_CUSTOM, {});
     var k = tone + '|' + cat + '|' + stage;
     if (cm && cm[k]) return cm[k];
+    // v11: 52종 말투 팩 — app.js 와 같은 규칙(단계·날짜 seed 로 2문장 중 하나, {task} 치환)
+    if (typeof tone === 'string' && tone.indexOf('pack:') === 0) {
+      var VP = window.HB_VOICE_PACKS || null;
+      var pack = selectedPack();
+      if (VP && pack && ('pack:' + pack.id) === tone) {
+        var catName = '';
+        try { catName = (D.CAT_MAP && D.CAT_MAP[cat] && D.CAT_MAP[cat].name) || ''; } catch (e) {}
+        return VP.line(pack, STAGE_IDX[stage], { task: task || catName || '공부', catId: cat, label: catName }, pack.id + '|' + cat + '|' + stage + '|' + dateKeyOf(new Date()));
+      }
+    }
     var p = D.PHRASES && D.PHRASES[tone] && D.PHRASES[tone][cat];
     var idx = STAGE_IDX[stage];
     return (p && p[idx]) || '';
   }
-  function finishLine(tone) {
+  function finishLine(tone, block, cat) {
     var D = hbData(); if (!D) return '';
+    if (typeof tone === 'string' && tone.indexOf('pack:') === 0) {
+      var VP = window.HB_VOICE_PACKS || null;
+      var pack = selectedPack();
+      if (VP && pack && ('pack:' + pack.id) === tone) {
+        var catName = '';
+        try { catName = (D.CAT_MAP && D.CAT_MAP[cat] && D.CAT_MAP[cat].name) || ''; } catch (e) {}
+        return VP.line(pack, 3, { task: block ? block.title : '', catId: cat || '', label: catName }, pack.id + '|' + (cat || '') + '|done|' + dateKeyOf(new Date()));
+      }
+    }
     return (D.FINISH_LINES && D.FINISH_LINES[tone]) || '시간이 다 됐어요! 스스로 완료 체크해 볼까요?';
+  }
+  function selectedPack() {
+    var VP = window.HB_VOICE_PACKS || null; if (!VP) return null;
+    var v = readJSON(K_PACK, null);
+    if (v && typeof v === 'object') v = v.id || null;
+    return (v && VP.get(v)) ? VP.get(v) : null;
   }
 
   /* ───────────── 알람 목록 계산 (오늘 + 내일, 최대 64개) ───────────── */
@@ -87,6 +113,8 @@
     if (!sched.length) return [];
     var st = H.settings || {};
     var tone = st.tone || 'coach';
+    var pack = selectedPack();
+    var voiceId = pack ? ('pack:' + pack.id) : tone;
     var recs = recsMap();
     var now = Date.now();
     var out = [];
@@ -103,26 +131,29 @@
         if (st.autoAlarm !== false) {
           phases.push({
             phase: 'before', recStage: 'before', at: startMs - 5 * 60000,
+            label: '5분 전 예고',
             title: '⏰ 5분 뒤 ' + b.title + ' 시작!',
-            body: phraseFor(tone, cat, 'before')
+            body: phraseFor(voiceId, cat, 'before', b.title)
           });
         }
         phases.push({
           phase: 'start', recStage: 'start', at: startMs,
+          label: '정각 출동',
           title: '⏰ 지금 ' + b.title + ' 할 시간!',
-          body: phraseFor(tone, cat, 'start')
+          body: phraseFor(voiceId, cat, 'start', b.title)
         });
         if (b.dur >= 10) {
           phases.push({
             phase: 'end', recStage: 'done', at: startMs + b.dur * 60000,
+            label: '완료 칭찬',
             title: '🎉 ' + b.title + ' 끝!',
-            body: finishLine(tone)
+            body: finishLine(voiceId, b, cat)
           });
         }
         for (var j = 0; j < phases.length; j++) {
           var ph = phases[j];
           if (ph.at <= now + 4000) continue;
-          var vk = tone + '|' + cat + '|' + ph.recStage;
+          var vk = voiceId + '|' + cat + '|' + ph.recStage;
           out.push({
             id: mode + '|' + b.id + '|' + ph.phase + '|' + dk,
             slotKey: mode + '|' + b.id + '|' + ph.phase,
@@ -130,7 +161,14 @@
             title: ph.title,
             body: ph.body || ph.title,
             voiceKey: recs[vk] ? vk : '',
-            nagText: ph.body || ph.title
+            nagText: ph.body || ph.title,
+            voice: voiceId,
+            packId: pack ? pack.id : '',
+            packName: pack ? pack.name : '',
+            packEmoji: pack ? pack.emoji : '',
+            voiceChip: pack ? (pack.voiceChip || '') : '',
+            lang: pack ? (pack.lang || 'ko-KR') : 'ko-KR',
+            label: ph.label || ''
           });
         }
       }
@@ -141,7 +179,7 @@
 
   function scheduleSignature(items) {
     var s = items.length + '';
-    for (var i = 0; i < items.length; i++) s += '|' + items[i].id + '@' + items[i].triggerAtMs + ':' + items[i].voiceKey;
+    for (var i = 0; i < items.length; i++) s += '|' + items[i].id + '@' + items[i].triggerAtMs + ':' + items[i].voiceKey + ':' + (items[i].packId || '') + ':' + (items[i].body || '');
     return s;
   }
 

@@ -1,0 +1,90 @@
+PASS 1.01 .sheet-actions position sticky · bottom 0px · 불투명 배경 · .edit-sheet padding-bottom 0 — {'vh': 844, 'scrollTop': 0, 'scrollH': 1077, 'clientH': 776, 'position': 'sticky', 'bottom': '0px', 'bg': 'rgb(255, 255, 255)', 'bar': {'top': 774, 'bottom': 845, 'h': 71}, 'btns': [{'txt': '취소', 'id'
+PASS 1.02 편집 시트 하단 버튼 순서: 취소 | 복사 | 삭제 | 저장 — [{'txt': '취소', 'id': '', 'x': 18, 'y': 785, 'w': 79, 'h': 48, 'bottom': 833, 'inView': True, 'hit': True}, {'txt': '복사', 'id': 'editCopy', 'x': 105, 'y': 785, 'w': 79, 'h': 48, 'bottom': 833, 'inView'
+PASS 1.03 스크롤 없이(맨 위 scrollTop=0) 4버튼 모두 뷰포트 안 · 손가락 중심 히트 정상(가려짐 없음) — {'vh': 844, 'scrollTop': 0, 'scrollH': 1077, 'clientH': 776, 'position': 'sticky', 'bottom': '0px', 'bg': 'rgb(255, 255, 255)', 'bar': {'top': 774, 'bottom': 845, 'h': 71}, 'btns': [{'txt': '취소', 'id'
+PASS 1.04 맨 아래 스크롤: 버튼 고정 유지 · 메모 입력칸이 액션 바 위에 온전히 보임(겹침 없음) — ({'vh': 844, 'scrollTop': 301, 'scrollH': 1077, 'clientH': 776, 'position': 'sticky', 'bottom': '0px', 'bg': 'rgb(255, 255, 255)', 'bar': {'top': 772, 'bottom': 843, 'h': 71}, 'btns': [{'txt': '취소', '
+PASS 1.05 콘솔 오류 0 (그룹 1)
+PASS 1.06 짧은 화면 360×640 에서도 scrollTop=0 상태로 4버튼 모두 뷰포트 안·히트 정상 — {'vh': 640, 'scrollTop': 0, 'scrollH': 1077, 'clientH': 589, 'position': 'sticky', 'bottom': '0px', 'bg': 'rgb(255, 255, 255)', 'bar': {'top': 572, 'bottom': 643, 'h': 71}, 'btns': [{'txt': '취소', 'id'
+PASS 1.07 콘솔 오류 0 (그룹 1b)
+PASS 2.01 복사 탭 직후: 일정은 그대로(21블록·변화 0) · 바로 꽂아 넣지 않음 — (21, [450, 490, 505, 545, 615])
+PASS 2.02 복사본 추가 시트 열림: 제목 “복사본 추가” · 안내 1줄 “복사한 일정이에요 — 원하는 시간을 골라 저장하세요” 상단 표시 — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '09:05', 'durTxt': '40분', 'titleVal': '연산 워밍업
+PASS 2.03 제목·시작(09:05)·길이(40분)·태그(수학)·링크·메모가 원본 내용 그대로 채워짐 — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '09:05', 'durTxt': '40분', 'titleVal': '연산 워밍업
+PASS 2.04 뒤 일정 자동 밀기 기본 꺼짐(unchecked) — 전역 설정(True)은 유지 — (False, True)
+PASS 2.05 복사본 시트 버튼은 [취소, 저장]뿐(복사·삭제 없음) · 스크롤 없이 바로 보임 · 안내문 상단 — (['취소', '저장'], [{'txt': '취소', 'id': '', 'x': 18, 'y': 784, 'w': 151, 'h': 48, 'bottom': 832, 'inView': True, 'hit': True}, {'txt': '저장', 'id': 'editSave', 'x': 177, 'y': 784, 'w': 195, 'h': 48, 'botto
+PASS 2.06 시간 바꿔 저장 → 10:00에 복사본 추가(22블록, 새 copy id) · 원본 연산 워밍업 그대로 — (22, {'id': 'copymxxy63my3rr', 'start': 600, 'dur': 40, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기', 'fixed'
+PASS 2.07 뒤 일정 안 밀림: 기존 21블록 전부 id/start/dur 그대로 · 10:00 자리(개념 뒤·물 앞)에 정렬 삽입 — ([450, 490, 505, 545, 600, 615, 630], True)
+PASS 2.08 복사 저장 토스트 “블록을 복사했어요” + [되돌리기] · 시트 닫힘 · 전역 ripple 설정 그대로 True — ('블록을 복사했어요 · ‘수학 개념·원리 탐구’와 15분 겹쳐 나란히 표시돼요', True)
+PASS 2.09 되돌리기 → 복사 전 21블록 원상복구 — 21
+PASS 2.10 되돌리기 후 토스트 “되돌렸어요 · 블록을 복사했어요” — 되돌렸어요 · 블록을 복사했어요
+PASS 2.11 다시 복사 → 복사본 시트(내용 그대로)
+PASS 2.12 취소 → 시트 닫힘 · 일정 21블록 변화 없음 · 새 토스트 없음(취소로 아무것도 변하지 않음) — ('되돌렸어요 · 블록을 복사했어요', '되돌렸어요 · 블록을 복사했어요', 21)
+PASS 2.13 복사본 시트로 바뀌어도 히스토리 겹은 그대로(layers 1 · depth 2) — {'depth': 2, 'skip': 0, 'layers': 1, 'rootExitAt': 0, 'modals': 1, 'tab': 'schedule', 'view': 'cards'}
+PASS 2.14 복사본 시트에서 뒤로가기 → 시트 닫힘 · 일정 변화 없음 · 앱 유지 — {'depth': 1, 'skip': 0, 'layers': 0, 'rootExitAt': 0, 'modals': 0, 'tab': 'schedule', 'view': 'cards'}
+PASS 2.15 24:00 클램프: 취침 복사본 시트 시작 13:30 · 길이 10시간 30분 — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '13:30', 'durTxt': '10시간 30분', 'titleVal': '취
+PASS 2.16 취침 복사 저장 → 시작 810(13:30) · 끝 1440(24:00) · ripple 기본 꺼짐이라 다른 일정 안 밀림 — [{'id': 'copymxxy66sbl3s', 'start': 810, 'dur': 630, 'title': '취침', 'tag': '생활', 'link': '', 'memo': '푹 자고 내일 또 만나요', 'fixed': False}]
+PASS 2.17 되돌리기 → 21블록 복원
+PASS 2.98 콘솔 오류 0 (그룹 2)
+PASS 3.01 복사본 시트: 기본 시작 09:05 · ripple 꺼짐 상태 확인 — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '09:05', 'durTxt': '40분', 'titleVal': '연산 워밍업
+PASS 3.02 복사본 시트에서 “뒤 일정 자동 밀기” 체크
+PASS 3.03 ripple 체크 저장 → 바로 뒤 09:05에 복사본 삽입 · 연산 워밍업 내용 그대로 · 새 copy id — (22, {'id': 'copymxxy63gbb8n', 'start': 545, 'dur': 40, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기', 'fixed'
+PASS 3.04 뒤 일정 40분 밀림: 수학 개념 09:05→09:45 · 양치 20:30→21:10 · 취침 21:00→21:40 · 겹침 0 — ([450, 490, 505, 545, 585, 655], {'id': 'homeschool-def-21', 'start': 1300, 'dur': 630, 'title': '취침', 'tag': '생활', 'link': '', 'memo': '푹 자고 내일 또 만나요'})
+PASS 3.05 복사 저장 토스트 “블록을 복사했어요” + [되돌리기] — 블록을 복사했어요
+PASS 3.06 복사본 편집 시트: “일정 편집” · 삭제 버튼 있음 · 제목 연산 워밍업
+PASS 3.07 복사본 시트 히스토리 레이어 1(depth 2) · ripple 체크 켜짐
+PASS 3.08 복사본 삭제 → 21블록 · 밀려 내려갔던 뒤 일정이 삭제된 40분만큼 위로 복귀(개념 09:05·양치 20:30·취침 21:00) — (21, [450, 490, 505, 545, 615, 630], 1260)
+PASS 3.09 삭제 토스트 “블록을 지우고 뒤 일정을 40분 당겼어요” + [되돌리기] — 블록을 지우고 뒤 일정을 40분 당겼어요
+PASS 3.10 삭제 후 겹침 0 · 시트 닫힘
+PASS 3.11 되돌리기 → 삭제 전 22블록(복사본 09:05·개념 09:45·취침 21:40) 그대로 복원 — (22, [450, 490, 505, 545, 585, 655])
+PASS 3.12 토스트 “되돌렸어요 · 블록을 지우고 뒤 일정을 40분 당겼어요” — 되돌렸어요 · 블록을 지우고 뒤 일정을 40분 당겼어요
+PASS 3.98 콘솔 오류 0 (그룹 3)
+PASS 4.01 뒤 일정 밀기 끄기
+PASS 4.02 편집 시트 ripple 체크 꺼짐
+PASS 4.03 ripple OFF 삭제: 해당 블록만 삭제(20블록) · 뒤 일정 그대로(개념 09:05·취침 21:00) · 토스트 “블록을 삭제했어요” — (20, '블록을 삭제했어요')
+PASS 4.04 되돌리기 → 21블록 원복
+PASS 4.05 ripple ON 연속 삭제(방 정리 15분) → 뒤 일정 전부 15분 위로: 연산 08:10·개념 08:50·취침 20:45 · 겹침 0 — ([450, 490, 530, 600, 615], 1245)
+PASS 4.06 토스트 “블록을 지우고 뒤 일정을 15분 당겼어요” + 되돌리기 — 블록을 지우고 뒤 일정을 15분 당겼어요
+PASS 4.07 되돌리기 → 방 정리 08:10 15분 · 원래 21블록 복원 — [450, 490, 505, 545]
+PASS 4.08 세팅: 방 정리 08:10–08:20(10분) · 다음 연산 08:25(빈틈 5분) — {'id': 'homeschool-def-2', 'start': 490, 'dur': 10, 'title': '방 정리 & 책상 청소', 'tag': '생활', 'link': '', 'memo': '책상 위에 오늘 공부할 것만 남기기'}
+PASS 4.09 빈틈(5분)이 있던 다음 블록은 흡수·이동 안 함: 연산 08:25 유지 · 취침 21:00 유지 · 토스트 “블록을 삭제했어요” — (20, 505, '블록을 삭제했어요')
+PASS 4.10 마지막 블록(취침) 삭제 → 20블록 · 토스트 “블록을 삭제했어요” (당길 뒤 일정 없음) — (20, '블록을 삭제했어요')
+PASS 4.11 되돌리기 → 21블록·취침 복원
+PASS 4.12 첫 블록(00:00–00:20) 삭제 → 뒤 일정 20분 당김: 둘째 00:20→00:00(0 클램프)·셋째 00:30·넷째 01:00 · 토스트 20분 — ([{'id': 't2', 'start': 0, 'dur': 30, 'title': '둘째 블록', 'tag': '수학', 'link': '', 'memo': ''}, {'id': 't3', 'start': 30, 'dur': 30, 'title': '셋째 블록', 'tag': '수학', 'link': '', 'memo': ''}, {'id': 't4', 
+PASS 4.13 겹침 방지 클램프: 겹침 중간(40분) 삭제 → 앞 블록 끝(60)에 막혀 40분이 아닌 20분만 당김 · 겹침 0 · 토스트 “20분” — ([{'id': 'x1', 'start': 0, 'dur': 60, 'title': '겹침 앞', 'tag': '수학', 'link': '', 'memo': ''}, {'id': 'x3', 'start': 60, 'dur': 20, 'title': '겹침 뒤', 'tag': '수학', 'link': '', 'memo': ''}, {'id': 'x4', 's
+PASS 4.98 콘솔 오류 0 (그룹 4)
+PASS 5.01 대시보드(parentLocal) 복사 → 복사본 추가 시트(제목·안내·내용 그대로·ripple 기본 꺼짐) — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '09:05', 'durTxt': '40분', 'titleVal': '연산 워밍업
+PASS 5.02 대시보드 복사(ripple 체크) 저장 → 22블록·09:05 복사본·개념 09:45·취침 21:40 · 대시보드 22행 · 토스트 — (22, {'id': 'copymxxy643xxfz', 'start': 545, 'dur': 40, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기', 'fixed'
+PASS 5.03 대시보드에서 복사본 삭제 → 21블록·개념 09:05·취침 21:00 복귀 · 대시보드 21행 — (21, [450, 490, 505, 545, 615])
+PASS 5.04 대시보드 삭제 토스트 “블록을 지우고 뒤 일정을 40분 당겼어요” + [되돌리기] — 블록을 지우고 뒤 일정을 40분 당겼어요 · ‘아이 폰’으로 바꾸면 그대로 보여요
+PASS 5.05 대시보드 되돌리기 → 22블록 복원 · 대시보드 22행 갱신 — (22, 22)
+PASS 5.98 콘솔 오류 0 (그룹 5 parentLocal)
+PASS 5.06 아이·엄마 폰 연결됨 · 엄마 대시보드 21행 — ('connected', 21)
+PASS 5.07 엄마 폰(parentRemote) 복사 → 복사본 추가 시트(ripple 기본 꺼짐·내용 그대로 · 아이 일정 아직 21블록) — {'open': True, 'title': '복사본 추가', 'note': '복사한 일정이에요 — 원하는 시간을 골라 저장하세요', 'noteTop': 131, 'noteBottom': 172, 'noteInView': True, 'ripple': False, 'start': '09:05', 'durTxt': '40분', 'titleVal': '연산 워밍업
+PASS 5.08 엄마 폰 복사 저장 → 아이 폰에 바로 반영: 22블록·09:05 복사본·개념 09:45·취침 21:40 · 엄마 대시보드 22행 — (22, {'id': 'copymxxy61mobyi', 'start': 545, 'dur': 40, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기', 'fixed'
+PASS 5.09 엄마 폰 토스트에 “블록을 복사했어요 · 아이 폰에 바로 보냈어요 ✓” — 블록을 복사했어요 · 아이 폰에 바로 보냈어요 ✓
+PASS 5.10 엄마 폰에서 복사본 삭제 → 아이 폰 21블록·개념 09:05·취침 21:00 복귀 · 엄마 대시보드 21행 — (21, [450, 490, 505, 545, 615])
+PASS 5.11 엄마 폰 삭제 토스트 “블록을 지우고 뒤 일정을 40분 당겼어요 · 아이 폰에 바로 보냈어요 ✓” — 블록을 지우고 뒤 일정을 40분 당겼어요 · 아이 폰에 바로 보냈어요 ✓
+PASS 5.12 아이 폰: 엄마가 바꿨다는 토스트 + 되돌리기 버튼 — ('👩 엄마·아빠가 시간표를 바꿨어요', '되돌리기')
+PASS 5.13 아이 폰 되돌리기 → 22블록 복원(복사본 09:05 · 개념 09:45) — (22, 545)
+PASS 5.98b 콘솔 오류 0 (그룹 5b parentRemote) — ([], [])
+PASS 6.01 막대 힌트 “▲ 시작 · ⠿ 이동 · ⇕ 길이” · 손잡이 3종 21개씩 — ▲ 시작 · ⠿ 이동 · ⇕ 길이
+PASS 6.02 ⠿ 이동(방 정리→08:35) ripple: 제자리 이동·연산 08:30·개념 09:30 · 배지 “뒤 일정 +25분” — ({'id': 'homeschool-def-2', 'start': 515, 'dur': 15, 'title': '방 정리 & 책상 청소', 'tag': '생활', 'link': '', 'memo': '책상 위에 오늘 공부할 것만 남기기'}, '08:35 – 08:50 · 15분뒤 일정 +25분', '블록을 옮겼어요 · 방 정리 & 책상 청소 08:35–08
+PASS 6.03 ⠿ 이동 되돌리기 → 원복 — [450, 490, 505, 545]
+PASS 6.04 ▲ 시작 당기기: 연산 08:10–09:05 55분 · 기상 07:15·방 정리 07:55 함께 위로 · 배지 “앞 일정 함께 -15분” — ({'id': 'homeschool-def-3', 'start': 490, 'dur': 55, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기'}, '08:10 – 
+PASS 6.05 ▲ 시작 되돌리기 → 연산 08:25 40분 원복
+PASS 6.06 ⇕ 길이 줄임(연산 -20분) → 바로 뒷 블록만 흡수: 연산 20분 · 개념 08:45–10:15 90분(끝 고정) · 물 이하 그대로 · “뒤 일정 흡수 +20분” — ({'id': 'homeschool-def-3', 'start': 505, 'dur': 20, 'title': '연산 워밍업', 'tag': '수학', 'link': 'https://toheartgirl.github.io/happystudy/math-racing/', 'memo': '기초 속도·정확도 — 가볍게 손 풀고 성취감 올리기'}, {'id': 'h
+PASS 6.07 흡수 되돌리기 → 연산 40분·개념 70분 원복
+PASS 6.98 콘솔 오류 0 (그룹 6)
+PASS 7.01 sw.js 캐시 이름 haru-block-v11 · 2초 타임아웃 · CODE_KEYS(index.html·app.js·phrases.js) · 옛 haru-block 캐시 정리
+PASS 7.02 sw.js: 폰트·아이콘·peerjs(그 외 파일)는 캐시 우선 분기 유지
+PASS 7.03 index.html: .edit-sheet .sheet-actions sticky·bottom:0·불투명 배경(var(--card)) · .copy-note 스타일
+PASS 7.04 app.js: HB.version 2.9 · simulateDeletePull · “블록을 지우고 뒤 일정을 ” 메시지 · “복사본 추가”·“복사한 일정이에요” 문구
+PASS 8.01 SW 등록·활성화(haru-block-v11 캐시 생성) — ({'ok': True, 'scope': 'http://127.0.0.1:8991/happystudy/haru-block/'}, ['haru-block-v11'])
+PASS 8.02 프리캐시에 app.js 저장됨(마커 없음) — 312580
+PASS 8.03 앱 코드 네트워크 우선: app.js 갱신 후 새로 열면 캐시(구버전)가 아닌 최신 코드 즉시 실행 — net-first-1
+PASS 8.04 새 app.js가 캐시에도 갱신됨
+PASS 8.05 2초 타임아웃 캐시 폴백: 서버 3초 지연 중에도 ~2초 안에 직전 캐시버전으로 앱 열림 — ('net-first-1', 2.08)
+PASS 8.06 지연 응답이 도착하자 뒤에서 캐시가 최신(net-first-2)으로 갱신됨
+PASS 8.07 다음에 새로 열면 net-first-2 실행 — net-first-2
+PASS 8.08 peerjs(그 외 파일)는 캐시 우선 유지: 파일이 바뀌어도 첫 fetch는 캐시본(마커 없음) — 92863
+PASS 8.98 콘솔 오류 0 (그룹 8 SW)
+
+== 88/88 PASS · console errors 0 ==

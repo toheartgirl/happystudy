@@ -6,6 +6,7 @@
   'use strict';
 
   var D = window.HB_DATA;
+  var VP = window.HB_VOICE_PACKS || null;  // v11: 52종 말투 팩 (voice-packs.js)
   var TAGS = D.TAGS, TAG_MAP = D.TAG_MAP, MODES = D.MODES, MODE_MAP = D.MODE_MAP,
       PRESETS = D.PRESETS, MODE_DEFAULT = D.MODE_DEFAULT, TONES = D.TONES, TONE_MAP = D.TONE_MAP,
       STAGES = D.STAGES, CATS = D.CATS, CAT_MAP = D.CAT_MAP, PHRASES = D.PHRASES,
@@ -109,6 +110,7 @@
     ui: 'hb:ui:v1', settings: 'hb:settings:v1', timer: 'hb:timer:v1', custom: 'hb:customphrases:v1',
     recs: 'hb:recs:v1', fam: 'hb:fam:v1', sets: 'hb:sets:v1', weekday: 'hb:rules:weekday:v1', dateRules: 'hb:rules:date:v1',
     cats: 'hb:cats:v1', goals: 'hb:goals:v1', ddays: 'hb:ddays:v1',
+    nagPack: 'hb:nagPack',  // v11: 선택한 52종 말투 팩 id (기존 말투는 hb:settings:v1 의 tone 그대로 · hb:nagStyle 이라는 옛 키는 건드리지 않는다)
     sched: function (mode) { return 'hb:sched:v1:' + mode; },
     log: function (mode, date) { return 'hb:log:v1:' + mode + ':' + date; },
     fired: function (mode, date) { return 'hb:fired:v1:' + mode + ':' + date; },
@@ -1674,20 +1676,66 @@
   var STAGE_IDX = { before: 0, start: 1, late: 2, done: 3 };
   function getCustomMap() { return store.get(K.custom, {}); }
   function phraseKey(tone, cat, stage) { return tone + '|' + cat + '|' + stage; }
+  /* ---------- v11: 52종 말투 팩 연결 ----------
+     · 기본 4말투는 hb:settings:v1 의 tone 그대로
+     · 52종 팩을 고르면 hb:nagPack 에 팩 id 가 저장되고, 말투 id 는 'pack:<id>' 가 된다
+     · 말투 id 가 'pack:<id>' 면 문구는 팩의 4단계 대사(그날그날 다른 변형), 목소리는 팩의 언어·높낮이·속도 */
+  function packIdOfVoice(tone) { return (typeof tone === 'string' && tone.indexOf('pack:') === 0) ? tone.slice(5) : null; }
+  function selectedPackId() {
+    if (!VP) return null;
+    var v = store.get(K.nagPack, null);
+    if (v && typeof v === 'object') v = v.id || null;
+    return (v && VP.get(v)) ? String(v) : null;
+  }
+  function selectedPack() { var id = selectedPackId(); return id ? VP.get(id) : null; }
+  function packAsTone(p) {
+    return { id: 'pack:' + p.id, packId: p.id, isPack: true, name: p.name, short: p.short || p.name, emoji: p.emoji, desc: p.desc || '',
+      color: p.color || '#EB6534', pitch: p.pitch, rate: p.rate, lang: p.lang || 'ko-KR', audioUrl: p.audioUrl || null,
+      voiceTag: p.voiceTag || '', voiceChip: p.voiceChip || '' };
+  }
+  function activeTone() { var p = selectedPack(); return p ? packAsTone(p) : (TONE_MAP[settings.tone] || TONES[0]); }
+  function taskForCat(cat) {
+    var sched = getSched(S.mode);
+    if (S.nagCat === 'auto') {
+      var nm = nowMins(), info = currentInfo(sched, nm);
+      var b = info.block || sched[0] || null;
+      if (info.state === 'active' && b && blockEnd(b) > 1440 && nm < blockEnd(b) - 1440 && info.next) b = info.next.block;
+      if (b && b.title) return b.title;
+    }
+    for (var i = 0; i < sched.length; i++) if (catForBlock(sched[i]) === cat) return sched[i].title;
+    return (CAT_MAP[cat] || { name: '공부' }).name;
+  }
+  function packPhrase(packId, cat, stage, taskTitle, seed) {
+    if (!VP) return '';
+    var p = VP.get(packId); if (!p) return '';
+    var catObj = CAT_MAP[cat] || { name: '' };
+    var ctx = { task: taskTitle || taskForCat(cat), catId: cat, label: catObj.name };
+    return VP.line(p, STAGE_IDX[stage], ctx, seed == null ? (packId + '|' + cat + '|' + stage + '|' + dateKey()) : seed);
+  }
   function defaultPhrase(tone, cat, stage) {
+    var pid = packIdOfVoice(tone);
+    if (pid) return packPhrase(pid, cat, stage);
     var p = PHRASES[tone] && PHRASES[tone][cat];
     return (p && p[STAGE_IDX[stage]]) || '';
   }
-  function getPhrase(tone, cat, stage) {
+  function getPhrase(tone, cat, stage, taskTitle) {
     var k = phraseKey(tone, cat, stage);
     var cm = getCustomMap();
     if (cm[k]) return cm[k];
+    var pid = packIdOfVoice(tone);
+    if (pid) return packPhrase(pid, cat, stage, taskTitle);
     return defaultPhrase(tone, cat, stage);
   }
+  function saveNagPack(id) {
+    if (id) { if (!store.set(K.nagPack, id)) { notifySaveFail('말투 팩을 저장하지'); return false; } }
+    else store.del(K.nagPack);
+    famSnapSoon();
+    return true;
+  }
   function openRatingSheet(b, fromTimer) {
-    var tone = TONE_MAP[settings.tone] || TONES[0];
+    var tone = activeTone();
     var cat = catForBlock(b);
-    var praise = getPhrase(tone.id, cat, 'done');
+    var praise = getPhrase(tone.id, cat, 'done', b.title);
     pushModal({
       id: 'rating',
       cls: 'center rate-sheet',
@@ -2447,6 +2495,41 @@
     } catch (e) {}
     return null;
   }
+  /* v11: 말투 id → 목소리 설정. 'pack:<id>' 면 팩의 언어·높낮이·속도·audioUrl, 아니면 기본 4말투 */
+  function voiceConfig(toneId) {
+    var pid = packIdOfVoice(toneId);
+    if (pid && VP) {
+      var p = VP.get(pid);
+      if (p) return { id: toneId, packId: pid, lang: p.lang || 'ko-KR', pitch: p.pitch, rate: p.rate, gender: p.gender || '',
+        audioUrl: p.audioUrl || null, voiceTag: p.voiceTag || '', ttsHint: p.ttsHint || '' };
+    }
+    var t = TONE_MAP[toneId] || TONES[0];
+    return { id: t.id, packId: null, lang: 'ko-KR', pitch: t.pitch, rate: t.rate, gender: '', audioUrl: null, voiceTag: '', ttsHint: '' };
+  }
+  /* v11: 기기 음성 목록에서 언어(BCP-47)가 맞는 목소리를 고른다. 없으면 null → lang 만 지정하고 부드럽게 진행 */
+  function pickVoiceFor(lang, gender) {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      if (!vs.length) return null;
+      var want = String(lang || 'ko-KR').toLowerCase().replace('_', '-');
+      var base = want.split('-')[0];
+      var exact = [], loose = [];
+      for (var i = 0; i < vs.length; i++) {
+        var vl = String(vs[i].lang || '').toLowerCase().replace('_', '-');
+        if (vl === want) exact.push(vs[i]);
+        else if (vl.indexOf(base) === 0) loose.push(vs[i]);
+      }
+      var cands = exact.length ? exact : loose;
+      if (!cands.length) return null;
+      if (gender) {
+        var rx = gender === 'f'
+          ? /(female|woman|여성|girl|samantha|zira|susan|karen|moira|tessa|yuna|kyoko|nanami|ting|mei|paulina|monica|amelie|denise|anna|katya|elena|alice|linda|hoai|thu)/i
+          : /(male|man|남성|boy|daniel|david|alex|fred|otoya|keita|yunjun|kangkang|yunjian|jorge|diego|thomas|bernd|stefan|yuri|dmitri|paolo|luca|minh)/i;
+        for (var j = 0; j < cands.length; j++) if (rx.test(String(cands[j].name || ''))) return cands[j];
+      }
+      return cands[0];
+    } catch (e) { return null; }
+  }
   try {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
@@ -2461,7 +2544,27 @@
   }
   function speak(text, toneId, btn) {
     text = String(text || '');
-    window.__hbLastSpoken = { text: text, tone: toneId, btn: btn ? (btn.dataset.stage || btn.id || '') : '', at: Date.now() };
+    var vc = voiceConfig(toneId) || {};
+    window.__hbLastSpoken = { text: text, tone: toneId, btn: btn ? (btn.dataset.stage || btn.id || '') : '', at: Date.now(), lang: vc.lang || 'ko-KR', packId: vc.packId || null, voiceTag: vc.voiceTag || '', via: 'tts' };
+    // v11: audioUrl 훅 — 팩에 MP3 주소가 들어 있으면 TTS보다 먼저 MP3를 재생한다(실패하면 TTS로 폴백)
+    if (vc.audioUrl) {
+      try {
+        stopAudio(); clearSpeakBtn();
+        var au = new Audio(vc.audioUrl); curAudio = { au: au, url: '' };
+        window.__hbLastSpoken.via = 'mp3';
+        if (btn) { speakingBtn = { btn: btn, html: btn.innerHTML }; btn.classList.add('speaking'); }
+        var onEnd = function () { if (speakingBtn && speakingBtn.btn === btn) clearSpeakBtn(); window.__hbSpeaking = false; if (curAudio && curAudio.au === au) curAudio = null; };
+        au.onended = onEnd;
+        var ap = au.play();
+        if (ap && ap.catch) ap.catch(function () { window.__hbLastSpoken.via = 'tts-fallback'; speakTTS(text, toneId, btn, vc); });
+        window.__hbSpeaking = true;
+        return true;
+      } catch (e) { window.__hbLastSpoken.via = 'tts-fallback'; }
+    }
+    return speakTTS(text, toneId, btn, vc);
+  }
+  function speakTTS(text, toneId, btn, vc) {
+    vc = vc || voiceConfig(toneId) || {};
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       toast('이 기기에서는 TTS 음성을 지원하지 않아요', null, null, 2600);
       return false;
@@ -2469,10 +2572,11 @@
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
-      var t = TONE_MAP[toneId] || TONES[0];
-      u.pitch = t.pitch; u.rate = t.rate; u.volume = 1;
-      var v = pickKoVoice(); if (v) u.voice = v;
+      u.lang = vc.lang || 'ko-KR';
+      u.pitch = vc.pitch; u.rate = vc.rate; u.volume = 1;
+      var pv = vc.packId ? pickVoiceFor(vc.lang, vc.gender) : pickKoVoice();
+      if (pv) { u.voice = pv; try { window.__hbLastSpoken.voiceName = pv.name || ''; } catch (e) {} }
+      try { window.__hbLastSpoken.lang = u.lang; window.__hbLastSpoken.via = 'tts'; } catch (e) {}
       clearSpeakBtn();
       if (btn) { speakingBtn = { btn: btn, html: btn.innerHTML }; btn.classList.add('speaking'); }
       var fin = function () { if (speakingBtn && speakingBtn.btn === btn) clearSpeakBtn(); window.__hbSpeaking = false; };
@@ -2581,10 +2685,10 @@
   function onTimerFinished(b) {
     if (!b) return;
     ensureAudio(); beep(3); vibrate([180, 90, 180]);
-    var toneId = settings.tone;
-    var line = FINISH_LINES[toneId] || FINISH_LINES.coach;
+    var tone = activeTone(), toneId = tone.id;
+    var line = tone.isPack ? getPhrase(toneId, catForBlock(b), 'done', b.title) : (FINISH_LINES[toneId] || FINISH_LINES.coach);
     speak(line, toneId, null);
-    showAlarmBanner({ emoji: '⏰', kicker: '타이머 종료 · ' + b.title, text: line });
+    showAlarmBanner({ emoji: tone.isPack ? tone.emoji : '⏰', kicker: (tone.isPack ? tone.name + ' · ' : '') + '타이머 종료 · ' + b.title, text: line, badge: tone.isPack ? ('🎭 52종 팩 · ' + (tone.voiceChip || '')) : '' });
     if (S.tab === 'timer' || S.tab === 'stand') renderTab();
     var top = modalStack[modalStack.length - 1];
     if (top && top.id === 'timerpop') refreshModal();
@@ -2771,35 +2875,45 @@
   function renderNag() {
     var panel = $('#panel-nag'); if (!panel) return;
     clearSpeakBtn();
-    var tone = TONE_MAP[settings.tone] || TONES[0];
+    var tone = activeTone();
     var cat = currentNagCat(), catObj = CAT_MAP[cat];
     var unlocked = guardianUnlocked();
     var auto = S.nagCat === 'auto';
     var recs = getRecs();
-    var bigText = getPhrase(tone.id, cat, 'start');
+    var task = taskForCat(cat);
+    var bigText = getPhrase(tone.id, cat, 'start', task);
     var bigRecKey = phraseKey(tone.id, cat, 'start');
     var catLabel = auto ? ('지금 일정 → ' + catObj.emoji + ' ' + catObj.name) : (catObj.emoji + ' ' + catObj.name);
+    var packNow = tone.isPack
+      ? '<div class="vp-now-badge" id="nagPackBadge"><span class="vp-now-ico">🎭</span><b>' + esc(tone.short || tone.name) + '</b><span class="vp-chip vp-chip-' + (tone.voiceTag === 'natural' ? 'natural' : 'beta') + '">' + esc(tone.voiceChip) + '</span></div>'
+      : '';
     panel.innerHTML =
       '<section class="nag-hero card" style="--tc:' + tone.color + '">' +
         '<div class="nag-hero-top"><span class="nag-kicker">🗣️ 엄마 대신 잔소리</span>' +
           '<button class="lock-chip' + (unlocked ? ' open' : '') + '" id="lockChip">' + (unlocked ? '🔓 보호자 모드' : '🔒 보호자 잠금') + '</button></div>' +
-        '<div class="tone-now"><span class="tone-emoji">' + tone.emoji + '</span><div><b>' + tone.name + '</b><small>' + tone.desc + '</small></div></div>' +
+        packNow +
+        '<div class="tone-now"><span class="tone-emoji">' + tone.emoji + '</span><div><b>' + esc(tone.name) + '</b><small>' + esc(tone.desc) + '</small></div></div>' +
         '<p class="nag-msg" id="nagBigMsg">“' + esc(bigText) + '”</p>' +
         '<div class="nag-mainbtns">' +
           '<button class="btn btn-primary btn-big" id="nagSpeakNow">🔊 바로 듣기</button>' +
           '<button class="btn btn-soft btn-big" id="nagRecNow">' + (recs[bigRecKey] ? '🎙 부모 목소리 ▶' : '🎙 부모 목소리 녹음') + '</button>' +
         '</div>' +
       '</section>' +
-      '<div class="sect-title">말투 고르기 <span>4가지 · 바꾸려면 보호자 확인</span></div>' +
+      '<div class="sect-title">말투 고르기 <span>4가지 + 52종 팩 · 바꾸려면 보호자 확인</span></div>' +
       '<div class="tone-grid">' + TONES.map(function (t) {
-        return '<button class="tone-card' + (t.id === tone.id ? ' active' : '') + '" data-tone="' + t.id + '"><span class="tone-emoji">' + t.emoji + '</span><b>' + t.name + '</b><small>' + t.desc + '</small></button>';
+        return '<button class="tone-card' + (!tone.isPack && t.id === tone.id ? ' active' : '') + '" data-tone="' + t.id + '"><span class="tone-emoji">' + t.emoji + '</span><b>' + t.name + '</b><small>' + t.desc + '</small></button>';
       }).join('') + '</div>' +
+      '<button type="button" class="vp-open-btn' + (tone.isPack ? ' on' : '') + '" id="nagPackOpen">' +
+        '<span class="vp-open-ico">🎭</span>' +
+        '<span class="vp-open-txt"><b>52종 말투 팩 더 보기</b><small>' +
+          (tone.isPack ? ('지금 사용 중 · ' + esc(tone.emoji + ' ' + tone.name) + ' · ' + esc(tone.voiceChip)) : '지역 가족 24 · 외국어 10 · 캐릭터 16 · 막내 동생 2') +
+        '</small></span><span class="vp-open-go">›</span></button>' +
       '<div class="sect-title">어떤 상황인가요? <span>' + esc(catLabel) + '</span></div>' +
       '<div class="cat-scroll" id="catScroll">' +
         '<button class="cat-chip' + (auto ? ' active' : '') + '" data-cat="auto">✨ 지금 일정</button>' +
         CATS.map(function (c) { return '<button class="cat-chip' + (!auto && c.id === cat ? ' active' : '') + '" data-cat="' + c.id + '">' + c.emoji + ' ' + c.name + '</button>'; }).join('') +
       '</div>' +
-      '<div class="stage-list">' + STAGES.map(function (s, i) { return nagStageHTML(s, i, tone, cat, recs, unlocked); }).join('') + '</div>' +
+      '<div class="stage-list">' + STAGES.map(function (s, i) { return nagStageHTML(s, i, tone, cat, recs, unlocked, task); }).join('') + '</div>' +
       '<div class="card auto-row"><div><b>🔔 시간 맞춰 자동으로 말해 줘요</b><small>5분 전 예고 · 정각 출동 · 지연 재알림 · 완료 칭찬</small></div>' +
         '<button class="switch' + (settings.autoAlarm ? ' on' : '') + '" id="autoAlarmToggle" role="switch" aria-checked="' + settings.autoAlarm + '" aria-label="자동 잔소리"><span></span></button></div>' +
       '<div class="card fam-note"><div><b>👩 여보세요, 엄마·아빠 폰에서도 잔소리를 보낼 수 있어요</b><small>계정 없이 6자리 가족 코드로 연결</small></div><button class="btn btn-soft btn-sm" id="goFamily">가족 연결 보기 ›</button></div>';
@@ -2814,19 +2928,23 @@
     });
     $$('.tone-card', panel).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var tid = btn.dataset.tone; if (tid === settings.tone) return;
+        var tid = btn.dataset.tone;
+        if (!tone.isPack && tid === settings.tone) return;
         requireGuardian('말투를 바꾸려면 보호자 확인이 필요해요', function () {
-          settings.tone = tid; saveSettings(); renderNag();
+          settings.tone = tid; saveSettings();
+          if (selectedPackId()) saveNagPack(null);  // 기본 4말투를 고르면 52종 팩 선택은 풀린다
+          renderNag();
           toast('말투를 바꿨어요 · ' + TONE_MAP[tid].emoji + ' ' + TONE_MAP[tid].name, null, null, 2200);
         });
       });
     });
+    var vpOpen = $('#nagPackOpen'); if (vpOpen) vpOpen.addEventListener('click', function () { openVoicePackSheet(); });
     $$('.cat-chip', panel).forEach(function (btn) {
       btn.addEventListener('click', function () { S.nagCat = btn.dataset.cat; renderNag(); });
     });
     $$('.tts-btn', panel).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var text = getPhrase(tone.id, cat, btn.dataset.stage);
+        var text = getPhrase(tone.id, cat, btn.dataset.stage, task);
         speak(text, tone.id, btn);
       });
     });
@@ -2850,9 +2968,9 @@
     $('#goFamily').addEventListener('click', function () { switchTab('family'); });
     var sc = $('#catScroll'); if (sc) { var act = sc.querySelector('.cat-chip.active'); if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} } }
   }
-  function nagStageHTML(s, i, tone, cat, recs, unlocked) {
+  function nagStageHTML(s, i, tone, cat, recs, unlocked, task) {
     var key = phraseKey(tone.id, cat, s.id);
-    var text = getPhrase(tone.id, cat, s.id);
+    var text = getPhrase(tone.id, cat, s.id, task);
     var hasRec = !!recs[key];
     return '<div class="stage-card card" data-stage="' + s.id + '">' +
       '<div class="stage-head"><span class="stage-num">' + s.num + '</span>' +
@@ -2865,6 +2983,121 @@
         (unlocked ? '<button class="btn btn-ghost btn-sm edit-phrase-btn" data-stage="' + s.id + '">✏️ 문구 수정</button>' : '') +
       '</div>' +
     '</div>';
+  }
+
+  /* ---------- v11: 🎭 52종 말투 팩 더 보기 시트 ---------- */
+  function vpPreviewCtx(cat) {
+    var cid = cat || 'math';
+    var catObj = CAT_MAP[cid] || { name: '수학 집중' };
+    return { task: catObj.name, catId: cid, label: catObj.name };
+  }
+  function vpCardHTML(p, activeId, ctx) {
+    var isOn = activeId === p.id;
+    var ls = VP.rawLines(p, ctx);
+    var nums = ['①', '②', '③', '④'];
+    var langTag = p.lang + (p.regionName ? ' · ' + p.regionName : '');
+    return '<article class="vp-card' + (isOn ? ' active' : '') + '" data-pack="' + esc(p.id) + '">' +
+      '<div class="vp-card-head">' +
+        '<span class="vp-emoji" aria-hidden="true">' + p.emoji + '</span>' +
+        '<div class="vp-title"><b>' + esc(p.name) + '</b><small>' + esc(p.desc) + '</small></div>' +
+      '</div>' +
+      '<div class="vp-meta"><span class="vp-lang">' + esc(langTag) + '</span>' +
+        '<span class="vp-chip vp-chip-' + (p.voiceTag === 'natural' ? 'natural' : 'beta') + '">' + esc(p.voiceChip) + '</span>' +
+        (isOn ? '<span class="vp-inuse">✓ 사용 중</span>' : '') + '</div>' +
+      '<ol class="vp-lines">' + ls.map(function (t, i) {
+        return '<li><span class="vp-num">' + nums[i] + '</span><span class="vp-line-txt">' + esc(t) + '</span></li>';
+      }).join('') + '</ol>' +
+      '<div class="vp-actions">' +
+        '<button type="button" class="btn btn-soft btn-sm vp-listen" data-pack="' + esc(p.id) + '">🔊 미리 듣기</button>' +
+        '<button type="button" class="btn ' + (isOn ? 'btn-soft' : 'btn-primary') + ' btn-sm vp-pick" data-pack="' + esc(p.id) + '"' + (isOn ? ' disabled' : '') + '>' + (isOn ? '✓ 사용 중' : '이 말투 고르기') + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function openVoicePackSheet() {
+    if (!VP) { toast('말투 팩 데이터를 불러오지 못했어요', null, null, 2200); return; }
+    var st = { tab: 'all', q: '' };
+    var curId = selectedPackId() || '';
+    var ctx = vpPreviewCtx();
+    function visibleList() {
+      var q = st.q.trim().toLowerCase();
+      return VP.PACKS.filter(function (p) {
+        if (st.tab !== 'all' && p.group !== st.tab) return false;
+        if (!q) return true;
+        var hay = [p.name, p.short, p.id, p.lang, p.regionName, p.desc, p.voiceChip, VP.groupName(p.group)].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+    function listHTML() {
+      var list = visibleList();
+      if (!list.length) return '<div class="vp-empty">‘' + esc(st.q) + '’ 검색 결과가 없어요. 다른 말로 찾아보세요.</div>';
+      return list.map(function (p) { return vpCardHTML(p, curId, ctx); }).join('');
+    }
+    function countTxt() {
+      var list = visibleList();
+      return list.length + '개 팩' + (st.tab !== 'all' ? ' · ' + VP.groupName(st.tab) : '');
+    }
+    pushModal({
+      id: 'voicepacks',
+      cls: 'vp-sheet',
+      html: function () {
+        return '<div class="sheet-grip"></div>' +
+          '<h2 class="sheet-title">🎭 52종 말투 팩</h2>' +
+          '<p class="sheet-sub">지역 가족 24 · 외국어 10 · 캐릭터 16 · 막내 동생 2 — 고르면 「잔소리」와 알람이 이 말투로 바뀌어요.</p>' +
+          '<div class="vp-search"><input class="f-input f-sm" id="vpSearch" type="search" placeholder="🔍 말투 팩 찾기 (예: 경상, 영어, 쌤, 할머니)" value="' + esc(st.q) + '" autocomplete="off" aria-label="말투 팩 검색"></div>' +
+          '<div class="vp-tabs" id="vpTabs" role="tablist">' + VP.GROUPS.map(function (g) {
+            return '<button type="button" class="vp-tab' + (st.tab === g.id ? ' active' : '') + '" role="tab" data-g="' + g.id + '">' + g.name + ' ' + g.count + '</button>';
+          }).join('') + '</div>' +
+          '<div class="vp-hint">💡 <b>사투리 글자 팩</b>·<b>캐릭터 말투</b>는 기기 목소리가 억양·음색을 완전히 따라 하진 못해요. 글자와 말투 맛으로 즐겨 주세요. <b>자연 목소리</b>는 깔끔하게 읽혀요.</div>' +
+          '<div class="vp-count" id="vpCount">' + countTxt() + '</div>' +
+          '<div class="vp-list" id="vpList">' + listHTML() + '</div>' +
+          '<button type="button" class="btn btn-ghost btn-block vp-base-btn" id="vpUseBase">기본 4말투 쓰기</button>';
+      },
+      bind: function (root) {
+        var search = $('#vpSearch', root);
+        function refresh() {
+          var list = $('#vpList', root); if (list) list.innerHTML = listHTML();
+          var c = $('#vpCount', root); if (c) c.textContent = countTxt();
+          $$('.vp-tab', root).forEach(function (b) { b.classList.toggle('active', b.dataset.g === st.tab); });
+        }
+        if (search) search.addEventListener('input', function () { st.q = search.value || ''; refresh(); });
+        $$('.vp-tab', root).forEach(function (b) {
+          b.addEventListener('click', function () { st.tab = b.dataset.g; refresh(); });
+        });
+        var listEl = $('#vpList', root);
+        if (listEl) listEl.addEventListener('click', function (e) {
+          var t = e.target;
+          var lb = t && t.closest ? t.closest('.vp-listen') : null;
+          if (lb) {
+            var pid = lb.dataset.pack, p = VP.get(pid); if (!p) return;
+            var line = VP.line(p, 1, ctx, null);  // ② 정각 출동 대표 문장 미리 듣기
+            speak(line, 'pack:' + pid, lb);
+            return;
+          }
+          var pb = t && t.closest ? t.closest('.vp-pick') : null;
+          if (pb) {
+            var pid2 = pb.dataset.pack; if (!pid2 || pid2 === curId) return;
+            requireGuardian('말투를 바꾸려면 보호자 확인이 필요해요', function () {
+              if (!saveNagPack(pid2)) return;
+              curId = pid2;
+              var pp = VP.get(pid2);
+              popModal();
+              if (S.tab === 'nag') renderNag(); else renderTab();
+              toast('말투를 바꿨어요 · 🎭 ' + pp.name + ' · ' + pp.voiceChip, null, null, 2400);
+            });
+          }
+        });
+        var baseBtn = $('#vpUseBase', root);
+        if (baseBtn) baseBtn.addEventListener('click', function () {
+          if (!selectedPackId()) { popModal(); return; }
+          requireGuardian('말투를 바꾸려면 보호자 확인이 필요해요', function () {
+            saveNagPack(null); curId = '';
+            popModal();
+            if (S.tab === 'nag') renderNag(); else renderTab();
+            toast('기본 4말투로 돌아왔어요', null, null, 2000);
+          });
+        });
+      }
+    });
   }
 
   /* ---------- 녹음 저장(IndexedDB) ---------- */
@@ -2916,9 +3149,9 @@
     }).catch(function () { toast('녹음을 불러오지 못했어요', null, null, 2200); });
   }
   function openRecSheet(cat, stage) {
-    var toneId = settings.tone, tone = TONE_MAP[toneId] || TONES[0];
+    var tone = activeTone(), toneId = tone.id;
     var key = phraseKey(toneId, cat, stage);
-    var text = getPhrase(toneId, cat, stage);
+    var text = getPhrase(toneId, cat, stage, taskForCat(cat));
     var stObj = STAGES[0]; STAGES.forEach(function (s) { if (s.id === stage) stObj = s; });
     var catObj = CAT_MAP[cat] || CATS[0];
     var st = { phase: 'idle', msg: '', sec: 0, blob: null, stream: null, mr: null, chunks: [], timer: 0, discard: false };
@@ -3022,7 +3255,7 @@
     });
   }
   function openPhraseSheet(cat, stage) {
-    var toneId = settings.tone, tone = TONE_MAP[toneId] || TONES[0];
+    var tone = activeTone(), toneId = tone.id;
     var key = phraseKey(toneId, cat, stage);
     var def = defaultPhrase(toneId, cat, stage);
     var cur = getCustomMap()[key] || def;
@@ -3057,20 +3290,21 @@
   var alarmTimer = 0;
   function showAlarmBanner(o) {
     var el = $('#alarmBanner'); if (!el) return;
-    el.innerHTML = '<div class="alarm-emoji">' + (o.emoji || '🗣️') + '</div><div class="alarm-body"><div class="alarm-kicker">' + esc(o.kicker || '엄마 대신 잔소리') + '</div><div class="alarm-text">' + esc(o.text || '') + '</div></div><button class="alarm-close" aria-label="알림 닫기">✕</button>';
+    el.innerHTML = '<div class="alarm-emoji">' + (o.emoji || '🗣️') + '</div><div class="alarm-body"><div class="alarm-kicker">' + esc(o.kicker || '엄마 대신 잔소리') + (o.badge ? ' <span class="alarm-badge">' + esc(o.badge) + '</span>' : '') + '</div><div class="alarm-text">' + esc(o.text || '') + '</div></div><button class="alarm-close" aria-label="알림 닫기">✕</button>';
     el.classList.add('show');
     var cl = el.querySelector('.alarm-close'); if (cl) cl.onclick = function () { el.classList.remove('show'); };
     clearTimeout(alarmTimer); alarmTimer = setTimeout(function () { el.classList.remove('show'); }, o.ms || 14000);
   }
   function fireAlarm(b, stage) {
-    var toneId = settings.tone, tone = TONE_MAP[toneId] || TONES[0];
-    var cat = catForBlock(b), text = getPhrase(toneId, cat, stage);
+    var tone = activeTone(), toneId = tone.id;
+    var cat = catForBlock(b), text = getPhrase(toneId, cat, stage, b.title);
     var sObj = STAGES[0]; STAGES.forEach(function (s) { if (s.id === stage) sObj = s; });
     var key = phraseKey(toneId, cat, stage);
-    showAlarmBanner({ emoji: tone.emoji, kicker: tone.name + ' · ' + sObj.num + ' ' + sObj.label + ' · ' + b.title, text: text });
+    var badge = tone.isPack ? ('🎭 52종 팩 · ' + (tone.voiceChip || '')) : '';
+    showAlarmBanner({ emoji: tone.emoji, kicker: tone.name + ' · ' + sObj.num + ' ' + sObj.label + ' · ' + b.title, text: text, badge: badge });
     vibrate([150, 80, 150]); ensureAudio(); beep(1);
     if (getRecs()[key]) playRec(key, null); else speak(text, toneId, null);
-    window.__hbLastAlarm = { stage: stage, blockId: b.id, text: text, at: Date.now() };
+    window.__hbLastAlarm = { stage: stage, blockId: b.id, text: text, at: Date.now(), voice: toneId, packId: tone.packId || null, badge: badge };
   }
   var alarmBusy = false;
   function checkAlarms() {
@@ -3109,7 +3343,7 @@
   }
   function buildSnap() {
     var scheds = {}; MODES.forEach(function (m) { scheds[m.id] = getSched(m.id); });
-    return { t: 'snap', v: 1, now: Date.now(), today: dateKey(), activeMode: S.mode, scheds: scheds, log: getLog(S.mode), timer: getTimer(), settings: { tone: settings.tone }, sets: SETS.map(cloneSet) };
+    return { t: 'snap', v: 1, now: Date.now(), today: dateKey(), activeMode: S.mode, scheds: scheds, log: getLog(S.mode), timer: getTimer(), settings: { tone: settings.tone, nagPack: selectedPackId() }, sets: SETS.map(cloneSet) };
   }
   function famResetPeer() {
     clearTimeout(FAM.joinTimer);
@@ -3491,6 +3725,7 @@
     var curInfo = currentInfo(actSched, nm);
     var curBlock = curInfo.block || actSched[0] || null;
     var cat = catForBlock(curBlock);
+    var sendTone = activeTone(), sendTask = curBlock ? curBlock.title : undefined;
     function sendSay(text, stage) {
       text = String(text || '').trim(); if (!text) { toast('보낼 한마디를 적어 주세요', null, null, 1800); return; }
       if (remote) {
@@ -3498,11 +3733,11 @@
         toast(ok ? '💬 아이 폰에 한마디를 보냈어요' : '연결이 끊겨 보내지 못했어요', null, null, 2200);
       } else {
         showAlarmBanner({ emoji: '👩', kicker: '엄마·아빠가 보낸 한마디 (미리보기)', text: text, ms: 12000 });
-        speak(text, settings.tone, null); toast('미리보기 — 아이 폰에서는 이렇게 떠요', null, null, 2200);
+        speak(text, sendTone.id, null); toast('미리보기 — 아이 폰에서는 이렇게 떠요', null, null, 2200);
       }
     }
-    var ss = $('#sayStartBtn', panel); if (ss) ss.addEventListener('click', function () { sendSay(getPhrase(settings.tone, cat, 'start'), 'start'); });
-    var sd = $('#sayDoneBtn', panel); if (sd) sd.addEventListener('click', function () { sendSay(getPhrase(settings.tone, cat, 'done'), 'done'); });
+    var ss = $('#sayStartBtn', panel); if (ss) ss.addEventListener('click', function () { sendSay(getPhrase(sendTone.id, cat, 'start', sendTask), 'start'); });
+    var sd = $('#sayDoneBtn', panel); if (sd) sd.addEventListener('click', function () { sendSay(getPhrase(sendTone.id, cat, 'done', sendTask), 'done'); });
     var sb = $('#pSaySend', panel); if (sb) sb.addEventListener('click', function () { var inp = $('#pSayInput', panel); sendSay(inp.value, 'custom'); inp.value = ''; });
     var si = $('#pSayInput', panel); if (si) si.addEventListener('keydown', function (e) { if (e.key === 'Enter') { sendSay(si.value, 'custom'); si.value = ''; } });
   }
@@ -3825,6 +4060,7 @@
       if (topS && topS.id === 'sets') refreshModal();
       return;
     }
+    if (e.key === K.nagPack) { renderTab(); return; }
     if (e.key === K.settings) {
       try {
         var ns = JSON.parse(e.newValue || '{}');
@@ -5214,9 +5450,14 @@
   }
 
   window.HB = {
-    version: '2.7', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.9', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
+    /* v11: 52종 말투 팩 */
+    getVoicePacks: function () { return VP; },
+    selectedPackId: selectedPackId, selectedPack: selectedPack, activeTone: activeTone,
+    openVoicePackSheet: openVoicePackSheet, saveNagPack: saveNagPack, voiceConfig: voiceConfig,
+    pickVoiceFor: pickVoiceFor, packPhrase: packPhrase,
     getSched: getSched, saveSched: saveSched, getLog: getLog, getTimer: getTimer,
     buildSnap: buildSnap, currentInfo: currentInfo, computeTimer: computeTimer, timerCmd: timerCmd,
     famHostStart: famHostStart, famJoin: famJoin, famHostStop: famHostStop, famSend: famSend,

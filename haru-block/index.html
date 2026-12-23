@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light dark">
 <title>잔소리 스케줄러: 자기주도시간표·타임타이머·목소리알람</title>
-<meta name="description" content="잔소리 스케줄러 — 자기주도 시간표·타임 타이머·목소리 알람. 초3 수학집중 홈스쿨링 스케줄러 & 엄마 대신 잔소리 — 컬러 블록 일과, 원형 시각 타이머, 4가지 말투 × 4단계 잔소리(TTS·부모 목소리 녹음), 6자리 가족 코드로 엄마·아빠 폰과 실시간 연결, 저전력 대기화면. 로그인 없음 · 개인정보 수집 0.">
+<meta name="description" content="잔소리 스케줄러 — 자기주도 시간표·타임 타이머·목소리 알람. 초3 수학집중 홈스쿨링 스케줄러 & 엄마 대신 잔소리 — 컬러 블록 일과, 원형 시각 타이머, 4가지 말투 + 52종 말투 팩(지역 가족 24·외국어 10·캐릭터 16·막내 동생 2) × 4단계 잔소리(TTS·부모 목소리 녹음), 6자리 가족 코드로 엄마·아빠 폰과 실시간 연결, 저전력 대기화면. 로그인 없음 · 개인정보 수집 0.">
 <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -540,6 +540,57 @@ body.dragging-active{user-select:none;-webkit-user-select:none}
 .rec-controls .btn-big{min-height:52px;font-size:15px}
 .privacy-note{font-size:11.5px;color:var(--ink-3);line-height:1.55}
 
+/* v11: 🎭 52종 말투 팩 */
+.vp-now-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;flex-wrap:wrap;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--tc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.vp-now-ico{font-size:14px;line-height:1}
+.vp-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent;line-height:1.25}
+.vp-chip-natural{color:var(--green);background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 24%, transparent)}
+.vp-chip-beta{color:var(--brand-ink);background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 24%, transparent)}
+.vp-open-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:12px 14px;min-height:64px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 5%,var(--card));text-align:left;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s,border-color .15s}
+.vp-open-btn:active{transform:scale(.985)}
+.vp-open-btn.on{border-style:solid;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--card))}
+.vp-open-ico{font-size:24px;line-height:1;flex:none}
+.vp-open-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vp-open-txt b{font-size:14.5px;font-weight:850}
+.vp-open-txt small{font-size:11.5px;color:var(--ink-2);line-height:1.35;overflow-wrap:anywhere}
+.vp-open-go{flex:none;font-size:20px;font-weight:800;color:var(--brand-ink)}
+.vp-sheet{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.vp-search{margin-top:6px}
+.vp-search .f-input{width:100%}
+.vp-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 6px;margin:8px -2px 0;scrollbar-width:none}
+.vp-tabs::-webkit-scrollbar{display:none}
+.vp-tab{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:780;color:var(--ink-2);white-space:nowrap}
+.vp-tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vp-hint{margin-top:4px;padding:9px 11px;border-radius:13px;background:var(--bg-2);border:1px solid var(--line-2);font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.vp-hint b{color:var(--ink);font-weight:800}
+.vp-count{margin:10px 2px 4px;font-size:12px;font-weight:800;color:var(--ink-3)}
+.vp-list{display:flex;flex-direction:column;gap:10px}
+.vp-card{border:1.5px solid var(--line);border-radius:18px;background:var(--card-2);padding:12px 13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vp-card.active{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--card));box-shadow:var(--shadow)}
+.vp-card-head{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.vp-emoji{font-size:24px;line-height:1.1;flex:none}
+.vp-title{flex:1;min-width:0}
+.vp-title b{display:block;font-size:15px;font-weight:850;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.vp-title small{display:block;font-size:11.5px;color:var(--ink-2);line-height:1.4;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.vp-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vp-lang{font-size:11px;font-weight:750;color:var(--ink-3);background:var(--bg-2);border:1px solid var(--line-2);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.vp-inuse{font-size:11px;font-weight:850;color:var(--green);background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 26%, transparent);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.vp-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.vp-lines li{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.vp-num{flex:none;font-size:12.5px;font-weight:850;color:var(--brand-ink);line-height:1.55}
+.vp-line-txt{flex:1;min-width:0;font-weight:600}
+.vp-actions{display:flex;gap:8px;margin-top:2px}
+.vp-actions .btn{flex:1;min-height:44px}
+.vp-empty{padding:24px 12px;text-align:center;font-size:13px;color:var(--ink-2);line-height:1.5}
+.vp-base-btn{margin-top:14px}
+.alarm-badge{display:inline-flex;font-size:10.5px;font-weight:850;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.2);color:#FFF2DE;margin-left:4px;white-space:nowrap;vertical-align:middle}
+@media (max-width:360px){
+  .vp-tab{padding:0 10px;font-size:12px}
+  .vp-card{padding:11px 11px}
+  .vp-lines li{font-size:12.5px}
+  .vp-actions{flex-wrap:wrap}
+}
+
 /* ───────────── 가족 탭 ───────────── */
 .fam-wrap{display:flex;flex-direction:column;gap:12px}
 .fam-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-2);padding:4px;border-radius:16px;border:1px solid var(--line-2)}
@@ -1071,6 +1122,7 @@ body.stand-black .tab-btn.active{color:#FF8A58}
 <div class="confetti-layer" id="confettiLayer"></div>
 
 <script src="phrases.js"></script>
+<script src="voice-packs.js"></script>
 <script src="app.js"></script>
 <script src="native-alarm.js"></script>
 <script>
