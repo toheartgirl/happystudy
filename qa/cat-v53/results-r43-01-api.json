@@ -1,0 +1,57 @@
+[
+ {
+  "name": "A1 방 생성·참가: public 에 gid(비어 있지 않음)·gen 1 포함 · 방장·손님 같은 gid",
+  "ok": true,
+  "extra": "('b9da211e1a06', 1, 'b9da211e1a06', 'b9da211e1a06')"
+ },
+ {
+  "name": "B1 현재 gid 의 백 e4 수락: playing · moves 1",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1798025023884, 'tm': '3', 'w': 179.997}"
+ },
+ {
+  "name": "B2 다른 gid 의 늦은 흑 e5: stale·stale_game · 적용 안 함(moves 1·playing)",
+  "ok": true,
+  "extra": "(True, True, [{'f': 52, 'p': None, 't': 36}])"
+ },
+ {
+  "name": "B3 다른 gid 의 종료 신고(resign): stale_game · 판은 그대로 playing · result None",
+  "ok": true,
+  "extra": "(True, 'playing', None)"
+ },
+ {
+  "name": "B4 현재 gid 의 종료 신고: over · resign · 승자 흑",
+  "ok": true,
+  "extra": "('over', {'kind': 'resign', 'winner': 'b'})"
+ },
+ {
+  "name": "C1 재대국: 새 gid(≠gid1) · gen 2 · playing · moves [] · 선후공 교체(hostSide b)",
+  "ok": true,
+  "extra": "('b9da211e1a06', '3124af26fcf7', 2, 'b')"
+ },
+ {
+  "name": "C2 재대국 판에 지난 gid(gid1)의 늦은 e4: stale_game · moves [] 유지",
+  "ok": true,
+  "extra": "(True, [])"
+ },
+ {
+  "name": "C3 재대국 판에 지난 gid(gid1)의 종료 신고: stale_game · playing 유지",
+  "ok": true,
+  "extra": "(True, 'playing')"
+ },
+ {
+  "name": "C4 재대국 판 현재 gid(gid2)의 손님(백) e4: 수락 · moves 1 · playing",
+  "ok": true,
+  "extra": "{'b': 180.0, 'ply': 1, 't0': 1798025023889, 'tm': '3', 'w': 179.998}"
+ },
+ {
+  "name": "C5 현재 gid 라도 반수(ply)가 맞지 않는 수(이미 1반수): stale · 거절(moves 1 유지)",
+  "ok": true,
+  "extra": "(True, [{'f': 52, 'p': None, 't': 36}])"
+ },
+ {
+  "name": "D1 gid 필드가 없는 요청은 기존처럼 처리(하위 호환): 흑 e5 수락 · moves 2",
+  "ok": true,
+  "extra": "[{'f': 52, 'p': None, 't': 36}, {'f': 12, 'p': None, 't': 28}]"
+ }
+]
