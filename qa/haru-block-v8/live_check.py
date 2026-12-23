@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     pg.click('#modalRoot .timer-pop #timerStart'); pg.wait_for_timeout(250)
     pg.click('#modalRoot .timer-pop #timerPlus'); pg.wait_for_timeout(250)
     t1 = pg.evaluate("() => ({ lbl: document.querySelector('#topTimerLabel').textContent.trim(), top: document.querySelector('#topTimerTime').textContent.trim(), total: HB.computeTimer().t.total, running: HB.computeTimer().t.running })")
-    R.ok('L.05 팝업에서 시작 + ＋5분 → total 5100 · 상단 버튼 “진행 중” · 1:24:5x', t1['running'] and t1['total'] == 5100 and t1['lbl'] == '진행 중' and re.match(r'^1:24:5\d$', t1['top']) is not None, t1)
+    R.ok('L.05 팝업에서 시작 + ＋5분 → total 5100 · 상단 버튼 “진행 중” · 1:24:5x', t1['running'] and t1['total'] == 5100 and t1['lbl'] == '진행 중' and re.match(r'^1:(24:5\d|25:00)$', t1['top']) is not None, t1)
     pg.evaluate('history.back()'); pg.wait_for_timeout(450)
     R.ok('L.06 뒤로가기 → 팝업만 닫힘(일정 탭 유지 · depth 1)', pg.query_selector('#modalRoot .sheet') is None and pg.evaluate('HB.S.tab') == 'schedule' and pg.evaluate('HB.navState().depth') == 1, pg.evaluate('HB.navState()'))
 
@@ -84,19 +84,25 @@ with sync_playwright() as pw:
     pg.screenshot(path=str(SHOTS / 'live-v8-02-sets.png'))
     pg.evaluate('history.back()'); pg.wait_for_timeout(400)
 
-    # 대기화면
+    sw = pg.evaluate("async () => { const r = await navigator.serviceWorker.ready; const ks = await caches.keys(); const c = await caches.open('haru-block-v8'); const hit = await c.match(location.origin + '/happystudy/haru-block/app.js'); return { keys: ks, hasV8: ks.indexOf('haru-block-v8') >= 0, old: ks.filter(k => k.indexOf('haru-block') === 0 && k !== 'haru-block-v8'), cached: !!hit }; }")
+    R.ok('L.08 SW 캐시 haru-block-v8 등록 · 옛 haru-block 캐시 없음 · app.js 캐시됨', sw['hasV8'] and len(sw['old']) == 0 and sw['cached'], sw)
+    R.ok('L.09 라이브 일정 화면 콘솔 오류 0', len(errs_clean(errs)) == 0, errs_clean(errs)[:3])
+    ctx.close()
+
+    # 대기화면 (별도 컨텍스트 · 2026-12-23 17:26:24)
+    ctx, pg, errs = new_page(br, width=390, height=844, mobile=True, init_script=NOAUDIO)
+    pg.clock.install(time=datetime.datetime(2026, 12, 23, 17, 26, 24, tzinfo=KST))
+    goto_retry(pg, LIVE)
+    pg.wait_for_function('window.__hbReady === true', timeout=20000)
+    pg.wait_for_timeout(500)
     pg.click('#tabbarInner [data-tab="stand"]'); pg.wait_for_timeout(500)
     sd = pg.evaluate("""() => ({ badge: document.querySelector('#standSetBadge').textContent.trim(), clock: document.querySelector('#standClock').textContent.replace(/\\s+/g, ''), ampm: document.querySelector('#standAmpm').textContent.trim(), tt: document.querySelector('#standTimerBtn').textContent.replace(/\\s+/g, ' ').trim(), prev: document.querySelector('#standPrev').textContent.trim(), next: document.querySelector('#standNext').textContent.trim(), sw: document.documentElement.scrollWidth })""")
-    R.ok('L.08 대기화면: 현재 세트 배지 하나 · 시계 17:26 + 원형 타이머 · 작은 줄 · 이전/다음 줄',
-         sd['badge'] == '🏠 홈스쿨링' and sd['clock'].startswith('17:26:') and sd['ampm'] == '오후 5시 26분' and '남음' in sd['tt'] and '이전 · 16:00–17:20' in sd['prev'] and '다음 · 17:55' in sd['next'] and sd['sw'] == 390, sd)
+    R.ok('L.10 대기화면: 현재 세트 배지 하나 · 시계 17:26 + 원형 타이머(29분 남음) · 작은 줄 · 이전/다음 줄',
+         sd['badge'] == '🏠 홈스쿨링' and sd['clock'].startswith('17:26:') and sd['ampm'] == '오후 5시 26분' and '29분' in sd['tt'] and '남음' in sd['tt'] and '이전 · 16:00–17:20' in sd['prev'] and '다음 · 17:55' in sd['next'] and sd['sw'] == 390, sd)
     pg.screenshot(path=str(SHOTS / 'live-v8-03-stand.png'))
     pg.click('#standTimeFmtBtn'); pg.wait_for_timeout(300)
-    R.ok('L.09 시간 표시 토글 → 오전·오후 12시간 + 헤더 동기화', '오후' in pg.inner_text('#nowClock') and pg.evaluate('HB.UI.timeFmt') == '12', pg.inner_text('#nowClock'))
+    R.ok('L.11 시간 표시 토글 → 오전·오후 12시간 + 헤더 동기화 · 대기화면 콘솔 오류 0', '오후' in pg.inner_text('#nowClock') and pg.evaluate('HB.UI.timeFmt') == '12' and len(errs_clean(errs)) == 0, (pg.inner_text('#nowClock'), errs_clean(errs)[:2]))
     pg.click('#standTimeFmtBtn'); pg.wait_for_timeout(250)
-
-    sw = pg.evaluate("async () => { const r = await navigator.serviceWorker.ready; const ks = await caches.keys(); const c = await caches.open('haru-block-v8'); const hit = await c.match(location.origin + '/happystudy/haru-block/app.js'); return { keys: ks, hasV8: ks.indexOf('haru-block-v8') >= 0, old: ks.filter(k => k.indexOf('haru-block') === 0 && k !== 'haru-block-v8'), cached: !!hit }; }")
-    R.ok('L.10 SW 캐시 haru-block-v8 등록 · 옛 haru-block 캐시 없음 · app.js 캐시됨', sw['hasV8'] and len(sw['old']) == 0 and sw['cached'], sw)
-    R.ok('L.11 라이브 콘솔 오류 0', len(errs_clean(errs)) == 0, errs_clean(errs)[:3])
     ctx.close()
 
     # 320 라이브

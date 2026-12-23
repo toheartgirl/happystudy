@@ -2,6 +2,9 @@
 
 **공개 PWA `https://toheartgirl.github.io/happystudy/haru-block/` · 피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` (⏰)**
 **로컬 검증 `v8_spotlight_qa` 79/79 + `main_qa` 150/150 + `v3_regress` 88/88 + `v4_qa` 72/72 + `v5_ui_qa` 64/64 + `v6_scroll_gutter_qa` 42/42 + `back_qa` 35/35 + `family_qa` 34/34 + `visual_qa` 12/12 + `v7_codex_hb_qa` 102/102 = 678/678 PASS · 콘솔 오류 0**
+**라이브 검증 `live_check` 24/24 PASS · 배포 파일 11종 로컬=라이브 sha256 일치 · SW `haru-block-v8` 등록(옛 haru-block 캐시 없음) · 피클 미니앱 `8f1669e3-5932-4d69-bdf2-e51f201eb20f` 동기화 완료(로컬 `mini-apps/haru-block` 5파일 해시 일치)**
+
+배포 커밋 `647a78c4b6eff40b35289056f24c79901387741f` (toheartgirl, `happystudy` main) · 라이브 Pages 빌드 확인(2026-12-23 KST).
 
 수정 전 백업: `work/backup/20261223-haru-block-v8/` (v2.5 / `haru-block-v7` 원본 + `20261223-haru-block-v8.sha256.txt`).
 
