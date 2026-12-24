@@ -29,6 +29,7 @@
   var K_PACK = 'hb:nagPack';  // v11: 52종 말투 팩 선택 id
   var K_CUSTOM_VOICE = 'hb:nagCustomVoice';      // v13.3: 선택한 내 목소리 id
   var K_CUSTOM_VOICES = 'hb:customVoices:v1';    // v13.3: 내 목소리 슬롯 목록
+  var K_ALARM_CTL = 'hb:alarmControl:v1';        // v13.4: 알람·스케줄 퀵 제어 상태
   var STAGE_IDX = { before: 0, start: 1, late: 2, done: 3 };
   var WK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -130,9 +131,20 @@
     return null;
   }
 
+  /* v13.4: mute(알람 소리만 끔) / pause(스케줄 일시중지) 중이면 예약 알람을 모두 비운다.
+     빈 목록을 syncScheduleAlarms 로 보내면 네이티브가 이전에 걸어 둔 알람을 전부 취소한다. */
+  function alarmControlBlocking() {
+    var a = readJSON(K_ALARM_CTL, null);
+    if (!a || typeof a !== 'object') return '';
+    if (a.mode !== 'mute' && a.mode !== 'pause') return '';
+    if (a.until) { var u = Date.parse(a.until); if (isFinite(u) && Date.now() >= u) return ''; }
+    return a.mode;
+  }
+
   /* ───────────── 알람 목록 계산 (오늘 + 내일, 최대 64개) ───────────── */
   function buildSchedule() {
     var H = hb(); if (!H || typeof H.getSched !== 'function' || !H.S) return [];
+    if (alarmControlBlocking()) return [];  // v13.4: 무음·일시중지 중에는 예약 알람 0개(→ cancelAll)
     var mode = H.S.mode || 'homeschool';
     var sched = [];
     try { sched = H.getSched(mode) || []; } catch (e) { sched = []; }
@@ -358,7 +370,8 @@
       '.hn-next{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}' +
       '.hn-next b{color:var(--ink)}' +
       '.hn-note{margin-top:6px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}' +
-      '.hn-test{margin-top:14px}' +
+      '.hn-test{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px}' +
+      '.hn-test-ico{width:19px;height:19px;flex:none}' +
       '.hn-testmsg{min-height:18px;margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--brand-ink);font-weight:650;text-align:center;overflow-wrap:anywhere}' +
       '.hn-voice{margin-top:10px;font-size:12px;color:var(--ink-2);line-height:1.45}' +
       '.hn-foot{display:flex;gap:8px;margin-top:12px}' +
@@ -426,7 +439,7 @@
           : '정확한 알람이 꺼져 있으면 몇 분 늦게 울릴 수 있어요. 「정확한 알람」을 켜 주세요.') + '</div>' +
       '</div>' +
       voiceHtml +
-      '<button class="btn btn-primary btn-big btn-block hn-test" id="hnTestBtn">🔔 5초 뒤 테스트 알람</button>' +
+      '<button class="btn btn-primary btn-big btn-block hn-test" id="hnTestBtn"><svg class="hn-test-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/><path d="M9.75 19.35a2.45 2.45 0 0 0 4.5 0"/></svg><span>5초 뒤 테스트 알람</span></button>' +
       '<p class="hn-testmsg" id="hnTestMsg" aria-live="polite">' + esc(testMsg) + '</p>' +
       '<div class="hn-foot">' +
         '<button class="btn btn-ghost btn-sm" id="hnSyncBtn">🔄 알람 다시 맞추기</button>' +
@@ -448,6 +461,7 @@
 
   function refreshStatus() {
     return plugin.getPermissionStatus().then(function (s) {
+      permKnown = true;
       if (s) {
         status.notifications = !!s.notifications;
         status.exactAlarm = !!s.exactAlarm;
@@ -460,18 +474,23 @@
     }).catch(function () { return status; });
   }
 
+  var permKnown = false;
   function updateHeaderBadge() {
     var btn = document.getElementById('hbNativeAlarmBtn');
-    if (!btn) return;
+    var qb = document.getElementById('alarmQuickBtn');
     var missing = !status.notifications || !status.exactAlarm || !status.batteryExempt;
-    var H = window.HB; var tab = (H && H.S) ? H.S.tab : 'schedule';
-    // v12: 헤더 버튼은 기본 숨김(5개 탭 헤더에서 공간 0). 3개 권한 중 하나라도 꺼져 있을 때만
-    //      '일정' 탭 헤더에 작은 안내 배지로 노출하고, 3개 모두 켜지면 완전히 숨긴다.
-    var show = booted && missing && tab === 'schedule' && !sheetOpen;
-    btn.hidden = !show;
-    btn.classList.toggle('hn-warn', missing);
-    btn.setAttribute('aria-label', missing ? '앱 알람 권한을 켜야 해요 — 앱 알람 설정' : '앱 알람 설정');
-    try { document.body.classList.toggle('hn-warn-on', show); } catch (e) {}
+    // v13.4: 권한이 하나라도 꺼지면 새 알람 퀵 제어 버튼(#alarmQuickBtn)에 작은 빨간 점 배지로만 깔끔히 표시한다.
+    //        예전 헤더의 '📱 앱 알람' 글자 버튼은 이제 쓰지 않는다(항상 숨김 · 진입점은 ⋯ 정리·잔소리 탭·퀵 제어 시트).
+    if (btn) {
+      btn.hidden = true;
+      btn.classList.toggle('hn-warn', missing);
+      btn.setAttribute('aria-label', '앱 알람 설정');
+    }
+    var acOpen = !!document.querySelector('#modalRoot .ac-sheet');
+    var showDot = !!(booted && permKnown && missing && !sheetOpen && !acOpen);
+    if (qb) qb.classList.toggle('perm-warn', showDot);
+    if (qb) qb.setAttribute('data-perm-warn', (booted && permKnown && missing) ? '1' : '0');
+    try { document.body.classList.remove('hn-warn-on'); } catch (e) {}
   }
   /* v12: 앱 안 깔끔한 진입점 — ⋯ 정리 메뉴 1줄 + 잔소리 탭 작은 설정 링크 (네이티브에서만 노출) */
   function showEntries() {
@@ -695,6 +714,17 @@
       getLastResult: function () { return lastResult; }
     };
   }
+
+  // v13.4: app.js 가 알람·스케줄 상태를 바꾸면 즉시 예약 알람을 다시 맞춘다(cancelAll 또는 재예약)
+  try {
+    window.addEventListener('hb-alarm-control', function () {
+      if (!plugin) return;
+      lastSig = '';
+      syncNow(true);
+      renderIfOpen();
+      updateHeaderBadge();
+    });
+  } catch (eACL) {}
 
   var watchTimer = 0, watchTries = 0;
   function tryBoot() {

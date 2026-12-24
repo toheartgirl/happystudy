@@ -83,6 +83,32 @@
     edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1 10-10a2.4 2.4 0 0 0-3.4-3.4l-10 10z"/><path d="M13.5 6.8l3.4 3.4"/></svg>'
   };
 
+  /* ═════════════ v13.4: 직접 그린 커스텀 SVG 아이콘 세트 ═════════════
+     24×24 · 둥근 선 끝(round) · 1.9px 스트로크 · currentColor(낮 #26221D / 밤 #F3EEE6) + 포인트(si-pt: 낮 #EB6534 / 밤 #FF8A58)
+     OS 이모지(⏸ ▶ ↺ ✓ 📅 🖥️ 🔔 등)는 기기·폰트마다 깨지거나 뭉개져서 핵심 제어 버튼은 전부 이 세트로 그린다. */
+  var SVGS = {
+    bell: '<path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/><path class="si-pt" d="M9.75 19.35a2.45 2.45 0 0 0 4.5 0"/>',
+    bellOff: '<path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/><path d="M9.75 19.35a2.45 2.45 0 0 0 4.5 0"/><path d="M4.2 3.9l15.6 16.2"/>',
+    bellCheck: '<path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/><path class="si-pt" d="M8.8 13.6l2.1 2.1 4.1-4.3"/>',
+    pauseBars: '<rect x="6.1" y="4.6" width="4.4" height="14.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="13.5" y="4.6" width="4.4" height="14.8" rx="1.5" fill="currentColor" stroke="none"/>',
+    play: '<path d="M7.3 4.95c0-.86.94-1.4 1.68-.96l11.1 7.05c.7.45.7 1.47 0 1.92l-11.1 7.05c-.74.44-1.68-.1-1.68-.96V4.95z" fill="currentColor" stroke="none"/>',
+    reset: '<path d="M4.9 9.4A7.7 7.7 0 1 1 4.5 14.2"/><path d="M4.7 4.5v5h5"/>',
+    check: '<path d="M4.7 12.5l4.7 4.7L19.4 6.9"/>',
+    clock: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.6l3 1.9"/>',
+    sliders: '<path d="M4.5 8h10.2M18.6 8h.9M4.5 16h1.4M10.2 16h9.3"/><circle cx="16.65" cy="8" r="2.2"/><circle cx="8.05" cy="16" r="2.2"/>',
+    plus: '<path d="M12 5.2v13.6M5.2 12h13.6"/>',
+    calendar: '<rect x="3.4" y="4.7" width="17.2" height="15.9" rx="3.2"/><path d="M8 2.9v3.5M16 2.9v3.5"/><path class="si-pt" d="M3.6 9.6h16.8"/>',
+    shield: '<path d="M12 3.1l7 2.6v5.5c0 4.4-2.8 7.7-7 9.6-4.2-1.9-7-5.2-7-9.6V5.7z"/><path class="si-pt" d="M8.8 11.9l2.3 2.3 4.1-4.3"/>',
+    phone: '<rect x="6.6" y="2.8" width="10.8" height="18.4" rx="2.6"/><path d="M10.4 18.4h3.2"/><circle cx="12" cy="15" r=".9" fill="currentColor" stroke="none"/>',
+    chevron: '<path d="M9.2 5.6l6.4 6.4-6.4 6.4"/>',
+    stand: '<rect x="2.9" y="3.9" width="18.2" height="12.6" rx="2.9"/><path class="si-pt" d="M12 7.5v2.9l2.1 1.35"/><path d="M8.4 20.2h7.2M12 16.6v3.6"/>',
+    timer: '<circle cx="12" cy="13.4" r="7.4"/><path d="M12 9.4v4.1l2.7 1.7M9.6 3.2h4.8M12 3.2v2.8M18.4 7.2l1.5-1.5"/>',
+    star: '<path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.7L12 16.7l-5.13 2.7.98-5.7L3.7 9.65l5.75-.85z"/>'
+  };
+  function uiIco(name, cls) {
+    return '<svg class="ui-svg' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (SVGS[name] || '') + '</svg>';
+  }
+
   /* ───────────────────────── 저장소 ───────────────────────── */
   var memStore = {};
   var store = {
@@ -120,7 +146,9 @@
     stats: function (date) { return 'hb:stats:v1:' + date; },
     todos: function (date) { return 'hb:todos:v1:' + date; },
     todosOpen: 'hb:todosOpen:v1',
-    review: function (date) { return 'hb:review:v1:' + date; }
+    review: function (date) { return 'hb:review:v1:' + date; },
+    alarmControl: 'hb:alarmControl:v1',  // v13.4: 알람·스케줄 퀵 제어 { mode, scope, until, lockWithGate }
+    pausedDates: 'hb:pausedDates:v1'     // v13.4: 스케줄 일시중지(쉬는 날) 날짜 목록 — 통계 누락 감점 제외용
   };
 
   /* ═════════ v8: 일과 세트 목록(기본 4 + 사용자 세트) · 요일/날짜 규칙 ═════════
@@ -313,6 +341,180 @@
   if (!TONE_MAP[settings.tone]) settings.tone = 'coach';
   function saveSettings() { store.set(K.settings, settings); famSnapSoon(); }
   function saveUI() { UI.mode = S.mode; UI.view = S.view; store.set(K.ui, UI); }
+
+  /* ═════════════ v13.4: 알람 · 스케줄 퀵 제어 ═════════════
+     hb:alarmControl:v1 = { mode: 'normal'|'mute'|'pause', scope: 'block'|'today'|'tomorrow'|'date'|'manual', until: ISO|null, lockWithGate: boolean }
+       · normal : 스케줄·타이머·소리·진동·꺼진 화면 알람 모두 작동
+       · mute   : 스케줄·타이머는 그대로 흐르고 소리·TTS·진동·예약 알람만 조용히 (알림 배너는 조용히 표시)
+       · pause  : 쉬는 날 — 자동 알람·잔소리·진행 알림·예약 알람 정지 + 통계 누락 감점 정지
+       · until  : 이 시각이 되면 자동으로 normal 복귀 (null = 직접 다시 켤 때까지)
+       · lockWithGate : 켜면 mute/pause 로 바꿀 때 openGate() 보호자 확인을 거친다(기본 OFF) */
+  function loadAlarmControl() {
+    var a = store.get(K.alarmControl, null);
+    var out = { mode: 'normal', scope: 'manual', until: null, lockWithGate: false };
+    if (a && typeof a === 'object' && !Array.isArray(a)) {
+      if (a.mode === 'mute' || a.mode === 'pause' || a.mode === 'normal') out.mode = a.mode;
+      if (['block', 'today', 'tomorrow', 'date', 'manual'].indexOf(a.scope) >= 0) out.scope = a.scope;
+      if (typeof a.until === 'string' && isFinite(Date.parse(a.until))) out.until = a.until;
+      out.lockWithGate = !!a.lockWithGate;
+    }
+    if (out.mode === 'normal') { out.scope = 'manual'; out.until = null; }
+    return out;
+  }
+  var ACTL = loadAlarmControl();
+  var acSheetDate = '';
+  function saveAlarmControl() { return store.set(K.alarmControl, ACTL); }
+  function actlExpired() {
+    if (ACTL.mode === 'normal' || !ACTL.until) return false;
+    var u = Date.parse(ACTL.until);
+    return isFinite(u) && Date.now() >= u;
+  }
+  function acMode() { return ACTL.mode; }
+  function acMuted() { return ACTL.mode === 'mute'; }
+  function acPaused() { return ACTL.mode === 'pause'; }
+  function acStateLabel(m) {
+    m = m || ACTL.mode;
+    return m === 'mute' ? '알람 소리만 끔' : (m === 'pause' ? '스케줄 일시중지' : '정상');
+  }
+  // 쉬는 날 마지막 날짜(YYYY-MM-DD). 직접 다시 켤 때까지면 오늘.
+  function acEndDate() {
+    if (ACTL.mode === 'normal') return '';
+    if (!ACTL.until) return dateKey();
+    var u = Date.parse(ACTL.until);
+    if (!isFinite(u)) return dateKey();
+    return dateKey(new Date(u - 1000));
+  }
+  function acUntilShort() {
+    if (ACTL.mode === 'normal') return '';
+    if (!ACTL.until) return '직접 켤 때까지';
+    return fmtMD(acEndDate()) + '까지';
+  }
+  function acPeriodText() {
+    if (ACTL.mode === 'normal') return '스케줄·타이머·소리·진동·꺼진 화면 알람 모두 작동해요';
+    if (!ACTL.until) return ACTL.mode === 'mute' ? '직접 다시 켤 때까지 소리를 꺼 둬요' : '직접 다시 켤 때까지 쉬어요 · 다시 켜기를 누르면 바로 돌아와요';
+    var endMs = Date.parse(ACTL.until), endD = new Date(endMs);
+    var endHm = pad(endD.getHours()) + ':' + pad(endD.getMinutes());
+    if (ACTL.mode === 'mute') {
+      if (ACTL.scope === 'block') {
+        var sched = getSched(S.mode), nm = nowMins(), i = activeIndex(sched, nm);
+        var bt = i >= 0 ? sched[i].title : '지금 블록';
+        return '지금 블록(' + bt + ') 끝 ' + endHm + '까지 조용히';
+      }
+      return '오늘 하루 · 내일 ' + endHm + '에 자동으로 다시 켜져요';
+    }
+    if (ACTL.scope === 'today') return '오늘 하루 쉬기 · 내일 ' + endHm + '부터 다시 시작해요';
+    if (ACTL.scope === 'tomorrow') return '내일까지 쉬기 · ' + (endD.getMonth() + 1) + '월 ' + endD.getDate() + '일 ' + endHm + '부터 다시 시작해요';
+    var ed = parseDateStr(acEndDate());
+    return fmtMD(acEndDate()) + (ed ? ' (' + WK_SHORT[ed.getDay()] + ')' : '') + '까지 쉬기 · ' + (endD.getMonth() + 1) + '월 ' + endD.getDate() + '일 ' + endHm + '부터 다시 시작해요';
+  }
+  function getPausedDates() {
+    var a = store.get(K.pausedDates, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (x) { return typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x); });
+  }
+  function markPausedDate(ds) {
+    ds = ds || dateKey();
+    var l = getPausedDates();
+    if (l.indexOf(ds) >= 0) return;
+    l.push(ds); l.sort();
+    if (l.length > 500) l = l.slice(l.length - 500);
+    store.set(K.pausedDates, l);
+  }
+  function markPausedRange(now, untilIso) {
+    now = now || new Date();
+    var endDs = dateKey(now);
+    if (untilIso) { var u = Date.parse(untilIso); if (isFinite(u)) endDs = dateKey(new Date(u - 1000)); }
+    var cur = dateKey(now), guard = 0;
+    while (cur <= endDs && guard++ < 400) {
+      markPausedDate(cur);
+      var pp = parseDateStr(cur); if (!pp) break;
+      cur = dateKey(dateAdd(pp, 1));
+    }
+  }
+  function unmarkPausedFrom(ds) {
+    ds = ds || dateKey();
+    var l = getPausedDates();
+    var out = l.filter(function (x) { return x < ds; });
+    if (out.length !== l.length) store.set(K.pausedDates, out);
+  }
+  function isPausedDate(ds) { return getPausedDates().indexOf(ds) >= 0; }
+  // 지금 진행 중인 블록이 끝나는 시각(ms). 진행 중인 블록이 없으면 0.
+  function acBlockEndMs(now) {
+    now = now || new Date();
+    var sched = getSched(S.mode); if (!sched.length) return 0;
+    var nm = nowMins(now), i = activeIndex(sched, nm);
+    if (i < 0) return 0;
+    var b = sched[i], endD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    endD.setMinutes(endD.getMinutes() + b.start + b.dur);
+    return endD.getTime();
+  }
+  function setAlarmControl(mode, scope, dateStr) {
+    var now = new Date(), msg = '';
+    if (mode === 'normal') {
+      ACTL.mode = 'normal'; ACTL.scope = 'manual'; ACTL.until = null;
+      unmarkPausedFrom(dateKey(now));  // 오늘(과 앞으로의 날)은 다시 정상 — 지나간 쉬는 날 기록만 남긴다
+      msg = '알람과 스케줄을 정상으로 되돌렸어요';
+    } else if (mode === 'mute') {
+      ACTL.mode = 'mute';
+      if (scope === 'block') {
+        var endMs = acBlockEndMs(now);
+        if (endMs && endMs > Date.now()) { ACTL.scope = 'block'; ACTL.until = new Date(endMs).toISOString(); msg = '지금 블록이 끝날 때까지 알람 소리를 꺼 둘게요'; }
+        else { scope = 'today'; msg = '지금 진행 중인 블록이 없어 오늘 하루로 맞췄어요'; }
+      }
+      if (scope === 'today') { ACTL.scope = 'today'; ACTL.until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).toISOString(); msg = msg || '오늘 하루 알람 소리만 꺼 둘게요'; }
+      else if (scope === 'manual') { ACTL.scope = 'manual'; ACTL.until = null; msg = '다시 켤 때까지 알람 소리를 꺼 둘게요'; }
+    } else if (mode === 'pause') {
+      ACTL.mode = 'pause';
+      if (scope === 'today') { ACTL.scope = 'today'; ACTL.until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).toISOString(); msg = '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요'; }
+      else if (scope === 'tomorrow') { ACTL.scope = 'tomorrow'; ACTL.until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2).toISOString(); msg = '내일까지 쉬는 날 — 스케줄을 멈췄어요'; }
+      else if (scope === 'date') {
+        var p = parseDateStr(dateStr || acSheetDate) || parseDateStr(dateKey(now));
+        var todayP = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (dayDiff(todayP, p) < 0) { toast('오늘이나 그 이후 날짜를 골라 주세요', null, null, 2400); return; }
+        var endD = new Date(p.getFullYear(), p.getMonth(), p.getDate() + 1);
+        ACTL.scope = 'date'; ACTL.until = endD.toISOString();
+        msg = fmtMD(dateKey(p)) + '까지 쉬는 날 — 스케줄을 멈췄어요';
+      } else { ACTL.scope = 'manual'; ACTL.until = null; msg = '다시 켤 때까지 스케줄을 멈췄어요'; }
+      markPausedRange(now, ACTL.until);
+    } else return;
+    if (!saveAlarmControl()) notifySaveFail('알람·스케줄 설정을 저장하지');
+    applyAlarmControl();
+    if (msg) toast(msg, null, null, 2800);
+  }
+  function resumeAlarmControl() { setAlarmControl('normal'); }
+  function paintAlarmQuickBtn() {
+    var b = $('#alarmQuickBtn'); if (!b) return;
+    b.dataset.acState = ACTL.mode;
+    var lbl = '알람·스케줄 퀵 제어 — ' + acStateLabel() + (ACTL.mode !== 'normal' ? ' · ' + acUntilShort() : '');
+    b.setAttribute('aria-label', lbl); b.title = lbl;
+  }
+  function applyAlarmControl() {
+    paintAlarmQuickBtn();
+    try { document.body.classList.toggle('ac-paused-on', acPaused()); } catch (e) {}
+    if (S.tab === 'schedule') {
+      pendingCenter = acPaused() ? '' : 'auto';
+      renderSchedule();
+      if (acPaused()) { setTimeout(function () { try { centerSeq += 1; window.scrollTo(0, 0); updateJumpBtn(); } catch (e) {} }, 40); }
+    }
+    else if (S.tab === 'stand') renderStand();
+    else if (S.tab === 'timer') renderTimer();
+    if (isModalOpen('alarmctl')) refreshModal();
+    try { window.dispatchEvent(new CustomEvent('hb-alarm-control')); } catch (e) {}
+  }
+  function actlSyncExpiry() {
+    if (!actlExpired()) return false;
+    ACTL.mode = 'normal'; ACTL.scope = 'manual'; ACTL.until = null;
+    saveAlarmControl();
+    applyAlarmControl();
+    return true;
+  }
+  function pauseBannerHTML() {
+    if (!acPaused()) return '';
+    return '<div class="ac-banner" id="acPauseBanner" role="status">' +
+      '<span class="ac-banner-ico" aria-hidden="true">' + uiIco('pauseBars') + '</span>' +
+      '<span class="ac-banner-main"><b>쉬는 날 · 스케줄 일시중지 중</b><small>' + esc(acPeriodText()) + '</small></span>' +
+      '<button type="button" class="ac-banner-btn" id="acResumeBtn">다시 켜기</button></div>';
+  }
 
   /* ───────────────────────── 일정 데이터 ───────────────────────── */
   function blocksFrom(list, prefix) {
@@ -561,6 +763,8 @@
   function renderHeader() {
     var now = new Date();
     var dc = $('#dateChip'); if (dc) dc.textContent = dateKo(now, true);
+    var cn = $('#calDateNum'); if (cn) cn.textContent = String(now.getDate());
+    paintAlarmQuickBtn();
     updateTopClock(now); updateTopTimer();
   }
   function ruleChipInfo(rr) {
@@ -693,10 +897,11 @@
     var sched = getSched(S.mode);
     var log = getLog(S.mode);
     panel.innerHTML =
-      '<div class="today-wrap">' +
+      '<div class="today-wrap' + (acPaused() ? ' ac-paused' : '') + '">' +
+        pauseBannerHTML() +
         todaySummaryHTML() +
         todoCardHTML() +
-        '<div id="schedBody" class="cards-body' + (sched.length ? ' pad-end' : '') + '">' + cardsHTML(sched, log) + '</div>' +
+        '<div id="schedBody" class="cards-body' + (sched.length ? ' pad-end' : '') + (acPaused() ? ' ac-readonly' : '') + '">' + cardsHTML(sched, log) + '</div>' +
       '</div>';
     bindToday();
     afterScheduleRender();
@@ -864,7 +1069,7 @@
           '<h3 class="card-title">' + esc(b.title) + '</h3>' +
           (b.memo ? '<p class="card-memo">' + esc(b.memo) + '</p>' : '') +
           '<div class="card-foot">' +
-            (linkObj ? '<button class="link-btn" data-act="link">▶ ' + esc(linkObj.name) + '</button>' : '') +
+            (linkObj ? '<button class="link-btn" data-act="link">' + uiIco('play', 'link-ico') + '<span>' + esc(linkObj.name) + '</span></button>' : '') +
             (done ? '<button class="rate-chip" data-act="rate" aria-label="별점 바꾸기">' + (done.stars ? '<span class="st">' + starsTxt(done.stars) + '</span> ' + STICKERS[done.stars - 1] : '⭐ 별점 남기기 ›') + '</button>'
                   : '') +
           '</div>' +
@@ -1101,6 +1306,7 @@
   function bindToday() {
     var sd = $('#sumDday'); if (sd) sd.addEventListener('click', function () { openDdaySheet(''); });
     var sa = $('#sumAchv'); if (sa) sa.addEventListener('click', function () { openStatsSheet(); });
+    var acr = $('#acResumeBtn'); if (acr) acr.addEventListener('click', function () { resumeAlarmControl(); });
     bindTodoEvents();
     bindCardBody($('#schedBody'));
     var eb = $('#emptyEditBtn'); if (eb) eb.addEventListener('click', function () { switchTab('edit'); });
@@ -1108,6 +1314,7 @@
   function bindCardBody(body) {
     if (!body) return;
     body.addEventListener('click', function (e) {
+      if (acPaused()) return;
       var actEl = e.target.closest('[data-act]'); if (!actEl) return;
       var card = actEl.closest('.block-card'); if (!card) return;
       var id = card.dataset.id;
@@ -1124,6 +1331,7 @@
       var card = actEl.closest('.block-card'); if (card) openEditSheet({ mode: S.mode, blockId: card.dataset.id, ctx: 'kid' });
     });
     body.addEventListener('pointerdown', function (e) {
+      if (acPaused()) return;
       var h = e.target.closest('.drag-handle');
       if (h) { var card = h.closest('.block-card'); if (card) startCardDrag(e, card, h); }
     });
@@ -1282,6 +1490,7 @@
   }
 
   function onCheckTap(id, fromTimer) {
+    if (acPaused()) { toast('쉬는 날 · 스케줄 일시중지 중이에요', '다시 켜기', resumeAlarmControl, 2800); return; }
     var sched = getSched(S.mode), log = getLog(S.mode);
     var b = null; for (var i = 0; i < sched.length; i++) if (sched[i].id === id) b = sched[i];
     if (!b) return;
@@ -1820,7 +2029,7 @@
           '<h2 class="sheet-title">' + esc(li.name) + '</h2>' +
           '<p class="sheet-sub">' + esc(b.title) + ' · ' + fmtDur(b.dur) + '</p>' +
           '<div class="link-url">' + esc(b.link) + '</div>' +
-          '<a class="btn btn-primary btn-big btn-block" id="linkOpen" href="' + esc(b.link) + '" target="_blank" rel="noopener">▶ 학습 페이지 열기</a>' +
+          '<a class="btn btn-primary btn-big btn-block" id="linkOpen" href="' + esc(b.link) + '" target="_blank" rel="noopener">' + uiIco('play') + '<span>학습 페이지 열기</span></a>' +
           '<button class="btn btn-ghost btn-block" data-mclose="1" style="margin-top:8px">닫기</button>' +
           '</div>';
       },
@@ -2821,7 +3030,7 @@
     try { obj = JSON.parse(raw); } catch (e) { return { ok: false, err: '백업 내용을 읽지 못했어요 — JSON 형식이 깨져 있어요.' }; }
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, err: '잔소리 스케줄러 백업 파일이 아니에요.' };
     if (obj.app !== 'jansori-scheduler') return { ok: false, err: '잔소리 스케줄러의 백업 파일이 아니에요 — 다른 앱 파일이에요.' };
-    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11.3)의 백업(v2)을 넣어 주세요.' };
+    if (Number(obj.version) !== 2) return { ok: false, err: '지원하지 않는 백업 버전이에요 — 이 앱(v2.11.4)의 백업(v2)을 넣어 주세요.' };
     if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, err: '백업에 저장값(data)이 없어요.' };
     var data = {}, keys = [];
     Object.keys(obj.data).forEach(function (k) {
@@ -3435,11 +3644,18 @@
   }
   function onTimerFinished(b) {
     if (!b) return;
-    ensureAudio(); beep(3); vibrate([180, 90, 180]);
+    if (acPaused()) {  // v13.4: 쉬는 날 — 진행 알림 소리·배너 정지
+      if (S.tab === 'timer' || S.tab === 'stand') renderTab();
+      var tp0 = modalStack[modalStack.length - 1];
+      if (tp0 && tp0.id === 'timerpop') refreshModal();
+      updateTopTimer();
+      return;
+    }
+    var silent = acMuted();  // v13.4: 알람 소리만 끔 — 배너만 조용히 표시
     var tone = activeTone(), toneId = tone.id;
     var line = (tone.isPack || tone.isCustom) ? getPhrase(toneId, catForBlock(b), 'done', b.title) : (FINISH_LINES[toneId] || FINISH_LINES.coach);
-    speak(line, toneId, null);
-    showAlarmBanner({ emoji: (tone.isPack || tone.isCustom) ? tone.emoji : '⏰', kicker: ((tone.isPack || tone.isCustom) ? tone.name + ' · ' : '') + '타이머 종료 · ' + b.title, text: line, badge: tone.isPack ? ('🎭 52종 팩 · ' + (tone.voiceChip || '')) : (tone.isCustom ? '🎙 내 목소리' : '') });
+    if (!silent) { ensureAudio(); beep(3); vibrate([180, 90, 180]); speak(line, toneId, null); }
+    showAlarmBanner({ emoji: (tone.isPack || tone.isCustom) ? tone.emoji : '⏰', kicker: ((tone.isPack || tone.isCustom) ? tone.name + ' · ' : '') + '타이머 종료 · ' + b.title, text: line, badge: (silent ? '🔇 소리 끔 · ' : '') + (tone.isPack ? ('🎭 52종 팩 · ' + (tone.voiceChip || '')) : (tone.isCustom ? '🎙 내 목소리' : '')) });
     if (S.tab === 'timer' || S.tab === 'stand') renderTab();
     var top = modalStack[modalStack.length - 1];
     if (top && top.id === 'timerpop') refreshModal();
@@ -3493,9 +3709,13 @@
     }
     return v.running ? '집중하는 중…' : (v.ended ? '시간 종료!' : (v.idle ? '준비됐어요' : '일시정지됨'));
   }
-  function timerMainBtnLabel(v) {
-    var runningLike = !!v && ((v.mode === 'real' && v.active && !v.ended) || (v.mode === 'manual' && v.running));
-    return runningLike ? '⏸ 일시정지' : '▶ 시작';
+  function timerMainIsRunning(v) {
+    return !!v && ((v.mode === 'real' && v.active && !v.ended) || (v.mode === 'manual' && v.running));
+  }
+  function timerMainBtnLabel(v) { return timerMainIsRunning(v) ? '일시정지' : '시작'; }
+  // v13.4: OS 이모지(⏸ ▶) 대신 currentColor 커스텀 SVG — 어떤 안드로이드 폰에서도 선명
+  function timerMainBtnHTML(v) {
+    return timerMainIsRunning(v) ? uiIco('pauseBars', 'ti-svg') + '<span>일시정지</span>' : uiIco('play', 'ti-svg') + '<span>시작</span>';
   }
   function timerHintText(v) {
     if (!v) return '';
@@ -3513,8 +3733,8 @@
     return '<div class="timer-wrap" data-block-id="' + esc(b.id) + '" data-tmode="' + v.mode + '">' +
       '<div class="tm-modebar">' +
         '<div class="tm-toggle" id="timerModeSeg" role="tablist" aria-label="타이머 기준 선택">' +
-          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'real' ? ' active' : '') + '" data-tmode="real" aria-selected="' + (v.mode === 'real') + '">🕒 원래 시간</button>' +
-          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'manual' ? ' active' : '') + '" data-tmode="manual" aria-selected="' + (v.mode === 'manual') + '">✋ 내 타이머</button>' +
+          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'real' ? ' active' : '') + '" data-tmode="real" aria-selected="' + (v.mode === 'real') + '">' + uiIco('clock', 'tm-seg-ico') + '<span>원래 시간</span></button>' +
+          '<button type="button" role="tab" class="tm-seg' + (v.mode === 'manual' ? ' active' : '') + '" data-tmode="manual" aria-selected="' + (v.mode === 'manual') + '">' + uiIco('sliders', 'tm-seg-ico') + '<span>내 타이머</span></button>' +
         '</div>' +
         '<div class="tm-hint" id="timerHint">' + timerHintText(v) + '</div>' +
       '</div>' +
@@ -3524,7 +3744,7 @@
       }).join('') + '</div>' +
       '<div class="timer-card" style="--tc:' + tg.color + '">' +
         '<div class="timer-topline"><span class="chip tag-chip" style="--tc:' + tg.color + '">' + tg.emoji + ' ' + esc(b.tag) + '</span>' +
-          '<span class="tm-badge" id="timerBadge"' + (v.mode === 'manual' ? '' : ' hidden') + '>🛠 보정</span></div>' +
+          '<span class="tm-badge" id="timerBadge"' + (v.mode === 'manual' ? '' : ' hidden') + '>' + uiIco('sliders', 'tm-badge-ico') + '보정</span></div>' +
         '<h2 class="timer-title">' + esc(b.title) + '</h2>' +
         '<div class="timer-sub">' + fmtHM(b.start) + ' – ' + fmtEnd(blockEnd(b)) + (blockEnd(b) >= 1440 ? ' (다음 날)' : '') + ' · ' + fmtDur(b.dur) + '</div>' +
         '<div class="tt" id="ttBox">' +
@@ -3538,11 +3758,11 @@
           '<div class="tt-center"><div class="tt-time' + (fmtLeft(rem).length > 5 ? ' long' : '') + '" id="timerTime">' + fmtLeft(rem) + '</div><div class="tt-label" id="timerState">' + timerStateText(v) + '</div></div>' +
         '</div>' +
         '<div class="timer-ctrl">' +
-          '<button class="btn btn-ghost t-ic" id="timerReset" aria-label="처음부터 다시">↺</button>' +
-          '<button class="btn btn-primary btn-big" id="timerStart">' + timerMainBtnLabel(v) + '</button>' +
-          '<button class="btn btn-soft btn-big" id="timerPlus">＋5분</button>' +
+          '<button class="btn btn-ghost t-ic" id="timerReset" aria-label="처음부터 다시">' + uiIco('reset', 'ti-svg') + '</button>' +
+          '<button class="btn btn-primary btn-big" id="timerStart">' + timerMainBtnHTML(v) + '</button>' +
+          '<button class="btn btn-soft btn-big" id="timerPlus">' + uiIco('plus', 'ti-svg') + '<span>5분</span></button>' +
         '</div>' +
-        '<button class="btn btn-done btn-block" id="timerDone">✓ 완료 체크하고 별점 남기기</button>' +
+        '<button class="btn btn-done btn-block" id="timerDone">' + uiIco('check', 'ti-svg') + '<span>완료 체크하고 별점 남기기</span></button>' +
       '</div>' +
       '<div class="card next-guide" id="nextGuide" role="button" tabindex="0"></div>' +
     '</div>';
@@ -3607,7 +3827,7 @@
       updateTopTimer();
       return;
     }
-    panel.innerHTML = timerWidgetHTML(v);
+    panel.innerHTML = (acPaused() ? '<div class="ac-rest-note" id="acTimerNote">' + uiIco('pauseBars', 'ac-rest-ico') + '<span>쉬는 날 · 스케줄 일시정지 중 — 타이머 종료 알림이 울리지 않아요</span></div>' : '') + timerWidgetHTML(v);
     bindTimerWidget(panel);
     updateTimerWidget(panel, v);
     updateTopTimer();
@@ -3627,7 +3847,7 @@
     var tt = root.querySelector('#timerTime'); if (tt) { var ft = fmtLeft(v.remain); tt.textContent = ft; tt.classList.toggle('long', ft.length > 5); }
     var wedge = root.querySelector('#ttWedge'); if (wedge) wedge.setAttribute('d', ttWedgePath(clamp(v.frac, 0, 1)));
     var st = root.querySelector('#timerState'); if (st) st.textContent = timerStateText(v);
-    var sb = root.querySelector('#timerStart'); if (sb) sb.innerHTML = timerMainBtnLabel(v);
+    var sb = root.querySelector('#timerStart'); if (sb) sb.innerHTML = timerMainBtnHTML(v);
     var bd = root.querySelector('#timerBadge'); if (bd) bd.hidden = v.mode !== 'manual';
     var hint = root.querySelector('#timerHint'); if (hint) hint.textContent = timerHintText(v);
     $$('.tm-seg', root).forEach(function (btn) { var on = btn.dataset.tmode === v.mode; btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -4044,7 +4264,7 @@
         '<div class="rec-status" id="recStatus">' + (st.msg ? esc(st.msg) : (st.phase === 'recording' ? '녹음 중… 최대 30초' : (has ? '저장된 녹음이 있어요. 미리듣기로 확인해 보세요.' : idleMsg))) + '</div>' +
         '<div class="rec-controls">' +
           '<button class="btn ' + (st.phase === 'recording' ? 'btn-danger-soft' : 'btn-primary') + ' btn-big" id="recToggle">' + recTxt + '</button>' +
-          '<button class="btn btn-soft btn-big" id="recPlay"' + (has ? '' : ' disabled') + '>▶ 미리듣기</button>' +
+          '<button class="btn btn-soft btn-big" id="recPlay"' + (has ? '' : ' disabled') + '>' + uiIco('play') + '<span>미리듣기</span></button>' +
         '</div>' +
         '<button class="btn btn-danger-soft btn-sm btn-block" id="recDelete"' + (getRecs()[key] ? '' : ' disabled') + ' style="margin-top:8px">🗑 저장된 녹음 삭제 (보호자 확인)</button>' +
         '<p class="privacy-note" style="margin-top:10px;text-align:center">녹음은 <b>이 기기 안에만</b> 저장돼요(IndexedDB · 외부 전송 없음).</p>' +
@@ -4267,18 +4487,20 @@
     clearTimeout(alarmTimer); alarmTimer = setTimeout(function () { el.classList.remove('show'); }, o.ms || 14000);
   }
   function fireAlarm(b, stage) {
+    if (acPaused()) return;  // v13.4: 쉬는 날 — 잔소리·알람 완전 정지
+    var silent = acMuted();  // v13.4: 알람 소리만 끔 — 배너만 조용히, 소리·TTS·진동 정지
     var tone = activeTone(), toneId = tone.id;
     var cat = catForBlock(b), text = getPhrase(toneId, cat, stage, b.title);
     var sObj = STAGES[0]; STAGES.forEach(function (s) { if (s.id === stage) sObj = s; });
     var key = phraseKey(toneId, cat, stage);
     var badge = tone.isPack ? ('🎭 52종 팩 · ' + (tone.voiceChip || '')) : (tone.isCustom ? '🎙 내 목소리' : '');
-    showAlarmBanner({ emoji: tone.emoji, kicker: tone.name + ' · ' + sObj.num + ' ' + sObj.label + ' · ' + b.title, text: text, badge: badge });
-    vibrate([150, 80, 150]); ensureAudio(); beep(1);
-    if (getRecs()[key]) playRec(key, null); else speak(text, toneId, null);
-    window.__hbLastAlarm = { stage: stage, blockId: b.id, text: text, at: Date.now(), voice: toneId, packId: tone.packId || null, badge: badge };
+    showAlarmBanner({ emoji: tone.emoji, kicker: tone.name + ' · ' + sObj.num + ' ' + sObj.label + ' · ' + b.title, text: text, badge: (silent ? '🔇 소리 끔 · ' : '') + badge });
+    if (!silent) { vibrate([150, 80, 150]); ensureAudio(); beep(1); if (getRecs()[key]) playRec(key, null); else speak(text, toneId, null); }
+    window.__hbLastAlarm = { stage: stage, blockId: b.id, text: text, at: Date.now(), voice: toneId, packId: tone.packId || null, badge: badge, muted: silent };
   }
   var alarmBusy = false;
   function checkAlarms() {
+    if (acPaused()) return;  // v13.4: 쉬는 날 — 자동 알람·잔소리 정지
     if (alarmBusy || !settings.autoAlarm) return;
     var now = new Date(), nm = nowMins(now), sched = getSched(S.mode); if (!sched.length) return;
     var fk = K.fired(S.mode, dateKey(now)); var fired = store.get(fk, {}); var log = getLog(S.mode);
@@ -4643,12 +4865,12 @@
       h += '<button class="p-row' + (done ? ' done' : '') + (isNow ? ' now' : '') + '" data-pedit="' + esc(b.id) + '" style="--tc:' + tg.color + '">' +
         '<span class="p-time">' + fmtHM(b.start) + '<small>' + fmtDur(b.dur) + '</small></span>' +
         '<span class="p-main"><b>' + esc(b.title) + '</b><small>' + tg.emoji + ' ' + esc(b.tag) + (b.memo ? ' · ' + esc(b.memo) : '') + '</small></span>' +
-        '<span class="p-status' + (done ? ' done' : (isNow ? ' now' : '')) + '">' + (done ? (done.stars ? (starsTxt(done.stars) + ' ' + STICKERS[done.stars - 1]) : '✓ 완료') : (isNow ? '▶ 진행 중' : '예정')) + '</span></button>';
+        '<span class="p-status' + (done ? ' done' : (isNow ? ' now' : '')) + '">' + (done ? (done.stars ? (starsTxt(done.stars) + ' ' + STICKERS[done.stars - 1]) : '✓ 완료') : (isNow ? '지금 진행 중' : '예정')) + '</span></button>';
     });
     h += '</div>';
     h += '<div class="p-actions"><button class="btn btn-soft btn-sm" id="pAddBtn">＋ 블록 추가</button><button class="btn btn-soft btn-sm" id="pPresetBtn">🔥 추천 일과 ' + (remote ? '보내기' : '불러오기') + '</button></div>';
     h += '<div class="card say-card"><div class="say-title">💬 아이에게 한마디 보내기</div>' +
-      '<div class="say-quick"><button class="btn btn-soft btn-sm" id="sayStartBtn">▶ 지금 시작 멘트</button><button class="btn btn-soft btn-sm" id="sayDoneBtn">🏆 칭찬 멘트</button></div>' +
+      '<div class="say-quick"><button class="btn btn-soft btn-sm" id="sayStartBtn">' + uiIco('play') + '<span>지금 시작 멘트</span></button><button class="btn btn-soft btn-sm" id="sayDoneBtn">' + uiIco('star') + '<span>칭찬 멘트</span></button></div>' +
       '<div class="say-input-row"><input class="f-input f-sm" id="pSayInput" maxlength="120" placeholder="예) 수학 개념 조금만 더 힘내자!" autocomplete="off"><button class="btn btn-primary" id="pSaySend">보내기</button></div>' +
       '<p class="privacy-note">보낸 한마디는 아이 폰에 큰 알림으로 뜨고 말투 목소리로 읽어 줘요.</p></div>';
     return h;
@@ -4810,7 +5032,7 @@
         '<div class="stand-prev" id="standPrev"></div>' +
         '<div class="stand-now" id="standNow"></div>' +
         '<div class="stand-nextrow stand-next" id="standNext"></div>' +
-        '<div class="stand-ctrl"><button class="st-btn st-primary" id="stStart">▶ 시작</button><button class="st-btn" id="stPlus">＋5분</button><button class="st-btn st-done" id="stDone">✓ 완료!</button></div>' +
+        '<div class="stand-ctrl"><button class="st-btn st-primary" id="stStart">' + timerMainBtnHTML(timerView()) + '</button><button class="st-btn" id="stPlus">' + uiIco('plus') + '<span>5분</span></button><button class="st-btn st-done" id="stDone">' + uiIco('check') + '<span>완료!</span></button></div>' +
         '<div class="st-footnote" id="standFoot"></div>' +
       '</div></div></div>';
     $('#standThemeBtn').addEventListener('click', function () {
@@ -4858,7 +5080,8 @@
     if (!ring || !tt) return;
     var timeTxt = '--:--', lblTxt = '타이머', frac = 0, col = '', badge = false;
     var v = timerView();
-    if (sched.length && v && v.block) {
+    if (acPaused()) { timeTxt = '--:--'; lblTxt = '쉬는 날'; }
+    else if (sched.length && v && v.block) {
       col = tagOf(v.block.tag).color;
       badge = v.mode === 'manual';
       if (v.mode === 'real') {
@@ -4902,12 +5125,25 @@
     var prevEl = $('#standPrev'), nextEl = $('#standNext');
     var v = timerView();
     var info = currentInfo(sched, nm);
+    if (acPaused()) {  // v13.4: 쉬는 날 — 대기화면도 쉼 표시
+      box.style.setProperty('--tc', 'var(--brand)');
+      box.innerHTML = '<div class="stand-nowtag"><span class="chip tag-chip" style="--tc:var(--brand)">🌴 쉬는 날</span></div>' +
+        '<h2 class="stand-title">오늘은 푹 쉬어요</h2>' +
+        '<div class="stand-time">' + esc(acPeriodText()) + '</div>' +
+        '<div class="stand-subnote">스케줄 일시정지 중 — 알람·잔소리가 멈춰 있어요</div>';
+      if (prevEl) prevEl.innerHTML = ''; if (nextEl) nextEl.innerHTML = '';
+      ['stStart', 'stPlus', 'stDone'].forEach(function (id) { var e = document.getElementById(id); if (e) e.disabled = true; });
+      var sbp = $('#stStart'); if (sbp) sbp.innerHTML = '<span>쉬는 날</span>';
+      updateStandTimer(sched, info, v);
+      updateWakeBtn();
+      return;
+    }
     var tActive = false, remSec = 0, totalSec = 1, pct = 0, label = '', title = '', tline = '';
     var prevBlock = null, nextBlock = null, nextWhen = '', alsoTxt = '';
     if (!sched.length) {
       box.innerHTML = '<div class="stand-empty">아직 블록이 없어요<br><small>편집 탭에서 추천 일과를 불러와 주세요</small></div>';
       if (prevEl) prevEl.innerHTML = ''; if (nextEl) nextEl.innerHTML = '';
-      var sb0 = $('#stStart'); if (sb0) sb0.textContent = '▶ 시작';
+      var sb0 = $('#stStart'); if (sb0) sb0.innerHTML = timerMainBtnHTML(v);
       updateStandTimer(sched, info, v);
       updateWakeBtn();
       return;
@@ -4960,7 +5196,7 @@
       } else nextEl.innerHTML = '<span class="st-line">다음 · 오늘 일과는 여기까지예요</span>';
     }
     var sb = $('#stStart');
-    if (sb) sb.textContent = timerMainBtnLabel(v);
+    if (sb) sb.innerHTML = timerMainBtnHTML(v);
     updateStandTimer(sched, info, v);
     updateWakeBtn();
   }
@@ -4992,6 +5228,7 @@
   }
   function tickUI() {
     var now = new Date(), nm = nowMins(now);
+    actlSyncExpiry();
     updateTopClock(now);
     updateTopTimer();
     if (S.tab === 'schedule') { updateSpotlightLive(); updateSummaryLive(); }
@@ -5003,6 +5240,8 @@
     if (dk !== lastDateKey) {
       lastDateKey = dk;
       var dcEl = $('#dateChip'); if (dcEl) dcEl.textContent = dateKo(now, true);
+      var cnEl = $('#calDateNum'); if (cnEl) cnEl.textContent = String(now.getDate());
+      if (acPaused()) markPausedDate(dk);
       // 자정이 지나 날짜가 바뀌면 새 날짜의 규칙(날짜 예약 > 요일 배정)을 다시 적용한다
       applyRuleMode(now, true);
     }
@@ -5059,6 +5298,14 @@
       if (topS && topS.id === 'sets') refreshModal();
       return;
     }
+    if (e.key === K.alarmControl) {
+      ACTL = loadAlarmControl();
+      paintAlarmQuickBtn();
+      if (S.tab === 'schedule') renderSchedule();
+      else if (S.tab === 'stand') renderStand();
+      else if (S.tab === 'timer') renderTimer();
+      return;
+    }
     if (e.key === K.nagPack) { renderTab(); return; }
     if (e.key === K.customVoices || e.key === K.customVoice) { if (S.tab === 'nag') renderNag(); return; }
     if (e.key === K.settings) {
@@ -5096,6 +5343,7 @@
     }
   }
   function init() {
+    if (actlExpired()) { ACTL.mode = 'normal'; ACTL.scope = 'manual'; ACTL.until = null; saveAlarmControl(); }
     renderHeader();
     document.body.classList.toggle('stand-black', S.tab === 'stand' && UI.standTheme === 'black');
     if (S.tab === 'schedule' && S.view === 'cards') pendingCenter = 'auto';
@@ -5106,8 +5354,9 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalStack.length) popModal(); });
     $('#modalRoot').addEventListener('click', function (e) { if (e.target.closest('[data-mclose]')) popModal(); });
     var ttBtn = $('#topTimerBtn'); if (ttBtn) ttBtn.addEventListener('click', function () { openTimerPopup(); });
-    var cb = $('#calBtn'); if (cb) cb.addEventListener('click', openCalendarSheet);
+    var cb = $('#calOpenBtn'); if (cb) cb.addEventListener('click', openCalendarSheet);
     var sob = $('#standOpenBtn'); if (sob) sob.addEventListener('click', function () { switchTab('stand'); });
+    var acb = $('#alarmQuickBtn'); if (acb) acb.addEventListener('click', openAlarmControlSheet);
     var nj = $('#nowJump'); if (nj) nj.addEventListener('click', function () { scheduleCenter('smooth'); setTimeout(updateJumpBtn, 420); });
     var scrollRaf = 0;
     window.addEventListener('scroll', function () {
@@ -5553,6 +5802,7 @@
     return { date: dateStr, items: items, totalMin: totalMin, blocks: blocks, planBlocks: planBlocks, planMin: planMin, activity: items.length > 0 };
   }
   function statsPlanOfDay(d, ds, info, todayStr) {
+    if (isPausedDate(ds)) return { planBlocks: 0, planMin: 0 };  // v13.4: 쉬는 날은 달성률 누락 감점에서 제외
     if (info.planBlocks != null) return { planBlocks: info.planBlocks, planMin: info.planMin || 0 };
     if (ds !== todayStr && !info.activity) return { planBlocks: 0, planMin: 0 };
     var mode = ds === todayStr ? S.mode : (ruleForDate(d).setId || (info.items[0] && info.items[0].mode) || null);
@@ -5588,9 +5838,16 @@
   }
   function statsStreak() {
     var d = new Date();
+    var guard0 = 0;
+    while (guard0++ < 400 && !statsStudyForDate(dateKey(d)).activity && isPausedDate(dateKey(d))) d = dateAdd(d, -1);  // v13.4: 쉬는 날은 연속 기록을 끊지 않는다
     if (!statsStudyForDate(dateKey(d)).activity) d = dateAdd(d, -1);
-    var n = 0;
-    while (n < 400 && statsStudyForDate(dateKey(d)).activity) { n++; d = dateAdd(d, -1); }
+    var n = 0, guard = 0;
+    while (n < 400 && guard++ < 800) {
+      var ds = dateKey(d);
+      if (isPausedDate(ds)) { d = dateAdd(d, -1); continue; }  // 쉬는 날은 건너뛰고 이어서 센다
+      if (statsStudyForDate(ds).activity) { n++; d = dateAdd(d, -1); }
+      else break;
+    }
     return n;
   }
   function statsFeedback(r) {
@@ -6871,8 +7128,125 @@
     });
   }
 
+  /* ══════════════════════════ v13.4: 알람 · 스케줄 퀵 제어 시트 ══════════════════════════ */
+  function acRequestApply(mode, scope, dateStr) {
+    var needGate = ACTL.lockWithGate && mode !== 'normal' && !guardianUnlocked();
+    var run = function () { setAlarmControl(mode, scope, dateStr); };
+    if (needGate) {
+      openGate(mode === 'pause' ? '스케줄 일시중지는 보호자 확인 뒤 바꿀 수 있어요' : '알람 소리 끄기는 보호자 확인 뒤 바꿀 수 있어요', run);
+    } else run();
+  }
+  function onAcGateToggle() {
+    if (ACTL.lockWithGate) {
+      var off = function () {
+        ACTL.lockWithGate = false; saveAlarmControl();
+        paintAlarmQuickBtn(); refreshModal();
+        toast('무음·중지 보호자 확인을 껐어요', null, null, 2400);
+      };
+      if (!guardianUnlocked()) { openGate('보호자 확인 설정을 바꾸려면 보호자 확인이 필요해요', off); return; }
+      off();
+      return;
+    }
+    ACTL.lockWithGate = true; saveAlarmControl();
+    paintAlarmQuickBtn(); refreshModal();
+    toast('이제 무음·중지로 바꿀 때 보호자 확인을 거쳐요', null, null, 2600);
+  }
+  function acScopeBtnHTML(mode, scope, label) {
+    var on = ACTL.mode === mode && ACTL.scope === scope;
+    return '<button type="button" class="ac-scope' + (on ? ' active' : '') + '" data-ac-mode="' + mode + '" data-ac-scope="' + scope + '" aria-pressed="' + on + '">' + label + '</button>';
+  }
+  function acModeCardHTML(mode, iconName, title, desc, periodsHTML, extraHTML) {
+    var on = ACTL.mode === mode;
+    return '<div class="ac-mode-card' + (on ? ' active expanded' : '') + '" data-ac-card="' + mode + '">' +
+      '<button type="button" class="ac-mode-head" data-ac-mode="' + mode + '" role="radio" aria-checked="' + on + '" aria-expanded="' + on + '">' +
+        '<span class="ac-mode-ico" aria-hidden="true">' + uiIco(iconName) + '</span>' +
+        '<span class="ac-mode-main"><b>' + title + '</b><small>' + desc + '</small></span>' +
+        '<span class="ac-mode-mark" aria-hidden="true">' + (on ? uiIco('check') : '') + '</span>' +
+      '</button>' +
+      (on ? ('<div class="ac-periods" role="group" aria-label="' + title + ' 기간">' + periodsHTML + '</div>' + (extraHTML || '')) : '') +
+    '</div>';
+  }
+  function renderAlarmControlHTML() {
+    var st = ACTL.mode;
+    var statusIco = st === 'pause' ? 'pauseBars' : (st === 'mute' ? 'bellOff' : 'bellCheck');
+    var statusTitle = st === 'normal' ? '정상 작동 중' : (st === 'mute' ? '알람 소리만 꺼 둠' : '쉬는 날 · 스케줄 일시중지 중');
+    var statusSub = st === 'normal' ? '스케줄·타이머·소리·진동·꺼진 화면 알람이 모두 켜져 있어요' : acPeriodText();
+    var mutePeriods = acScopeBtnHTML('mute', 'block', '지금 블록만') + acScopeBtnHTML('mute', 'today', '오늘 하루') + acScopeBtnHTML('mute', 'manual', '직접 다시 켤 때까지');
+    var minDate = dateKey();
+    var dateVal = acSheetDate || (ACTL.mode === 'pause' && ACTL.scope === 'date' ? acEndDate() : minDate);
+    if (dateVal < minDate) dateVal = minDate;
+    var pausePeriods = acScopeBtnHTML('pause', 'today', '오늘 하루 쉬기') + acScopeBtnHTML('pause', 'tomorrow', '내일까지 쉬기') + acScopeBtnHTML('pause', 'manual', '직접 다시 켤 때까지');
+    var pauseExtra = '<div class="ac-date-row">' +
+        '<label for="acDateInput">날짜 지정 <small>여행·아픈 날</small></label>' +
+        '<div class="ac-date-ctl"><input type="date" id="acDateInput" min="' + minDate + '" value="' + esc(dateVal) + '" aria-label="쉬는 날 마지막 날짜">' +
+        '<button type="button" class="ac-date-apply' + (ACTL.mode === 'pause' && ACTL.scope === 'date' ? ' active' : '') + '" data-ac-mode="pause" data-ac-scope="date" id="acDateApply">이 날까지 쉬기</button></div></div>';
+    var lockOn = ACTL.lockWithGate;
+    var nativeOk = !!(window.HaruNativeAlarm && typeof window.HaruNativeAlarm.openSheet === 'function');
+    return '<div class="sheet-grip"></div>' +
+      '<h2 class="sheet-title ac-sheet-title"><span class="ac-title-ico" aria-hidden="true">' + uiIco('bell') + '</span>알람 · 스케줄 퀵 제어</h2>' +
+      '<p class="sheet-sub">급할 때는 1탭으로 끄고, 여유 있을 땐 오늘이나 날짜를 정해 통째로 쉬어요.</p>' +
+      '<div class="ac-status ac-status-' + st + '" id="acStatus">' +
+        '<span class="ac-status-ico" aria-hidden="true">' + uiIco(statusIco) + '</span>' +
+        '<span class="ac-status-main"><b id="acStatusTitle">' + statusTitle + '</b><small id="acStatusSub">' + esc(statusSub) + '</small></span>' +
+        (st !== 'normal' ? '<button type="button" class="ac-resume-btn" id="acResumeBtn">' + uiIco('reset') + '<span>다시 켜기</span></button>' : '') +
+      '</div>' +
+      '<div class="ac-modes" role="radiogroup" aria-label="알람·스케줄 상태">' +
+        acModeCardHTML('normal', 'bellCheck', '정상', '스케줄·타이머·소리·진동·꺼진 화면 알람 모두 작동', '', '') +
+        acModeCardHTML('mute', 'bellOff', '알람 소리만 끔', '스케줄·타이머는 그대로, 소리·진동·예약 알람만 조용히', mutePeriods, '') +
+        acModeCardHTML('pause', 'pauseBars', '스케줄 일시중지', '쉬는 날 — 알람·잔소리·진행 알림·통계 감점까지 모두 멈춰요', pausePeriods, pauseExtra) +
+      '</div>' +
+      '<div class="ac-opt-row">' +
+        '<div class="ac-opt-main"><b>' + uiIco('shield') + '<span>무음·중지 바꿀 때 보호자 확인</span></b><small>' + (lockOn ? '켜짐 · 바꿀 때 보호자 확인(간단한 곱셈)을 거쳐요' : '꺼짐 · 급할 때 1탭으로 바로 바꿔요') + '</small></div>' +
+        '<button type="button" class="switch ac-gate-sw' + (lockOn ? ' on' : '') + '" id="acGateToggle" role="switch" aria-checked="' + lockOn + '" aria-label="무음·중지 바꿀 때 보호자 확인"><span></span></button>' +
+      '</div>' +
+      '<button type="button" class="ac-native-row" id="acNativeRow">' +
+        '<span class="ac-native-ico" aria-hidden="true">' + uiIco('phone') + '</span>' +
+        '<span class="ac-native-main"><b>앱 알람 권한·예약·테스트 설정</b><small>' + (nativeOk ? '알림·정확한 알람·배터리 권한과 예약 상태를 확인해요' : '안드로이드 앱(APK)에서 열 수 있어요') + '</small></span>' +
+        '<span class="ac-native-chev" aria-hidden="true">' + uiIco('chevron') + '</span>' +
+      '</button>' +
+      '<button type="button" class="btn btn-ghost btn-block ac-close-btn" data-mclose="1">닫기</button>';
+  }
+  function bindAlarmControlSheet(root) {
+    $$('[data-ac-mode]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.dataset.acMode, scope = b.dataset.acScope || '';
+        if (!scope) {
+          if (mode === 'normal') acRequestApply('normal');
+          else if (mode === 'mute') acRequestApply('mute', 'today');
+          else if (mode === 'pause') acRequestApply('pause', 'today');
+        } else if (scope === 'date') {
+          var inp = $('#acDateInput', root);
+          var v = inp ? inp.value : acSheetDate;
+          if (!v) { toast('쉬는 날 마지막 날짜를 골라 주세요', null, null, 2200); return; }
+          if (v < dateKey()) { toast('오늘이나 그 이후 날짜를 골라 주세요', null, null, 2400); return; }
+          acSheetDate = v;
+          acRequestApply('pause', 'date', v);
+        } else {
+          acRequestApply(mode, scope);
+        }
+      });
+    });
+    var di = $('#acDateInput', root);
+    if (di) di.addEventListener('change', function () { acSheetDate = di.value || dateKey(); });
+    var rb = $('#acResumeBtn', root);
+    if (rb) rb.addEventListener('click', function () { acRequestApply('normal'); });
+    var gt = $('#acGateToggle', root);
+    if (gt) gt.addEventListener('click', onAcGateToggle);
+    var nr = $('#acNativeRow', root);
+    if (nr) nr.addEventListener('click', function () {
+      if (window.HaruNativeAlarm && typeof window.HaruNativeAlarm.openSheet === 'function') {
+        popModal();
+        setTimeout(function () { try { window.HaruNativeAlarm.openSheet(); } catch (e) {} }, 40);
+      } else toast('앱 알람 설정은 안드로이드 앱(APK)에서 열 수 있어요', null, null, 2600);
+    });
+  }
+  function openAlarmControlSheet() {
+    acSheetDate = (ACTL.mode === 'pause' && ACTL.scope === 'date') ? acEndDate() : dateKey();
+    pushModal({ id: 'alarmctl', cls: 'ac-sheet', html: renderAlarmControlHTML, bind: bindAlarmControlSheet });
+  }
+
   window.HB = {
-    version: '2.11.3', data: D, S: S, FAM: FAM, UI: UI,
+    version: '2.11.4', data: D, S: S, FAM: FAM, UI: UI,
     undoCount: undoCount,
     get settings() { return settings; },
     /* v12: 커스텀 시간 선택기(hbTimePicker) · 백업 내보내기/불러오기 */
@@ -6918,7 +7292,12 @@
       opts = opts || {}; var k = dateKey(), l = getTodos(k), it = normTodo(Object.assign({ id: uid('td'), text: String(text || ''), status: 'todo', priority: 'B', dueType: 'none', at: Date.now() }, opts));
       if (!it) return false; l.push(it); return saveTodos(k, l);
     },
-    openGoalsSheet: openGoalsSheet, getGoals: getGoals, goalQuota: goalQuota, autoFillPreview: autoFillPreview, applyAutoFill: applyAutoFill
+    openGoalsSheet: openGoalsSheet, getGoals: getGoals, goalQuota: goalQuota, autoFillPreview: autoFillPreview, applyAutoFill: applyAutoFill,
+    /* v13.4: 알람 · 스케줄 퀵 제어 */
+    getAlarmControl: function () { return Object.assign({}, ACTL); },
+    setAlarmControl: setAlarmControl, resumeAlarmControl: resumeAlarmControl, openAlarmControlSheet: openAlarmControlSheet,
+    acStateLabel: acStateLabel, acPeriodText: acPeriodText, acPaused: acPaused, acMuted: acMuted, acUntilShort: acUntilShort, acEndDate: acEndDate,
+    getPausedDates: getPausedDates, isPausedDate: isPausedDate, acBlockEndMs: acBlockEndMs
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

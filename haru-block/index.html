@@ -92,7 +92,7 @@ a{color:inherit}
 .ttr-time{font-size:16px;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
 .ttr-label{font-size:10.5px;font-weight:750;color:var(--ink-2);white-space:nowrap;margin-top:1px}
 .top-timer.running .ttr-label{color:var(--brand-ink)}
-.ttr-badge{position:absolute;top:-7px;right:-5px;font-style:normal;font-size:9.5px;font-weight:850;line-height:1;padding:3px 6px;border-radius:999px;background:var(--gold);color:#2B1B00;box-shadow:0 3px 8px -3px rgba(120,80,10,.5);letter-spacing:-.01em;pointer-events:none}
+.ttr-badge{position:absolute;top:-7px;right:2px;display:inline-flex;align-items:center;gap:2px;font-style:normal;font-size:9.5px;font-weight:850;line-height:1;padding:3px 6px;border-radius:999px;background:var(--gold);color:#2B1B00;box-shadow:0 3px 8px -3px rgba(120,80,10,.5);letter-spacing:-.01em;pointer-events:none;white-space:nowrap;z-index:2}
 .ttr-badge[hidden]{display:none}
 body.stand-black .ttr-badge{background:#F2BB4B;color:#2B1B00}
 
@@ -1432,6 +1432,153 @@ body.stand-black .tab-btn.active{color:#FF8A58}
   .hn-stand-btn{min-width:42px;padding:0 5px}
   .hn-stand-btn .hn-lbl{font-size:9px}
 }
+
+/* ═════════════ v13.4: 직접 그린 커스텀 SVG 아이콘 · 헤더 알람 퀵 제어 · 쉬는 날 배너 ═════════════ */
+.ui-svg,.hd-svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ui-svg{width:18px;height:18px;display:inline-block;vertical-align:-.22em;flex:none}
+.hd-svg{width:22px;height:22px;display:block;flex:none}
+.si-pt,.hd-pt-stroke{stroke:var(--brand)}
+.si-pt-fill,.hd-pt-fill{fill:var(--brand);stroke:none}
+.hd-cal-num{font-family:var(--sans);font-weight:850;letter-spacing:-.04em}
+.hn-stand-btn .hd-svg{width:19px;height:19px}
+.hn-icon-btn .hd-svg{width:22px;height:22px}
+.ttr-ico .hd-svg{width:16px;height:16px}
+/* 알람·스케줄 퀵 제어 버튼 (정상 · 무음 · 일시중지) */
+.ac-quick-btn{position:relative;padding:0}
+.ac-quick-btn .ac-ico{display:none}
+.ac-quick-btn[data-ac-state="normal"] .ac-ico-normal{display:block}
+.ac-quick-btn[data-ac-state="mute"] .ac-ico-mute{display:block}
+.ac-quick-btn[data-ac-state="pause"] .ac-ico-pause{display:block}
+.ac-quick-btn[data-ac-state="mute"]{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 62%,var(--line));color:#7A5210;box-shadow:none}
+.ac-quick-btn[data-ac-state="pause"]{background:var(--brand);border-color:var(--brand);color:#1B0F08;box-shadow:0 8px 18px -12px rgba(235,101,52,.8)}
+.ac-quick-btn.perm-warn::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 2px var(--card)}
+@media (prefers-color-scheme: dark){ .ac-quick-btn[data-ac-state="mute"]{color:#F2BB4B} }
+body.stand-black .ac-quick-btn[data-ac-state="normal"]{background:#151C27;border-color:rgba(255,255,255,.14);color:#EDEAE2;box-shadow:none}
+body.stand-black .ac-quick-btn[data-ac-state="mute"]{background:#2C2412;border-color:#7A6326;color:#F2BB4B;box-shadow:none}
+body.stand-black .ac-quick-btn[data-ac-state="pause"]{background:#FF8A58;border-color:#FF8A58;color:#1B0F08;box-shadow:none}
+body.stand-black .ac-quick-btn.perm-warn::after{box-shadow:0 0 0 2px #151C27}
+/* 타이머 컨트롤 버튼 커스텀 SVG (⏸ ▶ ↺ ✓ 이모지 제거 — 삼성 폰에서도 선명) */
+.tm-seg-ico{width:16px;height:16px}
+.tm-badge{display:inline-flex;align-items:center;gap:3px}
+.tm-badge-ico{width:11px;height:11px;stroke-width:2.1}
+.timer-ctrl .t-ic .ti-svg{width:22px;height:22px;stroke-width:2.1}
+#timerStart .ti-svg{width:21px;height:21px}
+#timerPlus .ti-svg{width:17px;height:17px;stroke-width:2.3}
+#timerDone .ti-svg{width:20px;height:20px;stroke-width:2.5}
+.st-btn .ui-svg{width:18px;height:18px}
+.st-btn .ui-svg.ti-svg{width:20px;height:20px}
+.st-btn[disabled]{opacity:.55}
+@media (max-width:370px){
+  .topbar{gap:5px}
+  .topbar-actions{gap:3px}
+  .hn-icon-btn{width:38px;height:44px}
+  .hn-icon-btn .hd-svg{width:20px;height:20px}
+  .hn-stand-btn{min-width:40px;padding:0 4px}
+  .hn-stand-btn .hd-svg{width:17px;height:17px}
+  .top-timer{min-width:84px;padding:4px 6px 4px 5px;gap:4px}
+  .top-timer-ring{width:26px;height:26px}
+  .ttr-ico .hd-svg{width:16px;height:16px}
+  .now-clock{font-size:24px}
+  .now-clock.fmt12{font-size:20px}
+  .topbar-date{max-width:74px}
+}
+@media (min-width:371px) and (max-width:410px){
+  .topbar{gap:8px}
+  .topbar-actions{gap:4px}
+  .top-timer{min-width:112px;padding:5px 9px 5px 6px;gap:6px}
+  .top-timer-ring{width:30px;height:30px}
+  .ttr-time{font-size:14.5px}
+  .ttr-label{font-size:10px}
+  .now-clock{font-size:28px}
+  .now-clock.fmt12{font-size:23px}
+}
+@media (max-width:330px){
+  .topbar{gap:4px}
+  .topbar-actions{gap:3px}
+  .hn-icon-btn{width:36px}
+  .hn-stand-btn{min-width:38px;padding:0 3px}
+  .top-timer{min-width:78px;padding:4px 5px 4px 4px;gap:3px}
+  .now-clock{font-size:22px}
+  .topbar-date{font-size:11px;max-width:64px}
+}
+/* 알람 · 스케줄 퀵 제어 시트 */
+.ac-sheet .sheet-title{display:flex;align-items:center;gap:7px}
+.ac-title-ico{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);flex:none}
+.ac-title-ico .ui-svg{width:17px;height:17px}
+.ac-status{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 13px;border-radius:18px;border:1.5px solid var(--line);background:var(--card-2)}
+.ac-status-ico{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--bg-2);color:var(--ink)}
+.ac-status-ico .ui-svg{width:21px;height:21px}
+.ac-status-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-status-main b{font-size:14.5px;font-weight:850;line-height:1.3}
+.ac-status-main small{font-size:12px;line-height:1.42;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ac-status-mute{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:var(--gold-soft)}
+.ac-status-mute .ac-status-ico{background:var(--card);color:#7A5210}
+.ac-status-pause{border-color:color-mix(in srgb,var(--brand) 60%,var(--line));background:var(--brand-soft)}
+.ac-status-pause .ac-status-ico{background:var(--brand);color:#1B0F08}
+.ac-status-pause .ac-status-ico .ui-svg{fill:currentColor}
+@media (prefers-color-scheme: dark){ .ac-status-mute .ac-status-ico{color:#F2BB4B;background:#2E2410} }
+.ac-resume-btn{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-radius:13px;background:var(--brand);color:#1B0F08;font-size:13.5px;font-weight:850;white-space:nowrap}
+.ac-resume-btn .ui-svg{width:15px;height:15px;stroke-width:2.2}
+.ac-resume-btn:active{transform:scale(.96)}
+.ac-modes{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ac-mode-card{border-radius:18px;border:1.5px solid var(--line);background:var(--card-2);overflow:hidden;transition:border-color .15s,background .15s}
+.ac-mode-card.active{border-color:color-mix(in srgb,var(--brand) 58%,var(--line));background:var(--card)}
+.ac-mode-card.active[data-ac-card="mute"]{border-color:color-mix(in srgb,var(--gold) 62%,var(--line))}
+.ac-mode-head{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left;min-height:56px}
+.ac-mode-ico{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--bg-2);color:var(--ink)}
+.ac-mode-ico .ui-svg{width:20px;height:20px}
+.ac-mode-card.active .ac-mode-ico{background:var(--brand-soft);color:var(--brand-ink)}
+.ac-mode-card.active[data-ac-card="mute"] .ac-mode-ico{background:var(--gold-soft);color:#7A5210}
+.ac-mode-card.active[data-ac-card="pause"] .ac-mode-ico{background:var(--brand);color:#1B0F08}
+@media (prefers-color-scheme: dark){ .ac-mode-card.active[data-ac-card="mute"] .ac-mode-ico{color:#F2BB4B;background:#2E2410} }
+.ac-mode-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-mode-main b{font-size:14px;font-weight:850;line-height:1.3}
+.ac-mode-main small{font-size:11.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ac-mode-mark{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1B0F08;background:var(--brand)}
+.ac-mode-mark:empty{background:transparent;border:1.5px solid var(--line)}
+.ac-mode-mark .ui-svg{width:14px;height:14px;stroke-width:2.6}
+.ac-periods{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.ac-scope{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:800;white-space:nowrap}
+.ac-scope.active{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 52%,var(--line));color:var(--brand-ink)}
+.ac-mode-card[data-ac-card="mute"] .ac-scope.active{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 62%,var(--line));color:#6E4A0C}
+@media (prefers-color-scheme: dark){ .ac-mode-card[data-ac-card="mute"] .ac-scope.active{color:#F2BB4B} }
+.ac-date-row{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+.ac-date-row label{font-size:12px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.ac-date-row label small{font-size:11px;font-weight:650;color:var(--ink-3)}
+.ac-date-ctl{display:flex;gap:6px;align-items:stretch}
+.ac-date-ctl input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ac-date-apply{flex:none;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.ac-date-apply.active{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 52%,var(--line));color:var(--brand-ink)}
+.ac-opt-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card-2)}
+.ac-opt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-opt-main b{font-size:13.5px;font-weight:850;line-height:1.35;display:flex;align-items:center;gap:5px}
+.ac-opt-main b .ui-svg{width:16px;height:16px;flex:none;color:var(--brand-ink)}
+.ac-opt-main small{font-size:11.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ac-native-row{width:100%;display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 12px;min-height:56px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.ac-native-ico{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand-ink)}
+.ac-native-ico .ui-svg{width:19px;height:19px}
+.ac-native-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-native-main b{font-size:13.5px;font-weight:850;line-height:1.3}
+.ac-native-main small{font-size:11.5px;color:var(--ink-2);line-height:1.38;overflow-wrap:anywhere}
+.ac-native-chev{flex:none;color:var(--ink-3);display:flex}
+.ac-native-chev .ui-svg{width:18px;height:18px}
+.ac-close-btn{margin-top:10px}
+/* 쉬는 날 배너 · 일시중지 카드(읽기 전용 · 흐리게) */
+.ac-banner{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--brand) 40%,var(--line));background:var(--brand-soft);color:var(--ink)}
+.ac-banner-ico{flex:none;width:36px;height:36px;border-radius:11px;background:var(--brand);color:#1B0F08;display:flex;align-items:center;justify-content:center}
+.ac-banner-ico .ui-svg{width:17px;height:17px;fill:currentColor}
+.ac-banner-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-banner-main b{font-size:13.5px;font-weight:850;line-height:1.3}
+.ac-banner-main small{font-size:11.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ac-banner-btn{flex:none;min-height:44px;padding:0 13px;border-radius:13px;background:var(--brand);color:#1B0F08;font-size:13px;font-weight:850;white-space:nowrap}
+.ac-banner-btn:active{transform:scale(.96)}
+.today-wrap.ac-paused .cards-body.ac-readonly .block-card{opacity:.52;filter:saturate(.55);pointer-events:none}
+.today-wrap.ac-paused .cards-body.ac-readonly .gap-chip{opacity:.5}
+.ac-rest-note{display:flex;align-items:center;gap:7px;margin:0 0 8px;padding:9px 11px;border-radius:13px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 34%,var(--line));font-size:12px;font-weight:750;color:var(--ink);line-height:1.4}
+.ac-rest-ico{width:15px;height:15px;flex:none;fill:currentColor;color:var(--brand-ink)}
+.link-btn .ui-svg{width:13px;height:13px}
+.say-quick .btn .ui-svg{width:15px;height:15px}
+#recPlay .ui-svg,#linkOpen .ui-svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -1445,12 +1592,41 @@ body.stand-black .tab-btn.active{color:#FF8A58}
       </div>
       <div class="topbar-actions">
         <button type="button" class="hn-head-btn" id="hbNativeAlarmBtn" hidden aria-label="앱 알람 설정">📱 앱 알람</button>
-        <button type="button" class="hn-icon-btn" id="calBtn" aria-label="캘린더 — 날짜 선택·예약 빠른 이동" title="캘린더">📅</button>
-        <button type="button" class="hn-icon-btn hn-stand-btn" id="standOpenBtn" aria-label="대기화면 모드 열기" title="대기화면"><span class="hn-ico" aria-hidden="true">🖥️</span><span class="hn-lbl">대기화면</span></button>
+        <button type="button" class="hn-icon-btn" id="calOpenBtn" aria-label="캘린더 — 날짜 선택·예약 빠른 이동" title="캘린더">
+          <svg class="hd-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3.4" y="4.7" width="17.2" height="15.9" rx="3.2"/>
+            <path d="M8 2.9v3.5M16 2.9v3.5"/>
+            <path class="hd-pt-stroke" d="M3.6 9.6h16.8"/>
+            <text class="hd-cal-num" id="calDateNum" x="12" y="17.35" text-anchor="middle" font-size="8.6" fill="currentColor" stroke="none">24</text>
+          </svg>
+        </button>
+        <button type="button" class="hn-icon-btn hn-stand-btn" id="standOpenBtn" aria-label="대기화면 모드 열기" title="대기화면">
+          <svg class="hd-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="2.9" y="3.9" width="18.2" height="12.6" rx="2.9"/>
+            <path class="hd-pt-stroke" d="M12 7.5v2.9l2.1 1.35"/>
+            <path d="M8.4 20.2h7.2M12 16.6v3.6"/>
+          </svg>
+          <span class="hn-lbl">대기화면</span>
+        </button>
+        <button type="button" class="hn-icon-btn ac-quick-btn" id="alarmQuickBtn" data-ac-state="normal" aria-label="알람·스케줄 퀵 제어 — 정상" title="알람·스케줄 퀵 제어">
+          <svg class="hd-svg ac-ico ac-ico-normal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/>
+            <path class="hd-pt-stroke" d="M9.75 19.35a2.45 2.45 0 0 0 4.5 0"/>
+          </svg>
+          <svg class="hd-svg ac-ico ac-ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3.3c-3.3 0-5.3 2.45-5.3 5.65v3.35l-1.8 2.95c-.3.5.07 1.15.65 1.15h12.9c.58 0 .95-.65.65-1.15l-1.8-2.95V8.95c0-3.2-2-5.65-5.3-5.65z"/>
+            <path d="M9.75 19.35a2.45 2.45 0 0 0 4.5 0"/>
+            <path d="M4.2 3.9l15.6 16.2"/>
+          </svg>
+          <svg class="hd-svg ac-ico ac-ico-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="6.1" y="4.6" width="4.4" height="14.8" rx="1.5" fill="currentColor" stroke="none"/>
+            <rect x="13.5" y="4.6" width="4.4" height="14.8" rx="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
         <button type="button" class="top-timer" id="topTimerBtn" aria-label="타이머 크게 보기">
           <span class="top-timer-ring" aria-hidden="true">
             <svg viewBox="0 0 36 36"><circle class="ttr-track" cx="18" cy="18" r="15"/><circle class="ttr-fill" id="topTimerRing" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg>
-            <span class="ttr-ico">⏱</span>
+            <span class="ttr-ico"><svg class="hd-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13.4" r="7.4"/><path d="M12 9.4v4.1l2.7 1.7M9.6 3.2h4.8M12 3.2v2.8M18.4 7.2l1.5-1.5"/></svg></span>
           </span>
           <span class="top-timer-txt"><span class="ttr-time" id="topTimerTime">--:--</span><span class="ttr-label" id="topTimerLabel">대기</span></span>
           <em class="ttr-badge" id="topTimerBadge" hidden>보정</em>
