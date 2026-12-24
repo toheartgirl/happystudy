@@ -2000,7 +2000,7 @@ body.friendRace #pauseBtn{display:none}
 /*__JS__*/
 (function(){
 'use strict';
-var MG_VER='v50';
+var MG_VER='v50.1';
 
 /* ---------- tiny helpers ---------- */
 var $=function(s,r){ return (r||document).querySelector(s); };
@@ -3861,9 +3861,11 @@ var PG=(function(){
       return R([WT('시속 '+s+'km로 '+h+'시간 '+m+'분 달리면 거리(km)','At '+s+'km/h for '+h+'h '+m+'min. Distance in km')],ans,[s,h,m],why,[X(s*h,m?'30분을 더하지 않았어요':'1시간을 덜 갔어요','Left out the '+m+' minutes'), X(s*h+s*m,'30분을 30시간처럼 계산했어요','Treated '+m+' minutes as '+m+' hours'), X(s*(h+1),'1시간 더 달렸어요','One hour too many')]);
     }
     if(form===4){
-      p=ri(4,7)*2000; d=pick([10,20,25,30]); e2=10; ans=p*(100-d)/100*90/100;
-      why=W('1차 할인: '+p+'×'+(100-d)+'% = '+(p*(100-d)/100)+'원, 2차 10% 할인 → '+ans+'원.', 'After '+d+'% off: '+(p*(100-d)/100)+', then 10% more → '+ans+' won.');
-      return R([WT('정가 '+p+'원, '+d+'% 할인 후 10% 한 번 더 할인하면','Price '+p+' won: '+d+'% off, then another 10% off')],ans,[p,d],why,[X(p*(100-d-e2)/100,'할인율을 합쳐('+(d+e2)+'%) 한 번에 뺐어요','Added the percents ('+(d+e2)+'%) and took them off at once'), X(p*(100-d)/100,'10% 한 번 더 하는 걸 빠뜨렸어요','Forgot the second 10% discount'), X(p*(100-d)/100*(100+e2)/100,'2차 할인을 더하기로 했어요','Added 10% instead of taking 10% off')]);
+      /* v50.1: 2단계 연속 할인('할인 후 10% 한 번 더')은 게임 빠른 암산에 너무 어려워 1단계 할인으로 완화
+         — 정가 4000~12000원 · 10/20/25/30/40/50% 한 번 할인 (예: 정가 12000원, 30% 할인하면 = 8400원) */
+      p=ri(4,12)*1000; d=pick([10,20,25,30,40,50]); ans=p*(100-d)/100;
+      why=W('할인가 = 정가×(100−'+d+')% = '+p+'×'+(100-d)+'% = '+ans+'원.', p+'×(100−'+d+')% = '+ans+' won.');
+      return R([WT('정가 '+p+'원, '+d+'% 할인하면 얼마','Price '+p+' won, '+d+'% off. Sale price')],ans,[p,d],why,[X(p*d/100,'할인액만 구했어요 (할인 후 가격을 물었어요)','Wrote the discount amount instead of the sale price'), X(p,'할인 전 가격 그대로','Used the price before the discount'), X(p*(100+d)/100,'할인 대신 더했어요','Added the percent instead of subtracting')]);
     }
     a=ri(2,5); x=ri(4,12); c=ri(3,15); d=a*x-c; if(d<1){ a=2; x=6; c=3; d=9; }
     why=W('거꾸로: '+d+'+'+c+'='+(a*x)+', '+(a*x)+'÷'+a+'='+x+'.', 'Work backwards: '+d+'+'+c+'='+(a*x)+', ÷'+a+'='+x+'.');
