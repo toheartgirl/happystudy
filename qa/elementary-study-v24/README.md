@@ -43,5 +43,7 @@ LD_LIBRARY_PATH=/workspace/.cache/sysroot/usr/lib/x86_64-linux-gnu:/workspace/.l
   python3 work/happystudy/qa/elementary-study-v24/verify24.py
 ```
 
-## 라이브
-- 배포 후 `https://toheartgirl.github.io/happystudy/elementary/` 해시·콘솔 확인 결과를 이 절에 기록한다.
+## 라이브 (2026-12-24 검증)
+- `https://toheartgirl.github.io/happystudy/elementary/` — index.html sha256 `8c4fec65fd76…` = 로컬 빌드와 일치 · sw.js `6300b24d0687…` = `elementary-v24` 일치 (Pages build commit `230b84d`).
+- 공개 PWA(디버그 아님) 브라우저 스모크: 제목 `초등 공부방` · 시작 버튼 · 학기 카드 12장 · 2학년 1학기 홈(3과목) · 콘솔 오류 0 · HTTP 4xx/5xx 0 · 서비스워커 등록 `.../elementary/sw.js` (`shots/live-title.png` · `shots/live-home.png`).
+- 피클 미니앱 `caacbb9b-8e39-4f51-ba99-f82308e20eed`(초등 공부방) 동기화: `mini-app update --file mini-apps/grade2-study/index.html --seen pyqy7m445T1G6mfgjCOIO7Vf4WyLlt0Zovu8nHHKABF8` → 14개 저장값 유지 · 파일 `munji-study.webp`·`study-cover.webp` 포함.
