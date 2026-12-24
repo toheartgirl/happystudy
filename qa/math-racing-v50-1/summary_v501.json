@@ -1,0 +1,191 @@
+{
+ "version": "v50.1",
+ "cache": "math-racing-v50-1",
+ "date": "2026-12-25 04:38:37",
+ "change": {
+  "file": "math-racing/index.html (gApp lv4 form===4)",
+  "before": "p=ri(4,7)*2000; d∈[10,20,25,30]; 2단계: p×(100−d)%×90% (정가 12000원, 30% 할인 후 10% 한 번 더 할인하면)",
+  "after": "p=ri(4,12)*1000 (4000~12000); d∈[10,20,25,30,40,50]; 1단계: p×(100−d)% (정가 12000원, 30% 할인하면 얼마 → 8400원)",
+  "otherAppPercentChain": "없음(전 단원 12,340문항 문자열 스캔, 2단계 잔존 0)"
+ },
+ "full_audit": {
+  "checks": "19/19 PASS",
+  "totals": {
+   "tot": 28000,
+   "dupC": 0,
+   "missAns": 0,
+   "negWrong": 0,
+   "zeroWrong": 0,
+   "badChoice": 0,
+   "choiceNotInt": 0,
+   "misMissing": 0,
+   "misGeneric": 0,
+   "misTotal": 56000,
+   "whyEmpty": 0,
+   "whyNumBad": 0,
+   "ansNeg": 0,
+   "ansNonInt": 0,
+   "decDigitsBad": 0,
+   "mathMismatch": 0,
+   "mathChecked": 20000,
+   "patMismatch": 0,
+   "shapeEqBad": 0,
+   "shapeEqChecked": 8000,
+   "josaBad": 0,
+   "labelBad": 0,
+   "strayVar": 0,
+   "whyHangulInEn": 0,
+   "enPlaceS": 0
+  }
+ },
+ "discount_audit": {
+  "checks": "14/14 PASS",
+  "totals": {
+   "probed": 1841,
+   "discountApp": 1457,
+   "discountRatio": 384,
+   "discountOther": 0,
+   "twoStep": 0,
+   "twoStepAfter": [],
+   "ansBad": 0,
+   "notInt": 0,
+   "choiceLen": 0,
+   "dupChoice": 0,
+   "ansUnique": 0,
+   "negChoice": 0,
+   "zeroChoice": 0,
+   "nonIntChoice": 0,
+   "misMissing": 0,
+   "labelBad": 0,
+   "misGeneric": 0,
+   "josaBad": 0,
+   "whyBad": 0,
+   "whyEnBad": 0,
+   "rangeBad": 0,
+   "rateBad": 0,
+   "allScanProbed": 12340
+  },
+  "priceDist": {
+   "2000": 72,
+   "3000": 109,
+   "4000": 211,
+   "5000": 206,
+   "6000": 180,
+   "7000": 190,
+   "8000": 205,
+   "9000": 230,
+   "10000": 158,
+   "11000": 141,
+   "12000": 139
+  },
+  "rateDist": {
+   "10": 305,
+   "20": 289,
+   "25": 300,
+   "30": 316,
+   "40": 310,
+   "50": 321
+  },
+  "lvCount": {
+   "app/high": 521,
+   "app/chal": 936,
+   "ratio/high": 384
+  }
+ },
+ "discount_audit_v50_before": {
+  "twoStep": 1875,
+  "discountApp": 1450,
+  "discountRatio": 376
+ },
+ "smoke_play": {
+  "shot": "downloads/mr-v501-discount-390.png",
+  "question": "<span class=\"tk word\">정가 7000원, 20% 할인하면 얼마</span><span class=\"eqq\"><span class=\"tk\">=</span><span class=\"tk qm\">?</span></span>",
+  "ansText": "5600",
+  "choicesText": [
+   "7000",
+   "1400",
+   "5600"
+  ],
+  "clickedWrongIndex": 1,
+  "tip": "💡 할인가 = 정가×(100−20)% = 7000×80% = 5600원. 🎯 1400을 고른 이유: 할인액만 구했어요 (할인 후 가격을 물었어요)",
+  "version": "v50.1",
+  "tries": 1,
+  "ver": "v50.1"
+ },
+ "smoke_tester_mini": [
+  {
+   "tag": "tester",
+   "version": "v50.1",
+   "selfTest": {
+    "total": 2800,
+    "fails": 0,
+    "mis": 5600
+   },
+   "emoji_count": 0,
+   "html_has_2step": false,
+   "discountQuestion": {
+    "tries": 8,
+    "q": "정가 5000원, 30% 할인하면 얼마=?",
+    "ans": "3500",
+    "choices": [
+     "1500",
+     "5000",
+     "3500"
+    ],
+    "mis": [
+     "할인액만 구했어요 (할인 후 가격을 물었어요)",
+     "할인 전 가격 그대로",
+     null
+    ],
+    "why": "할인가 = 정가×(100−30)% = 5000×70% = 3500원.",
+    "whyEn": "5000×(100−30)% = 3500 won."
+   },
+   "errors": []
+  },
+  {
+   "tag": "mini",
+   "version": "v50.1",
+   "selfTest": {
+    "total": 2800,
+    "fails": 0,
+    "mis": 5600
+   },
+   "emoji_count": 4,
+   "html_has_2step": false,
+   "discountQuestion": {
+    "tries": 4,
+    "q": "정가 5000원, 25% 할인하면 얼마=?",
+    "ans": "3750",
+    "choices": [
+     "3750",
+     "5000",
+     "1250"
+    ],
+    "mis": [
+     null,
+     "할인 전 가격 그대로",
+     "할인액만 구했어요 (할인 후 가격을 물었어요)"
+    ],
+    "why": "할인가 = 정가×(100−25)% = 5000×75% = 3750원.",
+    "whyEn": "5000×(100−25)% = 3750 won."
+   },
+   "errors": []
+  }
+ ],
+ "mini_app": {
+  "id": "becb8928-1727-4734-979b-4e45588da7c7",
+  "updated": true,
+  "saved_values_before": 23,
+  "saved_values_after": 23,
+  "saved_values_identical": true
+ },
+ "live_hash": {
+  "index.html": true,
+  "tester.html": true,
+  "sw.js": true,
+  "manifest.webmanifest": true
+ },
+ "live_ok": true,
+ "live_checked_at": "2026-12-25 04:38:19",
+ "live_waited_s": 155.0
+}
