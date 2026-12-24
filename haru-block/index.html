@@ -350,6 +350,8 @@ textarea.f-input{padding:12px 14px;min-height:92px;resize:vertical;line-height:1
 .block-card.is-prev,.block-card.is-next{opacity:.84}
 .now-jump{position:fixed;right:14px;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px);transform:translateY(16px);z-index:36;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;white-space:nowrap}
 .now-jump.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+/* v13.4.1: 우하단 '지금으로' 칩이 보일 때 토스트를 칩 위로 올려 겹침 0px (칩 44px + 간격 10px) */
+#nowJump.show ~ .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 66px)}
 body.dragging-active{user-select:none;-webkit-user-select:none}
 .gap-chip{display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:12px;font-weight:650;padding:0 4px;margin:-3px 0}
 .gap-chip::before,.gap-chip::after{content:'';flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}

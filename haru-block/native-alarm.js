@@ -335,6 +335,8 @@
   var root = null;
   var testMsg = '';
   var testMsgTimer = 0;
+  /* v13.4.1: 2.10-ringer — 휴대폰 무음/진동 모드 존중 설정 */
+  var ringer = { supported: false, known: false, respect: true, ringerMode: 'normal', alertMode: 'normal', busy: false, err: '' };
 
   function injectCss() {
     if (document.getElementById('hnStyle')) return;
@@ -360,16 +362,16 @@
       '.hn-row-main b{font-size:14px;font-weight:750;line-height:1.25}' +
       '.hn-row-main small{font-size:11.5px;color:var(--ink-3);line-height:1.35;overflow-wrap:anywhere}' +
       '.hn-badge{flex:none;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}' +
-      '.hn-badge.ok{color:var(--green);background:var(--green-soft)}' +
+      '.hn-badge.ok{color:var(--green-ink);background:var(--green-soft)}' +
       '.hn-badge.no{color:var(--danger);background:var(--danger-soft)}' +
       '.hn-act{flex:none}' +
       '.hn-sum{margin-top:12px;padding:13px 14px;border-radius:18px;background:var(--brand-soft);color:var(--ink)}' +
       '.hn-sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
       '.hn-sum-top b{font-size:15px;font-weight:800}' +
-      '.hn-sync-at{font-size:11px;color:var(--ink-3)}' +
+      '.hn-sync-at{font-size:11px;color:var(--ink-2)}' +
       '.hn-next{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}' +
       '.hn-next b{color:var(--ink)}' +
-      '.hn-note{margin-top:6px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}' +
+      '.hn-note{margin-top:6px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}' +
       '.hn-test{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px}' +
       '.hn-test-ico{width:19px;height:19px;flex:none}' +
       '.hn-testmsg{min-height:18px;margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--brand-ink);font-weight:650;text-align:center;overflow-wrap:anywhere}' +
@@ -377,6 +379,21 @@
       '.hn-foot{display:flex;gap:8px;margin-top:12px}' +
       '.hn-foot .btn{flex:1}' +
       '.hn-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:96;background:var(--ink);color:var(--card);font-size:13px;font-weight:650;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow-lg);max-width:88vw;text-align:center;line-height:1.4}' +
+      /* v13.4.1: 휴대폰 무음/진동 모드 따르기 토글 행 */
+      '.hn-ringer-ico{color:var(--brand-ink)}' +
+      '.hn-ringer-ico svg{width:20px;height:20px;display:block}' +
+      '.hn-def{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}' +
+      '.hn-nw{white-space:nowrap}' +
+      '.hn-mode-chip{display:inline-flex;align-items:center;padding:1px 7px;margin-right:2px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:11px;font-weight:800;line-height:1.45;white-space:nowrap}' +
+      '.hn-behavior{color:var(--ink);font-weight:800}' +
+      '.hn-ringer-now b{font-size:inherit}' +
+      '.hn-switch{flex:none;width:48px;height:44px;padding:0;border:0;background:transparent;position:relative;cursor:pointer}' +
+      '.hn-switch::before{content:"";position:absolute;left:0;right:0;top:7px;bottom:7px;border-radius:999px;border:1.5px solid var(--ink-3);background:var(--ink-3);transition:background .18s,border-color .18s}' +
+      '.hn-switch::after{content:"";position:absolute;top:10.5px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .18s}' +
+      '.hn-switch[aria-checked="true"]::before{background:var(--brand-ink);border-color:var(--brand-ink)}' +
+      '.hn-switch[aria-checked="true"]::after{transform:translateX(19px)}' +
+      '.hn-switch[disabled]{cursor:progress}' +
+      '.hn-ringer-err{margin:6px 4px 0;font-size:11.5px;font-weight:700;color:var(--danger);line-height:1.4}' +
       '@media (max-width:360px){.hn-head-btn{font-size:11px;padding:7px 8px}}';
     var st = document.createElement('style');
     st.id = 'hnStyle';
@@ -393,6 +410,90 @@
   }
 
   function badgeHtml(ok) { return ok ? '<span class="hn-badge ok">✓ 켜짐</span>' : '<span class="hn-badge no">꺼짐</span>'; }
+
+  /* ───────────── v13.4.1: 2.10-ringer — 휴대폰 무음/진동 모드 존중 ───────────── */
+  function ringerSnap() { return [ringer.supported, ringer.respect, ringer.ringerMode, ringer.alertMode].join('|'); }
+  function applyRinger(r) {
+    if (!r || typeof r.respectRingerMode !== 'boolean') return false;
+    ringer.supported = true; ringer.known = true;
+    ringer.respect = !!r.respectRingerMode;
+    if (r.ringerMode === 'normal' || r.ringerMode === 'vibrate' || r.ringerMode === 'silent') ringer.ringerMode = r.ringerMode;
+    if (r.alertMode === 'alarm' || r.alertMode === 'normal' || r.alertMode === 'vibrate' || r.alertMode === 'silent') ringer.alertMode = r.alertMode;
+    return true;
+  }
+  function refreshRinger() {
+    if (!plugin) return Promise.resolve(ringer);
+    var fn = null;
+    try { fn = plugin.getRespectRingerMode; } catch (e) { fn = null; }
+    if (typeof fn !== 'function') return Promise.resolve(ringer);
+    var p = null;
+    try { p = fn.call(plugin); } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') return Promise.resolve(ringer);
+    var before = ringerSnap();
+    return p.then(function (r) {
+      if (applyRinger(r)) {
+        if (ringerSnap() !== before) renderIfOpen();
+      } else if (!ringer.supported) {
+        ringer.known = true;
+      }
+      return ringer;
+    }).catch(function () {
+      // 구버전 APK(2.10-ringer 이전)에는 getRespectRingerMode 가 없다 — 오류 없이 조용히 건너뛴다(행 숨김)
+      if (!ringer.supported) ringer.known = true;
+      return ringer;
+    });
+  }
+  function ringerModeText(rm) { return rm === 'silent' ? '무음' : rm === 'vibrate' ? '진동' : '벨소리'; }
+  function ringerBehaviorText() {
+    if (!ringer.respect) return '무음모드에서도 울림';
+    if (ringer.ringerMode === 'silent') return '조용한 배너만';
+    if (ringer.ringerMode === 'vibrate') return '진동 + 배너만';
+    if (ringer.alertMode === 'silent') return '조용한 배너만';
+    if (ringer.alertMode === 'vibrate') return '진동 + 배너만';
+    return '정상 알림 + 목소리';
+  }
+  function ringerDetailText() {
+    if (!ringer.respect) return '휴대폰이 무음·진동이어도 기상 알람처럼 소리와 목소리로 울려요';
+    if (ringer.ringerMode === 'silent' || ringer.alertMode === 'silent') return '소리·진동·목소리 없이 알림 배너만 떠요';
+    if (ringer.ringerMode === 'vibrate' || ringer.alertMode === 'vibrate') return '소리·목소리 없이 진동과 알림 배너만 울려요';
+    return '알림음·진동·부모 목소리가 정상으로 울려요';
+  }
+  function ringerRowHtml() {
+    if (!ringer.supported) return '';
+    var rm = ringer.ringerMode === 'silent' ? 'silent' : ringer.ringerMode === 'vibrate' ? 'vibrate' : 'normal';
+    var html = '<div class="hn-row hn-ringer" id="hnRingerRow" data-hn-ringer="' + (ringer.respect ? 'on' : 'off') + '">' +
+      '<div class="hn-row-ico hn-ringer-ico" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.2" width="10" height="17.6" rx="2.4"/><path d="M10.6 17.6h2.8"/><path d="M5.2 10c-.6 1.2-.6 2.8 0 4"/><path d="M18.8 10c.6 1.2.6 2.8 0 4"/><path d="M3 8.4c-1.1 2.2-1.1 5 0 7.2"/><path d="M21 8.4c1.1 2.2 1.1 5 0 7.2"/></svg>' +
+      '</div>' +
+      '<div class="hn-row-main">' +
+        '<b>휴대폰 무음/진동 모드 <span class="hn-nw">따르기</span> <span class="hn-def">(기본 켜짐)</span></b>' +
+        '<small class="hn-ringer-now" id="hnRingerNow">지금 <span class="hn-mode-chip hn-mode-' + rm + '">' + ringerModeText(rm) + '</span> <b class="hn-behavior">' + ringerBehaviorText() + '</b> · ' + ringerDetailText() + '</small>' +
+      '</div>' +
+      '<button type="button" class="hn-switch" id="hnRingerSwitch" role="switch" aria-checked="' + (ringer.respect ? 'true' : 'false') + '" aria-label="휴대폰 무음/진동 모드 따르기" data-hn-act="ringer"' + (ringer.busy ? ' disabled' : '') + '></button>' +
+    '</div>';
+    if (ringer.err) html += '<div class="hn-ringer-err" role="alert">' + esc(ringer.err) + '</div>';
+    return html;
+  }
+  function onRespectToggle() {
+    if (!ringer.supported || ringer.busy || !plugin) return;
+    var next = !ringer.respect;
+    ringer.busy = true; ringer.err = '';
+    renderIfOpen();
+    var p = null;
+    try { if (typeof plugin.setRespectRingerMode === 'function') p = plugin.setRespectRingerMode({ enabled: next }); } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') p = Promise.reject(new Error('setRespectRingerMode unavailable'));
+    Promise.resolve(p).then(function (r) {
+      ringer.busy = false;
+      if (!applyRinger(r)) ringer.respect = next;
+      ringer.err = '';
+      renderIfOpen();
+      toast(ringer.respect ? '휴대폰 무음/진동 모드를 따라요' : '무음모드에서도 울려요');
+    }).catch(function () {
+      ringer.busy = false;
+      ringer.err = '무음/진동 설정을 바꾸지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      renderIfOpen();
+    });
+  }
 
   function renderSheet() {
     if (!root) return;
@@ -430,6 +531,7 @@
         badgeHtml(!!status.batteryExempt) +
         (status.batteryExempt ? '' : '<button class="btn btn-soft btn-sm hn-act" data-hn-act="battery">켜기</button>') +
       '</div>' +
+      ringerRowHtml() +
       '<div class="hn-sum">' +
         '<div class="hn-sum-top"><b>📅 예약된 앱 알람 ' + count + '개</b>' +
           (lastSyncAt ? '<span class="hn-sync-at">방금 맞춤</span>' : '') + '</div>' +
@@ -467,6 +569,7 @@
         status.exactAlarm = !!s.exactAlarm;
         status.batteryExempt = !!s.batteryExempt;
         status.sdkInt = s.sdkInt || 0;
+        if (typeof s.respectRingerMode === 'boolean') applyRinger(s);
       }
       updateHeaderBadge();
       renderIfOpen();
@@ -512,6 +615,7 @@
   }
 
   function onPermAction(act) {
+    if (act === 'ringer') { onRespectToggle(); return; }
     var p = null;
     if (act === 'notif') p = plugin.requestNotificationPermission();
     else if (act === 'exact') p = plugin.openExactAlarmSettings();
@@ -584,6 +688,7 @@
     document.documentElement.style.overflow = 'hidden';
     updateHeaderBadge();
     refreshStatus();
+    refreshRinger();
     syncNow(true);
     renderSheet();
     var closeBtn = root.querySelector('#hnCloseBtn');
@@ -663,6 +768,7 @@
     buildDom();
     bindHeaderButton();
     refreshStatus();
+    refreshRinger();
     syncVoices();
     syncNow(true);
     showEntries();
@@ -674,13 +780,14 @@
       syncVoices();
       showEntries();
       updateHeaderBadge();
+      if (sheetOpen) refreshRinger();
     }, 2500);
     setInterval(function () { showEntries(); updateHeaderBadge(); }, 700);
     setInterval(function () { syncNow(true); }, 15 * 60 * 1000);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') { refreshStatus(); syncVoices(); syncNow(true); showEntries(); updateHeaderBadge(); }
+      if (document.visibilityState === 'visible') { refreshStatus(); refreshRinger(); syncVoices(); syncNow(true); showEntries(); updateHeaderBadge(); }
     });
-    window.addEventListener('focus', function () { refreshStatus(); updateHeaderBadge(); });
+    window.addEventListener('focus', function () { refreshStatus(); refreshRinger(); updateHeaderBadge(); });
     try { var tb = document.getElementById('tabbarInner'); if (tb) tb.addEventListener('click', function () { setTimeout(updateHeaderBadge, 30); }, true); } catch (e) {}
     // 탭 전환·모달 열기처럼 화면이 다시 그려지는 클릭 직후 진입점과 헤더 배지를 바로 맞춘다
     document.addEventListener('click', function () { setTimeout(function () { showEntries(); updateHeaderBadge(); }, 50); }, true);
@@ -708,6 +815,8 @@
       syncNow: syncNow,
       syncVoices: syncVoices,
       refreshStatus: refreshStatus,
+      refreshRinger: refreshRinger,
+      getRinger: function () { return ringer; },
       openSheet: openSheet,
       closeSheet: closeSheet,
       getStatus: function () { return status; },
