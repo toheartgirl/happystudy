@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v50-1';   /* v50.1: 응용 도전 2단계 연속 할인('할인 후 10% 한 번 더') → 1단계 할인(정가×할인율 한 번)으로 완화 */
+const CACHE = 'math-racing-v51';   /* v51: HD F1 경기장 파노라마 3종 · HD 3D 쇼룸/차량 카드 9종 · HD 후면 스프라이트 3종 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',
@@ -36,6 +36,12 @@ const ASSETS = [
   BASE + 'fonts/barlow-condensed-bolditalic.woff2',
   BASE + 'fonts/barlow-condensed-extrabolditalic.woff2',
   BASE + 'fonts/barlow-condensed-blackitalic.woff2',
+  // 2026-12-25 v51: HD 에셋 — M 티어 12장 + 후면 스프라이트 3장(합 864.8KB). L 티어는 정적 파일 캐시에 맡긴다.
+  BASE + 'hd/bg/daylight-gp-m.webp', BASE + 'hd/bg/sunset-gp-m.webp', BASE + 'hd/bg/rain-night-gp-m.webp',
+  BASE + 'hd/cars/car-02-truck-m.webp', BASE + 'hd/cars/car-03-suv-m.webp', BASE + 'hd/cars/car-04-sedan-m.webp',
+  BASE + 'hd/cars/car-05-coupe-m.webp', BASE + 'hd/cars/car-06-sports-m.webp', BASE + 'hd/cars/car-07-race-m.webp',
+  BASE + 'hd/cars/car-08-muscle-m.webp', BASE + 'hd/cars/car-09-ship-m.webp', BASE + 'hd/cars/car-10-goldf1-m.webp',
+  BASE + 'hd/rear/rear-sports.webp', BASE + 'hd/rear/rear-race.webp', BASE + 'hd/rear/rear-goldf1.webp',
 ];
 
 async function precache() {

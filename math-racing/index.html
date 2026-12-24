@@ -1019,7 +1019,7 @@ body.rematch #paceChip{display:none}
 }
 /* --- 차고 시트 안 미니 360° 무대: 뒤 배경 흐림과 상관없이 선명하게 --- */
 .gStage{
-  position:relative;display:none;margin:0 12px 9px;height:clamp(132px,25vh,186px);
+  position:relative;display:none;flex:0 0 auto;margin:0 12px 9px;height:clamp(132px,25vh,186px);
   border-radius:15px;overflow:hidden;background:#0c0618;
   border:1px solid rgba(255,255,255,.12);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.42);
@@ -1582,6 +1582,40 @@ body.friendRace #pauseBtn{display:none}
 .lab small.lbsub{color:#aba2c9}
 .bempty{color:#aba2c9}
 .frOr{color:#aba2c9}
+
+/* ================================================================
+   v51 HD 에셋 — HD F1 경기장 파노라마 · 차고 HD 3D 쇼룸/9종 카드 · HD 후면 리버리
+   ================================================================ */
+/* 차고 상단 쇼룸: HD 3D 스튜디오 컷(히어로)이 360° 무대 위에 뜬다 */
+.gStage .hdHero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:none;pointer-events:none}
+.gStage.hdOn .hdHero{display:block}
+.gStage.hdOn #gcv2{visibility:hidden}
+.spinBadgeBtn{position:absolute;right:2px;top:2px;z-index:3;width:44px;height:44px;display:flex;align-items:flex-start;justify-content:flex-end;padding:6px;border:0;background:transparent;-webkit-tap-highlight-color:transparent}
+.spinBadgeBtn .spinBadgeTxt{padding:2px 7px;border-radius:999px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:9px;letter-spacing:1.6px;white-space:nowrap;color:#c8f6ff;background:rgba(10,5,22,.66);border:1px solid rgba(120,240,255,.34)}
+.spinBadgeBtn:active .spinBadgeTxt{background:rgba(34,22,66,.9)}
+.hdBadge{position:absolute;left:7px;bottom:7px;display:none;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.4px;color:#ffe9a8;background:rgba(12,6,26,.74);border:1px solid rgba(255,209,102,.5);pointer-events:none}
+.gStage.hdOn .hdBadge{display:inline-flex}
+.gStage.hdOn .prevBadge{top:auto;bottom:32px}
+.hdLivery{display:none;margin:0 2px 8px;font-size:10.5px;font-weight:800;line-height:1.4;color:#ffe1a1}
+#gfxSeg{flex:0 0 auto}
+#gfxSeg button{white-space:nowrap;padding:10px 11px}
+.hdLivery.on{display:block}
+/* 차고 선택 카드 — HD 쇼룸 썸네일 9종 (10번 고양이 카트는 기존 아이콘) */
+#carChips.hdCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+#carChips.hdCards .chip.car{display:flex;flex-direction:column;align-items:stretch;padding:0;line-height:1.15;overflow:hidden;text-align:left;min-width:0}
+#carChips.hdCards .chip.car .hdThumb{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 62%,#3b2260 0%,#1b0d33 62%,#0d061a 100%)}
+#carChips.hdCards .chip.car .hdThumb .cic{margin:0;font-size:24px;line-height:1}
+#carChips.hdCards .chip.car .hdThumb .cic svg{width:38px;height:24px;display:block}
+#carChips.hdCards .chip.car .hdThumb .hdThumbImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+#carChips.hdCards .chip.car .hdThumb:has(.hdThumbImg) .cic{display:none}
+#carChips.hdCards .chip.car .carLb{display:block;padding:5px 6px 6px;font-size:clamp(9.5px,2.7vw,11.5px);font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#carChips.hdCards .chip.car .carLb .lk{font-style:normal}
+#carChips.hdCards .chip.car.lock .hdThumbImg{filter:grayscale(.55) brightness(.66) saturate(.85)}
+#carChips.hdCards .chip.car.lock .hdThumb .cic{opacity:.85}
+#carChips.hdCards .chip.car.on{background:linear-gradient(180deg,#d81b60,#a30d5a);box-shadow:0 5px 16px rgba(255,46,126,.35)}
+#carChips.hdCards .chip.car.special{background:linear-gradient(135deg,rgba(255,201,60,.20),rgba(255,46,126,.10));border-color:rgba(255,201,60,.55);color:#ffe9c2}
+#carChips.hdCards .chip.car.special.on{background:linear-gradient(180deg,#ffc93c,#ff8a1f);color:#3a1a00;border-color:transparent}
+#carChips.hdCards .chip.car.prev{outline:2px dashed #ffd166;outline-offset:1px}
 </style>
 </head>
 <body data-screen="title">
@@ -1789,13 +1823,16 @@ body.friendRace #pauseBtn{display:none}
     </div>
     <div class="gStage on" id="gStage">
       <canvas id="gcv2" aria-label="내 차 360도 미리보기"></canvas>
-      <div class="spinBadge">360°</div>
+      <img class="hdHero" id="hdHero" alt="" decoding="async">
+      <button type="button" class="spinBadgeBtn" id="hdToggleBtn" aria-label="360° 회전 보기"><span class="spinBadgeTxt" id="hdToggleTxt">360°</span></button>
+      <div class="hdBadge" id="hdBadge" aria-hidden="true">✨ HD 3D</div>
       <div class="prevBadge" id="prevBadge" aria-hidden="true"><span>🔒 미리보기 · 아직 잠김</span><button type="button" id="prevOff" aria-label="미리보기 닫기">✕</button></div>
       <div class="carTag" id="carTag2">트럭 · 핑크</div>
     </div>
     <div class="shBody">
       <section class="pane on" id="paneCar">
         <div class="carMeta"><b id="carName">트럭</b><span id="carColor">핑크</span></div>
+        <div class="hdLivery" id="hdLivery"></div>
         <div class="carHint" id="carHint"></div>
         <div class="lab"><span id="labCar">Car Model</span> <small class="lbsub" id="labCarSub">· In order</small></div>
         <div class="chips" id="carChips"></div>
@@ -1844,6 +1881,7 @@ body.friendRace #pauseBtn{display:none}
       <section class="pane on" id="paneSound">
         <div class="togRow"><span id="langLab">Language</span><span class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KR</button></span></div>
         <div class="togRow"><span id="camLab">📷 Camera View</span><span class="seg" id="camSeg" role="group" aria-label="Camera view"><button type="button" data-c="3rd" aria-pressed="true">3rd</button><button type="button" data-c="cockpit" aria-pressed="false">Cockpit</button></span></div>
+        <div class="togRow"><span id="gfxLab">🚗 Car Graphics</span><span class="seg" id="gfxSeg" role="group" aria-label="Car graphics"><button type="button" data-h="on" aria-pressed="true">HD 3D</button><button type="button" data-h="off" aria-pressed="false">Classic 3D</button></span></div>
         <div class="togRow"><span id="sfxLab">SFX</span><button class="tog on" id="sfxTog" aria-pressed="true">ON</button></div>
         <div class="togRow"><span id="bgmLab">BGM</span><button class="tog on" id="bgmTog" aria-pressed="true">ON</button></div>
         <div class="chips bgm" id="bgmChips" style="margin-top:8px"></div>
@@ -2000,7 +2038,7 @@ body.friendRace #pauseBtn{display:none}
 /*__JS__*/
 (function(){
 'use strict';
-var MG_VER='v50.1';
+var MG_VER='v51';
 
 /* ---------- tiny helpers ---------- */
 var $=function(s,r){ return (r||document).querySelector(s); };
@@ -2114,6 +2152,15 @@ var DICT={
   cam_tip_to_cockpit:['Switch to cockpit view','운전석 시점으로 전환'],
   cam_flt_3rd:['📷 3rd Person','📷 외부 시점'],
   cam_flt_cockpit:['📷 Cockpit','📷 운전석 시점'],
+  /* v51: HD 경기장·HD 3D 차량 / 고전 3D 폴백 */
+  set_gfx:['🚗 Car Graphics','🚗 차 그래픽'],
+  gfx_hd:['HD 3D','HD 3D'],
+  gfx_classic:['Classic 3D','고전 3D'],
+  hd_360_aria:['Spin 360° view','360° 회전 보기'],
+  hd_hero_aria:['Show HD 3D showroom cut','HD 3D 쇼룸 컷 보기'],
+  hd_note_live:['✨ HD 3D rear livery on','✨ HD 3D 후면 리버리 적용'],
+  hd_note_tint:['✨ HD 3D livery ({1}) · your {2} color gets a light tint','✨ HD 3D 리버리({1}) · 고른 {2} 색은 살짝 틴트'],
+  hd_note_shop:['✨ HD 3D showroom cut','✨ HD 3D 쇼룸 컷'],
   set_bgm:['BGM','배경음악'],
   set_vib:['Vibration','진동 세기'],
   set_vib_test:['Test Vibration <small>Feel each pattern right away</small>','진동 테스트 <small>패턴을 바로 느껴보기</small>'],
@@ -2432,6 +2479,7 @@ var STATIC_TXT=[
   ['#soundSheet .shHead h3','set_title'],
   ['#langLab','set_lang'],
   ['#camLab','set_cam'],
+  ['#gfxLab','set_gfx'],
   ['#sfxLab','set_sfx'],
   ['#bgmLab','set_bgm'],
   ['#vibLab','set_vib'],
@@ -2498,6 +2546,8 @@ var STATIC_ARIA=[
   ['#soundSheet','set_aria'],
   ['#langSeg','set_lang'],
   ['#camSeg','set_cam'],
+  ['#gfxSeg','set_gfx'],
+  ['#hdToggleBtn','hd_360_aria'],
   ['#soundClose','close'],
   ['#hapPow','set_vib'],
   ['#hapSeg','set_vib'],
@@ -2537,6 +2587,7 @@ function applyStaticLang(){
   }
   paintLangSeg();
   paintCamSeg();
+  paintGfxSeg();
 }
 function paintLangSeg(){
   var segs=[$('#langSeg'),$('#tsLang')], si;
@@ -2641,8 +2692,8 @@ function hapNoteMsg(){
 }
 
 /* ---------- settings ---------- */
-var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam', ghost:'cfg.ghost', pace:'cfg.pace', paceSec:'cfg.paceSec', paceTouched:'cfg.paceTouched', seed:'cfg.seed', code:'cfg.code' };
-var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd', ghost:'1', pace:'0', paceSec:'300', paceTouched:'0', seed:'', code:'' };
+var KEYS={ car:'cfg.car', color:'cfg.color', kind:'cfg.kind', level:'cfg.level', speed:'cfg.speed', course:'cfg.course', sfx:'cfg.sfx', bgm:'cfg.bgm', style:'cfg.style', haptic:'cfg.haptic', hapPower:'cfg.hapPower', cam:'cfg.cam', ghost:'cfg.ghost', pace:'cfg.pace', paceSec:'cfg.paceSec', paceTouched:'cfg.paceTouched', seed:'cfg.seed', code:'cfg.code', hd:'cfg.hd' };
+var CFG={ car:'cat', color:'pink', kind:'add', level:'mid', speed:'mid', course:'50', sfx:'1', bgm:'1', style:'exciting', haptic:'1', hapPower:'normal', cam:'3rd', ghost:'1', pace:'0', paceSec:'300', paceTouched:'0', seed:'', code:'', hd:'1' };
 var CFG_SET={};
 function loadCfg(){
   for(var k in KEYS){
@@ -5618,6 +5669,17 @@ function shuffleArr(a){
 function layoutScenes(endSeg){
   var scnLen=Math.max(22,Math.round(SPEED.seg*10));      /* 약 10초 */
   var stadStart=Math.max(scnLen, Math.round(endSeg-SPEED.gap*1.75));
+  /* v51: HD 경기장이면 결승(챔피언 스타디움) 직전에 그랑프리 스퍼트 3연전 — 노을 → 밤 → 불꽃 스타디움.
+     (HD를 끄면 v50.1과 똑같이 결승 스타디움 하나만 배치된다) */
+  var sprint=[], i0, pj;
+  if(HD.ok&&HD.on){
+    var sn=['노을 스타디움','밤 스타디움','불꽃 스타디움'];
+    for(i0=0;i0<sn.length;i0++){
+      for(pj=0;pj<PRESETS.length;pj++) if(PRESETS[pj].name===sn[i0]){ sprint.push(pj); break; }
+    }
+  }
+  var spLen=Math.max(22,Math.round(scnLen*0.75));
+  var spStart=Math.max(scnLen, stadStart-sprint.length*spLen);
   var bag=[], guard=0;
   function next(){
     if(!bag.length){
@@ -5629,13 +5691,20 @@ function layoutScenes(endSeg){
   }
   SCENES.length=0; BIOME_A.length=0;
   var a=0, last=-1;
-  while(a<stadStart-6 && guard++<400){
-    var b=Math.min(stadStart, a+scnLen);
+  while(a<spStart-6 && guard++<400){
+    var b=Math.min(spStart, a+scnLen);
     var pi=next();
     if(pi===last && bag.length>1) pi=next();
     SCENES.push({ a:a, b:b, pi:pi });
     BIOME_A.push(a);
     last=pi; a=b;
+  }
+  /* v51: 결승 전 스타디움 스퍼트 (노을 → 밤 → 불꽃) */
+  for(var si=0;si<sprint.length && a<stadStart-6;si++){
+    var sb=Math.min(stadStart, a+spLen);
+    SCENES.push({ a:a, b:sb, pi:sprint[si] });
+    BIOME_A.push(a);
+    a=sb;
   }
   SCENES.push({ a:a, b:TRACK_SEGS, pi:STADIUM_PI });     /* 결승은 챔피언 스타디움 */
   BIOME_A.push(a);
@@ -6443,6 +6512,19 @@ function drawSkyLife(t,hor,alpha,pr){
 }
 
 function drawSky(t,sp,tmask){
+  /* v51: HD F1 경기장 파노라마(스타디움 계열)면 HD 경로, 아니면 기존 2D 하늘 그대로 */
+  var hmx=biomeMix(clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2));
+  var hidA=hdBgOfPreset(PRESETS[SCENES[hmx.a].pi]), hidB=hdBgOfPreset(PRESETS[SCENES[hmx.b].pi]);
+  var himA=hidA?HD.bgImg(hidA):null, himB=hidB?HD.bgImg(hidB):null;
+  if((himA||himB) && clamp(tmask||0,0,1)<0.98){
+    window.__hdSkyInfo={ a:himA?hidA:null, b:himB?hidB:null, k:Math.round(hmx.t*100)/100 };
+    drawHdSky(t,sp,tmask,himA,hidA?HD.bg[hidA]:null,himB,hidB?HD.bg[hidB]:null,hmx.t,function(){ drawSky2D(t,sp,tmask); });
+    return;
+  }
+  window.__hdSkyDrawn=false; window.__hdSkyInfo=null;
+  drawSky2D(t,sp,tmask);
+}
+function drawSky2D(t,sp,tmask){
   var tmk=clamp(tmask||0,0,1), open=1-tmk;
   var base=clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2);
   var mx=biomeMix(base);
@@ -6544,6 +6626,118 @@ function drawSky(t,sp,tmask){
     ex.addColorStop(1,'rgba(90,160,240,0)');
     ctx.fillStyle=ex; ctx.fillRect(0,0,W,hor+H*0.02);
   }
+}
+/* ---------- v51: HD F1 경기장 파노라마 (스타디움 계열 4장면) ----------
+   · 지평선(그림의 hY)을 화면 지평선(HORF)에 정확히 맞추면서 화면을 꽉 채우는 최소 배율로 그린다.
+   · 좌우 패럴랙스: 조향(P.x)·하늘 흐름(P.sky)에 따라 천천히 미끄러진다.
+   · 장면 두 개가 스타디움이면 크로스페이드, 한쪽만 HD면 기존 2D 하늘 위로 페이드.
+   · 터널 마스크는 기존 drawSky와 같은 막으로 처리한다. */
+/* 파노라마 꼭대기 하늘색 — 세로 긴 화면(밴드 모드)에서 위쪽 빈 하늘을 이어 칠할 때 씨는다 */
+function hdEdgeTop(im){
+  if(im.__hdTop) return im.__hdTop;
+  var iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height;
+  var o=[150,160,172];
+  try{
+    var c=document.createElement('canvas'); c.width=8; c.height=2;
+    var g=c.getContext('2d');
+    g.drawImage(im, iw*0.28, 0, iw*0.44, Math.max(1,ih*0.03), 0,0,8,2);
+    var d=g.getImageData(0,0,8,2).data, r=0, gg=0, b=0, n=0, i;
+    for(i=0;i<d.length;i+=4){ r+=d[i]; gg+=d[i+1]; b+=d[i+2]; n++; }
+    o=[Math.round(r/n),Math.round(gg/n),Math.round(b/n)];
+  }catch(e){}
+  im.__hdTop=o; return o;
+}
+/* HD 파노라마 한 장 — 지평선 정렬 · 좌우 패럴랙스.
+   · 가로가 넓은 화면: 지평선(HORF)에 그림의 hY를 맞추며 화면을 꽉 채우는 최소 배율(커버-핏).
+   · 세로로 긴 폰 화면: 파노라마 전체 폭이 보이도록 '밴드' 로 깔고(관중석·교각·개러지가 다 보인다),
+     위는 그림 꼭대기 하늘색으로 이어 칠하고 아래는 그림 바닥 아스팔트를 이어 늘린다. */
+function hdPanorama(im,cfg,alpha){
+  if(!im||!(alpha>0.002)) return;
+  var iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height;
+  if(!iw||!ih) return;
+  var hor=H*HORF, hY=clamp((cfg&&cfg.hY)||0.6,0.2,0.85);
+  var band=(window.__HD_BAND===false)?false:(H>W*1.35);
+  ctx.save();
+  ctx.globalAlpha=clamp(alpha,0,1);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  if(band){
+    var bw=W*1.05, bh=ih*(bw/iw);                       /* 폭을 살짝 넘겨 — 좌우 패럴랙스 여유 */
+    var slackB=bw-W;
+    var panB=clamp(P.x||0,-1.4,1.4)*slackB*0.42 + Math.sin((P.sky||0)*0.02)*slackB*0.10;
+    var dxB=clamp(W/2-bw/2-panB, W-bw, 0);
+    var dyB=hor-hY*bh;
+    var top=hdEdgeTop(im);
+    /* 위: 그림 꼭대기 하늘색으로 이어 칠하기 */
+    if(dyB>0.5){
+      var tg=ctx.createLinearGradient(0,0,0,dyB+1);
+      tg.addColorStop(0,'rgb('+Math.round(top[0]*0.72)+','+Math.round(top[1]*0.72)+','+Math.round(top[2]*0.72)+')');
+      tg.addColorStop(1,'rgb('+top[0]+','+top[1]+','+top[2]+')');
+      ctx.fillStyle=tg; ctx.fillRect(0,0,W,dyB+1);
+    }
+    /* 아래: 그림 바닥 아스팔트를 이어 늘려 가까운 노면처럼 */
+    var yb=dyB+bh;
+    if(yb<H-0.5){
+      var sh=Math.max(2,Math.round(ih*0.06));
+      ctx.drawImage(im, 0, ih-sh, iw, sh, dxB, yb-1, bw, H-yb+2);
+      var dg=ctx.createLinearGradient(0,yb,0,H);
+      dg.addColorStop(0,'rgba(0,0,0,0)'); dg.addColorStop(1,'rgba(0,0,0,.22)');
+      ctx.fillStyle=dg; ctx.fillRect(0,yb-1,W,H-yb+2);
+    }
+    ctx.drawImage(im, dxB, dyB, bw, bh);
+    /* 꼭대기 가장자리를 하늘색으로 부드럽게 페이드(지붕이 잘린 자리를 감춘다) */
+    if(dyB>0.5){
+      var fg=ctx.createLinearGradient(0,dyB,0,dyB+bh*0.20);
+      fg.addColorStop(0,'rgba('+top[0]+','+top[1]+','+top[2]+',.92)');
+      fg.addColorStop(1,'rgba('+top[0]+','+top[1]+','+top[2]+',0)');
+      ctx.fillStyle=fg; ctx.fillRect(0,dyB,W,bh*0.20);
+    }
+  } else {
+    var s=Math.max(W/iw, hor/(hY*ih), (H-hor)/((1-hY)*ih));
+    var dw=iw*s, dh=ih*s;
+    var slack=Math.max(0,dw-W);
+    var pan=clamp(P.x||0,-1.4,1.4)*slack*0.16 + Math.sin((P.sky||0)*0.02)*slack*0.018;
+    var dx=slack>0?clamp(W/2-dw/2-pan, W-dw, 0):(W/2-dw/2);
+    var dy=hor-hY*dh;
+    ctx.drawImage(im, dx, dy, dw, dh);
+  }
+  ctx.restore();
+}
+function drawHdSky(t,sp,tmask,imA,cfgA,imB,cfgB,k,fallback2D){
+  var tmk=clamp(tmask||0,0,1), open=1-tmk;
+  var hor=H*HORF;
+  var both=!!(imA&&imB);
+  if(!both && fallback2D) fallback2D();          /* 한쪽만 HD: 기존 2D 하늘을 먼저 깔고 HD를 페이드 */
+  if(both && open<0.999){ ctx.save(); ctx.fillStyle='#05060c'; ctx.fillRect(0,0,W,H); ctx.restore(); }
+  if(both){
+    if(imA===imB || k<=0.002) hdPanorama(imA,cfgA,open);
+    else if(k>=0.998) hdPanorama(imB,cfgB,open);
+    else { hdPanorama(imA,cfgA,open); hdPanorama(imB,cfgB,open*k); }
+  } else if(imA) hdPanorama(imA,cfgA,open*(1-k));
+  else if(imB) hdPanorama(imB,cfgB,open*k);
+  /* 지평선 공기 — 그림의 하늘과 도로 사이를 옅게 잇는다 */
+  if(open>0.02){
+    ctx.save();
+    var hz=ctx.createLinearGradient(0,hor-H*0.055,0,hor+H*0.014);
+    hz.addColorStop(0,'rgba(255,255,255,0)');
+    hz.addColorStop(0.72,'rgba(255,255,255,'+(0.085*open)+')');
+    hz.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=hz; ctx.fillRect(0,hor-H*0.055,W,H*0.069);
+    ctx.restore();
+  }
+  /* 터널 막 — drawSky2D와 같은 연출 */
+  if(tmk>0.01){
+    var dg=ctx.createLinearGradient(0,0,0,H);
+    dg.addColorStop(0,'rgba(4,5,12,'+(0.99*tmk)+')');
+    dg.addColorStop(0.52,'rgba(6,8,16,'+(0.98*tmk)+')');
+    dg.addColorStop(1,'rgba(9,11,22,'+(0.90*tmk)+')');
+    ctx.fillStyle=dg; ctx.fillRect(0,0,W,H);
+    var ex=ctx.createRadialGradient(W*0.5,hor,H*0.01,W*0.5,hor,H*0.26);
+    ex.addColorStop(0,'rgba(176,232,255,'+(0.52*tmk)+')');
+    ex.addColorStop(0.45,'rgba(120,190,255,'+(0.20*tmk)+')');
+    ex.addColorStop(1,'rgba(90,160,240,0)');
+    ctx.fillStyle=ex; ctx.fillRect(0,0,W,hor+H*0.02);
+  }
+  window.__hdSkyDrawn=true;
 }
 /* ---------- 자동차 아트 (10종 · 리어 뷰 · 실루엣 구분) ---------- */
 var CART={
@@ -7197,14 +7391,19 @@ function paintCar(g,cx,by,w,type,hex,opt){
   var s=w;
   g.save();
   g.translate(cx,by);
+  /* v51: HD 후면 스프라이트(스포츠카·레이싱카·황금 F1)를 우선 — 실패/다른 차종은 기존 CAR3D·2D로 폴백 */
+  var hdSpr=(!opt.flat)?hdRearSprite(type,hex):null;
   /* v36: 3D 스프라이트는 조향을 각도로 보여 주므로 평면 기울기는 조금만 남긴다 */
-  var spr=(CAR3D.ok&&!opt.flat)?car3dSprite(type,hex,car3dPick(opt.lean)):null;
-  var roll=(opt.tilt||0)*(spr?0.45:1);
+  var spr=hdSpr||((CAR3D.ok&&!opt.flat)?car3dSprite(type,hex,car3dPick(opt.lean)):null);
+  var roll=(opt.tilt||0)*(spr?(hdSpr?0.55:0.45):1);
+  if(hdSpr && opt.lean) g.transform(1,0,clamp(opt.lean,-1,1)*(-0.05),1,0,0);   /* 정후면 1장 — 조향은 살짝 기울임으로 */
   if(roll) g.rotate(roll);
   carShadow(g,s);
   if(spr){
     if(opt.brake) car3dTailGlow(g,s);      /* 브레이크 잔광은 차체 뒤에 — 차를 가리지 않는다 */
-    car3dPutBaked(g,spr,0,0,car3dTargetW(s,type));
+    var tw=car3dTargetW(s,type);
+    if(hdSpr) car3dPutBaked(g,hdSpr,0,(hdSpr.pad||0)*tw/hdSpr.w,tw);   /* 아래 투명 패드만큼 내려 접지선을 by에 맞춘다 */
+    else car3dPutBaked(g,spr,0,0,tw);
   } else {
     var fn=PAINTERS[type]||PAINTERS.sports;
     fn(g,s,hex,shade(hex,0.18),shade(hex,-0.5),shade(hex,-0.72),opt);
@@ -7880,10 +8079,12 @@ function drawSeg(s){
 
   /* 지면 — v33: 터널 안에서는 바깥 지형(잔디·물)이 벽 밖으로 새지 않게 어둡게 깐다 */
   var inTun=(TUNMASK>0.35&&fam!=='tunnel');
-  q(a.x,a.y,a.w*10,b.x,b.y,b.w*10,inTun?'#0a0b14':s.gcol[0]);
+  /* v51: HD 파노라마 경기장 구간 — 파노라마의 자기 지면·관중석·건물을 살리고 도로만 얹는다 */
+  var hdSt=(fam==='stadium' && window.__hdSkyDrawn===true && TUNMASK<0.05);
+  if(!hdSt) q(a.x,a.y,a.w*10,b.x,b.y,b.w*10,inTun?'#0a0b14':s.gcol[0]);
 
-  /* 지형별 길가 (터널 안에서는 그리지 않는다) */
-  if(!inTun){
+  /* 지형별 길가 (터널 안 · HD 경기장에서는 그리지 않는다) */
+  if(!inTun && !hdSt){
   if(fam==='beach') beachSide(s,a,b);
   else if(fam==='alpine') alpineSide(s,a,b);
   else if(fam==='elev') pierSide(s,a,b);
@@ -7899,17 +8100,19 @@ function drawSeg(s){
   else if(fam==='stadium') stadiumSide(s,a,b);
   }
 
-  /* 갓길 · 노면 */
-  q(a.x,a.y,a.w*1.045,b.x,b.y,b.w*1.045,s.rmb[alt]);
-  q(a.x,a.y,a.w,b.x,b.y,b.w,s.rcol[alt]);
+  /* 갓길 · 노면 — v51: HD 경기장은 파노라마 바닥색에 맞춘 도로 팔레트 */
+  var hc=hdSt?hdRoadColors(s.pi):null;
+  var rcR=hc?hc.rumble:s.rmb, rcC=hc?hc.road:s.rcol, rcL=hc?hc.lane:s.lane;
+  q(a.x,a.y,a.w*1.045,b.x,b.y,b.w*1.045,rcR[alt]);
+  q(a.x,a.y,a.w,b.x,b.y,b.w,rcC[alt]);
 
   if(a.w>1.6){
-    q(a.x-a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x-b.w*0.955,b.y,Math.max(0.25,b.w*0.010),s.lane);
-    q(a.x+a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x+b.w*0.955,b.y,Math.max(0.25,b.w*0.010),s.lane);
+    q(a.x-a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x-b.w*0.955,b.y,Math.max(0.25,b.w*0.010),rcL);
+    q(a.x+a.w*0.955,a.y,Math.max(0.35,a.w*0.010),b.x+b.w*0.955,b.y,Math.max(0.25,b.w*0.010),rcL);
     /* v29 3차선: 중앙 점선 1줄 → 두 줄(차선 경계 2개) */
     if(Math.floor(s.i/3)%2===0){
-      q(a.x-a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x-b.w/3,b.y,Math.max(0.3,b.w*0.011),s.lane);
-      q(a.x+a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x+b.w/3,b.y,Math.max(0.3,b.w*0.011),s.lane);
+      q(a.x-a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x-b.w/3,b.y,Math.max(0.3,b.w*0.011),rcL);
+      q(a.x+a.w/3,a.y,Math.max(0.4,a.w*0.011),b.x+b.w/3,b.y,Math.max(0.3,b.w*0.011),rcL);
     }
     if(a.w>14){
       /* 타이어 라인도 3차선 폭에 맞춘다 */
@@ -7934,6 +8137,7 @@ function drawSeg(s){
   SEAS=seasOfPi(s.pi);
   if(fam==='tunnel') tunnelSurf(s);
   else if(inTun){ /* 터널 안: 가드레일·관중석·나무·풍차 같은 바깥 소품 생략 */ }
+  else if(hdSt){ /* v51 HD 경기장: 파노라마가 관중석·건물·조명을 그대로 그린다 → 2D 관중석·소품 생략 */ }
   else {
     if(fam==='elev') guardWall(s);
     else if(fam==='stadium') stands(s);
@@ -8976,14 +9180,16 @@ function drawScene(t){
   var tmask=tunnelMask(baseIdx);
   TUNMASK=tmask;
   drawSky(t,sp,tmask);
+  var hdFrame=(window.__hdSkyDrawn===true && tmask<0.05);   /* v51: HD 파노라마가 지면까지 덮은 프레임 */
   window.__lastDraw={ z:Math.round(P.z), base:baseIdx, segBiome:segs[baseIdx].biome,
-                      scene:PRESETS[SCENES[sceneIdxAt(baseIdx)].pi].name, px:Math.round(P.x*100)/100 };
+                      scene:PRESETS[SCENES[sceneIdxAt(baseIdx)].pi].name, px:Math.round(P.x*100)/100,
+                      hd:hdFrame?(window.__hdSkyInfo||null):null };
   var gg=ctx.createLinearGradient(0,H*HORF,0,H);
   /* v33: 터널 안(또는 출구 직후)에는 바깥 지면색이 깔리지 않게 어둡게 */
   var gDark=(tmask>0.35&&segs[baseIdx].biome!=='tunnel');
   gg.addColorStop(0,gDark?'#0a0b14':segs[baseIdx].gcol[0]);
   gg.addColorStop(1,gDark?'#07080f':segs[baseIdx].gcol[1]);
-  ctx.fillStyle=gg; ctx.fillRect(0,H*HORF-1,W,H-H*HORF+1);
+  if(!hdFrame){ ctx.fillStyle=gg; ctx.fillRect(0,H*HORF-1,W,H-H*HORF+1); }
 
   for(n=0;n<DRAW;n++){
     i=baseIdx+n;
@@ -11715,6 +11921,8 @@ function stageColorId(car){
 }
 function buildHome(){
   var cc=$('#carChips'); cc.innerHTML='';
+  var hdCards=!!(HD.ok&&HD.on);
+  cc.className='chips'+(hdCards?' hdCards':'');
   for(var i=0;i<CAR_TYPES.length;i++){
     (function(c,idx){
       var un=carUnlocked(c);
@@ -11722,7 +11930,13 @@ function buildHome(){
       var b=document.createElement('button');
       b.type='button';
       b.className='chip car'+(on?' on':'')+(un?'':' lock')+(PREV_CAR===c.id?' prev':'');
-      b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+carName(c))+(un?'':' 🔒');
+      if(hdCards){
+        var hdi=(HD.car[c.id])?'<img class="hdThumbImg" src="'+HD.carUrl(c.id)+'" alt="" loading="lazy" decoding="async">':'';
+        b.innerHTML='<span class="hdThumb"><span class="cic">'+carChipIcon(c)+'</span>'+hdi+'</span>'
+                   +'<span class="carLb">'+esc((idx+1)+'. '+carName(c))+(un?'':' <i class="lk" aria-hidden="true">🔒</i>')+'</span>';
+      } else {
+        b.innerHTML='<span class="cic">'+carChipIcon(c)+'</span>'+esc((idx+1)+'. '+carName(c))+(un?'':' 🔒');
+      }
       b.setAttribute('aria-label',carName(c)+(un?'':(' '+tf('aria_locked',carHintText(c))))
                      +(PREV_CAR===c.id?(' · '+T('aria_preview_on')):''));
       if(idx>0 && un) b.classList.add('special');
@@ -11837,6 +12051,7 @@ function buildHome(){
   var ru=$('#setupRule');
   if(ru) ru.innerHTML=T(isFree()?'rule_free':(isTime60()?'rule_t60':'rule_combo'));
   sizeShowcase();
+  try{ hdSyncStage(); }catch(e){}
 
   var st=$('#sfxTog');
   st.textContent=CFG.sfx==='1'?T('tog_on'):T('tog_off');
@@ -14191,6 +14406,174 @@ function s3dDraw(key,W,H,dpr,yaw,type,hex,L,mirror){
 }
 
 /* ================================================================
+   v51 HD 에셋 하이브리드 — HD F1 경기장 파노라마 3종 · HD 3D 쇼룸 차량 9종 · 후면 스프라이트 3종
+   · work/math-racing-hd/assets 의 최적화 WebP 팩을 hd/ 로 배포 (M 티어 12장 + 후면 3장 = SW 프리캐시)
+   · 어떤 실패에도 기존(v50.1) 렌더로 안전 폴백. ?hd=0 또는 설정 '고전 3D'(CFG.hd='0')로 완전 비활성.
+   ================================================================ */
+var HD={
+  on:false, ok:false, L:false, inited:false, base:'hd/', img:{}, rdy:{}, spr:{},
+  view:{ hero:true, car:'' },
+  TINT_A:0.26,                    /* 다른 색을 고를 때 HD 후면 리버리에 얹는 미세 틴트 */
+  /* hY: 그림의 지평선 y 비율(실측). road/rumble/lane: HD 경기장에서 도로에 쓰는 색 */
+  bg:{
+    'daylight-gp':  { f:'bg/daylight-gp',   hY:0.56, road:['#8d8172','#85796b'], rumble:['#f6f1e4','#c8442e'], lane:'#f7f2e4' },
+    'sunset-gp':    { f:'bg/sunset-gp',     hY:0.65, road:['#c39a6c','#b98e64'], rumble:['#fff1dc','#bd4a2b'], lane:'#fff1d8' },
+    'rain-night-gp':{ f:'bg/rain-night-gp', hY:0.65, road:['#161d25','#11171e'], rumble:['#d9e4f2','#b73a40'], lane:'#dbe7f6' }
+  },
+  car:{ truck:'cars/car-02-truck', suv:'cars/car-03-suv', sedan:'cars/car-04-sedan', coupe:'cars/car-05-coupe',
+        sports:'cars/car-06-sports', race:'cars/car-07-race', muscle:'cars/car-08-muscle', ship:'cars/car-09-ship', goldf1:'cars/car-10-goldf1' },
+  rear:{ sports:{ f:'rear/rear-sports', w:988, h:599, pad:16, clr:'red' },
+         race:  { f:'rear/rear-race',   w:762, h:588, pad:16, clr:'cyan' },
+         goldf1:{ f:'rear/rear-goldf1', w:876, h:565, pad:16, clr:'amber' } },
+  url:function(f,big){ return this.base+f+(big?'':'-m')+'.webp'; },
+  load:function(key,f,big){
+    if(this.img[key]!==undefined) return;
+    var im=new Image(), self=this; this.img[key]=null;
+    im.decoding='async';
+    im.onload=function(){
+      if(!im.naturalWidth){ self.rdy[key]=false; self.img[key]=null; hdOnAssetReady(key); return; }
+      self.img[key]=im; self.rdy[key]=true; hdOnAssetReady(key);
+    };
+    im.onerror=function(){
+      if(big){ /* L 티어 실패 → M 티어로 조용히 재시도 */
+        im.onerror=function(){ self.rdy[key]=false; self.img[key]=null; hdOnAssetReady(key); };
+        im.src=self.url(f,false); return;
+      }
+      self.rdy[key]=false; self.img[key]=null; hdOnAssetReady(key);
+    };
+    im.src=this.url(f,big);
+  },
+  init:function(){
+    try{
+      if(this.inited) return;
+      this.inited=true;
+      var q=false; try{ q=/[?&]hd=0\b/.test(location.search); }catch(e){}
+      this.on=!q && CFG.hd!=='0';
+      if(!this.on){ this.ok=false; return; }
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      this.L=(Math.min(sw,sh)>=900)||((window.devicePixelRatio||1)<1.5);
+      for(var k in this.bg) this.load('bg:'+k,this.bg[k].f,this.L);
+      for(k in this.car) this.load('car:'+k,this.car[k],this.L);
+      for(k in this.rear) this.load('rear:'+k,this.rear[k].f,true);   /* 후면 3종 242KB — 부팅 때 전부 */
+      this.ok=true;
+    }catch(e){ this.ok=false; }
+  },
+  setMode:function(on){
+    var q=false; try{ q=/[?&]hd=0\b/.test(location.search); }catch(e){}
+    if(q) on=false;
+    this.on=!!on;
+    if(this.on){ if(!this.inited){ this.init(); } else this.ok=true; }
+    else this.ok=false;
+  },
+  bgImg:function(id){ var im=this.img['bg:'+id]; return (this.rdy['bg:'+id]&&im&&im.naturalWidth)?im:null; },
+  carImg:function(id){ var im=this.img['car:'+id]; return (this.rdy['car:'+id]&&im&&im.naturalWidth)?im:null; },
+  rearImg:function(id){ var im=this.img['rear:'+id]; return (this.rdy['rear:'+id]&&im&&im.naturalWidth)?im:null; },
+  carUrl:function(id){ return this.car[id]?this.url(this.car[id],this.L):''; }
+};
+/* HD 파노라마 매핑: 스타디움 계열 4장면만 (나머지 96장면은 기존 2D 연출 유지) */
+var HD_PRESET_BG={ '챔피언 스타디움':'daylight-gp', '노을 스타디움':'sunset-gp', '밤 스타디움':'rain-night-gp', '불꽃 스타디움':'rain-night-gp' };
+function hdBgOfPreset(P_){ if(!HD.ok||!HD.on||!P_||P_.fam!=='stadium') return null; return HD_PRESET_BG[P_.name]||null; }
+function hdRoadColors(pi){
+  var id=HD_PRESET_BG[(PRESETS[pi]||{}).name]; if(!id||!HD.bg[id]) return null;
+  var c=HD.bg[id]; return { road:c.road, rumble:c.rumble, lane:c.lane };
+}
+function hdOnAssetReady(key){
+  if(key && key.indexOf('car:')===0){ try{ hdSyncStage(); }catch(e){} }
+}
+/* HD 후면 스프라이트 — 스포츠카/레이싱카/황금 F1. 고른 색이 리버리와 다르면 미세 틴트. */
+function hdRearSprite(type,hex){
+  if(!HD.ok||!HD.on) return null;
+  var e=HD.rear[type]; if(!e) return null;
+  var img=HD.rearImg(type); if(!img) return null;
+  var hx=(hex||'').toLowerCase();
+  var spr=HD.spr[type];
+  if(!spr){
+    var cv=document.createElement('canvas'); cv.width=e.w; cv.height=e.h;
+    spr=HD.spr[type]={cv:cv,w:e.w,h:e.h,pad:e.pad,foot:e.h-e.pad,deg:0,tint:'',bk:null};
+  }
+  if(spr.tint!==hx){
+    var g=spr.cv.getContext('2d');
+    g.setTransform(1,0,0,1,0,0);
+    g.globalCompositeOperation='source-over'; g.globalAlpha=1;
+    g.clearRect(0,0,e.w,e.h);
+    g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+    g.drawImage(img,0,0,e.w,e.h);
+    if(hx && hx!==colorOf(e.clr).hex.toLowerCase()){
+      g.globalCompositeOperation='source-atop';
+      g.globalAlpha=HD.TINT_A; g.fillStyle=hx;
+      g.fillRect(0,0,e.w,e.h);
+      g.globalAlpha=1; g.globalCompositeOperation='source-over';
+    }
+    spr.tint=hx; spr.bk=null;
+  }
+  return spr;
+}
+/* ---------- 차고 HD 쇼룸 히어로 · 카드 · 안내 칩 ---------- */
+function hdStageCarId(){ try{ return stageCar().id||''; }catch(e){ return ''; } }
+function hdStageHeroOn(){
+  if(!HD.ok||!HD.on||!HD.view.hero) return false;
+  var id=hdStageCarId();
+  return !!(id && HD.car[id] && HD.rdy['car:'+id]);
+}
+function hdSyncStage(){
+  var st=document.getElementById('gStage'); if(!st) return;
+  var id=hdStageCarId();
+  if(HD.view.car!==id){ HD.view.car=id; HD.view.hero=true; }   /* 차가 바뀌면 HD 쇼룸 컷을 먼저 보여 준다 */
+  var can=!!(HD.ok&&HD.on&&id&&HD.car[id]);
+  var hero=can&&hdStageHeroOn();
+  var img=document.getElementById('hdHero');
+  if(img){
+    if(hero){ var src=HD.carUrl(id); if(img.getAttribute('data-src')!==src){ img.src=src; img.setAttribute('data-src',src); } }
+    else if(img.getAttribute('data-src')){ img.removeAttribute('src'); img.removeAttribute('data-src'); }
+  }
+  st.classList.toggle('hdOn',hero);
+  var tb=document.getElementById('hdToggleBtn'), tt=document.getElementById('hdToggleTxt');
+  if(tb&&tt){
+    tt.textContent=can?(hero?'360°':'HD'):'360°';
+    tb.setAttribute('aria-label',hero?T('hd_360_aria'):(can?T('hd_hero_aria'):'360°'));
+    tb.setAttribute('aria-pressed',hero?'true':'false');
+  }
+  var nEl=document.getElementById('hdLivery');
+  if(nEl){
+    var note='';
+    if(can&&HD.rdy['car:'+id]){
+      var e=HD.rear[id];
+      if(e){
+        var sid=''; try{ sid=stageColorId(); }catch(err){}
+        note=(sid===e.clr)?T('hd_note_live'):tf('hd_note_tint',colorName(colorOf(e.clr)),colorName(colorOf(sid)));
+      } else note=T('hd_note_shop');
+    }
+    nEl.textContent=note;
+    nEl.classList.toggle('on',!!note);
+  }
+}
+function toggleHdHero(){
+  var id=hdStageCarId();
+  if(!(HD.ok&&HD.on&&id&&HD.car[id])) return;
+  HD.view.hero=!HD.view.hero;
+  try{ Snd.ensure(); Snd.tick(true); }catch(e){}
+  hdSyncStage();
+}
+function paintGfxSeg(){
+  var seg=$('#gfxSeg'); if(!seg) return;
+  var bs=seg.querySelectorAll('button'), i, on;
+  for(i=0;i<bs.length;i++){
+    on=(bs[i].getAttribute('data-h')===(HD.on?'on':'off'));
+    bs[i].classList.toggle('on',on);
+    bs[i].setAttribute('aria-pressed',on?'true':'false');
+    bs[i].textContent=T(bs[i].getAttribute('data-h')==='off'?'gfx_classic':'gfx_hd');
+  }
+}
+function setGfxHd(v){
+  CFG.hd=(v==='off')?'0':'1';
+  saveCfg('hd');
+  HD.setMode(CFG.hd!=='0');
+  paintGfxSeg();
+  try{ Snd.ensure(); Snd.tick(true); }catch(e){}
+  buildHome();
+}
+try{ window.__HD=HD; }catch(e){}
+/* ================================================================
    v36 — 본게임 3인칭 주행 차량을 차고의 Three.js 3D 모델 그대로
    · 차종·색이 정해지면 오프스크린 WebGL에서 리어뷰를 찍어 스프라이트로 캐시한다
      (게임 중에는 drawImage 한 번뿐이라 60fps에 영향이 없다)
@@ -14924,6 +15307,7 @@ function garageCarOpen(){ return garageOpen()&&!!($('#paneCar')&&$('#paneCar').c
 function drawMiniShow(t){
   var cv=document.getElementById('gcv2');
   if(!cv||!garageCarOpen()) return;
+  if(hdStageHeroOn()) return;               /* v51: HD 쇼룸 컷이 떠 있으면 360° 무대는 쉽니다 */
   sizeShowCanvas(cv,MINI);
   paintShowcase(cv.getContext('2d'),MINI.W,MINI.H,MINI,t,{ car:PREV_CAR||CFG.car, color:stageColorId() });
 }
@@ -17328,6 +17712,7 @@ function init(){
   Snd.bgmOn=(CFG.bgm==='1');
   Snd.style=CFG.style;
 
+  try{ HD.init(); }catch(e){ HD.ok=false; }
   buildTrack();
   PANEL_H=190;
   buildHome();
@@ -17520,6 +17905,18 @@ function init(){
   if(camBtn) camBtn.addEventListener('click',function(){
     setCam(camIsCockpit()?'3rd':'cockpit');
   },false);
+  var gfxSeg=$('#gfxSeg');
+  if(gfxSeg) gfxSeg.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==gfxSeg&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b.tagName!=='BUTTON') return;
+    setGfxHd(b.getAttribute('data-h'));
+  },false);
+  var hdTb=$('#hdToggleBtn');
+  if(hdTb) hdTb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); toggleHdHero(); },false);
+  var hdHeroEl=$('#hdHero');
+  if(hdHeroEl) hdHeroEl.addEventListener('error',function(){ var id=hdStageCarId(); if(id){ HD.rdy['car:'+id]=false; try{ hdSyncStage(); }catch(err){} } },false);
+  document.addEventListener('error',function(e){ var t=e.target; if(t&&t.tagName==='IMG'&&t.classList&&t.classList.contains('hdThumbImg')&&t.parentNode){ t.parentNode.removeChild(t); } },true);
 
   $('#sfxTog').addEventListener('click',function(){
     CFG.sfx=(CFG.sfx==='1')?'0':'1'; saveCfg('sfx');
@@ -17821,6 +18218,13 @@ function init(){
     },
     /* ── v48 검수용: 📊 단원별 약점 보드 · 자유연습 ── */
     version:function(){ return MG_VER; },
+    /* ── v51 검수용: HD 에셋 로더 · 파노라마 · 후면 스프라이트 · 차고 HD 쇼룸 ── */
+    hd:function(){ return { on:HD.on, ok:HD.ok, L:HD.L, rdy:HD.rdy, drawn:window.__hdSkyDrawn===true, info:window.__hdSkyInfo||null,
+                            spr:Object.keys(HD.spr), view:HD.view.hero, hero:hdStageHeroOn(), heroSrc:(function(){var im=$('#hdHero'); return im?(im.getAttribute('src')||''):'';})(),
+                            badge:(function(){var el=$('#hdBadge'); return !!(el&&getComputedStyle(el).display!=='none');})(),
+                            note:(function(){var el=$('#hdLivery'); return el?el.textContent:'';})() }; },
+    setHd:function(v){ setGfxHd(v?'on':'off'); return HD.on; },
+    hdHero:function(){ toggleHdHero(); return HD.view.hero; },
     courseList:function(){ return COURSES.map(function(c){ return { id:c.id, main:courseMain(c.id), sub:courseSub(c.id), label:courseLabel(c.id) }; }); },
     unitStats:function(){ return loadUnitStats(); },
     resetUnitStats:function(){ clearUnitStats(); return true; },
