@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v49';   /* v49: 14단원 문제·보기·해설 전면 고도화(원인 라벨 오개념·단계별 계산 해설·정수 보기) + 오답 해설 패널·약점 보드 가독성·터치 44px */
+const CACHE = 'math-racing-v50';   /* v50: 문제·해설 정확도(독립 수학 검산 12,000·등식 4,800) · 숫자 뒤 조사·오답 라벨 정합성 전수 수정 + 모바일 터치 44px·대비 4.5+·홈 넘침/잘림 수정 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',

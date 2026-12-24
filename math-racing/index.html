@@ -1404,6 +1404,10 @@ body.friendRace #pauseBtn{display:none}
 #rFr .frOpp b{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#fff}
 
 /* ================================================================
+   v50: 문제·해설 정확도(독립 수학 검산 · 숫자 조사 · 오답 라벨 정합성)
+        + 모바일 접근성(터치 44px · 대비 4.5+ · 홈 넘침/잘림) — 아래 v50 블록 참고
+   ================================================================ */
+/* ================================================================
    v49: 문제·해설 UI 디테일 — 오답 해설 패널 · 약점 보드 가독성 · 터치 44px
    ================================================================ */
 .gtTxt, #gateTip.why .gtTxt{letter-spacing:-.1px}
@@ -1491,6 +1495,93 @@ body.friendRace #pauseBtn{display:none}
   #qState{padding:1px 0 3px;font-size:10px}
   .ans{min-height:44px;font-size:18px}
 }
+/* ================================================================
+   v50: 모바일 접근성 — 홈 넘침·잘림 0 · 터치 44px · 대비 4.5+ (기존 디자인 유지)
+   ================================================================ */
+/* 1) 홈: 내용이 화면보다 길어도 위가 잘리지 않게 — 남는 공간만 auto 마진으로 가운데 정렬 */
+.lobby{justify-content:flex-start}
+.lobby>.lbTop{margin-top:auto}
+.lobby>.secRow{margin-bottom:auto}
+/* 2) 터치 대상 ≥44px */
+.homeGear{width:44px;height:44px;border-radius:13px;font-size:21px}
+#modeSegRow button{min-height:44px;padding:7px 9px}
+.secBtn{min-height:44px}
+.raceBtn{min-height:44px}
+.setupBtn{min-height:44px}
+#camBtn,#pauseBtn{width:44px;height:44px;border-radius:12px;font-size:14px}
+#pauseBtn.ready{width:auto;min-width:44px;padding:0 10px;font-size:11px}
+#comboRow{min-height:44px}
+#comboRow .cchip{height:34px}
+.chip{min-height:44px}
+.chips.lv .chip{min-height:44px;padding:9px 13px}
+.chips.bgm .chip{min-height:44px;padding:9px 10px}
+.chip.course{padding:9px 14px}
+.seg button{min-height:44px;padding:10px 13px}
+.tog{min-height:44px;min-width:56px;padding:10px 12px}
+.togRow{min-height:52px}
+.togRow small{display:block}
+.rRematch{min-height:44px}
+.rStudy{min-height:44px}
+.rbtns .big,.rbtns .ghost,.rRematch,.rStudy{min-height:44px}
+.chalBtn{min-height:44px}
+.pcStep button{min-height:44px;padding:9px 11px}
+#codeGo{min-height:44px;padding:9px 13px}
+#codeIn{min-height:44px}
+/* 3) 대비 4.5:1 — 흰 글씨가 올라가는 핑크/틸 버튼 바탕을 살짝 깊게 */
+.raceBtn,.big{background:linear-gradient(180deg,#d81b60,#a80d5c 60%,#7a0943)}
+.chip.on{background:linear-gradient(180deg,#d81b60,#a30d5a)}
+.tab.on{background:linear-gradient(180deg,#d81b60,#a30d5c)}
+.revBtn .rvN{background:linear-gradient(180deg,#d81b60,#a30d5c)}
+.rStudy{background:linear-gradient(135deg,#1f7a6e,#15594f)}
+.setupChip i{color:#bdb4d8}
+#choices .ans.cxlock{color:#e39aa5}
+#floaters{overflow:hidden;padding:0 6px;box-sizing:border-box}
+/* 4) 세로가 짧은 화면: 홈이 스크롤 없이 한 화면에 (44px 터치 유지) */
+@media (max-height:640px){
+  .lobby{gap:4px}
+  .stage{height:clamp(110px,21vh,200px)}
+  .lbTitle{font-size:clamp(22px,6.2vw,30px)}
+  .lbSub{margin-top:3px;padding:2px 10px;font-size:10px}
+  .setupChip{padding:9px 8px}
+}
+/* v50.2: 남은 대비·터치 보정 + 320×568 결과 카드 한 화면 유지 */
+#modeSegRow .mt i{color:#aba2c9}
+.togRow small{color:#aba2c9}
+.rule.mini{color:#a79ec6}
+.ubMeta{color:#c3bcda}
+.ubSub{color:#b3abcd}
+.tog.on,.seg button.on,.hpPow button.on{background:linear-gradient(180deg,#4df0b8,#12a878)}
+.seg button{min-width:44px}
+.chip{min-width:44px}
+.ghost.sm{min-height:44px}
+@media (max-height:600px) and (max-aspect-ratio:1/1){
+  #result{padding-top:calc(var(--adH) + 2px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .rcard{padding:9px 12px 8px}
+  .rtitle{font-size:20px;margin-bottom:2px}
+  .rnet{font-size:31px}
+  .rnetLab{letter-spacing:1.2px}
+  .rrows{margin:5px 0 1px;gap:3px}
+  .rrow{padding:2px}
+  .rankLine{margin-top:3px;font-size:11.5px}
+  .rChal{margin-top:5px;padding:5px 8px}
+  .rChal .rcHead{font-size:9.5px}
+  .chalBtn{margin-top:4px;padding:8px}
+  .rev{margin:4px 0 0}
+  .revBtn{padding:6px 10px}
+  .rRematch{margin-top:4px;padding:6px 12px}
+  .rPdfRow{margin-top:4px}
+  .pdfBtn{padding:8px 6px}
+  .rStudy{margin-top:4px;padding:6px 10px}
+  .rbtns{margin-top:4px}
+  .rbtns .big,.rbtns .ghost{padding:8px 12px}
+  #rHomeBtn{margin-top:4px !important;padding:8px 12px}
+}
+/* v50.3: 차고 시트 색 스와치 44px · 보조 라벨 대비 보정 */
+.sw{gap:8px 0}
+.sw button{width:44px;height:44px}
+.lab small.lbsub{color:#aba2c9}
+.bempty{color:#aba2c9}
+.frOr{color:#aba2c9}
 </style>
 </head>
 <body data-screen="title">
@@ -1909,7 +2000,7 @@ body.friendRace #pauseBtn{display:none}
 /*__JS__*/
 (function(){
 'use strict';
-var MG_VER='v49';
+var MG_VER='v50';
 
 /* ---------- tiny helpers ---------- */
 var $=function(s,r){ return (r||document).querySelector(s); };
@@ -3000,6 +3091,19 @@ var PG=(function(){
   /* ---------- 자리별 계산 해설 도우미 (v49: 자릿수 무관 · 올림/빌림을 그대로 보여 준다) ---------- */
   function X(v, ko, en){ return { v:v, ko:ko, en:en }; }          /* v49: 라벨이 붙은 오답 후보 */
   function XF(n, d, ko, en){ return { n:n, d:d, ko:ko, en:en }; }
+  /* v50: 숫자 바로 뒤 한국어 조사를 한글 읽기 받침으로 고른다 (2·4·5·9=받침 없음, 1·7·8=ㄹ, 그 밖=받침) */
+  function J(v, kind){ var m=String(v).match(/(\d)(?:\.\d+)?$/); if(!m) return kind=='으로'?'로':kind=='와'?'와':kind; var d=+m[1], cls=(d===2||d===4||d===5||d===9)?0:((d===1||d===7||d===8)?1:2);
+    if(kind==='을') return cls===0?'를':'을'; if(kind==='이') return cls===0?'가':'이'; if(kind==='은') return cls===0?'는':'은';
+    if(kind==='으로') return cls===2?'으로':'로'; if(kind==='와') return cls===0?'와':'과'; return kind; }
+  function JB(v, kind){ return v+J(v, kind); }
+  /* v50: 받아올림 없는 한 자리 덧셈 해설 — 두 배·10 짝을 문제에 맞게 고른다 */
+  function smallAddWhy(a,b){ var res=a+b, need=10-a;
+    if(res===10) return W('10 짝: '+a+'+'+b+'=10! 한 번에 외워 두면 빨라요.', '10-pair: '+a+'+'+b+'=10! Memorise this pair.');
+    if(res>10) return W('10 짝: '+a+'+'+need+'=10, 남은 '+JB(b-need,'을')+' 더해 '+res+'.', 'Make 10: '+a+'+'+need+'=10, then +'+(b-need)+' → '+res+'.');
+    if(a===b) return W(JB(a,'을')+' 두 번 더하면 '+a+'의 2배! '+a+'+'+a+'='+res+'.', 'Double '+a+' → '+res+' ('+a+'+'+a+').');
+    if(a>=5) return W(a+'에서 '+b+'칸 더 세면 '+res+'. '+a+'+'+(10-a)+'=10 짝을 기억하면 빨라요.', 'Count '+b+' more from '+a+' → '+res+'. Remember the 10-pair '+a+'+'+(10-a)+'.');
+    return W(a+'에서 '+b+'칸 더 세면 '+res+'. '+b+'+'+b+'='+(b+b)+' (2배)와도 비교해 봐요.', 'Count '+b+' more from '+a+' → '+res+'. Compare with the double '+b+'+'+b+'='+(b+b)+'.');
+  }
   var PLACE_KO=['일','십','백','천','만'], PLACE_EN=['Ones','Tens','Hundreds','Thousands','Ten-thousands'];
   function colAddWhy(a,b){
     var x=a, y=b, carry=0, ok=[], oe=[], i=0, res=a+b;
@@ -3068,9 +3172,7 @@ var PG=(function(){
     var a,b,c,res,why,need,aw;
     if(lv===1){
       a=ri(2,9); b=ri(2,9); res=a+b;
-      if(res<10) why=W(a+'에서 '+b+'칸 더 세면 '+res+'. '+a+'+'+(10-a)+'=10 짝을 기억하면 빨라요.', 'Count '+b+' more from '+a+' → '+res+'. Remember the 10-pair '+a+'+'+(10-a)+'.');
-      else if(res===10) why=W('10 짝: '+a+'+'+b+'=10! 한 번에 외워 두면 빨라요.', '10-pair: '+a+'+'+b+'=10! Memorise this pair.');
-      else { need=10-a; why=W('10 짝: '+a+'+'+need+'=10, 남은 '+(b-need)+'를 더해 '+res+'.', 'Make 10: '+a+'+'+need+'=10, then +'+(b-need)+' → '+res+'.'); }
+      why=smallAddWhy(a,b);
       aw=[X(res-1,'하나 덜 세었어요','Counted one too few'), X(res+1,'하나 더 세었어요','Counted one too many')];
       if(res>10) aw.push(X(res-10,'받아올림한 10을 더하지 않았어요','Forgot the carry of 10'));
       if(res>10) aw.push(X(res+10,'받아올림한 10을 두 번 더했어요','Added the carry of 10 twice'));
@@ -3080,7 +3182,8 @@ var PG=(function(){
       if(Math.random()<0.55){
         a=ri(21,78); b=ri(11,Math.max(11,99-a)); res=a+b;
         why=colAddWhy(a,b);
-        aw=[X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-10,'받아올림한 10을 더하지 않았어요 (받아올림 누락)','Forgot the carry of 10'), X(res+1,'하나 더 세었어요','Counted one too many')];
+        var carA=((a%10)+(b%10)>=10);
+        aw=[X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-10, carA?'받아올림한 10을 더하지 않았어요 (받아올림 누락)':'십의 자리를 하나 덜 세었어요', carA?'Forgot the carry of 10':'Counted the tens one too few'), X(res+1,'하나 더 세었어요','Counted one too many')];
         return R([T(a),O('+'),T(b)],res,[a,b],why,aw);
       }
       a=ri(2,9); b=ri(2,9); c=ri(2,9); res=a+b+c;
@@ -3088,29 +3191,33 @@ var PG=(function(){
       else if(a+c===10) why=W('10 짝 '+a+'+'+c+'=10이 먼저! 10+'+b+'='+res+'.', '10-pair first: '+a+'+'+c+'=10, then +'+b+'='+res+'.');
       else if(b+c===10) why=W('10 짝 '+b+'+'+c+'=10이 먼저! 10+'+a+'='+res+'.', '10-pair first: '+b+'+'+c+'=10, then +'+a+'='+res+'.');
       else why=W(a+'+'+b+'='+(a+b)+', '+(a+b)+'+'+c+'='+res+'. 두 수씩 묶어 더해요.', 'Add in steps: '+a+'+'+b+'='+(a+b)+', then +'+c+'='+res+'.');
-      return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'하나 덜 세었어요','Counted one too few'), X(res+1,'하나 더 세었어요','Counted one too many'), X(res-10,'10 짝을 만들지 않고 그냥 더했어요','Did not make a 10-pair')]);
+      return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'하나 덜 세었어요','Counted one too few'), X(res+1,'하나 더 세었어요','Counted one too many'), X(res-10,'십의 자리를 하나 덜 세었어요','Counted the tens one too few')]);
     }
     if(lv===3){
       if(Math.random()<0.5){
         a=ri(24,88); b=ri(13,87); c=ri(12,86); res=a+b+c;
         why=(b+c===100)?W('백 짝 '+b+'+'+c+'=100이 먼저! 100+'+a+'='+res+'.', '100-pair first: '+b+'+'+c+'=100, then +'+a+'='+res+'.')
                         :W(a+'+'+b+'='+(a+b)+', '+(a+b)+'+'+c+'='+res+'. 두 수씩 묶어 더해요. 100 짝이 보이면 먼저!', 'Add in steps: '+a+'+'+b+'='+(a+b)+', +'+c+'='+res+'. Grab a 100-pair first if you see one.');
-        return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-10,'받아올림한 10을 더하지 않았어요 (받아올림 누락)','Forgot the carry of 10'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
+        var car3=((a%10)+(b%10)+(c%10)>=10);
+        return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-10, car3?'받아올림한 10을 더하지 않았어요 (받아올림 누락)':'십의 자리를 하나 덜 세었어요', car3?'Forgot the carry of 10':'Counted the tens one too few'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
       }
       a=ri(135,685); b=ri(115,999-a); res=a+b;
       why=colAddWhy(a,b);
-      return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+100,'백의 자리 받아올림을 두 번 더했어요','Added the hundreds carry twice'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
+      var carH=((a%100)+(b%100)>=100);
+      return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res-100, carH?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 덜 세었어요', carH?'Missed the hundreds carry':'Counted the hundreds one too few'), X(res+100, carH?'백의 자리 받아올림을 두 번 더했어요':'백의 자리를 하나 더 세었어요', carH?'Added the hundreds carry twice':'Counted the hundreds one too many'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
     }
     /* 도전(4): 세 자리 + 세 자리, 또는 세 수(두 자리+두 자리+세 자리) */
     if(Math.random()<0.5){
       a=ri(235,899); b=ri(148,999); res=a+b;
       why=colAddWhy(a,b);
-      return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res+100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
+      var carH4=((a%100)+(b%100)>=100);
+      return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res+100, carH4?'백의 자리 받아올림을 두 번 더했어요':'백의 자리를 하나 더 세었어요', carH4?'Added the hundreds carry twice':'Counted the hundreds one too many'), X(res-100, carH4?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 덜 세었어요', carH4?'Missed the hundreds carry':'Counted the hundreds one too few'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
     }
     a=ri(125,685); b=ri(115,499); c=ri(105,399); res=a+b+c;
     var ea=Math.round(a/100)*100, eb=Math.round(b/100)*100, ec=Math.round(c/100)*100;
     why=W('어림 '+ea+'+'+eb+'+'+ec+'='+(ea+eb+ec)+', 정확히 '+a+'+'+b+'='+(a+b)+', +'+c+'='+res+'.', 'Estimate '+ea+'+'+eb+'+'+ec+'='+(ea+eb+ec)+'; exact '+a+'+'+b+'='+(a+b)+', +'+c+'='+res+'.');
-    return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+100,'백의 자리 받아올림을 두 번 더했어요','Added the hundreds carry twice'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
+    var car3c=((a%100)+(b%100)+(c%100)>=100);
+    return R([T(a),O('+'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(res-100, car3c?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 덜 세었어요', car3c?'Missed the hundreds carry':'Counted the hundreds one too few'), X(res+100, car3c?'백의 자리 받아올림을 두 번 더했어요':'백의 자리를 하나 더 세었어요', car3c?'Added the hundreds carry twice':'Counted the hundreds one too many'), X(res+10,'십의 자리를 하나 더 세었어요','Counted the tens one too many'), X(res-1,'일의 자리에서 1만큼 덜 더했어요','Added one less in the ones place')]);
   }
 
   /* ---------- 뺄셈 ---------- */
@@ -3118,11 +3225,11 @@ var PG=(function(){
     var a,b,c,res,why;
     if(lv===1){
       a=ri(4,9); b=ri(1,a-1); res=a-b;
-      why=W(a+'에서 '+b+'칸 거꾸로 세면 '+res+'. '+b+'+'+res+'='+a+'로 확인!', 'Count back '+b+' from '+a+' → '+res+'. Check: '+b+'+'+res+'='+a+'.');
+      why=W(a+'에서 '+b+'칸 거꾸로 세면 '+res+'. '+b+'+'+res+'='+JB(a,'으로')+' 확인!', 'Count back '+b+' from '+a+' → '+res+'. Check: '+b+'+'+res+'='+a+'.');
       return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(a+b,'뺄셈인데 더했어요','Added instead of subtracting')]);
     }
     if(lv===2){
-      if(Math.random()<0.55){ a=ri(35,98); b=ri(12,a-10); res=a-b; return R([T(a),O('−'),T(b)],res,[a,b],subTip(a,b),[X(res+10,'받아내림(10을 빌려오기)을 하지 않았어요','Did not borrow 10 from the tens place'), X(res-10,'십의 자리를 하나 더 뺐어요','Subtracted one ten too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many')]); }
+      if(Math.random()<0.55){ a=ri(35,98); b=ri(12,a-10); res=a-b; var br2=((a%10)<(b%10)); return R([T(a),O('−'),T(b)],res,[a,b],subTip(a,b),[X(res+10, br2?'받아내림(10을 빌려오기)을 하지 않았어요':'십의 자리를 하나 덜 뺐어요', br2?'Did not borrow 10 from the tens place':'Subtracted one ten too few'), X(res-10,'십의 자리를 하나 더 뺐어요','Subtracted one ten too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many')]); }
       a=ri(6,9); b=ri(1,2); c=ri(1,Math.max(1,a-b-1)); res=a-b-c;
       why=W('왼쪽부터: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'−'+c+'='+res+'.', 'Left to right: '+a+'−'+b+'='+(a-b)+', then −'+c+'='+res+'.');
       return R([T(a),O('−'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(res+b,'첫 뺄셈만 하고 멈췄어요','Stopped after the first subtraction'), X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(a+b+c,'더하기로 착각했어요','Added instead of subtracting')]);
@@ -3131,21 +3238,25 @@ var PG=(function(){
       if(Math.random()<0.5){
         a=ri(60,98); b=ri(14,40); c=ri(12,Math.max(12,a-b-1)); res=a-b-c;
         why=W('왼쪽부터: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'−'+c+'='+res+'.', 'Left to right: '+a+'−'+b+'='+(a-b)+', then −'+c+'='+res+'.');
-        return R([T(a),O('−'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(res+b,'첫 뺄셈만 하고 멈췄어요','Stopped after the first subtraction'), X(res+10,'받아내림을 하지 않았어요','Missed a borrow of 10'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less')]);
+        var br3=((a%10)<(b%10))||(((a-b)%10)<(c%10));
+        return R([T(a),O('−'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(res+b,'첫 뺄셈만 하고 멈췄어요','Stopped after the first subtraction'), X(res+10, br3?'받아내림을 하지 않았어요':'십의 자리를 하나 덜 뺐어요', br3?'Missed a borrow of 10':'Subtracted one ten too few'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less')]);
       }
       a=ri(320,999); b=ri(115,a-30); res=a-b;
       why=colSubWhy(a,b);
-      return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+100,'백의 자리에서 받아내림하지 않았어요','Did not borrow from the hundreds place'), X(res-100,'백의 자리에서 10을 빌려 내림한 뒤 백을 하나 더 뺐어요','Subtracted one hundred too many'), X(res+10,'받아내림(10을 빌려오기)을 하지 않았어요','Did not borrow 10 from the tens place'), X(res-1,'일의 자리에서 1만큼 덜 뺐어요','Subtracted one less in the ones place')]);
+      var sb1=((a%10)<(b%10)), sb10=((Math.floor(a/10)%10)-(sb1?1:0) < Math.floor(b/10)%10), sb100=((Math.floor(a/100)-(sb10?1:0)) < Math.floor(b/100));
+      return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+100, sb100?'백의 자리에서 받아내림하지 않았어요':'백의 자리를 하나 덜 뺐어요', sb100?'Did not borrow from the hundreds place':'Subtracted one hundred too few'), X(res-100, sb100?'백의 자리에서 10을 빌려 내림한 뒤 백을 하나 더 뺐어요':'백의 자리를 하나 더 뺐어요', sb100?'Subtracted one hundred too many':'Subtracted one hundred too many'), X(res+10, sb1?'받아내림(10을 빌려오기)을 하지 않았어요':'십의 자리를 하나 덜 뺐어요', sb1?'Did not borrow 10 from the tens place':'Subtracted one ten too few'), X(res-1,'일의 자리에서 1만큼 더 뺐어요','Subtracted one too many in the ones place')]);
     }
     /* 도전(4): 네 자리 − 세 자리 / 세 수 빼기 */
     if(Math.random()<0.5){
       a=ri(1235,4999); b=ri(235,1199); res=a-b;
       why=colSubWhy(a,b);
-      return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+1000,'천의 자리에서 받아내림하지 않았어요','Did not borrow from the thousands place'), X(res+100,'백의 자리에서 받아내림하지 않았어요','Did not borrow from the hundreds place'), X(res-100,'십의 자리에서 받아내림 후 100을 더 뺐어요','Subtracted one hundred too many'), X(res-1,'일의 자리에서 1만큼 덜 뺐어요','Subtracted one less in the ones place')]);
+      var tb1=((a%10)<(b%10)), tb10=((Math.floor(a/10)%10)-(tb1?1:0) < Math.floor(b/10)%10), tb100=((Math.floor(a/100)%10)-(tb10?1:0) < Math.floor(b/100)%10), tb1000=((Math.floor(a/1000)-(tb100?1:0)) < Math.floor(b/1000));
+      return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+1000, tb1000?'천의 자리에서 받아내림하지 않았어요':'천의 자리를 하나 덜 뺐어요', tb1000?'Did not borrow from the thousands place':'Subtracted one thousand too few'), X(res+100, tb100?'백의 자리에서 받아내림하지 않았어요':'백의 자리를 하나 덜 뺐어요', tb100?'Did not borrow from the hundreds place':'Subtracted one hundred too few'), X(res-100, tb100?'백의 자리에서 10을 빌려 내림한 뒤 백을 하나 더 뺐어요':'백의 자리를 하나 더 뺐어요', 'Subtracted one hundred too many'), X(res-1,'일의 자리에서 1만큼 더 뺐어요','Subtracted one too many in the ones place')]);
     }
     a=ri(240,999); b=ri(45,160); c=ri(25,Math.max(25,a-b-5)); res=a-b-c;
     why=W('두 번 빼기: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'−'+c+'='+res+'.', 'Subtract twice: '+a+'−'+b+'='+(a-b)+', then −'+c+'='+res+'.');
-    return R([T(a),O('−'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(res+b,'첫 뺄셈만 하고 멈췄어요','Stopped after the first subtraction'), X(res+100,'백의 자리에서 받아내림하지 않았어요','Did not borrow from the hundreds place'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less')]);
+    var zb=(((a%100)<(b%100))||(((a-b)%100)<(c%100)));
+    return R([T(a),O('−'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(res+b,'첫 뺄셈만 하고 멈췄어요','Stopped after the first subtraction'), X(res+100, zb?'백의 자리에서 받아내림하지 않았어요':'백의 자리를 하나 덜 뺐어요', zb?'Did not borrow from the hundreds place':'Subtracted one hundred too few'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(res+1,'하나 덜 뺐어요','Subtracted one less')]);
   }
 
   /* ---------- 덧뺄셈혼합 ---------- */
@@ -3153,41 +3264,45 @@ var PG=(function(){
     var a,b,c,res,why;
     if(lv===1){
       a=ri(2,9); b=ri(2,9);
-      if(Math.random()<0.5){ res=a+b; why=W('더하기: '+a+'+'+b+'='+res+'.', 'Add: '+a+'+'+b+'='+res+'.'); return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res-1,'하나 덜 더했어요','Added one too few'), X(res+1,'하나 더 더했어요','Added one too many'), X(Math.abs(a-b),'빼기로 착각했어요','Subtracted instead of adding')]); }
+      if(Math.random()<0.5){ res=a+b; why=smallAddWhy(a,b); return R([T(a),O('+'),T(b)],res,[a,b],why,[X(res-1,'하나 덜 더했어요','Added one too few'), X(res+1,'하나 더 더했어요','Added one too many'), X(Math.abs(a-b),'빼기로 착각했어요','Subtracted instead of adding')]); }
       if(a<=b){ var t=a; a=b; b=t; } if(a===b) a=Math.min(9,b+1);
       res=a-b;
-      why=W(a+'에서 '+b+'칸 거꾸로 세면 '+res+'. '+b+'+'+res+'='+a+'로 확인!', 'Count back '+b+' from '+a+' → '+res+'. Check: '+b+'+'+res+'='+a+'.');
+      why=W(a+'에서 '+b+'칸 거꾸로 세면 '+res+'. '+b+'+'+res+'='+JB(a,'으로')+' 확인!', 'Count back '+b+' from '+a+' → '+res+'. Check: '+b+'+'+res+'='+a+'.');
       return R([T(a),O('−'),T(b)],res,[a,b],why,[X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many'), X(a+b,'빼야 하는데 더했어요','Added instead of subtracting')]);
     }
     if(lv===2){
       if(Math.random()<0.5){
         a=ri(4,9); b=ri(2,9); c=ri(1,Math.min(9,Math.max(1,a+b-1))); res=a+b-c;
         why=W('왼쪽부터: '+a+'+'+b+'='+(a+b)+', '+(a+b)+'−'+c+'='+res+'.', 'Left to right: '+a+'+'+b+'='+(a+b)+', then −'+c+'='+res+'.');
-        return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(res+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many')]);
+        return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(a+b+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+1,'하나 덜 뺐어요','Subtracted one less'), X(res-1,'하나 더 뺐어요','Subtracted one too many')]);
       }
       a=ri(7,9); b=ri(1,a-1); c=ri(1,9); res=a-b+c;
       why=W('왼쪽부터: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'+'+c+'='+res+'.', 'Left to right: '+a+'−'+b+'='+(a-b)+', then +'+c+'='+res+'.');
-      return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(res-c,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res+1,'하나 더했어요','Added one too many'), X(res-1,'하나 덜 더했어요','Added one too few')]);
+      return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(a-b-c>0?a-b-c:res+1,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res+1,'하나 더했어요','Added one too many'), X(res-1,'하나 덜 더했어요','Added one too few')]);
     }
     if(lv===3){
       if(Math.random()<0.5){
         a=ri(24,88); b=ri(13,78); c=ri(12,Math.max(12,a+b-2)); res=a+b-c;
         why=W('왼쪽부터: '+a+'+'+b+'='+(a+b)+', '+(a+b)+'−'+c+'='+res+'.', 'Left to right: '+a+'+'+b+'='+(a+b)+', then −'+c+'='+res+'.');
-        return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(res+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+10,'받아내림을 하지 않았어요','Missed a borrow of 10'), X(res-10,'받아올림한 10을 더하지 않았어요','Forgot the carry of 10')]);
+        var mc1=((a%10)+(b%10)>=10), mb1=(((a+b)%10)<(c%10));
+        return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(a+b+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+10, mb1?'받아내림을 하지 않았어요':'십의 자리를 하나 덜 뺐어요', mb1?'Missed a borrow of 10':'Subtracted one ten too few'), X(res-10, mc1?'받아올림한 10을 더하지 않았어요':'십의 자리를 하나 더 뺐어요', mc1?'Forgot the carry of 10':'Subtracted one ten too many')]);
       }
       a=ri(120,320); b=ri(45,a-25); c=ri(24,Math.max(24,a-b-2)); res=a-b+c;
       why=W('왼쪽부터: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'+'+c+'='+res+'.', 'Left to right: '+a+'−'+b+'='+(a-b)+', then +'+c+'='+res+'.');
-      return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(res-c,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res-10,'받아올림한 10을 더하지 않았어요','Forgot the carry of 10'), X(res+10,'받아내림을 하지 않았어요','Missed a borrow of 10')]);
+      var mb2=((a%10)<(b%10)), mc2=((((a-b)%10)+c%10)>=10);
+      return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(a-b-c>0?a-b-c:res+1,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res-10, mc2?'받아올림한 10을 더하지 않았어요':'십의 자리를 하나 덜 더했어요', mc2?'Forgot the carry of 10':'Added one ten too few'), X(res+10, mb2?'받아내림을 하지 않았어요':'십의 자리를 하나 덜 뺐어요', mb2?'Missed a borrow of 10':'Subtracted one ten too few')]);
     }
     /* 도전(4): 세 자리 섞어 계산 / 괄호 없는 두 단계 큰 수 */
     if(Math.random()<0.5){
       a=ri(145,680); b=ri(48,320); c=ri(36,Math.min(500,a+b-15)); res=a+b-c;
       why=W('왼쪽부터: '+a+'+'+b+'='+(a+b)+', '+(a+b)+'−'+c+'='+res+'.', 'Left to right: '+a+'+'+b+'='+(a+b)+', then −'+c+'='+res+'.');
-      return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(res+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+100,'백의 자리 받아내림을 빠뜨렸어요','Missed the hundreds borrow'), X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry')]);
+      var mc4=((a%100)+(b%100)>=100), mb4=(((a+b)%100)<(c%100));
+      return R([T(a),O('+'),T(b),O('−'),T(c)],res,[a,b,c],why,[X(a+b,'마지막 뺄셈을 하지 않고 멈췄어요','Stopped before the last subtraction'), X(a+b+c,'뺄셈 대신 더했어요 (부호 착각)','Added instead of subtracting (sign slip)'), X(res+100, mb4?'백의 자리 받아내림을 빠뜨렸어요':'백의 자리를 하나 덜 뺐어요', mb4?'Missed the hundreds borrow':'Subtracted one hundred too few'), X(res-100, mc4?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 더 뺐어요', mc4?'Missed the hundreds carry':'Subtracted one hundred too many')]);
     }
     a=ri(420,980); b=ri(125,a-90); c=ri(68,320); res=a-b+c;
     why=W('왼쪽부터: '+a+'−'+b+'='+(a-b)+', '+(a-b)+'+'+c+'='+res+'.', 'Left to right: '+a+'−'+b+'='+(a-b)+', then +'+c+'='+res+'.');
-    return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(res-c,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry'), X(res+100,'백의 자리 받아내림을 빠뜨렸어요','Missed the hundreds borrow')]);
+    var mb5=((a%100)<(b%100)), mc5=((((a-b)%100)+(c%100))>=100);
+    return R([T(a),O('−'),T(b),O('+'),T(c)],res,[a,b,c],why,[X(a-b,'마지막 덧셈을 하지 않고 멈췄어요','Stopped before the last addition'), X(a-b-c>0?a-b-c:res+1,'덧셈 대신 뺐어요 (부호 착각)','Subtracted instead of adding (sign slip)'), X(res-100, mc5?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 덜 더했어요', mc5?'Missed the hundreds carry':'Added one hundred too few'), X(res+100, mb5?'백의 자리 받아내림을 빠뜨렸어요':'백의 자리를 하나 덜 뺐어요', mb5?'Missed the hundreds borrow':'Subtracted one hundred too few')]);
   }
 
   /* ---------- 곱셈 ---------- */
@@ -3201,7 +3316,8 @@ var PG=(function(){
     if(lv===2){
       a=ri(11,29); b=ri(2,9); res=a*b; ua=a%10; ta=a-ua;
       why=W('나눠서 곱해요: '+ta+'×'+b+'='+(ta*b)+', '+ua+'×'+b+'='+(ua*b)+' → '+(ta*b)+'+'+(ua*b)+'='+res+'.', 'Split it: '+ta+'×'+b+'='+(ta*b)+' and '+ua+'×'+b+'='+(ua*b)+' → '+res+'.');
-      return R([T(a),O('×'),T(b)],res,[a,b],why,[X(a*(b-1),'곱하는 수를 하나 덜 곱했어요 ('+b+' 대신 '+(b-1)+')','Multiplied by one too few'), X(a*(b+1),'곱하는 수를 하나 더 곱했어요 ('+b+' 대신 '+(b+1)+')','Multiplied by one too many'), X(a+b,'곱하지 않고 더했어요','Added instead of multiplying'), X(res-10,'받아올림한 수를 더하지 않았어요 (받아올림 누락)','Forgot to add the carry')]);
+      var m2c=((a%10)*b>=10);
+      return R([T(a),O('×'),T(b)],res,[a,b],why,[X(a*(b-1),'곱하는 수를 하나 덜 곱했어요 ('+b+' 대신 '+(b-1)+')','Multiplied by one too few'), X(a*(b+1),'곱하는 수를 하나 더 곱했어요 ('+b+' 대신 '+(b+1)+')','Multiplied by one too many'), X(a+b,'곱하지 않고 더했어요','Added instead of multiplying'), X(res-10, m2c?'받아올림한 수를 더하지 않았어요 (받아올림 누락)':'십의 자리를 하나 덜 계산했어요', m2c?'Forgot to add the carry':'One ten too few in the answer')]);
     }
     if(lv===3){
       a=ri(12,29); b=ri(12,19); res=a*b; tb=b-(b%10); ub=b%10;
@@ -3212,7 +3328,8 @@ var PG=(function(){
     if(Math.random()<0.5){
       a=ri(112,489); b=ri(3,9); res=a*b; ta=a-(a%10); ua=a%10;
       why=W('백·십·일을 나눠 곱해요: '+ta+'×'+b+'='+(ta*b)+', '+ua+'×'+b+'='+(ua*b)+' → '+(ta*b)+'+'+(ua*b)+'='+res+'.', 'Multiply by place: '+ta+'×'+b+'='+(ta*b)+' + '+ua+'×'+b+'='+(ua*b)+' → '+res+'.');
-      var aw4=[X((a%100)*b,'백의 자리 곱을 빠뜨렸어요','Left out the hundreds product'), X(res+b,'곱하는 수를 하나 더 곱했어요 ('+b+' 대신 '+(b+1)+')','Multiplied by one too many'), X(res-b,'곱하는 수를 하나 덜 곱했어요 ('+b+' 대신 '+(b-1)+')','Multiplied by one too few'), X(res-100,'백의 자리 받아올림을 빠뜨렸어요','Missed the hundreds carry')];
+      var hc4=((a%100)*b>=100);
+      var aw4=[X((a%100)*b,'백의 자리 곱을 빠뜨렸어요','Left out the hundreds product'), X(a*(b+1),'곱하는 수를 하나 더 곱했어요 ('+b+' 대신 '+(b+1)+')','Multiplied by one too many ('+(b+1)+' instead of '+b+')'), X(a*(b-1),'곱하는 수를 하나 덜 곱했어요 ('+b+' 대신 '+(b-1)+')','Multiplied by one too few ('+(b-1)+' instead of '+b+')'), X(res-100, hc4?'백의 자리 받아올림을 빠뜨렸어요':'백의 자리를 하나 덜 계산했어요', hc4?'Missed the hundreds carry':'One hundred too few in the answer')];
       return R([T(a),O('×'),T(b)],res,[a,b],why,aw4);
     }
     a=ri(23,49); b=ri(21,49); res=a*b; tb=b-(b%10); ub=b%10;
@@ -3225,7 +3342,7 @@ var PG=(function(){
     var a,b,q,why;
     if(lv===1){
       b=ri(2,9); q=ri(2,9); a=b*q;
-      why=W(b+'×'+q+'='+a+'이니 '+a+'÷'+b+'='+q+'. '+b+'에 '+a+'가 되는 수를 구해요.', b+'×'+q+'='+a+', so '+a+'÷'+b+'='+q+'. What times '+b+' makes '+a+'?');
+      why=W(b+'×'+q+'='+a+'이니 '+a+'÷'+b+'='+q+'. '+b+'에 무엇을 곱하면 '+JB(a,'이')+' 될까요?', b+'×'+q+'='+a+', so '+a+'÷'+b+'='+q+'. What times '+b+' makes '+a+'?');
       return R([T(a),O('÷'),T(b)],q,[a,b],why,[X(q+1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q+1)+'='+(b*(q+1))+')','Off by one in the times table'), X(q-1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q-1)+'='+(b*(q-1))+')','Off by one in the times table'), X(b,'나누는 수를 답으로 썼어요','Wrote the divisor as the answer'), X(a-b,'나누지 않고 뺐어요','Subtracted instead of dividing')]);
     }
     if(lv===2){
@@ -3239,7 +3356,9 @@ var PG=(function(){
       if(a<100){ b=12; q=9; a=108; }
       var eb3=Math.round(b/10)*10, eq3=Math.floor(a/eb3);
       why=W('어림: '+a+'÷'+eb3+'≈'+eq3+' → '+b+'×'+q+'='+a+' ✓ 답 '+q+'.', 'Estimate: '+a+'÷'+eb3+'≈'+eq3+' → '+b+'×'+q+'='+a+' ✓ answer '+q+'.');
-      return R([T(a),O('÷'),T(b)],q,[a,b],why,[X(q+1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q+1)+'='+(b*(q+1))+')','Off by one in the times table'), X(q-1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q-1)+'='+(b*(q-1))+')','Off by one in the times table'), X(q+10,'몫의 십의 자리를 하나 더 잡았어요','Tens digit of the quotient too high'), X(q-10>0?q-10:q+2,'몫의 십의 자리를 하나 덜 잡았어요','Tens digit of the quotient too low')]);
+      var dw3=[X(q+1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q+1)+'='+(b*(q+1))+')','Off by one in the times table'), X(q-1,'곱셈구구를 한 칸 옆으로 봤어요 ('+b+'×'+(q-1)+'='+(b*(q-1))+')','Off by one in the times table'), X(q+10,'몫의 십의 자리를 하나 더 잡았어요','Tens digit of the quotient too high')];
+      dw3.push(q>10?X(q-10,'몫의 십의 자리를 하나 덜 잡았어요','Tens digit of the quotient too low'):X(q+2,'곱셈구구를 두 칸 옆으로 봤어요','Off by two in the times table'));
+      return R([T(a),O('÷'),T(b)],q,[a,b],why,dw3);
     }
     /* 도전(4): 세 자리 ÷ 두 자리 (몫 11 이상) */
     b=ri(12,24); q=ri(11,Math.max(11,Math.floor(999/b))); a=b*q;
@@ -3295,7 +3414,7 @@ var PG=(function(){
     var d1=p.a.d, d2=p.b.d, l=lcm(d1,d2), x1=p.a.n*(l/d1), x2=p.b.n*(l/d2), raw=p.add?x1+x2:x1-x2, rawS=raw+'/'+l, resS=rs(p.res);
     var simp=(resS!==rawS), tail=simp?(' = '+resS+' (약분)'):'', tailEn=simp?(' = '+resS+' (reduce)'):'';
     if(d1===d2){
-      return W('분모 '+d1+'은 그대로, 분자끼리 '+x1+(p.add?'+':'−')+x2+'='+raw+' → '+rawS+tail+'.',
+      return W('분모 '+JB(d1,'은')+' 그대로, 분자끼리 '+x1+(p.add?'+':'−')+x2+'='+raw+' → '+rawS+tail+'.',
                'Same denominator '+d1+': '+(p.add?'add':'subtract')+' the numerators '+x1+(p.add?'+':'−')+x2+'='+raw+' → '+rawS+tailEn+'.');
     }
     var cv=[];
@@ -3412,19 +3531,19 @@ var PG=(function(){
       if(Math.random()<0.5){
         x=ri(2,8); y=ri(2,9-x);
         why=W('0.1이 '+x+'개 + '+y+'개 = '+(x+y)+'개 → '+fmtDec(x+y,10)+'.', x+' tenths + '+y+' tenths = '+(x+y)+' tenths → '+fmtDec(x+y,10)+'.');
-        return RD([DT(x,10),O('+'),DT(y,10)],x+y,10,[x,y],why,[X(Math.abs(x-y)/10,'빼기로 착각했어요','Subtracted instead of adding'), X((x+y+1)/10,'소수 첫째 자리를 하나 더 셌어요','Counted one tenth too many'), X(x+y,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place right (×10)')]);
+        return RD([DT(x,10),O('+'),DT(y,10)],x+y,10,[x,y],why,[X(Math.abs(x-y)/10,'빼기로 착각했어요','Subtracted instead of adding'), X((x+y+1)/10,'소수 첫째 자리를 하나 더했어요','Added one tenth too many'), X(x+y,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place right (×10)')]);
       }
       x=ri(3,9); y=ri(1,x-1);
       why=W('0.1이 '+x+'개 − '+y+'개 = '+(x-y)+'개 → '+fmtDec(x-y,10)+'.', x+' tenths − '+y+' tenths = '+(x-y)+' tenths → '+fmtDec(x-y,10)+'.');
-      return RD([DT(x,10),O('−'),DT(y,10)],x-y,10,[x,y],why,[X((x+y)/10,'더하기로 착각했어요','Added instead of subtracting'), X((x-y+1)/10,'소수 첫째 자리를 하나 더 셌어요','Counted one tenth too many'), X(x-y,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place right (×10)')]);
+      return RD([DT(x,10),O('−'),DT(y,10)],x-y,10,[x,y],why,[X((x+y)/10,'더하기로 착각했어요','Added instead of subtracting'), X((x-y+1)/10,'소수 첫째 자리를 하나 덜 뺐어요','Subtracted one tenth too little'), X(x-y,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place right (×10)')]);
     }
     if(lv===2){
       if(Math.random()<0.55){
-        a=ri(11,39); b=ri(12,49);
-        return RD([DT(a,10),O('+'),DT(b,10)],a+b,10,[a,b],decAddTip(a,b),[X(a+b+10,'소수 첫째 자리 받아올림을 빠뜨렸어요','Missed the carry from the tenths'), X(a+b-10,'소수 첫째 자리를 하나 덜 더했어요','Added one tenth too few'), X(a+b+1,'소수 첫째 자리를 하나 더했어요','Added one tenth too many')]);
+        a=ri(11,39); b=ri(12,49); var dac=((a%10)+(b%10)>=10);
+        return RD([DT(a,10),O('+'),DT(b,10)],a+b,10,[a,b],decAddTip(a,b),[X(a+b-10, dac?'소수 첫째 자리 받아올림을 빠뜨렸어요':'일의 자리를 하나 덜 더했어요', dac?'Missed the carry from the tenths':'Added one too few in the ones place'), X(a+b+10,'일의 자리를 하나 더 세었어요','Counted the ones one too many'), X(a+b+1,'소수 첫째 자리를 하나 더했어요','Added one tenth too many'), X(a+b-1,'소수 첫째 자리를 하나 덜 더했어요','Added one tenth too few')]);
       }
-      a=ri(21,59); b=ri(12,a-6);
-      return RD([DT(a,10),O('−'),DT(b,10)],a-b,10,[a,b],decSubTip(a,b),[X(a-b+10,'소수 첫째 자리에서 받아내림을 하지 않았어요','Did not borrow from the tenths'), X(a-b-10,'십의 자리를 하나 더 뺐어요','Subtracted one ten too many'), X(a-b+1,'소수 첫째 자리를 하나 덜 뺐어요','Subtracted one tenth too little'), X(a-b-1,'소수 첫째 자리를 하나 더 뺐어요','Subtracted one tenth too many')]);
+      a=ri(21,59); b=ri(12,a-6); var dsb=((a%10)<(b%10));
+      return RD([DT(a,10),O('−'),DT(b,10)],a-b,10,[a,b],decSubTip(a,b),[X(a-b+10, dsb?'소수 첫째 자리에서 받아내림을 하지 않았어요':'일의 자리를 하나 덜 뺐어요', dsb?'Did not borrow from the tenths':'Subtracted one too few in the ones place'), X(a-b-10,'일의 자리를 하나 더 뺐어요','Subtracted one too many in the ones place'), X(a-b+1,'소수 첫째 자리를 하나 덜 뺐어요','Subtracted one tenth too little'), X(a-b-1,'소수 첫째 자리를 하나 더 뺐어요','Subtracted one tenth too many')]);
     }
     if(lv===3){
       var r=Math.random();
@@ -3439,12 +3558,12 @@ var PG=(function(){
         return RD([DT(a,100),O('−'),DT(b,100)],a-b,100,[a,b],why,[X(a-b+10,'소수 첫째 자리를 하나 덜 뺐어요','Subtracted one tenth too little'), X(a-b-10,'소수 첫째 자리를 하나 더 뺐어요','Subtracted one tenth too many'), X(a-b+1,'소수 둘째 자리를 하나 덜 뺐어요','Subtracted one hundredth too little')]);
       }
       if(r<0.74){                       /* 소수 × 한 자리 수 */
-        a=ri(12,49); k=ri(2,9);
-        why=W('0.1이 '+a+'개×'+k+'='+(a*k)+'개 → '+fmtDec(a*k,10)+'. 소수점은 그대로 두고 정수처럼 곱해요.', '0.1 × '+a+' × '+k+' = '+(a*k)+' tenths → '+fmtDec(a*k,10)+'. Multiply as whole tenths.');
-        return RD([DT(a,10),O('×'),T(k)],a*k,10,[a,k],why,[X(a*k+10,'소수 첫째 자리에서 받아올림을 더하지 않았어요','Missed the carry from the tenths'), X(a*k-10,'소수 첫째 자리를 하나 덜 곱했어요','Multiplied one tenth too few'), X(a*k+k,'곱하는 수를 하나 더 곱했어요','Multiplied by one too many')]);
+        a=ri(12,49); k=ri(2,9); var dmc=((a%10)*k>=10);
+        why=W('0.1이 '+a+'개×'+k+'='+(a*k)+'개 → '+fmtDec(a*k,10)+'. 소수점은 그대로 두고 정수처럼 곱해요.', a+' tenths × '+k+' = '+(a*k)+' tenths → '+fmtDec(a*k,10)+'. Multiply as whole tenths.');
+        return RD([DT(a,10),O('×'),T(k)],a*k,10,[a,k],why,[X(a*k-10, dmc?'소수 첫째 자리에서 받아올림을 더하지 않았어요':'일의 자리를 하나 덜 계산했어요', dmc?'Missed the carry from the tenths':'One too few in the ones place'), X(a*k-1,'소수 첫째 자리를 하나 덜 곱했어요','Multiplied one tenth too few'), X(a*k+1,'소수 첫째 자리를 하나 더 곱했어요','Multiplied one tenth too many'), X(a*k+a,'곱하는 수를 하나 더 곱했어요 ('+k+' 대신 '+(k+1)+')','Multiplied by one too many ('+(k+1)+' instead of '+k+')'), X(a*k+k,'0.1을 하나 더 곱했어요','Multiplied one extra tenth')]);
       }
       a=ri(12,99); k=pick([10,100]); /* ×10 · ×100 — 소수점 옮기기 */
-      why=W(k+'배는 소수점을 오른쪽으로 '+(k===10?'한 자리':'두 자리')+' 옮겨요: '+fmtDec(a,10)+'×'+k+'='+fmtDec(a*k,10)+'.', '×'+k+' shifts the decimal point '+(k===10?'1':'2')+' place(s) right: '+fmtDec(a,10)+'×'+k+'='+fmtDec(a*k,10)+'.');
+      why=W(k+'배는 소수점을 오른쪽으로 '+(k===10?'한 자리':'두 자리')+' 옮겨요: '+fmtDec(a,10)+'×'+k+'='+fmtDec(a*k,10)+'.', '×'+k+' shifts the decimal point '+(k===10?'1 place':'2 places')+' to the right: '+fmtDec(a,10)+'×'+k+'='+fmtDec(a*k,10)+'.');
       return RD([DT(a,10),O('×'),T(k)],a*k,10,[a,k],why,[X(fmtDecNum(a,10), '소수점을 옮기지 않았어요', 'Left the decimal point where it was'), X(fmtDecNum(a*k,100), '소수점을 한 자리 덜 옮겼어요', 'Moved the point one place too short'), X(fmtDecNum(a*k*10,10), '소수점을 한 자리 더 옮겼어요', 'Moved the point one place too far')]);
     }
     /* 도전(4): 소수×소수 / 소수÷한 자리 / 두 자리 소수 덧뺄셈 */
@@ -3452,12 +3571,12 @@ var PG=(function(){
     if(r4<0.42){
       a=pick([ri(2,9),ri(11,29),ri(31,49)]); b=ri(2,9);
       why=W('10칸×10칸=100칸: '+a+'×'+b+'='+(a*b)+' → 100으로 나눠 '+fmtDec(a*b,100)+'.', 'Tenths×tenths = hundredths: '+a+'×'+b+'='+(a*b)+' → ÷100 = '+fmtDec(a*b,100)+'.');
-      return RD([DT(a,10),O('×'),DT(b,10)],a*b,100,[a,b],why,[X(fmtDecNum(a*b,10),'소수점을 한 자리 더 옮겼어요 (×10)','Moved the point one place too far right (×10)'), X(fmtDecNum(a*b,1000),'소수점을 한 자리 덜 옮겼어요 (÷10)','Moved the point one place too short (÷10)'), X(a*b+10,'소수 첫째 자리를 하나 더했어요','Added one tenth too many'), X(a*b-10,'소수 첫째 자리를 하나 덜 더했어요','Added one tenth too few')]);
+      return RD([DT(a,10),O('×'),DT(b,10)],a*b,100,[a,b],why,[X(fmtDecNum(a*b,10),'소수점을 한 자리 더 옮겼어요 (×10)','Moved the point one place too far right (×10)'), X(fmtDecNum(a*b,1000),'소수점을 한 자리 덜 옮겼어요 (÷10)','Moved the point one place too short (÷10)'), X(a*b+10,'소수 첫째 자리를 하나 더했어요','Added one tenth too many'), X(a*b-10,'소수 첫째 자리를 하나 덜 계산했어요','One tenth too few')]);
     }
     if(r4<0.72){
       k=pick([2,3,4,5]); q10=ri(4,Math.max(4,Math.floor(99/k))); a=q10*k;
       why=W(fmtDec(q10,10)+'×'+k+'='+fmtDec(a,10)+'이니 '+fmtDec(a,10)+'÷'+k+'='+fmtDec(q10,10)+'. 소수점은 그대로 두고 정수처럼 나눠요.', 'Since '+fmtDec(q10,10)+'×'+k+'='+fmtDec(a,10)+', '+fmtDec(a,10)+'÷'+k+'='+fmtDec(q10,10)+'. Divide as whole tenths.');
-      return RD([DT(a,10),O('÷'),T(k)],q10,10,[a,k],why,[X(q10+10,'소수 첫째 자리를 하나 더 잡았어요','Quotient off by one tenth'), X(q10-10>0?q10-10:q10+1,'소수 첫째 자리를 하나 덜 잡았어요','Quotient off by one tenth'), X(q10*k,'나누지 않고 곱했어요','Multiplied instead of dividing')]);
+      return RD([DT(a,10),O('÷'),T(k)],q10,10,[a,k],why,[X(q10+10,'몫을 1만큼 크게 잡았어요','Quotient too big by 1'), X(q10-10>0?q10-10:q10+1, q10>10?'몫을 1만큼 작게 잡았어요':'몫을 하나 잘못 잡았어요','Quotient off by one'), X(q10*k,'소수점을 오른쪽으로 한 자리 더 옮겼어요 (×10)','Moved the decimal point one place right (×10)')]);
     }
     a=ri(115,499); b=ri(105,a-6);
     if(Math.random()<0.5){
@@ -3479,7 +3598,7 @@ var PG=(function(){
       d=up?ri(1,5):-ri(1,3);
       a=up?ri(1,9):ri(-4*d+1,-4*d+9);
       arr=[a,a+d,a+2*d,a+3*d]; res=a+4*d;
-      why=W('이웃한 두 수의 차가 '+(d>0?'+'+d:d)+'씩이에요: '+arr[3]+(d>0?'+':'−')+Math.abs(d)+'='+res+'.', 'Each step changes by '+(d>0?'+'+d:d)+' → '+arr[3]+(d>0?'+':'−')+Math.abs(d)+'='+res+'.');
+      why=(d<0)?W('이웃한 두 수가 '+Math.abs(d)+'씩 작아져요: '+arr[3]+'−'+Math.abs(d)+'='+res+'.', 'Each step goes down by '+Math.abs(d)+' → '+arr[3]+'−'+Math.abs(d)+'='+res+'.'):W('이웃한 두 수의 차가 +'+d+'씩이에요: '+arr[3]+'+'+d+'='+res+'.', 'Each step changes by +'+d+' → '+arr[3]+'+'+d+'='+res+'.');
       return R(arrowToks(arr),res,[a,Math.abs(d)],why,[X(arr[3],'마지막 수를 그대로 썼어요 — 규칙을 한 번 더 적용해야 해요','Repeated the last number instead of applying the rule'), X(arr[3]-d,'규칙의 부호를 반대로 적용했어요','Applied the rule in the wrong direction'), X(res+1,'차이를 1로 잘못 봤어요','Misread the step as 1')]);
     }
     if(lv===2){
@@ -3496,7 +3615,7 @@ var PG=(function(){
       form=ri(1,4);
       if(form===1){
         step=ri(1,3); arr=[ri(1,5)]; for(i=1;i<4;i++) arr.push(arr[i-1]+step*i); res=arr[3]+step*4;
-        why=W('더하는 수가 '+step+', '+(step*2)+', '+(step*3)+', '+(step*4)+'로 커져요: '+arr[3]+'+'+(step*4)+'='+res+'.', 'The add-on grows: +'+step+', +'+(step*2)+', … → '+res+'.');
+        why=W('더하는 수가 '+step+', '+(step*2)+', '+(step*3)+', '+JB(step*4,'으로')+' 커져요: '+arr[3]+'+'+(step*4)+'='+res+'.', 'The add-on grows: +'+step+', +'+(step*2)+', … → '+res+'.');
         return R(arrowToks(arr),res,[step],why,[X(arr[3]+step*3,'차이를 그대로 썼어요 (커지는 차이를 놓쳤어요)','Reused the last difference instead of growing it'), X(arr[3],'마지막 수를 그대로 썼어요 — 규칙을 한 번 더 적용해야 해요','Repeated the last number instead of applying the rule'), X(res+1,'차이를 1로 잘못 봤어요','Misread the step as 1')]);
       }
       if(form===2){
@@ -3531,7 +3650,7 @@ var PG=(function(){
       return R(arrowToks(arr),res,[a],why,[X(res-(a+4),'한쪽 수를 하나 덜 곱했어요','Multiplied by one less'), X(arr[3]+(a+3),'같은 수끼리 곱하지 않고 앞 수를 더했어요','Added instead of multiplying consecutive numbers'), X(res+1,'차이를 1로 잘못 봤어요','Misread the step as 1')]);
     }
     step=ri(2,4); arr=[ri(2,7)]; for(i=1;i<4;i++) arr.push(arr[i-1]+step*i); res=arr[3]+step*4;
-    why=W('더하는 수가 '+step+', '+(step*2)+', '+(step*3)+', '+(step*4)+'로 커져요: '+arr[3]+'+'+(step*4)+'='+res+'.', 'The add-on grows: +'+step+', +'+(step*2)+' … → '+arr[3]+'+'+(step*4)+'='+res+'.');
+    why=W('더하는 수가 '+step+', '+(step*2)+', '+(step*3)+', '+JB(step*4,'으로')+' 커져요: '+arr[3]+'+'+(step*4)+'='+res+'.', 'The add-on grows: +'+step+', +'+(step*2)+' … → '+arr[3]+'+'+(step*4)+'='+res+'.');
     return R(arrowToks(arr),res,[step],why,[X(arr[3]+step*3,'차이를 그대로 썼어요 (커지는 차이를 놓쳤어요)','Reused the last difference instead of growing it'), X(arr[3],'마지막 수를 그대로 썼어요 — 규칙을 한 번 더 적용해야 해요','Repeated the last number instead of applying the rule'), X(res+1,'차이를 1로 잘못 봤어요','Misread the step as 1')]);
   }
 
@@ -3540,15 +3659,15 @@ var PG=(function(){
     var s,a,b,c,h,p,ans,why,k,form,sa;
     if(lv===1){
       form=ri(1,4); s=ri(2,9); a=ri(2,8); b=ri(2,8);
-      if(form===1){ ans=4*s; why=W('정사각형 둘레 = 한 변×4 = '+s+'×4 = '+ans+'cm. (넓이 '+s+'×'+s+'와 구별!)', 'Square perimeter = side×4 = '+s+'×4 = '+ans+'cm (not the area '+s+'×'+s+').'); return R([WT('한 변 '+s+'cm인 정사각형의 둘레','Perimeter of a square, side '+s+'cm')],ans,[s],why,[X(s*s,'둘레를 구해야 하는데 넓이 공식(한 변×한 변)을 썼어요','Used the area formula instead of perimeter'), X(s*2,'한 변×4 대신 한 변×2로 계산했어요','Used side×2 instead of side×4'), X(ans+4,'한 변을 하나 더 센 것 같아요','Counted one side too many')]); }
-      if(form===2){ if(a===b) b=a+1; ans=2*(a+b); why=W('직사각형 둘레 = (가로+세로)×2 = ('+a+'+'+b+')×2 = '+ans+'cm. (넓이 '+a+'×'+b+'와 구별!)', 'Perimeter = (width+height)×2 = ('+a+'+'+b+')×2 = '+ans+'cm (not the area '+a+'×'+b+').'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 둘레','Perimeter of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(a*b,'둘레를 구해야 하는데 넓이 공식(가로×세로)을 썼어요','Used the area formula instead of perimeter'), X(a+b,'×2를 빠뜨렸어요 (가로+세로만 더했어요)','Forgot the ×2 (added only width+height)'), X(ans+2,'한 변을 하나 더 센 것 같아요','Counted one side too many')]); }
+      if(form===1){ ans=4*s; why=W('정사각형 둘레 = 한 변×4 = '+s+'×4 = '+ans+'cm. (넓이 '+JB(s*s,'와')+' 구별!)', 'Square perimeter = side×4 = '+s+'×4 = '+ans+'cm (not the area '+s+'×'+s+').'); return R([WT('한 변 '+s+'cm인 정사각형의 둘레','Perimeter of a square, side '+s+'cm')],ans,[s],why,[X(s*s,'둘레를 구해야 하는데 넓이 공식(한 변×한 변)을 썼어요','Used the area formula instead of perimeter'), X(s*2,'한 변×4 대신 한 변×2로 계산했어요','Used side×2 instead of side×4'), X(ans+4,'한 변을 하나 더 센 것 같아요','Counted one side too many')]); }
+      if(form===2){ if(a===b) b=a+1; ans=2*(a+b); why=W('직사각형 둘레 = (가로+세로)×2 = ('+a+'+'+b+')×2 = '+ans+'cm. (넓이 '+JB(a*b,'와')+' 구별!)', 'Perimeter = (width+height)×2 = ('+a+'+'+b+')×2 = '+ans+'cm (not the area '+a+'×'+b+').'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 둘레','Perimeter of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(a*b,'둘레를 구해야 하는데 넓이 공식(가로×세로)을 썼어요','Used the area formula instead of perimeter'), X(a+b,'×2를 빠뜨렸어요 (가로+세로만 더했어요)','Forgot the ×2 (added only width+height)'), X(ans+2,'한 변을 하나 더 센 것 같아요','Counted one side too many')]); }
       if(form===3){ ans=s*s; why=W('정사각형 넓이 = 한 변×한 변 = '+s+'×'+s+' = '+ans+'cm². (둘레 '+4*s+'cm와 구별!)', 'Square area = side×side = '+s+'×'+s+' = '+ans+'cm² (not the perimeter '+4*s+'cm!).'); return R([WT('한 변 '+s+'cm인 정사각형의 넓이','Area of a square, side '+s+'cm')],ans,[s],why,[X(4*s,'넓이를 구해야 하는데 둘레 공식(한 변×4)을 썼어요','Used the perimeter formula instead of area'), X(s*2,'한 변×2로 계산했어요 (한 변×한 변이에요)','Used side×2 instead of side×side'), X(ans+s,'한 변을 하나 더 곱한 것 같아요','Multiplied by one side too many')]); }
       ans=a*b; why=W('직사각형 넓이 = 가로×세로 = '+a+'×'+b+' = '+ans+'cm². (둘레 '+2*(a+b)+'cm와 구별!)', 'Rectangle area = width×height = '+a+'×'+b+' = '+ans+'cm² (not the perimeter '+2*(a+b)+'cm!).');
       return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 넓이','Area of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(2*(a+b),'넓이를 구해야 하는데 둘레 공식((가로+세로)×2)을 썼어요','Used the perimeter formula instead of area'), X(a+b,'가로+세로만 더했어요 (곱해야 해요)','Added width+height instead of multiplying'), X(ans+a,'가로를 하나 더 곱한 것 같아요','Multiplied by width too many')]);
     }
     if(lv===2){
       form=ri(1,5);
-      if(form===1){ a=ri(11,25); b=ri(3,9); ans=2*(a+b); why=W('직사각형 둘레 = (가로+세로)×2 = ('+a+'+'+b+')×2 = '+ans+'cm. (넓이 '+a+'×'+b+'와 구별!)', 'Perimeter = (width+height)×2 = ('+a+'+'+b+')×2 = '+ans+'cm (not the area '+a+'×'+b+').'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 둘레','Perimeter of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(a*b,'둘레를 구해야 하는데 넓이 공식(가로×세로)을 썼어요','Used the area formula instead of perimeter'), X(a+b,'×2를 빠뜨렸어요 (가로+세로만 더했어요)','Forgot the ×2 (added only width+height)'), X(ans-2,'한 변을 하나 덜 센 것 같아요','Counted one side too few')]); }
+      if(form===1){ a=ri(11,25); b=ri(3,9); ans=2*(a+b); why=W('직사각형 둘레 = (가로+세로)×2 = ('+a+'+'+b+')×2 = '+ans+'cm. (넓이 '+JB(a*b,'와')+' 구별!)', 'Perimeter = (width+height)×2 = ('+a+'+'+b+')×2 = '+ans+'cm (not the area '+a+'×'+b+').'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 둘레','Perimeter of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(a*b,'둘레를 구해야 하는데 넓이 공식(가로×세로)을 썼어요','Used the area formula instead of perimeter'), X(a+b,'×2를 빠뜨렸어요 (가로+세로만 더했어요)','Forgot the ×2 (added only width+height)'), X(ans-2,'한 변을 하나 덜 센 것 같아요','Counted one side too few')]); }
       if(form===2){ a=ri(4,12); b=ri(4,12); c=ri(4,12); ans=a+b+c; why=W('삼각형 둘레 = 세 변의 합 = '+a+'+'+b+'+'+c+' = '+ans+'cm.', 'Perimeter of a triangle = sum of three sides = '+a+'+'+b+'+'+c+' = '+ans+'cm.'); return R([WT('세 변이 '+a+'cm, '+b+'cm, '+c+'cm인 삼각형의 둘레','Triangle sides '+a+'cm, '+b+'cm, '+c+'cm: perimeter')],ans,[a,b,c],why,[X(a+b,'세 번째 변을 더하지 않았어요','Left out the third side'), X(a*b,'곱셈으로 계산했어요 (둘레는 세 변의 합)','Multiplied instead of adding the sides'), X(ans+3,'변을 하나 더 센 것 같아요','One side too many')]); }
       if(form===3){ s=ri(4,12); p=4*s; ans=s; why=W('정사각형은 변이 4개! 한 변 = 둘레÷4 = '+p+'÷4 = '+ans+'cm.', 'A square has 4 equal sides: side = perimeter÷4 = '+p+'÷4 = '+ans+'cm.'); return R([WT('둘레가 '+p+'cm인 정사각형의 한 변','A square has perimeter '+p+'cm. Its side')],ans,[s,p],why,[X(p/2,'둘레를 ÷2만 했어요 (정사각형은 4개의 변이에요)','Divided the perimeter by 2 instead of 4'), X(p-4,'4를 나누지 않고 뺐어요','Subtracted 4 instead of dividing by 4'), X(ans+1,'한 변을 하나 더 센 것 같아요','Off by 1')]); }
       if(form===4){ a=ri(11,19); b=ri(3,9); ans=a*b; why=W('직사각형 넓이 = 가로×세로 = '+a+'×'+b+' = '+ans+'cm². (둘레 '+2*(a+b)+'cm와 구별!)', 'Area = width×height = '+a+'×'+b+' = '+ans+'cm² (not the perimeter '+2*(a+b)+'cm!).'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm인 직사각형의 넓이','Area of a '+a+'cm by '+b+'cm rectangle')],ans,[a,b],why,[X(2*(a+b),'넓이를 구해야 하는데 둘레 공식((가로+세로)×2)을 썼어요','Used the perimeter formula instead of area'), X(a+b,'가로+세로만 더했어요 (곱해야 해요)','Added width+height instead of multiplying'), X(ans+a,'가로를 하나 더 곱한 것 같아요','Multiplied by width too many')]); }
@@ -3565,11 +3684,11 @@ var PG=(function(){
       if(form===5){ a=ri(30,80); b=ri(30,80); if(a+b>165){ a=60; b=60; } ans=180-a-b; if(ans<10){ a=50; b=60; ans=70; } why=W('삼각형 세 각의 합 = 180° → 180−'+a+'−'+b+' = '+ans+'°.', 'Angles of a triangle add to 180° → 180−'+a+'−'+b+' = '+ans+'°.'); return R([WT('두 각이 '+a+'°, '+b+'°인 삼각형의 나머지 각','A triangle has angles '+a+'° and '+b+'°. The third angle')],ans,[a,b],why,[X(a+b,'180°에서 빼지 않고 두 각을 더했어요','Added the two angles instead of subtracting from 180°'), X(180-a,'한 각만 뺐어요 (나머지 한 각도 빼야 해요)','Subtracted only one angle'), X(ans+10,'십의 자리를 하나 더했어요','Added one ten by mistake')]); }
       k=ri(2,9); c=ri(2,9)*100; ans=k*1000+c;
       why=W('1L는 1000mL! '+k+'L = '+k*1000+'mL, +'+c+'mL = '+ans+'mL.', '1L = 1000mL: '+k+'L = '+k*1000+'mL, plus '+c+'mL = '+ans+'mL.');
-      return R([WT(k+'L '+c+'mL는 몇 mL',''+k+'L '+c+'mL = how many mL')],ans,[k,c],why,[X(k*100+c,'1L=1000mL인데 ×100으로 계산했어요','Used ×100 instead of ×1000 for L→mL'), X(k*1000,'mL를 더하지 않고 L만 바꿨어요','Converted the litres but forgot the mL'), X(ans+1000,'L를 하나 더 더했어요','Added one litre too many')]);
+      return R([WT(k+'L '+c+'mL는 몇 mL',''+k+'L '+c+'mL = how many mL')],ans,[k,c],why,[X(k*100+c,'1L=1000mL인데 ×100으로 계산했어요','Used ×100 instead of ×1000 for L→mL'), X(k*1000,'mL를 더하지 않고 L만 바꿨어요','Converted the litres but forgot the mL'), X(ans+1000,'1L를 하나 더 더했어요','Added one litre too many')]);
     }
     /* 도전(4): 정육면체·직육면체 겉넓이/부피 · 원(원주율 3.14) · 다각형 내각의 합 */
     form=ri(1,6);
-    if(form===1){ s=ri(3,9); ans=6*s*s; why=W('정육면체 겉넓이 = 한 면×6 = ('+s+'×'+s+')×6 = '+ans+'cm². (부피 '+s+'×'+s+'×'+s+'와 구별!)', 'Surface area of a cube = one face × 6 = ('+s+'×'+s+')×6 = '+ans+'cm² (not the volume '+s+'×'+s+'×'+s+').'); return R([WT('한 모서리 '+s+'cm인 정육면체의 겉넓이','Surface area of a cube, edge '+s+'cm')],ans,[s],why,[X(s*s*s,'겉넓이를 구해야 하는데 부피 공식(한 모서리³)을 썼어요','Used the volume formula instead of surface area'), X(s*s*4,'6면 중 4면만 더했어요','Added only 4 of the 6 faces'), X(s*s,'한 면의 넓이만 구했어요 (6면을 더해야 해요)','Found only one face (multiply by 6)')]); }
+    if(form===1){ s=ri(3,9); ans=6*s*s; why=W('정육면체 겉넓이 = 한 면×6 = ('+s+'×'+s+')×6 = '+ans+'cm². (부피 '+JB(s*s*s,'와')+' 구별!)', 'Surface area of a cube = one face × 6 = ('+s+'×'+s+')×6 = '+ans+'cm² (not the volume '+s+'×'+s+'×'+s+').'); return R([WT('한 모서리 '+s+'cm인 정육면체의 겉넓이','Surface area of a cube, edge '+s+'cm')],ans,[s],why,[X(s*s*s,'겉넓이를 구해야 하는데 부피 공식(한 모서리³)을 썼어요','Used the volume formula instead of surface area'), X(s*s*4,'6면 중 4면만 더했어요','Added only 4 of the 6 faces'), X(s*s,'한 면의 넓이만 구했어요 (6면을 더해야 해요)','Found only one face (multiply by 6)')]); }
     if(form===2){ a=ri(3,7); b=ri(3,7); c=ri(3,7); sa=2*(a*b+b*c+c*a); ans=sa; why=W('직육면체 겉넓이 = 2×(가로×세로+세로×높이+높이×가로) = 2×('+a*b+'+'+b*c+'+'+c*a+') = '+ans+'cm².', 'Surface area of a cuboid = 2×(ab+bc+ca) = 2×('+a*b+'+'+b*c+'+'+c*a+') = '+ans+'cm².'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm, 높이 '+c+'cm인 직육면체의 겉넓이','Cuboid '+a+'×'+b+'×'+c+'cm: surface area')],ans,[a,b,c],why,[X(a*b*c,'겉넓이를 구해야 하는데 부피 공식을 썼어요','Used the volume formula instead of surface area'), X(ans/2,'2를 곱하지 않았어요 (같은 면이 한 쌍씩 있어요)','Forgot to double the faces'), X(ans+2,'한 면을 하나 더 더했어요','Added one face too many')]); }
     if(form===3){ a=ri(3,7); b=ri(3,7); c=ri(3,7); ans=a*b*c; why=W('직육면체 부피 = 가로×세로×높이 = '+a+'×'+b+'×'+c+' = '+ans+'cm³. (겉넓이 '+2*(a*b+b*c+c*a)+'cm²와 구별!)', 'Volume of a cuboid = length×width×height = '+a+'×'+b+'×'+c+' = '+ans+'cm³ (not the surface area '+2*(a*b+b*c+c*a)+'cm²!).'); return R([WT('가로 '+a+'cm, 세로 '+b+'cm, 높이 '+c+'cm인 직육면체의 부피','Cuboid '+a+'×'+b+'×'+c+'cm: volume')],ans,[a,b,c],why,[X(2*(a*b+b*c+c*a),'부피를 구해야 하는데 겉넓이 공식을 썼어요','Used the surface-area formula instead of volume'), X(a*b+c,'높이를 곱하지 않고 더했어요','Added the height instead of multiplying'), X(ans+a,'가로를 하나 더 곱한 것 같아요','Multiplied by length too many')]); }
     if(form===4){ s=ri(2,9); k=2*s; ans=314*k; why=W('원 둘레 = 지름×3.14 = '+k+'×3.14 = '+fmtDec(ans,100)+'cm. (지름은 반지름 '+s+'의 2배!)', 'Circumference = diameter×3.14 = '+k+'×3.14 = '+fmtDec(ans,100)+'cm (diameter = 2×radius '+s+'!).'); return RD([WT('원주율 3.14, 지름 '+k+'cm인 원의 둘레','π = 3.14. Circumference of a circle with diameter '+k+'cm')],ans,100,[k],why,[X(314*s/100,'지름 대신 반지름으로 곱했어요 (지름×3.14)', 'Multiplied the radius instead of the diameter'), X(314*s*s/100,'원의 넓이 공식(반지름×반지름×3.14)을 썼어요','Used the circle area formula instead of circumference'), X(fmtDecNum(ans,10),'소수점을 한 자리 잘못 옮겼어요','Moved the decimal point one place too far')]); }
@@ -3604,7 +3723,7 @@ var PG=(function(){
       var pairs=[[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[4,5,80],[1,10,10],[3,10,30],[7,10,70],[9,10,90],[1,20,5],[3,20,15],[7,20,35],[1,25,4],[3,25,12]];
       var pr=pick(pairs); a=pr[0]; b=pr[1]; ans=pr[2];
       why=W('비율 = '+a+'÷'+b+'='+fmtDec(a*100/b,100)+' → ×100 = '+ans+'%.', 'Ratio '+a+'÷'+b+' = '+fmtDec(a*100/b,100)+' → ×100 = '+ans+'%.');
-      o=R([WT('비 '+a+':'+b+'를 백분율(%)로','Ratio '+a+':'+b+' as a percent')],ans,[a,b],why,[X(100-ans,'100%에서 뺀 반대쪽을 구했어요 (구하려는 것은 '+ans+'%)','Found the complement (100−answer) instead of the percent asked'), X(a+b,'두 항을 그냥 더했어요','Added the two terms'), X(Math.round(b/a*100*10)/10,'비의 순서를 바꿔 계산했어요','Swapped the order of the ratio')]); o.rt='pct'; return o;
+      o=R([WT('비 '+a+':'+JB(b,'을')+' 백분율(%)로','Ratio '+a+':'+b+' as a percent')],ans,[a,b],why,[X(100-ans,'100%에서 뺀 반대쪽을 구했어요 (구하려는 것은 '+ans+'%)','Found the complement (100−answer) instead of the percent asked'), X(a+b,'두 항을 그냥 더했어요','Added the two terms'), X(Math.round(b/a*100*10)/10,'비의 순서를 바꿔 계산했어요','Swapped the order of the ratio')]); o.rt='pct'; return o;
     }
     if(lv===3){
       form=ri(1,3);
@@ -3612,7 +3731,7 @@ var PG=(function(){
         a=ri(2,9)*10; pct=pick([10,20,25,30,40,50,60,70,75,80,90]);
         while(a*pct%100!==0) pct=pick([10,20,25,50]);
         ans=a*pct/100;
-        why=W(a+'의 '+pct+'% = '+a+'×'+pct+'÷100 = '+ans+'. (10%가 '+(a/10)+'이니 '+pct+'%는 그만큼)', pct+'% of '+a+' = '+a+'×'+pct+'÷100 = '+ans+'.');
+        why=W(a+'의 '+pct+'% = '+a+'×'+pct+'÷100 = '+ans+'. (10%가 '+JB(a/10,'이')+'니 '+pct+'%는 그 '+(pct/10)+'배)', pct+'% of '+a+' = '+a+'×'+pct+'÷100 = '+ans+'.');
         o=R([T(a),O('×'),T(pct),O('%')],ans,[a,pct],why,[X(a*pct,'÷100을 빠뜨렸어요 (100배 큰 수)','Forgot ÷100 (answer is 100 times too big)'), X(a-ans,'기준량에서 뺀 수를 썼어요','Wrote the amount left instead of the part'), X(ans+1,'마지막 계산에서 1만큼 실수했어요','Off by 1 at the last step')]); o.rt='pct'; return o;
       }
       if(form===2){
@@ -3632,7 +3751,7 @@ var PG=(function(){
       do{ a=ri(2,4); b=ri(4,7); }while(b===a);
       t=(a+b)*ri(300,900); ans=t*Math.max(a,b)/(a+b);
       why=W('전체를 '+(a+b)+'칸으로 나눠 한 칸 '+t+'÷'+(a+b)+'='+(t/(a+b))+' → 큰 몫 '+Math.max(a,b)+'칸 = '+ans+'.', 'Split '+t+' into '+(a+b)+' parts: bigger share '+Math.max(a,b)+' parts = '+ans+'.');
-      o=R([WT(t+'원을 '+a+':'+b+'로 나눈 큰 몫','Share '+t+' won in the ratio '+a+':'+b+'. Larger share')],ans,[t,a,b],why,[X(t*Math.min(a,b)/(a+b),'작은 몫을 구했어요 (큰 몫을 물었어요)','Found the smaller share instead of the larger'), X(t/(a+b),'한 칸(1) 값만 구했어요','Found only one part'), X(t,'전체를 그대로 썼어요','Wrote the whole amount')]); o.rt='share'; return o;
+      o=R([WT(t+'원을 '+a+':'+JB(b,'으로')+' 나눈 큰 몫','Share '+t+' won in the ratio '+a+':'+b+'. Larger share')],ans,[t,a,b],why,[X(t*Math.min(a,b)/(a+b),'작은 몫을 구했어요 (큰 몫을 물었어요)','Found the smaller share instead of the larger'), X(t/(a+b),'한 칸(1) 값만 구했어요','Found only one part'), X(t,'전체를 그대로 썼어요','Wrote the whole amount')]); o.rt='share'; return o;
     }
     if(form===2){
       price=ri(20,60)*100; pct=pick([10,20,25,30,50]); ans=price*(100+pct)/100;
@@ -3655,45 +3774,45 @@ var PG=(function(){
     var x,a,b,c,d,q,form;
     if(lv===1){
       form=ri(1,4);
-      if(form===1){ a=ri(2,9); x=ri(2,9); b=a+x; return R([O('□'),O('+'),T(a),O('='),T(b)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (덧셈의 반대는 뺄셈).', '□ = '+b+'−'+a+' = '+x+' (subtract to undo adding).'), [X(b+a,'더했어요 (덧셈의 반대는 뺄셈)','Added instead of subtracting (the inverse of + is −)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1>0?x-1:x+2,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]); }
-      if(form===2){ a=ri(2,9); x=ri(2,9); b=a+x; return R([T(a),O('+'),O('□'),O('='),T(b)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (덧셈의 반대는 뺄셈).', '□ = '+b+'−'+a+' = '+x+'.'), [X(b+a,'더했어요 (덧셈의 반대는 뺄셈)','Added instead of subtracting (the inverse of + is −)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(a,'주어진 수를 그대로 썼어요','Used a given number as □')]); }
-      if(form===3){ b=ri(5,15); a=ri(1,b-1); x=b-a; return R([T(b),O('−'),O('□'),O('='),T(a)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (□는 처음 수에서 결과를 뺀 수).', '□ = '+b+'−'+a+' = '+x+' (subtract the result from the start).'), [X(b+a,'더했어요 (□+'+a+'='+b+')','Added instead of subtracting (□+'+a+'='+b+')'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(a,'주어진 수를 그대로 썼어요','Used a given number as □')]); }
+      if(form===1){ a=ri(2,9); x=ri(2,9); b=a+x; return R([O('□'),O('+'),T(a),O('='),T(b)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (덧셈의 반대는 뺄셈).', '□ = '+b+'−'+a+' = '+x+' (subtract to undo adding).'), [X(b+a,'빼야 할 것을 더했어요 (덧셈의 반대는 뺄셈)','Added instead of subtracting (the inverse of + is −)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1>0?x-1:x+2,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]); }
+      if(form===2){ a=ri(2,9); x=ri(2,9); b=a+x; return R([T(a),O('+'),O('□'),O('='),T(b)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (덧셈의 반대는 뺄셈).', '□ = '+b+'−'+a+' = '+x+'.'), [X(b+a,'빼야 할 것을 더했어요 (덧셈의 반대는 뺄셈)','Added instead of subtracting (the inverse of + is −)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(a,'주어진 수를 그대로 썼어요','Used a given number as □')]); }
+      if(form===3){ b=ri(5,15); a=ri(1,b-1); x=b-a; return R([T(b),O('−'),O('□'),O('='),T(a)],x,[a,b], W('□ = '+b+'−'+a+' = '+x+' (□는 처음 수에서 결과를 뺀 수).', '□ = '+b+'−'+a+' = '+x+' (subtract the result from the start).'), [X(b+a,'빼야 할 것을 더했어요 (□+'+a+'='+b+')','Added instead of subtracting (□+'+a+'='+b+')'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(a,'주어진 수를 그대로 썼어요','Used a given number as □')]); }
       x=ri(3,12); a=ri(1,5); b=x-a; if(b<1){ b=1; x=a+1; }
-      return R([O('□'),O('−'),T(a),O('='),T(b)],x,[a,b], W('□ = '+b+'+'+a+' = '+x+' (뺄셈의 반대는 덧셈).', '□ = '+b+'+'+a+' = '+x+' (add to undo subtracting).'), [X(Math.abs(b-a)||b+1,'뺐어요 (뺄셈의 반대는 덧셈)','Subtracted instead of adding (the inverse of − is +)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
+      return R([O('□'),O('−'),T(a),O('='),T(b)],x,[a,b], W('□ = '+b+'+'+a+' = '+x+' (뺄셈의 반대는 덧셈).', '□ = '+b+'+'+a+' = '+x+' (add to undo subtracting).'), [X(Math.abs(b-a)||b+1,'더해야 할 것을 뺐어요 (뺄셈의 반대는 덧셈)','Subtracted instead of adding (the inverse of − is +)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
     }
     if(lv===2){
       form=ri(1,3);
-      if(form===1){ a=ri(2,9); q=ri(2,9); b=a*q; return R([O('□'),O('×'),T(a),O('='),T(b)],q,[a,b], W('□ = '+b+'÷'+a+' = '+q+' (곱셈의 반대는 나눗셈).', '□ = '+b+'÷'+a+' = '+q+' (divide to undo multiplying).'), [X(b*a,'곱했어요 (곱셈의 반대는 나눗셈)','Multiplied instead of dividing (the inverse of × is ÷)'), X(b+a,'나눠야 할 것을 더했어요','Added instead of dividing'), X(q+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]); }
-      if(form===2){ a=ri(2,9); q=ri(2,9); b=a*q; return R([T(b),O('÷'),O('□'),O('='),T(a)],q,[a,b], W('□ = '+b+'÷'+a+' = '+q+' (나눗셈의 반대는 곱셈).', '□ = '+b+'÷'+a+' = '+q+' (multiply to undo dividing).'), [X(b*a,'곱했어요 (나눗셈의 반대는 곱셈)','Multiplied instead of dividing'), X(b+a,'곱해야 할 것을 더했어요','Added instead of multiplying'), X(b-a>0?b-a:q+2,'곱해야 할 것을 뺐어요 (나눗셈의 반대는 곱셈)','Subtracted instead of multiplying')]); }
+      if(form===1){ a=ri(2,9); q=ri(2,9); b=a*q; return R([O('□'),O('×'),T(a),O('='),T(b)],q,[a,b], W('□ = '+b+'÷'+a+' = '+q+' (곱셈의 반대는 나눗셈).', '□ = '+b+'÷'+a+' = '+q+' (divide to undo multiplying).'), [X(b*a,'나눠야 할 것을 곱했어요 (곱셈의 반대는 나눗셈)','Multiplied instead of dividing (the inverse of × is ÷)'), X(b+a,'나눠야 할 것을 더했어요','Added instead of dividing'), X(q+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]); }
+      if(form===2){ a=ri(2,9); q=ri(2,9); b=a*q; return R([T(b),O('÷'),O('□'),O('='),T(a)],q,[a,b], W('□ = '+b+'÷'+a+' = '+q+' (나눗셈의 반대는 곱셈).', '□ = '+b+'÷'+a+' = '+q+' (multiply to undo dividing).'), [X(b*a,'나눠야 할 것을 곱했어요 (나눗셈의 반대는 곱셈)','Multiplied instead of dividing'), X(b+a,'곱해야 할 것을 더했어요','Added instead of multiplying'), (b-a>0?X(b-a,'곱해야 할 것을 뺐어요 (나눗셈의 반대는 곱셈)','Subtracted instead of multiplying'):X(q+2,'□의 값을 두 칸 옆으로 봤어요','Off by two — check backwards'))]); }
       a=ri(2,9); q=ri(2,9); x=a*q;
-      return R([O('□'),O('÷'),T(a),O('='),T(q)],x,[a,q], W('□ = '+q+'×'+a+' = '+x+' (나눗셈의 반대는 곱셈).', '□ = '+q+'×'+a+' = '+x+' (multiply to undo dividing).'), [X(q+a,'곱해야 할 것을 더했어요 (나눗셈의 반대는 곱셈)','Added instead of multiplying'), X(q-a>0?q-a:x+1,'곱해야 할 것을 뺐어요','Subtracted instead of multiplying'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+      return R([O('□'),O('÷'),T(a),O('='),T(q)],x,[a,q], W('□ = '+q+'×'+a+' = '+x+' (나눗셈의 반대는 곱셈).', '□ = '+q+'×'+a+' = '+x+' (multiply to undo dividing).'), [X(q+a,'곱해야 할 것을 더했어요 (나눗셈의 반대는 곱셈)','Added instead of multiplying'), (q-a>0?X(q-a,'곱해야 할 것을 뺐어요','Subtracted instead of multiplying'):X(x+2,'□의 값을 두 칸 옆으로 봤어요','Off by two — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
     }
     if(lv===3){
       form=ri(1,3);
       if(form===1){
         a=ri(2,9); x=ri(2,12); c=ri(2,15); d=a*x+c;
-        return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'빼야 할 '+c+'를 더했어요','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1>0?x-1:x+2,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
+        return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+JB(a,'을')+' 빠뜨렸어요','Forgot ÷'+a), ((d+c)%a===0?X((d+c)/a,'빼야 할 '+JB(c,'을')+' 더했어요','Added '+c+' instead of subtracting it'):X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), (x-1>0?X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards'):X(x+2,'□의 값을 두 칸 옆으로 봤어요','Off by two — check backwards'))]);
       }
       if(form===2){
         a=ri(2,9); x=ri(3,12); c=ri(2,15); d=a*x-c; if(d<1){ c=1; d=a*x-1; }
-        return R([T(a),O('×'),O('□'),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'+'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'더해야 할 '+c+'를 빼고 계산했어요','Subtracted '+c+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+        return R([T(a),O('×'),O('□'),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'+'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d+c,'÷'+JB(a,'을')+' 빠뜨렸어요','Forgot ÷'+a), ((d-c>0&&(d-c)%a===0)?X((d-c)/a,'더해야 할 '+JB(c,'을')+' 빼고 계산했어요','Subtracted '+c+' instead of adding it'):X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
       }
       x=ri(3,15); a=ri(2,10); b=ri(2,6); d=(x+a)*b;
-      return R([O('('),O('□'),O('+'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x+a)+', '+(x+a)+'−'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x+a)+', then −'+a+'='+x+'.'), [X(d/b,'괄호 안 '+a+'를 빼지 않았어요','Forgot to subtract '+a+' from the bracket'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
+      return R([O('('),O('□'),O('+'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x+a)+', '+(x+a)+'−'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x+a)+', then −'+a+'='+x+'.'), [X(d/b,'괄호 안 '+JB(a,'을')+' 빼지 않았어요','Forgot to subtract '+a+' from the bracket'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards'), X(x-1,'□의 값을 하나 덜 셌어요','Off by 1 — check backwards')]);
     }
     /* 도전(4): 두 단계 · 괄호 · 나눗셈이 섞인 방정식 */
     form=ri(1,3);
     if(form===1){
       a=ri(3,9); x=ri(11,30); c=ri(10,40); d=a*x+c;
-      return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X((d+c)%a===0?(d+c)/a:x+1,'빼야 할 '+c+'를 더했어요','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+      return R([T(a),O('×'),O('□'),O('+'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'−'+c+'='+(a*x)+', '+a+'×□='+(a*x)+' → '+a*x+'÷'+a+'='+x+'.', 'First '+d+'−'+c+'='+(a*x)+', then ÷'+a+'='+x+'.'), [X(d-c,'÷'+JB(a,'을')+' 빠뜨렸어요','Forgot ÷'+a), ((d+c)%a===0?X((d+c)/a,'빼야 할 '+JB(c,'을')+' 더했어요','Added '+c+' instead of subtracting it'):X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
     }
     if(form===2){
       a=ri(3,12); x=ri(5,20); if(x<=a) x=a+ri(2,8); b=ri(3,9); d=(x-a)*b;
-      return R([O('('),O('□'),O('−'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x-a)+', '+(x-a)+'+'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x-a)+', then +'+a+'='+x+'.'), [X(d/b,'괄호 안 '+a+'를 더하지 않았어요','Forgot to add '+a+' to the bracket'), X(d/b>a?d/b-a:d/b+1,'더해야 할 '+a+'를 빼고 계산했어요','Subtracted '+a+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+      return R([O('('),O('□'),O('−'),T(a),O(')'),O('×'),T(b),O('='),T(d)],x,[a,b,d], W('괄호를 한 덩어리로: '+d+'÷'+b+'='+(x-a)+', '+(x-a)+'+'+a+'='+x+'.', 'Treat brackets as one: '+d+'÷'+b+'='+(x-a)+', then +'+a+'='+x+'.'), [X(d/b,'괄호 안 '+JB(a,'을')+' 더하지 않았어요','Forgot to add '+a+' to the bracket'), (d/b>a?X(d/b-a,'더해야 할 '+JB(a,'을')+' 빼고 계산했어요','Subtracted '+a+' instead of adding it'):X(d/b+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
     }
     a=pick([2,3,4,5]); x=a*ri(3,10); c=ri(2,9); b=x/a-c; if(b<1){ a=2; x=12; c=2; b=4; }
     d=b;
-    return R([O('□'),O('÷'),T(a),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(x/a)+', '+(x/a)+'×'+a+'='+x+'.', 'First '+d+'+'+c+'='+(x/a)+', then ×'+a+'='+x+'.'), [X(d+c,'×'+a+'를 빠뜨렸어요','Forgot ×'+a), X(d*a+c,'빼야 할 '+c+'를 더했어요 (□÷'+a+'='+(d+c)+'일 때)','Added '+c+' instead of subtracting it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+    return R([O('□'),O('÷'),T(a),O('−'),T(c),O('='),T(d)],x,[a,c,d], W('먼저 '+d+'+'+c+'='+(x/a)+', '+(x/a)+'×'+a+'='+x+'.', 'First '+d+'+'+c+'='+(x/a)+', then ×'+a+'='+x+'.'), [X(d+c,'×'+JB(a,'을')+' 빠뜨렸어요','Forgot ×'+a), X(d*a+c,'×'+JB(a,'을')+' 먼저 하고 '+JB(c,'을')+' 더했어요 (순서 실수)','Multiplied by '+a+' first and then added '+c+' (wrong order)'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
   }
 
   /* ---------- 생활 응용(문장제) ---------- */
@@ -3709,8 +3828,8 @@ var PG=(function(){
     }
     if(lv===2){
       form=ri(1,4);
-      if(form===1){ a=ri(3,9); b=ri(3,8); c=ri(1,9); ans=a*b-c; why=W('한 상자 '+a+'개×'+b+'상자='+(a*b)+'개, '+c+'개 먹으면 '+(a*b)+'−'+c+'='+ans+'개.', a+'×'+b+'='+(a*b)+', minus '+c+' = '+ans+'.'); return R([WT('한 상자 '+a+'개씩 '+b+'상자, '+c+'개 먹으면 남은 수',''+a+' per box × '+b+' boxes, eat '+c+'. Left')],ans,[a,b,c],why,[X(a*b,'먹은 것을 빼지 않았어요','Forgot to subtract what was eaten'), X(a*b+c,'뺄 것을 더했어요','Added instead of subtracting'), X(a+b-c>0?a+b-c:ans+1,'곱하지 않고 더했어요','Added instead of multiplying')]); }
-      if(form===2){ p=ri(3,9)*100; a=ri(2,5); e2=ri(1,9)*100; ans=p*a+e2; why=W(p+'원짜리 '+a+'개 = '+(p*a)+'원, '+e2+'원 더해 '+ans+'원.', p+'×'+a+'='+(p*a)+' + '+e2+' = '+ans+' won.'); return R([WT(p+'원짜리 '+a+'개와 '+e2+'원, 모두 얼마',''+a+' items at '+p+' won plus '+e2+' won. Total')],ans,[p,a,e2],why,[X(p*a,'추가된 '+e2+'원을 더하지 않았어요','Forgot to add '+e2+' won'), X(p*a-e2>0?p*a-e2:ans+100,'빼기로 계산했어요','Subtracted instead of adding'), X(p+e2,'개수를 곱하지 않았어요','Forgot to multiply by '+a)]); }
+      if(form===1){ a=ri(3,9); b=ri(3,8); c=ri(1,9); ans=a*b-c; why=W('한 상자 '+a+'개×'+b+'상자='+(a*b)+'개, '+c+'개 먹으면 '+(a*b)+'−'+c+'='+ans+'개.', a+'×'+b+'='+(a*b)+', minus '+c+' = '+ans+'.'); return R([WT('한 상자 '+a+'개씩 '+b+'상자, '+c+'개 먹으면 남은 수',''+a+' per box × '+b+' boxes, eat '+c+'. Left')],ans,[a,b,c],why,[X(a*b,'먹은 것을 빼지 않았어요','Forgot to subtract what was eaten'), X(a*b+c,'뺄 것을 더했어요','Added instead of subtracting'), (a+b-c>0?X(a+b-c,'곱하지 않고 더했어요','Added instead of multiplying'):X(ans+1,'하나를 더 셌어요','Counted one too many'))]); }
+      if(form===2){ p=ri(3,9)*100; a=ri(2,5); e2=ri(1,9)*100; ans=p*a+e2; why=W(p+'원짜리 '+a+'개 = '+(p*a)+'원, '+e2+'원 더해 '+ans+'원.', p+'×'+a+'='+(p*a)+' + '+e2+' = '+ans+' won.'); return R([WT(p+'원짜리 '+a+'개와 '+e2+'원, 모두 얼마',''+a+' items at '+p+' won plus '+e2+' won. Total')],ans,[p,a,e2],why,[X(p*a,'추가된 '+e2+'원을 더하지 않았어요','Forgot to add '+e2+' won'), (p*a-e2>0?X(p*a-e2,'빼기로 계산했어요','Subtracted instead of adding'):X(ans+100,'100원을 더 세었어요','Counted one 100 won too many')), X(p+e2,'개수를 곱하지 않았어요','Forgot to multiply by '+a)]); }
       if(form===3){ b=ri(3,8); a=ri(3,9); total=a*b; ans=a; why=W(total+'명을 '+b+'명씩 묶으면 '+total+'÷'+b+'='+ans+'모둠.', total+'÷'+b+'='+ans+' groups.'); return R([WT(total+'명이 '+b+'명씩 한 모둠이면 모두 몇 모둠',''+total+' students in groups of '+b+'. How many groups')],ans,[a,b,total],why,[X(total-b,'나누지 않고 뺐어요','Subtracted instead of dividing'), X(ans+1,'모둠을 하나 더 셌어요','One group too many'), X(ans-1>0?ans-1:ans+2,'모둠을 하나 덜 셌어요','One group too few')]); }
       a=ri(3,9); b=ri(3,9); if(a===b) b=a+1; ans=Math.abs(a-b); why=W('귤 '+b+'개 − 사과 '+a+'개 = '+ans+'개 더 많아요.', b+'−'+a+'='+ans+' more.');
       return R([WT('사과 '+a+'개, 귤 '+b+'개, 귤이 몇 개 더 많은가',''+a+' apples and '+b+' oranges. How many more oranges')],ans,[a,b],why,[X(a+b,'더했어요 (더 많은 수는 빼기)','Added instead of subtracting'), X(a,'사과 수를 그대로 썼어요','Wrote the number of apples'), X(ans+1,'하나를 더 셌어요','Counted one too many')]);
@@ -3719,7 +3838,7 @@ var PG=(function(){
       form=ri(1,5);
       if(form===1){ p=ri(2,9)*1000; d=pick([10,20,25,30,40,50]); ans=p*(100-d)/100; why=W('할인가 = 정가×(100−'+d+')% = '+p+'×'+(100-d)+'% = '+ans+'원.', p+'×(100−'+d+')% = '+ans+' won.'); return R([WT('정가 '+p+'원에서 '+d+'% 할인하면 얼마','Price '+p+' won, '+d+'% off. Sale price')],ans,[p,d],why,[X(p*d/100,'할인액만 구했어요 (할인 후 가격을 물었어요)','Wrote the discount amount instead of the sale price'), X(p,'할인 전 가격 그대로','Used the price before the discount'), X(p*(100+d)/100,'할인 대신 더했어요','Added the percent instead of subtracting')]); }
       if(form===2){ s=ri(40,90); m=ri(3,8); ans=s*m; why=W('1분에 '+s+'m씩 '+m+'분 → '+s+'×'+m+'='+ans+'m.', s+'m per minute × '+m+' minutes = '+ans+'m.'); return R([WT('1분에 '+s+'m씩 '+m+'분 동안 가는 거리(m)','Goes '+s+'m per minute for '+m+' minutes. Distance in m')],ans,[s,m],why,[X(s+m,'곱하지 않고 더했어요','Added instead of multiplying'), X(ans+s,'1분을 더 갔어요','Went one minute too many'), X(ans-s>0?ans-s:ans+s,'1분을 덜 갔어요','Went one minute too few')]); }
-      if(form===3){ a=ri(3,8); units=ri(1,9)*100; price=a*units; b=ri(3,9); ans=price/a*b; why=W('1개 값 = '+price+'÷'+a+'='+units+'원 → ×'+b+' = '+ans+'원.', 'Each costs '+price+'÷'+a+'='+units+', ×'+b+'='+ans+' won.'); return R([WT(a+'개에 '+price+'원인 과자 '+b+'개의 가격',''+a+' snacks cost '+price+' won. Price of '+b+' snacks')],ans,[a,price,b],why,[X(price,'전체 값('+a+'개)을 그대로 썼어요','Used the whole price of '+a+' snacks'), X(units,'1개 값에서 멈췄어요','Stopped at the price of one'), X(price*b,'a개 값에 '+b+'를 곱했어요 (÷'+a+'를 빠뜨림)','Multiplied the '+a+'-snack price by '+b+' without dividing by '+a)]); }
+      if(form===3){ a=ri(3,8); units=ri(1,9)*100; price=a*units; b=ri(3,9); ans=price/a*b; why=W('1개 값 = '+price+'÷'+a+'='+units+'원 → ×'+b+' = '+ans+'원.', 'Each costs '+price+'÷'+a+'='+units+', ×'+b+'='+ans+' won.'); return R([WT(a+'개에 '+price+'원인 과자 '+b+'개의 가격',''+a+' snacks cost '+price+' won. Price of '+b+' snacks')],ans,[a,price,b],why,[X(price,'전체 값('+a+'개)을 그대로 썼어요','Used the whole price of '+a+' snacks'), X(units,'1개 값에서 멈췄어요','Stopped at the price of one'), X(price*b, a+'개 값에 '+JB(b,'을')+' 곱했어요 (÷'+JB(a,'을')+' 빠뜨림)','Multiplied the '+a+'-snack price by '+b+' without dividing by '+a)]); }
       if(form===4){ total=ri(30,120); c=ri(10,total-5); ans=total-c; why=W('남은 쪽 = 전체 − 읽은 쪽 = '+total+'−'+c+'='+ans+'쪽.', total+'−'+c+'='+ans+' pages left.'); return R([WT('전체 '+total+'쪽 중 '+c+'쪽 읽으면 남은 쪽','Read '+c+' of '+total+' pages. Pages left')],ans,[total,c],why,[X(total+c,'더했어요 (남은 쪽은 빼기)','Added instead of subtracting'), X(c,'읽은 쪽을 그대로 썼어요','Wrote the number read'), X(ans+1,'하나를 더 셌어요','Counted one too many')]); }
       a=ri(2,5); c=ri(3,9); total=a*c; ans=c; why=W('리본을 '+a+'cm씩 자르면 '+total+'÷'+a+'='+ans+'조각.', total+'÷'+a+'='+ans+' pieces.');
       return R([WT('길이 '+total+'cm 리본을 '+a+'cm씩 자르면 몇 조각','Cut a '+total+'cm ribbon into '+a+'cm pieces. How many pieces')],ans,[a,c,total],why,[X(total-a,'나누지 않고 뺐어요','Subtracted instead of dividing'), X(ans+1,'조각을 하나 더 셌어요','One piece too many'), X(ans-1>0?ans-1:ans+2,'조각을 하나 덜 셌어요','One piece too few')]);
@@ -3748,7 +3867,7 @@ var PG=(function(){
     }
     a=ri(2,5); x=ri(4,12); c=ri(3,15); d=a*x-c; if(d<1){ a=2; x=6; c=3; d=9; }
     why=W('거꾸로: '+d+'+'+c+'='+(a*x)+', '+(a*x)+'÷'+a+'='+x+'.', 'Work backwards: '+d+'+'+c+'='+(a*x)+', ÷'+a+'='+x+'.');
-    return R([WT('어떤 수의 '+a+'배에서 '+c+'를 빼니 '+d+', 어떤 수는','A number × '+a+' minus '+c+' equals '+d+'. What is the number')],x,[a,c,d],why,[X(d+c,'÷'+a+'를 빠뜨렸어요','Forgot ÷'+a), X(d-c>0&&(d-c)%a===0?(d-c)/a:x+1,'더해야 할 '+c+'를 빼고 계산했어요','Subtracted '+c+' instead of adding it'), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
+    return R([WT('어떤 수의 '+a+'배에서 '+JB(c,'을')+' 빼니 '+d+', 어떤 수는','A number × '+a+' minus '+c+' equals '+d+'. What is the number')],x,[a,c,d],why,[X(d+c,'÷'+JB(a,'을')+' 빠뜨렸어요','Forgot ÷'+a), ((d-c>0&&(d-c)%a===0)?X((d-c)/a,'더해야 할 '+JB(c,'을')+' 빼고 계산했어요','Subtracted '+c+' instead of adding it'):X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')), X(x+1,'□의 값을 하나 더 셌어요','Off by 1 — check backwards')]);
   }
 
 
@@ -3986,6 +4105,8 @@ var PG=(function(){
       if(!isFinite(v)) return;
       if(isDec){
         if(D<=0) return;
+        /* v50: D자리 소수로 정확히 표현되는 값만 후보로 (예: 0.11의 ÷10=0.011 이 0.01로 반올림돼 라벨이 어긋나는 것 방지) */
+        if(Math.abs(v*D - Math.round(v*D)) > 1e-6) return;
         var n=Math.round(v*D);
         if(A>=0 && n<=0) return;
         if(Math.abs(n/D - A)<1e-9) return;
@@ -4022,12 +4143,12 @@ var PG=(function(){
     }
     /* v49: 생성기가 준 [원인 라벨] 오답 후보를 먼저 섞는다 */
     if(p.wrongs && p.wrongs.length){
-      var wx=p.wrongs.slice();
-      for(var wi=wx.length-1;wi>0;wi--){ var wj=ri(0,wi), wt=wx[wi]; wx[wi]=wx[wj]; wx[wj]=wt; }
-      for(i=0;i<wx.length;i++){
-        var wr=wx[i]; if(!wr || typeof wr!=='object' || !wr.ko) continue;
-        if(p.frac){ if(wr.n!=null && wr.d!=null) afd(wr.n, wr.d, wr.ko, wr.en); }
-        else if(typeof wr.v==='number') add(wr.v, 1, wr.ko, wr.en);
+      /* v50: 생성기 오답의 우선순위(앞이 대표 오개념)를 지키고, 같은 값이 두 번 오면 첫 라벨만 쓴다 */
+      var seenW=[];
+      for(i=0;i<p.wrongs.length;i++){
+        var wr=p.wrongs[i]; if(!wr || typeof wr!=='object' || !wr.ko) continue;
+        if(p.frac){ if(wr.n!=null && wr.d!=null){ var fk=wr.n+'/'+wr.d; if(seenW.indexOf(fk)>=0) continue; seenW.push(fk); afd(wr.n, wr.d, wr.ko, wr.en); } }
+        else if(typeof wr.v==='number'){ if(seenW.indexOf(wr.v)>=0) continue; seenW.push(wr.v); add(wr.v, 1, wr.ko, wr.en); }
       }
     }
     /* ---------- 덧셈 ---------- */
@@ -4184,11 +4305,16 @@ var PG=(function(){
         add(A-0.1,1,'소수 첫째 자리를 하나 더 뺐어요','Subtracted one tenth too many');
         add(A+1,1,'일의 자리를 하나 덜 뺐어요','Subtracted one too little in the ones place');
         add(A-1,1,'일의 자리를 하나 더 뺐어요','Subtracted one too many in the ones place');
-      } else {
-        add(A-0.1,1,'소수 첫째 자리끼리 맞추지 않고 하나 덜 더했어요','Added one tenth too few');
-        add(A+0.1,1,'소수 첫째 자리끼리 맞추지 않고 하나 더했어요','Added one tenth too many');
+      } else if(dOp==='+'){
+        add(A-0.1,1,'소수 첫째 자리를 하나 덜 더했어요','Added one tenth too few');
+        add(A+0.1,1,'소수 첫째 자리를 하나 더했어요','Added one tenth too many');
         add(A-1,1,'일의 자리를 하나 덜 더했어요','Added one too few in the ones place');
         add(A+1,1,'일의 자리를 하나 더했어요','Added one too many in the ones place');
+      } else {
+        add(A-0.1,1,'계산 결과가 0.1만큼 작아요 — 자리값을 다시 확인해요','Result is 0.1 too small — recheck place value');
+        add(A+0.1,1,'계산 결과가 0.1만큼 커요 — 자리값을 다시 확인해요','Result is 0.1 too big — recheck place value');
+        add(A-1,1,'일의 자리를 하나 덜 계산했어요','One too few in the ones place');
+        add(A+1,1,'일의 자리를 하나 더 계산했어요','One too many in the ones place');
       }
     }
     /* ---------- 수 규칙 ---------- */
@@ -4346,7 +4472,7 @@ var PG=(function(){
       if(closeEnough(P,A/10,1e-9)) return mis('소수점을 왼쪽으로 한 자리 옮겼어요 (÷10)','Moved the decimal point one place left (÷10)');
       if(closeEnough(P,A*100,1e-9)) return mis('소수점을 오른쪽으로 두 자리 더 옮겼어요 (×100)','Moved the decimal point two places too far right (×100)');
       if(closeEnough(P,A/100,1e-9)) return mis('소수점을 왼쪽으로 두 자리 옮겼어요 (÷100)','Moved the decimal point two places left (÷100)');
-      if(closeEnough(P,A+0.1,1e-9) || closeEnough(P,A-0.1,1e-9)) return mis('소수 첫째 자리끼리 맞추지 않고 하나 잘못했어요','Miscounted the tenths place by 1');
+      if(closeEnough(P,A+0.1,1e-9) || closeEnough(P,A-0.1,1e-9)) return mis('소수 첫째 자리를 하나 잘못 계산했어요','Miscounted the tenths place by 1');
       if(closeEnough(P,A+1,1e-9) || closeEnough(P,A-1,1e-9)) return mis('소수점 자리를 맞추지 않고 일의 자리를 하나 잘못했어요','Miscounted the ones place by 1');
       return mis('소수점 위치나 받아올림을 잘못했어요 — 자리값을 맞춰 다시 계산해 보세요','Misplaced the decimal point or missed a carry');
     }
@@ -5284,7 +5410,7 @@ var PRESET_ROWS=[
   ['사막 캐니언','🏜️','canyon','day',''],
   ['붉은 협곡 노을','🌄','canyon','sunset',''],
   ['별빛 사막','🌌','canyon','space',''],
-  ['모래바람 사막','💨','canyon','storm','dust'],
+  ['모래바람 사막','💨','canyon','storm','sandpuff'],
   ['새벽 사막','🌅','canyon','dawn',''],
   ['협곡의 무지개','🌈','canyon','gold','',{rainbow:1}],
   ['오로라 하이웨이','🌌','aurora','aurora',''],
@@ -9203,7 +9329,7 @@ function drawWeatherMode(mode,t,w){
       ctx.save(); ctx.translate(px4,py4); ctx.rotate(P2.r+t*2.2*P2.sp);
       ctx.fillRect(-sz4*0.6,-sz4*0.3,sz4*1.2,sz4*0.6); ctx.restore();
     }
-    else if(mode==='dust'){
+    else if(mode==='sandpuff'){
       var xx5=((P2.x + t*P2.sp*0.55)%1);
       var yy5=((P2.y + Math.sin(t*1.3+ph)*0.02)%1+1)%1;
       var px5=xx5*W, py5=yy5*H*0.86;
@@ -9322,7 +9448,7 @@ function drawTurbo(cx,by,w,t){
   }
   ctx.restore();
 }
-function drawJoltDust(cx,by,w,k,t){
+function drawJoltPuff(cx,by,w,k,t){
   ctx.save();
   ctx.globalCompositeOperation='lighter';
   for(var i=0;i<10;i++){
@@ -9431,7 +9557,7 @@ function drawPlayerCar(t){
     }
     ctx.restore();
   }
-  if(jolt>0) drawJoltDust(cx,by,w,jolt,t);
+  if(jolt>0) drawJoltPuff(cx,by,w,jolt,t);
   if(S.warpD>0) drawBoostFlame(cx,by,w,t);        /* 부스터 대시: 배기구 불꽃 */
   paintCar(ctx,cx,by,w,CFG.car,colorOf(CFG.color).hex,{ tilt:P.lean*0.170+wob*0.05+po.r*0.10, lean:P.lean, brake:P.brake, t:t });
 }
@@ -14663,7 +14789,7 @@ function drawTitleCarPass(g,W,H,t){
   g.globalAlpha=Math.min(1,Math.min(pr*7,(1-pr)*7));
   g.drawImage(spr,x-sw*0.5,sy,sw,sh);
   g.globalAlpha=1;
-  /* 타이어 먼지 */
+  /* 타이어 뒤 흙가루 */
   g.globalCompositeOperation='lighter';
   for(var d=0;d<7;d++){
     var dp=(pr*1.4+d*0.13)%1;
