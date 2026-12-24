@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>초등 공부방</title>
-<meta name="description" content="초등 공부방 v23 — 2022 개정 교육과정 초1~초6 전과목. 252단원(개념 카드 187 포함) 학년·학기·과목별 정복률 보드와 약점 단원 바로 연결, 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항, 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 약점 개념 바로 복습(틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기), 구몬식 1일 1장 드릴 A4 PDF(수학 71단원 + 전 과목 단원 문제은행)·오답 집중 복습지 PDF(오프라인 순수 JS, 핵심 개념·오답 핵심 팁 수록), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
+<meta name="description" content="초등 공부방 v24 — 2022 개정 교육과정 초1~초6 전과목. 252단원(개념 카드 187 포함) 학년·학기·과목별 정복률 보드와 약점 단원 바로 연결, 187단원 개념 한눈에 보기 그림 카드(도입·정리·실생활 예시)와 홈스쿨 활동 미션, 수학 71단원 개념 애니메이션, 과학 37장면 실험·관찰 애니메이션, 읽기 지문 86편, 비수학 문제은행 1만 문항(짧은 해설도 정답 한 문장 보강), 오개념 저격(1:1 오답 원인 진단 + 개념 다시 보기), 약점 개념 바로 복습(틀린 유형만 다시 풀기 + 관련 개념 그림 바로 열기), 구몬식 1일 1장 드릴 A4 PDF(수학 71단원 + 전 과목 단원 문제은행)·오답 집중 복습지 PDF(오프라인 순수 JS, 핵심 개념·오답 핵심 팁 수록), 패밀리 앱 연결 칩. 설치해서 오프라인에서도 공부해요.">
 <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2130,6 +2130,176 @@
   #quizConceptBtn{padding:8px 9px}
 }
 
+/* =========================================================
+   초등 공부방 v24 — 모바일 UI 접근성 보강
+   · 본문 대비 4.5:1 이상 (토큰·배지·칩·버튼·과목 카드)
+   · 터치 영역 44px 이상 (개념 단계 버튼·개념 확인 보기·드릴 시트·PDF 완성 창)
+   · 개념 화면 패밀리 칩 이름 줄바꿈(말끝 잘림 방지)
+   ========================================================= */
+
+/* ---------- 1) 색 토큰: 글자 대비 4.5:1 이상 ---------- */
+@media (prefers-color-scheme: light){
+  :root{
+    --terracotta:#A6522E;   /* 흰 바탕 5.4:1 · 크림 5.0:1 · 연주황 4.7:1 */
+    --amber:#86601C;        /* 연한 노랑 바탕 5.0:1 */
+    --sky:#3F6E8C;          /* 하늘 바탕 4.8:1 */
+    --good:#3A7049;         /* 정복 초록 바탕 5.1:1 */
+    --ink-soft:#6B5F52;     /* 흰 6.2:1 · 크림 5.8:1 · 연주황 5.3:1 */
+  }
+}
+
+/* ---------- 2) 흰 글자 위 색면: 어두운 쪽으로 맞춘 버튼·배지 ---------- */
+/* 기본 버튼(주황 계열 텍스트) — v23 --terra-ink 와 함께 통일 */
+.primary{background:var(--terracotta)}
+.concept-actions .primary{background:linear-gradient(135deg,#9F6530,#9E4E24)}
+.concept-launch{background:linear-gradient(135deg,#9F6530,#9E4E24)}
+.concept-quiz-btn{background:linear-gradient(135deg,#268175,#1E6F64) !important}
+#quizConceptBtn{background:linear-gradient(135deg,#9E6735,#9E4E24)}
+.weak-btns .weak-retry,.bd-act.weak{background:linear-gradient(135deg,#A76229,#96541C)}
+.sheet-actions .primary{background:#2A62AD}
+.c11-hero{background:linear-gradient(135deg,#9E6735,#A04F26 62%,#8F431F)}
+.c11-hero-cap{color:#FFFFFF}
+.c11-hero-tx u{background:rgba(60,20,0,.35)}
+.c11-steps small,.c11-step-tx small{color:#5E5246}
+.concept-hero.hc-hero .concept-launch{background:linear-gradient(135deg,#268175,#1E6F64);box-shadow:0 8px 14px -8px rgba(20,90,80,.8)}
+.drill-launch{background:linear-gradient(135deg,#2F62A8,#2A5794)}
+.ts-foot{color:#5A3414;text-shadow:0 1px 6px rgba(255,248,236,.92)}
+.bc .btx i{color:#fff}
+.concept-fam .fam-chips-cap{color:var(--ink-soft)}
+.hcs-tx i,.vc-tbl th{color:#6B5F52}
+.dp[disabled] b{color:#E3D1BA}
+.dp[disabled] i,#wrongSub{color:#CBB7A0}
+.c11-badge.b1{background:#A76229}
+.c11-badge.b2{background:#268175}
+.c11-badge.b3{background:#7B57B5}
+.c11-opt.right{background:linear-gradient(135deg,#268175,#1E6F64);border-color:#1E6F64}
+.lab-tab.on,.hc-block .concept-launch{background:linear-gradient(135deg,#268175,#1E6F64)}
+.mission-item.done .mi-chk{background:#268175;border-color:#268175}
+
+/* ---------- 3) 작은 글자·보조 글자 대비 ---------- */
+.concept-kicker{color:var(--terracotta)}
+.concept-mini.direct{background:#FFF3DC;color:#8C4B13;border-color:#EDC187}
+.concept-tip .concept-box-cap{color:#8C4B13}
+.concept-ex .concept-box-cap{color:#2A5A9C}
+.concept-hero-tx i{color:#6B5F52}
+.concept-stage .c-caption,.c3d-wrap .c3d-label{color:#6B5F52}
+.hpill b em{color:#6B5F52}
+.hpill i{color:#6B5F52}
+.hpill.p-solved b{color:#A9431F}
+.hpill.p-acc b{color:var(--good)}
+.hpill.p-stamp b{color:var(--amber)}
+.bc.c-amber .btx i,.c-amber .btx i{color:#3A1C00}
+.c-amber .btx b{text-shadow:none}
+.fb-tip-cap{color:#8C4508}
+.review-item .review-tip{color:#7A4A12}
+.board-hero .bh-tx i{color:#3F5A7A}
+.bd-card .bd-mini-bar{background:rgba(60,40,20,.12)}
+
+/* ---------- 4) 과목 카드 그라디언트: 밝은 윗부분 때문에 흰 글자가 묻던 문제 ---------- */
+/* 같은 색 계열을 조금 더 깊게 — 흰 글자 4.5:1 이상을 모든 높이에서 유지 */
+.c-coral{background:linear-gradient(180deg,#AA604B,#C54E33);--shade:#8C3018;--glow:rgba(170,60,35,.55)}
+.c-jade{background:linear-gradient(180deg,#258264,#0E8360);--shade:#07533E;--glow:rgba(14,131,96,.5)}
+.c-indigo{background:linear-gradient(180deg,#6D6AC3,#5348DA);--shade:#372AA8;--glow:rgba(83,72,218,.5)}
+.c-sky{background:linear-gradient(180deg,#437A94,#2977BE);--shade:#1A4F80;--glow:rgba(41,119,190,.5)}
+.c-rose{background:linear-gradient(180deg,#9E627A,#BC4D7C);--shade:#7E2E53;--glow:rgba(188,77,124,.5)}
+.c-mint{background:linear-gradient(180deg,#447F6E,#19826C);--shade:#0B5C4B;--glow:rgba(25,130,108,.5)}
+.c-lilac{background:linear-gradient(180deg,#7C6B9E,#8659D9);--shade:#5A34A8;--glow:rgba(134,89,217,.5)}
+.c-peach{background:linear-gradient(180deg,#8E6D57,#B15B35);--shade:#7C3A1C;--glow:rgba(177,91,53,.5)}
+.c-olive{background:linear-gradient(180deg,#6A7B33,#5D7D1B);--shade:#3F5410;--glow:rgba(93,125,27,.5)}
+.c-sand{background:linear-gradient(180deg,#837157,#956B3C);--shade:#5E4526;--glow:rgba(149,107,60,.5)}
+.c-amber{background:linear-gradient(180deg,#FFD36B,#F09819);--shade:#A86A05;--glow:rgba(240,152,25,.6)}
+.bc .btx i{color:#fff}
+
+/* ---------- 5) 다크 모드 색면 버튼 ---------- */
+@media (prefers-color-scheme: dark){
+  :root{ --ink-mute:#B7A897; --terra-ink:#E28F68; }
+  .primary{background:#A6522E;color:#fff}
+  .numkey.ok{background:#A6522E;border-color:#A6522E;color:#fff}
+  .sem-seg[aria-pressed="true"]{background:#A6522E;border-color:#A6522E;color:#fff}
+  .grade-btn.available .gb-badge,.grade-btn.available.sem-pick.current .gb-badge{background:#A6522E;color:#fff}
+  .grade-btn.available.sem-pick.current strong.gs-sem{background:#A6522E;border-color:#A6522E;color:#fff}
+  .tf-cell.on{background:#A6522E;border-color:#A6522E;color:#fff}
+  .concept-actions .primary,.concept-launch{background:linear-gradient(135deg,#9F6530,#9E4E24);color:#fff}
+  .concept-quiz-btn{background:linear-gradient(135deg,#268175,#1E6F64) !important;color:#fff}
+  #quizConceptBtn{background:linear-gradient(135deg,#9E6735,#9E4E24);color:#fff}
+  .weak-btns .weak-retry,.bd-act.weak{background:linear-gradient(135deg,#A76229,#96541C);color:#fff}
+  .concept-mini{background:#1E3A36;color:#BFE5DC;border-color:#2E5D56}
+  .concept-mini.direct{background:#3B2B14;color:#F0C07A;border-color:#6B5227}
+  .concept-mini.drill{background:#1F2E44;color:#B9D2F3;border-color:#36537C}
+  /* 개념 카드·약점 패널은 다크에서도 종이색 바탕 → 그 안 글자는 밝은 테마 색 그대로 */
+  .concept-kicker{color:#A6522E}
+  .concept-hero-tx i{color:#6B5F52}
+  .hcs-tx i,.vc-tbl th{color:#6B5F52}
+  .hcs-ic{color:#3B2A1E}
+  .hpill b{color:#40220D}
+  .hpill b em{color:#6B5F52}
+  .hpill i{color:#6B5F52}
+  .hpill.p-solved b{color:#A9431F}
+  .hpill.p-acc b{color:#3A7049}
+  .hpill.p-stamp b{color:#86601C}
+  .weak-info b{color:#2B2118}
+  .weak-info i{color:#6B5F52}
+  .fb-tip-cap{color:#E6B26A}
+  .review-item .review-tip{color:#E6B26A}
+  .bd-card .bd-mini-bar{background:rgba(255,255,255,.10)}
+  .bd-st.s-done{background:var(--good-bg);color:var(--good)}
+  .bd-unit.s-done .bd-card-m,.bd-unit.s-weak .bd-card-m,.bd-unit.s-learning .bd-card-m{color:var(--ink-soft)}
+  .bd-sub.open .bd-sub-pct b{color:#7FD6C8}
+  /* 학년 카드 */
+  .grade-btn.available.sem-pick:not(.current) .gs-top{color:var(--ink)}
+  .grade-btn.available.sem-pick:not(.current) .gs-sub{color:var(--ink-soft)}
+  .grade-btn.available.sem-pick.current .gs-sub{color:#6A4A26}
+  /* 정답·오답 피드백 상자 */
+  .feedback.no .fb-principle{background:rgba(255,255,255,.06);border-color:#5A3E36;border-left-color:#4B8FE0}
+  .mis-box{background:#33291A;border-color:#5E4A2A;border-left-color:#E0912F}
+  .mis-cap{color:#F0BE7A}
+  .mis-btn{background:linear-gradient(180deg,#5A4520,#4A3718);color:#FFE1AE;border-color:#7A6230}
+  .choice.correct .dot,.choice.wrong .dot{color:#1E1B18}
+  /* 드릴 시트·PDF 완성 창 */
+  .sheet-kicker{color:#8FB8F2}
+  .pdf-done-card .sheet-kicker{color:#6FD0BF}
+  .pdf-done-note{color:#E7D6BF}
+  .pdf-done-tips{color:#CDBBA4}
+  .bc .btx i{color:#fff}
+}
+@media (prefers-color-scheme: dark){
+  .c-coral{background:linear-gradient(180deg,#AA604B,#C54E33)}
+  .c-jade{background:linear-gradient(180deg,#258264,#0E8360)}
+  .c-indigo{background:linear-gradient(180deg,#6D6AC3,#5348DA)}
+  .c-sky{background:linear-gradient(180deg,#437A94,#2977BE)}
+  .c-rose{background:linear-gradient(180deg,#9E627A,#BC4D7C)}
+  .c-mint{background:linear-gradient(180deg,#447F6E,#19826C)}
+  .c-lilac{background:linear-gradient(180deg,#7C6B9E,#8659D9)}
+  .c-peach{background:linear-gradient(180deg,#8E6D57,#B15B35)}
+  .c-olive{background:linear-gradient(180deg,#6A7B33,#5D7D1B)}
+  .c-sand{background:linear-gradient(180deg,#837157,#956B3C)}
+  .c-amber{background:linear-gradient(180deg,#FFD36B,#F09819);color:#4A2400}
+}
+
+@media (prefers-color-scheme: light){
+  :root{ --cp-soft:#6B5F52; }
+}
+@media (prefers-color-scheme: dark){
+  :root{ --cp-soft:#6B5F52; }   /* 개념 스테이지는 다크에서도 종이색 바탕 */
+}
+
+/* ---------- 6) 터치 영역 44px 이상 ---------- */
+#conceptPrev,#conceptNext,#conceptReplay,#conceptQuiz{min-height:44px}
+.c11-opt{min-height:44px;padding:8px 5px;font-size:13px}
+.drill-launch{min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
+.seg-btn{min-height:44px}
+#drillCancel,#pdfDoneClose,#pdfSaveBtn,#drillGo{min-height:44px}
+.fam-chip{min-height:44px}
+.lab-tab{min-height:44px}
+.mission-item .mi-chk{width:28px;height:28px}
+
+/* ---------- 7) 개념 화면 패밀리 칩: 이름 말끝 잘림 대신 줄바꿈 ---------- */
+.fam-chip-tx b{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.22}
+.fam-chip-tx i{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.28}
+@media (max-width:359px){
+  #conceptMode{font-size:12.5px}
+}
+
 </style>
 <!--hj-test-remote-core-->
 <!-- ══════════════════════════════════════════════════════════════
@@ -3949,7 +4119,10 @@ function josaNum(n, withV, withC) {
   var w = (typeof koNum3 === 'function' && n >= 0 && n < 1000) ? koNum3(n) : String(n);
   var c = w.charCodeAt(w.length - 1);
   if (c < 0xAC00 || c > 0xD7A3) return n;
-  return n + (((c - 0xAC00) % 28 > 0) ? withC : withV);
+  var j = (c - 0xAC00) % 28;
+  /* v24: ㄹ 받침(일·칠·팔) 뒤에는 ‘으로’가 아니라 ‘로’ */
+  if (withC === '으로' && j === 8) return n + withV;
+  return n + (j > 0 ? withC : withV);
 }
 function mqNumber(q, ans, ex, extra) {
   var o = { type: 'number', q: q, ans: ans, ex: ex };
@@ -3972,7 +4145,10 @@ var KO_DIGIT = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '
 function josa(word, withV, withC) {
   var str = String(word); var c = str.charCodeAt(str.length - 1);
   if (c < 0xAC00 || c > 0xD7A3) return withV;
-  return ((c - 0xAC00) % 28 > 0) ? withC : withV;
+  var j = (c - 0xAC00) % 28;
+  /* v24: ㄹ 받침(귤·과일) 뒤에는 ‘으로’가 아니라 ‘로’ */
+  if (withC === '으로' && j === 8) return withV;
+  return (j > 0) ? withC : withV;
 }
 function koNum3(n) {
   /* 1~999 읽기: 100은 ‘백’, 110은 ‘백십’, 101은 ‘백일’ */
@@ -4118,20 +4294,22 @@ function barGraphSvg(items) {
 function genNum3Read() {
   var n = randInt(101, 999);
   return mqNumber('“' + koNum3(n) + '”' + josa(koNum3(n), '를', '을') + ' 숫자로 쓰면 얼마인가요?', n,
-    koNum3(n) + '은 백의 자리 ' + Math.floor(n / 100) + ', 십의 자리 ' + Math.floor((n % 100) / 10) + ', 일의 자리 ' + (n % 10) + '. 정답은 ' + n + '!');
+    koNum3(n) + josa(koNum3(n), '는', '은') + ' 백의 자리 ' + Math.floor(n / 100) + ', 십의 자리 ' + Math.floor((n % 100) / 10) + ', 일의 자리 ' + (n % 10) + '. 정답은 ' + n + '!');
 }
 function genNum3Name() {
   var n = randInt(100, 999);
   var wrongs = [];
   var w1 = n + (randInt(1, 9) * 10) * (Math.random() < 0.5 ? 1 : -1);
   var w2 = n + randInt(1, 9) * (Math.random() < 0.5 ? 1 : -1);
-  if (w1 === n || w1 < 100 || w1 > 999) w1 = n + 10;
+  /* v24: 990~999처럼 끝자리 수에서 w1=n+10이 999를 넘어 “undefined백”이 나오던 문제 — 안쪽으로 10 떨어진 수로 대체 */
+  if (w1 === n || w1 < 100 || w1 > 999) w1 = (n + 10 <= 999) ? n + 10 : n - 10;
   if (w2 === n || w2 < 100 || w2 > 999) w2 = n - 1 >= 100 ? n - 1 : n + 1;
-  if (w2 === w1) w2 = (n + 2 <= 999 ? n + 2 : n - 2);
+  if (w2 === w1 || w2 === n) w2 = (n + 2 <= 999) ? n + 2 : ((n - 2 >= 100) ? n - 2 : n - 1);
+  if (w1 === w2) w1 = (n - 10 >= 100) ? n - 10 : n + 10;
   wrongs = [w1, w2];
   var opts = [koNum3(n), koNum3(wrongs[0]), koNum3(wrongs[1])];
   return mqChoice('다음 수를 읽으면 어떻게 읽나요? ' + n, opts, 0,
-    n + '은 백의 자리 ' + Math.floor(n / 100) + ', 십의 자리 ' + Math.floor((n % 100) / 10) + ', 일의 자리 ' + (n % 10) + '이라서 “' + koNum3(n) + '”이라고 읽어요.');
+    n + josaNum(n, '는', '은') + ' 백의 자리 ' + Math.floor(n / 100) + ', 십의 자리 ' + Math.floor((n % 100) / 10) + ', 일의 자리 ' + (n % 10) + '이므로 “' + koNum3(n) + '”이라고 읽어요.');
 }
 function genNum3Place() {
   var n = randInt(102, 998);
@@ -4368,8 +4546,8 @@ function genClassCount() {
   for (var i = 0; i < n; i++) arr.push(pick(CLASS_SETS[tk].emoji));
   for (var j = n; j < total; j++) arr.push(pick(CLASS_SETS[ok].emoji));
   shuffle(arr);
-  return mqNumber('그림을 ' + CLASS_SETS[tk].name + '과 ' + CLASS_SETS[ok].name + ', 두 가지로 나누었어요. ' + CLASS_SETS[tk].name + '은 모두 몇 개일까요?', n,
-    '그림 중에서 ' + CLASS_SETS[tk].name + '을 하나씩 세어 보면 ' + n + '개예요.', { visual: '<div class="viz-emoji">' + arr.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>' });
+  return mqNumber('그림을 ' + CLASS_SETS[tk].name + josa(CLASS_SETS[tk].name, '와', '과') + ' ' + CLASS_SETS[ok].name + ', 두 가지로 나누었어요. ' + CLASS_SETS[tk].name + josa(CLASS_SETS[tk].name, '는', '은') + ' 모두 몇 개일까요?', n,
+    '그림 중에서 ' + CLASS_SETS[tk].name + josa(CLASS_SETS[tk].name, '를', '을') + ' 하나씩 세어 보면 ' + n + '개예요.', { visual: '<div class="viz-emoji">' + arr.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>' });
 }
 function genClassWhich() {
   var keys = Object.keys(CLASS_SETS);
@@ -4407,8 +4585,8 @@ function genClassTable() {
   var counts = [];
   for (var i = 0; i < 3; i++) { var n = randInt(1, 4); counts.push(n); rows.push([em[i], n]); }
   var ask = randInt(0, 2);
-  var html = tableSvg(['종류', '개수'], rows, CLASS_SETS[tk].name + '를 종류별로 세어 보았어요');
-  return mqNumber(CLASS_SETS[tk].name + '를 종류별로 센 표에서 ' + em[ask] + ' 개수는 모두 몇 개일까요?', counts[ask],
+  var html = tableSvg(['종류', '개수'], rows, CLASS_SETS[tk].name + josa(CLASS_SETS[tk].name, '를', '을') + ' 종류별로 세어 보았어요');
+  return mqNumber(CLASS_SETS[tk].name + josa(CLASS_SETS[tk].name, '를', '을') + ' 종류별로 센 표에서 ' + em[ask] + ' 개수는 모두 몇 개일까요?', counts[ask],
     '표에서 ' + em[ask] + ' 줄의 개수를 읽으면 ' + counts[ask] + '개예요.', { visual: html });
 }
 function genClassCriterion() {
@@ -4475,7 +4653,7 @@ function genNum4Name() {
   var w2 = n + 10; if (w2 > 9999) w2 = n - 10; if (w2 === w1) w2 = n + 1;
   var opts = [koNum4(n), koNum4(w1), koNum4(w2)];
   return mqChoice('다음 수를 읽으면 어떻게 읽나요? ' + n, opts, 0,
-    n + '은 천의 자리부터 차례로 “' + koNum4(n) + '”이라고 읽어요.');
+    n + josaNum(n, '는', '은') + ' 천의 자리부터 차례로 “' + koNum4(n) + '”이라고 읽어요.');
 }
 function genNum4Place() {
   var n = randInt(1002, 9998);
@@ -4674,7 +4852,7 @@ function genTableSum() {
   var i = randInt(0, 1), j = i + 2;
   var ans = d.counts[i] + d.counts[j];
   return mqNumber('표에서 ‘' + d.sv.items[i] + '’와 ‘' + d.sv.items[j] + '’를 좋아한 사람은 모두 몇 명일까요?', ans,
-    d.sv.items[i] + '은 ' + d.counts[i] + '명, ' + d.sv.items[j] + '은 ' + d.counts[j] + '명이에요. ' + d.counts[i] + '+' + d.counts[j] + '=' + ans + '명!', { visual: tableSvg(['종류', '사람 수'], d.rows, d.sv.topic + ' 조사') });
+    d.sv.items[i] + josa(d.sv.items[i], '는', '은') + ' ' + d.counts[i] + '명, ' + d.sv.items[j] + josa(d.sv.items[j], '는', '은') + ' ' + d.counts[j] + '명이에요. ' + d.counts[i] + '+' + d.counts[j] + '=' + ans + '명!', { visual: tableSvg(['종류', '사람 수'], d.rows, d.sv.topic + ' 조사') });
 }
 function genTableDiff() {
   var d = makeSurvey();
@@ -4682,7 +4860,7 @@ function genTableDiff() {
   var lo = d.counts.indexOf(Math.min.apply(null, d.counts));
   var ans = d.counts[hi] - d.counts[lo];
   return mqNumber('표에서 ‘' + d.sv.items[hi] + '’를 좋아한 사람은 ‘' + d.sv.items[lo] + '’를 좋아한 사람보다 몇 명 더 많을까요?', ans,
-    d.sv.items[hi] + '은 ' + d.counts[hi] + '명, ' + d.sv.items[lo] + '은 ' + d.counts[lo] + '명이에요. ' + d.counts[hi] + '-' + d.counts[lo] + '=' + ans + '명 더 많아요.', { visual: tableSvg(['종류', '사람 수'], d.rows, d.sv.topic + ' 조사') });
+    d.sv.items[hi] + josa(d.sv.items[hi], '는', '은') + ' ' + d.counts[hi] + '명, ' + d.sv.items[lo] + josa(d.sv.items[lo], '는', '은') + ' ' + d.counts[lo] + '명이에요. ' + d.counts[hi] + '-' + d.counts[lo] + '=' + ans + '명 더 많아요.', { visual: tableSvg(['종류', '사람 수'], d.rows, d.sv.topic + ' 조사') });
 }
 function genPictoRead() {
   var d = makeSurvey();
@@ -5281,7 +5459,7 @@ function g1BlockName() {
   shuffle(others);
   var opts = [BLOCK_NAMES[k], BLOCK_NAMES[others[0]], BLOCK_NAMES[others[1]]];
   return mqChoice('이 모양의 이름은 무엇인가요?', opts, 0,
-    BLOCK_NAMES[k] + '은 ' + (k === 'cuboid' ? '네모난 면으로 둘러싸인 모양이에요.' : k === 'cylinder' ? '둥근 면과 네모난 옆면으로 되어 있어요.' : '어느 곳에서 보아도 동그란 모양이에요.'),
+    BLOCK_NAMES[k] + josa(BLOCK_NAMES[k], '는', '은') + ' ' + (k === 'cuboid' ? '네모난 면으로 둘러싸인 모양이에요.' : k === 'cylinder' ? '둥근 면과 네모난 옆면으로 되어 있어요.' : '어느 곳에서 보아도 동그란 모양이에요.'),
     { visual: blockSvg(k, 116) });
 }
 function g1BlockRoll() {
@@ -5394,9 +5572,9 @@ function g1CmpLength() {
 function g1CmpWeight() {
   var heavyLeft = Math.random() < 0.5;
   var le = heavyLeft ? '🧱' : '🪶', re = heavyLeft ? '🪶' : '🧱';
-  var ansIdx = heavyLeft ? 0 : 1;
-  return mqChoice('저울이 기운 쪽을 보세요. 더 무거운 것은 무엇일까요?', ['벽돌', '깃털', '같아요'], ansIdx,
-    '저울은 무거운 쪽으로 기울어요. 아래로 내려간 쪽이 더 무거운 것이에요.', { visual: scaleSvg(heavyLeft ? 'left' : 'right', le, re) });
+  /* v24: 보기 이름은 항상 ['벽돌','깃털','같아요']이므로 무거운 것은 언제나 벽돌(0번) — 저울이 어느 쪽으로 기울었는지와 따로 정했던 이전 버그 수정 */
+  return mqChoice('저울이 기운 쪽을 보세요. 더 무거운 것은 무엇일까요?', ['벽돌', '깃털', '같아요'], 0,
+    '저울은 무거운 쪽으로 기울어요. ' + (heavyLeft ? '왼쪽' : '오른쪽') + '으로 내려간 쪽은 벽돌이에요. 벽돌이 깃털보다 무거워요.', { visual: scaleSvg(heavyLeft ? 'left' : 'right', le, re) });
 }
 function g1CmpArea() {
   var w1 = randInt(2, 3), h1 = randInt(2, 3), w2 = randInt(3, 4), h2 = randInt(2, 3);
@@ -5409,9 +5587,9 @@ function g1CmpArea() {
 }
 function g1CmpVolume() {
   var wideLeft = Math.random() < 0.5;
-  var ansIdx = wideLeft ? 0 : 1;
-  return mqChoice('두 그릇에 물을 가득 담았어요. 어느 그릇에 물이 더 많이 담길까요?', ['넓은 그릇', '좁은 그릇', '같아요'], ansIdx,
-    '그릇이 넓을수록 물이 더 많이 담겨요. 이렇게 그릇에 담을 수 있는 양을 들이라고 해요.',
+  /* v24: 보기 이름이 고정(['넓은 그릇','좁은 그릇','같아요'])이라 언제나 넓은 그릇(0번)이 답이도록 수정 */
+  return mqChoice('두 그릇에 물을 가득 담았어요. 어느 그릇에 물이 더 많이 담길까요?', ['넓은 그릇', '좁은 그릇', '같아요'], 0,
+    '그릇이 넓을수록 물이 더 많이 담겨요. 그림에서 ' + (wideLeft ? '왼쪽' : '오른쪽') + '의 넓은 그릇에 물이 더 많이 담겨요. 이렇게 그릇에 담을 수 있는 양을 들이라고 해요.',
     { visual: cupSvg(wideLeft ? 68 : 40, wideLeft ? 40 : 68, '넓은 그릇', '좁은 그릇') });
 }
 function g1CmpWord() {
@@ -5614,7 +5792,7 @@ function g1ShapeFind2() {
   var order = shuffle([0, 1, 2]);
   var opts = order.map(function (i) { return { label: SHAPE2_NAMES[kinds[i]], svg: shapeSvg(kinds[i], 78) }; });
   return mqTap('다음 중 ' + SHAPE2_NAMES[target] + '은 어느 것일까요?', opts, order.indexOf(0),
-    SHAPE2_NAMES[target] + '의 모양을 찾아보세요.');
+    SHAPE2_NAMES[target] + '의 모양을 찾아보세요. ' + (target === 'circle' ? '원은 빙글빙글 굽은 선으로 둘러싸인 동그란 모양이에요.' : target === 'triangle' ? '삼각형은 곧은 변이 3개 모여 이루어진 모양이에요.' : '사각형은 곧은 변이 4개 모여 이루어진 모양이에요.'));
 }
 function g1ShapeCount2() {
   var kinds = ['triangle', 'square', 'circle'];
@@ -6234,7 +6412,9 @@ function g3Fr(num, den) { return num + '/' + den; }
 function g3J(w, withV, withC) { /* 마지막 글자의 받침 유무에 따라 조사 고르기 */
   var s = String(w); var c = s.charCodeAt(s.length - 1);
   if (c < 0xAC00 || c > 0xD7A3) return withV;
-  return ((c - 0xAC00) % 28 > 0) ? withC : withV;
+  var j = (c - 0xAC00) % 28;
+  if (withC === '으로' && j === 8) return withV; /* v24: ㄹ 받침 뒤에는 ‘로’ */
+  return (j > 0) ? withC : withV;
 }
 
 /* ---------- 분수 막대 SVG ---------- */
@@ -8632,7 +8812,7 @@ function g4QuadName() {
   var kind = pick(['trap', 'para', 'rhomb', 'rect']);
   var name = { trap: '사다리꼴', para: '평행사변형', rhomb: '마름모', rect: '직사각형' }[kind];
   return g4C4('다음 사각형의 이름은 무엇인가요?', name, ['사다리꼴', '평행사변형', '마름모', '직사각형'].filter(function (x) { return x !== name; }),
-    name + '은 ' + ({ trap: '한 쌍의 변만 서로 평행한 사각형', para: '두 쌍의 변이 서로 평행한 사각형', rhomb: '네 변의 길이가 모두 같은 사각형', rect: '네 각이 모두 직각인 사각형' })[kind] + '이에요.',
+    name + josa(name, '는', '은') + ' ' + ({ trap: '한 쌍의 변만 서로 평행한 사각형', para: '두 쌍의 변이 서로 평행한 사각형', rhomb: '네 변의 길이가 모두 같은 사각형', rect: '네 각이 모두 직각인 사각형' })[kind] + '이에요.',
     { visual: g4QuadSvg(kind) });
 }
 function g4QuadParallel() {
@@ -8695,7 +8875,7 @@ function g4LineDiff() {
   var diff = Math.abs(d.vals[i + 1] - d.vals[i]);
   if (diff === 0) diff = d.tp.step;
   return mqNumber(d.tp.labels[i] + josa(d.tp.labels[i], '와', '과') + ' ' + d.tp.labels[i + 1] + '의 값의 차는 얼마인가요?', Math.abs(d.vals[i + 1] - d.vals[i]),
-    d.tp.labels[i] + '는 ' + d.vals[i] + d.tp.u + ', ' + d.tp.labels[i + 1] + '은 ' + d.vals[i + 1] + d.tp.u + '이므로 차는 ' + Math.abs(d.vals[i + 1] - d.vals[i]) + d.tp.u + '이에요.',
+    d.tp.labels[i] + josa(d.tp.labels[i], '는', '은') + ' ' + d.vals[i] + d.tp.u + ', ' + d.tp.labels[i + 1] + josa(d.tp.labels[i + 1], '는', '은') + ' ' + d.vals[i + 1] + d.tp.u + '이므로 차는 ' + Math.abs(d.vals[i + 1] - d.vals[i]) + d.tp.u + '이에요.',
     { visual: '<div class="viz-line">' + g4LineChartSvg(d.points, d.tp.u, d.tp.step) + '</div>' });
 }
 function g4LineMost() {
@@ -8721,7 +8901,7 @@ function g4LineTrend() {
   var rising = d.vals[2] > d.vals[1];
   return g4C4(d.tp.labels[1] + josa(d.tp.labels[1], '와', '과') + ' ' + d.tp.labels[2] + josa(d.tp.labels[2], '를', '을') + ' 견주면 값은 어떻게 되었나요?', rising ? '늘었다' : '줄었다',
     rising ? ['줄었다', '변하지 않았다', '알 수 없다'] : ['늘었다', '변하지 않았다', '알 수 없다'],
-    d.tp.labels[1] + '은 ' + d.vals[1] + d.tp.u + ', ' + d.tp.labels[2] + '은 ' + d.vals[2] + d.tp.u + '이므로 값이 ' + (rising ? '늘었어요' : '줄었어요') + '.',
+    d.tp.labels[1] + josa(d.tp.labels[1], '는', '은') + ' ' + d.vals[1] + d.tp.u + ', ' + d.tp.labels[2] + josa(d.tp.labels[2], '는', '은') + ' ' + d.vals[2] + d.tp.u + '이므로 값이 ' + (rising ? '늘었어요' : '줄었어요') + '.',
     { visual: '<div class="viz-line">' + g4LineChartSvg(d.points, d.tp.u, d.tp.step) + '</div>' });
 }
 
@@ -9565,7 +9745,10 @@ function g5C(q, correct, cands, ex, extra) {
     guard++;
     if (cs.indexOf('/') > 0) {
       var p = cs.split('/');
-      add(String(Number(p[0]) + guard) + '/' + p[1]);
+      var pm = /^(\d+)\s*(?:과|와)?\s*(\d+)$/.exec(p[0].trim());
+      if (pm) add((Number(pm[1]) + guard) + '과 ' + pm[2] + '/' + p[1]);
+      else if (isFinite(Number(p[0])) && p[0].trim() !== '') add(String(Number(p[0]) + guard) + '/' + p[1]);
+      else add(cs + ' ' + guard);
     } else if (isFinite(Number(cs)) && Number(cs) > 0) {
       add(Number((Number(cs) * (1 + guard / 10)).toFixed(2)));
     } else {
@@ -10017,7 +10200,7 @@ function g5FMSimplify() {
   var g = g5Gcd(n1 * n2, d1 * d2);
   return g5C(n1 + '/' + d1 + ' × ' + n2 + '/' + d2 + '을 계산하여 기약분수로 나타내면?', g5Ftxt(n1 * n2, d1 * d2),
     [g5Ftxt(n1 * n2, d1 * d2 + 1), g5Ftxt(n1 + n2, d1 + d2), g5Ftxt(n1 * d2, d1 * n2)],
-    '계산하기 전에 약분하면 쉬워요. 답은 ' + g5Ftxt(n1 * n2, d1 * d2) + '입니다.');
+    '분자끼리, 분모끼리 곱해요. (' + n1 + '×' + n2 + ')/(' + d1 + '×' + d2 + ') = ' + (n1 * n2) + '/' + (d1 * d2) + '이고, 최대공약수 ' + g + '로 약분하면 답은 ' + g5Ftxt(n1 * n2, d1 * d2) + '이에요.');
 }
 function g5FMWord() {
   var n = g5r(1, 3), d = g5r(2, 4), k = g5r(2, 4);
@@ -11303,7 +11486,10 @@ function g6C(q, correct, cands, ex, extra) {
     guard++;
     if (cs.indexOf('/') > 0) {
       var p = cs.split('/');
-      add((Number(p[0]) + guard) + '/' + p[1]);
+      var pm = /^(\d+)\s*(?:과|와)?\s*(\d+)$/.exec(p[0].trim());
+      if (pm) add((Number(pm[1]) + guard) + '과 ' + pm[2] + '/' + p[1]);
+      else if (isFinite(Number(p[0])) && p[0].trim() !== '') add((Number(p[0]) + guard) + '/' + p[1]);
+      else add(cs + ' ' + guard);
     } else if (/^-?\d+(\.\d+)?$/.test(cs)) {
       var base = Number(cs);
       if (guard === 1) add(g6Dec(base * 10));
@@ -30852,7 +31038,7 @@ var G1A = (function () {
       '14 − 4 = 10, 10 − 2 = 8! 8이에요.', '십몇에서 빼면 먼저 10을 만들어요.',
       A.borrowTen(14, 6, '14 − 6을 계산해요', '10에서 빼면 쉬워요!')),
     S('10을 이용해 빼요 (16 − 9)', '16을 10과 6으로 <u>나눠요</u>',
-      ['16 = 10 + 6예요', ''], ['9 = 6 + 3으로 나눠요', '16 − 6 = 10'], ['10 − 3 = 7', '10에서 빼기'],
+      ['16 = 10 + 6이에요', ''], ['9 = 6 + 3으로 나눠요', '16 − 6 = 10'], ['10 − 3 = 7', '10에서 빼기'],
       '16 − 9에서 10 − 3을 하면?', [O('7', true), O('6', false, '10 − 3 = 7이에요.'), O('8', false, '10 − 3을 다시 해 보세요.')],
       '16 − 6 = 10, 10 − 3 = 7! 7이에요.', '빼는 수를 십몇의 일의 자리만큼 나눠요.',
       A.borrowTen(16, 9, '16 − 9를 계산해요', '10에서 빼면 쉬워요!')),
@@ -48475,6 +48661,206 @@ var X23UP = (function () {
 })();
 
 /* =========================================================
+   초등 공부방 v24 — 콘텐츠 정확도·해설 품질 보강 (X24UP)
+   · fixText: 생성 문장 속 「명사 + 조사」와 「숫자 + 단위 + 조사」, 「…이므로/므로」를
+     받침 규칙에 맞게 바로잡는다. (예: 축구은→축구는, 동물를→동물을, 8g를→8g을, 8상자이므로→8상자므로)
+   · explainBank: 해설이 너무 짧고 정답 낱말을 한 번도 말하지 않은 문제에
+     「→ 정답은 ‘…’.」 한 문장을 덧붙여 아이가 해설만 읽어도 답을 확인할 수 있게 한다.
+   ========================================================= */
+var X24UP = (function () {
+  'use strict';
+
+  /* ---------- 1) 받침 판정 ---------- */
+  function kindOf(w) {
+    var s = String(w == null ? '' : w).replace(/[\s’'"”’.,?!~…]+$/g, '');
+    if (!s) return null;
+    var c = s.charAt(s.length - 1), code = c.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      var j = (code - 0xAC00) % 28;
+      return j === 0 ? 'vowel' : (j === 8 ? 'rieul' : 'cons');
+    }
+    return null;
+  }
+  function fixParticle(word, jo) {
+    var k = kindOf(word);
+    if (!k) return jo;
+    switch (jo) {
+      case '이에요': case '예요': return k === 'vowel' ? '예요' : '이에요';
+      case '은': case '는': return k === 'vowel' ? '는' : '은';
+      case '이': case '가': return k === 'vowel' ? '가' : '이';
+      case '을': case '를': return k === 'vowel' ? '를' : '을';
+      case '과': case '와': return k === 'vowel' ? '와' : '과';
+      case '으로': case '로': return (k === 'vowel' || k === 'rieul') ? '로' : '으로';
+      case '이므로': case '므로': return k === 'vowel' ? '므로' : '이므로';
+    }
+    return jo;
+  }
+
+  /* ---------- 2) 명사 목록 + 조사 (문장 첫머리 낱말에만 적용) ---------- */
+  var NOUNS = [
+    '사과', '딸기', '포도', '귤', '바나나', '수박', '과일', '채소', '음식', '사탕', '과자', '초콜릿', '케이크', '피자',
+    '주스', '우유', '음료', '탄산수', '물', '밥', '빵', '구슬', '공', '딱지', '카드', '리본', '상자', '바구니', '접시',
+    '봉지', '병', '컵', '조각', '묶음', '모둠', '사람', '학생', '친구', '가게', '시장', '학교', '공원', '도서관',
+    '문구점', '병원', '놀이터', '운동장', '교실', '버스', '기차', '자동차', '비행기', '자전거', '나무', '꽃',
+    '축구', '야구', '농구', '수영', '줄넘기', '달리기', '배드민턴', '탁구', '피구',
+    '학용품', '연필', '지우개', '공책', '색종이', '가방', '책', '필통',
+    '동물', '강아지', '고양이', '토끼', '사자', '호랑이', '코끼리', '기린', '원숭이', '물고기', '새',
+    '마름모', '삼각형', '사각형', '오각형', '육각형', '칠각형', '팔각형', '원기둥', '사각기둥', '삼각기둥', '원기둥',
+    '직사각형', '정사각형', '평행사변형', '사다리꼴', '직육면체', '정육면체', '원뿔', '각기둥', '각뿔',
+    '분수', '소수', '자연수', '대각선', '반지름', '지름', '원주', '중심각', '각도', '눈금', '밑면', '겉넓이', '둘레',
+    '약수', '배수', '최대공약수', '최소공배수', '몫', '나머지', '기준량', '비교하는 양', '비율', '비례식', '평균', '가능성',
+    '민수', '지아', '현우', '수빈', '지민', '수아', '준호', '하늘', '나연', '도윤', '서윤', '지우', '민서'
+  ];
+  NOUNS.sort(function (a, b) { return b.length - a.length; });
+  var NOUN_RE = new RegExp('(?<![가-힣0-9A-Za-z])(' + NOUNS.join('|') + ')(이에요|예요|으로|로|은|는|을|를|과|와|이|가)', 'g');
+
+  /* ---------- 3) 숫자 + 단위 + 조사 ---------- */
+  var UNITS = ['cm²', 'cm³', 'm²', 'm³', 'cm', 'km', 'kg', 'mL', 'mm', 'L', 'g', 'm', '도', '℃',
+    '개월', '시간', '분', '초', '개', '명', '권', '장', '마리', '송이', '조각', '묶음', '컵', '병', '봉지', '상자', '쪽', '줄', '칸', '층', '가지', '대', '척', '켤레', '벌', '그루', '포기', '알', '톨', '모둠', '접시', '사람', '원', '문제', '주', '년', '월', '일', '번', '살', '쌍', '모', '자루'];
+  var UNIT_RE = new RegExp('(^|[^0-9A-Za-z가-힣])(\\d+(?:\\.\\d+)?)(' + UNITS.join('|') + ')(이에요|예요|으로|로|은|는|을|를|과|와|이|가)(?=$|[\\s,.;:!?)\\]…~\\-])', 'g');
+
+  var UNIT_KIND = { 'cm²': 'vowel', 'cm³': 'vowel', 'm²': 'vowel', 'm³': 'vowel', 'cm': 'vowel', 'km': 'vowel', 'mm': 'vowel', 'm': 'vowel', 'mL': 'vowel', 'L': 'vowel', '도': 'vowel', '℃': 'vowel', 'kg': 'cons', 'g': 'cons' };
+
+  function fixText(s) {
+    if (!s || typeof s !== 'string') return s;
+    var out = String(s);
+    /* 명사 + 조사 */
+    out = out.replace(NOUN_RE, function (m, word, jo) {
+      return word + fixParticle(word, jo);
+    });
+    /* 숫자 + 단위 + 조사 (g·kg는 그램·킬로그램으로 읽어 받침 있음) */
+    out = out.replace(UNIT_RE, function (m, pre, num, unit, jo) {
+      var k = UNIT_KIND[unit] || kindOf(unit);
+      if (!k) return m;
+      return pre + num + unit + pickUnitJosa(k, jo);
+    });
+    /* 한글 낱말 + 이므로 → 받침 없는 말은 므로 (앞에 숫자가 붙은 8상자이므로도 포함) */
+    out = out.replace(/(?<![가-힣A-Za-z])([가-힣]{2,})이므로(?=$|[\s,.;:!?)\]…])/g, function (m, w) {
+      var k = kindOf(w);
+      return (k === 'vowel') ? (w + '므로') : m;
+    });
+    return out;
+  }
+  function pickUnitJosa(kind, jo) {
+    switch (jo) {
+      case '이에요': case '예요': return kind === 'vowel' ? '예요' : '이에요';
+      case '은': case '는': return kind === 'vowel' ? '는' : '은';
+      case '이': case '가': return kind === 'vowel' ? '가' : '이';
+      case '을': case '를': return kind === 'vowel' ? '를' : '을';
+      case '과': case '와': return kind === 'vowel' ? '와' : '과';
+      case '으로': case '로': return kind === 'vowel' ? '로' : '으로';
+    }
+    return jo;
+  }
+
+  function fixFields(q) {
+    if (!q) return q;
+    try {
+      if (typeof q.q === 'string') q.q = fixText(q.q);
+      if (typeof q.ex === 'string') q.ex = fixText(q.ex);
+      if (typeof q.tip === 'string') q.tip = fixText(q.tip);
+      if (typeof q.why === 'string') q.why = fixText(q.why);
+      if (q.choices && q.choices.length) {
+        q.choices.forEach(function (c) {
+          if (c && typeof c.label === 'string') c.label = fixText(c.label);
+        });
+      }
+    } catch (e) {}
+    return q;
+  }
+
+  /* ---------- 4) 해설이 짧고 답을 말하지 않은 문제에 정답 한 문장 ---------- */
+  function explainBank(q) {
+    try {
+      if (!q || !q.ex || !q.choices) return q;
+      var a = (typeof q.ans === 'number') ? q.choices[q.ans] : null;
+      var label = a ? String(a.label != null ? a.label : a) : '';
+      label = label.replace(/^‘|’$/g, '').trim();
+      var ex = String(q.ex).trim();
+      if (!label || label.length > 18) return q;
+      if (ex.indexOf(label) >= 0) return q;
+      if (/[가-힣A-Za-z0-9]/.test(label) === false) return q;
+      if (/^[0-9.,\s]+$/.test(label)) return q;
+      if (ex.length > 46) return q;
+      if (ex.charAt(ex.length - 1) !== '.') ex += '.';
+      q.ex = ex + ' → 정답은 ‘' + label + '’' + (kindOf(label) === 'vowel' ? '예요.' : '이에요.');
+    } catch (e) {}
+    return q;
+  }
+
+  /* ---------- 5) 개념 레슨·개념 카드 문장 정비 ---------- */
+  function fixLessonData() {
+    try {
+      if (typeof MATH_CONCEPTS !== 'undefined' && MATH_CONCEPTS) {
+        Object.keys(MATH_CONCEPTS).forEach(function (uid) {
+          var c = MATH_CONCEPTS[uid]; if (!c || !c.steps) return;
+          c.steps.forEach(function (st) {
+            if (!st) return;
+            ['t', 'hero', 'tip'].forEach(function (k) { if (typeof st[k] === 'string') st[k] = fixText(st[k]); });
+            if (st.lines && st.lines.length) {
+              st.lines.forEach(function (ln) {
+                if (Array.isArray(ln)) { for (var i = 0; i < ln.length; i++) if (typeof ln[i] === 'string') ln[i] = fixText(ln[i]); }
+                else if (typeof ln === 'string') ln = fixText(ln);
+              });
+            }
+            if (st.ask) {
+              if (typeof st.ask.q === 'string') st.ask.q = fixText(st.ask.q);
+              if (typeof st.ask.ok === 'string') st.ask.ok = fixText(st.ask.ok);
+              (st.ask.opts || []).forEach(function (o) {
+                if (o && typeof o.t === 'string') o.t = fixText(o.t);
+                if (o && typeof o.why === 'string') o.why = fixText(o.why);
+              });
+            }
+          });
+        });
+      }
+      if (typeof HC !== 'undefined' && HC) {
+        Object.keys(HC).forEach(function (k) {
+          var h = HC[k]; if (!h || !h.st) return;
+          h.st.forEach(function (s) {
+            if (!s) return;
+            ['t', 's', 'ex', 'tip'].forEach(function (f) { if (typeof s[f] === 'string') s[f] = fixText(s[f]); });
+          });
+        });
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 6) 기존 X23UP 파이프라인에 연결 ---------- */
+  try {
+    if (typeof X23UP !== 'undefined' && X23UP) {
+      var oFixQ = X23UP.fixQuestion;
+      if (oFixQ) X23UP.fixQuestion = function (q) { oFixQ(q); fixFields(q); return q; };
+      var oFixS = X23UP.fixSpec;
+      if (oFixS) X23UP.fixSpec = function (spec) {
+        oFixS(spec);
+        try {
+          if (spec && spec.items) spec.items.forEach(function (it) {
+            if (!it) return;
+            ['q', 'ex', 'x', 'tip'].forEach(function (f) { if (typeof it[f] === 'string') it[f] = fixText(it[f]); });
+            if (typeof it.ch === 'string') it.ch = fixText(it.ch);
+            else if (it.ch && it.ch.length) for (var i = 0; i < it.ch.length; i++) if (typeof it.ch[i] === 'string') it.ch[i] = fixText(it.ch[i]);
+          });
+          if (spec && typeof spec.coreTip === 'string') spec.coreTip = fixText(spec.coreTip);
+        } catch (e) {}
+        return spec;
+      };
+      var oEnrich = X23UP.enrichBank;
+      if (oEnrich) X23UP.enrichBank = function (q) {
+        q = oEnrich(q);
+        /* 문제은행의 철자 문제 보기(예: ‘사과이에요’라는 일부러 틀린 보기)는 건드리지 않는다 */
+        q = explainBank(q);
+        return q;
+      };
+    }
+  } catch (e) {}
+
+  try { fixLessonData(); } catch (e) {}
+
+  return { fixText: fixText, fixParticle: fixParticle, fixFields: fixFields, explainBank: explainBank, fixLessonData: fixLessonData, NOUNS: NOUNS };
+})();
+
+/* =========================================================
    초등 공부방 v20 — 구몬식 1일 1장 드릴 문제 생성기 (X20DRILL)
    · 71개 수학 단원마다 짧고 깔끔한 연산/유형 문제를 매번 새 숫자로 만든다.
    · 아이템 종류: v(세로셈) · h(가로셈/빈칸/분수·소수) · t(글 문제·객관식)
@@ -49042,22 +49428,22 @@ var X20DRILL = (function () {
   ]);
 
   defUnit('m5-3', [
-    function () { var a = ri(2, 5), b = ri(2, 7), x = ri(2, 9); return T('□가 ' + x + '일 때 △가 ' + (a * x + b) + '입니다. 두 수의 대응 관계는?', '△ = □ × ' + a + ' + ' + b, x + '×' + a + '+' + b + ' = ' + (a * x + b), ['△ = □ + ' + a, '△ = □ × ' + b, '△ = □ - ' + a]); },
+    function () { var a = ri(2, 5), b = ri(2, 7), x = ri(2, 9); return C('□가 ' + x + '일 때 △가 ' + (a * x + b) + '입니다. 두 수의 대응 관계는?', '△ = □ × ' + a + ' + ' + b, ['△ = □ + ' + a, '△ = □ × ' + b, '△ = □ - ' + a], x + '×' + a + '+' + b + ' = ' + (a * x + b) + ', □가 ' + x + '일 때 △는 □×' + a + '에 ' + b + '을 더한 수예요.'); },
     function () { var s = ri(2, 8), d = ri(2, 5), seq = [s, s + d, s + 2 * d, s + 3 * d, s + 4 * d]; return H(seq.join(', ') + ', □', s + 5 * d, d + '씩 커지는 규칙이에요.'); },
     function () { var s = ri(10, 30), d = ri(2, 6), seq = [s, s + d, s + 2 * d, s + 3 * d, s + 4 * d]; return H(seq[0] + ', ' + seq[1] + ', □, ' + seq[3] + ', ' + seq[4], seq[2], d + '씩 커지는 규칙이에요.'); },
     function () { var a = ri(2, 6), x = ri(2, 8); return T('□가 ' + x + '일 때 △는 □ × ' + a + '입니다. △는 얼마일까요?', a * x, x + ' × ' + a + ' = ' + (a * x)); },
     function () { var x = ri(2, 9), d = ri(2, 9); return T('□가 ' + x + '일 때 △는 □ + ' + d + '입니다. △는 얼마일까요?', x + d, x + ' + ' + d + ' = ' + (x + d)); },
-    function () { var a = ri(2, 5), b = ri(1, 6); if (b === a) b = b % 6 + 1; return T('한 상자에 과자가 ' + a + '개씩 들어 있어요. 상자 수를 □, 과자 수를 △라 할 때 대응 관계는?', '△ = □ × ' + a, a + '개씩 ' + '□상자 → △ = □ × ' + a, ['△ = □ + ' + a, '△ = □ + ' + b, '△ = □ × ' + b]); },
+    function () { var a = ri(2, 5), b = ri(1, 6); if (b === a) b = b % 6 + 1; return C('한 상자에 과자가 ' + a + '개씩 들어 있어요. 상자 수를 □, 과자 수를 △라 할 때 대응 관계는?', '△ = □ × ' + a, ['△ = □ + ' + a, '△ = □ + ' + b, '△ = □ × ' + b], a + '개씩 ' + '□상자 → △ = □ × ' + a); },
     function () { var s = ri(2, 5), d = ri(3, 6), seq = [s, s + d, s + 2 * d, s + 3 * d, s + 4 * d]; return T('수 배열 ' + seq.slice(0, 4).join(', ') + '의 다음 수는?', seq[4], '매번 ' + d + '씩 커져요.'); }
   ]);
 
   defUnit('m5-4', [
     function () { var a = ri(2, 6), b = ri(2, 6); return T('분모가 ' + a + '과 ' + b + '인 두 분수를 통분할 때 가장 작은 공통분모는?', lcm(a, b), a + '와 ' + b + '의 최소공배수인 ' + lcm(a, b) + '이에요.'); },
-    function () { var g = ri(2, 5), n = ri(1, 5), d = ri(n + 1, 8); var N = n * g, D = d * g; return C(F(N, D) + '을 약분하면?', F(n, d), [F(N - 1, D), F(n, D), F(N, D - 1)], '분자와 분모를 ' + g + '로 나누면 ' + F(n, d)); },
+    function () { var g = ri(2, 5), n = ri(1, 5), d = ri(n + 1, 8); while (gcd(n, d) !== 1) d = ri(n + 1, 8); var N = n * g, D = d * g; return C(F(N, D) + '을 약분하면?', F(n, d), [F(N - 1, D), F(n, D), F(N, D - 1)], '분자와 분모를 ' + g + '로 나누면 ' + F(n, d)); },
     function () { var d = ri(2, 5), n = ri(1, d - 1), k = ri(2, 4); return T(F(n, d) + '의 분모를 ' + (d * k) + '로 통분하면 분자는 얼마일까요?', n * k, n + ' × ' + k + ' = ' + (n * k)); },
-    function () { var d = ri(3, 8), n = ri(2, d - 1); return C(F(n, d) + '는 기약분수일까요?', '기약분수예요', ['기약분수가 아니에요'], '분자와 분모의 공약수가 1뿐이면 기약분수예요.'); },
+    function () { var d = ri(3, 8), n = ri(2, d - 1); var cop = gcd(n, d) === 1; return C(F(n, d) + '는 기약분수일까요?', cop ? '기약분수예요' : '기약분수가 아니에요', [cop ? '기약분수가 아니에요' : '기약분수예요'], cop ? (n + '과 ' + d + '의 공약수는 1뿐이라 약분할 수 없어요.') : (d + '는 ' + n + '의 배수라서 ' + n + '/' + d + '을 약분할 수 있어요.')); },
     function () { var a = ri(1, 4), b = ri(1, 4), c = ri(1, 6), d = a + 1; return C(F(a, c) + '와 ' + F(b, d) + '을 통분한 것으로 알맞은 것은?', F(a * d, c * d) + ', ' + F(b * c, c * d), [F(a * c, c * d) + ', ' + F(b * d, c * d), F(a + d, c + d) + ', ' + F(b + c, c + d)], '분모의 곱 ' + (c * d) + '을 공통분모로 하면 돼요.'); },
-    function () { var n = ri(1, 4), d = ri(2, 4), k = ri(2, 5); return C(F(n, d) + '과 크기가 같은 분수는?', F(n * k, d * k), [F(n + k, d + k), F(n, d + k), F(n * k, d + k)], '분자와 분모에 같은 수를 곱하면 크기가 같아요.'); },
+    function () { var d = ri(2, 5), n = ri(1, d - 1), k = ri(2, 5); return C(F(n, d) + '과 크기가 같은 분수는?', F(n * k, d * k), [F(n + k, d + k), F(n, d + k), F(n * k, d + k)], '분자와 분모에 같은 수를 곱하면 크기가 같아요.'); },
     function () { return C('다음 중 기약분수인 것은?', F(3, 7), [F(2, 4), F(3, 9), F(6, 8)], '3과 7은 공약수가 1뿐이라 기약분수예요.'); }
   ]);
 
@@ -49141,7 +49527,7 @@ var X20DRILL = (function () {
     function () { var r = ri(2, 8), b = ri(1, 8); return C('주머니에 빨간 공 ' + r + '개, 파란 공 ' + b + '개가 있어요. 하나를 꺼낼 때 가능성이 더 큰 것은?', r > b ? '빨간 공' : (b > r ? '파란 공' : '같아요'), r > b ? ['파란 공', '같아요'] : (b > r ? ['빨간 공', '같아요'] : ['빨간 공', '파란 공']), '수가 많을수록 꺼낼 가능성이 커요.'); },
     function () { var a = ri(10, 30), b = ri(10, 30); return T('모둠 A의 평균은 ' + a + ', 모둠 B의 평균은 ' + b + '입니다. 평균이 더 높은 모둠은?', Math.max(a, b) === a ? 'A' : 'B', '평균이 큰 쪽은 ' + (Math.max(a, b) === a ? 'A' : 'B') + '예요.'); },
     function () { var v = [ri(2, 8), ri(2, 8), ri(2, 8)]; var s = v[0] + v[1] + v[2]; if (s % 3 !== 0) { var add = 3 - (s % 3); v[2] += add; s += add; } return T(v.join(', ') + '의 평균은 얼마일까요?', s / 3, '합 ' + s + ' ÷ 3 = ' + (s / 3)); },
-    function () { var n = ri(3, 9); return T('사건이 일어날 가능성이 가장 큰 것은?', '가', '가능성은 수가 많을수록 커져요.', ['나', '다']); }
+    function () { var pairs = [[3, 8], [2, 5], [4, 9], [3, 10], [2, 7], [5, 9], [3, 7]]; var pr = pick(pairs), win = pr[0], tot = pr[1]; return C('카드 ' + tot + '장 중 ' + win + '장에 별표가 그려져 있어요. 한 장을 뽑을 때 별표 카드가 나올 가능성을 분수로 나타내면?', win + '/' + tot, [(tot - win) + '/' + tot, tot + '/' + win, win + '/' + (tot - win)], '전체 카드 ' + tot + '장 중 별표 카드는 ' + win + '장이므로 가능성은 ' + win + '/' + tot + '이에요.'); }
   ]);
 
   /* =====================================================================
@@ -49172,17 +49558,17 @@ var X20DRILL = (function () {
     function () { var b = pick([0.2, 0.4, 0.5, 0.8]); var k = Math.round(b * 10); var q = ri(2, 9); var a = q * k / 10; return H(decStr(Math.round(a * 10), 1) + ' ÷ ' + b + ' = □', q, '나누는 수를 자연수로 바꾸어 계산해요.'); },
     function () { var q = ri(11, 95), a = q * 4 / 10; return H(decStr(Math.round(a * 10), 1) + ' ÷ 0.4 = □', q, '0.4를 4로 바꾸면 몫을 10배 해야 해요.'); },
     function () { var b = ri(2, 8), q10 = ri(12, Math.min(95, Math.floor(999 / b))); return H(decStr(q10 * b, 1) + ' ÷ ' + b + ' = □', decStr(q10, 1), '소수 ÷ 자연수 — 자연수처럼 나눈 뒤 소수점을 찍어요.'); },
-    function () { var a = ri(2, 9), b = pick([0.2, 0.3, 0.4, 0.5]); return H(a + ' ÷ ' + b + ' = □', a / b, a + ' ÷ ' + b + ' = ' + (a / b)); },
+    function () { var a = ri(2, 9), b = pick([0.2, 0.4, 0.5]); return H(a + ' ÷ ' + b + ' = □', n2(a / b), a + ' ÷ ' + b + ' = ' + n2(a / b)); },
     function () { var b = pick([2, 4, 5]), q100 = b * ri(15, 60); return H(decStr(q100, 2) + ' ÷ ' + b + ' = □', decStr(q100 / b, 2), '소수 ÷ 자연수예요.'); },
     function () { var b = pick([0.2, 0.5]), q = ri(3, 9); return H('□ ÷ ' + b + ' = ' + q, decStr(Math.round(q * b * 10), 1), '□ = 몫 × 나누는 수 = ' + decStr(Math.round(q * b * 10), 1)); }
   ]);
 
   defUnit('m6-4', [
     function () { var total = pick([20, 25, 40, 50]), part = ri(2, 9); return T('전체 ' + total + '명 중 ' + part + '명이 찬성했습니다. 기준량은 몇 명일까요?', total, '기준이 되는 양은 전체 ' + total + '명이에요.'); },
-    function () { var a = ri(2, 9), b = ri(2, 9); while (b === a) b = ri(2, 9); return T(a + ' : ' + b + '에서 ' + b + '에 대한 ' + a + '의 비율을 분수로 나타내면?', F(a, b), '비율 = 비교하는 양 ÷ 기준량 = ' + a + ' ÷ ' + b + ' = ' + a + '/' + b); },
-    function () { var a = ri(2, 9), b = ri(2, 9), g = gcd(a, b); return T((a * g < 10 ? a * 2 : a * g) + ' : ' + (b * g < 10 ? b * 2 : b * g) + '를 가장 간단한 자연수의 비로 나타내면?', a + ' : ' + b, '두 수를 최대공약수로 나누면 ' + a + ' : ' + b); },
+    function () { var a = ri(2, 9), b = ri(2, 9); while (b === a) b = ri(2, 9); var g = gcd(a, b); return T(a + ' : ' + b + '에서 ' + b + '에 대한 ' + a + '의 비율을 기약분수로 나타내면?', F(a / g, b / g), '비율 = 비교하는 양 ÷ 기준량 = ' + a + ' ÷ ' + b + ' = ' + a + '/' + b + '이고, 최대공약수 ' + g + '로 약분하면 ' + (a / g) + '/' + (b / g) + '예요.'); },
+    function () { var a, b; do { a = ri(2, 9); b = ri(2, 9); } while (a === b || gcd(a, b) !== 1); var k = ri(2, 5); return T((a * k) + ' : ' + (b * k) + '를 가장 간단한 자연수의 비로 나타내면?', a + ' : ' + b, '앞 수와 뒤 수를 최대공약수 ' + k + '로 나누면 ' + a + ' : ' + b + '예요.'); },
     function () { var total = pick([20, 25, 40, 50]); var pct = pick([10, 20, 25, 40, 50, 60]); var part = total * pct / 100; if (part % 1) { pct = 20; part = total / 5; } return T(total + '명 중 ' + part + '명은 몇 %일까요?', pct + '%', part + ' ÷ ' + total + ' × 100 = ' + pct + '%'); },
-    function () { var a = ri(1, 9), b = ri(1, 9); while (b === a) b = ri(1, 9); return T(a + ' : ' + b + '의 기준량과 비교하는 양으로 알맞은 것은?', '기준량 ' + b + ', 비교하는 양 ' + a, '‘b에 대한 a’이므로 b가 기준량이에요.', ['기준량 ' + a + ', 비교하는 양 ' + b, '둘 다 기준량']); },
+    function () { var a = ri(1, 9), b = ri(1, 9); while (b === a) b = ri(1, 9); return C(a + ' : ' + b + '의 기준량과 비교하는 양으로 알맞은 것은?', '기준량 ' + b + ', 비교하는 양 ' + a, ['기준량 ' + a + ', 비교하는 양 ' + b, '둘 다 기준량', '둘 다 비교하는 양'], '‘' + b + '에 대한 ' + a + '’에서 기준량은 ' + b + ', 비교하는 양은 ' + a + '이에요.'); },
     function () { var p = pick([10, 20, 25, 30, 40, 50]), total = pick([20, 40, 60, 80, 100, 200]); total = total - (total % 10); return T('전체 ' + total + '명 중 ' + p + '%는 몇 명일까요?', total * p / 100, total + ' × ' + (p / 100) + ' = ' + total * p / 100 + '명'); },
     function () { var pr = pick([[1, 4], [1, 3], [2, 3], [3, 2], [1, 1], [3, 1], [4, 1], [1, 9]]); var r = pr[0], b = pr[1]; return C('비율 ' + F(r, r + b) + '을 백분율로 나타내면?', Math.round(r / (r + b) * 100) + '%', [Math.round(r / b * 100) + '%', Math.round((r + b) / r * 100) + '%', r + '%'], '비율 × 100 = 백분율이에요. ' + r + '/' + (r + b) + ' × 100 = ' + Math.round(r / (r + b) * 100) + '%'); }
   ]);
@@ -49209,7 +49595,7 @@ var X20DRILL = (function () {
 
   defUnit('m6-7', [
     function () { var w = ri(1, 3), d = ri(2, 5), n = ri(1, d - 1), k = ri(2, 3); var N = w * d + n; var r = reduce({ n: N, d: d * k }); return H(w + F(n, d) + ' ÷ ' + k + ' = □', r.n > r.d ? improper(r.n, r.d) : F(r.n, r.d), '대분수를 가분수로 바꾸고 분모에 ' + k + '을 곱해요.'); },
-    function () { var w = ri(1, 3), d = ri(2, 5), n = ri(1, d - 1); var N = w * d + n; return H(w + F(n, d) + ' ÷ ' + F(n, d) + ' = □', String(N), '가분수 ' + N + '/' + d + '를 ' + n + '/' + d + '로 나누면 ' + N + '이에요.'); },
+    function () { var w = ri(1, 3), d = ri(2, 5), n = ri(1, d - 1); var N = w * d + n; var r = reduce({ n: N, d: n }); return H(w + F(n, d) + ' ÷ ' + F(n, d) + ' = □', r.n > r.d ? improper(r.n, r.d) : F(r.n, r.d), '대분수를 가분수 ' + N + '/' + d + '로 고쳐 ' + N + '/' + d + ' ÷ ' + n + '/' + d + ' = ' + N + '/' + n + '을 계산해요.'); },
     function () { var w = ri(1, 2), d = ri(2, 4), n = ri(1, d - 1), d2 = ri(2, 4), n2 = ri(1, d2 - 1); var N = w * d + n; var r = reduce({ n: N * d2, d: d * n2 }); return H(w + F(n, d) + ' ÷ ' + F(n2, d2) + ' = □', r.n > r.d ? improper(r.n, r.d) : F(r.n, r.d), '나누는 분수를 뒤집어 곱해요.'); },
     function () { var d = ri(2, 5), n = ri(1, d - 1), ans = ri(2, 5); var num = ans * n, den = d; var r = reduce({ n: num, d: den }); return H('□ ÷ ' + F(n, d) + ' = ' + ans, r.n > r.d ? improper(r.n, r.d) : F(r.n, r.d), '□ = 몫 × 나누는 수 = ' + ans + ' × ' + n + '/' + d); },
     function () { var n = ri(1, 4), d = ri(2, 5); return H(F(n, d) + ' ÷ ' + F(n, d) + ' = □', '1', '같은 수로 나누면 1이에요.'); },
@@ -49222,7 +49608,7 @@ var X20DRILL = (function () {
     function () { var q = ri(2, 9), b = pick([0.2, 0.4, 0.5, 0.8]); var A = Math.round(q * b * 10); return H(decStr(A, 1) + ' ÷ ' + b + ' = □', q, '나누는 수를 자연수로 바꾸어 계산해요.'); },
     function () { var b = pick([0.3, 0.6, 0.9]), q = ri(2, 9), r = 0.1; return H(decStr(Math.round(q * b * 10 + 1), 1) + ' ÷ ' + b + ' = □ … ' + r, q, '몫과 나머지를 구해요.'); },
     function () { var b = pick([2, 4, 5]), q100 = b * ri(15, 90); return H(decStr(q100, 2) + ' ÷ ' + b + ' = □', decStr(q100 / b, 2), '소수 ÷ 자연수예요.'); },
-    function () { var B10 = pick([2, 4, 5, 8]), q10 = ri(12, 60), A10 = q10 * B10; if (A10 > 999) { B10 = 2; A10 = q10 * B10; } return H(decStr(A10, 1) + ' ÷ 0.' + B10 + ' = □', decStr(q10, 1), '소수 ÷ 소수 — 소수점을 옮겨 자연수로 나눠요.'); },
+    function () { var B10 = pick([2, 4, 5, 8]), q10 = ri(12, 60), A10 = q10 * B10; if (A10 > 999) { B10 = 2; A10 = q10 * B10; } return H(decStr(A10, 1) + ' ÷ 0.' + B10 + ' = □', String(q10), '소수점을 오른쪽으로 한 칸씩 옮겨 ' + A10 + ' ÷ ' + B10 + ' = ' + q10 + '으로 계산해요.'); },
     function () { var a = ri(2, 9); return H(a + ' ÷ 0.5 = □', a * 2, a + ' ÷ 0.5 = ' + a + ' × 2 = ' + (a * 2)); },
     function () { var b = pick([2, 4, 5]), q100 = b * ri(15, 80); return H(decStr(q100, 2) + ' ÷ ' + b + ' = □', decStr(q100 / b, 2), '소수 ÷ 자연수예요.'); }
   ]);
@@ -49242,7 +49628,7 @@ var X20DRILL = (function () {
     function () { var total = pick([24, 36, 48, 60]), r1 = ri(1, 3), r2 = ri(2, 4); var parts = r1 + r2; if (total % parts !== 0) total = parts * ri(3, 8); return T(total + '장을 ' + r1 + ' : ' + r2 + '로 나누면 큰 쪽은 몇 장일까요?', total / parts * Math.max(r1, r2), total + ' ÷ ' + parts + ' = ' + (total / parts) + ', ' + Math.max(r1, r2) + '몫 → ' + total / parts * Math.max(r1, r2) + '장'); },
     function () { var total = pick([30, 40, 50, 60, 70]), r1 = ri(1, 3), r2 = ri(1, 3); while (r2 === r1) r2 = ri(1, 3); var parts = r1 + r2; total = parts * ri(3, 10); return T(total + '개를 ' + r1 + ' : ' + r2 + '로 나누면 작은 쪽은 몇 개일까요?', total / parts * Math.min(r1, r2), total + ' ÷ ' + parts + ' = ' + (total / parts) + ' → 작은 쪽 ' + total / parts * Math.min(r1, r2) + '개'); },
     function () { var a = ri(2, 5), b = ri(2, 5); return T(a + ' : ' + b + ' = ' + (a * 2) + ' : □에서 □는?', b * 2, a + '×□ = ' + b + '×' + (a * 2) + ' → □ = ' + b * 2); },
-    function () { var a = ri(2, 6), k = ri(2, 5); return T(a + ' : ' + (a + k) + '에서 두 수의 비가 나타내는 것은?', '전체 ' + (2 * a + k) + ' 중 ' + a, '비 ' + a + ' : ' + (a + k) + '는 전체 ' + (2 * a + k) + '을 ' + a + '와 ' + (a + k) + '로 나눈 것이에요.', ['전체 ' + a + ' 중 ' + (a + k), '전체 ' + (a + k) + ' 중 ' + a]); },
+    function () { var a = ri(2, 6), k = ri(2, 5); return C(a + ' : ' + (a + k) + '에서 두 수의 비가 나타내는 것은?', '전체 ' + (2 * a + k) + ' 중 ' + a, ['전체 ' + a + ' 중 ' + (a + k), '전체 ' + (a + k) + ' 중 ' + a, '전체 ' + (2 * a + k) + ' 중 ' + (a + k)], '비 ' + a + ' : ' + (a + k) + '는 전체 ' + (2 * a + k) + '을 ' + a + '와 ' + (a + k) + '로 나눈 것이에요.'); },
     function () { var t = pick([3, 4, 5]), total = t * ri(4, 9); return T(total + '개를 1 : ' + (t - 1) + '로 나누면 큰 쪽은 몇 개?', total / t * (t - 1), total + ' ÷ ' + t + ' = ' + (total / t) + ' → ' + (t - 1) + '몫 = ' + total / t * (t - 1)); },
     function () { var a = ri(2, 6), b = ri(2, 6); return C(a + ' : ' + b + '의 외항과 내항으로 알맞은 것은?', '외항 ' + a + ', ' + b + ' / 내항 ' + b + ', ' + a, ['외항 ' + a + ', ' + a + ' / 내항 ' + b + ', ' + b, '외항 ' + b + ', ' + a + ' / 내항 ' + a + ', ' + b], '앞뒤의 ' + a + ', ' + b + '가 외항이에요.'); }
   ]);
@@ -52075,37 +52461,37 @@ var FAMILY = {
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 기초 · 한 자리 덧셈·뺄셈을 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=mix&lv=low&g=1&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 맛보기 · 초1~2 국어 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g12&subj=korean&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초1~2 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e12&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초1 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=1&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초1 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=1&back=1' }
   ],
   2: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 곱셈구구를 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=mul&lv=low&g=2&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초1~2 수학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g12&subj=math&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초1~2 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e12&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초2 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=2&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초2 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=2&back=1' }
   ],
   3: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 곱셈·나눗셈을 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=mdiv&lv=mid&g=3&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초3~4 사회 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g34&subj=social&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초3~4 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e34&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초3 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=3&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초3 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=3&back=1' }
   ],
   4: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 큰 수·곱셈·나눗셈을 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=mdiv&lv=high&g=4&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초3~4 과학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g34&subj=science&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초3~4 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e34&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초4 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=4&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초4 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=4&back=1' }
   ],
   5: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 분수를 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=frac&lv=high&g=5&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초5~6 과학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g56&subj=science&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초5~6 심화 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e56&g=5&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초5 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=5&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초5 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=5&back=1' }
   ],
   6: [
     { id: 'race', ic: '🏎️', cls: 'race', name: '매쓰 드릴 레이싱 100', sub: '수학 심화 · 분수·소수 나눗셈을 달리며 풀어요', href: 'https://toheartgirl.github.io/happystudy/math-racing/?from=study&k=frac&lv=high&g=6&back=1' },
     { id: 'hanja', ic: '📜', cls: 'hanja', name: '한자 아지트', sub: '한자 어휘 복습 · 초5~6 과학 교과 어휘', href: 'https://toheartgirl.github.io/happystudy/hanja-chinese/?from=study&go=textbook&tier=g56&subj=science&back=1' },
     { id: 'write', ic: '✍️', cls: 'write', name: '한글 맞춤법 · 받아쓰기', sub: '받아쓰기 초5~6 심화 · 문장을 듣고 써요', href: 'https://toheartgirl.github.io/happystudy/korean-spelling/?from=study&tab=dictation&lv=e56&g=6&back=1' },
-    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '먼지와 떠나는 두뇌 대결 · 초6 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=6&back=1' }
+    { id: 'chess', ic: '🐱', cls: 'chess', name: '고양이 체스', sub: '야옹이와 떠나는 두뇌 대결 · 초6 수준 난이도부터', href: 'https://toheartgirl.github.io/happystudy/cat-chess/?from=study&g=6&back=1' }
   ]
 };
 function familyFor(grade) { return FAMILY[grade] || FAMILY[2]; }
@@ -54060,7 +54446,7 @@ try {
       K: K, unitsForSem: unitsForSem, buildUnitObjs: buildUnitObjs, passagesForSem: passagesForSem, semOfUnitId: semOfUnitId, subjectSemSub: subjectSemSub, semOverview: semOverview, subjectKeysOf: subjectKeysOf, subjectMeta: subjectMeta, pickSem: pickSem, semBankCount: semBankCount, semPool: semPool, buildMixed: buildMixed, defaultSemNow: defaultSemNow,
       X20PDF: X20PDF, X20SHEET: X20SHEET, X20DRILL: X20DRILL, X20MIS: X20MIS, X20FAM: X20FAM,
       X21BOOST: X21BOOST, X21WEAK: X21WEAK, buildWeakQueue: buildWeakQueue, fallbackTip: fallbackTip, getWeakUi: function () { return weakUi; }, getPdfUi: function () { return pdfUi; }, openPdfDone: openPdfDone,
-      X22BOARD: X22BOARD, X23UP: X23UP, showBoard: showBoard, renderBoard: renderBoard, getBoardUi: function () { return boardUi; }, makeUnitDrill: makeUnitDrill, canDrillUnit: canDrillUnit,
+      X22BOARD: X22BOARD, X23UP: X23UP, X24UP: (typeof X24UP !== 'undefined' ? X24UP : null), showBoard: showBoard, renderBoard: renderBoard, getBoardUi: function () { return boardUi; }, makeUnitDrill: makeUnitDrill, canDrillUnit: canDrillUnit,
       renderHome: renderHome, goHome: goHome,
       makeDrill: makeDrill, makeWrongPdf: makeWrongPdf, openDrillSheet: openDrillSheet, closeDrillSheet: closeDrillSheet,
       getSession: function () { return session; }, startSession: startSession, computeMis: computeMis, showSubject: showSubject
