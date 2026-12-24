@@ -1,0 +1,54 @@
+
+=== A. 정적 ===
+PASS A.01 sw.js: CACHE = haru-block-v13-4-1 · 이전 캐시명(v13-4;) 없음 · PRECACHE voice-packs/native-alarm · NET_TIMEOUT 2000
+PASS A.02 app.js: HB.version 2.11.5 · 백업 안내 v2.11.5 · 2.11.4 없음
+PASS A.03 index.html CSS: #nowJump.show ~ .toast bottom +66px(칩 44 + 간격 10 + 12) — 지금으로 보일 때만 토스트를 위로
+PASS A.04 native-alarm.js: getRespectRingerMode 호출 · setRespectRingerMode({enabled}) · 상태 변수 ringer · 전용 refreshRinger
+PASS A.05 토글 행 문구: “휴대폰 무음/진동 모드 따르기 (기본 켜짐)” · 현재 상태 벨소리/진동/무음 · 동작 안내 4종 정확 포함
+PASS A.06 토글 행 아이콘: 직접 그린 커스텀 SVG(viewBox 0 0 24 24 · stroke-width 1.9 · round) · 행에 OS 이모지 0
+PASS A.07 토글 CSS: --brand-ink/--brand-soft/--ink-3 토큰 · 스위치 48×44(::before 트랙 · ::after 노브) · 오류 --danger · 새 코드에 OS 이모지 0
+PASS A.08 구버전 APK 안전 건너뛰기: supported=false → ringerRowHtml 빈 문자열 · getRespectRingerMode 없음/reject 조용히 catch · 문구 주석
+PASS A.09 켜기/끄기 오류 방어: setRespectRingerMode 없음/throw/reject → ringer.err 인라인 표시 · busy 잠금 · 상태 되돌림 없음(성공 시에만 반영)
+PASS A.10 시트 열림/부팅/가시화/포커스/2.5초(시트 열림 중)마다 refreshRinger · renderSheet에 ringerRowHtml 삽입
+
+=== B. 무음/진동 토글 ===
+PASS B.01 2.10-ringer 모의 플러그인: 설정 시트에 토글 행 표시 · 제목 “휴대폰 무음/진동 모드 따르기 (기본 켜짐)” · role=switch aria-checked=true — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 벨소리 정상 알림 + 목소리 · 알림음·진동·부모 목소리가 정상으로 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 7
+PASS B.02 기본(벨소리·켜짐): 현재 상태 “벨소리” + “정상 알림 + 목소리” 안내 · 아이콘 커스텀 SVG(20×20 · viewBox 24 · stroke 1.9) · 행 OS 이모지 0 — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 벨소리 정상 알림 + 목소리 · 알림음·진동·부모 목소리가 정상으로 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 7
+PASS B.03 부팅·시트 열기에서 getRespectRingerMode 호출됨(≥2) · getPermissionStatus도 호출 · 가로 넘침 0 · 스위치 터치 48×44 — ({'getCalls': 3, 'getPerm': 2}, {'sw': 390, 'cw': 390, 'sh': 723, 'ch': 723}, 48, 44)
+PASS B.04 스위치 ON 색 대비(낮): 트랙 vs 행 배경 5.14 · 노브 vs 트랙 5.44 (둘 다 ≥ 3.0) · 트랙 라운딩/높이 27~30 — {'track': 'rgb(184, 67, 27)', 'knob': 'rgb(255, 255, 255)', 'rowBg': 'rgb(251, 248, 243)', 'trackVsRow': 5.14, 'knobVsTrack': 5.44, 'trackW': 46, 'trackH': 28, 'radius': '999px'}
+PASS B.05 폰 무음 모드(켜짐): “지금 무음” + “조용한 배너만” · 소리·진동·목소리 없음 안내 · aria-checked 유지 — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 무음 조용한 배너만 · 소리·진동·목소리 없이 알림 배너만 떠요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 77, 'ro
+PASS B.06 폰 진동 모드(켜짐): “지금 진동” + “진동 + 배너만” · 소리·목소리 없음 안내 — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 진동 진동 + 배너만 · 소리·목소리 없이 진동과 알림 배너만 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 77, 
+PASS B.07 토글 OFF 1탭: setRespectRingerMode({enabled:false}) 호출 · aria-checked=false · data-hn-ringer=off · “무음모드에서도 울림” 안내 · 토스트 “무음모드에서도 울려요” — ([{'enabled': False}], {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 무음 무음모드에서도 울림 · 휴대폰이 무음·진동이어도 기상 알람처럼 소리와 목소리로 울려요', 'aria': 'false', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'off
+PASS B.08 스위치 OFF 색 대비(낮): 트랙 vs 행 배경 4.81 · 노브 vs 트랙 5.10 (≥ 3.0) — {'track': 'rgb(117, 109, 98)', 'knob': 'rgb(255, 255, 255)', 'rowBg': 'rgb(251, 248, 243)', 'trackVsRow': 4.81, 'knobVsTrack': 5.1, 'trackW': 46, 'trackH': 28, 'radius': '999px'}
+PASS B.09 토글 다시 ON 1탭: setRespectRingerMode({enabled:true}) · aria-checked=true · 폰 진동 상태 반영 “진동 + 배너만” 복귀 · 토스트 “휴대폰 무음/진동 모드를 따라요” — ([{'enabled': True}], {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 진동 진동 + 배너만 · 소리·목소리 없이 진동과 알림 배너만 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, '
+PASS B.10 오류 방어(set reject): 상태 되돌림(aria-checked=true 유지 · data-hn-ringer=on) · 인라인 오류 role=alert “바꾸지 못했어요” · 성공 토스트 없음 — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 진동 진동 + 배너만 · 소리·목소리 없이 진동과 알림 배너만 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 77, 
+PASS B.11 오류 뒤 재시도 성공: {enabled:false} 적용 · 오류 메시지 사라짐 · aria-checked=false — {'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 진동 무음모드에서도 울림 · 휴대폰이 무음·진동이어도 기상 알람처럼 소리와 목소리로 울려요', 'aria': 'false', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'off', 'swW': 48, 'swH': 44
+PASS B.12 앱 알람 설정 시트(라이트·무음·켜짐) 텍스트 63개 WCAG 대비 최저 4.61 ≥ 4.5 · 실패 0 (토글 행 요소 3개 포함)
+PASS B.13 토글 행 가로 넘침 0 · 스위치가 시트/행 안(오른쪽 여백 ≥ 8px) · 시트 스크롤 가능 ≤ 92dvh · 콘솔/페이지 오류 0
+PASS B.14 앱 알람 설정 시트(밤·진동·켜짐) 텍스트 62개 WCAG 대비 최저 4.58 ≥ 4.5 · 실패 0 · 스위치 대비 트랙/배경 7.75·노브/트랙 8.23 ≥ 3.0
+PASS B.15 밤·토글 OFF: “무음모드에서도 울림” 텍스트 대비 실패 0 · 스위치 OFF 대비 5.02·5.33 ≥ 3.0 · 오류 0
+PASS B.16 320x568 토글 행 레이아웃: 행 폭 284 · 아이콘→본문 겹침 0 · 스위치 48×44 행 안 여백 ≥ 8 · 시트 가로 넘침 0 · 대비 최저 4.61 실패 0 — ({'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 벨소리 정상 알림 + 목소리 · 알림음·진동·부모 목소리가 정상으로 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 
+PASS B.16 412x915 토글 행 레이아웃: 행 폭 376 · 아이콘→본문 겹침 0 · 스위치 48×44 행 안 여백 ≥ 8 · 시트 가로 넘침 0 · 대비 최저 4.61 실패 0 — ({'title': '휴대폰 무음/진동 모드 따르기 (기본 켜짐)', 'now': '지금 벨소리 정상 알림 + 목소리 · 알림음·진동·부모 목소리가 정상으로 울려요', 'aria': 'true', 'role': 'switch', 'lab': '휴대폰 무음/진동 모드 따르기', 'state': 'on', 'swW': 48, 'swH': 44, 'rowH': 
+PASS B.17 구버전 APK(메서드 없음): 시트 정상 열림 · 토글 행 없음(조용히 숨김) · 기존 권한 3행+테스트 버튼 유지 · 오류 0 — ({'open': True, 'row': False, 'rows': 3, 'test': True, 'text': '🔔 알림 허용 알람 카드를 화면에 띄워요 ✓ 켜짐 ⏱ 정확한 알람 정각에 딱 맞춰 울려요 ✓ 켜짐 🔋 배터리 최적화 예외 앱이 잠들어도 알람이 멈추지 않아요 ✓ 켜짐 📅 예약된 앱 알람 64개 방금 맞춤 다음 알람 · 오늘 11:00 수학 개념
+PASS B.18 구버전 APK(unimplemented reject): getRespectRingerMode 시도 3회 모두 조용히 catch · 토글 행/오류 없음 · 시트 정상 · 콘솔/페이지 오류 0 — ({'open': True, 'row': False, 'rows': 3, 'getCalls': 3, 'err': ''}, [])
+
+=== C. 토스트 ↔ 지금으로 겹침 ===
+PASS C.01 390x844·light 토스트↔지금으로 동시 표시 · 겹침 면적 0.00px²(0) · 세로 간격 10.0px(≥10) · 가로 넘침 0 · 좌표 교차 있어도 세로 분리 — ({'toastShow': True, 'jumpShow': True, 'msg': '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요', 't': {'l': 71.2, 'r': 318.8, 't': 677.8, 'b': 714, 'h': 36.2}, 'j': {'l': 283, 'r': 376, 't': 724, 'b': 768, 'h': 44}, 'overlap
+PASS C.05 지금으로 클릭 → 칩 숨김(False) · 토스트 아직 표시(True) 중 bottom 원위치 78px(78px=탭바 64+14) · 가로 넘침 0 — {'toastShow': True, 'jumpShow': False, 'msg': '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요', 't': {'l': 71.2, 'r': 318.8, 't': 729.8, 'b': 766, 'h': 36.2}, 'j': {'l': 283, 'r': 376, 't': 740, 'b': 784, 'h': 44}, 'overlap
+PASS C.02 320x568·light 토스트↔지금으로 동시 표시 · 겹침 면적 0.00px²(0) · 세로 간격 10.0px(≥10) · 가로 넘침 0 · 좌표 교차 있어도 세로 분리 — ({'toastShow': True, 'jumpShow': True, 'msg': '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요', 't': {'l': 36.2, 'r': 283.8, 't': 401.8, 'b': 438, 'h': 36.2}, 'j': {'l': 213, 'r': 306, 't': 448, 'b': 492, 'h': 44}, 'overlap
+PASS C.03 412x915·light 토스트↔지금으로 동시 표시 · 겹침 면적 0.00px²(0) · 세로 간격 10.0px(≥10) · 가로 넘침 0 · 좌표 교차 있어도 세로 분리 — ({'toastShow': True, 'jumpShow': True, 'msg': '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요', 't': {'l': 82.2, 'r': 329.8, 't': 748.8, 'b': 785, 'h': 36.2}, 'j': {'l': 305, 'r': 398, 't': 795, 'b': 839, 'h': 44}, 'overlap
+PASS C.04 390x844·dark 토스트↔지금으로 동시 표시 · 겹침 면적 0.00px²(0) · 세로 간격 10.0px(≥10) · 가로 넘침 0 · 좌표 교차 있어도 세로 분리 — ({'toastShow': True, 'jumpShow': True, 'msg': '오늘 하루는 쉬는 날 — 스케줄을 멈췄어요', 't': {'l': 71.2, 'r': 318.8, 't': 677.8, 'b': 714, 'h': 36.2}, 'j': {'l': 283, 'r': 376, 't': 724, 'b': 768, 'h': 44}, 'overlap
+PASS C.06 토스트 표시 중(light) WCAG 대비 최저 4.64 ≥ 4.5 · 실패 0 · 토스트 요소 1개
+PASS C.06 토스트 표시 중(dark) WCAG 대비 최저 5.33 ≥ 4.5 · 실패 0 · 토스트 요소 1개
+
+=== D. 대표 스크린샷 ===
+PASS D.01 스크린샷 v1341-01-toast-nowjump-390.png (토스트·지금으로 동시 · 겹침 0.00)
+PASS D.02 스크린샷 v1341-02-ringer-sheet-light-390.png
+PASS D.03 스크린샷 v1341-03-ringer-off-light-390.png (무음모드에서도 울림)
+PASS D.04 스크린샷 v1341-04-ringer-sheet-dark-390.png (무음·조용한 배너만)
+PASS D.05 스크린샷 v1341-05-ringer-sheet-320.png
+PASS D.06 스크린샷 v1341-06-toast-nowjump-320.png (겹침 0.00 · 간격 10.0px)
+PASS D.07 스크린샷 v1341-07-toast-nowjump-412.png (겹침 0.00 · 간격 10.0px)
+
+
+== 43/43 PASS · console errors 0 ==

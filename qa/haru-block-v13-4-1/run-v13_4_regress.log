@@ -1,0 +1,170 @@
+
+=== A. 정적 ===
+PASS A.01 sw.js: CACHE haru-block-v13-4 · v13-3 캐시명 없음 · PRECACHE 유지 · 네트워크 우선 2초
+PASS A.02 app.js: HB.version 2.11.5 · 백업 안내 v2.11.5 · hb:alarmControl:v1 · hb:pausedDates:v1 · lockWithGate
+PASS A.03 헤더에 OS 이모지 0 (📅·🖥️·⏱·🔔·⏸·▶·↺·✓ 전부 없음)
+PASS A.04 헤더 커스텀 SVG: viewBox 0 0 24 24 · stroke-linecap round · stroke-width 1.9 · hd-svg 5개+ · 캘린더 오늘 날짜 숫자(#calDateNum)
+PASS A.05 알람 퀵 제어 버튼: 3종 커스텀 SVG(정상 bell · 무음 bellOff+사선 · 일시중지 이중 막대 fill) 전환 클래스
+PASS A.06 index.html CSS: 브랜드 톤(--brand --ink) · pause 버튼 bg var(--brand)/color #1B0F08 · mute gold-soft · 권한 경고 빨간 점(::after 9px) · 320 컴팩트 규칙
+PASS A.07 타이머 위젯 버튼에 ⏸ ▶ ↺ ✓ 🕒 ✋ OS 이모지 0 · uiIco(pauseBars/play/reset/plus/check/clock/sliders) SVG
+PASS A.08 app.js·native-alarm.js: 버튼 라벨에 남은 ⏸ ▶ ↺ 🔔 OS 이모지 0 (핵심 제어 버튼 전부 currentColor SVG)
+PASS A.09 CSS 보정 배지 위치: .ttr-badge right:2px · top:-7px (테두리와 겹침/잘림 없음)
+PASS A.10 native-alarm.js: hb:alarmControl:v1 차단(alarmControlBlocking → buildSchedule []) · hb-alarm-control 이벤트 즉시 syncNow · 권한 경고는 #alarmQuickBtn 빨간 점(perm-warn) · 옛 헤더 버튼 항상 숨김
+PASS A.11 앱.js 알람 상태 헬퍼: acPaused/acMuted/fireAlarm 정지 · checkAlarms 정지 · onTimerFinished 정지 · statsPlanOfDay/통계Streak 쉬는 날 제외 · 백업 hb:* 자동 포함
+
+=== B. 헤더 SVG 반응형 ===
+PASS B.412x915 light 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 12.0px ≥ 6 (시계 상자 85.5 ≥ 글자 85.5) · 높이 44+ · 헤더 69px — {'vw': 412, 'sw': 412, 'hdrH': 69, 'nowH': 33, 'clockRight': 101.5, 'firstLeft': 113.5, 'gap': 12, 'textRight': 101.5, 'gapText': 12, 'boxW': 85.5, 'textW': 85.5, 'btns': [{'id': 'calOpenBtn', 'l': 11
+PASS B.412x915 light 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 22, '1.9px'), ('standOpenBtn', 22, '1.9px'), ('alarmQuickBtn', 22, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.412x915 light 아이콘 대비(그래픽 3:1+): normal bell 15.80 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('standOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('alarmQuickBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('top
+PASS B.412x915 light 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 15.80 ≥ 4.5 — [{'s': 'normal', 'w': 22, 'h': 22, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.412x915 light mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 6.15 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 216, 'r': 260, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(122, 82, 16)', 'bg': 'rgb(252, 241, 216)', 'cr': 6.15, 'state': 
+PASS B.412x915 light pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 5.76 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 216, 'r': 260, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(235, 101, 52)', 'cr': 5.76, 'state': 'pa
+PASS B.412x915 light 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 412, 'sw': 412, 'hdrH': 69, 'nowH': 33, 'clockRight': 101.5, 'firstLeft': 113.5, 'gap': 12, 'textRight': 101.5, 'gapText': 12, 'boxW': 85.5, 'textW': 85.5, 'btns': [{'id': 'calOpenBtn', 'l': 11
+PASS B.412x915 light 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 412}, [])
+PASS B.390x844 light 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 18.7px ≥ 6 (시계 상자 80.8 ≥ 글자 80.8) · 높이 44+ · 헤더 69px — {'vw': 390, 'sw': 390, 'hdrH': 69, 'nowH': 31, 'clockRight': 96.8, 'firstLeft': 115.5, 'gap': 18.7, 'textRight': 96.8, 'gapText': 18.7, 'boxW': 80.8, 'textW': 80.8, 'btns': [{'id': 'calOpenBtn', 'l': 
+PASS B.390x844 light 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 22, '1.9px'), ('standOpenBtn', 22, '1.9px'), ('alarmQuickBtn', 22, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.390x844 light 아이콘 대비(그래픽 3:1+): normal bell 15.80 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('standOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('alarmQuickBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('top
+PASS B.390x844 light 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 15.80 ≥ 4.5 — [{'s': 'normal', 'w': 22, 'h': 22, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.390x844 light mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 6.15 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 214, 'r': 258, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(122, 82, 16)', 'bg': 'rgb(252, 241, 216)', 'cr': 6.15, 'state': 
+PASS B.390x844 light pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 5.76 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 214, 'r': 258, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(235, 101, 52)', 'cr': 5.76, 'state': 'pa
+PASS B.390x844 light 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 390, 'sw': 390, 'hdrH': 69, 'nowH': 31, 'clockRight': 96.8, 'firstLeft': 115.5, 'gap': 18.7, 'textRight': 96.8, 'gapText': 18.7, 'boxW': 80.8, 'textW': 80.8, 'btns': [{'id': 'calOpenBtn', 'l': 
+PASS B.390x844 light 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 390}, [])
+PASS B.360x740 light 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 45.0px ≥ 6 (시계 상자 74.0 ≥ 글자 68.4) · 높이 44+ · 헤더 69px — {'vw': 360, 'sw': 360, 'hdrH': 69, 'nowH': 26, 'clockRight': 90, 'firstLeft': 135, 'gap': 45, 'textRight': 90, 'gapText': 45, 'boxW': 74, 'textW': 68.4, 'btns': [{'id': 'calOpenBtn', 'l': 135, 'r': 17
+PASS B.360x740 light 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 20, '1.9px'), ('standOpenBtn', 17, '1.9px'), ('alarmQuickBtn', 20, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.360x740 light 아이콘 대비(그래픽 3:1+): normal bell 15.80 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('standOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('alarmQuickBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('top
+PASS B.360x740 light 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 15.80 ≥ 4.5 — [{'s': 'normal', 'w': 20, 'h': 20, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.360x740 light mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 6.15 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 219, 'r': 257, 't': 12, 'b': 56, 'w': 38, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(122, 82, 16)', 'bg': 'rgb(252, 241, 216)', 'cr': 6.15, 'state': 
+PASS B.360x740 light pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 5.76 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 219, 'r': 257, 't': 12, 'b': 56, 'w': 38, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(235, 101, 52)', 'cr': 5.76, 'state': 'pa
+PASS B.360x740 light 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 360, 'sw': 360, 'hdrH': 69, 'nowH': 26, 'clockRight': 90, 'firstLeft': 135, 'gap': 45, 'textRight': 90, 'gapText': 45, 'boxW': 74, 'textW': 68.4, 'btns': [{'id': 'calOpenBtn', 'l': 135, 'r': 17
+PASS B.360x740 light 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 360}, [])
+PASS B.320x568 light 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 26.3px ≥ 6 (시계 상자 64.0 ≥ 글자 62.7) · 높이 44+ · 헤더 69px — {'vw': 320, 'sw': 320, 'hdrH': 69, 'nowH': 24, 'clockRight': 80, 'firstLeft': 106.3, 'gap': 26.3, 'textRight': 80, 'gapText': 26.3, 'boxW': 64, 'textW': 62.7, 'btns': [{'id': 'calOpenBtn', 'l': 106.3,
+PASS B.320x568 light 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 20, '1.9px'), ('standOpenBtn', 17, '1.9px'), ('alarmQuickBtn', 20, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.320x568 light 아이콘 대비(그래픽 3:1+): normal bell 15.80 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('standOpenBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('alarmQuickBtn', 15.8, 'rgb(38, 34, 29)', 'rgb(255, 255, 255)'), ('top
+PASS B.320x568 light 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 15.80 ≥ 4.5 — [{'s': 'normal', 'w': 20, 'h': 20, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.320x568 light mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 6.15 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 186.3, 'r': 222.3, 't': 12, 'b': 56, 'w': 36, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(122, 82, 16)', 'bg': 'rgb(252, 241, 216)', 'cr': 6.15, 'stat
+PASS B.320x568 light pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 5.76 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 186.3, 'r': 222.3, 't': 12, 'b': 56, 'w': 36, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(235, 101, 52)', 'cr': 5.76, 'state':
+PASS B.320x568 light 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 320, 'sw': 320, 'hdrH': 69, 'nowH': 24, 'clockRight': 80, 'firstLeft': 106.3, 'gap': 26.3, 'textRight': 80, 'gapText': 26.3, 'boxW': 64, 'textW': 62.7, 'btns': [{'id': 'calOpenBtn', 'l': 106.3,
+PASS B.320x568 light 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 320}, [])
+PASS B.412x915 dark 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 12.0px ≥ 6 (시계 상자 85.5 ≥ 글자 85.5) · 높이 44+ · 헤더 69px — {'vw': 412, 'sw': 412, 'hdrH': 69, 'nowH': 33, 'clockRight': 101.5, 'firstLeft': 113.5, 'gap': 12, 'textRight': 101.5, 'gapText': 12, 'boxW': 85.5, 'textW': 85.5, 'btns': [{'id': 'calOpenBtn', 'l': 11
+PASS B.412x915 dark 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 22, '1.9px'), ('standOpenBtn', 22, '1.9px'), ('alarmQuickBtn', 22, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.412x915 dark 아이콘 대비(그래픽 3:1+): normal bell 14.50 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('standOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('alarmQuickBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('top
+PASS B.412x915 dark 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 14.50 ≥ 4.5 — [{'s': 'normal', 'w': 22, 'h': 22, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.412x915 dark mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 7.66 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 216, 'r': 260, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(242, 187, 75)', 'bg': 'rgb(58, 45, 20)', 'cr': 7.66, 'state': 'm
+PASS B.412x915 dark pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 8.07 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 216, 'r': 260, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(255, 138, 88)', 'cr': 8.07, 'state': 'pa
+PASS B.412x915 dark 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 412, 'sw': 412, 'hdrH': 69, 'nowH': 33, 'clockRight': 101.5, 'firstLeft': 113.5, 'gap': 12, 'textRight': 101.5, 'gapText': 12, 'boxW': 85.5, 'textW': 85.5, 'btns': [{'id': 'calOpenBtn', 'l': 11
+PASS B.412x915 dark 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 412}, [])
+PASS B.390x844 dark 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 18.7px ≥ 6 (시계 상자 80.8 ≥ 글자 80.8) · 높이 44+ · 헤더 69px — {'vw': 390, 'sw': 390, 'hdrH': 69, 'nowH': 31, 'clockRight': 96.8, 'firstLeft': 115.5, 'gap': 18.7, 'textRight': 96.8, 'gapText': 18.7, 'boxW': 80.8, 'textW': 80.8, 'btns': [{'id': 'calOpenBtn', 'l': 
+PASS B.390x844 dark 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 22, '1.9px'), ('standOpenBtn', 22, '1.9px'), ('alarmQuickBtn', 22, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.390x844 dark 아이콘 대비(그래픽 3:1+): normal bell 14.50 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('standOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('alarmQuickBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('top
+PASS B.390x844 dark 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 14.50 ≥ 4.5 — [{'s': 'normal', 'w': 22, 'h': 22, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.390x844 dark mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 7.66 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 214, 'r': 258, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(242, 187, 75)', 'bg': 'rgb(58, 45, 20)', 'cr': 7.66, 'state': 'm
+PASS B.390x844 dark pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 8.07 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 214, 'r': 258, 't': 12, 'b': 56, 'w': 44, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(255, 138, 88)', 'cr': 8.07, 'state': 'pa
+PASS B.390x844 dark 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 390, 'sw': 390, 'hdrH': 69, 'nowH': 31, 'clockRight': 96.8, 'firstLeft': 115.5, 'gap': 18.7, 'textRight': 96.8, 'gapText': 18.7, 'boxW': 80.8, 'textW': 80.8, 'btns': [{'id': 'calOpenBtn', 'l': 
+PASS B.390x844 dark 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 390}, [])
+PASS B.360x740 dark 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 45.0px ≥ 6 (시계 상자 74.0 ≥ 글자 68.4) · 높이 44+ · 헤더 69px — {'vw': 360, 'sw': 360, 'hdrH': 69, 'nowH': 26, 'clockRight': 90, 'firstLeft': 135, 'gap': 45, 'textRight': 90, 'gapText': 45, 'boxW': 74, 'textW': 68.4, 'btns': [{'id': 'calOpenBtn', 'l': 135, 'r': 17
+PASS B.360x740 dark 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 20, '1.9px'), ('standOpenBtn', 17, '1.9px'), ('alarmQuickBtn', 20, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.360x740 dark 아이콘 대비(그래픽 3:1+): normal bell 14.50 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('standOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('alarmQuickBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('top
+PASS B.360x740 dark 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 14.50 ≥ 4.5 — [{'s': 'normal', 'w': 20, 'h': 20, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.360x740 dark mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 7.66 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 219, 'r': 257, 't': 12, 'b': 56, 'w': 38, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(242, 187, 75)', 'bg': 'rgb(58, 45, 20)', 'cr': 7.66, 'state': 'm
+PASS B.360x740 dark pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 8.07 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 219, 'r': 257, 't': 12, 'b': 56, 'w': 38, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(255, 138, 88)', 'cr': 8.07, 'state': 'pa
+PASS B.360x740 dark 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 360, 'sw': 360, 'hdrH': 69, 'nowH': 26, 'clockRight': 90, 'firstLeft': 135, 'gap': 45, 'textRight': 90, 'gapText': 45, 'boxW': 74, 'textW': 68.4, 'btns': [{'id': 'calOpenBtn', 'l': 135, 'r': 17
+PASS B.360x740 dark 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 360}, [])
+PASS B.320x568 dark 헤더 한 줄 SVG 4개: 넘침 0 · 화면 안 · 겹침 0 · 시계 글자 끝↔버튼 실제 간격 26.3px ≥ 6 (시계 상자 64.0 ≥ 글자 62.7) · 높이 44+ · 헤더 69px — {'vw': 320, 'sw': 320, 'hdrH': 69, 'nowH': 24, 'clockRight': 80, 'firstLeft': 106.3, 'gap': 26.3, 'textRight': 80, 'gapText': 26.3, 'boxW': 64, 'textW': 62.7, 'btns': [{'id': 'calOpenBtn', 'l': 106.3,
+PASS B.320x568 dark 아이콘 선명도: 4버튼 모두 SVG 16px+ · stroke-width 1.9px · 헤더 이모지 0(대기화면 라벨 유지) · 캘린더 오늘 날짜 "24" — ([('calOpenBtn', 20, '1.9px'), ('standOpenBtn', 17, '1.9px'), ('alarmQuickBtn', 20, '1.9px'), ('topTimerBtn', 16, '1.9px')], '12월 24일 (목) 10:00 24 대기화면 14:59 진행 중')
+PASS B.320x568 dark 아이콘 대비(그래픽 3:1+): normal bell 14.50 · 캘린더/대기화면/타이머 각 색 vs 배경 — [('calOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('standOpenBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('alarmQuickBtn', 14.5, 'rgb(243, 238, 230)', 'rgb(33, 29, 24)'), ('top
+PASS B.320x568 dark 알람 버튼 상태 아이콘: normal만 표시(mute/pause 0px) · normal 대비 14.50 ≥ 4.5 — [{'s': 'normal', 'w': 20, 'h': 20, 'disp': 'block'}, {'s': 'mute', 'w': 0, 'h': 0, 'disp': 'none'}, {'s': 'pause', 'w': 0, 'h': 0, 'disp': 'none'}]
+PASS B.320x568 dark mute 헤더: data-ac-state mute · 무음 아이콘 표시 · 색 대비 7.66 ≥ 4.5 · 넘침 0 — {'id': 'alarmQuickBtn', 'l': 186.3, 'r': 222.3, 't': 12, 'b': 56, 'w': 36, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(242, 187, 75)', 'bg': 'rgb(58, 45, 20)', 'cr': 7.66, 'state'
+PASS B.320x568 dark pause 헤더: 선명한 브랜드 배경 + 진한 이중 막대 · 대비 8.07 ≥ 4.5 · 넘침 0 · 겹침 0 — {'id': 'alarmQuickBtn', 'l': 186.3, 'r': 222.3, 't': 12, 'b': 56, 'w': 36, 'h': 44, 'svgW': 0, 'svgH': 0, 'strokeW': '1.9px', 'color': 'rgb(27, 15, 8)', 'bg': 'rgb(255, 138, 88)', 'cr': 8.07, 'state':
+PASS B.320x568 dark 대기화면(stand-black): 알람 버튼 3상태 모두 보임(pause 배경 #FF8A58 · mute #F2BB4B) · 겹침 0 · 넘침 0 — {'vw': 320, 'sw': 320, 'hdrH': 69, 'nowH': 24, 'clockRight': 80, 'firstLeft': 106.3, 'gap': 26.3, 'textRight': 80, 'gapText': 26.3, 'boxW': 64, 'textW': 62.7, 'btns': [{'id': 'calOpenBtn', 'l': 106.3,
+PASS B.320x568 dark 대기화면 끄기 → stand-black 해제 · 헤더 복귀 · 오류 0 — ({'sb': False, 'sw': 320}, [])
+
+=== C. 알람·스케줄 퀵 제어 ===
+PASS C.01 기본 상태 normal: hb:alarmControl:v1 없음 → {mode:normal, scope:manual, until:null, lockWithGate:false} · 헤더 normal/aria 정상 — ({'mode': 'normal', 'scope': 'manual', 'until': None, 'lockWithGate': False}, {'st': 'normal', 'aria': '알람·스케줄 퀵 제어 — 정상', 'title': '알람·스케줄 퀵 제어 — 정상'})
+PASS C.02 시트 열림: 제목 “알람 · 스케줄 퀵 제어” · 모드 카드 정상→무음→일시중지 3장 · 전부 커스텀 SVG(7개+) · OS 이모지 0 · 상태 정상 — {'title': '알람 · 스케줄 퀵 제어', 'cards': ['normal', 'mute', 'pause'], 'svgs': 9, 'status': '정상 작동 중', 'resume': False, 'gate': 'false', 'nativeRow': True}
+PASS C.03 “알람 소리만 끔” 1탭 → mute · 오늘 하루(until 내일 00:00) · 시트 상태/다시 켜기 · 기간 3종(지금 블록만/오늘 하루/직접 다시 켤 때까지) · 헤더 mute — ({'mode': 'mute', 'scope': 'today', 'until': '2026-12-24T15:00:00.000Z', 'lockWithGate': False}, {'status': '알람 소리만 꺼 둠', 'sub': '오늘 하루 · 내일 00:00에 자동으로 다시 켜져요', 'resume': True, 'scopes': ['block:fals
+PASS C.04 무음 기간 “지금 블록만” → 진행 중인 09:05–10:15 수학 블록 끝 10:15까지(until 10:15) · 안내 문구에 지금 블록/10:15 — ({'mode': 'mute', 'scope': 'block', 'until': '2026-12-24T01:15:00.000Z', 'lockWithGate': False}, '지금 블록(수학 개념·원리 탐구) 끝 10:15까지 조용히')
+PASS C.05 무음 “오늘 하루” → until 내일 00:00 — {'mode': 'mute', 'scope': 'today', 'until': '2026-12-24T15:00:00.000Z', 'lockWithGate': False}
+PASS C.06 무음 “직접 다시 켤 때까지” → until null · 안내/aria “직접 켤 때까지” — ({'mode': 'mute', 'scope': 'manual', 'until': None, 'lockWithGate': False}, {'sub': '직접 다시 켤 때까지 소리를 꺼 둬요', 'aria': '알람·스케줄 퀵 제어 — 알람 소리만 끔 · 직접 켤 때까지'})
+PASS C.07 새로고침 뒤에도 mute/manual 보존 · 헤더 mute 아이콘 표시(normal 숨김) — ({'mode': 'mute', 'scope': 'manual', 'until': None, 'lockWithGate': False}, {'st': 'mute', 'mute': 'block', 'normal': 'none', 'aria': '알람·스케줄 퀵 제어 — 알람 소리만 끔 · 직접 켤 때까지'})
+PASS C.08 시트 “다시 켜기” 1탭 → normal 복귀 · 상태 “정상 작동 중” · 다시 켜기 버튼 사라짐 · 헤더 normal — ({'mode': 'normal', 'scope': 'manual', 'until': None, 'lockWithGate': False}, {'status': '정상 작동 중', 'resume': False, 'hdr': 'normal'})
+PASS C.09 “스케줄 일시중지” 1탭 → pause · 오늘 하루(until 내일 00:00) · pausedDates=[오늘] · 기간 4종 + 날짜 지정 입력 · 시트 상태 “쉬는 날” — ({'mode': 'pause', 'scope': 'today', 'until': '2026-12-24T15:00:00.000Z', 'lockWithGate': False}, ['2026-12-24'], {'status': '쉬는 날 · 스케줄 일시중지 중', 'sub': '오늘 하루 쉬기 · 내일 00:00부터 다시 시작해요', 'scopes': ['to
+PASS C.10 오늘 탭 상단 배너 “쉬는 날 · 스케줄 일시중지 중” + 다시 켜기(44px) · 카드 읽기 전용(pointer-events none · opacity 0.52) · 헤더 pause — {'banner': True, 'txt': '쉬는 날 · 스케줄 일시중지 중 오늘 하루 쉬기 · 내일 00:00부터 다시 시작해요 다시 켜기', 'svg': 1, 'rb': 44, 'rbTxt': '다시 켜기', 'ro': True, 'pe': 'none', 'op': 0.52, 'hst': 'pause'}
+PASS C.11 쉬는 날 카드 체크·편집 눌러도 데이터 변화 0(읽기 전용) · 편집 시트 안 열림 · 일정은 그대로 보임(카드 21장) — ({}, {}, False)
+PASS C.12 일시중지 “내일까지 쉬기” → until 12/26 00:00 · pausedDates 12/24·12/25 — ({'mode': 'pause', 'scope': 'tomorrow', 'until': '2026-12-25T15:00:00.000Z', 'lockWithGate': False}, ['2026-12-24', '2026-12-25'])
+PASS C.13 일시중지 “날짜 지정(여행·아픈 날)” 12/27 → until 12/28 00:00 · pausedDates 24~27 · 안내 “12/27 (일)까지” — ({'mode': 'pause', 'scope': 'date', 'until': '2026-12-27T15:00:00.000Z', 'lockWithGate': False}, ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'], '12/27 (일)까지 쉬기 · 12월 28일 00:00부터 다시 시작해요')
+PASS C.14 일시중지 “직접 다시 켤 때까지” → until null · 안내 “직접 다시 켤 때까지” — ({'mode': 'pause', 'scope': 'manual', 'until': None, 'lockWithGate': False}, ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'])
+PASS C.15 배너 “다시 켜기” → normal · 배너/읽기 전용 해제(pointer-events auto · opacity 1) · 오늘 pausedDates 해제 — ({'mode': 'normal', 'scope': 'manual', 'until': None, 'lockWithGate': False}, {'dates': [], 'banner': False, 'ro': False, 'pe': 'auto', 'op': 1})
+PASS C.16 until 이 지난 상태로 새로고침 → 자동 normal 복귀 · 헤더 normal · 배너 없음 · 저장값도 normal — {'ac': {'mode': 'normal', 'scope': 'manual', 'until': None, 'lockWithGate': False}, 'st': 'normal', 'banner': False}
+PASS C.17 보호자 확인 토글 기본 OFF: 무음 1탭 즉시 적용 · 보호자 확인 모달 안 뜸 — {'gate': False, 'mode': 'mute'}
+PASS C.18 보호자 확인 토글 ON (정상 → 켜는 건 바로) · lockWithGate true · 스위치 on · 모달 없음 — {'lock': True, 'gate': False, 'on': True}
+PASS C.19 잠금 ON에서 무음 시도 → 보호자 확인(간단한 곱셈) 모달이 알람 시트 위에 뜸(겹 2) · 아직 mute 아님 — {'gate': True, 'title': '보호자 확인', 'mode': 'normal', 'layers': 2}
+PASS C.20 보호자 확인 오답(121) → 통과 안 됨 · 오류 안내 · 정답 칸 비움 · 상태 normal 유지 — {'gate': True, 'err': '앗, 다시 계산해 볼까요?', 'mode': 'normal', 'ans': '?'}
+PASS C.21 정답 25 입력 → 보호자 확인 통과 · 무음/오늘 하루 적용(시트 상태 갱신) · 잠금 유지 — {'gate': False, 'mode': 'mute', 'scope': 'today', 'lock': True, 'acOpen': True, 'status': '알람 소리만 꺼 둠'}
+PASS C.22 보호자 확인 후 20분 해제 유지: 기간 변경(지금 블록만) 바로 적용 · 모달 없음 — {'gate': False, 'scope': 'block'}
+PASS C.23 잠금 상태에서 다시 기간 변경 → 보호자 확인 다시 요구 · 취소 전까지 기존(block) 유지 — {'gate': True, 'scope': 'block'}
+PASS C.24 보호자 확인 토글을 끄려면 보호자 확인 모달 · 취소 전 lockWithGate 유지 — {'gate': True, 'lock': True}
+PASS C.25 정답 25 → 보호자 확인 토글 OFF · 스위치 off — {'gate': False, 'lock': False, 'on': False}
+PASS C.26 잠금 OFF 뒤 다시 1탭 무음 · 오늘 하루 적용(모달 없음) — {'gate': False, 'mode': 'mute', 'scope': 'today'}
+PASS C.27 공부 통계 누락 감점 정지: 정상 계획 11블록 → 일시중지 중 계획 0블록·달성률 —(null) → 다시 켜면 계획 11블록 복귀 — ({'planBlocks': 11, 'rate': 0}, {'planBlocks': 0, 'rate': None, 'paused': True}, {'planBlocks': 11, 'rate': 0})
+PASS C.28 hb:* 백업/복원에 hb:alarmControl:v1 자동 포함(복원 파싱도 통과) · pausedDates 키도 포함 — {'key': True, 'pd': True, 'mode': 'mute', 'parseOk': True, 'pkey': True, 'keys': 3}
+PASS C.29 C 구간 콘솔/페이지 오류 0
+
+=== D. 웹 알림 정지 ===
+PASS D.01 정상: fireAlarm → 배너 표시 · 소리/TTS 1회 · 진동 1회 · __hbLastAlarm.muted=false — {'muted': False, 'sp': 1, 'vb': 1, 'banner': True}
+PASS D.02 알람 소리만 끔: fireAlarm → 소리/TTS 0 · 진동 0 · 조용한 배너만 표시(“소리 끔”) · muted=true — {'muted': True, 'sp': 0, 'vb': 0, 'banner': True, 'txt': '🌿 다정 코치 · ② 정각 · 수학 개념·원리 탐구 🔇 소리 끔 · 수학 집중 시간이에요. 첫 문제 하나를 읽는 것부터 시작해요. ✕'}
+PASS D.03 스케줄 일시중지: fireAlarm·checkAlarms 모두 완전 정지 — 배너 0 · 소리 0 · 진동 0 · 기록 0 — {'last': None, 'sp': 0, 'vb': 0, 'banner': False}
+PASS D.04 소리만 끔 + 타이머 종료: 진동 0 · TTS 0 · 조용한 종료 배너(“소리 끔”) 표시 · 타이머 종료 처리 — {'sp': 0, 'vb': 0, 'banner': True, 'txt': '⏰ 타이머 종료 · 기상 & 씻기, 아침 식사 🔇 소리 끔 · 시간이 다 됐어요! 스스로 완료 체크해 볼까요? ✕', 'running': False}
+PASS D.05 스케줄 일시중지 + 타이머 종료: 소리 0 · 진동 0 · 배너 0 · 타이머 종료 처리 — {'sp': 0, 'vb': 0, 'banner': False, 'running': False}
+PASS D.06 D 구간 콘솔/페이지 오류 0
+
+=== E. native-alarm 연동 ===
+PASS E.01 모의 Capacitor 부팅: 정상 상태에서 오늘·내일 예약 알람 > 0개 동기화 · buildSchedule 64개 — {'calls': [['sync', 64]], 'items': 64}
+PASS E.02 시트 하단 “앱 알람 권한·예약·테스트 설정” 1줄(높이 60px ≥ 44 · SVG 아이콘) · 네이티브라 안내문 “권한과 예약 상태” — {'txt': '앱 알람 권한·예약·테스트 설정 알림·정확한 알람·배터리 권한과 예약 상태를 확인해요', 'h': 60, 'svg': 2}
+PASS E.03 줄 탭 → 네이티브 앱 알람 설정 시트 열림(퀵 제어 시트 닫힘) · 테스트 알람 버튼도 커스텀 SVG(🔔 이모지 0) — {'open': True, 'acClosed': True, 'title': '📱 앱 알람 설정', 'testBtn': '5초 뒤 테스트 알람', 'testSvg': 1}
+PASS E.04 알람 소리만 끔(mute) → 즉시 syncScheduleAlarms(items 0개) = 예약 알람 전부 취소(cancelAll) · buildSchedule 0개 — {'calls': [['sync', 0]], 'items': 0, 'last': {'scheduled': 0, 'nextAt': 0, 'nextTitle': ''}}
+PASS E.05 다시 켜기(normal) → 즉시 재예약(sync items > 0 · scheduled > 0 · buildSchedule > 0) — {'calls': [['sync', 64]], 'items': 64}
+PASS E.06 스케줄 일시중지(pause) → 즉시 예약 0개(cancelAll) · buildSchedule 0개 — {'calls': [['sync', 0]], 'items': 0, 'last': {'scheduled': 0, 'nextAt': 0, 'nextTitle': ''}}
+PASS E.07 until 이 지난 상태에서 다시 동기화 → 네이티브가 만료를 판정해 예약 재개(items > 0) — {'calls': [['sync', 64]], 'items': 64}
+PASS E.08 E 구간 콘솔/페이지 오류 0 · 가로 넘침 0
+
+=== F. 타이머 SVG·배지 ===
+PASS F.01 타이머 탭 컨트롤이 전부 SVG: 일시정지(이중 막대 rect 2 · 글자 “일시정지”) · 리셋(화살표 path) · +5분(plus path) · 완료(체크 path) · 글자 이모지 0 — {'start': {'html': True, 'svg': 1, 'rects': 2, 'paths': 0, 'text': '일시정지', 'txt': '일시정지'}, 'reset': {'html': True, 'svg': 1, 'rects': 0, 'paths': 2, 'text': '', 'txt': ''}, 'plus': {'html': True, 'svg
+PASS F.02 타이머 모드 세그먼트: “원래 시간”(시계 SVG) · “내 타이머”(슬라이더 SVG) — 🕒 ✋ 이모지 0 — [{'t': '원래 시간', 'svg': 1, 'active': True}, {'t': '내 타이머', 'svg': 1, 'active': False}]
+PASS F.03 내 타이머(준비) → 시작 버튼 = 둥근 재생 삼각형(path fill currentColor) + “시작” · 보정 배지도 SVG(🛠 제거) — {'rects': 0, 'paths': 1, 'text': '시작', 'badge': True, 'badgeIco': 1, 'badgeTxt': '보정'}
+PASS F.04 실행 중 시작 버튼 자리에 SVG 이중 막대(rect 2 · fill currentColor · stroke none) + “일시정지” · 버튼 글자색 rgb(36, 16, 6) (배경 대비 ≥ 4.5) — {'text': '일시정지', 'rects': 2, 'svgW': 21, 'fill': 'currentColor', 'rectFill': 'rgb(36, 16, 6)', 'btnColor': 'rgb(36, 16, 6)', 'rectStroke': 'none'}
+PASS F.05 타이머 팝업의 같은 버튼들도 모두 SVG(일시정지 rect 2 · 리셋/완료/+5분 SVG) · 이모지 0 — {'start': '일시정지', 'sRects': 2, 'reset': 1, 'done': 1, 'plus': 1, 'bad': []}
+PASS F.06 헤더 보정 배지: right 2px · top -7px (2px/-7px) · 버튼 안쪽에 깔끔히(좌우 모두 버튼 범위 안 · 화면 안) · 잘림 0 — {'right': '2px', 'top': '-7px', 'bTop': 9, 'bRight': 374, 'rTop': 3, 'rRight': 371, 'rLeft': 343, 'bLeft': 262, 'vw': 390, 'vis': 'flex'}
+PASS F.07 SVG 버튼으로 바꾼 뒤에도 타이머 탭 한 화면 수납: scrollHeight 844 ≤ 844 · 완료 버튼 여유 112.8px ≥ 8 · 넘침 0 — {'sh': 844, 'ch': 844, 'gap': 112.8, 'sw': 390}
+PASS F.08 대기화면 컨트롤도 SVG(시작/일시정지 · +5분 · 완료) · ⏸ ▶ ✓ ＋ 이모지/기호 0 — {'start': '일시정지', 'startSvg': 1, 'plusSvg': 1, 'doneSvg': 1, 'bad': []}
+PASS F.09 F 구간 콘솔/페이지 오류 0
+
+=== G. 알람 시트 전체 대비 ===
+PASS G.412x915 light 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 612}}
+PASS G.412x915 light 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 673}}
+PASS G.412x915 light 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 4.64) · 실패 0 · 가로 넘침 0 — {'min': 4.64, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 753}}
+PASS G.412x915 light 시트 3상태 전체 오류 0
+PASS G.390x844 light 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 632}}
+PASS G.390x844 light 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 693}}
+PASS G.390x844 light 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 4.64) · 실패 0 · 가로 넘침 0 — {'min': 4.64, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 776}}
+PASS G.390x844 light 시트 3상태 전체 오류 0
+PASS G.320x568 light 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 light 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 4.93) · 실패 0 · 가로 넘침 0 — {'min': 4.93, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 light 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 4.64) · 실패 0 · 가로 넘침 0 — {'min': 4.64, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 light 시트 3상태 전체 오류 0
+PASS G.412x915 dark 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 7.30) · 실패 0 · 가로 넘침 0 — {'min': 7.3, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 612}}
+PASS G.412x915 dark 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 6.21) · 실패 0 · 가로 넘침 0 — {'min': 6.21, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 673}}
+PASS G.412x915 dark 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 5.33) · 실패 0 · 가로 넘침 0 — {'min': 5.33, 'fails': [], 'sw': {'sw': 412, 'cw': 412, 'h': 753}}
+PASS G.412x915 dark 시트 3상태 전체 오류 0
+PASS G.390x844 dark 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 7.30) · 실패 0 · 가로 넘침 0 — {'min': 7.3, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 632}}
+PASS G.390x844 dark 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 6.21) · 실패 0 · 가로 넘침 0 — {'min': 6.21, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 693}}
+PASS G.390x844 dark 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 5.33) · 실패 0 · 가로 넘침 0 — {'min': 5.33, 'fails': [], 'sw': {'sw': 390, 'cw': 390, 'h': 776}}
+PASS G.390x844 dark 시트 3상태 전체 오류 0
+PASS G.320x568 dark 시트[normal]: 텍스트 15개 전부 WCAG 대비 ≥ 4.5 (최저 7.30) · 실패 0 · 가로 넘침 0 — {'min': 7.3, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 dark 시트[mute]: 텍스트 19개 전부 WCAG 대비 ≥ 4.5 (최저 6.21) · 실패 0 · 가로 넘침 0 — {'min': 6.21, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 dark 시트[pause]: 텍스트 22개 전부 WCAG 대비 ≥ 4.5 (최저 5.33) · 실패 0 · 가로 넘침 0 — {'min': 5.33, 'fails': [], 'sw': {'sw': 320, 'cw': 320, 'h': 523}}
+PASS G.320x568 dark 시트 3상태 전체 오류 0
+
+=== H. 대표 스크린샷 ===
+
+
+== 151/151 PASS · console errors 0 ==
