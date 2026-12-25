@@ -1,0 +1,230 @@
+        # ================= v54: 🎬 HD 영상 극장 · 피트 스톱 인트로 =================
+        SEED_V = "try{localStorage.setItem('stat.racesFinished','120');localStorage.setItem('stat.totalSolved','2000');localStorage.setItem('stat.bestCombo','80');localStorage.setItem('stat.perfectRuns','5');localStorage.setItem('mdr_tut_seen','1');localStorage.setItem('cfg.pitIntro','1');localStorage.setItem('cfg.pitTheme','pit-holo');}catch(e){}"
+        VMAN = json.loads(Path('/workspace/work/math-racing-hd/videos-web/manifest.json').read_text(encoding='utf-8'))['items']
+        b, pg, logs, bad = open_page(pw, seed=SEED_V)
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(200)
+        vids = pg.evaluate("__mgr.videos()")
+        chk('v54 영상 12편(피트 5 · 트랙 7) · pit-human-01 제외',
+            len(vids)==12 and [v['id'] for v in vids if v['cat']=='pit']==['pit-white','pit-red','pit-holo','pit-daylight','pit-neon-cyber']
+            and len([v for v in vids if v['cat']=='track'])==7 and not any('human' in v['id'] for v in vids), [v['id'] for v in vids])
+        chk('영상 목록이 manifest와 일치(파일·포스터·테마·길이·수식·정답)',
+            all(v['file']==m['file'] and v['poster']==m['poster'] and v['theme']==m['theme'] and v['themeEn']==m['themeEn']
+                and v['formula']==m['formula'] and v['answer']==str(m['answer']) and v['secs']==int(round(m['duration'])) for v, m in zip(vids, VMAN)),
+            [(v['id'], v['secs'], v['formula']) for v in vids[:3]])
+        hb = pg.evaluate("""()=>{ const b=document.getElementById('theatreBtn'); if(!b) return null; const r=b.getBoundingClientRect(); const st=getComputedStyle(b); const hm=document.getElementById('home'); return {w:Math.round(r.width), h:Math.round(r.height), vis:(st.display!=='none'&&st.visibility!=='hidden'), txt:b.innerText.replace(/\\s+/g,' ').trim(), homeScroll:hm.scrollHeight, homeClient:hm.clientHeight}; }""")
+        chk('홈 무대 위 🎬 영상 극장 버튼(44px 이상 · 홈 넘침 0)', bool(hb) and hb['vis'] and hb['h']>=44 and hb['w']>=44 and '영상 극장' in hb['txt'] and hb['homeScroll']<=hb['homeClient']+1, hb)
+        pg.evaluate("document.getElementById('theatreBtn').click()"); pg.wait_for_timeout(900)
+        th = pg.evaluate("__mgr.theatre()")
+        chk('극장 시트 열기 · 🛠️ 피트 스톱 (5) 탭 활성 · 랜덤 + 피트 5장',
+            th['open'] and th['tab']=='pit' and th['pit']['on'] and '피트 스톱 (5)' in th['pit']['text'] and th['count']==6
+            and th['cards'][0]['id']=='random' and [c['id'] for c in th['cards'][1:]]==['pit-white','pit-red','pit-holo','pit-daylight','pit-neon-cyber'],
+            (th['pit'], th['track'], [c['id'] for c in th['cards']]))
+        chk('카드 정보: 테마 이름 + 길이(8s/10s/5s) + 수식 배지 + 포스터 경로',
+            any(c['id']=='pit-white' and c['name']=='화이트 하이테크 피트' and c['dur']=='8s' and c['form']=='8 × 7 = ?' and c['ans']=='= 56' and c['img']=='hd/videos/pit-white-poster.jpg' for c in th['cards'])
+            and any(c['id']=='pit-red' and c['dur']=='10s' for c in th['cards']) and any(c['id']=='pit-holo' and c['dur']=='5s' for c in th['cards']),
+            [(c['id'], c['name'], c['dur'], c['form'], c['ans'], c['img']) for c in th['cards'][:3]])
+        for _ in range(40):
+            th = pg.evaluate("__mgr.theatre()")
+            if all(c['imgOk'] for c in th['cards'] if c['id']!='random'): break
+            pg.wait_for_timeout(150)
+        chk('피트 5종 포스터 실제 로드(자연폭 540)',
+            all(c['imgOk'] and c['imgNw']==540 for c in th['cards'] if c['id']!='random') and all(c['img'].startswith('hd/videos/') for c in th['cards'][1:]),
+            [(c['id'], c['imgOk'], c['imgNw']) for c in th['cards'][1:]])
+        pg.evaluate("document.getElementById('thTabTrack').click()"); pg.wait_for_timeout(700)
+        for _ in range(40):
+            th2 = pg.evaluate("__mgr.theatre()")
+            if all(c['imgOk'] for c in th2['cards']): break
+            pg.wait_for_timeout(150)
+        chk('탭 전환 → 🏁 F1 연습 트랙 (7) 7장 · 이름/길이/수식 배지',
+            th2['tab']=='track' and th2['track']['on'] and 'F1 연습 트랙 (7)' in th2['track']['text'] and th2['count']==7
+            and [c['id'] for c in th2['cards']]==['track-daylight','track-desert','track-neon','track-alpine','track-sakura','track-sunset','track-rain']
+            and [c['dur'] for c in th2['cards']]==['12s','10s','10s','10s','10s','5s','5s'] and th2['cards'][0]['name']=='데이라이트 GP 스타디움',
+            (th2['track'], [(c['id'], c['dur'], c['form'], c['ans']) for c in th2['cards']]))
+        chk('트랙 7종 포스터 실제 로드(자연폭 540)', all(c['imgOk'] and c['imgNw']==540 for c in th2['cards']), [(c['id'], c['imgOk']) for c in th2['cards']])
+        chk('포스터 12장 모두 200 응답(404 0)', not bad, bad[:3])
+
+        # ---------- 플레이어
+        pg.evaluate("document.querySelector('#thList .vCard .vOpen').click()")
+        pl = {}
+        for _ in range(60):
+            pl = pg.evaluate("__mgr.player()")
+            if pl['open'] and pl['readyState']>=2 and pl['cur']>0.05: break
+            pg.wait_for_timeout(150)
+        chk('카드 탭 → 전체 화면 플레이어 · <video> 실제 재생(readyState≥2 · 재생 위치 진행)',
+            pl['open'] and pl['id']=='track-daylight' and pl['readyState']>=2 and pl['cur']>0.05 and pl['paused'] is False
+            and pl['src'].endswith('hd/videos/track-daylight.mp4') and pl['poster']=='hd/videos/track-daylight-poster.jpg' and pl['err']==0,
+            {k:pl[k] for k in ('id','readyState','cur','dur','paused','muted','src','poster')})
+        chk('플레이어 제목/메타/소리 ON 기본 · 트랙 영상은 피트 선택 버튼 숨김',
+            pl['title']=='데이라이트 GP 스타디움' and pl['meta'].startswith('12s · 9 × 7 = ?') and pl['muted'] is False and '소리 켜짐' in pl['sound'] and pl['pick']['hidden'] is True,
+            (pl['title'], pl['meta'], pl['sound'], pl['pick']))
+        pel = pg.evaluate("""()=>{ const v=document.getElementById('vpVideo'); const r=v.getBoundingClientRect(); const el=document.getElementById('vPlayer'); const cs=getComputedStyle(el); const er=el.getBoundingClientRect(); const ad=document.getElementById('ad-title-slot').getBoundingClientRect(); return {playsInline:v.playsInline, controls:v.controls, autoplay:v.autoplay, w:Math.round(r.width), h:Math.round(r.height), top:Math.round(er.top), adB:Math.round(ad.bottom), vh:innerHeight, display:cs.display, nvids:document.querySelectorAll('video').length}; }""")
+        chk('플레이어 <video playsinline controls autoplay> · 세로 9:16 · 상단 광고 슬롯 아래 전체 화면',
+            pel['playsInline'] and pel['controls'] and pel['autoplay'] and pel['display']=='flex' and pel['h']>=pel['w']*1.4 and pel['top']>=pel['adB']-1 and pel['h']<=pel['vh'], pel)
+        pg.evaluate("document.getElementById('vpSound').click()"); pg.wait_for_timeout(300)
+        p_off = pg.evaluate("__mgr.player()")
+        pg.evaluate("document.getElementById('vpSound').click()"); pg.wait_for_timeout(300)
+        p_on = pg.evaluate("__mgr.player()")
+        chk('소리 ON/OFF 토글(음소거 + 라벨 + aria-pressed)',
+            p_off['muted'] is True and '소리 꺼짐' in p_off['sound'] and p_on['muted'] is False and '소리 켜짐' in p_on['sound']
+            and pg.evaluate("document.getElementById('vpSound').getAttribute('aria-pressed')")=='true',
+            (p_off['muted'], p_off['sound'], p_on['muted'], p_on['sound']))
+        pg.evaluate("document.getElementById('vpNext').click()")
+        p_n = {}
+        for _ in range(60):
+            p_n = pg.evaluate("__mgr.player()")
+            if p_n['readyState']>=2 and p_n['id']=='track-desert': break
+            pg.wait_for_timeout(150)
+        chk('⏭ 다음 영상 → 같은 탭 다음 트랙(track-desert) 재생',
+            p_n['id']=='track-desert' and p_n['title']=='사막 협곡 스타디움' and p_n['readyState']>=2 and p_n['src'].endswith('track-desert.mp4') and p_n['idx']==1,
+            {k:p_n[k] for k in ('id','idx','title','readyState','src')})
+        for _i in range(6):
+            pg.evaluate("document.getElementById('vpNext').click()"); pg.wait_for_timeout(150)
+        chk('트랙 7편 끝 → 다음 영상은 처음(track-daylight)으로 순환', pg.evaluate("__mgr.player()")['id']=='track-daylight', pg.evaluate("__mgr.player()")['id'])
+        pg.evaluate("document.getElementById('vpClose').click()"); pg.wait_for_timeout(350)
+        chk('닫기 버튼 → 플레이어 닫힘 · 극장 시트로', pg.evaluate("__mgr.player()")['open'] is False and pg.evaluate("__mgr.theatre()")['open'] is True)
+
+        # ---------- 피트 테마 선택 · 저장
+        pg.evaluate("document.getElementById('thTabPit').click()"); pg.wait_for_timeout(600)
+        pg.evaluate("document.querySelector('#thList .vCard[data-id=\"pit-red\"] .vPick').click()"); pg.wait_for_timeout(300)
+        thp = pg.evaluate("__mgr.theatre()")
+        sel_card = [c for c in thp['cards'] if c['id']=='pit-red'][0]
+        chk('피트 카드 선택 버튼 → cfg.pitTheme=pit-red · ✓ 선택됨 · 지금 피트 테마 갱신',
+            pg.evaluate("__mgr.pitTheme()")['id']=='pit-red' and sel_card['pickOn'] and '선택됨' in sel_card['pick']
+            and '빨간 카본 나이트' in thp['now'] and pg.evaluate("localStorage.getItem('cfg.pitTheme')")=='pit-red',
+            (sel_card['pick'], thp['now'], pg.evaluate("localStorage.getItem('cfg.pitTheme')")))
+        pg.evaluate("document.querySelector('#thList .vCard[data-id=\"pit-holo\"] .vOpen').click()")
+        pl2 = {}
+        for _ in range(60):
+            pl2 = pg.evaluate("__mgr.player()")
+            if pl2['open'] and pl2['readyState']>=2 and pl2['id']=='pit-holo': break
+            pg.wait_for_timeout(150)
+        chk('피트 카드 탭 → 플레이어 · 5s 피트 영상 재생 · 피트 테마 선택 버튼 표시',
+            pl2['open'] and pl2['id']=='pit-holo' and pl2['title']=='홀로그램 튜닝 베이' and pl2['meta'].startswith('5s · 72 ÷ 8 = ?')
+            and pl2['pick']['hidden'] is False and pl2['n']==5,
+            {k:pl2[k] for k in ('id','title','meta','readyState','pick','n')})
+        pg.evaluate("document.getElementById('vpPick').click()"); pg.wait_for_timeout(300)
+        pl3 = pg.evaluate("__mgr.player()")
+        chk('플레이어 ⭐ 피트 테마로 선택 → pit-holo 저장 · 버튼 ✓ 내 피트 테마',
+            pg.evaluate("__mgr.pitTheme()")['id']=='pit-holo' and pl3['pick']['on'] and '내 피트 테마' in pl3['pick']['text'],
+            (pg.evaluate("__mgr.pitTheme()")['id'], pl3['pick']))
+        pg.evaluate("document.getElementById('vpClose').click()"); pg.wait_for_timeout(300)
+        pg.evaluate("document.getElementById('theatreClose').click()"); pg.wait_for_timeout(350)
+        chk('극장 시트 닫기', pg.evaluate("__mgr.theatre()")['open'] is False)
+        chk('v54 극장·플레이어 콘솔 오류 0 · 404 0', not errs_of(logs) and not bad, (errs_of(logs)[:2], bad[:3]))
+
+        # ---------- 재시작 후 유지
+        pg.reload(wait_until='load', timeout=60000); pg.wait_for_timeout(900)
+        if pg.evaluate("document.body.getAttribute('data-screen')") != 'home':
+            pg.evaluate("document.getElementById('tsEnter').click()"); pg.wait_for_timeout(600)
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(200)
+        after = pg.evaluate("({t:__mgr.pitTheme(), ls:localStorage.getItem('cfg.pitTheme')})")
+        pg.evaluate("document.getElementById('theatreBtn').click()"); pg.wait_for_timeout(500)
+        th_r = pg.evaluate("__mgr.theatre()")
+        chk('재시작 후 피트 테마 유지(pit-holo · 시트 카드 ✓ · 지금 피트 테마)',
+            after['t']['id']=='pit-holo' and after['ls']=='pit-holo' and '홀로그램' in th_r['now'] and [c for c in th_r['cards'] if c['id']=='pit-holo'][0]['pickOn'], after)
+        pg.evaluate("document.querySelector('#thList .vCard[data-id=\"random\"] .vPick').click()"); pg.wait_for_timeout(300)
+        th_r2 = pg.evaluate("__mgr.theatre()")
+        chk('🎲 랜덤 피트 선택 저장(cfg.pitTheme=random · 랜덤 카드 ✓ · 랜덤은 5종 중)',
+            pg.evaluate("localStorage.getItem('cfg.pitTheme')")=='random' and th_r2['cards'][0]['pickOn'] and '랜덤' in th_r2['now']
+            and pg.evaluate("__mgr.pitTheme().picked") in ['pit-white','pit-red','pit-holo','pit-daylight','pit-neon-cyber'], th_r2['now'])
+        pg.evaluate("document.getElementById('theatreClose').click()"); pg.wait_for_timeout(250)
+
+        # ---------- 피트 스톱 인트로: 선택 테마(pit-holo 5s) → 끝나면 자동 카운트다운
+        pg.evaluate("__mgr.pickPit('pit-holo')"); pg.wait_for_timeout(150)
+        pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
+        pg.wait_for_timeout(450)
+        pi = pg.evaluate("__mgr.pitIntro()")
+        chk('레이스 출발 직전 피트 스톱 인트로: phase=pit · 고른 테마(pit-holo) 영상 재생',
+            pi['on'] and pi['phase']=='pit' and pi['id']=='pit-holo' and pi['src'].endswith('hd/videos/pit-holo.mp4')
+            and pi['name']=='홀로그램 튜닝 베이' and pi['readyState']>=2 and pi['muted'] is False and pi['skip']=='⏭ 건너뛰기', pi)
+        pg.wait_for_timeout(700)
+        st_i = pg.evaluate("__mgr.state()")
+        pi_c = pg.evaluate("__mgr.pitIntro()")
+        chk('인트로 재생 중에는 카운트다운·타이머 정지(phase=pit · elapsed 0 · 영상 위치 진행)',
+            st_i['phase']=='pit' and st_i['elapsed']==0 and pi_c['cur']>0.3, (st_i['phase'], st_i['elapsed'], pi_c['cur']))
+        got_run = False; t_i = time.time()
+        while time.time() - t_i < 13:
+            if pg.evaluate("__mgr.state()")['phase']=='run': got_run=True; break
+            pg.wait_for_timeout(120)
+        pi_e = pg.evaluate("__mgr.pitIntro()")
+        chk('인트로 영상이 끝나면 자동으로 3·2·1 카운트다운 → 주행(run)', got_run and pi_e['on'] is False, (got_run, pi_e['on']))
+
+        # ---------- ⏭ 건너뛰기 버튼
+        pg.evaluate("__mgr.home()"); pg.wait_for_timeout(500)
+        pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
+        pg.wait_for_timeout(500)
+        pi_s = pg.evaluate("__mgr.pitIntro()")
+        pg.evaluate("document.getElementById('piSkip').click()"); pg.wait_for_timeout(300)
+        aft_s = pg.evaluate("({pi:__mgr.pitIntro(), st:__mgr.state()})")
+        chk('⏭ 건너뛰기 버튼 → 인트로 닫고 바로 카운트다운(count)', pi_s['on'] and aft_s['pi']['on'] is False and aft_s['st']['phase']=='count', (pi_s['on'], aft_s['st']['phase']))
+        chk('피트 스톱 인트로 흐름 콘솔 오류 0', not errs_of(logs), errs_of(logs)[:2])
+        b.close()
+
+        # ---------- 인트로 끔(cfg.pitIntro=0) + 설정 토글
+        b, pg, logs, bad = open_page(pw, seed=SEED)
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(150)
+        pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
+        pg.wait_for_timeout(350)
+        off = pg.evaluate("({pi:__mgr.pitIntro(), ph:__mgr.state().phase, introOn:__mgr.pitTheme().introOn})")
+        chk('피트 스톱 인트로 끔(cfg.pitIntro=0) → 인트로 없이 바로 카운트다운', off['pi']['on'] is False and off['ph'] in ('count','run') and off['introOn'] is False, off)
+        pg.evaluate("__mgr.home()"); pg.wait_for_timeout(450)
+        pg.evaluate("document.getElementById('homeGear').click()"); pg.wait_for_timeout(450)
+        tg0 = pg.evaluate("(()=>{const t=document.getElementById('pitIntroTog'); return {txt:t.textContent, on:t.classList.contains('on'), lab:document.getElementById('pitIntroLab').textContent};})()")
+        pg.evaluate("document.getElementById('pitIntroTog').click()"); pg.wait_for_timeout(300)
+        tg1 = pg.evaluate("(()=>{const t=document.getElementById('pitIntroTog'); return {txt:t.textContent, on:t.classList.contains('on'), ls:localStorage.getItem('cfg.pitIntro'), introOn:__mgr.pitTheme().introOn};})()")
+        chk('설정 🎬 피트 스톱 인트로 토글(꺼짐 → 켜짐 · 저장 · 라벨)',
+            tg0['txt']=='꺼짐' and tg0['on'] is False and '피트 스톱 인트로' in tg0['lab'] and tg1['txt']=='켜짐' and tg1['on'] is True and tg1['ls']=='1' and tg1['introOn'] is True,
+            (tg0, tg1))
+        chk('설정 토글 흐름 콘솔 오류 0', not errs_of(logs), errs_of(logs)[:2])
+        b.close()
+
+        # ---------- ?hd=0 → 인트로 없음(폴백)
+        b, pg, logs, bad = open_page(pw, query='?hd=0', seed=SEED_V)
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(150)
+        pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
+        pg.wait_for_timeout(400)
+        hd0 = pg.evaluate("({pi:__mgr.pitIntro(), ph:__mgr.state().phase, hd:__mgr.hd().on, introOn:__mgr.pitTheme().introOn})")
+        chk('?hd=0 → HD 끔 · 피트 스톱 인트로 건너뛰고 바로 카운트다운(폴백)', hd0['hd'] is False and hd0['introOn'] is False and hd0['pi']['on'] is False and hd0['ph'] in ('count','run'), hd0)
+        b.close()
+
+        # ---------- 영상 로드 실패(차단) → 인트로 자동 폴백
+        b, pg, logs, bad = open_page(pw, seed=SEED_V, block='**/hd/videos/*.mp4')
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(150)
+        pg.evaluate("__mgr.pickPit('pit-white')"); pg.wait_for_timeout(150)
+        pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
+        pg.wait_for_timeout(350)
+        pi_f = pg.evaluate("__mgr.pitIntro()")
+        ph_f = None; t_f = time.time()
+        while time.time() - t_f < 6:
+            ph_f = pg.evaluate("__mgr.state()")['phase']
+            if ph_f in ('count','run'): break
+            pg.wait_for_timeout(120)
+        chk('영상 로드 실패(차단) → 인트로 자동 닫고 카운트다운으로 매끄러운 폴백', pi_f['on'] and ph_f in ('count','run'), (pi_f['on'], ph_f))
+        chk('영상 실패 폴백 페이지 오류 0', not [l for l in logs if 'PAGEERROR' in l], [l for l in logs if 'PAGEERROR' in l][:2])
+        b.close()
+
+        # ---------- EN 모드: 한글 0자
+        b, pg, logs, bad = open_page(pw, seed=SEED_V)
+        pg.evaluate("__mgr.lang('en')"); pg.wait_for_timeout(250)
+        pg.evaluate("document.getElementById('theatreBtn').click()"); pg.wait_for_timeout(800)
+        en = pg.evaluate("__mgr.theatre()")
+        pg.evaluate("document.getElementById('thTabTrack').click()"); pg.wait_for_timeout(500)
+        en2 = pg.evaluate("__mgr.theatre()")
+        pg.evaluate("document.querySelector('#thList .vCard .vOpen').click()"); pg.wait_for_timeout(1500)
+        enp = pg.evaluate("__mgr.player()")
+        ent = pg.evaluate("({h:document.getElementById('thTitle').textContent, sub:document.getElementById('thSub').textContent, now:document.getElementById('thNowTxt').textContent, btn:document.getElementById('theatreLbl').textContent, sub2:document.getElementById('theatreSub').textContent, snd:document.getElementById('vpSound').textContent, nxt:document.getElementById('vpNext').textContent, pick:document.getElementById('vpPick').textContent, lab:document.getElementById('pitIntroLab').textContent})")
+        kr = re.compile(r'[가-힣]')
+        kr_hits = [c['name'] for c in en['cards'] + en2['cards'] if kr.search(c['name'])] + [x for x in [enp['title'], enp['meta']] if kr.search(x)] + [k for k, v in ent.items() if kr.search(v)]
+        chk('EN 모드: 극장·카드·플레이어·설정 라벨 한글 0자(테마 영문명)',
+            not kr_hits and 'PIT STOP (5)' in en['pit']['text'] and 'F1 PRACTICE TRACK (7)' in en2['track']['text'] and en['cards'][0]['name']=='🎲 Random pit',
+            (kr_hits[:4], en['pit']['text'], en2['track']['text'], enp['title']))
+        pg.evaluate("__mgr.closeVideo()"); pg.wait_for_timeout(200)
+        b.close()
+
+        # ---------- ?theatre=track 바로 열기
+        b, pg, logs, bad = open_page(pw, query='?theatre=track', seed=SEED_V)
+        pg.evaluate("__mgr.lang('ko')"); pg.wait_for_timeout(250)
+        th_u = pg.evaluate("__mgr.theatre()")
+        chk('?theatre=track 링크 → 홈에서 극장 시트가 F1 연습 트랙 탭으로 바로 열림', th_u['open'] and th_u['tab']=='track' and th_u['count']==7, (th_u['open'], th_u['tab'], th_u['count']))
+        b.close()
+
