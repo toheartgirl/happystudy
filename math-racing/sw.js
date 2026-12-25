@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v51';   /* v51: HD F1 경기장 파노라마 3종 · HD 3D 쇼룸/차량 카드 9종 · HD 후면 스프라이트 3종 */
+const CACHE = 'math-racing-v52';   /* v52: HD 경기장 7종(assets2 4종 추가) · HD 쇼룸 차량 12종(고양이 카트 3종) · HD 후면 7종 · daylight-gp 하단 이음새 수정 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',
@@ -42,6 +42,10 @@ const ASSETS = [
   BASE + 'hd/cars/car-05-coupe-m.webp', BASE + 'hd/cars/car-06-sports-m.webp', BASE + 'hd/cars/car-07-race-m.webp',
   BASE + 'hd/cars/car-08-muscle-m.webp', BASE + 'hd/cars/car-09-ship-m.webp', BASE + 'hd/cars/car-10-goldf1-m.webp',
   BASE + 'hd/rear/rear-sports.webp', BASE + 'hd/rear/rear-race.webp', BASE + 'hd/rear/rear-goldf1.webp',
+  // 2026-12-26 v52: assets2 HD 경기장 4종 M + 고양이 카트 3종 M + 후면 스프라이트 4종 (839,390B 추가 → HD 프리캐시 총 1,724,972B)
+  BASE + 'hd/bg/desert-stadium-m.webp', BASE + 'hd/bg/neon-city-gp-m.webp', BASE + 'hd/bg/alpine-snow-gp-m.webp', BASE + 'hd/bg/sakura-spring-gp-m.webp',
+  BASE + 'hd/cars/cat-toy-m.webp', BASE + 'hd/cars/cat-f1-m.webp', BASE + 'hd/cars/cat-bubble-m.webp',
+  BASE + 'hd/rear/rear-truck.webp', BASE + 'hd/rear/rear-suv.webp', BASE + 'hd/rear/rear-coupe.webp', BASE + 'hd/rear/rear-muscle.webp',
 ];
 
 async function precache() {
