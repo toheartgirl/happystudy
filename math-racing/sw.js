@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v53';   /* v53: HD 경기장 11종(assets4 4종 추가) · HD 후면 12종(assets3 5종 추가 = 전 차량) · 이중 도로 제거(지평선 아래 갓길 그라디언트) */
+const CACHE = 'math-racing-v54';   /* v54: 🎬 HD 영상 극장(피트 스톱 5 + F1 연습 트랙 7 = 12편 16.1MB) — hd/videos/ 는 프리캐시하지 않고 누를 때만 스트리밍(Range). 나머지 프리캐시는 v53과 동일 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',
@@ -82,6 +82,11 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf(BASE) !== 0) return;
+
+  // v54: 영상(hd/videos/*.mp4)은 SW 캐시를 거치지 않는다 — <video>의 Range(206) 요청을 그대로 네트워크로 넘겨
+  //      탐색(seek)·부분 버퍼링이 자연스럽게 되게 하고, 브라우저 HTTP 캐시에 맡긴다. 프리캐시에도 넣지 않는다(16.1MB).
+  //      포스터(*-poster.jpg)는 일반 200 응답이라 아래 캐시 우선 로직으로 한 번 본 것만 조용히 캐시된다(오프라인 목록용).
+  if (url.pathname.indexOf(BASE + 'hd/videos/') === 0 && /\.mp4$/i.test(url.pathname)) return;
 
   // 페이지 이동: 네트워크 우선(2.5초), 실패하면 캐시
   // (앱 페이지에만 적용 — tester.html 같은 다른 문서를 index.html 로 덮어쓰지 않도록)
