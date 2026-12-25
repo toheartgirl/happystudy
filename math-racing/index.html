@@ -1657,6 +1657,8 @@ body.friendRace #pauseBtn{display:none}
 .vOpen:active{background:rgba(255,255,255,.07)}
 .vThumb{position:relative;flex:none;width:62px;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background-size:cover;background-position:50% 50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
 .vThumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vThumb.vSpr .vEmo{display:none}
+.vThumb.vSpr{background-size:400% 300% !important;background-repeat:no-repeat}
 .vThumb .vEmo{position:relative;font-size:22px;line-height:1;opacity:.92}
 .vThumb .vEmo::before{content:attr(data-e)}
 .vThumb .vDur{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;font-weight:800;letter-spacing:-.2px;color:#fff;background:rgba(4,2,10,.80);border:1px solid rgba(255,255,255,.24)}
@@ -18036,6 +18038,8 @@ var VP={ on:false, id:'', idx:0, list:[], sound:true, errT:null };
 var PIT_I={ on:false, id:'', t0:0, done:0, poll:null, maxT:null };
 /* 피클 미니앱 빌드(sync_mini_v54.py)에서만 'mini' 로 바뀐다 — 미니앱은 mp4 를 실을 수 없다(형식·용량 제한) */
 var VID_UNAVAIL='';
+/* 미니앱 빌드에서만: 포스터 12장을 4×3 으로 합친 1장(hd/videos/thumbs-mini.jpg) */
+var VID_SPRITE='';
 function videoMini(){ return VID_UNAVAIL==='mini'; }
 
 function videoById(id){ for(var i=0;i<VIDEOS.length;i++) if(VIDEOS[i].id===id) return VIDEOS[i]; return null; }
@@ -18089,7 +18093,9 @@ function buildTheatre(){
     v=VIDEOS[i]; if(v.cat!==tab) continue;
     var sel=(v.cat==='pit' && CFG.pitTheme===v.id);
     var nm=videoThemeName(v);
-    var thumb='<span class="vThumb" data-t="'+v.t+'"><span class="vEmo" data-e="🎬" aria-hidden="true"></span>'
+    var spr='';
+    if(mini && VID_SPRITE){ spr=' style="background-image:url('+VID_SPRITE+');background-position:'+(Math.round((i%4)*100/3*100)/100)+'% '+(Math.floor(i/4)*50)+'%"'; }
+    var thumb='<span class="vThumb'+(spr?' vSpr':'')+'" data-t="'+v.t+'"'+spr+'><span class="vEmo" data-e="🎬" aria-hidden="true"></span>'
       +(mini?'':'<img src="'+VID_DIR+v.poster+'" alt="" loading="lazy" decoding="async">')
       +'<span class="vDur">'+v.secs+'s</span><span class="vPlay" aria-hidden="true">▶</span></span>';
     html+='<div class="vCard'+(sel?' on':'')+'" data-id="'+v.id+'">'
