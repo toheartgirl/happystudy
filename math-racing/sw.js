@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v55';   /* v55: 오리지널 3D 차량 9대 교체(hd/cars 9대 L/M + hd/rear 9종 WebP 덮어쓰기 — 캐시 키를 v55로 올려 구버전 실차 이미지가 캐시에 남지 않게) · 108개 프리셋 ALL HD 배경 매핑 · hd/videos/ 는 프리캐시 제외(누를 때만 스트리밍, v54와 동일) */
+const CACHE = 'math-racing-v56';   /* v56: HD 배경 질주감 복원(갓길 밴드·F1 가드레일·길가 소품·파노라마 패럴랙스 1.28·호라이즌 배리어) · 차고/홈 HD 화보↔360° 토글 · HD 후면 자연 색조 · 타이틀 옛 차 오버레이 제거 — 캐시 키를 v56으로 올려 새 경로가 바로 반영되게 */
 const ASSETS = [
   BASE,
   BASE + 'index.html',
