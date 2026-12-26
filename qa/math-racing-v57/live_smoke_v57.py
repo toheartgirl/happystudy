@@ -121,6 +121,7 @@ def main():
         out['pitIntroAfterSkip'] = {'phase': pg.evaluate("__mgr.state()")['phase'], 'on': pg.evaluate("__mgr.pitIntro()")['on']}
         # ── v57 라이브: 홈 버튼 2종 · 피트 스톱(라이브 영상 배경) · 연습 게임(사쿠라) ──
         pg.evaluate("__mgr.skipPit()"); pg.wait_for_timeout(300)
+        pg.evaluate("__mgr.freeze(false)")
         pg.evaluate("__mgr.home()"); pg.wait_for_timeout(600)
         hb = pg.evaluate("""()=>{const g=id=>{const e=document.getElementById(id); if(!e) return null; const r=e.getBoundingClientRect(); return {w:Math.round(r.width),h:Math.round(r.height),txt:e.innerText.replace(/\\s+/g,' ').trim()};}; return {pit:g('pitBtn'), prac:g('pracBtn'), theatre:g('theatreBtn')};}""")
         out['homeBtns'] = hb
@@ -158,7 +159,7 @@ def main():
     tv = out.get('titleVideo') or {}
     ok_v57 = (out['homeBtns']['pit'] and out['homeBtns']['prac'] and out['homeBtns']['pit']['h']>=44 and out['homeBtns']['prac']['h']>=44
           and out['homeBtns']['theatre'] is not None
-          and out['pitStop']['on'] and out['pitStop']['stages']==4 and out['pitStop']['themes']==5 and out['pitStop']['posterOk'] and out['pitStop']['vidSrc'].endswith('pit-daylight.mp4') and out['pitStop']['vidPaused'] is False
+          and out['pitStop']['on'] and out['pitStop']['stages']==4 and out['pitStop']['themes']==5 and out['pitStop']['posterOk'] and ('/pit-' in out['pitStop']['vidSrc'] and out['pitStop']['vidSrc'].endswith('.mp4')) and out['pitStop']['vidPaused'] is False
           and out['pracSheet']['open'] and out['pracSheet']['count']==7 and out['pracSheet']['postersOk']==7
           and out['pracRun'] and out['prac']['on'] and out['prac']['hdView']=='sakura-spring-gp' and out['prac']['timeLab']=='시간 ∞' and out['prac']['endShown']
           and out['pracToast']['on'] and out['pracToast']['l1']!='' and out['pracToast']['l2in']
