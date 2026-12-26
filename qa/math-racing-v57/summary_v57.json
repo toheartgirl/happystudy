@@ -1,0 +1,34 @@
+{
+ "version": "v57",
+ "prev": "v56 (bb48a31)",
+ "features": {
+  "home_buttons": ["🛠️ 피트 스톱", "🏁 연습 게임", "🎬 영상 극장(유지)"],
+  "pit_stop": {"stages": 4, "stage_names": ["타이어 교체", "주유 · 배터리", "윙 · 에어로 조정", "출발 체크"], "themes": 5, "theme_keys": "cfg.pitTheme (기존 v54 키 그대로)", "best_key": "mdr_pit_best (새 키 · v57 신규 저장값)", "timer": "ms 실측 · 완료 시 정지", "sound": "스패너 래칫(Snd.wrench) · 드라이버(Snd.driver) · 출발 신호(Snd.pitGo)"},
+  "practice": {"tracks": 7, "track_bg": {"track-daylight": "daylight-gp", "track-desert": "desert-stadium", "track-neon": "neon-city-gp", "track-alpine": "alpine-snow-gp", "track-sakura": "sakura-spring-gp", "track-sunset": "sunset-gp", "track-rain": "rain-night-gp"}, "timer": "TIME ∞ (경과 시간 카운트업 · 제한 없음)", "wrong": "힌트(오개념) → 0.36초 뒤 해설 토스트 · 벌점 0", "no_record": "기록·순위·해금·통계(stat.*)·오답노트(race.*)·이어하기(mdr.run.v34) 저장 없음", "end": "연습 끝내기 버튼 → 홈"},
+  "title_live_video": {"path": "hd/videos/title-live.mp4", "size": 968265, "width": 540, "height": 960, "codec": "h264 yuv420p", "audio": "없음(무음 루프용 제거)", "duration": 5.0, "enc": "crf 27 veryslow (crf26=1.17MB → 1MB 이하로 27)", "faststart": true, "sw_precache": "제외 (Range 스트리밍)", "fallback": "오프라인 · 피클 미니앱 · ?vid=0 · 로드 실패 시 기존 title-circuit.webp + tsFx"},
+  "hd_hero_recolor": {"desc": "차고·홈 HD 화보(hd/cars/car-*.webp)를 고른 색으로 직접 리컬러(색상·채도만, 밝기·금속·타이어·유리·스튜디오 조명 보존)", "auto_360_removed": true, "toggle": "🔄 360° 보기 버튼을 직접 눌렀을 때만", "cars": 12, "colors": 10, "cache": "(차, 색)별 1회 계산 캐시"}
+ },
+ "checks": {
+  "verify_v57": "81/81 PASS",
+  "audit_v50_full_v57": "19/19 PASS (28,000 표본)",
+  "audit_discount_v57": "14/14 PASS",
+  "ui_audit_v57": "4 뷰포트(320×568 · 390×844 · 412×915 · 740×360) × 18화면 = 72 측정, over/clip/smallTouch/contrast 0 · ovX 0",
+  "offline_check_v57": "SW math-racing-v57 · 프리캐시 64개(HD 35 포함) · 오프라인 재로드 v57 · rdy 35 · 오류 0",
+  "smoke_tester_mini_v57": "tester·미니앱 v57 · selfTest 2,800/2,800 fails 0 · 미니앱 연습 스프라이트 7트랙·피트 스프라이트 배경·mp4 요청 0·타이틀 영상 off(포스터 폴백)",
+  "garage_v57_probe": "12차 × 10색 = 120 조합: 전부 hero(photo) 유지 · 리버리 색은 원본 webp · 다른 색은 data URL 리컬러 · 자동 360 전환 0"
+ },
+ "downloads": [
+  "downloads/mr-v57-home-390.png",
+  "downloads/mr-v57-pit-stage1-390.png",
+  "downloads/mr-v57-pit-done-390.png",
+  "downloads/mr-v57-prac-tracks-390.png",
+  "downloads/mr-v57-prac-run-toast-390.png",
+  "downloads/mr-v57-garage-hd-recolor-390.png",
+  "downloads/mr-v57-title-live-390.png",
+  "downloads/mr-v57-home-truck-orange-390.png",
+  "downloads/mr-v57-garage-suv-pink-390.png",
+  "downloads/mr-v57-pit-theme-holo-390.png",
+  "downloads/mr-v57-prac-run-sakura-390.png",
+  "downloads/mr-v57-home-320.png"
+ ]
+}

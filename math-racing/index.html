@@ -1538,11 +1538,16 @@ body.friendRace #pauseBtn{display:none}
 #floaters{overflow:hidden;padding:0 6px;box-sizing:border-box}
 /* 4) 세로가 짧은 화면: 홈이 스크롤 없이 한 화면에 (44px 터치 유지) */
 @media (max-height:640px){
-  .lobby{gap:4px}
-  .stage{height:clamp(110px,21vh,200px)}
-  .lbTitle{font-size:clamp(22px,6.2vw,30px)}
-  .lbSub{margin-top:3px;padding:2px 10px;font-size:10px}
-  .setupChip{padding:9px 8px}
+  .lobby{gap:3px}
+  .stage{height:clamp(104px,18vh,200px)}
+  .lbTitle{font-size:clamp(21px,5.8vw,30px)}
+  .lbSub{margin-top:2px;padding:2px 10px;font-size:10px}
+  .setupChip{padding:8px 8px}
+  .modeRow{gap:6px}
+  .modeCard{min-height:44px;padding:4px 8px;gap:6px;border-radius:13px}
+  .modeCard .mcIc{font-size:17px}
+  .modeCard .mcT b{font-size:12.5px}
+  .modeCard .mcT i{font-size:8.5px}
 }
 /* v50.2: 남은 대비·터치 보정 + 320×568 결과 카드 한 화면 유지 */
 #modeSegRow .mt i{color:#aba2c9}
@@ -1718,6 +1723,128 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
 .piSkip{position:absolute;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;min-height:46px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:-.2px;color:#fff;background:rgba(6,3,14,.78);border:1px solid rgba(255,255,255,.40);box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .piSkip:active{transform:scale(.96);background:rgba(30,18,58,.92)}
 .piFoot{position:absolute;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2;text-align:center;font-size:10.5px;font-weight:800;color:#f1ecfb;text-shadow:0 1px 5px rgba(0,0,0,.85);pointer-events:none}
+
+/* ================================================================
+   v57: 타이틀 라이브 영상 · 홈 피트 스톱/연습 게임 카드 · 피트 스톱 모드 · 연습 게임
+   ================================================================ */
+.tsVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.tsVid.on{opacity:1}
+
+/* ---------- 홈: 🛠️ 피트 스톱 · 🏁 연습 게임 카드 ---------- */
+.modeRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.modeCard{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:7px 9px;border-radius:16px;border:1px solid rgba(255,255,255,.18);color:#eefcff;text-align:left;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .08s}
+.modeCard:active{transform:scale(.98)}
+.modeCard .mcIc{font-size:21px;line-height:1;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.42))}
+.modeCard .mcT{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.15}
+.modeCard .mcT b{font-size:14px;font-weight:900;letter-spacing:-.3px;white-space:nowrap}
+.modeCard .mcT i{font-style:normal;font-size:9.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modeCard.pit{background:linear-gradient(150deg,#5a3112 0%,#7a2a1c 58%,#3d1730 100%);border-color:rgba(255,196,110,.42)}
+.modeCard.pit .mcT b{color:#fff3dc}
+.modeCard.pit .mcT i{color:#ffd9a0}
+.modeCard.prac{background:linear-gradient(150deg,#0d4a52 0%,#0f5a3c 58%,#12305e 100%);border-color:rgba(110,255,210,.40)}
+.modeCard.prac .mcT b{color:#eafff7}
+.modeCard.prac .mcT i{color:#a9ffe0}
+
+/* ---------- 🏁 연습 게임 트랙 선택 시트 ---------- */
+#pracSheet{z-index:46}
+.pCard .vOpen{min-height:62px}
+.vPrev{color:#d9f6ff;background:rgba(38,231,255,.12);border-color:rgba(38,231,255,.42)}
+.pGo{color:#04241a;background:linear-gradient(180deg,#8ff7d0,#2ad39a);border-color:transparent}
+
+/* ---------- 연습 주행 HUD: 연습 끝내기 · 오답 힌트/해설 토스트 ---------- */
+#pracEnd{display:none;align-items:center;gap:4px;min-height:44px;padding:0 10px;border-radius:11px;font-size:10.5px;font-weight:900;letter-spacing:-.2px;color:#04121a;background:linear-gradient(180deg,#8ff7d0,#22c78a);border:1px solid rgba(255,255,255,.35);white-space:nowrap;flex:none;pointer-events:auto}
+body.prac #pracEnd{display:inline-flex}
+body.prac #hBonus{display:none}
+body.prac #lapChip{display:inline-flex}
+body.prac #qExpr{padding:6px 0}   /* v57: 연습 게임 문제 글자 상·하 여백 — 글자 상자가 잘리지 않게 */
+#pracToast{display:none;flex-direction:column;gap:4px;margin:0 2px 4px;padding:7px 10px;border-radius:13px;background:rgba(12,7,26,.93);border:1px solid rgba(255,201,60,.5);box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none}
+body.prac #pracToast.on{display:flex}
+#pracToast .ptL{font-size:11.5px;line-height:1.42;font-weight:800;color:#fff1d6;word-break:keep-all;overflow-wrap:anywhere}
+#pracToast #ptL1{display:block}
+#pracToast #ptL2{display:none}
+#pracToast #ptL1.in{animation:ptIn .22s ease-out}
+#pracToast #ptL2.in{display:block;animation:ptIn .22s ease-out}
+#pracToast .ptL .ptTag{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;font-size:9.5px;font-weight:900;letter-spacing:.2px;color:#2a1400;background:linear-gradient(180deg,#ffd257,#ffa42a);vertical-align:1px}
+#pracToast #ptL2{color:#eafff7}
+#pracToast #ptL2 .ptTag{color:#04241a;background:linear-gradient(180deg,#8ff7d0,#2ad39a)}
+@keyframes ptIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* v57: 세로가 짧은 화면(320×568)에서도 홈이 한 화면에 들어가게 */
+@media (max-height:640px){
+  .lobby{gap:3px}
+  .stage{height:clamp(86px,15.6vh,200px)}
+  .setupChip{padding:7px 8px}
+  .modeRow{gap:6px}
+  .modeCard{min-height:44px;padding:4px 8px;gap:6px;border-radius:13px}
+  .modeCard .mcIc{font-size:17px}
+  .modeCard .mcT b{font-size:12.5px}
+  .modeCard .mcT i{font-size:8.5px}
+}
+/* v57: 홈에 피트 스톱·연습 게임 카드가 들어가도 390×844 한 화면에 들어가게 살짝 조인다 */
+@media (max-height:900px) and (min-height:641px){
+  .lobby{gap:7px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .stage{height:clamp(190px,38vh,300px)}
+}
+
+/* ---------- 🛠️ 피트 스톱 (4단계 정비 챌린지) ---------- */
+#pitGame{position:fixed;inset:var(--adH) 0 0 0;z-index:80;display:none;flex-direction:column;overflow:hidden;background:#080512;color:#fff}
+#pitGame.on{display:flex}
+.pgBg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0a0716}
+.pgBg img,.pgBg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pgBg video{z-index:1}
+.pgShade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,3,12,.86) 0%,rgba(5,3,12,.56) 22%,rgba(5,3,12,.68) 52%,rgba(5,3,12,.92) 100%)}
+.pgWrap{position:relative;z-index:3;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.pgTop{display:flex;align-items:center;gap:8px;flex:none}
+.pgBack{flex:none;width:44px;height:44px;border-radius:13px;font-size:18px;font-weight:900;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)}
+.pgBack:active{transform:scale(.95)}
+.pgTitle{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.pgTitle b{font-size:16px;font-weight:900;letter-spacing:-.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.pgTitle i{font-style:normal;font-size:10px;font-weight:800;color:#ffd9a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgStats{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.pgTime{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:17px;font-weight:800;letter-spacing:-.5px;color:#fff;line-height:1.05;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.pgBest{font-size:10px;font-weight:800;color:#ffe08a;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.pgThemes{flex:none;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pgThemes::-webkit-scrollbar{display:none}
+.pgTh{flex:none;min-height:44px;padding:0 12px;border-radius:12px;font-size:11.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;color:#f1ecff;background:rgba(10,6,22,.72);border:1px solid rgba(255,255,255,.24)}
+.pgTh.on{color:#2a1400;background:linear-gradient(180deg,#ffd257,#ff9a1f);border-color:transparent;box-shadow:0 3px 10px rgba(255,180,40,.32)}
+.pgStages{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pgSt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:5px 3px;border-radius:11px;background:rgba(10,6,22,.72);border:1px solid rgba(255,255,255,.18);text-align:center}
+.pgSt .pgStIc{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;background:rgba(255,255,255,.12)}
+.pgSt b{font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1.15;color:#e4def6;word-break:keep-all}
+.pgSt.on{border-color:rgba(255,201,60,.80);background:rgba(64,38,10,.82)}
+.pgSt.on .pgStIc{background:linear-gradient(180deg,#ffd257,#ff9a1f);color:#2a1400}
+.pgSt.on b{color:#fff3dc}
+.pgSt.done{border-color:rgba(77,240,173,.75);background:rgba(8,52,40,.78)}
+.pgSt.done .pgStIc{background:linear-gradient(180deg,#8ff7d0,#22c78a);color:#04241a;font-weight:900}
+.pgSt.done b{color:#c9ffe9}
+.pgGauge{position:relative;flex:none;height:20px;border-radius:999px;overflow:hidden;background:rgba(10,6,22,.78);border:1px solid rgba(255,255,255,.22)}
+.pgGauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2ad39a,#8ff7d0);transition:width .45s cubic-bezier(.2,.9,.2,1)}
+.pgGauge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pgCard{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(9,5,20,.88);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pgCard.done{border-color:rgba(77,240,173,.7)}
+.pgCard.shake{animation:pgShake .32s}
+@keyframes pgShake{0%,100%{transform:none}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.pgStep{font-size:11.5px;font-weight:900;letter-spacing:-.2px;color:#ffd9a0;text-align:center;line-height:1.35}
+#pitExpr{font-size:34px;font-weight:900;text-align:center;color:#fff;letter-spacing:-.5px;min-height:42px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;white-space:normal}
+#pitExpr.wordq{font-size:17px;line-height:1.35}
+.pgChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pgChoices .ans{min-width:0;min-height:54px;padding:4px 4px}
+.pgToast{display:none;white-space:pre-line;font-size:11.5px;line-height:1.5;font-weight:800;color:#fff1d6;padding:8px 10px;border-radius:12px;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.46);word-break:keep-all;overflow-wrap:anywhere}
+.pgToast.on{display:block}
+.pgToast.ok{color:#d6ffef;background:rgba(77,240,173,.14);border-color:rgba(77,240,173,.55)}
+.pgDone{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,2,10,.82);overflow-y:auto}
+.pgDone.on{display:flex}
+.pgDoneCard{width:100%;max-width:340px;text-align:center;padding:18px 16px 16px;border-radius:22px;background:linear-gradient(180deg,#1a1036,#0c0620);border:1px solid rgba(110,255,210,.5);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.pgGoLamp{font-size:42px;line-height:1;animation:pgLamp 1s ease-in-out infinite alternate}
+@keyframes pgLamp{from{transform:scale(.94);filter:drop-shadow(0 0 6px rgba(90,255,160,.6))}to{transform:scale(1.08);filter:drop-shadow(0 0 22px rgba(90,255,160,.95))}}
+.pgDoneCard h3{margin:6px 0 2px;font-family:'Black Han Sans','Pretendard',sans-serif;font-size:24px;font-weight:400;color:#8ff7d0;letter-spacing:-.5px}
+.pgDoneTime{margin:2px 0 0;color:#fff}
+.pgDoneTime b{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:40px;font-weight:800;letter-spacing:-1.5px}
+.pgDoneTime i{font-style:normal;font-size:16px;font-weight:900;margin-left:2px;color:#c9ffe9}
+.pgDoneBest{margin:2px 0 0;font-size:12px;font-weight:900;color:#ffe08a}
+.pgDoneMeta{margin:4px 0 12px;font-size:10.5px;font-weight:700;color:#c3bcda}
+.pgDoneBtns{display:flex;flex-direction:column;gap:8px}
+.pgDoneBtns .big,.pgDoneBtns .ghost{width:100%;min-height:48px;margin-top:0}
 </style>
 </head>
 <body data-screen="title">
@@ -1730,6 +1857,7 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
   <div class="tsArtBox" aria-hidden="true">
     <div class="tsArtIn">
       <img src="title-circuit.webp" alt="" decoding="async">
+      <video id="tsVid" class="tsVid" muted loop playsinline preload="none" poster="title-circuit.webp" aria-hidden="true" tabindex="-1"></video>
       <canvas id="tsLed"></canvas>
     </div>
     <div class="tsWash"></div>
@@ -1771,6 +1899,7 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
     <span id="hCombo" class="cchip">STREAK 0</span>
     <span id="hBonus" class="cchip bonus">Bonus 0s</span>
     <span class="hudGap" aria-hidden="true"></span>
+    <button id="pracEnd" type="button" aria-label="연습 끝내기"><span aria-hidden="true">🏁</span><b id="pracEndLb">연습 끝내기</b></button>
     <button id="camBtn" aria-label="시점 전환"><span aria-hidden="true">📷</span></button>
     <button id="pauseBtn" aria-label="일시정지"><span>❚❚</span><i id="pauseN">0</i></button>
   </div>
@@ -1809,6 +1938,7 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
     <div class="gtMis" id="gtMis"></div>
     <div class="gtArrow" aria-hidden="true">👇</div>
   </div>
+  <div id="pracToast" role="status" aria-live="polite" aria-hidden="true"><div class="ptL" id="ptL1"></div><div class="ptL" id="ptL2"></div></div>
   <div id="qState">Tap the answer before the gate!</div>
   <div id="choices"></div>
 </div>
@@ -1912,6 +2042,16 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
       <span class="frTag hide" id="frBtnTag">----</span>
     </button>
     <button type="button" class="raceBtn" id="startBtn"><span class="flag">🏁</span><span id="startLbl">RACE START</span></button>
+    <div class="modeRow" id="modeRow" role="group" aria-label="Pit Stop & Practice">
+      <button type="button" class="modeCard pit" id="pitBtn" aria-label="피트 스톱 정비 챌린지">
+        <span class="mcIc" aria-hidden="true">🛠️</span>
+        <span class="mcT"><b id="pitBtnLb">피트 스톱</b><i id="pitBtnSub">4단계 정비 미션</i></span>
+      </button>
+      <button type="button" class="modeCard prac" id="pracBtn" aria-label="연습 게임 무제한 연습 주행">
+        <span class="mcIc" aria-hidden="true">🏁</span>
+        <span class="mcT"><b id="pracBtnLb">연습 게임</b><i id="pracBtnSub">무제한 · 힌트 해설</i></span>
+      </button>
+    </div>
     <button type="button" class="setupBtn" id="garageBtn"><span id="garageLbl">🚗 SELECT CAR</span></button>
 
     <div class="secRow">
@@ -2143,6 +2283,63 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
   <button type="button" class="piSkip" id="piSkip">⏭ 건너뛰기</button>
 </div>
 
+
+<!-- v57: 🏁 연습 게임 — 연습 트랙 7종 선택 시트 -->
+<div class="sheet" id="pracSheet" role="dialog" aria-modal="true" aria-label="연습 게임 트랙 선택" aria-hidden="true">
+  <div class="sheetBg" data-close="pracSheet"></div>
+  <div class="sheetCard thCard">
+    <div class="sheetGrip"></div>
+    <div class="shHead">
+      <h3 id="pracSheetTitle">🏁 연습 게임 — 트랙 고르기</h3>
+      <button type="button" class="shX" id="pracClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="shBody">
+      <p class="thSub" id="pracSub">시간 압박 없이 원하는 트랙에서 마음껏 달려요. 틀리면 바로 힌트와 해설이 나와요.</p>
+      <div class="thNow" id="pracNow"><span aria-hidden="true">📚</span><span id="pracNowTxt"></span></div>
+      <div class="thMini" id="pracMini" role="status"><span id="pracMiniTx"></span><br><a id="pracMiniLink" href="https://toheartgirl.github.io/happystudy/math-racing/?prac=1" target="_blank" rel="noopener">🌐 브라우저에서 연습하기</a></div>
+      <div class="thList" id="pracList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- v57: 🛠️ 피트 스톱 — 4단계 정비 챌린지 (타이어 교체 → 주유/배터리 → 윙/에어로 조정 → 출발 체크) -->
+<div id="pitGame" role="dialog" aria-modal="true" aria-label="피트 스톱" aria-hidden="true">
+  <div class="pgBg" aria-hidden="true">
+    <img id="pgPoster" alt="" decoding="async">
+    <video id="pgVideo" muted loop playsinline preload="none"></video>
+  </div>
+  <div class="pgShade" aria-hidden="true"></div>
+  <div class="pgWrap">
+    <div class="pgTop">
+      <button type="button" class="pgBack" id="pitClose" aria-label="돌아가기">←</button>
+      <div class="pgTitle"><b id="pitTitle">🛠️ 피트 스톱</b><i id="pitSub">4단계 정비 챌린지</i></div>
+      <div class="pgStats"><span class="pgTime" id="pitTime">0.0s</span><span class="pgBest" id="pitBest">🏆 —</span></div>
+    </div>
+    <div class="pgThemes" id="pitThemes" role="group" aria-label="피트 테마"></div>
+    <div class="pgStages" id="pitStages"></div>
+    <div class="pgGauge" id="pitGauge"><i id="pitGaugeFill"></i><b id="pitGaugeTxt">0 / 4</b></div>
+    <div class="pgCard" id="pitCard">
+      <div class="pgStep" id="pitStep"></div>
+      <div class="pgExpr" id="pitExpr"></div>
+      <div class="pgChoices" id="pitChoices"></div>
+      <div class="pgToast" id="pitToast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="pgDone" id="pitDone" aria-hidden="true">
+    <div class="pgDoneCard">
+      <div class="pgGoLamp" aria-hidden="true">🟢</div>
+      <h3 id="pitDoneT">출발 신호!</h3>
+      <p class="pgDoneTime"><b id="pitDoneTime">0.0</b><i>s</i></p>
+      <p class="pgDoneBest" id="pitDoneBest">🏆 최고 피트 기록</p>
+      <p class="pgDoneMeta" id="pitDoneMeta"></p>
+      <div class="pgDoneBtns">
+        <button type="button" class="big" id="pitAgain">🔁 다시 도전</button>
+        <button type="button" class="ghost" id="pitHome">🏠 홈으로</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="result" class="screen">
   <div class="rcard">
     <div class="rflag" id="rFlag"></div>
@@ -2194,7 +2391,7 @@ body.pitIntroOn #hudTop,body.pitIntroOn #ansPanel,body.pitIntroOn #floaters{visi
 /*__JS__*/
 (function(){
 'use strict';
-var MG_VER='v56';
+var MG_VER='v57';
 
 /* ---------- tiny helpers ---------- */
 var $=function(s,r){ return (r||document).querySelector(s); };
@@ -2601,7 +2798,42 @@ var DICT={
   ub_drill:['Drill','드릴'],
   ub_rematch_aria:['{1} weak-point rematch · 20 questions','{1} 약점 리매치 20문제'],
   ub_drill_aria:['{1} 1-sheet drill PDF','{1} 1장 드릴 PDF'],
-  ub_paren:['Brackets','괄호 계산']
+  ub_paren:['Brackets','괄호 계산'],
+  /* ---------- v57: 홈 피트 스톱 · 연습 게임 · 피트 스톱 모드 · 타이틀 라이브 ---------- */
+  btn_pit:['PIT STOP','피트 스톱'],
+  btn_pit_sub:['4-stage pit mission','4단계 정비 미션'],
+  btn_prac:['PRACTICE','연습 게임'],
+  btn_prac_sub:['No limit · hints','무제한 · 힌트 해설'],
+  hud_time_prac:['TIME ∞','시간 ∞'],
+  prac_end:['End practice','연습 끝내기'],
+  prac_scene:['🏁 Practice · {1}','🏁 연습 · {1}'],
+  prac_sheet_title:['🏁 Practice Game — Pick a Track','🏁 연습 게임 — 트랙 고르기'],
+  prac_sheet_sub:['No time pressure. Wrong answers show hints and explanations right away.','시간 압박 없이 원하는 트랙에서 마음껏 달려요. 틀리면 바로 힌트와 해설이 나와요.'],
+  prac_now:['Unit: {1} · {2}','연습 단원: {1} · {2}'],
+  prac_go_badge:['▶ Start','▶ 연습 시작'],
+  prac_go_aria:['Start practice on the {1} track','{1} 트랙으로 연습 시작'],
+  prac_preview:['🎬 Video','🎬 영상'],
+  prac_preview_aria:['Preview the {1} track video','{1} 트랙 영상 미리보기'],
+  prac_mini_note:['Videos can’t be packed inside a Pickle mini-app — the track still runs on its HD stadium image. Open the web app to watch the videos.','피클 미니앱에는 영상을 담을 수 없어요 — 연습은 HD 경기장 배경으로 그대로 되고, 영상은 웹 앱에서 볼 수 있어요.'],
+  prac_mini_link:['🌐 Open practice in the browser','🌐 브라우저에서 연습하기'],
+  prac_t_step1:['Hint','힌트'],
+  prac_t_step2:['Explanation','해설'],
+  prac_t_wrong:['{1} is not the answer. Take it step by step.','{1}은(는) 오답이에요. 천천히 다시 계산해 봐요.'],
+  prac_t_nowhy:['Try the calculation once more, step by step.','한 단계씩 천천히 다시 계산해 보세요.'],
+  flt_prac_wrong:['No penalty — take your time','벌점 없음 · 천천히 해도 돼요'],
+  pit_title:['🛠️ Pit Stop','🛠️ 피트 스톱'],
+  pit_sub:['4-stage pit challenge','4단계 정비 챌린지'],
+  pit_best:['🏆 Best {1}s','🏆 최고 {1}s'],
+  pit_best_none:['🏆 —','🏆 —'],
+  pit_stage_unit:['Stage {1} · {2}','{1}단계 · {2}'],
+  pit_gauge:['{1} / 4','{1} / 4'],
+  pit_done:['✔ {1} done!','✔ {1} 완료!'],
+  pit_go:['GO SIGNAL!','출발 신호!'],
+  pit_done_new:['🎉 NEW PIT RECORD!','🎉 최고 피트 기록 갱신!'],
+  pit_done_best:['🏆 Best pit: {1}s','🏆 최고 피트 기록: {1}s'],
+  pit_done_meta:['{1} · {2} · wrong {3}','{1} · {2} · 오답 {3}회'],
+  pit_again:['🔁 Try again','🔁 다시 도전'],
+  pit_home:['🏠 Home','🏠 홈으로'],
 };
 function T(k){
   var v=DICT[k];
@@ -2669,6 +2901,21 @@ var STATIC_TXT=[
   ['#pitIntroLab','set_pitintro!'],
   ['#theatreLbl','btn_theatre'],
   ['#theatreSub','btn_theatre_sub'],
+  /* v57: 홈 피트 스톱·연습 게임 · 연습 시트 · 피트 스톱 화면 */
+  ['#pitBtnLb','btn_pit'],
+  ['#pitBtnSub','btn_pit_sub'],
+  ['#pracBtnLb','btn_prac'],
+  ['#pracBtnSub','btn_prac_sub'],
+  ['#pracEndLb','prac_end'],
+  ['#pracSheetTitle','prac_sheet_title'],
+  ['#pracSub','prac_sheet_sub'],
+  ['#pracMiniTx','prac_mini_note'],
+  ['#pracMiniLink','prac_mini_link'],
+  ['#pitTitle','pit_title'],
+  ['#pitSub','pit_sub'],
+  ['#pitDoneT','pit_go'],
+  ['#pitAgain','pit_again'],
+  ['#pitHome','pit_home'],
   ['#thTitle','th_title'],
   ['#thMiniTx','th_mini_note'],
   ['#thMiniLink','th_mini_link'],
@@ -4987,6 +5234,36 @@ var Snd={
     var c=this.ensure(); if(!c) return;
     this.tone(hi?1320:720,c.currentTime+0.005,0.10,'square',0.09);
   },
+  /* v57: 피트 스톱 정비 효과음 — 스패너 래칫(타이어·윙) · 드라이버/펌프(주유·배터리) · 출발 신호 */
+  wrench:function(){
+    var c=this.ensure(); if(!c) return;
+    var t=c.currentTime+0.01, i;
+    for(i=0;i<5;i++){
+      this.noiseHit(t+i*0.085,0.035,3100+i*140,3.2,0.085,'bandpass');
+      this.tone(820+i*36,t+i*0.085,0.045,'square',0.045);
+    }
+    this.tone(310,t+0.42,0.16,'triangle',0.10,this.sfx,520);
+  },
+  driver:function(){
+    var c=this.ensure(); if(!c) return;
+    var t=c.currentTime+0.01, i;
+    for(i=0;i<3;i++){
+      this.tone(240+i*30,t+i*0.11,0.10,'sawtooth',0.055,this.sfx,470+i*40);
+      this.noiseHit(t+i*0.11+0.02,0.07,1500,1.4,0.05,'bandpass');
+    }
+    this.tone(520,t+0.36,0.18,'sine',0.10,this.sfx,780);
+  },
+  pitFix:function(stage){ if(stage===1) this.driver(); else this.wrench(); },
+  pitGo:function(){
+    var c=this.ensure(); if(!c) return;
+    var t=c.currentTime+0.01;
+    this.tone(440,t,0.12,'triangle',0.14);
+    this.tone(660,t+0.12,0.12,'triangle',0.14);
+    this.tone(880,t+0.24,0.12,'triangle',0.15);
+    this.tone(1320,t+0.38,0.34,'triangle',0.20);
+    this.tone(660,t+0.38,0.34,'sine',0.10);
+    this.noiseHit(t+0.38,0.30,2600,0.7,0.07,'highpass');
+  },
   /* ---------- 박수 한 번: 손바닥 '짝' + 몸통 울림 ---------- */
   clapOne:function(t,g){
     var c=this.ctx, n=this.noise; if(!c||!n) return;
@@ -6746,7 +7023,8 @@ function drawSkyLife(t,hor,alpha,pr){
 function drawSky(t,sp,tmask){
   /* v51: HD F1 경기장 파노라마(스타디움 계열)면 HD 경로, 아니면 기존 2D 하늘 그대로 */
   var hmx=biomeMix(clamp(Math.floor(P.z/SEG),0,TRACK_SEGS-2));
-  var hidA=hdBgOfPreset(PRESETS[SCENES[hmx.a].pi]), hidB=hdBgOfPreset(PRESETS[SCENES[hmx.b].pi]);
+  var hov=practiceBgId();                 /* v57: 연습 게임 — 고른 연습 트랙의 HD 경기장으로 고정 */
+  var hidA=hov||hdBgOfPreset(PRESETS[SCENES[hmx.a].pi]), hidB=hov||hdBgOfPreset(PRESETS[SCENES[hmx.b].pi]);
   var himA=hidA?HD.bgImg(hidA):null, himB=hidB?HD.bgImg(hidB):null;
   if((himA||himB) && clamp(tmask||0,0,1)<0.98){
     window.__hdSkyInfo={ a:himA?hidA:null, b:himB?hidB:null, k:Math.round(hmx.t*100)/100 };
@@ -10182,9 +10460,9 @@ var COURSES=[
 var TIME60_LIMIT=60.0;    /* 1분 타임어택 */
 var TIME60_BATCH=8;       /* 게이트를 이만큼씩 계속 만들어 낸다 */
 function gateTotal(){ if(REM) return REM.n||REM_N; return (CFG.course==='50')?50:100; }
-function isTime60(){ return !REM && CFG.course==='time60'; }
-function isFree(){ return !REM && CFG.course==='free'; }        /* v48: 자유연습 — 시간 제한 없는 끝없는 게이트 */
-function isEndless(){ return isTime60() || isFree(); }
+function isTime60(){ return !REM && !practiceOn() && CFG.course==='time60'; }
+function isFree(){ return !REM && !practiceOn() && CFG.course==='free'; }        /* v48: 자유연습 — 시간 제한 없는 끝없는 게이트 */
+function isEndless(){ return isTime60() || isFree() || practiceOn(); }          /* v57: 연습 게임도 끝없는 게이트(시간 ∞) */
 function courseCredit(){ if(REM) return 0; return (CFG.course==='50')?1:(CFG.course==='100'?2:0); }
 /* ================================================================
    v47 🎯 약점 리매치 — 방금 틀린 유형만 모아 20문제로 바로 다시 달리기
@@ -10314,7 +10592,7 @@ function startRace(opts){
   /* 도전 코드가 걸려 있으면 그 시드로, 아니면 매판 새 시드 — 결과 화면에 코드로 남는다 */
   var cs=parseInt(CFG.seed,10);
   S.seed=isFinite(cs)?(cs>>>0):Math.floor(Math.random()*1048576);
-  S.code=isFree()?'------':makeRunCode(S.seed,CFG);   /* v48: 자유연습은 도전 코드 없음 */
+  S.code=(isFree()||practiceOn())?'------':makeRunCode(S.seed,CFG);   /* v48: 자유연습 · v57: 연습 게임은 도전 코드 없음 */
   buildGates();
   buildTrack();  P.z=0; P.x=0; P.speed=0; P.lean=0; P.bounce=0; P.sky=0; P.brake=false;
   S.qIdx=0; S.pIdx=0; S.hold=null; S.elapsed=0; S.bonus=0; S.bonusRaw=0; S.combo=0; S.bestCombo=0; S.stops=0;
@@ -10335,6 +10613,7 @@ function startRace(opts){
   S.ghSamples=[0]; S.ghT=0; S.ghNoRec=false; S.resumeElapsed=null;
   RUNSAVED=false; clearRun();          /* 새 레이스 — 이전 자동 저장은 버린다 */
   GHOST=loadRaceGhost()||{ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };
+  if(practiceOn()) GHOST={ data:null, car:CFG.car, color:CFG.color, hex:colorOf(CFG.color).hex };   /* v57: 연습 게임은 고스트 없음 */
   /* 고스트·페이스 차량의 3D 스프라이트도 미리 — 처음 마주칠 때 끊기지 않게 */
   try{
     if(paceOn()) car3dWarmAsync('sports',PACE_HEX,null);
@@ -10343,9 +10622,10 @@ function startRace(opts){
   S.resumeT=0; S.resumeN=0;
   /* 첫 레이스면 1번 게이트 안내를 띄울 준비만 해 둔다 — 출발을 막지 않는다 */
   hideGateTip(false);
-  S.tut=!tutSeen();
+  S.tut=!practiceOn() && !tutSeen();
   document.body.classList.toggle('t60',isTime60());
   document.body.classList.toggle('free',isFree());
+  document.body.classList.toggle('prac',practiceOn());
   document.body.classList.toggle('rematch',!!REM);
   var rct=$('#remChipTxt'); if(rct) rct.textContent=REM?rematchTitle():'';
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
@@ -10480,8 +10760,8 @@ function answerTap(idx){
     if(wasHeld){ S.hold=null; g.blocked=false; S.stopFlag=false; }
     Snd.correct(); Snd.gateBurst();
     hap('correct');
-    addStat('solved',1);
-    recordUnitAnswer(g.problem.kind, true);   /* v48: 단원별 약점 누적 통계 */
+    if(practiceOn()){ pracToastHide(); }
+    if(!practiceOn()){ addStat('solved',1); recordUnitAnswer(g.problem.kind, true); }   /* v48: 단원별 약점 누적 통계 · v57 연습 게임은 기록·통계에 남기지 않는다 */
     checkCombo();
     wordCorrect();
     var bn=$('#qBanner');
@@ -10493,6 +10773,7 @@ function answerTap(idx){
       if(isFree() && S.passed%10===0){ flt(tf('lap_up',S.passed/10),'mint',0); Snd.tick(true); }   /* v48: 10게이트 = LAP */
     }
     if(S.qIdx>=S.gates.length){
+      if(practiceOn()){ endPractice(); return; }                   /* v57: 연습 게임은 트랙 끝에서 안전하게 연습 종료 */
       if(isFree()){ finishFree(); return; }                        /* v48: 트랙 끝까지 간 자유연습도 안전하게 정리 */
       hap('finish'); S.hapFin=true; celebrateFinish();
     }
@@ -10526,18 +10807,19 @@ function answerTap(idx){
       S.timeLeft=Math.max(0,(S.timeLeft||0)-1);
       S.timeCut=(S.timeCut||0)+cut;
       flt(T('flt_time_cut'),'red',0);
+    } else if(practiceOn()){
+      PRAC.wrongs++; flt(T('flt_prac_wrong'),'mint',0);   /* v57: 연습 게임은 벌점 없이 힌트·해설 */
     } else if(isFree()){
       flt(T('flt_free_wrong'),'mint',0);   /* v48: 자유연습은 벌점 없이 오개념 진단만 */
     } else {
       S.pen+=1;
     }
-    logWrong(g,idx);
-    recordUnitAnswer(g.problem.kind,false);   /* v48: 단원별 약점 누적 통계 */
+    if(!practiceOn()){ logWrong(g,idx); recordUnitAnswer(g.problem.kind,false); }   /* v48: 단원별 약점 누적 통계 */
     var dm=(g.problem.mis&&g.problem.mis[idx])||null;
     S.diagN=(S.diagN||0)+1;
     S.lastDiag={ g:g.g, kind:g.problem.kind, pick:PG.ratText(ch), mis:dm?misLineOf(dm, PG.ratText(ch)):'', why:whyOf(g.problem), n:S.diagN, free:isFree() };
     wordMiss();
-    showWhyTip(whyOf(g.problem), dm, PG.ratText(ch));
+    if(practiceOn()) pracToastShow(g.problem, idx); else showWhyTip(whyOf(g.problem), dm, PG.ratText(ch));
     setState(T('qstate_wrong'));
     /* 오답 임팩트: 크롤 속도로 뚝 떨어지고 2.2초에 걸쳐 천천히 회복 */
     P.speed=cruiseNow()*0.18;
@@ -10713,7 +10995,7 @@ function setState(txt){
 function paintPauseBtn(){
   var b=$('#pauseBtn');
   if(!b) return;
-  var free=isFree();                       /* v48: 자유연습은 충전 없이 언제든 멈추고 끝낼 수 있다 */
+  var free=isFree()||practiceOn();         /* v48: 자유연습 · v57: 연습 게임은 충전 없이 언제든 멈추고 끝낼 수 있다 */
   var n=free?1:(S.pauseCharges||0);
   b.classList.toggle('locked',n<=0);
   b.classList.toggle('ready',n>0);
@@ -10729,6 +11011,7 @@ function paintPauseBtn(){
 }
 function paintSceneTag(pr,k){
   var nm=$('#sceneName'), ct=$('#sceneCnt');
+  if(practiceOn()){ if(nm) nm.textContent=tf('prac_scene',pracTrackName()); if(ct) ct.textContent=''; return; }
   if(nm) nm.textContent=pr?(pr.icon+' '+sceneName(pr)):'';
   if(ct) ct.textContent='';
 }
@@ -10898,7 +11181,7 @@ function onGateStop(g){
   setState(T('qstate_stop'));
   var mpStop=(g.lastPick!=null&&g.problem.mis)?g.problem.mis[g.lastPick]:null;
   var mpTxt=(g.lastPick!=null)?PG.ratText(g.problem.choices[g.lastPick]):'';
-  showWhyTip(whyOf(g.problem), mpStop, mpTxt);
+  if(practiceOn()) pracToastShow(g.problem, g.lastPick!=null?g.lastPick:null); else showWhyTip(whyOf(g.problem), mpStop, mpTxt);
   Snd.wrong();
   updateHud(true);
 }
@@ -11164,7 +11447,16 @@ function updateHud(force){
   var now=performance.now();
   if(!force && now-S.lastHud<70) return;
   S.lastHud=now;
-  if(isFree()){
+  var hlt=$('#hLabTime');
+  if(hlt){ var hltw=T(practiceOn()?'hud_time_prac':'hud_time'); if(hlt.textContent!==hltw) hlt.textContent=hltw; }
+  if(practiceOn()){
+    /* v57: 연습 게임 HUD — 경과 시간(∞, 제한 없음) · 통과 게이트 · 고른 연습 트랙 이름 */
+    var pe2=(S.phase==='done'&&S.finalElapsed)?S.finalElapsed:(S.elapsed||0);
+    $('#hTime').textContent=fmtT(pe2);
+    $('#hGate').innerHTML=String(S.passed||0)+'<i>'+esc(T('res_t60_unit'))+'</i>';
+    $('#hFill').style.width=(((S.passed||0)%10)/10*100)+'%';
+    var lct2=$('#lapChipTxt'); if(lct2) lct2.textContent=tf('lap_chip',Math.floor((S.passed||0)/10)+1);
+  } else if(isFree()){
     /* v48: 자유연습 HUD — 시간은 경과 시간(카운트업), 게이트는 맞힌 수, LAP은 10게이트마다 */
     var fe=(S.phase==='done'&&S.finalElapsed)?S.finalElapsed:(S.elapsed||0);
     $('#hTime').textContent=fmtT(fe);
@@ -11258,7 +11550,7 @@ function dateLabel(ts){
    · 오리지날 모드는 이 데이터를 아예 읽지 않는다(혼자 깔끔하게).
    ================================================================ */
 var GH_PRE='gh.', GH_DT=0.25, GH_MAX=6000;   /* 0.25초 × 6000 = 최대 1500초(25분) */
-function ghostOn(){ return CFG.ghost!=='0'; }
+function ghostOn(){ return CFG.ghost!=='0' && !practiceOn(); }
 function ghostKeyOf(o){ return GH_PRE+o.kind+'.'+o.level+'.'+o.speed+'.'+(o.course||'100'); }
 function ghostKeyNow(){ return ghostKeyOf(CFG); }
 function loadGhost(o){
@@ -11310,7 +11602,7 @@ function ghostSample(){
    · 페이스 속도 = 결승선까지 거리 ÷ 목표 시간 → 흔들림 없는 한 가지 속도
    · 고스트(들쭉날풍 최고기록 재생)와 달리 매번 같은 자리에 있다
    ================================================================ */
-function paceOn(){ return CFG.pace==='1'; }
+function paceOn(){ return CFG.pace==='1' && !practiceOn(); }
 function paceTargetSec(){ return clamp(parseInt(CFG.paceSec,10)||300,30,3600); }
 /* 거리는 세그먼트 단위(1세그먼트 = 표시 1m) — z는 세그먼트×SEG */
 function paceTotalSeg(){ return Math.max(200,(S.finishSeg||0)); }
@@ -11464,6 +11756,7 @@ var RUN_KEY='mdr.run.v34';
 var RUNSAVED=false;
 function saveRun(){
   if(S.phase!=='run'&&S.phase!=='count') return false;
+  if(practiceOn()) return false;       /* v57: 연습 게임은 이어하기 저장 안 함 */
   if(isTime60()) return false;
   if(isFree()) return false;           /* v48: 자유연습은 끝이 없어 이어하기 대신 연습 끝내기 */
   if(REM) return false;                /* v47 약점 리매치는 20문제 단발 — 이어하기 저장 안 함 */
@@ -11923,7 +12216,7 @@ function closeSheet(id){
   if(id==='garageSheet' && (PREV_CAR||PREV_COLOR)){ clearPreview(); buildHome(); }
 }
 function closeAllSheets(){
-  closeSheet('garageSheet'); closeSheet('setupSheet'); closeSheet('soundSheet'); closeSheet('boardSheet'); closeSheet('reviewSheet'); closeSheet('theatreSheet');
+  closeSheet('garageSheet'); closeSheet('setupSheet'); closeSheet('soundSheet'); closeSheet('boardSheet'); closeSheet('reviewSheet'); closeSheet('theatreSheet'); closeSheet('pracSheet');
 }
 
 /* ---------- 순위: 선택한 모드의 순위 · 기록 · 날짜만 ---------- */
@@ -14714,7 +15007,7 @@ function s3dDraw(key,W,H,dpr,yaw,type,hex,L,mirror){
    · 어떤 실패에도 기존(v50.1) 렌더로 안전 폴백. ?hd=0 또는 설정 '고전 3D'(CFG.hd='0')로 완전 비활성.
    ================================================================ */
 var HD={
-  on:false, ok:false, L:false, inited:false, base:'hd/', img:{}, rdy:{}, spr:{},
+  on:false, ok:false, L:false, inited:false, base:'hd/', img:{}, rdy:{}, spr:{}, heroCache:{}, heroStat:{},
   view:{ hero:true, home:true, car:'', init:false },
   TINT_A:0.26,                    /* 다른 색을 고를 때 HD 후면 리버리에 얹는 미세 틴트 */
   /* hY: 그림의 지평선(도로 시작선) y 비율(실측) · cut: 그림을 자르는 선(지평선 바로 위, 이 아래 사진 도로·연석은 절대 안 그린다)
@@ -14875,6 +15168,7 @@ var HD_GND={
 };
 function hdBgIdForPi(pi){
   if(!HD.ok||!HD.on) return null;
+  var pov=practiceBgId(); if(pov) return HD.bg[pov]?pov:null;   /* v57: 연습 트랙 HD 배경 고정 */
   if(HD_TH_OF_PI[pi]===undefined){ var id0=hdBgOfPreset(PRESETS[pi]); HD_TH_OF_PI[pi]=id0||''; }
   return HD_TH_OF_PI[pi]||null;
 }
@@ -15516,6 +15810,120 @@ function hdRecolorSprite(g,w,h,baseHex,tgtHex){
   }
   g.putImageData(img,0,0);
 }
+/* ---------- v57: HD 화보 10색 리컬러 ----------
+   v56은 리버리와 다른 색을 고르면 곧바로 360° 저폴리 3D 로 튀어(각진 박스 트럭) 멋진 HD 화보와 딴판이 됐다.
+   v57은 차고·홈 히어로의 HD 화보 사진(hd/cars/car-*.webp) 속 '차체 페인트 픽셀'만 골라 색상(H)·채도(S)를
+   바꾸고 밝기 구조·금속·타이어·유리·스튜디오 조명은 그대로 둔다. 결과는 (차, 색)마다 한 번만 계산해 캐시.
+   · 유채색 페인트 차: 기준 페인트 색상 ±win° 안의 진한 픽셀
+   · 펄 화이트 차(sedan·ship): 밝고 무채색인 차체 픽셀
+   · 펄 화이트를 고르면 유채색 차는 은백 펄로 */
+var HD_HERO_PAINT={
+  truck:    { hex:'#1f8fd8', win:20, sMin:0.28, vMin:0.30 },
+  suv:      { hex:'#19b584', win:30, sMin:0.20, vMin:0.12 },
+  sedan:    { pear:1 },
+  coupe:    { hex:'#2f6fd0', win:19, sMin:0.30, vMin:0.32 },
+  sports:   { hex:'#e5372e', win:24, sMin:0.30, vMin:0.30 },
+  race:     { hex:'#22b8e6', win:22, sMin:0.25, vMin:0.28 },
+  muscle:   { hex:'#e2571b', win:20, sMin:0.30, vMin:0.28 },
+  ship:     { pear:1 },
+  goldf1:   { hex:'#e0aa2a', win:24, sMin:0.24, vMin:0.10 },
+  cat:      { hex:'#ff3d6e', win:44, sMin:0.20, vMin:0.30 },
+  catf1:    { hex:'#ff3d6e', win:44, sMin:0.20, vMin:0.30 },
+  catbubble:{ hex:'#ff3d6e', win:44, sMin:0.20, vMin:0.30 }
+};
+function hdHeroRecolorUrl(id, colId){
+  if(!HD.ok||!HD.on||!HD.car||!HD.car[id]) return '';
+  var key=id+'|'+colId;
+  if(HD.heroCache[key]) return HD.heroCache[key];
+  var im=HD.carImg(id); if(!im) return '';
+  var cfg=HD_HERO_PAINT[id]||{ hex:'#e2571b', win:22, sMin:0.25, vMin:0.30 };
+  var col=colorOf(colId), tA=hex2rgb(col.hex||'#ff2e7e'), thsv=rgb2hsv1(tA[0]/255,tA[1]/255,tA[2]/255), th=thsv[0], ts=thsv[1], tv=thsv[2];
+  var w=im.naturalWidth||im.width||0, h=im.naturalHeight||im.height||0;
+  if(!w||!h) return '';
+  var MAXW=1100; if(w>MAXW){ h=Math.round(h*MAXW/w); w=MAXW; }
+  var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+  var g=cv.getContext('2d'); if(!g) return '';
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+  try{ g.drawImage(im,0,0,w,h); }catch(e){ return ''; }
+  var img; try{ img=g.getImageData(0,0,w,h); }catch(e){ return ''; }
+  var d=img.data, n=w*h, i, c, dh, sel=new Uint8Array(n), cnt=0, sumV=0, k=0.94, j;
+  if(cfg.pear){
+    if(ts<0.20){ HD.heroCache[key]=HD.carUrl(id); return HD.heroCache[key]; }
+    for(i=0;i<n;i++){
+      c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+      if(c[1]<=0.20 && c[2]>=0.45){ sel[i]=1; cnt++; sumV+=c[2]; }
+    }
+    if(cnt){
+      k=0.92;
+      for(i=0;i<n;i++){
+        if(!sel[i]) continue;
+        c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+        var k1=clamp((c[2]-0.45)/0.35,0.15,1.0);
+        var ns=clamp(ts*0.85*k1,0.10,0.95), nv=clamp(c[2]*(0.55+0.45*tv),0,1);
+        var o=hsv2rgb1(th,ns,nv);
+        d[i*4]  =Math.round(d[i*4]  +(o[0]-d[i*4])*k);
+        d[i*4+1]=Math.round(d[i*4+1]+(o[1]-d[i*4+1])*k);
+        d[i*4+2]=Math.round(d[i*4+2]+(o[2]-d[i*4+2])*k);
+      }
+    }
+  } else {
+    var bA=hex2rgb(cfg.hex), bhsv=rgb2hsv1(bA[0]/255,bA[1]/255,bA[2]/255), bh=bhsv[0], win=(cfg.win||22)/360, bs=bhsv[1];
+    for(i=0;i<n;i++){
+      c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+      if(c[1]<cfg.sMin||c[2]<cfg.vMin) continue;
+      dh=Math.abs(c[0]-bh); if(dh>0.5) dh=1-dh;
+      if(dh>win) continue;
+      sel[i]=1; cnt++; sumV+=c[2];
+    }
+    if(cnt){
+      var meanV=sumV/cnt;
+      if(ts<0.20){                      /* 유채색 차 → 펄 화이트 */
+        k=0.90;
+        for(i=0;i<n;i++){
+          if(!sel[i]) continue;
+          c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+          var ns2=clamp(c[1]*0.10,0.01,0.12), nv2=clamp(c[2]*(0.62+0.55*tv),0,1);
+          var o2=hsv2rgb1(th,ns2,nv2);
+          d[i*4]  =Math.round(d[i*4]  +(o2[0]-d[i*4])*k);
+          d[i*4+1]=Math.round(d[i*4+1]+(o2[1]-d[i*4+1])*k);
+          d[i*4+2]=Math.round(d[i*4+2]+(o2[2]-d[i*4+2])*k);
+        }
+      } else {
+        var gain=Math.min(3.2,Math.max(0.85,0.80*tv/Math.max(0.12,meanV)));
+        var sGain=ts/Math.max(bs,0.15);
+        for(i=0;i<n;i++){
+          if(!sel[i]) continue;
+          c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+          var ns3=clamp(c[1]*sGain,0.25,1.0), nv3=clamp(c[2]*gain,0,1);
+          var o3=hsv2rgb1(th,ns3,nv3);
+          d[i*4]  =Math.round(d[i*4]  +(o3[0]-d[i*4])*k);
+          d[i*4+1]=Math.round(d[i*4+1]+(o3[1]-d[i*4+1])*k);
+          d[i*4+2]=Math.round(d[i*4+2]+(o3[2]-d[i*4+2])*k);
+        }
+      }
+    }
+  }
+  g.putImageData(img,0,0);
+  var url=''; try{ url=cv.toDataURL('image/jpeg',0.90); }catch(e){ url=''; }
+  if(!url||url.length<64) return '';
+  /* 검수 통계: 바뀐(선택된) 픽셀 비율 · 결과 사진의 유채색 픽셀 중 목표 색상 계열 비율 */
+  var post=0, sat=0;
+  for(i=0;i<n;i+=7){
+    c=rgb2hsv1(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255);
+    if(c[1]>=0.25&&c[2]>=0.12){ sat++; dh=Math.abs(c[0]-th); if(dh>0.5) dh=1-dh; if(dh<=28/360) post++; }
+  }
+  HD.heroStat[key]={ w:w, h:h, n:n, picked:cnt, pickedFrac:Math.round(cnt/Math.max(1,n)*1000)/1000, sat:sat, tgtHueFrac:Math.round(post/Math.max(1,sat)*1000)/1000, len:url.length, pear:!!cfg.pear };
+  HD.heroCache[key]=url;
+  return url;
+}
+/* 차고·홈 HD 화보에 띄울 사진 주소 — 리버리 색 그대로면 원본 webp, 다른 색이면 리컬러한 화보 */
+function hdHeroPhotoSrc(id, colId){
+  if(!HD.ok||!HD.on||!id||!HD.car[id]||!HD.rdy['car:'+id]) return '';
+  var e=HD.rear[id];
+  if(e && e.clr===colId) return HD.carUrl(id);
+  var u=''; try{ u=hdHeroRecolorUrl(id,colId); }catch(err){ u=''; }
+  return u||HD.carUrl(id);
+}
 /* HD 후면 스프라이트 — 오리지널 차량 12종. 고른 색이 리버리와 다르면 차체 색조를 바꾼다. */
 function hdRearSprite(type,hex){
   if(!HD.ok||!HD.on) return null;
@@ -15551,8 +15959,7 @@ function hdLiveryMatch(id,colId){ var e=id?HD.rear[id]:null; return !!(e && e.cl
 function hdHeroViewInit(){
   if(HD.view.init) return;
   HD.view.init=true;
-  var m=hdLiveryMatch(CFG.car, CFG.color);
-  HD.view.hero=m; HD.view.home=m;
+  HD.view.hero=true; HD.view.home=true;     /* v57: 기본은 언제나 HD 화보(사진) — 360°는 사용자가 토글을 눌렀을 때만 */
 }
 function hdStageHeroOn(){
   if(!HD.ok||!HD.on||!HD.view.hero) return false;
@@ -15565,12 +15972,12 @@ function hdHomeHeroOn(){
   return !!(id && HD.car[id] && HD.rdy['car:'+id]);
 }
 function hdV56PickColor(){
-  HD.view.init=true; HD.view.hero=false; HD.view.home=false;     /* 고른 색은 고정 리버리 사진에 없다 → 실시간 360° 3D */
+  /* v57: 색을 골라도 보던 화면 그대로 — HD 화보는 고른 색으로 사진 속 차체를 직접 리컬러한다 (자동 360° 전환 없음) */
+  HD.view.init=true;
 }
 function hdV56PickCar(id){
+  /* v57: 차를 바꿔도 HD 화보 유지 (기본값 photo) */
   HD.view.init=true;
-  var m=hdLiveryMatch(id, CFG.color);
-  HD.view.hero=m; HD.view.home=m;
 }
 function hdPaintToggle(tb,tt,can,hero){
   if(!tb||!tt) return;
@@ -15594,7 +16001,7 @@ function hdSyncStage(){
   var hero=can&&hdStageHeroOn();
   var img=document.getElementById('hdHero');
   if(img){
-    if(hero){ var src=HD.carUrl(id); if(img.getAttribute('data-src')!==src){ img.src=src; img.setAttribute('data-src',src); } }
+    if(hero){ var src=hdHeroPhotoSrc(id, stageColorId()); if(src && img.getAttribute('data-src')!==src){ img.src=src; img.setAttribute('data-src',src); } }
     else if(img.getAttribute('data-src')){ img.removeAttribute('src'); img.removeAttribute('data-src'); }
   }
   st.classList.toggle('hdOn',hero);
@@ -15623,7 +16030,7 @@ function hdSyncHome(){
   var hero=can&&hdHomeHeroOn();
   var img=document.getElementById('hdHomeHero');
   if(img){
-    if(hero){ var src=HD.carUrl(id); if(img.getAttribute('data-src')!==src){ img.src=src; img.setAttribute('data-src',src); } }
+    if(hero){ var src=hdHeroPhotoSrc(id, CFG.color); if(src && img.getAttribute('data-src')!==src){ img.src=src; img.setAttribute('data-src',src); } }
     else if(img.getAttribute('data-src')){ img.removeAttribute('src'); img.removeAttribute('data-src'); }
   }
   st.classList.toggle('hdOn',hero);
@@ -16406,13 +16813,14 @@ function drawMiniShow(t){
 function goHome(){
   if(frOn()) frLeave(true);          /* v35: 친구 대전 중이면 방을 나간다 */
   S.phase='idle'; S.paused=false; S.tut=false; S.resumeT=0;
+  PRAC.on=false; pracToastHide();    /* v57: 연습 게임 종료 */
   clearRun();                        /* v34: 그만두면 이어하기 저장도 지운다 */
   clearRematch();                    /* v47: 약점 리매치는 한 판 단위 */
   clearWhyTip();
   hideGateTip(false); hideResume(); document.body.classList.remove('hideQ');
   closeAllSheets();
   document.body.setAttribute('data-screen','home');
-  document.body.classList.remove('t60','free');
+  document.body.classList.remove('t60','free','prac');
   var tb0=$('#timeBox'); if(tb0) tb0.classList.remove('urgent','crit');
   $('#pause').classList.remove('on');
   clearBanner(); clearConfetti();
@@ -19066,6 +19474,393 @@ function bindVideoUI(){
   }
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   v57 🛠️ 피트 스톱(4단계 정비 챌린지) · 🏁 연습 게임(무제한 연습 주행) ·
+   🎬 타이틀 라이브 영상(title-live.mp4)
+   · 피트 스톱: 현재 단원(CFG.kind)·난이도(CFG.level) 문제 4개를 풀며
+     타이어 교체 → 주유/배터리 → 윙/에어로 조정 → 출발 체크 4단계 정비.
+     피트 테마 5종(CFG.pitTheme) · 타이머 · 최고 기록은 새 키(mdr_pit_best)에만 저장.
+   · 연습 게임: 연습 트랙 7종(고른 HD 경기장 배경 고정) · 시간 제한 없음(TIME ∞) ·
+     틀리면 힌트(오개념) → 해설 토스트가 차례로 · 언제든 '연습 끝내기'.
+     기록·순위·해금·통계·이어하기 저장에 일절 남기지 않는다.
+   ══════════════════════════════════════════════════════════════════ */
+var PIT_STAGES=[
+  { ic:'🛞', ko:'타이어 교체', en:'Tire change', ask_ko:'바퀴를 갈아 끼우려면 문제를 풀어라!', ask_en:'Solve it to bolt on the fresh tires!' },
+  { ic:'⛽', ko:'주유 · 배터리', en:'Fuel · battery', ask_ko:'연료와 배터리를 채우는 계산!', ask_en:'Fill up the fuel and battery!' },
+  { ic:'🪽', ko:'윙 · 에어로 조정', en:'Wing · aero', ask_ko:'다운포스를 맞추는 에어로 계산!', ask_en:'Dial in the aero downforce!' },
+  { ic:'🏁', ko:'출발 체크', en:'Launch check', ask_ko:'마지막 출발 점검 — 계산 완료!', ask_en:'Final launch check — solve it!' }
+];
+var PIT_SHORT={ 'pit-white':['화이트','White'], 'pit-red':['레드 카본','Red carbon'], 'pit-holo':['홀로그램','Hologram'], 'pit-daylight':['주간 패독','Daylight paddock'], 'pit-neon-cyber':['네온 사이버','Neon cyber'] };
+var PIT_BEST_KEY='mdr_pit_best';
+var PIT={ on:false, theme:'', stage:0, probs:[], t0:0, ms:0, timer:null, lock:false, wrongs:0, done:false, vid:false };
+var PRAC_TRACKS=[
+  { id:'track-daylight', bg:'daylight-gp',     ko:'데이라이트', en:'Daylight',   sub_ko:'데이라이트 GP 스타디움',       sub_en:'Daylight GP Stadium' },
+  { id:'track-desert',   bg:'desert-stadium',  ko:'사막',       en:'Desert',     sub_ko:'사막 협곡 스타디움',           sub_en:'Desert Canyon Stadium' },
+  { id:'track-neon',     bg:'neon-city-gp',    ko:'네온 시티',  en:'Neon City',  sub_ko:'네온 시티 야간 그랑프리',       sub_en:'Neon City Night GP' },
+  { id:'track-alpine',   bg:'alpine-snow-gp',  ko:'알프스',     en:'Alpine',     sub_ko:'알프스 설산 서킷',             sub_en:'Alpine Snow Circuit' },
+  { id:'track-sakura',   bg:'sakura-spring-gp', ko:'사쿠라',    en:'Sakura',     sub_ko:'사쿠라 봄 그랑프리',           sub_en:'Sakura Spring GP' },
+  { id:'track-sunset',   bg:'sunset-gp',       ko:'노을',       en:'Sunset',     sub_ko:'노을 스타디움 그랑프리',       sub_en:'Sunset Stadium GP' },
+  { id:'track-rain',     bg:'rain-night-gp',   ko:'빗속 야간',  en:'Rain Night', sub_ko:'빗속 야간 스타디움 그랑프리',   sub_en:'Rain Night Stadium GP' }
+];
+var PRAC={ on:false, track:'', bg:'', wrongs:0, toasts:0, tt1:null, tt2:null, bound:false };
+function practiceOn(){ return !!PRAC.on; }
+function pracTrack(id){ for(var i=0;i<PRAC_TRACKS.length;i++) if(PRAC_TRACKS[i].id===id) return PRAC_TRACKS[i]; return null; }
+function pracTrackLabel(t){ if(!t) return ''; return isKR()?t.ko:t.en; }
+function pracTrackSub(t){ if(!t) return ''; return isKR()?t.sub_ko:t.sub_en; }
+function pracTrackName(){ return pracTrackLabel(pracTrack(PRAC.track)); }
+function practiceBgId(){ return (practiceOn()&&PRAC.bg&&HD.ok&&HD.on&&HD.bg&&HD.bg[PRAC.bg])?PRAC.bg:null; }
+
+/* ---------- 🏁 연습 게임 — 트랙 선택 시트 ---------- */
+function buildPracSheet(){
+  var list=$('#pracList'); if(!list) return;
+  var mini=videoMini();
+  var mn=$('#pracMini'); if(mn) mn.classList.toggle('on',mini);
+  var nt=$('#pracNowTxt');
+  if(nt) nt.textContent=tf('prac_now', kindChip(CFG.kind), levelName(CFG.level));
+  var html='', i, j, t, v, idx, px, py;
+  for(i=0;i<PRAC_TRACKS.length;i++){
+    t=PRAC_TRACKS[i]; v=videoById(t.id);
+    idx=-1; for(j=0;j<VIDEOS.length;j++) if(VIDEOS[j].id===t.id) idx=j;
+    var spr='';
+    if(mini && VID_SPRITE && idx>=0){
+      px=Math.round((idx%4)*100/3*100)/100; py=Math.floor(idx/4)*50;
+      spr=' style="background-image:url('+VID_SPRITE+');background-position:'+px+'% '+py+'%"';
+    }
+    var thumb='<span class="vThumb'+(spr?' vSpr':'')+'" data-t="tr"'+spr+'><span class="vEmo" data-e="🏁" aria-hidden="true"></span>'
+      +(mini?'':'<img src="'+VID_DIR+t.id+'-poster.jpg" alt="" loading="lazy" decoding="async">')
+      +'<span class="vDur">'+(v?v.secs+'s':'HD')+'</span><span class="vPlay" aria-hidden="true">▶</span></span>';
+    html+='<div class="vCard pCard" data-tr="'+t.id+'">'
+      +'<button type="button" class="vOpen" data-pstart="'+t.id+'" aria-label="'+esc(tf('prac_go_aria',pracTrackLabel(t)))+'">'
+      +thumb
+      +'<span class="vMeta"><b class="vName">'+esc(pracTrackLabel(t))+'</b><span class="vSub">'+esc(pracTrackSub(t))+'</span>'
+      +'<span class="vBadges"><em class="vForm pGo">'+esc(T('prac_go_badge'))+'</em><em class="vAns">HD</em></span></span>'
+      +'</button>'
+      +'<button type="button" class="vPick vPrev" data-pprev="'+t.id+'" aria-label="'+esc(tf('prac_preview_aria',pracTrackLabel(t)))+'">'+esc(T('prac_preview'))+'</button>'
+      +'</div>';
+  }
+  list.innerHTML=html;
+}
+function bindPracSheet(){
+  var list=$('#pracList'); if(!list||PRAC.bound) return;
+  PRAC.bound=true;
+  list.addEventListener('error',function(e){ var t=e.target; if(t&&t.tagName==='IMG') t.style.display='none'; },true);
+  list.addEventListener('click',function(e){
+    var b=e.target; while(b&&b!==list&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b.tagName!=='BUTTON') return;
+    var st=b.getAttribute('data-pstart');
+    if(st){ try{ Snd.ensure(); Snd.tick(true); }catch(er){} startPractice(st); return; }
+    var pv=b.getAttribute('data-pprev');
+    if(pv){
+      try{ Snd.ensure(); Snd.tick(true); }catch(er){}
+      if(videoMini()){ var mn=$('#pracMini'); if(mn){ mn.classList.add('on'); try{ mn.scrollIntoView({block:'nearest'}); }catch(er2){} } return; }
+      openPlayer(pv); return;
+    }
+  },false);
+}
+function openPracSheet(){ openSheet('pracSheet'); buildPracSheet(); bindPracSheet(); var b=$('#pracSheet .shBody'); if(b) b.scrollTop=0; }
+function startPractice(trackId){
+  var t=pracTrack(trackId); if(!t) return false;
+  var vv=videoById(trackId); if(!vv) return false;
+  closeVideo(); closeSheet('pracSheet');
+  if(frOn()) frLeave(true);
+  PRAC.on=true; PRAC.track=t.id; PRAC.bg=t.bg; PRAC.wrongs=0; PRAC.toasts=0;
+  pracToastHide();
+  document.body.classList.add('prac');
+  try{ Snd.ensure(); }catch(e){}
+  startRace({ noPit:true });
+  return true;
+}
+function endPractice(){
+  pracToastHide();
+  goHome();
+}
+function pracToastHide(){
+  if(PRAC.tt1){ clearTimeout(PRAC.tt1); PRAC.tt1=null; }
+  if(PRAC.tt2){ clearTimeout(PRAC.tt2); PRAC.tt2=null; }
+  var el=$('#pracToast'); if(!el) return;
+  el.classList.remove('on'); el.setAttribute('aria-hidden','true');
+  var l1=$('#ptL1'), l2=$('#ptL2'); if(l1) l1.classList.remove('in'); if(l2) l2.classList.remove('in');
+}
+/* 연습 게임 오답 토스트 — 1) 고른 답의 오개념 힌트 → 2) 한 줄 해설 (차례로) */
+function pracToastShow(p, idx){
+  if(!practiceOn()||!p) return;
+  var el=$('#pracToast'); if(!el) return;
+  var l1=$('#ptL1'), l2=$('#ptL2'); if(!l1||!l2) return;
+  if(PRAC.tt1){ clearTimeout(PRAC.tt1); PRAC.tt1=null; }
+  if(PRAC.tt2){ clearTimeout(PRAC.tt2); PRAC.tt2=null; }
+  PRAC.toasts++;
+  var why=whyOf(p)||T('prac_t_nowhy');
+  var hasPick=(idx!=null&&idx>=0);
+  var dm=(hasPick&&p.mis)?p.mis[idx]:null;
+  var pick=(hasPick&&p.choices[idx])?PG.ratText(p.choices[idx]):'';
+  l1.innerHTML='<span class="ptTag">'+esc(T('prac_t_step1'))+'</span>'+esc(dm?misLineOf(dm,pick):tf('prac_t_wrong',pick||'?'));
+  l2.innerHTML='<span class="ptTag">'+esc(T('prac_t_step2'))+'</span>'+esc(why);
+  l1.classList.remove('in'); l2.classList.remove('in');
+  el.classList.add('on'); el.setAttribute('aria-hidden','false');
+  void l1.offsetWidth; l1.classList.add('in');
+  PRAC.tt1=setTimeout(function(){ PRAC.tt1=null; l2.classList.add('in'); },360);
+  PRAC.tt2=setTimeout(function(){ PRAC.tt2=null; }, 12000);
+}
+
+/* ---------- 🛠️ 피트 스톱 — 4단계 정비 챌린지 ---------- */
+function pitBest(){
+  try{ var raw=localStorage.getItem(PIT_BEST_KEY); if(!raw) return null; var j=JSON.parse(raw); return (j&&j.ms>0)?j:null; }catch(e){ return null; }
+}
+function pitSaveBest(ms, theme, wrongs){
+  var j={ v:57, ms:Math.round(ms), theme:theme, wrongs:wrongs, at:new Date().toISOString() };
+  try{ localStorage.setItem(PIT_BEST_KEY, JSON.stringify(j)); }catch(e){}
+  return j;
+}
+function pitFmtSec(ms){ return (Math.round(ms/100)/10).toFixed(1); }
+function pitStageName(s2){ var st=PIT_STAGES[s2]; return st?(isKR()?st.ko:st.en):''; }
+function pitThemeShort(id){ var p=PIT_SHORT[id]; return p?(isKR()?p[0]:p[1]):''; }
+function pitCurTheme(){ var t=String(CFG.pitTheme||'random'); if(PIT_THEMES.indexOf(t)>=0) return t; return pickPitTheme(); }
+function pitPaintThemes(){
+  var box=$('#pitThemes'); if(!box) return;
+  var html='', i, id;
+  for(i=0;i<PIT_THEMES.length;i++){
+    id=PIT_THEMES[i];
+    html+='<button type="button" class="pgTh'+(id===PIT.theme?' on':'')+'" data-pth="'+id+'" aria-pressed="'+(id===PIT.theme?'true':'false')+'">'+esc(pitThemeShort(id))+'</button>';
+  }
+  box.innerHTML=html;
+}
+function pitPaintBg(){
+  var v=videoById(PIT.theme), im=$('#pgPoster'), vid=$('#pgVideo'), bg=$('#pitGame .pgBg'); if(!v) return;
+  PIT.vid=false;
+  if(videoMini()){
+    /* 피클 미니앱: mp4·포스터 파일을 실을 수 없다 → 포스터 12장 스프라이트(thumbs-mini.jpg)에서 그 테마 칸을 배경으로 */
+    if(im){ im.removeAttribute('src'); im.style.display='none'; }
+    var mi=-1; for(var mj=0;mj<VIDEOS.length;mj++) if(VIDEOS[mj].id===v.id) mi=mj;
+    if(bg && VID_SPRITE && mi>=0){
+      bg.style.backgroundImage='url('+VID_SPRITE+')'; bg.style.backgroundSize='400% 300%'; bg.style.backgroundRepeat='no-repeat';
+      bg.style.backgroundPosition=(Math.round((mi%4)*100/3*100)/100)+'% '+(Math.floor(mi/4)*50)+'%';
+    }
+    if(vid){ try{ vid.pause(); vid.removeAttribute('src'); vid.load(); }catch(e){} vid.style.display='none'; }
+    return;
+  }
+  if(bg){ bg.style.backgroundImage=''; }
+  if(im){ im.src=VID_DIR+v.poster; im.style.display=''; }
+  if(!vid) return;
+  var ok=false;
+  try{ ok=CFG.hd!=='0' && !/[?&](hd|vid)=0\b/.test(location.search) && navigator.onLine!==false; }catch(e){ ok=true; }
+  if(!ok){ try{ vid.pause(); vid.removeAttribute('src'); vid.load(); }catch(e){} vid.style.display='none'; return; }
+  vid.style.display='';
+  vid.setAttribute('poster', VID_DIR+v.poster);
+  if(vid.getAttribute('src')!==VID_DIR+v.file) vid.src=VID_DIR+v.file;
+  vid.muted=true;
+  try{ vid.currentTime=0; }catch(e){}
+  var p=null; try{ p=vid.play(); }catch(e){}
+  if(p&&p.catch) p.catch(function(){});
+  PIT.vid=true;
+}
+function pitPaintHead(){
+  var bt=$('#pitTitle'), bs=$('#pitSub'), bst=$('#pitBest');
+  if(bt) bt.textContent=T('pit_title');
+  if(bs) bs.textContent=T('pit_sub');
+  var best=pitBest();
+  if(bst) bst.textContent=best?tf('pit_best',pitFmtSec(best.ms)):T('pit_best_none');
+}
+function pitPaintStages(){
+  var box=$('#pitStages'); if(!box) return;
+  var html='', i, st, cls;
+  for(i=0;i<4;i++){
+    st=PIT_STAGES[i];
+    cls=(PIT.done||i<PIT.stage)?'done':(i===PIT.stage?'on':'');
+    html+='<div class="pgSt '+cls+'" data-st="'+i+'"><i class="pgStIc" aria-hidden="true">'+(cls==='done'?'✓':st.ic)+'</i><b>'+esc(isKR()?st.ko:st.en)+'</b></div>';
+  }
+  box.innerHTML=html;
+  var doneN=PIT.done?4:PIT.stage;
+  var fill=$('#pitGaugeFill'); if(fill) fill.style.width=(doneN*25)+'%';
+  var gt=$('#pitGaugeTxt'); if(gt) gt.textContent=tf('pit_gauge',doneN);
+}
+function pitStopTimer(){ if(PIT.timer){ clearInterval(PIT.timer); PIT.timer=null; } }
+function pitTick(){
+  if(!PIT.on||PIT.done) return;
+  PIT.ms=performance.now()-PIT.t0;
+  var t=$('#pitTime'); if(t) t.textContent=pitFmtSec(PIT.ms)+'s';
+}
+function pitToast(txt, ok){
+  var el=$('#pitToast'); if(!el) return;
+  el.textContent=txt||'';
+  el.classList.toggle('ok',!!ok);
+  el.classList.toggle('on',!!txt);
+}
+function pitStart(){
+  PIT.stage=0; PIT.done=false; PIT.wrongs=0; PIT.lock=false; PIT.ms=0;
+  PIT.probs=[]; for(var i=0;i<4;i++) PIT.probs.push(PG.make(CFG.kind, CFG.level));
+  var dn=$('#pitDone'); if(dn){ dn.classList.remove('on'); dn.setAttribute('aria-hidden','true'); }
+  pitToast('');
+  pitStopTimer();
+  PIT.t0=performance.now();
+  pitPaintHead(); pitPaintStages(); pitShow();
+  var t=$('#pitTime'); if(t) t.textContent='0.0s';
+  PIT.timer=setInterval(pitTick, 97);
+}
+function pitFitExpr(){
+  var ex=$('#pitExpr'); if(!ex) return; ex.style.fontSize='';
+  if(ex.classList.contains('wordq')) return;
+  var av=ex.clientWidth; if(!av) return;
+  var need=ex.scrollWidth;
+  if(need>av+1){ var fs=parseFloat(window.getComputedStyle(ex).fontSize)||34; ex.style.fontSize=Math.max(14,Math.floor(fs*av/need*0.97))+'px'; }
+}
+function pitShow(){
+  var p=PIT.probs[PIT.stage]; if(!p) return;
+  var st=PIT_STAGES[PIT.stage];
+  var step=$('#pitStep'); if(step) step.textContent=tf('pit_stage_unit', PIT.stage+1, pitStageName(PIT.stage))+' — '+(isKR()?st.ask_ko:st.ask_en);
+  var ex=$('#pitExpr');
+  if(ex){ ex.classList.toggle('wordq', PG.hasWord(p.tokens)); ex.style.fontSize=''; ex.innerHTML=PG.toHTML(p.tokens); }
+  var box=$('#pitChoices');
+  if(box){
+    box.innerHTML='';
+    var n=Math.min(3,p.choices.length);
+    for(var i=0;i<n;i++){
+      (function(k){
+        var b=document.createElement('button');
+        b.type='button'; b.className='ans'; b.setAttribute('data-i',String(k));
+        b.innerHTML=PG.ratHTML(p.choices[k]);
+        b.addEventListener('click',function(){ pitTap(k); },false);
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  var card=$('#pitCard'); if(card) card.classList.remove('done','shake');
+  var ps=$('#pitStages');
+  if(ps){
+    var els=ps.querySelectorAll('.pgSt');
+    for(var j=0;j<els.length;j++){
+      var c=(j<PIT.stage)?'done':(j===PIT.stage?'on':'');
+      els[j].className='pgSt '+c;
+      var ic=els[j].querySelector('.pgStIc'); if(ic) ic.textContent=(c==='done')?'✓':PIT_STAGES[j].ic;
+    }
+  }
+  pitFitExpr();
+}
+function pitTap(idx){
+  if(!PIT.on||PIT.done||PIT.lock) return;
+  var p=PIT.probs[PIT.stage]; if(!p) return;
+  var ch=p.choices[idx]; if(!ch) return;
+  var box=$('#pitChoices');
+  if(PG.eq(ch,p.ans)){
+    PIT.lock=true;
+    try{ Snd.ensure(); Snd.pitFix(PIT.stage); }catch(e){}
+    try{ hap('correct'); }catch(e){}
+    if(box){
+      var bs=box.querySelectorAll('.ans');
+      for(var i=0;i<bs.length;i++) bs[i].disabled=(i!==idx);
+      var hit=box.querySelector('.ans[data-i="'+idx+'"]'); if(hit){ hit.disabled=false; hit.classList.add('ok'); }
+    }
+    var card=$('#pitCard'); if(card) card.classList.add('done');
+    pitToast(tf('pit_done', pitStageName(PIT.stage)), true);
+    PIT.stage++;
+    pitPaintStages();
+    if(PIT.stage>=4) setTimeout(function(){ if(PIT.on&&!PIT.done) pitFinish(); }, 820);
+    else setTimeout(function(){ if(!PIT.on||PIT.done) return; PIT.lock=false; pitToast(''); pitShow(); }, 860);
+  } else {
+    PIT.wrongs++;
+    try{ Snd.wrong(); }catch(e){}
+    try{ hap('wrong'); }catch(e){}
+    var btn=box?box.querySelector('.ans[data-i="'+idx+'"]'):null;
+    if(btn){ btn.classList.add('no'); btn.classList.add('cxlock'); btn.disabled=true; setTimeout(function(){ btn.classList.remove('no'); },420); }
+    var card2=$('#pitCard'); if(card2){ card2.classList.remove('shake'); void card2.offsetWidth; card2.classList.add('shake'); }
+    var dm=(p.mis&&p.mis[idx])||null, pick=PG.ratText(ch);
+    pitToast('🎯 '+(dm?misLineOf(dm,pick):tf('prac_t_wrong',pick))+'\n💡 '+(whyOf(p)||T('prac_t_nowhy')), false);
+  }
+}
+function pitFinish(){
+  if(PIT.done) return;
+  PIT.done=true; PIT.lock=false;
+  pitStopTimer();
+  PIT.ms=performance.now()-PIT.t0;
+  var prev=pitBest();
+  var isNew=!prev||PIT.ms<prev.ms;
+  if(isNew) pitSaveBest(PIT.ms, PIT.theme, PIT.wrongs);
+  var best=pitBest();
+  var dt=$('#pitDoneTime'); if(dt) dt.textContent=pitFmtSec(PIT.ms);
+  var dbt=$('#pitDoneBest'); if(dbt) dbt.textContent=isNew?T('pit_done_new'):tf('pit_done_best',pitFmtSec(best?best.ms:PIT.ms));
+  var dmt=$('#pitDoneMeta'); if(dmt) dmt.textContent=tf('pit_done_meta', pitThemeShort(PIT.theme), kindChip(CFG.kind)+' · '+levelName(CFG.level), PIT.wrongs);
+  var dn=$('#pitDone'); if(dn){ dn.classList.add('on'); dn.setAttribute('aria-hidden','false'); }
+  var t=$('#pitTime'); if(t) t.textContent=pitFmtSec(PIT.ms)+'s';
+  pitPaintHead();
+  try{ Snd.pitGo(); }catch(e){}
+  try{ hap('finish'); }catch(e){}
+  try{ burstConfetti(46); }catch(e){}
+}
+function pitOpen(){
+  closeAllSheets(); closeVideo();
+  PIT.on=true; PIT.done=false; PIT.lock=false;
+  PIT.theme=pitCurTheme();
+  var el=$('#pitGame'); if(!el) return;
+  el.classList.add('on'); el.setAttribute('aria-hidden','false');
+  pitPaintThemes(); pitPaintBg(); pitStart();
+  try{ Snd.ensure(); }catch(e){}
+}
+function pitClose(){
+  PIT.on=false; PIT.done=true; pitStopTimer();
+  var el=$('#pitGame'); if(el){ el.classList.remove('on'); el.setAttribute('aria-hidden','true'); }
+  var v=$('#pgVideo'); if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }
+  var dn=$('#pitDone'); if(dn){ dn.classList.remove('on'); dn.setAttribute('aria-hidden','true'); }
+  try{ if(document.body.getAttribute('data-screen')==='home') buildHome(); }catch(e){}
+}
+function pitPickTheme(id){
+  if(PIT_THEMES.indexOf(id)<0) return null;
+  selectPitTheme(id);
+  PIT.theme=id; pitPaintThemes(); pitPaintBg();
+  try{ Snd.tick(true); }catch(e){}
+  return PIT.theme;
+}
+function bindV57UI(){
+  var pb=$('#pitBtn'); if(pb) pb.addEventListener('click',function(e){ e.preventDefault(); try{ Snd.ensure(); Snd.tick(true); }catch(er){} pitOpen(); },false);
+  var rb=$('#pracBtn'); if(rb) rb.addEventListener('click',function(e){ e.preventDefault(); try{ Snd.ensure(); Snd.tick(true); }catch(er){} openPracSheet(); },false);
+  var pc=$('#pitClose'); if(pc) pc.addEventListener('click',function(){ pitClose(); },false);
+  var pp=$('#pgPoster'); if(pp) pp.addEventListener('error',function(){ pp.style.display='none'; },false);
+  var pa=$('#pitAgain'); if(pa) pa.addEventListener('click',function(){ try{ Snd.tick(true); }catch(er){} pitStart(); },false);
+  var ph=$('#pitHome'); if(ph) ph.addEventListener('click',function(){ pitClose(); goHome(); },false);
+  var th=$('#pitThemes');
+  if(th) th.addEventListener('click',function(e){
+    var b=e.target; while(b&&b!==th&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b.tagName!=='BUTTON') return;
+    var id=b.getAttribute('data-pth'); if(id) pitPickTheme(id);
+  },false);
+  var pcl=$('#pracClose'); if(pcl) pcl.addEventListener('click',function(){ closeSheet('pracSheet'); },false);
+  var pe=$('#pracEnd'); if(pe) pe.addEventListener('click',function(){ try{ Snd.tick(true); }catch(er){} endPractice(); },false);
+  window.addEventListener('resize',function(){ if(PIT.on) pitFitExpr(); },false);
+}
+function applyPracFromUrl(){
+  var q=null; try{ q=new URLSearchParams(location.search); }catch(e){ return false; }
+  if(q.get('prac')!=='1') return false;
+  try{ openPracSheet(); }catch(e){ return false; }
+  return true;
+}
+
+/* ---------- 🎬 타이틀 라이브 영상 (오프라인·미니앱·실패 시 title-circuit.webp 폴백) ---------- */
+var TS_VID={ ok:false, tmr:null };
+function tsVideoWanted(){
+  if(videoMini()) return false;
+  try{ if(/[?&](hd|vid)=0\b/.test(location.search)) return false; }catch(e){}
+  try{ if(navigator.onLine===false) return false; }catch(e){}
+  if(CFG.hd==='0') return false;
+  return true;
+}
+function tsVideoFail(){
+  if(TS_VID.tmr){ clearTimeout(TS_VID.tmr); TS_VID.tmr=null; }
+  var v=$('#tsVid'); if(!v) return;
+  try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){}
+  v.classList.remove('on'); v.style.display='none';
+  TS_VID.ok=false;
+}
+function initTitleVideo(){
+  var v=$('#tsVid'); if(!v) return;
+  if(!tsVideoWanted()){ tsVideoFail(); return; }
+  v.muted=true;
+  try{ v.loop=true; v.playsInline=true; }catch(e){}
+  v.addEventListener('playing',function(){ TS_VID.ok=true; v.classList.add('on'); if(TS_VID.tmr){ clearTimeout(TS_VID.tmr); TS_VID.tmr=null; } },false);
+  v.addEventListener('error',function(){ tsVideoFail(); },false);
+  if(!v.getAttribute('src')) v.src=VID_DIR+'title-live.mp4';
+  var p=null; try{ p=v.play(); }catch(e){}
+  if(p&&p.catch) p.catch(function(){ /* 자동재생 차단 → poster(title-circuit.webp) 폴백 유지 */ });
+  TS_VID.tmr=setTimeout(function(){ TS_VID.tmr=null; if(v.readyState<2) tsVideoFail(); }, 4000);
+}
+
 function init(){
   loadCfg();
   loadCarColors();
@@ -19619,7 +20414,7 @@ function init(){
                             ground:(function(){ var inf=window.__hdSkyInfo||{}; var im=HD.img['bg:'+(inf.a||inf.b||'')]; return !!(im&&im.__hdGnd&&im.__hdGnd.cols&&im.__hdGnd.box); })(),
                             cut:(function(){ var inf=window.__hdSkyInfo||{}; var c=HD.bg[inf.a||inf.b||'']; return c?c.cut:null; })(),
                             hY:(function(){ var inf=window.__hdSkyInfo||{}; var c=HD.bg[inf.a||inf.b||'']; return c?c.hY:null; })(),
-                            spr:Object.keys(HD.spr), view:HD.view.hero, hero:hdStageHeroOn(), heroSrc:(function(){var im=$('#hdHero'); return im?(im.getAttribute('src')||''):'';})(),
+                            spr:Object.keys(HD.spr), view:HD.view.hero, hero:hdStageHeroOn(), heroSrc:(function(){var im=$('#hdHero'); var s=im?(im.getAttribute('src')||''):''; return s.length>120?s.slice(0,120):s;})(), heroData:(function(){var im=$('#hdHero'); return !!(im&&(im.getAttribute('src')||'').indexOf('data:')===0);})(), heroStat:HD.heroStat||{},
                             badge:(function(){var el=$('#hdBadge'); return !!(el&&getComputedStyle(el).display!=='none');})(),
                             note:(function(){var el=$('#hdLivery'); return el?el.textContent:'';})() ,
                             homeHero:hdHomeHeroOn(), heroMode:(function(){var b=$('#hdToggleBtn'); return b?b.getAttribute('data-mode'):'';})(),
@@ -19635,6 +20430,15 @@ function init(){
     /* v56 검수용: 주행 변수 직접 지정·읽기 (P.speed·P.sky·P.x·P.z) */
     hdVars:function(o){ if(o){ if(o.speed!==undefined) P.speed=+o.speed; if(o.sky!==undefined) P.sky=+o.sky; if(o.x!==undefined) P.x=+o.x; if(o.z!==undefined) P.z=+o.z; } return { speed:P.speed, sky:P.sky, x:P.x, z:P.z, seg:Math.floor(P.z/SEG), sp:clamp(P.speed/SPEED.seg,0,1.4) }; },
     /* v56 검수용: HD 후면 색조 통계 — 선택 리버리 색상 계열로 바뀐 픽셀 비율·중성(금속/타이어) 보존 비율 */
+    /* v57 검수용: HD 화보 리컬러 — 차+색의 리컬러 화보 주소와 픽셀 통계(바뀐 픽셀 비율 · 목표 색상 계열 비율) */
+    hdHeroProbe:function(id,colId,hex){
+      var e=HD.rear[id]||null;
+      if(hex && colId==='__hex'){ /* 임의 hex 검사용 */ }
+      var key=id+'|'+colId;
+      var src=hdHeroPhotoSrc(id, colId);
+      var st=HD.heroStat[key]||null;
+      return { id:id, col:colId, livery:(e?e.clr:null), isLivery:!!(e&&e.clr===colId), src:src?(src.length>120?src.slice(0,120):src):'', data:src.indexOf('data:')===0, stat:st, cacheKeys:Object.keys(HD.heroCache||{}) };
+    },
     hdRearProbe:function(type,hex){
       var spr=hdRearSprite(type||CFG.car, hex||colorOf(CFG.color).hex); if(!spr) return null;
       var g=spr.cv.getContext('2d'), d=g.getImageData(0,0,spr.w,spr.h).data, i, op=0, hi=0, tgt=0, gray=0;
@@ -19894,6 +20698,60 @@ function init(){
         skip:$('#piSkip')?$('#piSkip').textContent:'', badge:$('#piBadge')?$('#piBadge').textContent:'', foot:$('#piFoot')?$('#piFoot').textContent:'' };
     },
     skipPit:function(){ endPitIntro(); return S.phase; },
+    /* ── v57 검수용: 🛠️ 피트 스톱 · 🏁 연습 게임 · 🎬 타이틀 라이브 영상 ── */
+    v57:function(){ return { ver:MG_VER, pracKeys:['mdr_pit_best'], pitBest:pitBest(), pitKey:!!localStorage.getItem(PIT_BEST_KEY) }; },
+    pit:function(){
+      var el=$('#pitGame'), v=$('#pgVideo'), im=$('#pgPoster'), cur=PIT.probs[PIT.stage], sts=[];
+      var ps=$('#pitStages');
+      if(ps){ var es=ps.querySelectorAll('.pgSt'); for(var i=0;i<es.length;i++) sts.push(es[i].className.replace('pgSt','').trim()); }
+      var ths=[]; var tb=$('#pitThemes'); if(tb){ var bs=tb.querySelectorAll('.pgTh'); for(var j=0;j<bs.length;j++) ths.push({ id:bs[j].getAttribute('data-pth'), txt:bs[j].textContent, on:bs[j].classList.contains('on') }); }
+      var chs=[]; var cb=$('#pitChoices'); if(cb){ var ab=cb.querySelectorAll('.ans'); for(var k=0;k<ab.length;k++) chs.push({ txt:ab[k].textContent, cls:ab[k].className, dis:ab[k].disabled }); }
+      return { on:!!(el&&el.classList.contains('on')), open:!!(el&&el.classList.contains('on')), stage:PIT.stage, theme:PIT.theme, done:PIT.done, lock:PIT.lock, wrongs:PIT.wrongs, ms:Math.round(PIT.ms), time:$('#pitTime')?$('#pitTime').textContent:'', best:pitBest(), bestTxt:$('#pitBest')?$('#pitBest').textContent:'',
+        title:$('#pitTitle')?$('#pitTitle').textContent:'', sub:$('#pitSub')?$('#pitSub').textContent:'', step:$('#pitStep')?$('#pitStep').textContent:'', expr:$('#pitExpr')?$('#pitExpr').textContent:'',
+        gauge:$('#pitGaugeFill')?($('#pitGaugeFill').style.width||'0%'):'', gaugeTxt:$('#pitGaugeTxt')?$('#pitGaugeTxt').textContent:'', stages:sts, themes:ths, choices:chs,
+        toast:$('#pitToast')?$('#pitToast').textContent:'', toastOn:!!($('#pitToast')&&$('#pitToast').classList.contains('on')),
+        doneOn:!!($('#pitDone')&&$('#pitDone').classList.contains('on')), doneT:$('#pitDoneT')?$('#pitDoneT').textContent:'', doneTime:$('#pitDoneTime')?$('#pitDoneTime').textContent:'', doneBest:$('#pitDoneBest')?$('#pitDoneBest').textContent:'', doneMeta:$('#pitDoneMeta')?$('#pitDoneMeta').textContent:'',
+        poster:im?(im.getAttribute('src')||''):'', posterOk:!!(im&&im.complete&&im.naturalWidth>0), vidSrc:v?(v.getAttribute('src')||''):'', vidPaused:v?v.paused:null, vidReady:v?v.readyState:-1,
+        cur:cur?{ expr:PG.toHTML(cur.tokens), ansText:PG.ratText(cur.ans), choicesText:(cur.choices||[]).map(function(c){ return PG.ratText(c); }), why:cur.why, whyEn:cur.whyEn, kind:cur.kind, level:cur.level, mis:(cur.mis||[]).map(function(m){ return m?{ko:m.ko,en:m.en}:null; }) }:null,
+        cfgTheme:CFG.pitTheme };
+    },
+    pitOpen:function(){ pitOpen(); return PIT.on; },
+    pitClose:function(){ pitClose(); return PIT.on; },
+    pitAgain:function(){ pitStart(); return 1; },
+    pitPick:function(id){ return pitPickTheme(id); },
+    pitCorrect:function(){
+      var p=PIT.probs[PIT.stage]; if(!p||PIT.lock||PIT.done) return false;
+      for(var i=0;i<p.choices.length;i++) if(PG.eq(p.choices[i],p.ans)){ pitTap(i); return true; }
+      return false;
+    },
+    pitWrong:function(){
+      var p=PIT.probs[PIT.stage]; if(!p||PIT.lock||PIT.done) return -1;
+      for(var i=0;i<p.choices.length;i++) if(!PG.eq(p.choices[i],p.ans)){ pitTap(i); return i; }
+      return -1;
+    },
+    prac:function(){
+      var el=$('#pracToast'), l1=$('#ptL1'), l2=$('#ptL2'), sheet=$('#pracSheet');
+      return { on:PRAC.on, track:PRAC.track, bg:PRAC.bg, name:pracTrackName(), wrongs:PRAC.wrongs, toasts:PRAC.toasts,
+        sheetOpen:!!(sheet&&sheet.classList.contains('on')),
+        toastOn:!!(el&&el.classList.contains('on')), toast1:l1?l1.textContent:'', toast2:l2?l2.textContent:'', toast2In:!!(l2&&l2.classList.contains('in')),
+        endShown:!!($('#pracEnd')&&getComputedStyle($('#pracEnd')).display!=='none'), endTxt:$('#pracEndLb')?$('#pracEndLb').textContent:'',
+        timeLab:$('#hLabTime')?$('#hLabTime').textContent:'', timeTxt:$('#hTime')?$('#hTime').textContent:'', gateTxt:$('#hGate')?$('#hGate').textContent:'', scene:$('#sceneName')?$('#sceneName').textContent:'', lap:$('#lapChipTxt')?$('#lapChipTxt').textContent:'',
+        hdView:window.__hdView?window.__hdView.id:null, hdSky:window.__hdSkyInfo||null, bgOverride:practiceBgId() };
+    },
+    pracOpen:function(){ openPracSheet(); return sheetOn('pracSheet'); },
+    pracClose:function(){ closeSheet('pracSheet'); return 1; },
+    pracTracks:function(){ return PRAC_TRACKS.map(function(t){ var v=videoById(t.id); return { id:t.id, bg:t.bg, ko:t.ko, en:t.en, sub_ko:t.sub_ko, secs:v?v.secs:0 }; }); },
+    pracStart:function(id){ return startPractice(id); },
+    pracEnd:function(){ endPractice(); return PRAC.on; },
+    pracToast:function(){ var el=$('#pracToast'), l1=$('#ptL1'), l2=$('#ptL2'); return { on:!!(el&&el.classList.contains('on')), l1:l1?l1.textContent:'', l2:l2?l2.textContent:'', l2in:!!(l2&&l2.classList.contains('in')) }; },
+    pracSheet:function(){
+      var list=$('#pracList'), cards=[]; if(list){ var cs=list.querySelectorAll('.vCard'); for(var i=0;i<cs.length;i++){ var c=cs[i], im=c.querySelector('.vThumb img'), pv=c.querySelector('.vPrev'); cards.push({ id:c.getAttribute('data-tr'), name:(c.querySelector('.vName')||{}).textContent||'', sub:(c.querySelector('.vSub')||{}).textContent||'', img:im?(im.getAttribute('src')||''):'', imgOk:!!(im&&im.complete&&im.naturalWidth>0), prevTxt:pv?pv.textContent:'' }); } }
+      return { open:sheetOn('pracSheet'), title:$('#pracSheetTitle')?$('#pracSheetTitle').textContent:'', sub:$('#pracSub')?$('#pracSub').textContent:'', now:$('#pracNowTxt')?$('#pracNowTxt').textContent:'', mini:videoMini(), count:cards.length, cards:cards };
+    },
+    tsVideo:function(){
+      var v=$('#tsVid'), im=document.querySelector('.tsArtIn img');
+      return v?{ exists:true, src:v.getAttribute('src')||'', display:getComputedStyle(v).display, on:v.classList.contains('on'), ok:TS_VID.ok, rs:v.readyState, ct:Math.round(v.currentTime*100)/100, paused:v.paused, muted:v.muted, loop:v.loop, poster:v.getAttribute('poster')||'', img:im?(im.getAttribute('src')||''):'', imgOk:!!(im&&im.complete&&im.naturalWidth>0), wanted:tsVideoWanted() }:{ exists:false };
+    },
   };
 
   try{
@@ -19905,9 +20763,16 @@ function init(){
   try{ paintPaceRow(); }catch(e){}
   try{ applyEntryFromStudy(); }catch(e){}
   try{ bindVideoUI(); }catch(e){}
+  /* v57: 🛠️ 피트 스톱 · 🏁 연습 게임 · 타이틀 라이브 영상 */
+  try{ bindV57UI(); }catch(e){}
+  try{ initTitleVideo(); }catch(e){}
   /* v54: ?theatre=pit|track 링크로 열면 홈에서 극장 시트를 바로 연다 */
   try{
     if(applyTheatreFromUrl()) buildHome();
+  }catch(e){}
+  /* v57: ?prac=1 링크로 열면 연습 트랙 선택 시트를 바로 연다 */
+  try{
+    if(applyPracFromUrl()) buildHome();
   }catch(e){}
   requestAnimationFrame(loop);
 }
@@ -19977,7 +20842,7 @@ function __mgOn(id) {
   var e = document.getElementById(id);
   return !!(e && e.classList.contains('on'));
 }
-var __MG_SHEETS = ['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'hapSheet', 'soundSheet', 'friendSheet', 'theatreSheet'];
+var __MG_SHEETS = ['reviewSheet', 'boardSheet', 'garageSheet', 'setupSheet', 'hapSheet', 'soundSheet', 'friendSheet', 'theatreSheet', 'pracSheet'];
 function __navState() {
   var scr = document.body.getAttribute('data-screen');
   var n = (scr === 'race' || scr === 'result') ? 1 : 0;
@@ -19988,6 +20853,7 @@ function __navState() {
   if (__mgOn('saveCard')) { n++; }   /* v34: 이어하기 카드도 한 겹 */
   if (__mgOn('vPlayer')) { n++; }    /* v54: 영상 플레이어 한 겹 */
   if (__mgOn('pitIntro')) { n++; }   /* v54: 피트 스톱 인트로 한 겹(뒤로가기 = 건너뛰기) */
+  if (__mgOn('pitGame')) { n++; }    /* v57: 피트 스톱 화면 한 겹(뒤로가기 = 닫기) */
   return n;
 }
 function __navBack() {
@@ -19995,6 +20861,7 @@ function __navBack() {
   /* 0a) v54: 영상 플레이어 → 닫기 · 피트 스톱 인트로 → 건너뛰기(카운트다운) */
   if (__mgOn('vPlayer')) { closeVideo(); return; }
   if (__mgOn('pitIntro')) { endPitIntro(); return; }
+  if (__mgOn('pitGame')) { pitClose(); return; }   /* v57: 피트 스톱 화면 닫기 */
   /* 0) 이어하기 카드 → 닫기(처음부터) */
   if (__mgOn('saveCard')) { closeSaveCard(); return; }
   /* 1) 일시정지 → 계속 달리기 (v35: 친구 대전 나가기 카드 포함) */
