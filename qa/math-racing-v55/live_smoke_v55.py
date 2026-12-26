@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v55 라이브 스모크 — 공개 PWA(GitHub Pages)에서 v55·HD 로더 35키·차고 고양이 3종·HD 경기장(주간/사쿠라/산호 해안/은하 아레나) 주행·새 후면(catf1) 실주행·콘솔 오류 0 확인."""
+"""v55 라이브 스모크 — 공개 PWA(GitHub Pages)에서 v55·HD 로더 35키·차고 오리지널 9대 쇼룸·HD 경기장(주간/사쿠라/산호 해안/은하 아레나) 주행·오리지널 3D 후면(sports) 실주행·벚꽃 흩날리는 빌딩숲 HD·콘솔 오류 0 확인."""
 import os, sys, time, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -40,18 +40,18 @@ def main():
             pg.wait_for_timeout(250)
         out['hd'] = {'on':hd['on'], 'L':hd['L'], 'keys':len(hd['rdy']), 'allTrue': len(hd['rdy'])==35 and all(hd['rdy'].values()),
                      'bad':[k for k,v in hd['rdy'].items() if v is not True]}
-        # 차고 — 냥F1카 선택
+        # 차고 — 오리지널 레이싱카(9번 카드) 선택
         pg.evaluate("document.getElementById('garageBtn').click()"); pg.wait_for_timeout(900)
-        pg.evaluate("document.querySelectorAll('#carChips .chip.car')[1].click()"); pg.wait_for_timeout(900)
+        pg.evaluate("document.querySelectorAll('#carChips .chip.car')[8].click()"); pg.wait_for_timeout(900)
         h = pg.evaluate("__mgr.hd()")
         im = pg.evaluate("(()=>{const i=document.getElementById('hdHero'); return {src:i.getAttribute('src'), nw:i.naturalWidth};})()")
         cards = pg.evaluate("(()=>{const cc=document.getElementById('carChips'); return {n:cc.children.length, imgs:[...cc.querySelectorAll('.hdThumbImg')].filter(i=>i.naturalWidth>0).length};})()")
         out['garage'] = {'hero':h['hero'], 'src':im['src'], 'nw':im['nw'], 'note':h['note'], 'badge':h['badge'], 'cards':cards['n'], 'thumbsOk':cards['imgs']}
         pg.screenshot(path=str(DL/'mr-v55-live-garage-390.png'))
-        out['garage']['catf1Note'] = h['note']
+        out['garage']['raceNote'] = h['note']
         pg.evaluate("document.getElementById('garageClose').click()"); pg.wait_for_timeout(300)
-        # 주행 — 냥F1카(핑크) 로 새 HD 후면 스프라이트(catf1) 실주행
-        pg.evaluate("__mgr.setSkin('catf1','pink')"); pg.wait_for_timeout(200)
+        # 주행 — 오리지널 레이싱카(시안 리버리)로 HD 후면 스프라이트(race) 실주행
+        pg.evaluate("__mgr.setSkin('race','cyan')"); pg.wait_for_timeout(200)
         pg.evaluate("()=>{ var c=__mgr.cfg(); c.kind='add'; c.level='low'; c.speed='mid'; c.course='50'; __mgr.start(); }")
         out['run'] = wait_phase(pg,'run',30)
         sc = pg.evaluate("__mgr.scenes()")
@@ -74,6 +74,15 @@ def main():
             ld3 = pg.evaluate("window.__lastDraw")
             out[key] = {'scene':(ld3 or {}).get('scene'), 'hd':(ld3 or {}).get('hd'), 'ground':pg.evaluate("__mgr.hd().ground")}
             pg.screenshot(path=str(DL/fn))
+        # v55 스티어링 제보 재현 — '벚꽃 흩날리는 빌딩숲' → sakura-spring-gp HD 경기장 + 오리지널 3D 후면차 (라이브)
+        sklist = [s for s in sc if s['name']=='벚꽃 흩날리는 빌딩숲']
+        if sklist:
+            pg.evaluate("(s)=>{ __mgr.freeze(false); __mgr.freeRun(s); __mgr.freeze(true); }", sklist[0]['a']+120); pg.wait_for_timeout(900)
+            ld4 = pg.evaluate("window.__lastDraw")
+            out['sakuraCity'] = {'scene':(ld4 or {}).get('scene'), 'hd':(ld4 or {}).get('hd'), 'spr':pg.evaluate("__mgr.hd().spr"), 'ground':pg.evaluate("__mgr.hd().ground")}
+            pg.screenshot(path=str(DL/'mr-v55-sakura-city-fix-390.png'))
+        else:
+            out['sakuraCity'] = None
         # v55 🎬 영상 극장(라이브) — 시트 열기 · 포스터 12장 · MP4 실제 스트리밍 재생
         pg.evaluate("__mgr.home()"); pg.wait_for_timeout(500)
         pg.evaluate("document.getElementById('theatreBtn').click()"); pg.wait_for_timeout(1000)
@@ -116,12 +125,13 @@ def main():
     (ROOT/'live_smoke_v55.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(out, ensure_ascii=False, indent=1))
     ok = (out['version']=='v55' and out['hd']['allTrue'] and out['garage']['hero'] and out['garage']['nw']>0 and out['garage']['cards']==12 and out['garage']['thumbsOk']==12 and out['run'] and out['champion']['hd'] and out['sakura']['hd']
-          and 'catf1' in (out['sakura'].get('spr') or []) and out['garage'].get('catf1Note')=='✨ HD 3D 후면 리버리 적용'
+          and 'race' in (out['sakura'].get('spr') or []) and out['garage'].get('raceNote')=='✨ HD 3D 후면 리버리 적용' and out['garage']['src']=='hd/cars/car-07-race-m.webp'
           and (out['coral']['hd'] or {}).get('a')=='coral-coast-gp' and out['coral']['ground'] and (out['galaxy']['hd'] or {}).get('a')=='galaxy-arena-gp' and out['galaxy']['ground']
           and out['theatre']['pitCards']==6 and out['theatre']['pitPostersOk']==5 and out['theatre']['trackCards']==7 and out['theatre']['trackPostersOk']==7
           and out['player']['id']=='track-daylight' and out['player']['readyState']>=2 and out['player']['err']==0
           and out['pitIntro']['on'] and out['pitIntro']['id']=='pit-holo' and out['pitIntro']['readyState']>=2 and out['pitIntro']['src'].startswith('https://toheartgirl.github.io/')
           and out['pitIntroAfterSkip']['on'] is False and out['pitIntroAfterSkip']['phase'] in ('count','run')
+          and (out.get('sakuraCity') is None or ((out['sakuraCity']['hd'] or {}).get('a')=='sakura-spring-gp' and out['sakuraCity']['ground'] and len(out['sakuraCity']['spr'] or [])>=1 and out['sakuraCity']['scene']=='벚꽃 흩날리는 빌딩숲'))
           and out['errors']==[] and out['bad']==[])
     print('LIVE_SMOKE_V55_OK' if ok else 'LIVE_SMOKE_V55_FAIL')
     sys.exit(0 if ok else 1)
