@@ -3364,7 +3364,7 @@ const isLearned = (t) => store.get(learnedKey(t), 0) === 1;
 const isStarred = (t) => store.get(starKey(t), 0) === 1;
 const learnedCount = () => HANJA.filter((h) => isLearned(h.trad)).length;
 const starCount = () => HANJA.filter((h) => isStarred(h.trad)).length;
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v39.1';
 const WRONG_KEY = 'hj.wrong';
 const wrongList = () => {
   const v = store.get(WRONG_KEY, []);
@@ -5203,7 +5203,7 @@ function openSrc(){
   w.setAttribute('aria-hidden', 'false');
   $('#srcSheet').scrollTop = 0;
   const verEl = $('#appVer');
-  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-23 v39 검수';
+  if (verEl) verEl.textContent = APP_VERSION + ' · 2026-12-26 v39.1 검수';
 }
 function closeSrc(){
   const w = $('#srcWrap');
@@ -10681,9 +10681,10 @@ function openExReview(i, fromBtn){
     const hj = HANJA_BY_TRAD[q.trad];
     if (hj) exDeep = hanjaDeepCardHtml(hj, {});
   }
-  if (!exDeep && q.idiom){
+  /* v39.1 — 완성형 사자성어(苦盡甘□ 등)는 빈칸 한자 카드와 함께 성어 해설(뜻풀이·구분 팁·유래)도 이어서 보여 준다 */
+  if (q.idiom){
     const idm = IDIOMS.find((x) => x.trad === q.idiom);
-    if (idm) exDeep = idiomDeepCardHtml(idm, {});
+    if (idm) exDeep += idiomDeepCardHtml(idm, {});
   }
   box.innerHTML = '<div class="exsheetbox"><b tabindex="-1" id="exRevTitle">' + (i + 1) + '. ' + esc(q.type) + '</b>' +
     '<p>' + esc(q.ask) + '</p><p class="exrev-q">' + esc(q.prompt) + '</p>' +
@@ -11538,7 +11539,7 @@ async function exportHanjaPdf(opts){
 }
 
 /* ================= 시작 ================= */
-(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-23 v39 검수'; })();
+(function () { const v = $('#appVer'); if (v) v.textContent = APP_VERSION + ' · 2026-12-26 v39.1 검수'; })();
 renderHome();
 renderBoard();
 renderHChips();

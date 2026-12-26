@@ -1,6 +1,12 @@
 /* 한자 · 사자성어 · 중국어 — service worker
    범위: /happystudy/hanja-chinese/
 
+   2026-12-26 v39.1 (이슈 #3 Codex v39 재검수 R39-01 P2 · R39-02 P2 수정)
+   · R39-01: 來·從·坐 상세의 글자 구성·자원 이야기·연상 팁에 있던 从의 잘못된 훈 7곳을 '좇을 종'으로 교정.
+   · R39-02: 사자성어 苦盡甘來 구분 팁의 '내(來)'를 읽기 '고진감래'·훈음 '올 래'에 맞춰 '래(來)'로 통일.
+     모의고사 완성형 사자성어 문항(苦盡甘□) 해설에도 성어 해설(구분 팁·유래)을 함께 붙인다.
+   · 화면 동작·저장 키·캐시 목록(49건)은 v39와 같고, 캐시 이름만 hanja-chinese-v39.1로 올렸다.
+
    2026-12-23 v39 (이슈 #3 Codex v38 재검수 R38-01 P3 · R38-02 P2 수정)
    · R38-01: 글자 구성·자원 이야기·연상 팁에 남아 있던 IDS 기호(⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻)와
      희귀 확장 한자(CJK Ext-A/B/C…·호환 한자) 136종 209자를 기본 한자와 한글 상하/좌우 결합 풀이로 교체
@@ -134,7 +140,7 @@
    · 캐시 목록에서 디렉터리 주소(BASE)를 뺐다. index.html과 같은 파일을 두 번 받던 중복이다.
 */
 const BASE = '/happystudy/hanja-chinese/';
-const CACHE = 'hanja-chinese-v39';
+const CACHE = 'hanja-chinese-v39.1';
 const CACHE_PREFIX = 'hanja-chinese-';
 const PRECACHE = [
   // index.html을 가장 먼저 — 저장 공간이 모자라 실패하더라도 오프라인 페이지부터 확보한다
