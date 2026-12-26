@@ -4,7 +4,7 @@
    · 페이지는 온라인이면 새로 받고, 오프라인이면 캐시로 엽니다.
    · 정적 파일은 캐시 우선 + 뒤에서 조용히 갱신. */
 const BASE = '/happystudy/math-racing/';
-const CACHE = 'math-racing-v54';   /* v54: 🎬 HD 영상 극장(피트 스톱 5 + F1 연습 트랙 7 = 12편 16.1MB) — hd/videos/ 는 프리캐시하지 않고 누를 때만 스트리밍(Range). 나머지 프리캐시는 v53과 동일 */
+const CACHE = 'math-racing-v55';   /* v55: 오리지널 3D 차량 9대 교체(hd/cars 9대 L/M + hd/rear 9종 WebP 덮어쓰기 — 캐시 키를 v55로 올려 구버전 실차 이미지가 캐시에 남지 않게) · 108개 프리셋 ALL HD 배경 매핑 · hd/videos/ 는 프리캐시 제외(누를 때만 스트리밍, v54와 동일) */
 const ASSETS = [
   BASE,
   BASE + 'index.html',
