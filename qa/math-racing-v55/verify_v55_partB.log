@@ -1,0 +1,62 @@
+PASS v54 영상 12편(피트 5 · 트랙 7) · pit-human-01 제외 | ['pit-white', 'pit-red', 'pit-holo', 'pit-daylight', 'pit-neon-cyber', 'track-daylight', 'track-desert', 'track-neon', 'track-alpine', 'track-sakura', 'track-sunset', 'track-rain']
+PASS 영상 목록이 manifest와 일치(파일·포스터·테마·길이·수식·정답) | [('pit-white', 8, '8 × 7 = ?'), ('pit-red', 10, '63 - 28 = ?'), ('pit-holo', 5, '72 ÷ 8 = ?')]
+PASS 홈 무대 위 🎬 영상 극장 버튼(44px 이상 · 홈 넘침 0) | {'w': 103, 'h': 44, 'vis': True, 'txt': '🎬 영상 극장 피트 5 · 트랙 7', 'homeScroll': 844, 'homeClient': 844}
+PASS 극장 시트 열기 · 🛠️ 피트 스톱 (5) 탭 활성 · 랜덤 + 피트 5장 | ({'on': True, 'text': '🛠️ 피트 스톱 (5)'}, {'on': False, 'text': '🏁 F1 연습 트랙 (7)'}, ['random', 'pit-white', 'pit-red', 'pit-holo', 'pit-daylight', 'pit-neon-cyber'])
+PASS 카드 정보: 테마 이름 + 길이(8s/10s/5s) + 수식 배지 + 포스터 경로 | [('random', '🎲 랜덤 피트', '', '', '', ''), ('pit-white', '화이트 하이테크 피트', '8s', '8 × 7 = ?', '= 56', 'hd/videos/pit-white-poster.jpg'), ('pit-red', '빨간 카본 나이트 피트', '10s', '63 - 28 = ?', '= 35', 'hd/videos/pit-red-poster.jpg')]
+PASS 피트 5종 포스터 실제 로드(자연폭 540) | [('pit-white', True, 540), ('pit-red', True, 540), ('pit-holo', True, 540), ('pit-daylight', True, 540), ('pit-neon-cyber', True, 540)]
+PASS 탭 전환 → 🏁 F1 연습 트랙 (7) 7장 · 이름/길이/수식 배지 | ({'on': True, 'text': '🏁 F1 연습 트랙 (7)'}, [('track-daylight', '12s', '9 × 7 = ?', '= 63'), ('track-desert', '10s', '9 × 7 = ?', '= 63'), ('track-neon', '10s', '7 × 8 = ?', '= 56'), ('track-alpine', '10s', '12 × 4 = ?', '= 48'), ('track-sakur
+PASS 트랙 7종 포스터 실제 로드(자연폭 540) | [('track-daylight', True), ('track-desert', True), ('track-neon', True), ('track-alpine', True), ('track-sakura', True), ('track-sunset', True), ('track-rain', True)]
+PASS 포스터 12장 모두 200 응답(404 0) | []
+PASS 카드 탭 → 전체 화면 플레이어 · <video> 실제 재생(readyState≥2 · 재생 위치 진행) | {'id': 'track-daylight', 'readyState': 4, 'cur': 0.22, 'dur': 12.03, 'paused': False, 'muted': False, 'src': 'http://127.0.0.1:9393/happystudy/math-racing/hd/videos/track-daylight.mp4', 'poster': 'hd/videos/track-daylight-poster.jpg'}
+PASS 플레이어 제목/메타/소리 ON 기본 · 트랙 영상은 피트 선택 버튼 숨김 | ('데이라이트 GP 스타디움', '12s · 9 × 7 = ? 63', '🔊 소리 켜짐', {'hidden': True, 'text': '⭐ 피트 테마로 선택', 'on': False})
+PASS 플레이어 <video playsinline controls autoplay> · 세로 9:16 · 상단 광고 슬롯 아래 전체 화면 | {'playsInline': True, 'controls': True, 'autoplay': True, 'w': 370, 'h': 658, 'top': 50, 'adB': 50, 'vh': 844, 'display': 'flex', 'nvids': 2}
+PASS 소리 ON/OFF 토글(음소거 + 라벨 + aria-pressed) | (True, '🔇 소리 꺼짐', False, '🔊 소리 켜짐')
+PASS ⏭ 다음 영상 → 같은 탭 다음 트랙(track-desert) 재생 | {'id': 'track-desert', 'idx': 1, 'title': '사막 협곡 스타디움', 'readyState': 4, 'src': 'http://127.0.0.1:9393/happystudy/math-racing/hd/videos/track-desert.mp4'}
+PASS 트랙 7편 끝 → 다음 영상은 처음(track-daylight)으로 순환 | track-daylight
+PASS 닫기 버튼 → 플레이어 닫힘 · 극장 시트로
+PASS 피트 카드 선택 버튼 → cfg.pitTheme=pit-red · ✓ 선택됨 · 지금 피트 테마 갱신 | ('✓ 선택됨', '지금 피트 테마: 빨간 카본 나이트 피트', 'pit-red')
+PASS 피트 카드 탭 → 플레이어 · 5s 피트 영상 재생 · 피트 테마 선택 버튼 표시 | {'id': 'pit-holo', 'title': '홀로그램 튜닝 베이', 'meta': '5s · 72 ÷ 8 = ? 9', 'readyState': 4, 'pick': {'hidden': False, 'text': '⭐ 피트 테마로 선택', 'on': False}, 'n': 5}
+PASS 플레이어 ⭐ 피트 테마로 선택 → pit-holo 저장 · 버튼 ✓ 내 피트 테마 | ('pit-holo', {'hidden': False, 'text': '✓ 내 피트 테마', 'on': True})
+PASS 극장 시트 닫기
+PASS v54 극장·플레이어 콘솔 오류 0 · 404 0 | ([], [])
+PASS 재시작 후 피트 테마 유지(pit-holo · 시트 카드 ✓ · 지금 피트 테마) | {'t': {'id': 'pit-holo', 'label': '홀로그램 튜닝 베이', 'picked': 'pit-holo', 'introOn': True, 'cfg': 'pit-holo', 'cfgIntro': '1'}, 'ls': 'pit-holo'}
+PASS 🎲 랜덤 피트 선택 저장(cfg.pitTheme=random · 랜덤 카드 ✓ · 랜덤은 5종 중) | 지금 피트 테마: 🎲 랜덤 피트
+PASS 레이스 출발 직전 피트 스톱 인트로: phase=pit · 고른 테마(pit-holo) 영상 재생 | {'on': True, 'phase': 'pit', 'id': 'pit-holo', 'name': '홀로그램 튜닝 베이', 'src': 'http://127.0.0.1:9393/happystudy/math-racing/hd/videos/pit-holo.mp4', 'muted': False, 'readyState': 4, 'paused': False, 'cur': 0.17, 'dur': 5.03, 'skip': '⏭ 건너뛰기',
+PASS 인트로 재생 중에는 카운트다운·타이머 정지(phase=pit · elapsed 0 · 영상 위치 진행) | ('pit', 0, 1.22)
+PASS 인트로 영상이 끝나면 자동으로 3·2·1 카운트다운 → 주행(run) | (True, False)
+PASS ⏭ 건너뛰기 버튼 → 인트로 닫고 바로 카운트다운(count) | (True, 'count')
+PASS 피트 스톱 인트로 흐름 콘솔 오류 0 | []
+PASS 피트 스톱 인트로 끔(cfg.pitIntro=0) → 인트로 없이 바로 카운트다운 | {'pi': {'on': False, 'phase': 'count', 'id': '', 'name': '', 'src': '', 'muted': False, 'readyState': 0, 'paused': True, 'cur': 0, 'dur': 0, 'skip': '⏭ 건너뛰기', 'badge': '피트 스톱 · 레이스 출발 준비', 'foot': '탭하면 건너뛰기'}, 'ph': 'count', 'introOn': Fals
+PASS 설정 🎬 피트 스톱 인트로 토글(꺼짐 → 켜짐 · 저장 · 라벨) | ({'txt': '꺼짐', 'on': False, 'lab': '🎬 피트 스톱 인트로 레이스 출발 전에 재생'}, {'txt': '켜짐', 'on': True, 'ls': '1', 'introOn': True})
+PASS 설정 토글 흐름 콘솔 오류 0 | []
+PASS ?hd=0 → HD 끔 · 피트 스톱 인트로 건너뛰고 바로 카운트다운(폴백) | {'pi': {'on': False, 'phase': 'count', 'id': '', 'name': '', 'src': '', 'muted': False, 'readyState': 0, 'paused': True, 'cur': 0, 'dur': 0, 'skip': '⏭ 건너뛰기', 'badge': '피트 스톱 · 레이스 출발 준비', 'foot': '탭하면 건너뛰기'}, 'ph': 'count', 'hd': False, 'i
+PASS 영상 로드 실패(차단) → 인트로 자동 닫고 카운트다운으로 매끄러운 폴백 | (True, 'count')
+PASS 영상 실패 폴백 페이지 오류 0 | []
+PASS EN 모드: 극장·카드·플레이어·설정 라벨 한글 0자(테마 영문명) | ([], '🛠️ PIT STOP (5)', '🏁 F1 PRACTICE TRACK (7)', 'Daylight GP Stadium')
+PASS ?theatre=track 링크 → 홈에서 극장 시트가 F1 연습 트랙 탭으로 바로 열림 | (True, 'track', 7)
+PASS selfTest 2,800문항 실패 0 | {'total': 2800, 'fails': 0}
+PASS index.html '먼지/munji' 0건
+PASS tester.html '먼지/munji' 0건
+PASS sw.js '먼지/munji' 0건
+PASS manifest.webmanifest '먼지/munji' 0건
+PASS index/tester 동일 빌드 v55 · tester __TESTER 유지(공개본엔 테스트 훅 없음) | {'idxTest': 0, 'tstTest': 1, 'tstSW': False}
+PASS sw.js CACHE=math-racing-v55 · HD M 23 + 후면 12 프리캐시 | {'bg': 11, 'cars': 12, 'rear': 12}
+PASS 냥토이카/냥F1카/냥버블카 이름 반영
+PASS 신규 경기장 4종 이름/영문명 반영
+PASS HD.bg 설정 11종 모두 hY·cut·g(갓길 톤)·road·rumble·lane 보유 | ['alpine-snow-gp', 'coral-coast-gp', 'daylight-gp', 'desert-stadium', 'galaxy-arena-gp', 'jungle-ruin-gp', 'neon-city-gp', 'rain-night-gp', 'sakura-spring-gp', 'sunset-gp', 'volcano-night-gp']
+PASS hd/ WebP 58장(bg 22 · cars 24 · rear 12) | {'n': 58}
+PASS hd/videos/: MP4 12편 · 포스터 JPG 12장 · manifest.json (pit-human-01 없음) | {'mp4': 12, 'jpg': 12}
+PASS hd/videos/ 파일 크기가 manifest와 일치 · 합계 16.1MB(16,884,900B) | 16884900
+PASS sw.js 프리캐시에 영상(hd/videos) 없음 · MP4 는 SW 캐시 우회(Range) · 포스터 JPG 는 런타임 캐시 | {'assets_hd': 35, 'videos_in_assets': False}
+PASS index/tester 에 영상 12편 정의 · pit-human-01 0건 · SW 프리캐시에 영상 없음 | {'pit': 5, 'track': 7}
+PASS v55 산출물 '먼지/munji/dust' 0건 (index·tester·sw·영상 manifest) | []
+PASS 영상 테마 이름 12종 반영(피트 5 · 트랙 7)
+PASS v55 hd/cars 오리지널 9대 L/M WebP = original-cars-v1 산출물 해시 일치(구버전 실차 이미지 잔존 0) | []
+PASS v55 hd/rear 오리지널 9대 후면 WebP = 새 누끼 산출물 해시 일치(구버전 실차 후면 잔존 0) | []
+PASS v55 고양이 카트 3종(쇼룸 6장 + 후면 3종) 파일 바이트 그대로 유지(md5 일치) | []
+PASS v55 HD.rear 12종 w·h = 실제 후면 WebP 치수 일치 · pad 16 · clr/ship wf 1.5 유지 | {'n': 12, 'bad': []}
+PASS v55 오리지널 쇼룸 WebP 치수: L 1344×756 · M 896×504 | ['02-truck', '03-suv', '04-sedan', '05-coupe', '06-sports', '07-race', '08-muscle', '09-ship', '10-goldf1']
+PASS v55 소스: hdBgByRule·HD_BG_IDS·hdBgMap 존재 · hdBgOfPreset 스타디움 제한 제거 · hdRoadColors가 hdBgOfPreset(PRESETS[pi]) 사용 | {'hdBgByRule': True, 'roadUse': True, 'tunnelOff': 2}
+PASS v55 index/tester 에 새 후면 9종 치수·hdBgMap 동일 반영 | {'tstHasMap': True}
+
+==== VERIFY_V55 131/131 PASS (A 71 + B 60) ====
